@@ -24,7 +24,12 @@ REPO = HERE.parents[1]
 #: This directory, relative to the repository root.
 HARNESS = "rust/parity"
 FOLDER = "components"
-RUST_WORKFLOW = ".github/workflows/rust.yml"
+#: The CI files that decide what every live run does (D-024): a change selects every case.
+CI_INPUTS = (
+    ".github/workflows/rust.yml",  # the Python version, the runner and the shard commands
+    ".github/workflows/ci.yml",    # when and how rust.yml runs
+    "rust/ci/affected_crates.py",  # whether the parity jobs run
+)
 WORKFLOW = "workflow"
 NAME = re.compile(r"[a-z][a-z0-9-]*")
 CRATE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")

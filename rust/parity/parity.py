@@ -1829,7 +1829,7 @@ def cmd_binaries(args):
 EVERY_CASE_INPUTS = (
     "rust/parity/oracle.json",             # the published Python the live side runs
     "rust/crates/workflow-pyast/tools/gen_parity_cases.py",  # writes the pyast-* cases
-    ".github/workflows/rust.yml",          # the Python version, the runner and the shard commands
+    *components.CI_INPUTS,
 )
 #: Inside the harness directory, the files that cannot change any result: they run
 #: `both` over no case. `tools/` holds analysis tools (branch arcs, fuzzing, mutants)
@@ -2525,7 +2525,7 @@ def select_component_changed(paths, cases_rel, head_dirs, base_dirs, stamps=None
     cases, a changed manifest the cases of its changed stamps, and anything else in its folder
     every case (README.md and test_*.py: none). `known` names the component folders: a path in
     another one, or one the Workflow owns, selects nothing. Any other file of the harness
-    directory (but its README.md and test_*.py) and rust.yml select every case."""
+    directory (but its README.md and test_*.py) and `components.CI_INPUTS` select every case."""
     folder = cases_rel.rsplit("/", 1)[0] + "/"
     harness = folder[:-1].rsplit("/", 2)[0] + "/"
     case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
@@ -2533,7 +2533,7 @@ def select_component_changed(paths, cases_rel, head_dirs, base_dirs, stamps=None
     for path in paths:
         inside = path.startswith(folder)
         rest = path[len(folder if inside else harness):]
-        if path == components.RUST_WORKFLOW:
+        if path in components.CI_INPUTS:
             every.append(path)
         elif path.startswith(cases_rel + "/"):
             parent = _case_directory(path, cases_rel, head_dirs, base_dirs)

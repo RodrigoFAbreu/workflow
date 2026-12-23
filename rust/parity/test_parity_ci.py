@@ -116,7 +116,7 @@ class ParityCITest(unittest.TestCase):
         (self.target / "gamma/case.json").write_text(json.dumps({
             "id": "gamma", "kind": "function", "function": {"python": "wrap.old", "rust_op": "x", "rust_shim": None}}))
         harness = self.target.parent
-        for path in ("adapters", "tools/steps"):
+        for path in ("adapters", "tools/steps", "../../.github/workflows"):
             (harness / path).mkdir(parents=True)
         (harness / "adapters/wrap.py").write_text("def old():\n    return 1\n")
         git(self.temp, "init", "-q")
@@ -128,6 +128,7 @@ class ParityCITest(unittest.TestCase):
                 ({"tools/steps/step.py": "x = 1\n", "cases/alpha/note": "x", "cases/beta/note": "x"},
                  {"alpha": "own-directory", "beta": "own-directory"}),
                 ({"parity.py": "x", "cases/delta/note": "x"}, {"delta": "own-directory"}),
+                ({"../../.github/workflows/ci.yml": "x", "cases/delta/note": "y"}, {"delta": "own-directory"}),
                 ({"README.md": "x"}, {})):
             with self.subTest(changes=list(changes)):
                 for path, text in changes.items():
@@ -139,8 +140,9 @@ class ParityCITest(unittest.TestCase):
                 self.assertEqual(changed, expected)
                 self.assertEqual(parity_ci.select_live(cases, recordings.EMPTY, self.fingerprint, "sha1", changed,
                                                        False, event="pull_request", audit=None), expected)
-                self.assertEqual(every, ["rust/parity/parity.py changes what every case runs"]
-                                 if "parity.py" in changes else [])
+                whole = [name for name in ("rust/parity/parity.py", ".github/workflows/ci.yml")
+                         if any(path.endswith(name.rsplit("/", 1)[1]) for path in changes)]
+                self.assertEqual(every, [f"{name} changes what every case runs" for name in whole])
                 self.assertEqual("force_full dispatch is needed" in out.getvalue(), bool(every))
 
     def test_the_verdict_announces_a_needed_full_run_without_failing(self):

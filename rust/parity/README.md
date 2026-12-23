@@ -120,11 +120,12 @@ On a PR, live `both` runs for every case that `parity.py changed` selects for
 `HEAD^1..HEAD` of the PR merge ref ("Broad diff selection", below): a changed
 file in its own directory, or a changed adapter, step tool, defect entry or
 stamp that it uses. A deleted case has no live run. When a case is renamed, the
-new case runs. When the selector says `all` (a change to `parity.py`, the
-oracle pin or `rust.yml`, for example), the PR runs live only the cases whose
-own directory changed. The verdict then names the component and the paths in a
-warning and in the job summary, and does not fail: a `force_full` run on the
-integrated candidate is needed before the merge.
+new case runs. When the selector says `all` for the Workflow (a change to
+`parity.py`, the oracle pin, `rust.yml` or `ci.yml`, for example), the PR runs
+live only the cases whose own directory changed. The verdict then names the
+paths in a warning and in the job summary, and does not fail: a `force_full` run
+on the integrated candidate is needed before the merge. Any other component runs
+its whole corpus live on the PR instead, so it never needs that dispatch.
 
 On a main push, a case can skip live `both` when its whole tree matches its
 stamp in `recording-env.json`, the shard fingerprint matches the stamp and
@@ -157,8 +158,8 @@ exactly the selected cases, each once on its assigned shard.
 
 A merge needs a full live `both` on the integrated candidate only when
 `python3 rust/parity/parity.py changed <main> <candidate> --out FILE` prints
-`all` or selects a case the PR did not run live, for any component, or when the
-PR changes one of the few CI files that D-024 names. In that case, merge
+`all` or selects a case the PR did not run live. That covers the CI files that
+D-024 names (`CI_INPUTS` in `components.py`). In that case, merge
 `origin/main` into the PR branch and dispatch `Rust` from that branch tip. The
 dispatch always covers every component.
 
@@ -234,7 +235,8 @@ or unclear evidence counts as red, and another component's shards do not matter:
 
 Choosing the source of new stamps is stricter: there every red scheduled run
 counts.
-The override lasts until a newer green full main run is stamped. Each scheduled
+The override lasts until a newer green full main run is stamped, or until a
+rerun of the failed jobs turns the red run green. Each scheduled
 failure is recorded on the open “Scheduled Rust parity is red” issue with its
 run URL and the failed jobs. If both complete report sets are available from
 a failed run, the stamping tool can also remove the red cases' stamps.
@@ -313,7 +315,8 @@ selector for `HEAD^1..HEAD`.
   best-effort check of our own reviewed adapter code, not a defence against
   adversarial code; other aliasing forms are not detected.
 - every case, for a change to `rust/parity/oracle.json` (the published Python pin),
-  `.github/workflows/rust.yml` (the Python version and the shard commands),
+  the CI files of `CI_INPUTS` in `components.py` (`rust.yml`, `ci.yml` and
+  `rust/ci/affected_crates.py`),
   `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
   cases), a file under `cases/` that belongs to no case (`_sio/runner.py`,
   `.gitignore`), and anything else in this directory (`parity.py`,
@@ -819,7 +822,7 @@ A stray file in `components/`, an unknown key or a missing file is an error.
   the component's own folder, never another component's.
 - Selection: a changed case selects itself, changed stamps select their cases,
   and any other file of the folder selects the component's whole corpus, except
-  `README.md` and `test_*.py`. A change to shared harness code or `rust.yml`
+  `README.md` and `test_*.py`. A change to shared harness code or a `CI_INPUTS` file
   selects every case of every component. A crate change selects none; `check`
   still covers the whole corpus.
 - CI jobs are `parity (<name> <i>)` and reports

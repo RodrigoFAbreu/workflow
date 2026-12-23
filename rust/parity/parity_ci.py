@@ -126,15 +126,15 @@ def announce_full_run(component, reasons):
 
 
 def pull_request_cases(target, cases, every_reasons):
-    """{case id: live reason} for a pull request: every case the broad selector picks. A change
-    to what every case runs keeps the cases whose own directory changed; the rest of the corpus
-    waits for the full dispatch that such a change needs before it merges, and `every_reasons`
-    receives why."""
+    """{case id: live reason} for a pull request: every case the broad selector picks. For the
+    Workflow, a change to what every case runs keeps the cases whose own directory changed: its
+    corpus takes hours, so the rest waits for the full dispatch that such a change needs before
+    it merges, and `every_reasons` receives why. Another component runs its whole corpus here."""
     chosen = dict.fromkeys(parity.changed_own_cases(target, cases, "HEAD^1", "HEAD"), "own-directory")
     every, reasons, ids, _ = parity.changed_cases(target, "HEAD^1", "HEAD")
     for reason in reasons:
         print(printable(reason))
-    if every:
+    if every and cases[0].component.is_workflow:
         print("every case is affected: unless the main audit selects them all, this run covers live only the "
               "cases whose own directory changed, and a force_full dispatch is needed before the merge")
         every_reasons.extend(reasons)

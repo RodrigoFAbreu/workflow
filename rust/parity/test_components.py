@@ -283,7 +283,8 @@ class IsolationTest(RepositoryTest):
         only_workflow = {**nothing, "workflow": everything["workflow"]}
         for path, selected in (
                 ("rust/parity/parity.py", everything), ("rust/parity/components.py", everything),
-                (".github/workflows/rust.yml", everything), ("rust/parity/unknown.txt", everything),
+                (".github/workflows/rust.yml", everything), (".github/workflows/ci.yml", everything),
+                ("rust/ci/affected_crates.py", everything), ("rust/parity/unknown.txt", everything),
                 ("rust/parity/unknown/file", everything),
                 ("rust/parity/oracle.json", only_workflow), ("rust/parity/fixtures/f", only_workflow),
                 ("rust/parity/shard-costs.json", only_workflow),
@@ -409,7 +410,8 @@ class EndToEndTest(RepositoryTest):
                 ({"rust/crates/alpha-crate/src/lib.rs": "// changed\n"}, {}),
                 ({"rust/parity/components/alpha/cases/alpha-1/note": "x"}, {"alpha-1": "own-directory"}),
                 ({side: (repo.root / side).read_text() + "\n",
-                  "rust/parity/components/alpha/cases/alpha-2/note": "x"}, {"alpha-2": "own-directory"})):
+                  "rust/parity/components/alpha/cases/alpha-2/note": "x"},
+                 {"alpha-1": "changed-input", "alpha-2": "own-directory"})):
             with self.subTest(changes=list(changes)):
                 for path, text in changes.items():
                     write(repo.root / path, text)
@@ -422,16 +424,15 @@ class EndToEndTest(RepositoryTest):
                 self.assertEqual(checked, dict.fromkeys(("wf-1", "wf-2", "wf-3", "wf-4"), "PASS"))
                 self.assertEqual(self.report("both-alpha-1.json")["live"], live)
                 self.assertEqual(verdict()["full"], "false")
-                # Only the change to a shared input of alpha's cases asks for a full run, for alpha.
-                self.assertEqual("::warning title=Full parity run needed::alpha: a force_full run" in self.stdout, side in changes)
-                self.assertEqual(f"- `{side} changes what every case runs`" in self.summary.read_text(), side in changes)
-                self.assertNotIn("workflow: a force_full run", self.stdout + self.summary.read_text())
+                # Alpha's whole corpus ran live here when its shared input changed, so nothing asks for more.
+                self.assertNotIn("a force_full run", self.stdout + self.summary.read_text())
 
-    def test_a_shared_change_asks_for_a_full_run_of_every_component(self):
+    def test_a_shared_change_asks_for_a_full_run_of_the_workflow_only(self):
         self.repo.change("rust/parity/new-input.txt")
         self.assertEqual(self.pipeline("pull_request", "refs/pull/1/merge")()["full"], "false")
-        for name in ("workflow", "alpha"):
-            self.assertIn(f"::warning title=Full parity run needed::{name}: a force_full run", self.stdout)
+        self.assertIn("::warning title=Full parity run needed::workflow: a force_full run", self.stdout)
+        self.assertNotIn("alpha: a force_full run", self.stdout)
+        self.assertEqual(self.report("both-alpha-1.json")["live"], dict.fromkeys(("alpha-1", "alpha-2"), "changed-input"))
 
     def test_push_and_pull_request_select_per_component(self):
         self.repo.change("rust/parity/components/alpha/cases/alpha-1/note", "x")

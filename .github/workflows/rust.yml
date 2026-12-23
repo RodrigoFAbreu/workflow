@@ -15,9 +15,9 @@
 #                 are the Workflow's, `parity (<name> <i>)` those of any
 #                 other component. Each checks its whole
 #                 slice against the recordings. PRs run live both for the cases
-#                 the diff can affect; when that is every case, only for those
-#                 whose own directories changed, and the verdict warns that a
-#                 force_full dispatch is needed before the merge. Main pushes
+#                 the diff can affect; when that is every Workflow case, only
+#                 for those whose own directories changed, and the verdict warns
+#                 that a force_full dispatch is needed before the merge. Main pushes
 #                 select live cases by the same diff, stamps and shard
 #                 fingerprints. A failed diff, or a red or unavailable main
 #                 audit, can select every case.
