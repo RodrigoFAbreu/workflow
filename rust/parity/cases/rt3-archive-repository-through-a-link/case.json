@@ -94,5 +94,9 @@
   "id": "rt3-archive-repository-through-a-link",
   "description": "repository through a link",
   "cwd_tree": true,
-  "env": {}
+  "env": {},
+  "chmod": {
+    "repo/.ai-review/item/": "0o755",
+    "repo/.ai-review/item/a": "0o644"
+  }
 }

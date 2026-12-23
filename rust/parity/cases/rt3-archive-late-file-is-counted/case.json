@@ -111,5 +111,10 @@
   "id": "rt3-archive-late-file-is-counted",
   "description": "late file is counted",
   "cwd_tree": true,
-  "env": {}
+  "env": {},
+  "chmod": {
+    "repo/.ai-review/item/": "0o755",
+    "repo/.ai-review/item/a": "0o644",
+    "outside/late": "0o644"
+  }
 }
