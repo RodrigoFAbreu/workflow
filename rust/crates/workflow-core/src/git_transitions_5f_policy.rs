@@ -1300,6 +1300,108 @@ mod tests {
     use super::*;
     use serde_json::json;
 
+    use crate::clock::SystemClock;
+    use crate::gate_policy::policy_digest;
+    use crate::gate_policy_history::VIRTUAL_FLOOR;
+    use crate::git::SystemGit;
+    use crate::temp::SystemTempRoot;
+    use crate::testdir::TestDir;
+
+    fn git(root: &Path, args: &[&str]) -> String {
+        let out = std::process::Command::new("git")
+            .args(args)
+            .current_dir(root)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "git {args:?}: {out:?}");
+        String::from_utf8(out.stdout).unwrap()
+    }
+
+    /// `test_f9_a_floor_looser_than_heads_is_refused` of `TestCommitFloorCommand`: the working
+    /// floor and the virtual floor are the same loose policy, `HEAD`'s committed floor is
+    /// stricter. No input reaches this, so the virtual floor is replaced, as in the Python.
+    #[test]
+    fn a_waiting_floor_looser_than_heads_is_refused_before_anything_is_staged() {
+        for staged in [false, true] {
+            let root = TestDir::new("loose-floor");
+            let state_path = root.join(DEFAULT_STATE_PATH);
+            std::fs::create_dir_all(state_path.parent().unwrap()).unwrap();
+            let write = |state: &Value| {
+                std::fs::write(&state_path, serde_json::to_string_pretty(state).unwrap()).unwrap()
+            };
+            write(&json!({"schema_version": 1, "work_items":
+                {"wi": {"work_item_id": "wi", "phase": "MILESTONE_COMPLETE"}}}));
+            git(&root, &["init", "-q", "-b", "main"]);
+            git(&root, &["config", "user.name", "t"]);
+            git(&root, &["config", "user.email", "t@example.invalid"]);
+            git(&root, &["add", DEFAULT_STATE_PATH]);
+            git(&root, &["commit", "-q", "-m", "state"]);
+            let strict = r#"{"schema_version": 1, "gates": {"acceptance": {"human": true}}}"#;
+            std::fs::write(root.join(POLICY_PATH), strict).unwrap();
+
+            let call = || {
+                let (code, out) = commit_gate_policy_floor_cli(
+                    Gp::new(&SystemGit::default(), &GpCache::default()),
+                    &SystemTempRoot,
+                    &SystemClock,
+                    &root,
+                    &json!("wi"),
+                    Some("2026-11-06T10:00:00Z"),
+                )
+                .unwrap();
+                (code, serde_json::from_str::<Value>(&out).unwrap())
+            };
+            let (code, recorded) = call();
+            assert_eq!(code, 0, "{recorded}");
+            assert!(recorded["commit"].is_string(), "{recorded}");
+
+            let loose = resolve_policy(&json!({"schema_version": 1})).unwrap();
+            let mut state: Value =
+                serde_json::from_slice(&std::fs::read(&state_path).unwrap()).unwrap();
+            assert_ne!(state[GATE_POLICY_FLOOR_KEY]["policy"], loose);
+            state[GATE_POLICY_FLOOR_KEY]["policy"] = loose.clone();
+            state[GATE_POLICY_FLOOR_KEY]["digest"] = json!(policy_digest(&loose).unwrap());
+            write(&state);
+            if staged {
+                std::fs::write(root.join("x.md"), "x").unwrap();
+                git(&root, &["add", "x.md"]);
+            }
+            let snap = || {
+                let shown = [
+                    git(&root, &["for-each-ref"]),
+                    git(&root, &["ls-files", "--stage"]),
+                    git(&root, &["status", "--porcelain"]),
+                ];
+                (shown, std::fs::read(&state_path).unwrap())
+            };
+            let before = snap();
+
+            struct Clear;
+            impl Drop for Clear {
+                fn drop(&mut self) {
+                    VIRTUAL_FLOOR.with(|v| v.replace(None));
+                }
+            }
+            let _clear = Clear;
+            VIRTUAL_FLOOR.with(|v| v.replace(Some(loose)));
+            assert_eq!(
+                call(),
+                (
+                    1,
+                    json!({
+                        "code": "floor_looser_than_head",
+                        "commit": null,
+                        "error": "FloorRecoveryRefusedError",
+                        "message": "the working gate_policy_floor is looser than HEAD's effective floor",
+                        "state_changed": false,
+                    })
+                ),
+                "staged: {staged}"
+            );
+            assert_eq!(snap(), before, "staged: {staged}");
+        }
+    }
+
     #[test]
     fn the_subject_digest_is_python_s_slice() {
         assert_eq!(slice12(&json!("0123456789abcdef")).unwrap(), "0123456789ab");

@@ -1,0 +1,23 @@
+{
+  "id": "c0-echo-scalars",
+  "kind": "function",
+  "note": "None, booleans and integers beyond 64 bits.",
+  "function": {
+    "python": "controller_wrappers.parity_echo",
+    "rust_op": "parity.echo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      null,
+      true,
+      false,
+      0,
+      -1,
+      9223372036854775808,
+      -10000000000000000000000000000000000000000
+    ]
+  ]
+}

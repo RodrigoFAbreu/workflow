@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": null,
+  "work_items": {
+    "milestone-9": {
+      "work_item_type": "product",
+      "work_item_kind": "product",
+      "work_item_id": "milestone-9",
+      "parent_work_item_id": null,
+      "plan_path": "docs/milestones/milestone-9-plan.md",
+      "registry_path": "docs/ai-workflow/registry/milestone-9-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/milestone-9-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "MILESTONE_COMPLETE",
+      "plan_revision": 1,
+      "implementation_revision": 3,
+      "functional_review_round": null,
+      "base_commit": "3bb3a461eb44ccba92c317392df2284564f1f887",
+      "reviewed_implementation_head": "e148608173d9355a628b14b537aae2af184b31d6",
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": "CP2",
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE",
+          "start_commit": "c11fc198a954f5c161f4868816b8344b50a2b157"
+        },
+        "CP2": {
+          "status": "COMPLETE",
+          "start_commit": "635524c6068690ede2566e9c2fd2559dd5bab194"
+        }
+      },
+      "current_bundle_id": "33c7102d216fb36804f810560862b0b2f5b6bbe71c7e54f015e1ea8e691f189a",
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "33c7102d216fb36804f810560862b0b2f5b6bbe71c7e54f015e1ea8e691f189a",
+        "approved_review_content_id": "daf271c732f3009367fdbd459b7a59ce6420571906150dddf87b97ce103974c9",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/registry/milestone-9-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "c69dfec4cd019970f804fc09f197f77d949955e6"
+          },
+          {
+            "path": "docs/ai-workflow/requirements/milestone-9-mapping.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "fc761cabaeb9c65d97d5c39d51a1e26aac99059d"
+          },
+          {
+            "path": "docs/milestones/milestone-9-plan.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "ffc2aa05ab58e91a190c5be081c5460a0b0b4f05"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "user_confirmation": "I approve milestone-9 at the plan stage",
+        "waived_guarantees": [],
+        "recorded_at": "2026-12-12T00:00:00Z"
+      },
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "1c0694de4ad98bb42c24a9d6d538d9205efe48dfe1d89dd48b38b4e67d87eb3a",
+        "approved_review_content_id": "dda8ee78f3a32d171cdf11d668ccf6638a00d3eebde238ea1dbf61485d180744",
+        "review_content_manifest": [
+          {
+            "path": "app/src/main/kotlin/Feature.kt",
+            "exists": true,
+            "mode": "100644",
+            "blob": "756bf761d01fb831410f6b416d8c67b9516ff1b3"
+          },
+          {
+            "path": "docs/ai-workflow/registry/milestone-9-artifacts.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "2e8ae8214c13b6678d06c40d800003411cd8905f"
+          }
+        ],
+        "reviewed_content_commit": "e148608173d9355a628b14b537aae2af184b31d6",
+        "legacy_evidence": null,
+        "user_confirmation": "I approve milestone-9 at the implementation stage",
+        "waived_guarantees": [],
+        "recorded_at": "2026-12-12T00:00:00Z"
+      },
+      "technical_review_block_pins": [],
+      "plan_review_stages": {
+        "review_content_id": "daf271c732f3009367fdbd459b7a59ce6420571906150dddf87b97ce103974c9",
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "33c7102d216fb36804f810560862b0b2f5b6bbe71c7e54f015e1ea8e691f189a",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-12-12T00:00:00Z"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "33c7102d216fb36804f810560862b0b2f5b6bbe71c7e54f015e1ea8e691f189a",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 1,
+          "external": 1
+        },
+        "implementation": {
+          "local": 5,
+          "external": 2
+        }
+      },
+      "state_revision": 27,
+      "last_transition": "2026-12-12T00:00:00Z",
+      "feedback_layout": "scoped",
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "2026-12-12T00:00:00Z",
+        "consumed": null,
+        "published": {
+          "review_content_id": "daf271c732f3009367fdbd459b7a59ce6420571906150dddf87b97ce103974c9",
+          "plan_revision": 1
+        },
+        "bound": {
+          "review_content_id": "daf271c732f3009367fdbd459b7a59ce6420571906150dddf87b97ce103974c9",
+          "bundle_id": "33c7102d216fb36804f810560862b0b2f5b6bbe71c7e54f015e1ea8e691f189a",
+          "plan_revision": 1
+        }
+      },
+      "implementation_review_stages": {
+        "review_content_id": "dda8ee78f3a32d171cdf11d668ccf6638a00d3eebde238ea1dbf61485d180744",
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "1c0694de4ad98bb42c24a9d6d538d9205efe48dfe1d89dd48b38b4e67d87eb3a",
+          "verdict": "APPROVE",
+          "round": 5,
+          "completed_at": "2026-12-12T00:00:00Z"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "1c0694de4ad98bb42c24a9d6d538d9205efe48dfe1d89dd48b38b4e67d87eb3a",
+          "verdict": "APPROVE",
+          "round": 5,
+          "completed_at": "2026-12-12T00:00:00Z"
+        }
+      }
+    }
+  }
+}

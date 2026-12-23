@@ -1,0 +1,54 @@
+{
+  "work_items": {
+    "w1": {
+      "phase": "APPLYING_REVIEW_FEEDBACK",
+      "governing_workflow_version": "2.2",
+      "state_revision": 4,
+      "review_round_counts": {
+        "local": 1
+      },
+      "last_transition": "t",
+      "optional_findings": {
+        "F-0123456789ab": {
+          "digest": "0123456789ab0000000000000000000000000000000000000000000000000000",
+          "text": "O1: x",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 1,
+              "review_content_id": "c-1",
+              "verdict": "REVISE",
+              "at": "t"
+            }
+          ]
+        }
+      },
+      "implementation_review_stages": {
+        "local": {
+          "verdict": "APPROVE"
+        }
+      }
+    },
+    "w2": {
+      "phase": "IMPLEMENTING",
+      "state_revision": 1,
+      "optional_findings": {
+        "F-0123456789ab": {
+          "digest": "0123456789ab0000000000000000000000000000000000000000000000000000",
+          "text": "O1: x",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 1,
+              "review_content_id": "c-1",
+              "verdict": "REVISE",
+              "at": "t"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

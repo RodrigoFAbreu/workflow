@@ -1,0 +1,26 @@
+{
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_retention.py",
+      "report",
+      "--repo-root",
+      "repo",
+      "--archive-root",
+      "archives"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-retention-cli",
+      "report",
+      "--repo-root",
+      "repo",
+      "--archive-root",
+      "archives"
+    ]
+  },
+  "id": "rt3-exec-report-no-repository",
+  "description": "report no repository",
+  "cwd_tree": true,
+  "env": {}
+}

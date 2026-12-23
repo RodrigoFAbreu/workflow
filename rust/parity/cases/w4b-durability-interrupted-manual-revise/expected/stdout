@@ -1,0 +1,750 @@
+== round 1: local APPROVE left uncommitted, manual REVISE, interrupted staging
+$ workflow review record-local --stage implementation --verdict-file .ai-review/verdict.md
+{
+  "audit": null,
+  "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+  "commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "review_content_id": "c77e9beb9934873dc251ab770834ce4cf3d435ea9d64e74def9d8d0843747048",
+  "round": 1,
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review record-local",
+  "verdict": "APPROVE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow review ingest-manual --stage implementation --two-stage-only true --verdict-file .ai-review/verdict.md
+{
+  "commit": null,
+  "message": "CalledProcessError: Command '['git', 'commit', '-q', '-m', 'chore(workflow): record entry into APPLYING_REVIEW_FEEDBACK for wi', '-m', 'Workflow-Work-Item: wi']' returned non-zero exit status 1.",
+  "ok": false,
+  "refusal": "internal_error",
+  "state_changed": true,
+  "step": "review ingest-manual"
+}
+stderr: error: internal_error: CalledProcessError: Command '['git', 'commit', '-q', '-m', 'chore(workflow): record entry into APPLYING_REVIEW_FEEDBACK for wi', '-m', 'Workflow-Work-Item: wi']' returned non-zero exit status 1.
+exit 1
+-- interrupted
+head: 2139b41dd3ed7274315226d420832a057a72add6 commits: 10
+record bundle generation
+
+Workflow-Bundle-Generation-Record: wi/1
+Workflow-Work-Item: wi
+staged: ['docs/ai-workflow/WORKFLOW_STATE.json']
+status: ['MM docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=1 reviews=[] items=['wi']
+index: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+$ workflow review apply-begin --stage implementation
+{
+  "binding": {
+    "advisory": null,
+    "binding": "content",
+    "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+    "review_content_id": "c77e9beb9934873dc251ab770834ce4cf3d435ea9d64e74def9d8d0843747048"
+  },
+  "commit": "1b4f437e0a88c490baa2cda58df8107e64b945cf",
+  "entered": false,
+  "entry_commit": "1b4f437e0a88c490baa2cda58df8107e64b945cf",
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "pin_commit": null,
+  "pin_recorded": false,
+  "recovered": false,
+  "result": "begun",
+  "stage": "implementation",
+  "state_changed": false,
+  "status": "REVISE",
+  "step": "review apply-begin",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+-- resumed
+head: 1b4f437e0a88c490baa2cda58df8107e64b945cf commits: 11
+chore(workflow): record entry into APPLYING_REVIEW_FEEDBACK for wi
+
+Workflow-Work-Item: wi
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+$ workflow review apply-begin --stage implementation
+{
+  "binding": {
+    "advisory": null,
+    "binding": "content",
+    "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+    "review_content_id": "c77e9beb9934873dc251ab770834ce4cf3d435ea9d64e74def9d8d0843747048"
+  },
+  "commit": null,
+  "entered": false,
+  "entry_commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "pin_commit": null,
+  "pin_recorded": false,
+  "recovered": false,
+  "result": "begun",
+  "stage": "implementation",
+  "state_changed": false,
+  "status": "REVISE",
+  "step": "review apply-begin",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+-- run again
+head: 1b4f437e0a88c490baa2cda58df8107e64b945cf commits: 11
+chore(workflow): record entry into APPLYING_REVIEW_FEEDBACK for wi
+
+Workflow-Work-Item: wi
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+$ workflow bundle record-generation --stage post-fix
+{
+  "commit": "c9b8518865fdf8fb22a44e2f1474f33ed1b7c165",
+  "implementation_revision": 2,
+  "ok": true,
+  "outcome": "ordinary",
+  "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "reviewed_implementation_head": "ee8112c4c1aa20d30a3f0b8536904267ffb893eb",
+  "state_changed": true,
+  "step": "bundle record-generation",
+  "superseded": null,
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow bundle inputs-context --stage post-fix --work-item wi
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "c9b8518865fdf8fb22a44e2f1474f33ed1b7c165",
+  "implementation_revision": 2,
+  "inputs_dir": ".ai-review/wi/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d",
+  "stage": "post-fix",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review post-fix wi
+=== wrote MANIFEST.md (stage: implementation) ===
+work_item_id: wi
+review_content_id (write -> recompute -> equal): 577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d
+bundle_id (write -> recompute -> equal): ea6b363a93c91ac99aa7cc46696e87b0936623c2af872bf59ce9f2927537459e
+Bundle ready:
+  stage:        post-fix
+  work_item_id: wi
+  branch:       master
+  base:         ed57fb172d80be8ff97ad8e02cb6cb640c865b2e
+  head:         c9b8518865fdf8fb22a44e2f1474f33ed1b7c165
+  bundle:       .ai-review/wi/current
+  archive:      .ai-review/wi/review-bundle.tar.gz
+exit 0
+-- regenerated
+head: c9b8518865fdf8fb22a44e2f1474f33ed1b7c165 commits: 13
+chore(workflow): bundle record-generation wi
+
+Workflow-Bundle-Generation-Record: wi/2
+Workflow-Work-Item: wi
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+== round 2: the fix is in an excluded file, so the content is the same
+$ workflow review record-local --stage implementation --verdict-file .ai-review/verdict.md
+{
+  "audit": null,
+  "bundle_id": "ea6b363a93c91ac99aa7cc46696e87b0936623c2af872bf59ce9f2927537459e",
+  "commit": "2d13aa17054fe0936bf31171ba3041d6185588b2",
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "phase": "APPLYING_REVIEW_FEEDBACK",
+  "result": "recorded",
+  "review_content_id": "577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d",
+  "round": 2,
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review record-local",
+  "verdict": "REVISE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow bundle record-generation --stage post-fix
+{
+  "commit": "12a793cf608355c144b10aecccf434fb428c6bc6",
+  "implementation_revision": 2,
+  "ok": true,
+  "outcome": "same_content",
+  "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "reviewed_implementation_head": "ee8112c4c1aa20d30a3f0b8536904267ffb893eb",
+  "state_changed": true,
+  "step": "bundle record-generation",
+  "superseded": "c9b8518865fdf8fb22a44e2f1474f33ed1b7c165",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+commits since the entry: 2
+$ workflow bundle inputs-context --stage post-fix --work-item wi
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "12a793cf608355c144b10aecccf434fb428c6bc6",
+  "implementation_revision": 2,
+  "inputs_dir": ".ai-review/wi/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d",
+  "stage": "post-fix",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review post-fix wi
+=== wrote MANIFEST.md (stage: implementation) ===
+work_item_id: wi
+review_content_id (write -> recompute -> equal): 577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d
+bundle_id (write -> recompute -> equal): 01aaebc67fe221dcd265f781e2101598d697690b6bebba4707d10fd35ebbc5c2
+Bundle ready:
+  stage:        post-fix
+  work_item_id: wi
+  branch:       master
+  base:         ed57fb172d80be8ff97ad8e02cb6cb640c865b2e
+  head:         12a793cf608355c144b10aecccf434fb428c6bc6
+  bundle:       .ai-review/wi/current
+  archive:      .ai-review/wi/review-bundle.tar.gz
+exit 0
+-- regenerated
+head: 12a793cf608355c144b10aecccf434fb428c6bc6 commits: 16
+chore(workflow): bundle record-generation wi
+
+Workflow-Bundle-Generation-Record: wi/2
+Workflow-Work-Item: wi
+Workflow-Supersedes: c9b8518865fdf8fb22a44e2f1474f33ed1b7c165
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+== round 3: a late problem after both APPROVEs
+$ workflow review record-local --stage implementation --verdict-file .ai-review/verdict.md
+{
+  "audit": null,
+  "bundle_id": "01aaebc67fe221dcd265f781e2101598d697690b6bebba4707d10fd35ebbc5c2",
+  "commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "review_content_id": "577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d",
+  "round": 3,
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review record-local",
+  "verdict": "APPROVE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow review ingest-manual --stage implementation --two-stage-only true --verdict-file .ai-review/verdict.md
+{
+  "advisory": null,
+  "bundle_id": "01aaebc67fe221dcd265f781e2101598d697690b6bebba4707d10fd35ebbc5c2",
+  "commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "feedback_written": true,
+  "ok": true,
+  "result": "ingested",
+  "review_content_id": "577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d",
+  "round": 3,
+  "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review ingest-manual",
+  "verdict": "APPROVE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow review apply-begin --stage implementation
+{
+  "binding": {
+    "advisory": null,
+    "binding": "bundle",
+    "bundle_id": "01aaebc67fe221dcd265f781e2101598d697690b6bebba4707d10fd35ebbc5c2",
+    "review_content_id": "577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d"
+  },
+  "commit": "eae0ab2532499b91f41339469a5fe4a07e8b9b88",
+  "entered": true,
+  "entry_commit": "eae0ab2532499b91f41339469a5fe4a07e8b9b88",
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "pin_commit": null,
+  "pin_recorded": false,
+  "recovered": false,
+  "result": "begun",
+  "stage": "implementation",
+  "state_changed": true,
+  "status": "APPROVE",
+  "step": "review apply-begin",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+-- entered
+head: eae0ab2532499b91f41339469a5fe4a07e8b9b88 commits: 17
+chore(workflow): record entry into APPLYING_REVIEW_FEEDBACK for wi
+
+Workflow-Work-Item: wi
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=2 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=2 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=2 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+$ workflow bundle record-generation --stage post-fix
+{
+  "commit": "4bfac3ddfb43826f54446097597fb74895ed36d5",
+  "implementation_revision": 3,
+  "ok": true,
+  "outcome": "ordinary",
+  "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "reviewed_implementation_head": "f68c9a504df4f2383b266c4ffa6ad9e8f170cd39",
+  "state_changed": true,
+  "step": "bundle record-generation",
+  "superseded": null,
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow bundle inputs-context --stage post-fix --work-item wi
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "4bfac3ddfb43826f54446097597fb74895ed36d5",
+  "implementation_revision": 3,
+  "inputs_dir": ".ai-review/wi/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "e48666ea7949b5b18b290c47fb64431f1ecf038037efb8f072aa300b6aa217ee",
+  "stage": "post-fix",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review post-fix wi
+=== wrote MANIFEST.md (stage: implementation) ===
+work_item_id: wi
+review_content_id (write -> recompute -> equal): e48666ea7949b5b18b290c47fb64431f1ecf038037efb8f072aa300b6aa217ee
+bundle_id (write -> recompute -> equal): caaff22eac9b48645753bdfaf804bad0175561c147aa77ed1df1fbdcfb25b538
+Bundle ready:
+  stage:        post-fix
+  work_item_id: wi
+  branch:       master
+  base:         ed57fb172d80be8ff97ad8e02cb6cb640c865b2e
+  head:         4bfac3ddfb43826f54446097597fb74895ed36d5
+  bundle:       .ai-review/wi/current
+  archive:      .ai-review/wi/review-bundle.tar.gz
+exit 0
+-- regenerated
+head: 4bfac3ddfb43826f54446097597fb74895ed36d5 commits: 19
+chore(workflow): bundle record-generation wi
+
+Workflow-Bundle-Generation-Record: wi/3
+Workflow-Work-Item: wi
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=3 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=3 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=3 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+== round 4: the entry from a HEAD the provenance recovery left at the terminal phase
+$ workflow review record-local --stage implementation --verdict-file .ai-review/verdict.md
+{
+  "audit": null,
+  "bundle_id": "caaff22eac9b48645753bdfaf804bad0175561c147aa77ed1df1fbdcfb25b538",
+  "commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "review_content_id": "e48666ea7949b5b18b290c47fb64431f1ecf038037efb8f072aa300b6aa217ee",
+  "round": 4,
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review record-local",
+  "verdict": "APPROVE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow review ingest-manual --stage implementation --two-stage-only true --verdict-file .ai-review/verdict.md
+{
+  "advisory": null,
+  "bundle_id": "caaff22eac9b48645753bdfaf804bad0175561c147aa77ed1df1fbdcfb25b538",
+  "commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "feedback_written": true,
+  "ok": true,
+  "result": "ingested",
+  "review_content_id": "e48666ea7949b5b18b290c47fb64431f1ecf038037efb8f072aa300b6aa217ee",
+  "round": 4,
+  "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review ingest-manual",
+  "verdict": "APPROVE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow impl provenance-diagnose
+{
+  "commit": null,
+  "excluded_commits": [
+    {
+      "sha": "aeee43d8d71e3c3a110d231fe92f284fe0e39a6a",
+      "subject": "fix(wi): review finding"
+    }
+  ],
+  "head": "aeee43d8d71e3c3a110d231fe92f284fe0e39a6a",
+  "implementation_revision": 3,
+  "ok": true,
+  "result": "recoverable",
+  "reviewed_implementation_head": "f68c9a504df4f2383b266c4ffa6ad9e8f170cd39",
+  "state_changed": false,
+  "step": "impl provenance-diagnose",
+  "t": "4bfac3ddfb43826f54446097597fb74895ed36d5",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow impl provenance-recover --work-item wi --superseded 4bfac3ddfb43826f54446097597fb74895ed36d5 --confirmation recover wi superseding 4bfac3ddfb43826f54446097597fb74895ed36d5
+{
+  "commit": "be4d639bd5a4d4b9eb90409a5fd65afe197cb936",
+  "implementation_revision": 3,
+  "ok": true,
+  "recovery_commit": "be4d639bd5a4d4b9eb90409a5fd65afe197cb936",
+  "result": "recovered",
+  "state_changed": true,
+  "step": "impl provenance-recover",
+  "superseded": "4bfac3ddfb43826f54446097597fb74895ed36d5",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow bundle inputs-context --stage post-fix --work-item wi
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "be4d639bd5a4d4b9eb90409a5fd65afe197cb936",
+  "implementation_revision": 3,
+  "inputs_dir": ".ai-review/wi/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "e48666ea7949b5b18b290c47fb64431f1ecf038037efb8f072aa300b6aa217ee",
+  "stage": "post-fix",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review post-fix wi
+=== wrote MANIFEST.md (stage: implementation) ===
+work_item_id: wi
+review_content_id (write -> recompute -> equal): e48666ea7949b5b18b290c47fb64431f1ecf038037efb8f072aa300b6aa217ee
+bundle_id (write -> recompute -> equal): ee16fd6b2beeff3fbcc015b7892fb5a8a6d635559b515082f53c59cefd863c2b
+Bundle ready:
+  stage:        post-fix
+  work_item_id: wi
+  branch:       master
+  base:         ed57fb172d80be8ff97ad8e02cb6cb640c865b2e
+  head:         be4d639bd5a4d4b9eb90409a5fd65afe197cb936
+  bundle:       .ai-review/wi/current
+  archive:      .ai-review/wi/review-bundle.tar.gz
+exit 0
+-- recovered
+head: be4d639bd5a4d4b9eb90409a5fd65afe197cb936 commits: 21
+chore(workflow): impl provenance-recover wi
+
+Workflow-Bundle-Generation-Record: wi/3
+Workflow-Work-Item: wi
+Workflow-Supersedes: 4bfac3ddfb43826f54446097597fb74895ed36d5
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=3 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=3 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=3 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+$ workflow review apply-begin --stage implementation
+{
+  "binding": {
+    "advisory": null,
+    "binding": "bundle",
+    "bundle_id": "ee16fd6b2beeff3fbcc015b7892fb5a8a6d635559b515082f53c59cefd863c2b",
+    "review_content_id": "e48666ea7949b5b18b290c47fb64431f1ecf038037efb8f072aa300b6aa217ee"
+  },
+  "commit": "6a6c06903d7b41585a32544bab6faa714b7a26c5",
+  "entered": true,
+  "entry_commit": "6a6c06903d7b41585a32544bab6faa714b7a26c5",
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "pin_commit": null,
+  "pin_recorded": false,
+  "recovered": false,
+  "result": "begun",
+  "stage": "implementation",
+  "state_changed": true,
+  "status": "APPROVE",
+  "step": "review apply-begin",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+-- entered
+head: 6a6c06903d7b41585a32544bab6faa714b7a26c5 commits: 22
+chore(workflow): record entry into APPLYING_REVIEW_FEEDBACK for wi
+
+Workflow-Work-Item: wi
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=3 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=3 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=3 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+$ workflow bundle record-generation --stage post-fix
+{
+  "commit": "e3a5e80cfd64dab9bc5e70cac4d5e18bb9bf289d",
+  "implementation_revision": 4,
+  "ok": true,
+  "outcome": "ordinary",
+  "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "reviewed_implementation_head": "c319100ec8e60ceb6801196321a3b04c15ae2a28",
+  "state_changed": true,
+  "step": "bundle record-generation",
+  "superseded": null,
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow bundle inputs-context --stage post-fix --work-item wi
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "e3a5e80cfd64dab9bc5e70cac4d5e18bb9bf289d",
+  "implementation_revision": 4,
+  "inputs_dir": ".ai-review/wi/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
+  "stage": "post-fix",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review post-fix wi
+=== wrote MANIFEST.md (stage: implementation) ===
+work_item_id: wi
+review_content_id (write -> recompute -> equal): cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a
+bundle_id (write -> recompute -> equal): 4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a
+Bundle ready:
+  stage:        post-fix
+  work_item_id: wi
+  branch:       master
+  base:         ed57fb172d80be8ff97ad8e02cb6cb640c865b2e
+  head:         e3a5e80cfd64dab9bc5e70cac4d5e18bb9bf289d
+  bundle:       .ai-review/wi/current
+  archive:      .ai-review/wi/review-bundle.tar.gz
+exit 0
+-- regenerated
+head: e3a5e80cfd64dab9bc5e70cac4d5e18bb9bf289d commits: 24
+chore(workflow): bundle record-generation wi
+
+Workflow-Bundle-Generation-Record: wi/4
+Workflow-Work-Item: wi
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=4 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=4 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=AWAITING_LOCAL_IMPLEMENTATION_REVIEW implementation_revision=4 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']
+== both APPROVEs left uncommitted reach the gate
+$ workflow review record-local --stage implementation --verdict-file .ai-review/verdict.md
+{
+  "audit": null,
+  "bundle_id": "4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a",
+  "commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
+  "round": 5,
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review record-local",
+  "verdict": "APPROVE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow review ingest-manual --stage implementation --two-stage-only true --verdict-file .ai-review/verdict.md
+{
+  "advisory": null,
+  "bundle_id": "4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a",
+  "commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "feedback_written": true,
+  "ok": true,
+  "result": "ingested",
+  "review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
+  "round": 5,
+  "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review ingest-manual",
+  "verdict": "APPROVE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow gate check --stage implementation
+{
+  "bundle_id": "4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a",
+  "cause": null,
+  "commit": null,
+  "feedback": {
+    "reviewed_base_commit": "ed57fb172d80be8ff97ad8e02cb6cb640c865b2e",
+    "reviewed_bundle_id": "4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a",
+    "status": "APPROVE",
+    "work_item": "wi"
+  },
+  "inputs": {
+    "bundle_dir": ".ai-review/wi/current",
+    "bundle_id": "4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a",
+    "current_review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
+    "feedback_present": true,
+    "generation_check": "pass",
+    "governing_workflow_version": "2.2",
+    "head_matches_reviewed_implementation_head": true,
+    "implementation_review_stages": {
+      "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+        "bundle_id": "4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a",
+        "completed_at": "2026-12-12T00:00:00Z",
+        "round": 5,
+        "verdict": "APPROVE"
+      },
+      "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+        "bundle_id": "4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a",
+        "completed_at": "2026-12-12T00:00:00Z",
+        "round": 5,
+        "verdict": "APPROVE"
+      },
+      "review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a"
+    },
+    "latest_round_status": "APPROVE",
+    "pinned_block": false,
+    "protected_path_dirty": false
+  },
+  "ok": true,
+  "result": "reachable",
+  "review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
+  "stage": "implementation",
+  "state_changed": false,
+  "step": "gate check",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow gate approve --work-item wi --stage implementation --confirmation I approve wi at the implementation stage
+{
+  "basis": "EXTERNAL_APPROVE",
+  "bundle_id": "4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a",
+  "commit": "3c7fcb38bb2ae710de36e657da734baa69e5c3b9",
+  "ok": true,
+  "phase": "AWAITING_FUNCTIONAL_REVIEW",
+  "pin_recorded": false,
+  "record": {
+    "approved_review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
+    "basis": "EXTERNAL_APPROVE",
+    "legacy_evidence": null,
+    "recorded_at": "2026-12-12T00:00:00Z",
+    "review_content_manifest": [
+      {
+        "blob": "88df67908cb8c0c707d3941508ed6d43c54d4d0e",
+        "exists": true,
+        "mode": "100644",
+        "path": "impl.txt"
+      }
+    ],
+    "reviewed_bundle_id": "4924177c51132f510e12b338dcf189168a7f2bbead66aa42a196e0757566719a",
+    "reviewed_content_commit": "c319100ec8e60ceb6801196321a3b04c15ae2a28",
+    "status": "CURRENT",
+    "user_confirmation": "I approve wi at the implementation stage",
+    "waived_guarantees": []
+  },
+  "recovered": false,
+  "result": "approved",
+  "review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "gate approve",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
+exit 0
+-- approved
+head: 3c7fcb38bb2ae710de36e657da734baa69e5c3b9 commits: 25
+chore(workflow): gate approve wi
+
+Workflow-Technical-Approval: cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a
+Workflow-Work-Item: wi
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=AWAITING_FUNCTIONAL_REVIEW implementation_revision=4 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+index: phase=AWAITING_FUNCTIONAL_REVIEW implementation_revision=4 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['wi']
+worktree: phase=AWAITING_FUNCTIONAL_REVIEW implementation_revision=4 reviews=[('LOCAL_MODEL_IMPLEMENTATION_REVIEW', 'APPROVE'), ('MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW', 'APPROVE')] items=['other-item', 'wi']

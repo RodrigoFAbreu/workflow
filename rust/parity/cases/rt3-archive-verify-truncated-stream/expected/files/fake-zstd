@@ -1,0 +1,3 @@
+#!/bin/sh
+if [ "$1" = "-dc" ]; then exec zstd "$@"; fi
+zstd "$@" | head -c 40

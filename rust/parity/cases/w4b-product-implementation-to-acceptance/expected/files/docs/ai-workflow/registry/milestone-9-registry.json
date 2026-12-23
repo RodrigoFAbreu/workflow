@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "work_item_id": "milestone-9",
+  "plan_revision": 1,
+  "checkpoints": [
+    {
+      "id": "CP1",
+      "name": "CP1",
+      "depends_on": [],
+      "complexity": "S",
+      "session_target": 1
+    },
+    {
+      "id": "CP2",
+      "name": "CP2",
+      "depends_on": [
+        "CP1"
+      ],
+      "complexity": "S",
+      "session_target": 1
+    }
+  ]
+}

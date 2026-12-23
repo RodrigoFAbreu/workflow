@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": "milestone-9",
+  "work_items": {
+    "milestone-9": {
+      "work_item_type": "product",
+      "work_item_kind": "product",
+      "work_item_id": "milestone-9",
+      "parent_work_item_id": null,
+      "plan_path": "docs/milestones/milestone-9-plan.md",
+      "registry_path": "docs/ai-workflow/registry/milestone-9-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/milestone-9-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "plan_revision": 3,
+      "implementation_revision": 2,
+      "functional_review_round": null,
+      "base_commit": "3bb3a461eb44ccba92c317392df2284564f1f887",
+      "reviewed_implementation_head": "bc3c5060e3a0de89e2d956863d12b83c2541f806",
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": "CP1",
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE",
+          "start_commit": "b9eafb76801ed6e2dd41879b2d2602b92fb83249"
+        }
+      },
+      "current_bundle_id": "2c11846b65fdac5eaad7a730b2023e9bd5d9a7e3989bd90180551181c31bdfff",
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "2c11846b65fdac5eaad7a730b2023e9bd5d9a7e3989bd90180551181c31bdfff",
+        "approved_review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/registry/milestone-9-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "2217e442664f3798ac513dcde08ab1895c80e60d"
+          },
+          {
+            "path": "docs/ai-workflow/requirements/milestone-9-mapping.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "5826c7551e4b1914180e995c0116e1883a4d57fb"
+          },
+          {
+            "path": "docs/milestones/milestone-9-plan.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "f00932ff4bd10774d3a201cfe3d0baec8faa77f4"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "user_confirmation": "I approve milestone-9 at the plan stage",
+        "waived_guarantees": [],
+        "recorded_at": "2026-12-12T00:00:00Z"
+      },
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "e6e09d136ee46bb3e517a2532e83a7c541b0556e10ee878cd634f7bd0c2e1b63",
+        "approved_review_content_id": "f26bf715e32f87900534aff32bf62650e4cd7a5ac816d61faef97ad8584d1477",
+        "review_content_manifest": [
+          {
+            "path": "app/src/main/kotlin/Feature.kt",
+            "exists": true,
+            "mode": "100644",
+            "blob": "57ad26bdb22aa8594f02170492af253808fe993c"
+          },
+          {
+            "path": "docs/ai-workflow/registry/milestone-9-artifacts.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "2e8ae8214c13b6678d06c40d800003411cd8905f"
+          }
+        ],
+        "reviewed_content_commit": "bc3c5060e3a0de89e2d956863d12b83c2541f806",
+        "legacy_evidence": null,
+        "user_confirmation": "I approve milestone-9 at the implementation stage",
+        "waived_guarantees": [],
+        "recorded_at": "2026-12-12T00:00:00Z"
+      },
+      "technical_review_block_pins": [],
+      "plan_review_stages": {
+        "review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1",
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "2c11846b65fdac5eaad7a730b2023e9bd5d9a7e3989bd90180551181c31bdfff",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-12-12T00:00:00Z"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "2c11846b65fdac5eaad7a730b2023e9bd5d9a7e3989bd90180551181c31bdfff",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 2,
+          "external": 1
+        },
+        "implementation": {
+          "local": 2,
+          "external": 1
+        }
+      },
+      "state_revision": 20,
+      "last_transition": "2026-12-12T00:00:00Z",
+      "feedback_layout": "scoped",
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "2026-12-12T00:00:00Z",
+        "consumed": {
+          "review_content_id": "776eb312dcefb18da109918ef4357b1e3b517da3bd07f67c5d827b85d2a4de95",
+          "plan_revision": 2,
+          "legacy": false
+        },
+        "published": {
+          "review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1",
+          "plan_revision": 3
+        },
+        "bound": {
+          "review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1",
+          "bundle_id": "2c11846b65fdac5eaad7a730b2023e9bd5d9a7e3989bd90180551181c31bdfff",
+          "plan_revision": 3
+        }
+      },
+      "consumed_plan_review_content_ids": [
+        "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+        "776eb312dcefb18da109918ef4357b1e3b517da3bd07f67c5d827b85d2a4de95"
+      ],
+      "implementation_review_stages": {
+        "review_content_id": "f26bf715e32f87900534aff32bf62650e4cd7a5ac816d61faef97ad8584d1477",
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "e6e09d136ee46bb3e517a2532e83a7c541b0556e10ee878cd634f7bd0c2e1b63",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-12-12T00:00:00Z"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "e6e09d136ee46bb3e517a2532e83a7c541b0556e10ee878cd634f7bd0c2e1b63",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-12-12T00:00:00Z"
+        }
+      }
+    }
+  }
+}
