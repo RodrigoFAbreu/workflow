@@ -229,3 +229,161 @@ reason = "the Python test harness: the bundles the fixtures publish pass the rea
 ["workflow_test_harness_test.py::TestSeedExistingWorkItems"]
 verdict = "exempt"
 reason = "the Python test harness: the seeded work items equal those the real functions create"
+
+# -- Behaviour with named Rust-side evidence.
+
+["workflow_fingerprint_test.py::TestCommitSourceClassification"]
+verdict = "mirrored"
+reason = "cases fg-cid-unclassified (commit source), fg-wcid-unclassified-before-absent and fg-wcid-untracked-unclassified-named-other (worktree source): an unclassified path raises"
+
+["workflow_fingerprint_test.py::TestFileModeParity"]
+verdict = "mirrored"
+reason = "cases fg-wcid-exec-protected-filemode-false (100644), fg-wimc-exec-file and fg-manifest-tree-exec (100755), and a_regular_file_asks_git_for_the_file_mode_then_hashes_the_path (tests/fingerprint_worktree_calls.rs); no case compares ids under both settings without a chmod"
+
+["workflow_fingerprint_test.py::TestExcludedFieldWriteDoesNotAffectIdentity"]
+verdict = "mirrored"
+reason = "cases fg-cid-ok, fg-fwi-state-changes-after-commit and fg-wfwi-ambient-excluded give the same digest across a state file rewrite and an excluded file; none leaves the state file rewritten but unstaged"
+
+["workflow_fingerprint_test.py::TestRegistryAndMappingAreProtected"]
+verdict = "mirrored"
+reason = "constants_equal_the_live_module (tests/fingerprint_tables.rs) pins the plan-stage protected list, and case fg-fwi-protected-change shows a protected edit changing the digest; no case edits the registry or mapping file itself"
+
+["workflow_fingerprint_test.py::TestLedgerDocIsExcludedFromPlanStageIdentity"]
+verdict = "mirrored"
+reason = "constants_equal_the_live_module (tests/fingerprint_tables.rs) pins the excluded prefix; cases fp-classify-excluded-prefix and fg-fwi-doc-excluded-change keep the digest"
+
+["workflow_protocol_test.py::TestCatalogueStructure"]
+verdict = "mirrored"
+reason = "compiled_tables_equal_the_live_module and covers_accepts_exactly_the_pairs (tests/protocol_catalogue.rs), every_pair_answers_as_the_frozen_python_walk (tests/protocol_next_boundary.rs), every_condition_function_has_a_module (tests/protocol_next.rs)"
+
+["workflow_state_completion_obligations_test.py::BacklogDeclarationConflict"]
+verdict = "mirrored"
+reason = "cases bk2-cli-conflict-protected, bk2-cli-conflict-protected-prefix, bk2-cli-conflict-recovery and bk2-cli-conflict-ok, and conflicts_name_the_protected_declared_paths (src/pure_state/backlog_decl.rs) for the implementation stage"
+
+["workflow_state_completion_obligations_test.py::RetentionCrossDeviceWording"]
+verdict = "mirrored"
+reason = "cases rt3-remove-cross-device-selection and rt3-remove-cross-device-rename record the exact next-step text; the selection case is the preview only"
+
+["workflow_state_test.py::TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites"]
+verdict = "mirrored"
+reason = "case git5f-interval-reachable-ok for the reachable interval, and the ps-record-local- and ps-record-manual-implementation-review cases for the two ledger writes, which are pure and take no repository; no single case chains them"
+
+["workflow_acceptance_matrix_test.py::BacklogUndeclared"]
+verdict = "mirrored"
+reason = "cases bk2-cli-next-undeclared, bk2-cli-preflight-accept-undeclared and bk2-cli-accept-undeclared for the three answers, and a2e-finish-pending for the completion commit with no backlog declared"
+
+# -- Command, document and diagram text.
+
+["workflow_integration_test.py::TestDualModeBranchConformance"]
+verdict = "exempt-candidate"
+reason = "command text for both governing versions, and that prepare-ai-review.sh never names governing_workflow_version"
+
+["workflow_integration_test.py::TestRevertingTheAuthoringInstructionsFailsConformance"]
+verdict = "exempt-candidate"
+reason = "the test file's own checker over command text and mutated copies of it"
+
+["workflow_integration_test.py::TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract"]
+verdict = "exempt-candidate"
+reason = "the Python test harness: its command-text checker on synthetic command text"
+
+["workflow_integration_test.py::TestFunctionalFixCommitOrderConformance"]
+verdict = "exempt-candidate"
+reason = "command text: the order of the commits apply-functional-review.md states"
+
+["workflow_integration_test.py::TestAssertLocalGenerationMatchesCallSiteConformance"]
+verdict = "exempt-candidate"
+reason = "a static census of where command files and Python sources call assert_local_generation_matches"
+
+["workflow_integration_test.py::TestGoldenV1BehaviorAgainstPreV21BaseCommit"]
+verdict = "exempt-candidate"
+reason = "command text: milestone-plan.md and apply-plan-review.md step text against hashes of the pre-2.1 files and the added sentences"
+
+["workflow_integration_test.py::TestReviewPlanRefusalGoldenHash"]
+verdict = "exempt-candidate"
+reason = "command text: a hash of the governing-version guard in review-plan.md"
+
+["workflow_integration_test.py::TestReviewPlanStep8OwnershipGuardIsPresent"]
+verdict = "exempt-candidate"
+reason = "command text: review-plan.md step 8 names the ownership guard before the first write"
+
+["workflow_integration_test.py::TestApplyImplementationReviewStep0SkipIsPhaseConditional"]
+verdict = "exempt-candidate"
+reason = "command text: one sentence of apply-implementation-review.md step 0"
+
+["workflow_integration_test.py::TestBundleProtectedPathCorrectionLint"]
+verdict = "exempt-candidate"
+reason = "the Python test harness: a lint helper defined in the test file, on synthetic strings"
+
+["workflow_integration_test.py::TestReviewPlanWriteSetConsistencyLint"]
+verdict = "exempt-candidate"
+reason = "document text: two items and the transition table of WORKFLOW_V2_PLAN.md agree"
+
+["workflow_integration_test.py::TestWorkItemTargetingContract"]
+verdict = "exempt-candidate"
+reason = "command text: argument hints and targeting sentences, with the list of phase writers read from the Python source"
+
+["workflow_integration_test.py::TestLifecycleDiagramMatchesTheModelItCarries"]
+verdict = "exempt-candidate"
+reason = "diagram text: the lifecycle SVG matches the drawio model embedded in it"
+
+["workflow_integration_test.py::TestLifecycleDiagramLayout"]
+verdict = "exempt-candidate"
+reason = "diagram text: the layout of the lifecycle SVG"
+
+["workflow_integration_test.py::TestApproveReviewLifecycleEntryTable"]
+verdict = "exempt-candidate"
+reason = "command text: the step order and entry table of approve-review.md"
+
+["workflow_integration_test.py::TestReviewProtocolBaselineClauses"]
+verdict = "exempt-candidate"
+reason = "document text: four sentences of REVIEW_PROTOCOL.md; no code runs"
+
+["workflow_integration_test.py::TestBundleRevisionSectionsContract"]
+verdict = "exempt-candidate"
+reason = "command and document text: the form of the revision section"
+
+["workflow_state_test.py::ReviewProtocolManualExternalCircuitBreakerScopeTest"]
+verdict = "exempt-candidate"
+reason = "document text: the circuit breaker section of REVIEW_PROTOCOL.md makes no claim for manual external rounds"
+
+["workflow_state_test.py::FindingTaxonomyCircuitBreakerTest"]
+verdict = "exempt-candidate"
+reason = "a circuit breaker rule implemented only in the test file, and two sentences of REVIEW_PROTOCOL.md"
+
+# -- Python-only subjects: the test harness, or Python source and objects.
+
+["workflow_fingerprint_test.py::TestMutableDefaultArgumentSafety"]
+verdict = "exempt-candidate"
+reason = "Python object types: module constants used as defaults are immutable; the Rust constants are const and cannot be mutated"
+
+["workflow_state_test.py::DeclarationSymmetryHelperTest"]
+verdict = "exempt-candidate"
+reason = "the Python test harness: find_declaration_symmetry_gaps, a helper defined in the test file, on synthetic declarations"
+
+["workflow_state_test.py::TestPublishAtomically"]
+verdict = "exempt-candidate"
+reason = "the Python test harness: how its worker process publishes a ready file"
+
+["workflow_state_test.py::TestGlobalLockOrderItem372h"]
+verdict = "exempt-candidate"
+reason = "static analysis of the Python source of workflow_state.py: lock primitives and lock-order edges against the plan document, by two dry-run scripts"
+
+["workflow_state_completion_obligations_test.py::TestNeverPersistedPhaseVocabulary"]
+verdict = "exempt-candidate"
+reason = "reads the syntax tree of workflow_state.py and the markers in MILESTONE_WORKFLOW.md; the one check of a value, that KNOWN_PHASES keeps the four phases, is a ported constant"
+
+["workflow_acceptance_matrix_test.py::PlanLifecycleProduct"]
+verdict = "exempt-candidate"
+reason = "the Python test harness: its own two methods only skip inherited rows; the rows it reruns for a product item are not counted"
+
+["workflow_acceptance_matrix_test.py::ImplementationLifecycleProduct"]
+verdict = "exempt-candidate"
+reason = "the Python test harness: its own nine methods only skip inherited rows; the rows it reruns for a product item are not counted"
+
+["workflow_acceptance_matrix_test.py::FunctionalLifecycleProduct"]
+verdict = "exempt-candidate"
+reason = "the Python test harness: its own seven methods only skip inherited rows; the rows it reruns for a product item are not counted"
+
+["workflow_acceptance_matrix_test.py::CheckpointAnchorsEarlyProduct"]
+verdict = "exempt-candidate"
+reason = "the Python test harness: its own two methods only skip the stand-in script pins; the rows it reruns for a product item are not counted"

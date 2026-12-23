@@ -101,7 +101,7 @@ one):
 - Command-line rule only: `workflow_protocol_test.py::TestSchema`.
 - 93 / 617 classes / tests call a helper identified as running the bundle generator.
   Helpers are matched by name, so this can miss calls or include unrelated helpers.
-  24 / 149 of those classes / tests are `mirrored`.
+  25 / 150 of those classes / tests are `mirrored`.
 - Partly mirrored (a manual verdict): 1 / 5 classes / tests; the reason names
   the part that waits.
 
@@ -109,41 +109,40 @@ one):
 
 | module | classes / tests | mirrored | function-covered | not-ported | exempt | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|---|
-| acceptance_matrix | 53 / 345 | - | 47 / 304 | - | - | - | 6 / 41 |
+| acceptance_matrix | 53 / 345 | 1 / 1 | 47 / 304 | - | - | 4 / 20 | 1 / 20 |
 | fingerprint_demo | 2 / 15 | - | 2 / 15 | - | - | - | - |
 | fingerprint_generalization | 19 / 154 | - | 18 / 151 | - | - | - | 1 / 3 |
-| fingerprint | 44 / 283 | - | 38 / 272 | - | - | - | 6 / 11 |
+| fingerprint | 44 / 283 | 5 / 10 | 38 / 272 | - | - | 1 / 1 | - |
 | gate_policy | 55 / 443 | - | 52 / 405 | - | 2 / 7 | - | 1 / 31 |
-| integration | 65 / 399 | - | 21 / 168 | - | 25 / 143 | - | 19 / 88 |
-| protocol | 55 / 344 | 39 / 232 | 12 / 95 | - | 2 / 5 | - | 2 / 12 |
-| state_completion_obligations | 31 / 322 | - | 26 / 260 | - | - | - | 5 / 62 |
+| integration | 65 / 399 | - | 21 / 168 | - | 25 / 143 | 17 / 73 | 2 / 15 |
+| protocol | 55 / 344 | 40 / 240 | 12 / 95 | - | 2 / 5 | - | 1 / 4 |
+| state_completion_obligations | 31 / 322 | 2 / 5 | 26 / 260 | - | - | 1 / 3 | 2 / 54 |
 | state_demo | 7 / 47 | - | 7 / 47 | - | - | - | - |
-| state | 187 / 1252 | - | 178 / 1202 | - | 1 / 2 | - | 8 / 48 |
+| state | 187 / 1252 | 1 / 1 | 178 / 1202 | - | 1 / 2 | 5 / 26 | 2 / 21 |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - | - |
-| **total** | 525 / 3631 | 39 / 232 | 401 / 2919 | - | 37 / 184 | - | 48 / 296 |
+| **total** | 525 / 3631 | 49 / 257 | 401 / 2919 | - | 37 / 184 | 28 / 123 | 10 / 148 |
 
 ## Summary by category
 
 | category | classes / tests | mirrored | function-covered | not-ported | exempt | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|---|
-| behaviour | 336 / 2235 | 15 / 83 | 284 / 1992 | - | 6 / 28 | - | 31 / 132 |
+| behaviour | 336 / 2235 | 22 / 102 | 284 / 1992 | - | 6 / 28 | 22 / 92 | 2 / 21 |
 | doc-text | 45 / 296 | - | 14 / 114 | - | 30 / 151 | - | 1 / 31 |
-| generator | 109 / 775 | 24 / 149 | 73 / 548 | - | 1 / 5 | - | 11 / 73 |
-| backlog | 16 / 121 | - | 14 / 117 | - | - | - | 2 / 4 |
-| retention | 10 / 142 | - | 7 / 86 | - | - | - | 3 / 56 |
+| generator | 109 / 775 | 24 / 149 | 73 / 548 | - | 1 / 5 | 6 / 31 | 5 / 42 |
+| backlog | 16 / 121 | 2 / 4 | 14 / 117 | - | - | - | - |
+| retention | 10 / 142 | 1 / 2 | 7 / 86 | - | - | - | 2 / 54 |
 | live-repo | 9 / 62 | - | 9 / 62 | - | - | - | - |
-| **total** | 525 / 3631 | 39 / 232 | 401 / 2919 | - | 37 / 184 | - | 48 / 296 |
+| **total** | 525 / 3631 | 49 / 257 | 401 / 2919 | - | 37 / 184 | 28 / 123 | 10 / 148 |
 
 ## Needs a verdict
 
-- `workflow_acceptance_matrix_test.py`: `PlanLifecycleProduct`, `ImplementationLifecycleProduct`, `FunctionalLifecycleProduct`, `ReviewStageWriteDurabilityProcess`, `CheckpointAnchorsEarlyProduct`, `BacklogUndeclared`
+- `workflow_acceptance_matrix_test.py`: `ReviewStageWriteDurabilityProcess`
 - `workflow_fingerprint_generalization_test.py`: `TestPrepareAiReviewShCopyContainment`
-- `workflow_fingerprint_test.py`: `TestCommitSourceClassification`, `TestFileModeParity`, `TestExcludedFieldWriteDoesNotAffectIdentity`, `TestRegistryAndMappingAreProtected`, `TestLedgerDocIsExcludedFromPlanStageIdentity`, `TestMutableDefaultArgumentSafety`
 - `workflow_gate_policy_test.py`: `TestCommitFloorCommand`
-- `workflow_integration_test.py`: `TestDualModeBranchConformance`, `TestRevertingTheAuthoringInstructionsFailsConformance`, `TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract`, `TestGoverningVersionSweepEarlyCommandConformance`, `TestDeclarationCoverageEarlyCommandConformance`, `TestFunctionalFixCommitOrderConformance`, `TestAssertLocalGenerationMatchesCallSiteConformance`, `TestGoldenV1BehaviorAgainstPreV21BaseCommit`, `TestReviewPlanRefusalGoldenHash`, `TestReviewPlanStep8OwnershipGuardIsPresent`, `TestApplyImplementationReviewStep0SkipIsPhaseConditional`, `TestBundleProtectedPathCorrectionLint`, `TestReviewPlanWriteSetConsistencyLint`, `TestWorkItemTargetingContract`, `TestLifecycleDiagramMatchesTheModelItCarries`, `TestLifecycleDiagramLayout`, `TestApproveReviewLifecycleEntryTable`, `TestReviewProtocolBaselineClauses`, `TestBundleRevisionSectionsContract`
-- `workflow_protocol_test.py`: `TestCatalogueStructure`, `TestCommandAgreement`
-- `workflow_state_completion_obligations_test.py`: `TestNeverPersistedPhaseVocabulary`, `BacklogDeclarationConflict`, `RetentionReport`, `RetentionArchive`, `RetentionCrossDeviceWording`
-- `workflow_state_test.py`: `TestGlobalLockOrderItem372h`, `TestPublishAtomically`, `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites`, `DeclarationSymmetryHelperTest`, `FindingTaxonomyCircuitBreakerTest`, `ReviewProtocolManualExternalCircuitBreakerScopeTest`, `TestManualVerdictIngestRecordsOptionalFindings`, `TestCommitPendingApplyingReviewFeedbackEntry`
+- `workflow_integration_test.py`: `TestGoverningVersionSweepEarlyCommandConformance`, `TestDeclarationCoverageEarlyCommandConformance`
+- `workflow_protocol_test.py`: `TestCommandAgreement`
+- `workflow_state_completion_obligations_test.py`: `RetentionReport`, `RetentionArchive`
+- `workflow_state_test.py`: `TestManualVerdictIngestRecordsOptionalFindings`, `TestCommitPendingApplyingReviewFeedbackEntry`
 
 ## Classes
 
@@ -152,11 +151,11 @@ one):
 | class | tests | category | verdict | evidence |
 |---|---|---|---|---|
 | `PlanLifecycleProcess` | 5 | generator | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `discover_plan_approval_commit`, `implementing_entry_reachable`, `plan_review_publication_status`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `prepare` |
-| `PlanLifecycleProduct` | 2 | behaviour | needs-verdict | references no function of a ported module |
+| `PlanLifecycleProduct` | 2 | behaviour | exempt-candidate | manual: the Python test harness: its own two methods only skip inherited rows; the rows it reruns for a product item are not counted (computed: needs-verdict, references no function of a ported module) |
 | `ImplementationLifecycleProcess` | 14 | generator | function-covered | case: `assert_local_generation_matches`, `resolve_bundle_dir`, `discover_current_bundle_generation_record_commit`, `discover_technical_approval_commit`, `enter_applying_review_feedback`, `implementation_provenance_interval_reachable`, `implementing_entry_reachable`, `milestone_complete_gate_reachable`, `resolve_bundle_generation_outcome`, `resolve_checkpoint_ownership`, `resolve_own_registry_completion_status`, `select_next_checkpoint`, `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval`, `verify_implementation_provenance_recovery`; ported, no own case: `approval_is_current`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle`, `prepare`, `reach_first_bundle` and more [tier: ported, no own case] |
-| `ImplementationLifecycleProduct` | 9 | behaviour | needs-verdict | references no function of a ported module |
+| `ImplementationLifecycleProduct` | 9 | behaviour | exempt-candidate | manual: the Python test harness: its own nine methods only skip inherited rows; the rows it reruns for a product item are not counted (computed: needs-verdict, references no function of a ported module) |
 | `FunctionalLifecycleProcess` | 9 | generator | function-covered | case: `assert_functional_review_not_already_consumed`, `mark_functional_review_consumed`, `resolve_rejected_marker_path`, `complete_work_item`, `create_remediation_child_work_item`, `discover_current_functional_checklist_evidence`, `enter_self_reviewing_implementation`, `incomplete_children`, `milestone_complete_gate_reachable`, `resolve_own_registry_completion_status`, `select_next_checkpoint`, `validate_bundle_generation_record_commit`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle`, `prepare`, `reach_technical_approved` |
-| `FunctionalLifecycleProduct` | 7 | behaviour | needs-verdict | references no function of a ported module |
+| `FunctionalLifecycleProduct` | 7 | behaviour | exempt-candidate | manual: the Python test harness: its own seven methods only skip inherited rows; the rows it reruns for a product item are not counted (computed: needs-verdict, references no function of a ported module) |
 | `RecoveryAndConcurrency` | 5 | generator | function-covered | case: `assert_local_generation_matches`, `implementation_provenance_interval_reachable`, `implementing_entry_reachable`, `record_bundle_generation`, `resolve_bundle_generation_outcome`, `select_next_checkpoint`, `verify_implementation_provenance_interval`; ported, no own case: `approval_is_current`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `prepare`, `reach_first_bundle`, `reach_plan_approved` and more [tier: ported, no own case] |
 | `LegacyAdoption` | 1 | behaviour | function-covered | case: `artifacts_path_for_work_item`, `load_implementation_stage_classification`, `any_protected_path_changed_since`, `import_legacy_work_item`, `promote_legacy_work_item` |
 | `ProvenanceChainIntegrity` | 4 | generator | function-covered | case: `_generation_record_interval_first_parent_members`, `discover_bundle_generation_record_commits`, `implementation_provenance_interval_reachable`, `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval`; ported, no own case: `_assert_generation_record_terminal_chain_continuity`; runs `prepare-ai-review.sh` through helpers `prepare`, `reach_first_bundle` [tier: ported, no own case] |
@@ -199,11 +198,11 @@ one):
 | `FunctionalFixCommitOrderProcess` | 11 | generator | function-covered | case: `assert_local_generation_matches`, `mark_functional_review_consumed`, `run`, `apply_implementation_provenance_recovery`, `create_remediation_child_work_item`, `implementation_provenance_interval_reachable`, `mark_technical_approval_stale`, `record_bundle_generation`, `record_local_implementation_review`, `record_manual_implementation_review`, `resolve_bundle_generation_outcome`, `validate_bundle_generation_record_commit`, `validate_implementation_provenance_recovery_confirmation`, `verify_implementation_provenance_recovery`; ported, no own case: `stage_scoped_state`; runs `prepare-ai-review.sh` through helpers `bounded_round`, `generate_impl_bundle`, `generate_plan_bundle`, `prepare` and more [tier: ported, no own case] |
 | `RetiredDefaultVersionProcess` | 14 | generator | function-covered | case: `artifacts_path_for_work_item`, `mark_functional_review_consumed`, `run`, `assert_default_admits_new_work_item`, `begin_pr_review`, `create_remediation_child_work_item`, `incomplete_children`, `mark_pr_key_applied`, `promote_legacy_work_item`, `query_and_store_pr_fact`, `record_local_implementation_review`, `record_manual_implementation_review`, `route_work_item`, `validate_bundle_generation_record_commit`; runs `prepare-ai-review.sh` through helpers `functional_round`, `generate_impl_bundle`, `generate_plan_bundle`, `pr_round` and more |
 | `CheckpointAnchorsEarlyProcess` | 17 | generator | function-covered | case: `assert_plan_checkpoint_anchors`, `generate_registry`, `select_next_checkpoint`, `validate_local_plan_review_preconditions_bound`, `withdraw_plan_review`; runs `prepare-ai-review.sh` through helpers `amending_item`, `assert_generator_refuses`, `generate_impl_bundle`, `generate_plan_bundle` and more |
-| `CheckpointAnchorsEarlyProduct` | 2 | behaviour | needs-verdict | references no function of a ported module |
+| `CheckpointAnchorsEarlyProduct` | 2 | behaviour | exempt-candidate | manual: the Python test harness: its own two methods only skip the stand-in script pins; the rows it reruns for a product item are not counted (computed: needs-verdict, references no function of a ported module) |
 | `BacklogLifecycle` | 14 | backlog | function-covered | case: `assert_human_acceptance_pr_approved`, `complete_work_item`, `generate_artifacts_declarations`, `record_functional_evidence`, `satisfy_acceptance_gate`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_acceptance`, `reach_plan_approved`, `reach_technical_approved` |
 | `BacklogLifecycleDeclaredGenerator` | 6 | backlog | function-covered | case: `milestone_complete_gate_reachable`; runs `prepare-ai-review.sh` through helpers `reach_acceptance` [tier: one function] |
 | `BacklogProtectedDeclaredPath` | 3 | backlog | function-covered | case: `generate_artifacts_declarations` [tier: one function] |
-| `BacklogUndeclared` | 1 | backlog | needs-verdict | references no function of a ported module; runs `prepare-ai-review.sh` through helpers `reach_technical_approved` |
+| `BacklogUndeclared` | 1 | backlog | mirrored | manual: cases bk2-cli-next-undeclared, bk2-cli-preflight-accept-undeclared and bk2-cli-accept-undeclared for the three answers, and a2e-finish-pending for the completion commit with no backlog declared (computed: needs-verdict, references no function of a ported module; runs `prepare-ai-review.sh` through helpers `reach_technical_approved`) |
 
 ### `workflow_fingerprint_demo_test.py`
 
@@ -244,17 +243,17 @@ one):
 | `TestExclusionListStructure` | 5 | behaviour | function-covered | case: `_validate_exclusion_prefixes`, `classify_path` |
 | `TestDeterministicBase` | 4 | behaviour | function-covered | case: `resolve_base` [tier: one function] |
 | `TestWorktreeCommitParity` | 4 | behaviour | function-covered | case: `_hash_object`, `compute_review_content_manifest_plan_stage_commit`, `compute_review_content_manifest_plan_stage_worktree` |
-| `TestCommitSourceClassification` | 2 | behaviour | needs-verdict | references no function of a ported module |
-| `TestFileModeParity` | 3 | behaviour | needs-verdict | references no function of a ported module |
+| `TestCommitSourceClassification` | 2 | behaviour | mirrored | manual: cases fg-cid-unclassified (commit source), fg-wcid-unclassified-before-absent and fg-wcid-untracked-unclassified-named-other (worktree source): an unclassified path raises (computed: needs-verdict, references no function of a ported module) |
+| `TestFileModeParity` | 3 | behaviour | mirrored | manual: cases fg-wcid-exec-protected-filemode-false (100644), fg-wimc-exec-file and fg-manifest-tree-exec (100755), and a_regular_file_asks_git_for_the_file_mode_then_hashes_the_path (tests/fingerprint_worktree_calls.rs); no case compares ids under both settings without a chmod (computed: needs-verdict, references no function of a ported module) |
 | `TestSymlinkAndUnsupportedEntries` | 4 | behaviour | function-covered | case: `compute_bundle_id` [tier: one function] |
-| `TestExcludedFieldWriteDoesNotAffectIdentity` | 1 | behaviour | needs-verdict | references no function of a ported module |
-| `TestRegistryAndMappingAreProtected` | 2 | behaviour | needs-verdict | references no function of a ported module |
-| `TestLedgerDocIsExcludedFromPlanStageIdentity` | 2 | behaviour | needs-verdict | references no function of a ported module |
+| `TestExcludedFieldWriteDoesNotAffectIdentity` | 1 | behaviour | mirrored | manual: cases fg-cid-ok, fg-fwi-state-changes-after-commit and fg-wfwi-ambient-excluded give the same digest across a state file rewrite and an excluded file; none leaves the state file rewritten but unstaged (computed: needs-verdict, references no function of a ported module) |
+| `TestRegistryAndMappingAreProtected` | 2 | behaviour | mirrored | manual: constants_equal_the_live_module (tests/fingerprint_tables.rs) pins the plan-stage protected list, and case fg-fwi-protected-change shows a protected edit changing the digest; no case edits the registry or mapping file itself (computed: needs-verdict, references no function of a ported module) |
+| `TestLedgerDocIsExcludedFromPlanStageIdentity` | 2 | behaviour | mirrored | manual: constants_equal_the_live_module (tests/fingerprint_tables.rs) pins the excluded prefix; cases fp-classify-excluded-prefix and fg-fwi-doc-excluded-change keep the digest (computed: needs-verdict, references no function of a ported module) |
 | `TestIdentityScalars` | 4 | behaviour | function-covered | case: `compute_review_content_id_plan_stage` [tier: one function] |
 | `TestWF8bSyntheticWorkItemIdCanonicalization` | 2 | behaviour | function-covered | case: `validate_work_item_id` [tier: one function] |
 | `TestNonStringIdentityValuesFailClosed` | 3 | generator | function-covered | case: `validate_work_item_id`, `validate_work_item_type` |
 | `TestProtectedAndExclusionSetsInProjection` | 4 | behaviour | function-covered | case: `compute_review_content_manifest_plan_stage_commit`, `compute_review_content_manifest_plan_stage_worktree` |
-| `TestMutableDefaultArgumentSafety` | 1 | behaviour | needs-verdict | references no function of a ported module |
+| `TestMutableDefaultArgumentSafety` | 1 | behaviour | exempt-candidate | manual: Python object types: module constants used as defaults are immutable; the Rust constants are const and cannot be mutated (computed: needs-verdict, references no function of a ported module) |
 | `TestModeDetectionIsStatBased` | 2 | behaviour | function-covered | case: `_owner_executable`, `compute_bundle_id` |
 | `TestVerificationIsReadOnly` | 2 | behaviour | function-covered | case: `compute_bundle_id` [tier: one function] |
 | `TestBundleId` | 20 | behaviour | function-covered | case: `compute_bundle_id`, `render_manifest_md` |
@@ -353,14 +352,14 @@ one):
 | `TestTemplateDefaultCreatesTwoPointTwoItem` | 1 | behaviour | function-covered | case: `default_config`, `route_work_item`, `validate_config` |
 | `TestSelectNextCheckpointDeterminismAlongFullWalk` | 1 | behaviour | function-covered | case: `select_next_checkpoint` [tier: one function] |
 | `TestBootstrapCommandStaticConformance` | 7 | doc-text | exempt | manual: command and document text: bootstrap-workflow-v2.md fixes its work item, stops after one checkpoint and never reads the milestone or roadmap page (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `ACTIVE_MILESTONE.md`, `ROADMAP.md`, `bootstrap-workflow-v2.md`; calls no ported function) |
-| `TestDualModeBranchConformance` | 4 | generator | needs-verdict | references no function of a ported module |
+| `TestDualModeBranchConformance` | 4 | generator | exempt-candidate | manual: command text for both governing versions, and that prepare-ai-review.sh never names governing_workflow_version (computed: needs-verdict, references no function of a ported module) |
 | `TestReviewImplementationCommandStaticConformance` | 12 | doc-text | exempt | manual: command text and one constant: review-implementation.md; the value of LOCAL_MODEL_IMPLEMENTATION_REVIEW it pins is the one in the Rust constants (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `PLAN.md`, `REVIEW_FEEDBACK.md`, `review-implementation.md`; calls no ported function) |
 | `TestReviewFunctionalCommandStaticConformance` | 7 | doc-text | exempt | manual: command and document text: review-functional.md is report-only, names its required phase and stays independent of model and project (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `ACTIVE_MILESTONE.md`, `FUNCTIONAL_REVIEW.md`, `review-functional.md`; calls no ported function) |
 | `TestVersion21OnlyCommandsRefuseCleanlyForV1` | 3 | doc-text | exempt | manual: command and document text: review-plan.md and record-manual-plan-review.md state the refusal for version 1 items (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `record-manual-plan-review.md`, `review-plan.md`; calls no ported function) |
 | `TestPlanApprovalGuardCarriesNoWorkItemLiteral` | 1 | behaviour | function-covered | case: `acquire_plan_approval_guard`, `release_plan_approval_guard`; ported, no own case: `read_plan_approval_guard` [tier: ported, no own case] |
 | `TestGenerationCommandsNameTheCompleteAuthorInputSet` | 21 | doc-text | exempt | manual: command and document text: each command that runs the bundle generator names every input its author must write, and every command that mentions the generator is classified (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `IMPLEMENTATION_SUMMARY.md`, `PLAN.md`, `REVIEW_PROTOCOL.md` (+13 more); calls no ported function) |
-| `TestRevertingTheAuthoringInstructionsFailsConformance` | 5 | generator | needs-verdict | references no function of a ported module |
-| `TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract` | 9 | generator | needs-verdict | references no function of a ported module |
+| `TestRevertingTheAuthoringInstructionsFailsConformance` | 5 | generator | exempt-candidate | manual: the test file's own checker over command text and mutated copies of it (computed: needs-verdict, references no function of a ported module) |
+| `TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract` | 9 | generator | exempt-candidate | manual: the Python test harness: its command-text checker on synthetic command text (computed: needs-verdict, references no function of a ported module) |
 | `TestMatrixHelpersDoNotOutrunTheirCommands` | 4 | doc-text | exempt | manual: the Python test sources: compares the helpers of the Python acceptance matrix with the command texts (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `REVIEW_PROTOCOL.md`, `apply-plan-review.md`, `approve-review.md`; calls no ported function) |
 | `TestFindingDispositionsCommandConformance` | 2 | doc-text | exempt | manual: command and document text: accept-milestone.md and satisfy-gate.md name the finding-dispositions check and step 5a (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `accept-milestone.md`, `satisfy-gate.md`; calls no ported function) |
 | `TestGoldenCommandFileHashes` | 1 | doc-text | exempt | manual: command and document text: the command files in the test's list match their recorded SHA-256 (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files; calls no ported function) |
@@ -369,7 +368,7 @@ one):
 | `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | needs-verdict | references no function of a ported module |
 | `TestDeclarationCoverageEarlyCommandConformance` | 8 | generator | needs-verdict | references no function of a ported module |
 | `TestRetiredDefaultCommandConformance` | 3 | doc-text | exempt | manual: command and document text: milestone-plan.md, apply-functional-review.md and apply-pr-review.md refuse a retired default version before they write (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `apply-functional-review.md`, `apply-pr-review.md`, `milestone-plan.md`; calls no ported function) |
-| `TestFunctionalFixCommitOrderConformance` | 4 | generator | needs-verdict | references no function of a ported module |
+| `TestFunctionalFixCommitOrderConformance` | 4 | generator | exempt-candidate | manual: command text: the order of the commits apply-functional-review.md states (computed: needs-verdict, references no function of a ported module) |
 | `TestReviewStageWriteCommitRuleConformance` | 3 | doc-text | exempt | manual: command and document text: the review commands say which review-stage writes are committed and which stay uncommitted (computed: exempt-candidate, command or document text (the name contains `Conformance`): reads the command files, `apply-implementation-review.md`, `apply-plan-review.md`, `record-manual-implementation-review.md` (+3 more); calls no ported function) |
 | `TestReconciliationOutcomeReportingConformance` | 1 | doc-text | exempt | manual: command and document text: approve-review.md tells the agent to report the reconciliation outcome (computed: exempt-candidate, command or document text (the name contains `Conformance`): reads the command files, `approve-review.md`; calls no ported function) |
 | `TestPlanApprovalCommitTrailerFinalParagraphConformance` | 12 | doc-text | exempt | manual: command and document text: the committing commands state that trailers form the final paragraph alone (computed: exempt-candidate, command or document text (the name contains `Conformance`): reads the command files, `accept-milestone.md`, `apply-functional-review.md`, `apply-implementation-review.md` (+5 more); calls no ported function) |
@@ -378,15 +377,15 @@ one):
 | `TestTrailerParagraphWordingConformance` | 3 | doc-text | exempt | manual: command and document text: exactly the expected commands state the trailer-paragraph rule, in its current wording (computed: exempt-candidate, command or document text (the name contains `Wording`): reads `accept-milestone.md`, `adopt-gate-policy.md`, `apply-functional-review.md`, `apply-implementation-review.md` (+10 more); calls no ported function) |
 | `TestAcceptMilestoneCompletionCommitTrailerShape` | 2 | behaviour | function-covered | case: `_commit_trailers` [tier: one function] |
 | `TestBaselinePortabilityCommandsCommitTrailerShape` | 11 | doc-text | function-covered | case: `_bundle_generation_record_role`, `_commit_trailers` |
-| `TestAssertLocalGenerationMatchesCallSiteConformance` | 2 | generator | needs-verdict | references no function of a ported module |
+| `TestAssertLocalGenerationMatchesCallSiteConformance` | 2 | generator | exempt-candidate | manual: a static census of where command files and Python sources call assert_local_generation_matches (computed: needs-verdict, references no function of a ported module) |
 | `TestGenerationDiagnosticMetadataCallerWordingConformance` | 4 | doc-text | exempt | manual: the Python sources and document text: two tests read docstrings of workflow_fingerprint.py, two read REVIEW_PROTOCOL.md (computed: exempt-candidate, command or document text (the name contains `Wording`): reads `REVIEW_PROTOCOL.md`; calls no ported function) |
 | `TestDemoTestNoLiveAnchorStaticConformance` | 3 | doc-text | exempt | manual: the Python test sources: a static lint that no call site in the two *_demo_test.py files passes a live HEAD to five functions (inspect.signature); it runs none of them (computed: function-covered, case: `compute_review_content_id_implementation_stage_at_commit`, `compute_review_content_id_plan_stage_at_commit`, `compute_review_content_id_plan_stage_at_commit_for_work_item`, `implementing_entry_reachable`; ported, no own case: `approval_is_current`) |
-| `TestGoldenV1BehaviorAgainstPreV21BaseCommit` | 7 | generator | needs-verdict | references no function of a ported module |
-| `TestReviewPlanRefusalGoldenHash` | 1 | behaviour | needs-verdict | references no function of a ported module |
-| `TestReviewPlanStep8OwnershipGuardIsPresent` | 1 | behaviour | needs-verdict | references no function of a ported module |
-| `TestApplyImplementationReviewStep0SkipIsPhaseConditional` | 1 | behaviour | needs-verdict | references no function of a ported module |
-| `TestBundleProtectedPathCorrectionLint` | 4 | behaviour | needs-verdict | references no function of a ported module |
-| `TestReviewPlanWriteSetConsistencyLint` | 3 | behaviour | needs-verdict | references no function of a ported module |
+| `TestGoldenV1BehaviorAgainstPreV21BaseCommit` | 7 | generator | exempt-candidate | manual: command text: milestone-plan.md and apply-plan-review.md step text against hashes of the pre-2.1 files and the added sentences (computed: needs-verdict, references no function of a ported module) |
+| `TestReviewPlanRefusalGoldenHash` | 1 | behaviour | exempt-candidate | manual: command text: a hash of the governing-version guard in review-plan.md (computed: needs-verdict, references no function of a ported module) |
+| `TestReviewPlanStep8OwnershipGuardIsPresent` | 1 | behaviour | exempt-candidate | manual: command text: review-plan.md step 8 names the ownership guard before the first write (computed: needs-verdict, references no function of a ported module) |
+| `TestApplyImplementationReviewStep0SkipIsPhaseConditional` | 1 | behaviour | exempt-candidate | manual: command text: one sentence of apply-implementation-review.md step 0 (computed: needs-verdict, references no function of a ported module) |
+| `TestBundleProtectedPathCorrectionLint` | 4 | behaviour | exempt-candidate | manual: the Python test harness: a lint helper defined in the test file, on synthetic strings (computed: needs-verdict, references no function of a ported module) |
+| `TestReviewPlanWriteSetConsistencyLint` | 3 | behaviour | exempt-candidate | manual: document text: two items and the transition table of WORKFLOW_V2_PLAN.md agree (computed: needs-verdict, references no function of a ported module) |
 | `TestRequirementsMappingTableConformance` | 3 | doc-text | exempt | manual: command and document text: each row of the requirements table in WORKFLOW_V2_PLAN.md equals its description in the mapping JSON (computed: exempt-candidate, command or document text (the name contains `Conformance`): reads `WORKFLOW_V2_PLAN.md`; calls no ported function) |
 | `TestTwoStagePlanReviewIntegration` | 3 | behaviour | function-covered | case: `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_for_work_item`, `bind_plan_review_bundle`, `default_work_item`, `plan_approval_gate_reachable`, `publish_plan_revision`, `record_local_plan_review`, `record_manual_plan_review`, `transition_to_awaiting_local_plan_review` |
 | `TestPlanStageApprovalCommitMembership` | 12 | generator | function-covered | case: `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_at_commit_for_work_item`, `resolve_plan_stage_approval_commit_paths`, `assert_committed_path_set_matches`, `build_approval_record`, `rollback_plan_approval_write`, `stage_plan_approval_commit_paths`, `verify_committed_blob_sha256`, `verify_post_approval_manifest_match`, `verify_staged_blob_sha256`; ported, no own case: `approval_is_current` [tier: ported, no own case] |
@@ -397,20 +396,20 @@ one):
 | `TestPlanApprovalMaterializeTargetScopedClassification` | 4 | behaviour | function-covered | case: `compute_review_content_id_plan_stage`, `resolve_plan_stage_approval_commit_paths`, `_serialize_state`, `apply_plan_approval`, `build_approval_record`, `classify_plan_approval_materialize_target`, `open_plan_approval_journal`, `plan_approval_state_matches_pre_transaction` |
 | `TestPlanApprovalPermanentSiteEndToEnd` | 7 | behaviour | function-covered | case: `compute_review_content_id_plan_stage`, `resolve_plan_stage_approval_commit_paths`, `_serialize_state`, `acquire_plan_approval_guard`, `apply_plan_approval`, `assert_committed_path_set_matches`, `build_approval_record`, `classify_plan_approval_materialize_target`, `classify_plan_approval_outcome`, `close_plan_approval_journal`, `materialize_plan_approval_state`, `pin_plan_approval_state_blob`, `plan_approval_guarded_mutation`, `plan_approval_state_matches_pre_transaction`, `read_plan_approval_journal`, `release_plan_approval_guard`, `rollback_plan_approval_transaction`, `stage_plan_approval_commit_paths`, `verify_committed_blob_sha256`, `verify_committed_plan_approval_state_blob`, `verify_post_approval_manifest_match`, `verify_staged_blob_sha256`, `verify_staged_plan_approval_state_blob`; ported, no own case: `plan_approval_step_class`, `read_plan_approval_guard`, `read_plan_approval_owner_progress` [tier: ported, no own case] |
 | `TestRetiredScopedRemediationLeavesNoLiveSurface` | 10 | behaviour | exempt | manual: command and document text, and helper names: /accept-scoped-remediation is named only as retired, and workflow_state keeps none of its retired helpers; the Rust source has no such name (computed: needs-verdict, references no function of a ported module) |
-| `TestWorkItemTargetingContract` | 10 | behaviour | needs-verdict | references no function of a ported module |
+| `TestWorkItemTargetingContract` | 10 | behaviour | exempt-candidate | manual: command text: argument hints and targeting sentences, with the list of phase writers read from the Python source (computed: needs-verdict, references no function of a ported module) |
 | `TestOperatorReferenceMatchesReality` | 16 | behaviour | function-covered | case: `_normalize_plan_review_stage_key`, `_require_v2_1_plan_review`, `record_manual_plan_review` |
 | `TestGatePolicyDocuments` | 8 | doc-text | function-covered | case: `sweep_applying_review_feedback_version_claims`, `sweep_governing_version_enumeration` |
-| `TestLifecycleDiagramMatchesTheModelItCarries` | 4 | behaviour | needs-verdict | references no function of a ported module |
-| `TestLifecycleDiagramLayout` | 5 | behaviour | needs-verdict | references no function of a ported module |
+| `TestLifecycleDiagramMatchesTheModelItCarries` | 4 | behaviour | exempt-candidate | manual: diagram text: the lifecycle SVG matches the drawio model embedded in it (computed: needs-verdict, references no function of a ported module) |
+| `TestLifecycleDiagramLayout` | 5 | behaviour | exempt-candidate | manual: diagram text: the layout of the lifecycle SVG (computed: needs-verdict, references no function of a ported module) |
 | `TestLifecycleDiagramMatchesTheCode` | 8 | behaviour | function-covered | case: `record_bundle_generation` [tier: one function] |
-| `TestApproveReviewLifecycleEntryTable` | 7 | behaviour | needs-verdict | references no function of a ported module |
+| `TestApproveReviewLifecycleEntryTable` | 7 | behaviour | exempt-candidate | manual: command text: the step order and entry table of approve-review.md (computed: needs-verdict, references no function of a ported module) |
 | `TestBacklogCommandConformance` | 13 | doc-text | exempt | manual: command and document text: the plan, accept and satisfy-gate commands describe the backlog steps in order and keep the earlier sentences (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `ACTIVE_MILESTONE.md`, `MILESTONE_WORKFLOW.md`, `ROADMAP.md` (+4 more); calls no ported function) |
 | `TestCommandFilesContractDocument` | 7 | doc-text | exempt | manual: command and document text: COMMAND_FILES.md documents every frontmatter key in use and every user-only command (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `COMMAND_FILES.md`, `MILESTONE_WORKFLOW.md`, `REVIEW_PROTOCOL.md` (+1 more); calls no ported function) |
 | `TestHarnessNeutralCommandBodies` | 6 | doc-text | exempt | manual: command and document text: no command file names a model or harness, and each user-only one keeps its confirmation step (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `COMMAND_FILES.md`, `accept-milestone.md`, `adopt-gate-policy.md` (+7 more); calls no ported function) |
 | `TestArchiveFinishedItemCommand` | 7 | retention | function-covered | ported, no own case: `_parse` [tier: ported, no own case, one function] |
 | `TestPruneArchivesCommand` | 6 | retention | function-covered | ported, no own case: `_parse` [tier: ported, no own case, one function] |
-| `TestReviewProtocolBaselineClauses` | 4 | behaviour | needs-verdict | references no function of a ported module |
-| `TestBundleRevisionSectionsContract` | 2 | behaviour | needs-verdict | references no function of a ported module |
+| `TestReviewProtocolBaselineClauses` | 4 | behaviour | exempt-candidate | manual: document text: four sentences of REVIEW_PROTOCOL.md; no code runs (computed: needs-verdict, references no function of a ported module) |
+| `TestBundleRevisionSectionsContract` | 2 | behaviour | exempt-candidate | manual: command and document text: the form of the revision section (computed: needs-verdict, references no function of a ported module) |
 | `TestBundleRevisionSectionsDocumentedForm` | 2 | doc-text | function-covered | case: `assert_stage_completeness`, `compute_bundle_id` |
 | `TestBundleIdentifiersDoNotMoveWithTheRecord` | 2 | behaviour | function-covered | case: `compute_bundle_id`, `compute_review_content_id_implementation_stage` |
 | `TestCommandWordingPins` | 2 | doc-text | exempt | manual: command and document text: the restore and same-content wording of the three apply commands (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `apply-functional-review.md`, `apply-implementation-review.md`, `apply-pr-review.md`; calls no ported function) |
@@ -426,7 +425,7 @@ one):
 | `TestStateIdentity` | 5 | behaviour | function-covered | case: `basis`, `state_identity` |
 | `TestVerify` | 15 | behaviour | function-covered | case: `default_config`; ported, no own case: `state_lock_path` [tier: ported, no own case] |
 | `TestResolveArtifact` | 8 | behaviour | function-covered | case: `resolve_bundle_dir`, `resolve_feedback_dir`, `resolve_plan_review_inputs_dir`; ported, no own case: `state_lock`, `state_lock_path` [tier: ported, no own case] |
-| `TestCatalogueStructure` | 8 | behaviour | needs-verdict | no parity case: `_fn` |
+| `TestCatalogueStructure` | 8 | behaviour | mirrored | manual: compiled_tables_equal_the_live_module and covers_accepts_exactly_the_pairs (tests/protocol_catalogue.rs), every_pair_answers_as_the_frozen_python_walk (tests/protocol_next_boundary.rs), every_condition_function_has_a_module (tests/protocol_next.rs) (computed: needs-verdict, no parity case: `_fn`) |
 | `TestActionsAndEdges` | 7 | behaviour | function-covered | case: `edge_is_legal`, `phase_legal_for_version`, `render_action`, `bundle_generation_target_phase` |
 | `TestNoItemRows` | 9 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md` |
 | `TestFixedRows` | 14 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` |
@@ -480,7 +479,7 @@ one):
 | class | tests | category | verdict | evidence |
 |---|---|---|---|---|
 | `TestStateLock` | 7 | behaviour | function-covered | ported, no own case: `state_lock`, `state_lock_path`, `state_transaction` [tier: ported, no own case] |
-| `TestNeverPersistedPhaseVocabulary` | 3 | behaviour | needs-verdict | references no function of a ported module |
+| `TestNeverPersistedPhaseVocabulary` | 3 | behaviour | exempt-candidate | manual: reads the syntax tree of workflow_state.py and the markers in MILESTONE_WORKFLOW.md; the one check of a value, that KNOWN_PHASES keeps the four phases, is a ported constant (computed: needs-verdict, references no function of a ported module) |
 | `TestDiscoverStateWriters` | 7 | behaviour | function-covered | case: `discover_state_writers` [tier: one function] |
 | `TestDiscoverReviewSubjectDeclarations` | 7 | behaviour | function-covered | case: `discover_review_subject_declarations` [tier: one function] |
 | `TestVerifyWfoStateSerialization` | 11 | generator | function-covered | case: `verify_wfo_state_serialization`; ported, no own case: `state_lock` [tier: ported, no own case] |
@@ -500,7 +499,7 @@ one):
 | `BacklogCli` | 11 | backlog | function-covered | ported, no own case: `parse_backlog` [tier: ported, no own case, one function] |
 | `BacklogGenerator` | 9 | backlog | function-covered | ported, no own case: `cmd_accept` [tier: ported, no own case, one function] |
 | `BacklogAcceptAtomicity` | 2 | backlog | function-covered | ported, no own case: `cmd_accept` [tier: ported, no own case, one function] |
-| `BacklogDeclarationConflict` | 3 | backlog | needs-verdict | references no function of a ported module |
+| `BacklogDeclarationConflict` | 3 | backlog | mirrored | manual: cases bk2-cli-conflict-protected, bk2-cli-conflict-protected-prefix, bk2-cli-conflict-recovery and bk2-cli-conflict-ok, and conflicts_name_the_protected_declared_paths (src/pure_state/backlog_decl.rs) for the implementation stage (computed: needs-verdict, references no function of a ported module) |
 | `BacklogDocument` | 11 | backlog | function-covered | case: `parse_and_validate` [tier: one function] |
 | `RetentionReport` | 19 | retention | needs-verdict | no parity case: `_readlink_at` |
 | `RetentionReportUnreadable` | 7 | retention | function-covered | case: `main`; ported, no own case: `render_text` [tier: ported, no own case] |
@@ -509,7 +508,7 @@ one):
 | `RetentionPrune` | 12 | retention | function-covered | ported, no own case: `_check_id`, `_has_leftover`, `_ttl_of` [tier: ported, no own case] |
 | `RetentionErrorPathsTwo` | 23 | retention | function-covered | case: `main` [tier: one function] |
 | `RetentionTestPins` | 6 | retention | function-covered | ported, no own case: `_archive_table`, `build_report` [tier: ported, no own case] |
-| `RetentionCrossDeviceWording` | 2 | retention | needs-verdict | references no function of a ported module |
+| `RetentionCrossDeviceWording` | 2 | retention | mirrored | manual: cases rt3-remove-cross-device-selection and rt3-remove-cross-device-rename record the exact next-step text; the selection case is the preview only (computed: needs-verdict, references no function of a ported module) |
 
 ### `workflow_state_demo_test.py`
 
@@ -614,8 +613,8 @@ one):
 | `TestCheckpointMutationGuard` | 6 | behaviour | function-covered | case: `acquire_guard`, `assert_claim_owner`, `claim_checkpoint`, `owner_mutation`, `read_guard`, `release_guard`, `take_over_claim`, `takeover_authorization_literal`, `takeover_evidence`; ported, no own case: `_publish_guard` [tier: ported, no own case] |
 | `TestTakeoverGuardIsNotTheOwnersToReclaim` | 4 | behaviour | function-covered | case: `acquire_guard`, `claim_checkpoint`, `guard_path`, `guard_release_authorization_literal`, `owner_mutation`, `read_guard`, `release_guard`, `take_over_claim`, `takeover_authorization_literal`, `takeover_evidence`; ported, no own case: `_publish_claim_replacing` [tier: ported, no own case] |
 | `TestGuardFailureSurfaceItem372` | 17 | behaviour | function-covered | case: `acquire_guard`, `claim_checkpoint`, `claim_path`, `claims_dir`, `clear_malformed_guard`, `guard_clearance_authorization_literal`, `guard_path`, `owner_mutation`, `read_guard`, `release_guard`, `resolve_checkpoint_ownership`, `resolve_claim`; ported, no own case: `_guard_observation_id`, `_publish_guard`, `_release_guard_path` [tier: ported, no own case] |
-| `TestGlobalLockOrderItem372h` | 2 | behaviour | needs-verdict | references no function of a ported module |
-| `TestPublishAtomically` | 2 | behaviour | needs-verdict | references no function of a ported module |
+| `TestGlobalLockOrderItem372h` | 2 | behaviour | exempt-candidate | manual: static analysis of the Python source of workflow_state.py: lock primitives and lock-order edges against the plan document, by two dry-run scripts (computed: needs-verdict, references no function of a ported module) |
+| `TestPublishAtomically` | 2 | behaviour | exempt-candidate | manual: the Python test harness: how its worker process publishes a ready file (computed: needs-verdict, references no function of a ported module) |
 | `TestSameWorktreeConcurrencyRealProcesses` | 1 | behaviour | function-covered | case: `claim_checkpoint`, `read_guard` |
 | `TestLiveGuardVisibility` | 8 | behaviour | function-covered | case: `acquire_guard`, `claim_checkpoint`, `guard_holder_is_running`, `guard_path`, `guard_release_authorization_literal`, `owner_mutation`, `read_guard`, `release_guard`; ported, no own case: `_guard_held_by_another_process`, `_publish_claim_exclusive`, `_publish_guard` [tier: ported, no own case] |
 | `TestReleaseCheckpointStart` | 18 | behaviour | function-covered | case: `acquire_guard`, `claim_checkpoint`, `claim_path`, `complete_checkpoint`, `discover_checkpoint_commits`, `guard_holder_is_running`, `guard_mutation_lock`, `guard_path`, `owner_mutation`, `read_guard`, `release_checkpoint`, `release_checkpoint_start`, `release_guard`, `resolve_claim`, `transition_checkpoint_in_progress`; ported, no own case: `held_primitives`, `state_transaction` [tier: ported, no own case] |
@@ -661,7 +660,7 @@ one):
 | `TestRecordBundleGenerationImplementationReviewTargetPhase` | 4 | behaviour | function-covered | case: `record_bundle_generation` [tier: one function] |
 | `TestValidateBundleGenerationRecordCommitVersionDependence` | 5 | behaviour | function-covered | case: `record_bundle_generation`, `validate_bundle_generation_record_commit` |
 | `TestImplementationProvenanceRecoveryWidenedForV2_2` | 3 | behaviour | function-covered | case: `apply_implementation_provenance_recovery` [tier: one function] |
-| `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites` | 1 | behaviour | needs-verdict | no parity case: `_run` |
+| `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites` | 1 | behaviour | mirrored | manual: case git5f-interval-reachable-ok for the reachable interval, and the ps-record-local- and ps-record-manual-implementation-review cases for the two ledger writes, which are pure and take no repository; no single case chains them (computed: needs-verdict, no parity case: `_run`) |
 | `TestPromoteLegacyWorkItemDestinationLiteral` | 1 | behaviour | function-covered | case: `artifacts_path_for_work_item`, `build_approval_record`, `promote_legacy_work_item` |
 | `ReviewMaterialLifecycleClassificationTest` | 11 | behaviour | function-covered | case: `check_narrative_content`, `document_level_unit`, `parse_markdown_units`, `render_marker`, `unit_state` |
 | `ReviewMaterialLifecycleMarkerPresenceTest` | 5 | behaviour | function-covered | case: `check_marker_presence_plan_sections`, `check_marker_presence_whole_document`, `render_marker` |
@@ -670,9 +669,9 @@ one):
 | `ReviewMaterialLifecycleRealCorpusTest` | 4 | behaviour | function-covered | case: `check_marker_presence_plan_sections`, `check_marker_presence_whole_document`, `check_narrative_content`, `find_named_top_level_units`, `parse_markdown_units`, `unit_state` |
 | `GoverningVersionEnumerationSweepTest` | 9 | behaviour | function-covered | case: `find_governing_version_occurrences`, `render_marker`, `sweep_governing_version_enumeration` |
 | `ApplyingReviewFeedbackVersionClaimSweepTest` | 11 | behaviour | function-covered | case: `find_applying_review_feedback_version_claims`, `sweep_applying_review_feedback_version_claims` |
-| `DeclarationSymmetryHelperTest` | 14 | behaviour | needs-verdict | references no function of a ported module |
-| `FindingTaxonomyCircuitBreakerTest` | 6 | behaviour | needs-verdict | references no function of a ported module |
-| `ReviewProtocolManualExternalCircuitBreakerScopeTest` | 2 | behaviour | needs-verdict | references no function of a ported module |
+| `DeclarationSymmetryHelperTest` | 14 | behaviour | exempt-candidate | manual: the Python test harness: find_declaration_symmetry_gaps, a helper defined in the test file, on synthetic declarations (computed: needs-verdict, references no function of a ported module) |
+| `FindingTaxonomyCircuitBreakerTest` | 6 | behaviour | exempt-candidate | manual: a circuit breaker rule implemented only in the test file, and two sentences of REVIEW_PROTOCOL.md (computed: needs-verdict, references no function of a ported module) |
+| `ReviewProtocolManualExternalCircuitBreakerScopeTest` | 2 | behaviour | exempt-candidate | manual: document text: the circuit breaker section of REVIEW_PROTOCOL.md makes no claim for manual external rounds (computed: needs-verdict, references no function of a ported module) |
 | `GeneratedDeclarationsWorkflowManagerImplementationStageWideningTest` | 3 | behaviour | function-covered | case: `classify_path_implementation_stage`, `generate_artifacts_declarations` |
 | `TestFeedbackLayoutStamp` | 6 | behaviour | function-covered | case: `create_remediation_child_work_item`, `default_config`, `route_work_item`, `validate_state` |
 | `TestPlanReviewBindingValidation` | 3 | behaviour | function-covered | case: `validate_state` [tier: one function] |
