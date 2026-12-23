@@ -266,7 +266,7 @@ reason = "cases rt3-remove-cross-device-selection and rt3-remove-cross-device-re
 
 ["workflow_state_test.py::TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites"]
 verdict = "mirrored"
-reason = "case git5f-interval-reachable-ok for the reachable interval, and the ps-record-local- and ps-record-manual-implementation-review cases for the two ledger writes, which are pure and take no repository; no single case chains them"
+reason = "case git5f-interval-reachable-ok for the reachable interval, and the ps5o-local- and ps-record-manual-implementation-review- cases for the two ledger writes, which are pure and take no repository; no single case chains them"
 
 ["workflow_acceptance_matrix_test.py::BacklogUndeclared"]
 verdict = "mirrored"
@@ -364,26 +364,22 @@ reason = "the Python test harness: find_declaration_symmetry_gaps, a helper defi
 verdict = "exempt-candidate"
 reason = "the Python test harness: how its worker process publishes a ready file"
 
-["workflow_state_test.py::TestGlobalLockOrderItem372h"]
-verdict = "exempt-candidate"
-reason = "static analysis of the Python source of workflow_state.py: lock primitives and lock-order edges against the plan document, by two dry-run scripts"
-
 ["workflow_state_completion_obligations_test.py::TestNeverPersistedPhaseVocabulary"]
 verdict = "exempt-candidate"
 reason = "reads the syntax tree of workflow_state.py and the markers in MILESTONE_WORKFLOW.md; the one check of a value, that KNOWN_PHASES keeps the four phases, is a ported constant"
 
 ["workflow_acceptance_matrix_test.py::PlanLifecycleProduct"]
 verdict = "exempt-candidate"
-reason = "the Python test harness: its own two methods only skip inherited rows; the rows it reruns for a product item are not counted"
+reason = "the Python test harness: its own two methods only skip inherited rows; the rows it reruns for a product item are inherited tests, outside the counts, and stand with PlanLifecycleProcess"
 
 ["workflow_acceptance_matrix_test.py::ImplementationLifecycleProduct"]
 verdict = "exempt-candidate"
-reason = "the Python test harness: its own nine methods only skip inherited rows; the rows it reruns for a product item are not counted"
+reason = "the Python test harness: its own nine methods only skip inherited rows; the rows it reruns for a product item are inherited tests, outside the counts, and stand with ImplementationLifecycleProcess"
 
 ["workflow_acceptance_matrix_test.py::FunctionalLifecycleProduct"]
 verdict = "exempt-candidate"
-reason = "the Python test harness: its own seven methods only skip inherited rows; the rows it reruns for a product item are not counted"
+reason = "the Python test harness: its own seven methods only skip inherited rows; the rows it reruns for a product item are inherited tests, outside the counts, and stand with FunctionalLifecycleProcess"
 
 ["workflow_acceptance_matrix_test.py::CheckpointAnchorsEarlyProduct"]
 verdict = "exempt-candidate"
-reason = "the Python test harness: its own two methods only skip the stand-in script pins; the rows it reruns for a product item are not counted"
+reason = "the Python test harness: its own two methods only skip the stand-in script pins; the rows it reruns for a product item are inherited tests, outside the counts, and stand with CheckpointAnchorsEarlyProcess"
