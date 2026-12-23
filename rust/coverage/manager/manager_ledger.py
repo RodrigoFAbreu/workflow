@@ -156,8 +156,6 @@ def load_verdicts(inventory, folder=VERDICTS, root=ROOT):
 # -------------------------------------------------------------------- document
 
 def render(inventory, verdicts):
-    # The Workflow's ledger (rust/coverage/ledger.py) reads this document too, and both projects have
-    # classes of the same name. This phrase tells it that a row is no evidence for its own class.
     default = {"verdict": NOT_PORTED, "reason": "not yet mirrored", "evidence": []}
     rows = [(module, name, own, inherited, verdicts.get(f"{module}::{name}", default))
             for module, classes in inventory.items() for name, (own, inherited) in classes.items()]
