@@ -50,7 +50,10 @@ SCRIPTS_DIR = "scripts"  # its name in the ledger text; the files are read from 
 # Where a test class counts as "named" (git-tracked files under these roots). One constant, so
 # that refactor B2's document split is a one-line change here.
 EVIDENCE_ROOTS = ("rust", "docs/rust-port")
-EVIDENCE_EXCLUDE_PREFIXES = (CASES_DIR + "/", "rust/coverage/", LEDGER_PATH)
+# The decision log names classes to decide about them (D-033 lists the exempt ones), never to say
+# that a slice mirrors them.
+DECISIONS_PATH = "docs/rust-port/DECISIONS.md"
+EVIDENCE_EXCLUDE_PREFIXES = (CASES_DIR + "/", "rust/coverage/", LEDGER_PATH, DECISIONS_PATH)
 EVIDENCE_SUFFIXES = (".rs", ".md", ".py", ".toml")
 MAX_EVIDENCE_BYTES = 5_000_000
 MAX_CITED = 4
@@ -976,8 +979,8 @@ def render(rows, inherited=None):
         "     computed one is kept in the evidence). A manual `function-covered` still passes the",
         "     function check of rule 5, or the generator fails;",
         "  2. `mirrored`: the class name appears in a git-tracked `.rs`, `.md`, `.py` or `.toml` file",
-        "     under " + ", ".join(f"`{p}/`" for p in EVIDENCE_ROOTS) + " (the cases and this ledger",
-        "     excluded) in a positive sentence: not inside a \"Not mirrored, and why:\" list, and not",
+        "     under " + ", ".join(f"`{p}/`" for p in EVIDENCE_ROOTS) + " (the cases, this ledger",
+        "     and the decision log excluded) in a positive sentence: not inside a \"Not mirrored, and why:\" list, and not",
         "     in a sentence (a source file's line) with one of these phrases, case ignored: "
         + ", ".join(f"\"{p}\"" for p in NEGATIVE_PHRASES) + ";",
         "  3. `exempt-candidate`: a class of `" + HARNESS_TEST_MODULE + "` (the Python test",

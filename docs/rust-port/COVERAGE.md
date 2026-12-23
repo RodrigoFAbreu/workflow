@@ -46,8 +46,8 @@ a computed verdict is not an owner decision.
      computed one is kept in the evidence). A manual `function-covered` still passes the
      function check of rule 5, or the generator fails;
   2. `mirrored`: the class name appears in a git-tracked `.rs`, `.md`, `.py` or `.toml` file
-     under `rust/`, `docs/rust-port/` (the cases and this ledger
-     excluded) in a positive sentence: not inside a "Not mirrored, and why:" list, and not
+     under `rust/`, `docs/rust-port/` (the cases, this ledger
+     and the decision log excluded) in a positive sentence: not inside a "Not mirrored, and why:" list, and not
      in a sentence (a source file's line) with one of these phrases, case ignored: "not mirrored", "not yet mirrored", "left for later", "waiting:", "waits for", "remain outside", "remains outside", "stays in python", "stay in python";
   3. `exempt-candidate`: a class of `workflow_test_harness_test.py` (the Python test
      harness's own tests, by module);
