@@ -2,12 +2,12 @@
 #
 # Q-O5 = A (owner, 2026-12-11): cutover criterion (c) is function-level coverage (D-004) plus the
 # class ledger, with exemptions that state their reason. These entries record evidence for it:
-# an `exempt-candidate` here becomes an exemption only once its class-specific reason is
-# confirmed, and a `needs-verdict` must reach zero.
+# `exempt` is an exemption the owner accepted (D-033), an `exempt-candidate` is still open until
+# its class-specific reason is confirmed and accepted, and a `needs-verdict` must reach zero.
 #
 # Key: "<module>::<class>". Each entry overrides the computed verdict and needs a one-line,
 # class-specific reason (no "|"): what the class checks, never a name rule. `verdict` is one of:
-# mirrored, function-covered, not-ported, exempt-candidate, needs-verdict. A manual
+# mirrored, function-covered, not-ported, exempt, exempt-candidate, needs-verdict. A manual
 # `function-covered` still passes the function check (every function the class references has a
 # parity case or is ported), or the generator fails. A key naming a class that no longer exists
 # fails the generator and the freshness test.
@@ -34,62 +34,198 @@ reason = "slice P9b's update family mirrors both configurations after the update
 verdict = "mirrored"
 reason = "partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (docs/protocol/p5a.md and p5f.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (docs/protocol/p5e.md, its Waiting list)"
 
-# -- This repository's own history (the two demo suites).
+# -- This repository's own history (the two demo suites): they run ported functions on real
+#    commits, so they are covered by function and not exempt (D-033).
 
 ["workflow_fingerprint_demo_test.py::TestAgainstRealRepository"]
-verdict = "exempt-candidate"
+verdict = "function-covered"
 reason = "this repository's own history: computes the plan- and implementation-stage review content ids of workflow-v2-1-core at its real base and completion commits"
 
 ["workflow_fingerprint_demo_test.py::TestImplementationStageAgainstRealRepository"]
-verdict = "exempt-candidate"
+verdict = "function-covered"
 reason = "this repository's own history: classifies the real changed-file diff of the WF0, WF1a and WF1b commits since workflow-v2-1-core's base commit"
 
 ["workflow_state_demo_test.py::TestAgainstRealRepository"]
-verdict = "exempt-candidate"
+verdict = "function-covered"
 reason = "this repository's own history: discovers workflow-v2-1-core's real trailers, checkpoints and approval commits, and validates the real config, registry and state files"
 
 ["workflow_state_demo_test.py::TestLegacyImportAgainstRealMilestone8"]
-verdict = "exempt-candidate"
+verdict = "function-covered"
 reason = "this repository's own history: Milestone 8's integrated history and its backfilled approved_review_content_id in WORKFLOW_STATE.json"
 
 ["workflow_state_demo_test.py::TestLegacyPromotionAgainstRealMilestone8"]
-verdict = "exempt-candidate"
+verdict = "function-covered"
 reason = "this repository's own history: promotes the real dormant milestone-8 entry of WORKFLOW_STATE.json as of the current commit"
 
 ["workflow_state_demo_test.py::TestCheckpointOriginationAgainstRealRepository"]
-verdict = "exempt-candidate"
+verdict = "function-covered"
 reason = "this repository's own history: the real v2-1-dry-run S-CP3 origination defect (commits 8f8d878 and 25246a5) and the claims around it"
 
 ["workflow_state_demo_test.py::TestReconciliationTableLedgerStatusAgreement"]
-verdict = "exempt-candidate"
+verdict = "function-covered"
 reason = "this repository's own history: the committed workflow-v2-1-core ledger-status JSON against the live plan's reconciliation table, and its evidence ids under the pinned runner"
 
 ["workflow_state_demo_test.py::TestCheckpointReachabilityConformanceLive"]
-verdict = "exempt-candidate"
+verdict = "function-covered"
 reason = "this repository's own history: checkpoint reachability conformance of workflow-v2-1-core at the live HEAD"
 
 ["workflow_state_demo_test.py::TestReviewSubjectDeclarationsLive"]
-verdict = "exempt-candidate"
+verdict = "function-covered"
 reason = "this repository's own history: the review-subject declarations of the fourteen real command files at the live HEAD"
 
-# -- Checks of the Python sources or of command and document text.
+# -- Exempt (D-033): command and document text. Something must still check it at cutover.
 
-["workflow_integration_test.py::TestDemoTestNoLiveAnchorStaticConformance"]
-verdict = "exempt-candidate"
-reason = "the Python test sources: a static lint that no call site in the two *_demo_test.py files passes a live HEAD to five functions (inspect.signature); it runs none of them"
+["workflow_gate_policy_test.py::TestCommandSentences"]
+verdict = "exempt"
+reason = "command and document text: which commands use scoped staging of the state file, and which keep whole-file staging with the content check"
 
-["workflow_integration_test.py::TestRetiredScopedRemediationLeavesNoLiveSurface"]
-verdict = "exempt-candidate"
-reason = "command and document text: the command files, CLAUDE.md and three docs/ai-workflow pages name the retired /accept-scoped-remediation only as retired, and workflow_state keeps none of its retired helpers"
+["workflow_gate_policy_test.py::TestAcceptanceCommandText"]
+verdict = "exempt"
+reason = "command and document text: satisfy-gate.md, accept-milestone.md and apply-functional-review.md describe the acceptance stage, its order and its refusals"
+
+["workflow_integration_test.py::TestBootstrapCommandStaticConformance"]
+verdict = "exempt"
+reason = "command and document text: bootstrap-workflow-v2.md fixes its work item, stops after one checkpoint and never reads the milestone or roadmap page"
+
+["workflow_integration_test.py::TestReviewFunctionalCommandStaticConformance"]
+verdict = "exempt"
+reason = "command and document text: review-functional.md is report-only, names its required phase and stays independent of model and project"
+
+["workflow_integration_test.py::TestVersion21OnlyCommandsRefuseCleanlyForV1"]
+verdict = "exempt"
+reason = "command and document text: review-plan.md and record-manual-plan-review.md state the refusal for version 1 items"
+
+["workflow_integration_test.py::TestGenerationCommandsNameTheCompleteAuthorInputSet"]
+verdict = "exempt"
+reason = "command and document text: each command that runs the bundle generator names every input its author must write, and every command that mentions the generator is classified"
+
+["workflow_integration_test.py::TestFindingDispositionsCommandConformance"]
+verdict = "exempt"
+reason = "command and document text: accept-milestone.md and satisfy-gate.md name the finding-dispositions check and step 5a"
+
+["workflow_integration_test.py::TestGoldenCommandFileHashes"]
+verdict = "exempt"
+reason = "command and document text: the command files in the test's list match their recorded SHA-256"
+
+["workflow_integration_test.py::TestUserOnlyCommandLineWidth"]
+verdict = "exempt"
+reason = "command and document text: no prose line of the nine user-only command files is longer than 90 columns"
+
+["workflow_integration_test.py::TestCheckpointAnchorsEarlyCommandConformance"]
+verdict = "exempt"
+reason = "command and document text: the plan commands check the checkpoint anchors before they publish and bind, and name each refusal"
+
+["workflow_integration_test.py::TestRetiredDefaultCommandConformance"]
+verdict = "exempt"
+reason = "command and document text: milestone-plan.md, apply-functional-review.md and apply-pr-review.md refuse a retired default version before they write"
+
+["workflow_integration_test.py::TestReviewStageWriteCommitRuleConformance"]
+verdict = "exempt"
+reason = "command and document text: the review commands say which review-stage writes are committed and which stay uncommitted"
+
+["workflow_integration_test.py::TestReconciliationOutcomeReportingConformance"]
+verdict = "exempt"
+reason = "command and document text: approve-review.md tells the agent to report the reconciliation outcome"
+
+["workflow_integration_test.py::TestPlanApprovalCommitTrailerFinalParagraphConformance"]
+verdict = "exempt"
+reason = "command and document text: the committing commands state that trailers form the final paragraph alone"
+
+["workflow_integration_test.py::TestReleaseCheckpointStartCommandFile"]
+verdict = "exempt"
+reason = "command and document text: release-checkpoint-start.md is user-only, gives its warnings before the sentence and is listed in both reference pages"
 
 ["workflow_integration_test.py::TestUserOnlyCommandListings"]
-verdict = "exempt-candidate"
-reason = "command and document text: counts the .claude/commands/*.md files flagged disable-model-invocation and checks that COMMAND_FILES.md states the count and WORKFLOW_V2_1_OPERATOR_REFERENCE.md names each one; runs no Workflow function"
+verdict = "exempt"
+reason = "command and document text: COMMAND_FILES.md states the number of user-only commands and the operator reference names each one"
+
+["workflow_integration_test.py::TestTrailerParagraphWordingConformance"]
+verdict = "exempt"
+reason = "command and document text: exactly the expected commands state the trailer-paragraph rule, in its current wording"
 
 ["workflow_integration_test.py::TestRequirementsMappingTableConformance"]
-verdict = "exempt-candidate"
-reason = "document text: every WFR row of WORKFLOW_V2_PLAN.md's requirements table equals its description in docs/ai-workflow/requirements/workflow-v2-1-core-mapping.json under the test's own normalization; runs no Workflow function"
+verdict = "exempt"
+reason = "command and document text: each row of the requirements table in WORKFLOW_V2_PLAN.md equals its description in the mapping JSON"
+
+["workflow_integration_test.py::TestBacklogCommandConformance"]
+verdict = "exempt"
+reason = "command and document text: the plan, accept and satisfy-gate commands describe the backlog steps in order and keep the earlier sentences"
+
+["workflow_integration_test.py::TestCommandFilesContractDocument"]
+verdict = "exempt"
+reason = "command and document text: COMMAND_FILES.md documents every frontmatter key in use and every user-only command"
+
+["workflow_integration_test.py::TestHarnessNeutralCommandBodies"]
+verdict = "exempt"
+reason = "command and document text: no command file names a model or harness, and each user-only one keeps its confirmation step"
+
+["workflow_integration_test.py::TestCommandWordingPins"]
+verdict = "exempt"
+reason = "command and document text: the restore and same-content wording of the three apply commands"
 
 ["workflow_protocol_test.py::TestSpecificationWording"]
-verdict = "exempt-candidate"
-reason = "document text: ORCHESTRATION_PROTOCOL.md (read through the module constant SPEC_PATH) carries the owner-configuration wording of courier condition 5 and a reachable next-action example; runs no Workflow function"
+verdict = "exempt"
+reason = "command and document text: ORCHESTRATION_PROTOCOL.md carries the owner-configuration wording of courier condition 5 and a reachable next-action example"
+
+["workflow_protocol_test.py::TestOperatorDocuments"]
+verdict = "exempt"
+reason = "command and document text: accept-milestone.md step 2a, the operator reference and MILESTONE_WORKFLOW.md agree with the protocol"
+
+# -- Exempt (D-033): text and one fact about ported code. The text part must still be checked.
+
+["workflow_integration_test.py::TestReviewImplementationCommandStaticConformance"]
+verdict = "exempt"
+reason = "command text and one constant: review-implementation.md; the value of LOCAL_MODEL_IMPLEMENTATION_REVIEW it pins is the one in the Rust constants"
+
+["workflow_integration_test.py::TestRetiredScopedRemediationLeavesNoLiveSurface"]
+verdict = "exempt"
+reason = "command and document text, and helper names: /accept-scoped-remediation is named only as retired, and workflow_state keeps none of its retired helpers; the Rust source has no such name"
+
+["workflow_state_test.py::TestResumeImplementationCommandFile"]
+verdict = "exempt"
+reason = "command text and one protocol action: resume-implementation.md; the user-only implementation.resume action it checks is in the Rust catalogue and in recorded cases"
+
+# -- Exempt (D-033): the Python sources themselves. The two REVIEW_PROTOCOL.md checks of the last
+#    class must still be made at cutover.
+
+["workflow_integration_test.py::TestMatrixHelpersDoNotOutrunTheirCommands"]
+verdict = "exempt"
+reason = "the Python test sources: compares the helpers of the Python acceptance matrix with the command texts"
+
+["workflow_integration_test.py::TestDemoTestNoLiveAnchorStaticConformance"]
+verdict = "exempt"
+reason = "the Python test sources: a static lint that no call site in the two *_demo_test.py files passes a live HEAD to five functions (inspect.signature); it runs none of them"
+
+["workflow_integration_test.py::TestGenerationDiagnosticMetadataCallerWordingConformance"]
+verdict = "exempt"
+reason = "the Python sources and document text: two tests read docstrings of workflow_fingerprint.py, two read REVIEW_PROTOCOL.md"
+
+# -- Exempt (D-033): the Python test harness.
+
+["workflow_test_harness_test.py::TestScratchRepoBasics"]
+verdict = "exempt"
+reason = "the Python test harness: the scratch repository fixture starts at its base commit, is independent and is removed"
+
+["workflow_test_harness_test.py::TestScratchRepoCommitTrailers"]
+verdict = "exempt"
+reason = "the Python test harness: the fixture's commits carry trailers that the real search finds"
+
+["workflow_test_harness_test.py::TestScratchRepoPlanDocs"]
+verdict = "exempt"
+reason = "the Python test harness: the plan documents the fixture writes give a stable plan-stage content id"
+
+["workflow_test_harness_test.py::TestBaseWorkItemAndState"]
+verdict = "exempt"
+reason = "the Python test harness: the base state fixture is valid, and one with a missing parent is refused"
+
+["workflow_test_harness_test.py::TestBaseRegistryAndMapping"]
+verdict = "exempt"
+reason = "the Python test harness: the registry and mapping fixtures are valid, and broken ones are refused"
+
+["workflow_test_harness_test.py::TestBundleFixtures"]
+verdict = "exempt"
+reason = "the Python test harness: the bundles the fixtures publish pass the real verification"
+
+["workflow_test_harness_test.py::TestSeedExistingWorkItems"]
+verdict = "exempt"
+reason = "the Python test harness: the seeded work items equal those the real functions create"

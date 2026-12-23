@@ -84,7 +84,7 @@ LIVE_MODULE_SUFFIX = "_demo_test.py"
 HARNESS_TEST_MODULE = "workflow_test_harness_test.py"
 HARNESS_MODULE = "workflow_test_harness"
 CATEGORIES = ("behaviour", "doc-text", "generator", "backlog", "retention", "live-repo")
-VERDICTS = ("mirrored", "function-covered", "not-ported", "exempt-candidate", "needs-verdict")
+VERDICTS = ("mirrored", "function-covered", "not-ported", "exempt", "exempt-candidate", "needs-verdict")
 # Category -> component explanation; add entries only for components that have not landed.
 UNPORTED_COMPONENTS = {}
 NOT_MIRRORED_START = re.compile(r"^\s*(?:-\s+)?Not mirrored, and why:")
@@ -952,8 +952,11 @@ def render(rows, inherited=None):
         "  lands and the class is re-verdicted.",
         "- `exempt-candidate`: the class checks something the port does not replace (command or",
         "  document text, this repository's own history, the Python test harness, a comparison of",
-        "  Python with an older Python release). It becomes an exemption only once its",
-        "  class-specific reason is confirmed; until then it is open.",
+        "  Python with an older Python release), but its class-specific reason is not confirmed. It",
+        "  is open.",
+        "- `exempt`: an exemption the owner accepted, with a confirmed class-specific reason",
+        "  (D-033). Only a manual verdict sets it. Some of these classes check command or document",
+        "  wording, which something must still check at cutover: D-033 lists them.",
         "- `needs-verdict`: no rule applies; it must reach zero before the criterion is met.",
         "",
         "The ledger records the evidence per test class. It does not declare the criterion met, and",

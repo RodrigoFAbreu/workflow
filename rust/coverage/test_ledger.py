@@ -250,6 +250,15 @@ class TestComputedVerdicts(unittest.TestCase):
             with self.assertRaisesRegex(ledger.LedgerError, "function check fails"):
                 self._decide(_row("TestFoo", fns), manual)
 
+    def test_only_a_manual_entry_makes_a_class_exempt(self):
+        manual = {"workflow_x_test.py::TestFoo": dict(verdict="exempt", reason="r")}
+        self.assertEqual(self._decide(_row("TestFoo"), manual)[0], "exempt")
+        rows = ledger.build()
+        exempt = {f"{r['module']}::{r['cls']}" for r in rows if r["verdict"] == "exempt"}
+        self.assertTrue(exempt)
+        self.assertEqual(exempt, {k for k, v in ledger.load_manual().items()
+                                  if v["verdict"] == "exempt"})
+
 
 class TestNotes(unittest.TestCase):
     def test_a_negative_only_name_is_noted_on_any_verdict(self):
