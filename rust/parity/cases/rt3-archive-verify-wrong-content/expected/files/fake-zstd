@@ -1,0 +1,4 @@
+#!/bin/sh
+if [ "$1" = "-dc" ]; then exec zstd "$@"; fi
+cat > /dev/null
+printf x | zstd -q -c
