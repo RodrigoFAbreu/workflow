@@ -34,14 +34,42 @@ impl Shell<'_> {
         body(out).map_err(|error| self.error(format!("write error: {}", io_message(&error))))
     }
 
-    pub(super) fn mkdir(&mut self, path: &Path) -> Step {
-        fs::create_dir_all(path).map_err(|error| {
-            let failed = path
-                .ancestors()
-                .find(|ancestor| ancestor.is_file())
-                .unwrap_or(path);
-            self.utility_error("mkdir: cannot create directory ", failed, &error)
-        })
+    pub(super) fn mkdir(&mut self, path: &Path, line: usize) -> Step {
+        self.run_mkdir(Command::new("mkdir"), path, line)
+    }
+
+    fn run_mkdir(&mut self, mut command: Command, path: &Path, line: usize) -> Step {
+        for name in CONFLICTING_PATHSPEC_ENV {
+            command.env_remove(name);
+        }
+        match command.arg("-p").arg(path).stdin(Stdio::inherit()).output() {
+            Ok(result) => {
+                self.out.stdout.extend(result.stdout);
+                self.out.stderr.extend(result.stderr);
+                status(
+                    result
+                        .status
+                        .code()
+                        .unwrap_or_else(|| 128 + result.status.signal().unwrap_or(1)),
+                )
+            }
+            Err(error) => {
+                self.error(format!(
+                    "{}: line {line}: mkdir: {}",
+                    self.prog.to_string_lossy(),
+                    if error.kind() == io::ErrorKind::NotFound {
+                        "command not found".into()
+                    } else {
+                        io_message(&error)
+                    }
+                ));
+                Err(if error.kind() == io::ErrorKind::NotFound {
+                    127
+                } else {
+                    126
+                })
+            }
+        }
     }
 
     pub(super) fn remove(&mut self, path: &Path) -> Step {
@@ -172,7 +200,7 @@ impl Shell<'_> {
 
     pub(super) fn copy_changed(&mut self, review: &Review<'_>) -> Step {
         self.remove(&review.files)?;
-        self.mkdir(&review.files)?;
+        self.mkdir(&review.files, 579)?;
         let diff = self.git_raw(
             &["diff", "--name-status", "-z", &review.base, "--", "."],
             None,
@@ -202,7 +230,7 @@ impl Shell<'_> {
                 }
             }
             if path.is_file() {
-                self.copy_into_files(&review.files, path, false)?;
+                self.copy_into_files(&review.files, path, false, 622)?;
             }
         }
         Ok(())
@@ -263,7 +291,7 @@ impl Shell<'_> {
                 self.warn_context(&substitution(real.stdout), path);
                 continue;
             }
-            self.copy_into_files(&review.files, path, true)?;
+            self.copy_into_files(&review.files, path, true, 697)?;
         }
         Ok(())
     }
@@ -318,7 +346,7 @@ impl Shell<'_> {
         self.error(path.as_os_str().as_bytes());
     }
 
-    fn copy_into_files(&mut self, files: &Path, src: &Path, no_follow: bool) -> Step {
+    fn copy_into_files(&mut self, files: &Path, src: &Path, no_follow: bool, line: usize) -> Step {
         let bytes = src.as_os_str().as_bytes();
         let base = bytes
             .iter()
@@ -327,7 +355,7 @@ impl Shell<'_> {
         // dirname is used inside a command substitution, so a trailing newline
         // in a directory name is removed before mkdir, but not from the cp path.
         let parent = OsString::from_vec(substitution(base.to_vec()));
-        self.mkdir(&files.join(parent))?;
+        self.mkdir(&files.join(parent), line)?;
         self.copy(src, &files.join(src), no_follow)
     }
 
@@ -425,7 +453,7 @@ impl Shell<'_> {
     }
 
     fn utility_error(&mut self, prefix: &str, path: &Path, error: &io::Error) -> i32 {
-        let path = if prefix.starts_with("mkdir:") || prefix.starts_with("mktemp:") {
+        let path = if prefix.starts_with("mktemp:") {
             locale_quoted(path)
         } else {
             quoted(path)
@@ -459,7 +487,7 @@ fn context_refusal(path: &[u8]) -> Option<&'static str> {
     }
 }
 
-// mkdir and mktemp use gnulib's locale quotes. cp and mv use shell quotes.
+// mktemp uses gnulib's locale quotes. cp and mv use shell quotes.
 fn locale_quoted(path: &Path) -> OsString {
     let utf8 = ["LC_ALL", "LC_CTYPE", "LANG"]
         .iter()
@@ -500,4 +528,60 @@ fn quoted(path: &Path) -> OsString {
     }
     quoted.push(b'\'');
     OsString::from_vec(quoted)
+}
+
+#[cfg(test)]
+mod mkdir_tests {
+    use super::*;
+    use workflow_core::generator_g1::Output;
+    use workflow_core::git::SystemGit;
+
+    #[test]
+    fn mkdir_success() {
+        let root = std::env::temp_dir().join(format!("g2-mkdir-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let git = SystemGit::default();
+        let mut shell = Shell {
+            git: &git,
+            out: Output::default(),
+            cwd: None,
+            prog: OsStr::new("script"),
+        };
+        assert_eq!(shell.mkdir(&root.join("nested"), 226), Ok(()));
+        assert!(root.join("nested").is_dir());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn mkdir_failure_preserves_stderr_and_status() {
+        let git = SystemGit::default();
+        let mut shell = Shell {
+            git: &git,
+            out: Output::default(),
+            cwd: None,
+            prog: OsStr::new("script"),
+        };
+        let mut command = Command::new("sh");
+        command.args(["-c", "printf 'fixture failure\\n' >&2; exit 42"]);
+        assert_eq!(shell.run_mkdir(command, Path::new("unused"), 226), Err(42));
+        assert_eq!(shell.out.stderr, b"fixture failure\n");
+    }
+
+    #[test]
+    fn mkdir_missing_reports_bash_diagnostic() {
+        let git = SystemGit::default();
+        let mut shell = Shell {
+            git: &git,
+            out: Output::default(),
+            cwd: None,
+            prog: OsStr::new("script"),
+        };
+        let mut command = Command::new("mkdir");
+        command.env("PATH", "/nonexistent-g2-mkdir-test");
+        assert_eq!(shell.run_mkdir(command, Path::new("unused"), 226), Err(127));
+        assert_eq!(
+            shell.out.stderr,
+            b"script: line 226: mkdir: command not found\n"
+        );
+    }
 }
