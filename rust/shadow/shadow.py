@@ -416,6 +416,7 @@ def abnormal(res, side):
 class _Case:
     def __init__(self, uses):
         self.normalize = uses
+        self.component = parity.components.workflow()
 
 
 def _for_compare(res):

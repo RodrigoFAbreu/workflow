@@ -86,7 +86,7 @@ jobs:
       all: ${{ steps.decide.outputs.all }}
       packages: ${{ steps.decide.outputs.packages }}
       audit: ${{ steps.audit.outputs.red }}
-      matrix: ${{ steps.shards.outputs.matrix }}
+      parity_shards: ${{ steps.shards.outputs.matrix }}
     steps:
       - name: Record explicit full parity request
         if: github.event_name == 'workflow_dispatch' && (inputs.force_full || (github.ref == 'refs/heads/main' && inputs.bytecode_proof))
@@ -206,9 +206,10 @@ jobs:
       # The parity harness's own tests, once; the corpus runs in `parity`.
       - name: Parity harness tests
         working-directory: .
-        run: |
-          python3 -m unittest discover -s rust/parity -p 'test_*.py'
-          python3 rust/parity/components.py test
+        run: python3 -m unittest discover -s rust/parity -p 'test_*.py'
+      - name: Parity component tests
+        working-directory: .
+        run: python3 rust/parity/components.py test
       - name: Build workflow for launcher tests
         run: cargo build --locked --bin workflow
       - name: Launcher tests
@@ -292,9 +293,12 @@ jobs:
     # shards. Every shard runs to its end and the verdict checks coverage. The
     # Workflow's two shards fit CI's eight-runner cap (docs/RELEASING.md,
     # "GitHub Actions layout"); each component.json sets its own shard count.
+    # At most two shards run at once, so a new component's wait for the Workflow's instead
+    # of raising that cap.
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.changes.outputs.matrix) }}
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.changes.outputs.parity_shards) }}
     steps:
       # On a pull request's merge ref, HEAD^1 is the base tip for case selection.
       - uses: actions/checkout@v4

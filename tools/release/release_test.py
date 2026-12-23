@@ -2574,8 +2574,23 @@ def _ci_job_graph() -> dict[str, set[str]]:
     return {node: ancestors(node) for node in expanded}
 
 
+PARITY_MATRIX = "\n      matrix: ${{ fromJSON(needs.changes.outputs.parity_shards) }}\n"
+
+
+def _parity_legs() -> list[dict]:
+    """The legs of rust.yml's parity matrix, as its `changes` job lists them."""
+    out = subprocess.run([sys.executable, str(REPO_ROOT / "rust/parity/components.py"), "matrix"],
+                         check=True, capture_output=True, text=True).stdout
+    return json.loads(out)["include"]
+
+
 def _matrix_values(section: str) -> list[str]:
-    """The values of a job's one-key `matrix:` list, e.g. `shard: [1, 2]` (none: [])."""
+    """The values of a job's one-key `matrix:` list, e.g. `shard: [1, 2]` (none: []). For the
+    parity shards, which `components.py matrix` lists, the labels of the first `max-parallel`
+    legs: the others wait for one of them, so no more runners are busy at once."""
+    if PARITY_MATRIX in section:
+        limit = int(re.search(r"\n      max-parallel: (\d+)\n", section).group(1))
+        return [leg["label"] for leg in _parity_legs()][:limit]
     match = re.search(r"\n    strategy:\n(?:      [\w-]+: .*\n)*      matrix:\n"
                       r"        [\w-]+: \[(.*)\]\n", section + "\n")
     return match.group(1).split(", ") if match else []
@@ -3381,6 +3396,8 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn("      - name: Parity harness tests\n        working-directory: .\n"
                       "        " + tests, self.job("checks"))
         self.assertEqual(self.text.count("unittest discover -s rust/parity"), 1)
+        self.assertIn("      - name: Parity component tests\n        working-directory: .\n"
+                      "        run: python3 rust/parity/components.py test\n", self.job("checks"))
         self.assertIn("GITHUB_TOKEN: ${{ github.token }}", self.job("checks"))
         self.assertIn("      - name: Validate recording stamps\n        working-directory: .\n"
                       "        env:\n          GITHUB_TOKEN: ${{ github.token }}\n"
@@ -3401,11 +3418,11 @@ class RustWorkflowTest(unittest.TestCase):
 
     def test_the_binaries_are_built_once_and_handed_to_the_shards(self):
         job = self.job("parity-shim")
-        # The binaries come from the cases (`parity.py binaries`): none is named here.
+        # The binaries come from the cases (`components.py binaries`): none is named here.
         self.assertNotIn("workflow-core-parity-shim\n", self.text.split("\njobs:\n", 1)[1])
         self.assertIn('          python-version: "3.14.10"\n', job)
         build = _step_script(job, "Build the parity binaries")
-        self.assertIn('list="$(python3 parity/parity.py binaries parity/cases)"\n', build)
+        self.assertIn('list="$(python3 parity/components.py binaries)"\n', build)
         self.assertIn('cargo build --locked "${args[@]}"\n', build)
         # Its own cache, keyed like the checks' on OS, toolchain, lock and sources.
         self.assertIn("            ~/.cargo/registry\n            ~/.cargo/git\n"
@@ -3428,13 +3445,13 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn("      - uses: actions/download-artifact@v4\n        with:\n"
                       "          name: parity-binaries\n          path: rust/target/debug\n", shards)
         install = _step_script(shards, "Install the parity binaries")
-        self.assertIn('list="$(python3 rust/parity/parity.py binaries rust/parity/cases)"\n', install)
+        self.assertIn('list="$(python3 rust/parity/components.py binaries --component "$COMPONENT")"\n', install)
         self.assertNotIn("PARITY_RUST_TARGET", self.text)
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             bin_dir = tmp / "bin"
             bin_dir.mkdir()
-            # A stand-in parity.py lister: $NAMES, or failure when it is "fail".
+            # A stand-in components.py lister: $NAMES, or failure when it is "fail".
             (bin_dir / "python3").write_text(
                 '#!/bin/bash\n[ "$NAMES" != fail ] || exit 2\nprintf "%s\\n" $NAMES\n')
             # A stand-in cargo: records its arguments and "builds" each --bin.
@@ -3476,22 +3493,30 @@ class RustWorkflowTest(unittest.TestCase):
 
     def test_the_shards(self):
         job = self.job("parity")
-        self.assertIn("\n    strategy:\n      fail-fast: false\n      matrix:\n        shard: [", job)
-        shards = _matrix_values(job)
-        self.assertEqual(shards, [str(i) for i in range(1, len(shards) + 1)])
-        self.assertIn("          SHARD: ${{ matrix.shard }}\n"
-                      "          SHARDS: ${{ strategy.job-total }}\n", job)
+        self.assertIn("\n    strategy:\n      fail-fast: false\n      max-parallel: 2" + PARITY_MATRIX, job)
+        self.assertIn("      parity_shards: ${{ steps.shards.outputs.matrix }}\n", self.job("changes"))
+        self.assertIn('matrix="$(python3 rust/parity/components.py matrix)"\n',
+                      _step_script(self.job("changes"), "List the shards of every parity component"))
+        # The Workflow's two shards come first; any other component's wait for them.
+        self.assertEqual(_parity_legs()[:2], [
+            {"component": "workflow", "shard": i, "shards": 2, "label": str(i), "id": str(i)}
+            for i in (1, 2)])
+        self.assertEqual(_matrix_values(job), ["1", "2"])
+        self.assertIn("    name: parity (${{ matrix.label }})\n", job)
+        self.assertIn("          COMPONENT: ${{ matrix.component }}\n"
+                      "          SHARD: ${{ matrix.shard }}\n"
+                      "          SHARDS: ${{ matrix.shards }}\n", job)
         self.assertIn("      - uses: actions/upload-artifact@v4\n        if: always()\n        with:\n"
-                      "          name: parity-report-${{ matrix.shard }}\n"
+                      "          name: parity-report-${{ matrix.id }}\n"
                       "          path: ${{ runner.temp }}/parity-reports/\n"
                       "          if-no-files-found: error\n", job)
         self.assertIn("      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 2\n", job)
         self.assertIn('          PARITY_BYTECODE: "0"\n', job)
         self.assertIn("name: Record full parity shard selection\n", job)
         self.assertIn("steps.shard.outputs.full == 'true'", job)
-        self.assertEqual(shards, ["1", "2"])
         self.assertIn("timeout-minutes: ${{ inputs.bytecode_proof && 240 || 120 }}", job)
-        self.assertIn('--shard "$SHARD/$SHARDS" --jobs "$(nproc)"', _step_script(job, "Parity shard"))
+        self.assertIn('--component "$COMPONENT" --shard "$SHARD/$SHARDS" --jobs "$(nproc)"',
+                      _step_script(job, "Parity shard"))
 
     def test_dispatch_flags_reach_both_shards_and_verdict(self):
         for job, step, mode in (("parity", "Parity shard", "shard"),
@@ -3510,11 +3535,14 @@ class RustWorkflowTest(unittest.TestCase):
                             ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
                             env=dict(os.environ, PATH=f"{tmp}:{os.environ['PATH']}", FORCE_FULL=full,
                                      BYTECODE_PROOF=proof, CODE=str(code), SHARD="2", SHARDS="2",
+                                     COMPONENT="workflow",
                                      RUNNER_TEMP=tmp, AUDIT="43"))
                         self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
                         args = proc.stdout.splitlines()
                         self.assertEqual(args[:3], ["rust/parity/parity_ci.py", mode, f"{tmp}/parity-reports"])
-                        self.assertEqual(args[3:5] if mode == "verdict" else args[7:9], ["--audit", "43"])
+                        if mode == "shard":
+                            self.assertEqual(args[3:7], ["--component", "workflow", "--shard", "2/2"])
+                        self.assertEqual(args[3:5] if mode == "verdict" else args[9:11], ["--audit", "43"])
                         self.assertEqual("--force-full" in args, full == "true")
                         self.assertEqual("--bytecode-proof" in args, proof == "true")
                         self.assertEqual("--warmed" in args, mode == "verdict" and proof == "true")
@@ -3549,7 +3577,8 @@ class RustWorkflowTest(unittest.TestCase):
                 self.assertLess(ensure, job.index(f"- name: {consumer}"))
                 self.assertIn("uses: actions/cache@v4", job[cache:ensure])
                 self.assertIn("path: ${{ runner.temp }}/workflow-parity-oracle", job[cache:ensure])
-                self.assertIn("key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}", job[cache:ensure])
+                self.assertIn("key: parity-oracle-${{ hashFiles('rust/parity/oracle.json', "
+                              "'rust/parity/components/*/oracle.json') }}", job[cache:ensure])
                 self.assertIn("run: python3 rust/parity/oracle.py ensure", job[ensure:])
         for workflow in WORKFLOWS.glob("*.yml"):
             self.assertNotIn("PARITY_PYTHON_TREE", workflow.read_text(), str(workflow))
