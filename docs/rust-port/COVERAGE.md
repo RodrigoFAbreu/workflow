@@ -109,7 +109,7 @@ one):
 
 | module | classes / tests | mirrored | function-covered | not-ported | exempt | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|---|
-| acceptance_matrix | 53 / 345 | 1 / 1 | 47 / 304 | - | - | 4 / 20 | 1 / 20 |
+| acceptance_matrix | 53 / 345 | 1 / 1 | 47 / 304 | - | - | - | 5 / 40 |
 | fingerprint_demo | 2 / 15 | - | 2 / 15 | - | - | - | - |
 | fingerprint_generalization | 19 / 154 | - | 18 / 151 | - | - | - | 1 / 3 |
 | fingerprint | 44 / 283 | 5 / 10 | 38 / 272 | - | - | 1 / 1 | - |
@@ -120,23 +120,23 @@ one):
 | state_demo | 7 / 47 | - | 7 / 47 | - | - | - | - |
 | state | 187 / 1252 | 1 / 1 | 178 / 1202 | - | 1 / 2 | 4 / 24 | 3 / 23 |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - | - |
-| **total** | 525 / 3631 | 49 / 257 | 401 / 2919 | - | 37 / 184 | 27 / 121 | 11 / 150 |
+| **total** | 525 / 3631 | 49 / 257 | 401 / 2919 | - | 37 / 184 | 23 / 101 | 15 / 170 |
 
 ## Summary by category
 
 | category | classes / tests | mirrored | function-covered | not-ported | exempt | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|---|
-| behaviour | 336 / 2235 | 22 / 102 | 284 / 1992 | - | 6 / 28 | 21 / 90 | 3 / 23 |
+| behaviour | 336 / 2235 | 22 / 102 | 284 / 1992 | - | 6 / 28 | 17 / 70 | 7 / 43 |
 | doc-text | 45 / 296 | - | 14 / 114 | - | 30 / 151 | - | 1 / 31 |
 | generator | 109 / 775 | 24 / 149 | 73 / 548 | - | 1 / 5 | 6 / 31 | 5 / 42 |
 | backlog | 16 / 121 | 2 / 4 | 14 / 117 | - | - | - | - |
 | retention | 10 / 142 | 1 / 2 | 7 / 86 | - | - | - | 2 / 54 |
 | live-repo | 9 / 62 | - | 9 / 62 | - | - | - | - |
-| **total** | 525 / 3631 | 49 / 257 | 401 / 2919 | - | 37 / 184 | 27 / 121 | 11 / 150 |
+| **total** | 525 / 3631 | 49 / 257 | 401 / 2919 | - | 37 / 184 | 23 / 101 | 15 / 170 |
 
 ## Needs a verdict
 
-- `workflow_acceptance_matrix_test.py`: `ReviewStageWriteDurabilityProcess`
+- `workflow_acceptance_matrix_test.py`: `PlanLifecycleProduct`, `ImplementationLifecycleProduct`, `FunctionalLifecycleProduct`, `ReviewStageWriteDurabilityProcess`, `CheckpointAnchorsEarlyProduct`
 - `workflow_fingerprint_generalization_test.py`: `TestPrepareAiReviewShCopyContainment`
 - `workflow_gate_policy_test.py`: `TestCommitFloorCommand`
 - `workflow_integration_test.py`: `TestGoverningVersionSweepEarlyCommandConformance`, `TestDeclarationCoverageEarlyCommandConformance`
@@ -151,11 +151,11 @@ one):
 | class | tests | category | verdict | evidence |
 |---|---|---|---|---|
 | `PlanLifecycleProcess` | 5 | generator | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `discover_plan_approval_commit`, `implementing_entry_reachable`, `plan_review_publication_status`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `prepare` |
-| `PlanLifecycleProduct` | 2 | behaviour | exempt-candidate | manual: the Python test harness: its own two methods only skip inherited rows; the rows it reruns for a product item are inherited tests, outside the counts, and stand with PlanLifecycleProcess (computed: needs-verdict, references no function of a ported module) |
+| `PlanLifecycleProduct` | 2 | behaviour | needs-verdict | references no function of a ported module |
 | `ImplementationLifecycleProcess` | 14 | generator | function-covered | case: `assert_local_generation_matches`, `resolve_bundle_dir`, `discover_current_bundle_generation_record_commit`, `discover_technical_approval_commit`, `enter_applying_review_feedback`, `implementation_provenance_interval_reachable`, `implementing_entry_reachable`, `milestone_complete_gate_reachable`, `resolve_bundle_generation_outcome`, `resolve_checkpoint_ownership`, `resolve_own_registry_completion_status`, `select_next_checkpoint`, `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval`, `verify_implementation_provenance_recovery`; ported, no own case: `approval_is_current`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle`, `prepare`, `reach_first_bundle` and more [tier: ported, no own case] |
-| `ImplementationLifecycleProduct` | 9 | behaviour | exempt-candidate | manual: the Python test harness: its own nine methods only skip inherited rows; the rows it reruns for a product item are inherited tests, outside the counts, and stand with ImplementationLifecycleProcess (computed: needs-verdict, references no function of a ported module) |
+| `ImplementationLifecycleProduct` | 9 | behaviour | needs-verdict | references no function of a ported module |
 | `FunctionalLifecycleProcess` | 9 | generator | function-covered | case: `assert_functional_review_not_already_consumed`, `mark_functional_review_consumed`, `resolve_rejected_marker_path`, `complete_work_item`, `create_remediation_child_work_item`, `discover_current_functional_checklist_evidence`, `enter_self_reviewing_implementation`, `incomplete_children`, `milestone_complete_gate_reachable`, `resolve_own_registry_completion_status`, `select_next_checkpoint`, `validate_bundle_generation_record_commit`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle`, `prepare`, `reach_technical_approved` |
-| `FunctionalLifecycleProduct` | 7 | behaviour | exempt-candidate | manual: the Python test harness: its own seven methods only skip inherited rows; the rows it reruns for a product item are inherited tests, outside the counts, and stand with FunctionalLifecycleProcess (computed: needs-verdict, references no function of a ported module) |
+| `FunctionalLifecycleProduct` | 7 | behaviour | needs-verdict | references no function of a ported module |
 | `RecoveryAndConcurrency` | 5 | generator | function-covered | case: `assert_local_generation_matches`, `implementation_provenance_interval_reachable`, `implementing_entry_reachable`, `record_bundle_generation`, `resolve_bundle_generation_outcome`, `select_next_checkpoint`, `verify_implementation_provenance_interval`; ported, no own case: `approval_is_current`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `prepare`, `reach_first_bundle`, `reach_plan_approved` and more [tier: ported, no own case] |
 | `LegacyAdoption` | 1 | behaviour | function-covered | case: `artifacts_path_for_work_item`, `load_implementation_stage_classification`, `any_protected_path_changed_since`, `import_legacy_work_item`, `promote_legacy_work_item` |
 | `ProvenanceChainIntegrity` | 4 | generator | function-covered | case: `_generation_record_interval_first_parent_members`, `discover_bundle_generation_record_commits`, `implementation_provenance_interval_reachable`, `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval`; ported, no own case: `_assert_generation_record_terminal_chain_continuity`; runs `prepare-ai-review.sh` through helpers `prepare`, `reach_first_bundle` [tier: ported, no own case] |
@@ -198,7 +198,7 @@ one):
 | `FunctionalFixCommitOrderProcess` | 11 | generator | function-covered | case: `assert_local_generation_matches`, `mark_functional_review_consumed`, `run`, `apply_implementation_provenance_recovery`, `create_remediation_child_work_item`, `implementation_provenance_interval_reachable`, `mark_technical_approval_stale`, `record_bundle_generation`, `record_local_implementation_review`, `record_manual_implementation_review`, `resolve_bundle_generation_outcome`, `validate_bundle_generation_record_commit`, `validate_implementation_provenance_recovery_confirmation`, `verify_implementation_provenance_recovery`; ported, no own case: `stage_scoped_state`; runs `prepare-ai-review.sh` through helpers `bounded_round`, `generate_impl_bundle`, `generate_plan_bundle`, `prepare` and more [tier: ported, no own case] |
 | `RetiredDefaultVersionProcess` | 14 | generator | function-covered | case: `artifacts_path_for_work_item`, `mark_functional_review_consumed`, `run`, `assert_default_admits_new_work_item`, `begin_pr_review`, `create_remediation_child_work_item`, `incomplete_children`, `mark_pr_key_applied`, `promote_legacy_work_item`, `query_and_store_pr_fact`, `record_local_implementation_review`, `record_manual_implementation_review`, `route_work_item`, `validate_bundle_generation_record_commit`; runs `prepare-ai-review.sh` through helpers `functional_round`, `generate_impl_bundle`, `generate_plan_bundle`, `pr_round` and more |
 | `CheckpointAnchorsEarlyProcess` | 17 | generator | function-covered | case: `assert_plan_checkpoint_anchors`, `generate_registry`, `select_next_checkpoint`, `validate_local_plan_review_preconditions_bound`, `withdraw_plan_review`; runs `prepare-ai-review.sh` through helpers `amending_item`, `assert_generator_refuses`, `generate_impl_bundle`, `generate_plan_bundle` and more |
-| `CheckpointAnchorsEarlyProduct` | 2 | behaviour | exempt-candidate | manual: the Python test harness: its own two methods only skip the stand-in script pins; the rows it reruns for a product item are inherited tests, outside the counts, and stand with CheckpointAnchorsEarlyProcess (computed: needs-verdict, references no function of a ported module) |
+| `CheckpointAnchorsEarlyProduct` | 2 | behaviour | needs-verdict | references no function of a ported module |
 | `BacklogLifecycle` | 14 | backlog | function-covered | case: `assert_human_acceptance_pr_approved`, `complete_work_item`, `generate_artifacts_declarations`, `record_functional_evidence`, `satisfy_acceptance_gate`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_acceptance`, `reach_plan_approved`, `reach_technical_approved` |
 | `BacklogLifecycleDeclaredGenerator` | 6 | backlog | function-covered | case: `milestone_complete_gate_reachable`; runs `prepare-ai-review.sh` through helpers `reach_acceptance` [tier: one function] |
 | `BacklogProtectedDeclaredPath` | 3 | backlog | function-covered | case: `generate_artifacts_declarations` [tier: one function] |
