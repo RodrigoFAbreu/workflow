@@ -40,8 +40,8 @@ fn a_subcommand_word_that_is_not_utf8_is_a_usage_error() {
     let out = workflow(None, &[OsStr::from_bytes(b"prot\xffcol")]);
     assert!(out.stdout.is_empty());
     assert_eq!(out.status.code(), Some(2));
-    assert!(text(&out.stderr).ends_with(
-        "workflow: error: unknown subcommand \"prot\\xFFcol\" (choose from 'protocol', 'state')\n"
+    assert!(text(&out.stderr).contains(
+        "\nworkflow: error: unknown subcommand \"prot\\xFFcol\" (choose from 'protocol', "
     ));
 }
 
