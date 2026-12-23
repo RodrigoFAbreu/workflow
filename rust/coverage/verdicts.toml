@@ -389,3 +389,45 @@ reason = "the generator's checks: cases g2-plan-anchors-missing, g2-plan-sweep a
 ["workflow_integration_test.py::TestDeclarationCoverageEarlyCommandConformance"]
 verdict = "mirrored"
 reason = "the generator's checks: cases g2-plan-declaration and g2-plan-sweep-before-declaration (the order); its other methods check command and document text, which no case covers"
+
+# -- Sequences, locks and the retention archive, recorded or tested one by one.
+
+["workflow_acceptance_matrix_test.py::PlanLifecycleProduct"]
+verdict = "mirrored"
+reason = "w4b-product-plan-lifecycle runs a product item's plan stage from route to approval with local and manual REVISE rounds"
+
+["workflow_acceptance_matrix_test.py::ImplementationLifecycleProduct"]
+verdict = "mirrored"
+reason = "w4b-product-implementation-to-acceptance runs a product item's rounds, same-content chain and provenance recovery"
+
+["workflow_acceptance_matrix_test.py::FunctionalLifecycleProduct"]
+verdict = "mirrored"
+reason = "w4b-product-implementation-to-acceptance runs a product item's functional fix round and acceptance"
+
+["workflow_acceptance_matrix_test.py::ReviewStageWriteDurabilityProcess"]
+verdict = "mirrored"
+reason = "the w4b-durability-* cases run the review-write, commit and regeneration chains with their interruptions; the a2d, git5c and git5f cases cover the gate and nothing-to-commit rows"
+
+["workflow_acceptance_matrix_test.py::CheckpointAnchorsEarlyProduct"]
+verdict = "exempt-candidate"
+reason = "its own two tests only skip (the stand-in pin runs once, on the process item); the scenarios it inherits are counted at CheckpointAnchorsEarlyProcess"
+
+["workflow_protocol_test.py::TestCommandAgreement"]
+verdict = "mirrored"
+reason = "the w4b-guards-automatic-rows cases walk each automatic row and run its command guard; the other three tests check the test's own table and the command text"
+
+["workflow_gate_policy_test.py::TestCommitFloorCommand"]
+verdict = "mirrored"
+reason = "git_transitions_5f_policy::tests::a_waiting_floor_looser_than_heads_is_refused_before_anything_is_staged; no public input reaches the refusal, so it replaces virtual_floor as the Python test does"
+
+["workflow_state_completion_obligations_test.py::RetentionReport"]
+verdict = "mirrored"
+reason = "the rt1-* and rt3-report-* cases, retention::tests::the_report_queries_each_candidate_once_and_the_newest_first, retention_archive::walk::tests::a_link_target_is_read_or_refused_by_errno and, for the refusal the caller builds, retention::apply::remove::tests::an_unreadable_link_stops_the_deletion_with_its_count; test_t9 is about Python bytecode and has no Rust counterpart"
+
+["workflow_state_completion_obligations_test.py::RetentionArchive"]
+verdict = "mirrored"
+reason = "the rt3-archive-* cases and the unit tests of retention::apply::archive::tests (faults, swaps, order of syncs, two runs); test_a18 tests the Python test's own write guard and the bytecode half of test_a9 is about the Python interpreter, neither has a Rust counterpart"
+
+["workflow_state_test.py::TestGlobalLockOrderItem372h"]
+verdict = "mirrored"
+reason = "tests/lock_order.rs reads every Rust lock site and compares the order with the plan's table, and its regressions change the sources in memory; step_txn_lock_order.rs shows the step runner's order at run time"
