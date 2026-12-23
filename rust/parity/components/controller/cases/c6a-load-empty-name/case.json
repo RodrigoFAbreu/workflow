@@ -1,0 +1,16 @@
+{
+  "id": "c6a-load-empty-name",
+  "kind": "function",
+  "note": "An empty name is the current folder.",
+  "function": {
+    "python": "routing_wrappers.load_routing_config",
+    "rust_op": "routing.load_routing_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    ""
+  ],
+  "cwd_tree": true
+}

@@ -9,6 +9,7 @@ use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
+use workflow_controller::conventional_commit;
 use workflow_controller::errors::ErrorKind;
 use workflow_controller::forge::FORGES;
 use workflow_controller::repo_policy::{
@@ -1353,4 +1354,39 @@ fn test_read_committed_version_refuses_without_reading() {
 fn test_registry_keys_equal_the_policy_set() {
     let registered: Vec<&str> = FORGES.iter().map(|adapter| adapter.kind).collect();
     assert_eq!(registered, FORGE_KINDS);
+}
+
+/// `BumpTest` of `test_conventional_commit.py` takes its table from this policy: the first test there.
+#[test]
+fn the_change_types_of_the_policy_give_every_bump() {
+    let policy = parse_policy(conventional_text().as_bytes()).unwrap();
+    let mut types = policy.release.change_types;
+    types.sort();
+    let expected = [
+        ("build", "patch"),
+        ("chore", "none"),
+        ("ci", "none"),
+        ("docs", "none"),
+        ("feat", "minor"),
+        ("fix", "patch"),
+        ("perf", "patch"),
+        ("refactor", "patch"),
+        ("revert", "patch"),
+        ("style", "patch"),
+        ("test", "none"),
+    ];
+    assert_eq!(
+        types,
+        expected.map(|(kind, bump)| (kind.to_owned(), bump.to_owned()))
+    );
+    let table = types.into_iter().collect();
+    for (kind, bump) in expected {
+        for title in [format!("{kind}: x"), format!("{kind}(scope): x (#3)")] {
+            assert_eq!(
+                conventional_commit::bump(&title, &table).unwrap(),
+                bump,
+                "{title}"
+            );
+        }
+    }
 }

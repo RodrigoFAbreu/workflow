@@ -1,0 +1,4 @@
+# The Controller's defect register, slice C2: runtime.py and lock.py. No entry.
+#
+# Not pinned by a case, because it depends on the machine: the home of another user (`~name`) is looked up in
+# /etc/passwd only. Python asks the C library, which also knows the users of a directory service.

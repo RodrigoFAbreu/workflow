@@ -1,0 +1,19 @@
+{
+  "id": "c6a-parse-surrogate",
+  "kind": "function",
+  "note": "D-006: a lone surrogate.",
+  "defect": "DIV-CONTROLLER-ROUTING-JSON",
+  "function": {
+    "python": "routing_wrappers.parse_routing_config",
+    "rust_op": "routing.parse_routing_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "[\"\\ud800\"]"
+  ],
+  "kwargs": {
+    "path": "cfg.json"
+  }
+}

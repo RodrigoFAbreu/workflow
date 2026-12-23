@@ -10,8 +10,8 @@ evidence = ["rust/crates/workflow-controller/tests/conventional_commit.rs", "rus
 
 ["test_conventional_commit.py::BumpTest"]
 verdict = "mirrored"
-reason = "every row, the refusals and the c1-bump- cases"
-evidence = ["rust/crates/workflow-controller/tests/conventional_commit.rs", "rust/parity/components/controller/cases/c1-bump-table"]
+reason = "every row, the refusals and the c1-bump- cases; repo_policy.rs reads the table from the repository policy, as Python's test does"
+evidence = ["rust/crates/workflow-controller/tests/conventional_commit.rs", "rust/crates/workflow-controller/tests/repo_policy.rs", "rust/parity/components/controller/cases/c1-bump-table"]
 
 ["test_harness.py::LookupTest"]
 verdict = "mirrored"
