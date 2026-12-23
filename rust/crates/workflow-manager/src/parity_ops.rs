@@ -9,10 +9,10 @@ use workflow_pyvalue::value::Value;
 /// The key that marks a float: `{"__float__": "<Python repr>"}`.
 const FLOAT_KEY: &str = "__float__";
 
-/// Every operation, by the `rust_op` of its cases. A slice adds one line per function.
-const OPS: &[(&str, Op)] = &[("parity.echo", echo)];
+/// The operations of each slice, by the `rust_op` of their cases.
+const OPS: &[&[(&str, Op)]] = &[&[("parity.echo", echo)], crate::parity_release::OPS];
 
-type Op = fn(&Args) -> Result<Outcome, BadRequest>;
+pub(crate) type Op = fn(&Args) -> Result<Outcome, BadRequest>;
 
 /// What a ported function did.
 #[derive(Clone, Debug)]
@@ -72,6 +72,8 @@ pub fn respond(request: &[u8]) -> Result<Vec<u8>, BadRequest> {
     let name = request.get("op").and_then(Json::as_str).unwrap_or_default();
     let (_, op) = OPS
         .iter()
+        .copied()
+        .flatten()
         .find(|(known, _)| *known == name)
         .ok_or_else(|| BadRequest(format!("unknown op {name:?}")))?;
     let args = match request.get("args") {
@@ -254,8 +256,9 @@ mod tests {
 
     #[test]
     fn op_names_are_unique() {
-        for (i, (name, _)) in OPS.iter().enumerate() {
-            assert!(OPS[..i].iter().all(|(other, _)| other != name), "{name}");
+        let ops: Vec<_> = OPS.iter().copied().flatten().collect();
+        for (i, (name, _)) in ops.iter().enumerate() {
+            assert!(ops[..i].iter().all(|(other, _)| other != name), "{name}");
         }
     }
 

@@ -1,0 +1,49 @@
+{
+  "id": "m1-missing-items-none",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.manager_missing_items",
+    "rust_op": "release.missing_items",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "min_manager_version": "1.0.0",
+      "downgrade_boundary": {
+        "posture": "p",
+        "undetectable": null,
+        "signals": [
+          {
+            "name": "a-key-2",
+            "label": "l",
+            "detect": {
+              "kind": "state-key",
+              "key": "k"
+            }
+          }
+        ]
+      },
+      "new_work_only": [
+        "one",
+        "two"
+      ],
+      "gate_default_change": "",
+      "conformance": {
+        "suites": {
+          "x.py": 3,
+          "a.py": 0
+        },
+        "portability_exceptions": [
+          {
+            "suite": "s",
+            "test": "t",
+            "reason": "r"
+          }
+        ]
+      }
+    }
+  ]
+}

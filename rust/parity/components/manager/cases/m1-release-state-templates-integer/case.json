@@ -1,0 +1,16 @@
+{
+  "id": "m1-release-state-templates-integer",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.release_call",
+    "rust_op": "release.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "rel",
+    "state_templates"
+  ],
+  "cwd_tree": true
+}

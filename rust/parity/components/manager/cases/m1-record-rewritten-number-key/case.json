@@ -1,0 +1,16 @@
+{
+  "id": "m1-record-rewritten-number-key",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.installation_rewritten",
+    "rust_op": "installation.rewritten",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "target"
+  ],
+  "cwd_tree": true,
+  "defect": "DIV-NONSTR-KEYS"
+}

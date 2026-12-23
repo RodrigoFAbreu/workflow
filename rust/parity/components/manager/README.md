@@ -6,12 +6,13 @@ this file holds only what differs.
 
 ## Adding a function
 
-1. Rust: one line in `OPS` and one function in
-   `rust/crates/workflow-manager/src/parity_ops.rs`.
+1. Rust: one operation in the slice's own `OPS`, such as `parity_release.rs`; `parity_ops.rs` in
+   `rust/crates/workflow-manager/src/` lists the slices.
 2. Python: name `workflow_manager.<module>.<function>` in the case. When an argument or the
    result is not plain JSON, add a wrapper to `adapters/manager_wrappers.py`.
 3. Case: `cases/<slice>-<name>/case.json`; copy `m0-echo-values`. Then run
-   `python3 rust/parity/parity.py record <case>` and `both <case>`.
+   `python3 rust/parity/parity.py record <case>` and `both <case>`. The m1-* cases are written by
+   `tools/gen_m1_cases.py`; add one there and run it.
 4. A deliberate difference: `defects/<slice>.toml`.
 5. Ledger: `rust/coverage/manager/verdicts/<slice>.toml`, then
    `python3 rust/coverage/manager/manager_ledger.py --write`.

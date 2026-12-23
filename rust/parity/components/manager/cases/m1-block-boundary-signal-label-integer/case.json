@@ -1,0 +1,57 @@
+{
+  "id": "m1-block-boundary-signal-label-integer",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.release.parse_manager_block",
+    "rust_op": "release.parse_manager_block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "min_manager_version": "1.0.0",
+      "downgrade_boundary": {
+        "posture": "p",
+        "undetectable": null,
+        "signals": [
+          {
+            "name": "a-key-2",
+            "label": "l",
+            "detect": {
+              "kind": "state-key",
+              "key": "k"
+            }
+          },
+          {
+            "name": "a-key-2",
+            "label": 1,
+            "detect": {
+              "kind": "state-key",
+              "key": "k"
+            }
+          }
+        ]
+      },
+      "new_work_only": [
+        "one",
+        "two"
+      ],
+      "gate_default_change": "",
+      "conformance": {
+        "suites": {
+          "x.py": 3,
+          "a.py": 0
+        },
+        "portability_exceptions": [
+          {
+            "suite": "s",
+            "test": "t",
+            "reason": "r"
+          }
+        ]
+      }
+    }
+  ]
+}

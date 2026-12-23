@@ -1,0 +1,18 @@
+{
+  "id": "m1-release-read-verified-none",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.release_call",
+    "rust_op": "release.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "rel",
+    "read_verified",
+    "payload/none",
+    null
+  ],
+  "cwd_tree": true
+}

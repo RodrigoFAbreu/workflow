@@ -45,6 +45,13 @@ class Fixture(unittest.TestCase):
         return path.read_text("utf-8").splitlines() if path.exists() else []
 
 
+class GeneratedCases(unittest.TestCase):
+    def test_the_committed_cases_are_the_generated_ones(self):
+        done = subprocess.run([sys.executable, "-B", str(HERE / "tools/gen_m1_cases.py"), "--check"],
+                              capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+
 class SyntheticRelease(Fixture):
     def test_the_committed_files_are_the_generated_ones(self):
         self.assertEqual(generate.main(["releases", "--check"]), 0)

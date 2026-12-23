@@ -1,0 +1,16 @@
+{
+  "id": "m1-release-manifest",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.release_call",
+    "rust_op": "release.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "rel",
+    "manifest"
+  ],
+  "cwd_tree": true
+}

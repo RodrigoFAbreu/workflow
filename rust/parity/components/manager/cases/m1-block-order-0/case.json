@@ -1,0 +1,21 @@
+{
+  "id": "m1-block-order-0",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.release.parse_manager_block",
+    "rust_op": "release.parse_manager_block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "min_manager_version": "x",
+      "downgrade_boundary": 1,
+      "new_work_only": 1,
+      "gate_default_change": 1,
+      "conformance": 1
+    }
+  ]
+}

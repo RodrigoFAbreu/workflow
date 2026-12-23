@@ -1,0 +1,17 @@
+{
+  "id": "m1-version-tuple-list",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.release.parse_version_tuple",
+    "rust_op": "release.parse_version_tuple",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "1.0",
+      null
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "m1-manifest-bytes-bom",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.parse_manifest_manager_hex",
+    "rust_op": "release.parse_manifest_manager_hex",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "efbbbf7b226d616e61676572223a207b22736368656d615f76657273696f6e223a20317d7d"
+  ]
+}
