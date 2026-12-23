@@ -193,18 +193,13 @@ changes land.
 
    ```bash
    git worktree add -b "$REFRESH_BRANCH" "$WORKTREE" "$HEAD_SHA"
-   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID" \
-     --keep-live fg-wsnap-file-attr-ident \
-     --keep-live protocol-p5f-decide-checklist-filter-normalizes
+   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID"
    python3 rust/parity/stamp_recordings.py --check --worktree "$WORKTREE"
    ```
 
-   The two listed fixtures use Git's `ident` attribute, which expands
-   `$Id$` on checkout. Their on-disk case trees differ from their committed
-   tree digests. `--keep-live` leaves those cases unstamped. The tool still
-   requires complete reports from both commands, and a failure in one of
-   those cases still prevents issuing stamps. Use `--offline-reports` only
-   with test fixtures.
+   No case needs `--keep-live CASE_ID` today. It leaves a case unstamped when
+   its checked-out tree differs from its committed digest; the tool suggests it
+   when it finds one. Use `--offline-reports` only with test fixtures.
 3. Commit `rust/parity/recording-env.json` in a `ci(rust): ...` PR. CI verifies
    the full source run and recomputes each stamped tree digest and fingerprint ID.
    Offline `--check` checks self-consistency only. On a main push,
@@ -401,6 +396,9 @@ harness gives both sides the original bytes:
   collide. Siblings that are one name once case and Unicode normalization are
   ignored (`Z.py` and `z.py`) also escape every character that is not ASCII
   or that case folding changes, in each of them: `src/%%%5A.py`, `src/z.py`.
+- `.gitattributes`, in any case, is stored encoded too (`%%%2Egitattributes`):
+  under its own name git would apply it to the recorded files next to it, and
+  rewrite them on `git add` or checkout.
 - Decoding happens in one place: `materialise_tree` copies `input/` into the
   run's cwd as `shutil.copytree(..., symlinks=True)` did, with every name
   decoded. `write_expected` and `read_expected` reach a recorded file through
@@ -415,7 +413,8 @@ harness gives both sides the original bytes:
   or Unicode normalization is ignored, a name that is not UTF-8, a path longer
   than 260 characters with a 43-character Windows checkout prefix before it;
   the five existing paths of that length are listed and need `core.longpaths`), or
-  when a case tree is not stored in its canonical form.
+  when a case tree contains a plain `.gitattributes` or is not stored in its
+  canonical form.
 - Case directory names were all portable, so case ids did not change.
 - What reads a case tree without the harness sees the stored names: the
   analysis tools under `tools/` call `materialise_tree`, and the Rust unit

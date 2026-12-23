@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Count the tracked paths under rust/parity that Windows or macOS cannot check out, by class
-(`parity.portable_problems`): from the repository root, and with a Windows checkout prefix of
-CHECKOUT_PREFIX characters. Also counts the case directory names among them and the cases hit.
+"""Count the tracked paths under rust/parity that Windows or macOS cannot check out, or that git
+would read as attributes in a case tree, by class (`parity.portable_problems`): from the repository
+root, and with a Windows checkout prefix of CHECKOUT_PREFIX characters. Also counts the case
+directory names among them and the cases hit.
 Usage: path_classes.py [REPO]"""
 import subprocess
 import sys
