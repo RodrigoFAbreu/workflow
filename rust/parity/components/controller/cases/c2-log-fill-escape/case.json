@@ -1,0 +1,24 @@
+{
+  "id": "c2-log-fill-escape",
+  "kind": "function",
+  "note": "Outside the root.",
+  "function": {
+    "python": "runtime_wrappers.fill_log_file",
+    "rust_op": "runtime.fill_log_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "../o",
+    "x"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

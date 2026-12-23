@@ -1,0 +1,139 @@
+{
+  "id": "c2-probe-unknown",
+  "kind": "function",
+  "note": "Unknown, never free: another namespace, unreadable or unparseable text.",
+  "function": {
+    "python": "runtime_wrappers.lock_probe_patched",
+    "rust_op": "lock.probe_patched",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026532862]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "ino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "mnt_id:\t97\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n23: FLOCK  ADVISORY  WRITE 1618310 00:1d:7639376 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t4242\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "mnt_id:\tninety\nino:\t1\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "mnt_id:\t97\nino:\t0x74a\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\ngarbage\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n131 22 0-40 / /mnt\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\nx131 22 0:40 / /mnt\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /bo\fot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n23: FLOCK  ADVISORY  WRITE 1618310 00:1d:7639376 0 EOF\ngarbage without a colon\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n23: FLOCK  ADVISORY  WRITE 1618310 00:1d:7639376 0 EOF\n24: FLOCK  ADVISORY  WRITE\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n23: FLOCK  ADVISORY  WRITE 1618310 00:1d:7639376 0 EOF\n24: FLOCK  ADVISORY  WRITE 99 00:1d 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n23: FLOCK  ADVISORY  WRITE 1618310 00:1d:7639376 0 EOF\n24: FLOCK  ADVISORY  WRITE 99 zz:1d:5 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n23: FLOCK  ADVISORY  WRITE 1618310 00:1d:7639376 0 EOF\n24: FLOCK  ADVISORY  WRITE pid 00:1d:5 0 EOF\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n23: FLOCK  ADVISORY  WRITE 1618310 00:1d:7639376 0 EOF\n24:\n",
+        "namespace": "pid:[4026531836]"
+      },
+      {
+        "fdinfo": "pos:\t0\nflags:\t02100000\nmnt_id:\t97\nino:\t7639376\n",
+        "mountinfo": "22 1 0:34 / / rw,relatime shared:1 - btrfs /dev/nvme0n1p2 rw\n97 22 0:29 /@home /home rw - btrfs /dev/nvme0n1p2 rw\n130 22 259:2 / /boot rw - vfat /dev/nvme0n1p1 rw\n",
+        "locks": "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n23: FLOCK  ADVISORY  WRITE 1618310 00:1d:7639376 0 EOF\n24: ->\n",
+        "namespace": "pid:[4026531836]"
+      }
+    ]
+  ]
+}

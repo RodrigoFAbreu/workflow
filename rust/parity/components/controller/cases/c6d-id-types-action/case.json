@@ -1,0 +1,66 @@
+{
+  "id": "c6d-id-types-action",
+  "kind": "function",
+  "note": "An id that is not text is shown as str() shows it in the command.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": null,
+        "phase": "PLANNING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": true,
+        "phase": "PLANNING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": 0,
+        "phase": "PLANNING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": -5,
+        "phase": "PLANNING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": {
+          "__float__": "1.0"
+        },
+        "phase": "PLANNING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": [
+          "a",
+          null
+        ],
+        "phase": "PLANNING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": {
+          "k": "v"
+        },
+        "phase": "PLANNING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      }
+    ]
+  ]
+}

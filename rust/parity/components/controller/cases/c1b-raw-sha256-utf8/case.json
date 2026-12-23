@@ -1,0 +1,15 @@
+{
+  "id": "c1b-raw-sha256-utf8",
+  "kind": "function",
+  "note": "Hash UTF-8 bytes including the trailing newline.",
+  "function": {
+    "python": "controller.pr_report.raw_sha256",
+    "rust_op": "pr_report.raw_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "café ☕\n"
+  ]
+}

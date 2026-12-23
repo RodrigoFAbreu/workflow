@@ -1,0 +1,164 @@
+{
+  "id": "c6d-branch-gate-squash",
+  "kind": "function",
+  "note": "Squash mode changes three texts only.",
+  "function": {
+    "python": "decision_wrappers.branch_human_gate",
+    "rust_op": "decision.branch_human_gate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "/srv/r",
+    [
+      {
+        "code": "switch_to_trunk",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "bound_item_missing",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "pr_closed_unmerged",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "merged_before_acceptance",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "fast_forward_trunk",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "post_acceptance_commits",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "integration_required",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "checks_pending",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "checks_failing",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "checks_cancelled",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "pr_head_not_accepted",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "merge_pull_request",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "merge_method_rewrote_history",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "unmerged_commits",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "dirty_tree",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "pr_title_invalid",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "release_notes_invalid",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "merge_pending",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "merge_held",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "release_pending",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      },
+      {
+        "code": "release_failed",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      }
+    ]
+  ]
+}

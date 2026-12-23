@@ -1,0 +1,16 @@
+{
+  "id": "c6b-discovery-invalid",
+  "kind": "function",
+  "note": "An unknown discovery source is refused.",
+  "function": {
+    "python": "routing_wrappers.model_discovery",
+    "rust_op": "routing.model_discovery",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    "wrong"
+  ]
+}

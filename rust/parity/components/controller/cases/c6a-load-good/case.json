@@ -1,0 +1,16 @@
+{
+  "id": "c6a-load-good",
+  "kind": "function",
+  "note": "A config file with only a schema_version.",
+  "function": {
+    "python": "routing_wrappers.load_routing_config",
+    "rust_op": "routing.load_routing_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "good.json"
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "c1b-is-unchanged-no-digest",
+  "kind": "function",
+  "note": "There is no duplicate without a previous digest.",
+  "function": {
+    "python": "controller.pr_report.is_unchanged",
+    "rust_op": "pr_report.is_unchanged",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "abc",
+    null
+  ]
+}

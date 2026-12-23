@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-tree-link",
+  "kind": "function",
+  "note": "A symlink as the last component is unlinked.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "clone/build"
+  ],
+  "cwd_tree": true
+}

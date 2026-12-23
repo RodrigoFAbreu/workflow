@@ -1,0 +1,15 @@
+{
+  "id": "c1-title-separator-control",
+  "kind": "function",
+  "note": "U+001C is whitespace to Python.",
+  "function": {
+    "python": "controller_wrappers.conventional_commit_parse",
+    "rust_op": "conventional_commit.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "feat: \u001cx"
+  ]
+}

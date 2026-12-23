@@ -1,0 +1,21 @@
+{
+  "id": "c1b-pending-text-empty-with-deadline",
+  "kind": "function",
+  "note": "Describe a missing rollup and append the supplied deadline note.",
+  "function": {
+    "python": "rounds_wrappers.pending_text",
+    "rust_op": "pr_report.pending_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "applies": true,
+      "empty": true
+    }
+  ],
+  "kwargs": {
+    "deadline_note": " (the wait budget expired)"
+  }
+}

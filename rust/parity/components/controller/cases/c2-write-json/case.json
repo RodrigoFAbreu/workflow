@@ -1,0 +1,33 @@
+{
+  "id": "c2-write-json",
+  "kind": "function",
+  "note": "Canonical JSON, parents made, mode 0644.",
+  "function": {
+    "python": "runtime_wrappers.write_json",
+    "rust_op": "runtime.write_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "sub/dir/r.json",
+    {
+      "b": [
+        1,
+        {
+          "__float__": "1e-07"
+        },
+        null
+      ],
+      "a": "é"
+    }
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "c1b-stage-of-unknown",
+  "kind": "function",
+  "note": "Look up a protocol action and fall back for other values.",
+  "function": {
+    "python": "controller.review_rounds.stage_of",
+    "rust_op": "review_rounds.stage_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "pr.review.external"
+  ]
+}

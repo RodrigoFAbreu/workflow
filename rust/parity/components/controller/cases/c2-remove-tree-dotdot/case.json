@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-tree-dotdot",
+  "kind": "function",
+  "note": "A .. component is refused.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "a/../b"
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "c1-title-trailing-newline",
+  "kind": "function",
+  "note": "One trailing newline goes; the space stays.",
+  "function": {
+    "python": "controller_wrappers.conventional_commit_parse",
+    "rust_op": "conventional_commit.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "feat: x \n"
+  ]
+}

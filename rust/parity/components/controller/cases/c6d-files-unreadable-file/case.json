@@ -1,0 +1,19 @@
+{
+  "id": "c6d-files-unreadable-file",
+  "kind": "function",
+  "note": "A command file without read permission is refused.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "commands"
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "commands/milestone-plan.md": "0o000"
+  }
+}

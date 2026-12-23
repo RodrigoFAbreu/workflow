@@ -1,0 +1,23 @@
+{
+  "id": "c2-remove-tree-below-link",
+  "kind": "function",
+  "note": "A symlink above the last component is refused.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "clone/build/art"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

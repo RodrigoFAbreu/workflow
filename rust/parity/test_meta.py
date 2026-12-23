@@ -21,7 +21,15 @@ CORPORA = [component.cases for component in components.discover().values()]
 DENY = [re.compile(p) for p in (rb"/home/", rb"/Users/", rb"/root/", rb"/opt/hostedtoolcache", rb"/usr/lib/python3", rb"/usr/local/lib/python3")]
 STDLIB_DENY = (rb"/opt/hostedtoolcache", rb"/usr/lib/python3", rb"/usr/local/lib/python3")
 # (case id, regex on the matched text): inputs that deliberately hold such a path.
-ALLOW = []
+ALLOW = [
+    # the case's own temporary home directory
+    ("c2-root-env", rb"/tmp/parity-[^/]+/side-[^/]+/home/ctl"),
+    ("c2-root-home", rb"/tmp/parity-[^/]+/side-[^/]+/home/"),
+    ("c2-root-no-repo", rb"/tmp/parity-[^/]+/side-[^/]+/home/workflow-controller"),
+    ("c2-settings-target", rb"/tmp/parity-[^/]+/side-[^/]+/home/s\.json"),
+    # ~root, from the password database
+    ("c2-root-named-user", rb"/root/no-such-c2"),
+]
 FIX = "run `python3 rust/parity/parity.py scrub-meta rust/parity/cases` to strip meta.json, and re-record other files from a /tmp checkout"
 
 

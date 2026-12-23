@@ -1,0 +1,16 @@
+{
+  "id": "c2-settings-read",
+  "kind": "function",
+  "note": "Through a symlink.",
+  "function": {
+    "python": "runtime_wrappers.read_settings_bytes",
+    "rust_op": "runtime.read_settings_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "l"
+  ],
+  "cwd_tree": true
+}

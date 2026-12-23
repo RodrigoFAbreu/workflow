@@ -1,0 +1,17 @@
+{
+  "id": "c6d-command-token-empty",
+  "kind": "function",
+  "note": "An empty command has no token.",
+  "function": {
+    "python": "decision_wrappers.command_token",
+    "rust_op": "decision.command_token",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ""
+    ]
+  ]
+}

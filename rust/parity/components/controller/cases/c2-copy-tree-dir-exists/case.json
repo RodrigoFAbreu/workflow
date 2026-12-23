@@ -1,0 +1,25 @@
+{
+  "id": "c2-copy-tree-dir-exists",
+  "kind": "function",
+  "note": "An existing directory where a directory goes.",
+  "function": {
+    "python": "runtime_wrappers.copy_tree",
+    "rust_op": "runtime.copy_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "src",
+    "t",
+    []
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

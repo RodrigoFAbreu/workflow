@@ -1,0 +1,93 @@
+{
+  "id": "c3-git-missing",
+  "kind": "function",
+  "note": "Without git: an error, a build version of 0.0.0, and answers of the probes.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/__init__.py",
+        "# pkg\n"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"generation\": 1}\n"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\ndynamic = [\"version\"]\n"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "-m",
+        "one"
+      ],
+      [
+        "env",
+        "PATH",
+        "/nonexistent"
+      ],
+      [
+        "version.tag_version",
+        "repo",
+        "HEAD"
+      ],
+      [
+        "version.source_version",
+        "repo"
+      ],
+      [
+        "version.local_build_version",
+        "repo"
+      ],
+      [
+        "identity.source_probe_failure",
+        "repo"
+      ],
+      [
+        "identity.resolve_runtime",
+        "repo"
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "identity.read_generation",
+        "repo"
+      ],
+      [
+        "handoff.read_committed_version",
+        "repo"
+      ]
+    ]
+  ]
+}

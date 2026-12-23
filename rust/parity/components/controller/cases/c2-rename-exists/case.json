@@ -1,0 +1,24 @@
+{
+  "id": "c2-rename-exists",
+  "kind": "function",
+  "note": "An existing destination stays, and so does the source.",
+  "function": {
+    "python": "runtime_wrappers.rename_exclusive",
+    "rust_op": "runtime.rename_exclusive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "seed",
+    "n"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

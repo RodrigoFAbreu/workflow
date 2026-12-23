@@ -26,9 +26,10 @@ class AffectedCratesTest(unittest.TestCase):
 
     def test_the_real_workspace_graph(self):
         self.assertEqual(DEPS["workflow-core"], {"workflow-pyast"})
-        for name in ("workflow", "workflow-controller", "workflow-pyvalue"):
+        for name in ("workflow", "workflow-pyvalue"):
             self.assertEqual(DEPS[name], {"workflow-core"})
-        self.assertEqual(DEPS["workflow-manager"], {"workflow-core", "workflow-pyvalue"})
+        for name in ("workflow-manager", "workflow-controller"):
+            self.assertEqual(DEPS[name], {"workflow-core", "workflow-pyvalue"})
         self.assertEqual(DEPS["workflow-pyast"], set())
         self.assertEqual(DIRS["workflow-core"], "rust/crates/workflow-core")
 

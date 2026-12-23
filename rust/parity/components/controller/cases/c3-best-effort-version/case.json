@@ -1,0 +1,65 @@
+{
+  "id": "c3-best-effort-version",
+  "kind": "function",
+  "note": "The source reader, then the package reader, then unknown.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "mkdir",
+        "site"
+      ],
+      [
+        "identity.best_effort_version",
+        "site"
+      ],
+      [
+        "identity.best_effort_version",
+        "absent"
+      ],
+      [
+        "write",
+        "site/controller/__init__.py",
+        ""
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "identity.best_effort_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\nversion = \"8.8.8\"\n"
+      ],
+      [
+        "identity.best_effort_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\nversion = \"8.8\"\n"
+      ],
+      [
+        "identity.best_effort_version",
+        "site"
+      ]
+    ]
+  ]
+}

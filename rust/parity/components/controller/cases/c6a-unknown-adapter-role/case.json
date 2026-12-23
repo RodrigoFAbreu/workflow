@@ -1,0 +1,16 @@
+{
+  "id": "c6a-unknown-adapter-role",
+  "kind": "function",
+  "note": "A role outside the table is a key error, never a worker.",
+  "function": {
+    "python": "routing_wrappers.check_role_harness",
+    "rust_op": "routing.check_role_harness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "nobody",
+    "codex"
+  ]
+}

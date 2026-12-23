@@ -1,0 +1,22 @@
+{
+  "id": "c1c-validation-enum-equality-float",
+  "kind": "function",
+  "note": "1.0 is in an enum that lists 1.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "enum": [
+        true
+      ]
+    },
+    {
+      "__float__": "1.0"
+    }
+  ]
+}

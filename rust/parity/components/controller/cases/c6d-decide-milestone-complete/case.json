@@ -1,0 +1,53 @@
+{
+  "id": "c6d-decide-milestone-complete",
+  "kind": "function",
+  "note": "A complete milestone has neither an action nor a gate.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "MILESTONE_COMPLETE",
+        "governing_workflow_version": "1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "MILESTONE_COMPLETE",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "MILESTONE_COMPLETE",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "MILESTONE_COMPLETE",
+        "governing_workflow_version": null,
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "MILESTONE_COMPLETE",
+        "governing_workflow_version": "3.0",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "MILESTONE_COMPLETE",
+        "governing_workflow_version": 1,
+        "plan_approval": null
+      }
+    ]
+  ]
+}

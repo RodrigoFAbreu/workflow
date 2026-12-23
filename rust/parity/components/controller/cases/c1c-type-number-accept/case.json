@@ -1,0 +1,20 @@
+{
+  "id": "c1c-type-number-accept",
+  "kind": "function",
+  "note": "The type number accepts a number.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "type": "number"
+    },
+    {
+      "__float__": "1.0"
+    }
+  ]
+}

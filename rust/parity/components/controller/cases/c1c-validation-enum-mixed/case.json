@@ -1,0 +1,22 @@
+{
+  "id": "c1c-validation-enum-mixed",
+  "kind": "function",
+  "note": "The refusal shows an enum of mixed types as Python prints it.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "enum": [
+        "x",
+        2,
+        null
+      ]
+    },
+    false
+  ]
+}

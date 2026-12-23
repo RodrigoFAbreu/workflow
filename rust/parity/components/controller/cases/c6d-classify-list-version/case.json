@@ -1,0 +1,21 @@
+{
+  "id": "c6d-classify-list-version",
+  "kind": "function",
+  "note": "A list version raises while the triple is hashed.",
+  "function": {
+    "python": "decision_wrappers.classify_selected_action",
+    "rust_op": "decision.classify_selected_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "PLANNING",
+        [],
+        "/milestone-plan"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "c2-exec-missing",
+  "kind": "function",
+  "note": "A missing file.",
+  "function": {
+    "python": "runtime_wrappers.make_executable",
+    "rust_op": "runtime.make_executable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "none"
+  ],
+  "cwd_tree": true
+}

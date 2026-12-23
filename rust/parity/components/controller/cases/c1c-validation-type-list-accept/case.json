@@ -1,0 +1,21 @@
+{
+  "id": "c1c-validation-type-list-accept",
+  "kind": "function",
+  "note": "One of two types matches.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    null
+  ]
+}

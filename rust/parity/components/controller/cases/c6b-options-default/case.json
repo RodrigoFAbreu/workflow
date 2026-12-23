@@ -1,0 +1,16 @@
+{
+  "id": "c6b-options-default",
+  "kind": "function",
+  "note": "Built-in routes form a one-entry chain.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {}
+  ]
+}

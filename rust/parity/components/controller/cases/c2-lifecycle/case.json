@@ -1,0 +1,32 @@
+{
+  "id": "c2-lifecycle",
+  "kind": "function",
+  "note": "Taken and released twice.",
+  "function": {
+    "python": "runtime_wrappers.lock_acquire",
+    "rust_op": "lock.acquire",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c",
+        "message": "c",
+        "files": {
+          "f": "x"
+        }
+      }
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

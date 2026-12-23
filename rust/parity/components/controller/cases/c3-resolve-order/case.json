@@ -1,0 +1,124 @@
+{
+  "id": "c3-resolve-order",
+  "kind": "function",
+  "note": "Two things wrong: a .git beside build info first, then the metadata, then the build info.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "write",
+        "site/controller/__init__.py",
+        ""
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "x,,\n"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"x\", \"version\": \"9.9.9\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/.git",
+        "junk"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "remove",
+        "site/controller/BUILD_INFO.json"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "remove",
+        "site/.git"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "symlink",
+        "gone",
+        "site/.git"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "remove",
+        "site"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ]
+    ]
+  ],
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

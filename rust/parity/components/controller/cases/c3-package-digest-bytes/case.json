@@ -1,0 +1,54 @@
+{
+  "id": "c3-package-digest-bytes",
+  "kind": "function",
+  "note": "Names that are not UTF-8 enter both digests as Python's escapes.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "mkdir",
+        "pkg"
+      ],
+      [
+        "write-hex",
+        "pkg",
+        "ff61",
+        "00"
+      ],
+      [
+        "write-hex",
+        "pkg",
+        "c3a9ff",
+        "01"
+      ],
+      [
+        "write",
+        "pkg/\ue000",
+        "p"
+      ],
+      [
+        "write",
+        "pkg/\ud800\udc00",
+        "q"
+      ],
+      [
+        "buildinfo.compute_package_digest",
+        "pkg"
+      ],
+      [
+        "identity.compute_tree_digest",
+        "pkg"
+      ],
+      [
+        "remove",
+        "pkg"
+      ]
+    ]
+  ]
+}

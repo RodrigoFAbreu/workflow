@@ -1,0 +1,18 @@
+{
+  "id": "c1c-type-integer-accept",
+  "kind": "function",
+  "note": "The type integer accepts an integer.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "type": "integer"
+    },
+    1
+  ]
+}

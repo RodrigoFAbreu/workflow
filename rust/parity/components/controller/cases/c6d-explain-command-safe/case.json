@@ -1,0 +1,18 @@
+{
+  "id": "c6d-explain-command-safe",
+  "kind": "function",
+  "note": "A plain root and id stay unquoted.",
+  "function": {
+    "python": "decision_wrappers.explain_gate_command",
+    "rust_op": "decision.explain_gate_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "/srv/x_1%+,-.:=@",
+    [
+      "wi-1"
+    ]
+  ]
+}

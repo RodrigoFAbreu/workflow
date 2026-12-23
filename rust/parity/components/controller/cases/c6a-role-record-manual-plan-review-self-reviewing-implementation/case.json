@@ -1,0 +1,17 @@
+{
+  "id": "c6a-role-record-manual-plan-review-self-reviewing-implementation",
+  "kind": "function",
+  "note": "The role of /record-manual-plan-review in the phase SELF_REVIEWING_IMPLEMENTATION.",
+  "function": {
+    "python": "routing_wrappers.role_for",
+    "rust_op": "routing.role_for",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "SELF_REVIEWING_IMPLEMENTATION",
+    "/record-manual-plan-review wi-1",
+    true
+  ]
+}

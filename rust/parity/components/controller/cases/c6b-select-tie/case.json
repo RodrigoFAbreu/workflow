@@ -1,0 +1,29 @@
+{
+  "id": "c6b-select-tie",
+  "kind": "function",
+  "note": "Equal resume times retain the first hold.",
+  "function": {
+    "python": "routing_wrappers.select",
+    "rust_op": "routing.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "claude-code",
+      "codex"
+    ],
+    {},
+    {
+      "claude": {
+        "waitable": true,
+        "resume_at": 10
+      },
+      "codex": {
+        "waitable": true,
+        "resume_at": 10
+      }
+    }
+  ]
+}

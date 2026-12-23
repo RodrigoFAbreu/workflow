@@ -1,0 +1,25 @@
+{
+  "id": "c6d-order-vocabulary-first",
+  "kind": "function",
+  "note": "A vocabulary phase is refused before a bad version is looked at.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "SELF_REVIEWING_PLAN",
+        "governing_workflow_version": [
+          "2.1"
+        ],
+        "plan_approval": null
+      }
+    ]
+  ]
+}

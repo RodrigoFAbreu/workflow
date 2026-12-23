@@ -1,0 +1,18 @@
+{
+  "id": "c6b-load-full",
+  "kind": "function",
+  "note": "A full configuration preserves both fallback entries and their optional effort.",
+  "function": {
+    "python": "routing_wrappers.parse_routing_config",
+    "rust_op": "routing.parse_routing_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"schema_version\": 1, \"default\": {\"model\": \"claude-opus-5-5\", \"effort\": \"high\"}, \"roles\": {\"review-plan\": {\"harness\": \"claude-code\", \"fallback\": [{\"harness\": \"codex\", \"model\": \"gpt-5.4\", \"effort\": \"high\"}, {\"harness\": \"claude-code\", \"model\": \"claude-sonnet-5-5\"}]}}}"
+  ],
+  "kwargs": {
+    "path": "routing.json"
+  }
+}

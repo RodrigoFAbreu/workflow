@@ -1,0 +1,19 @@
+{
+  "id": "c2-ensure-read-only",
+  "kind": "function",
+  "note": "A parent without write permission.",
+  "function": {
+    "python": "runtime_wrappers.ensure_runtime_root",
+    "rust_op": "runtime.ensure_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "ro/x"
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "ro": "0o500"
+  }
+}

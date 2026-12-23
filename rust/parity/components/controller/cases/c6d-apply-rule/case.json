@@ -1,0 +1,44 @@
+{
+  "id": "c6d-apply-rule",
+  "kind": "function",
+  "note": "A declined selection loses the gate code; every other decision passes unchanged.",
+  "function": {
+    "python": "decision_wrappers.apply_dispatch_rule",
+    "rust_op": "decision.apply_dispatch_rule",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "phase": "PLANNING",
+        "command": "/milestone-plan w",
+        "automatic": true
+      },
+      {
+        "phase": "AMENDING_PLAN",
+        "command": "/milestone-plan w",
+        "automatic": true
+      },
+      {
+        "phase": "AMENDING_PLAN",
+        "command": "/milestone-plan w",
+        "automatic": false
+      },
+      {
+        "phase": "AMENDING_PLAN",
+        "command": null,
+        "automatic": true
+      },
+      {
+        "phase": {
+          "no_phase": true
+        },
+        "command": "/milestone-plan",
+        "automatic": true
+      }
+    ],
+    "2.1"
+  ]
+}

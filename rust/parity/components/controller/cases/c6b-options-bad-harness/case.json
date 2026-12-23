@@ -1,0 +1,20 @@
+{
+  "id": "c6b-options-bad-harness",
+  "kind": "function",
+  "note": "An unknown harness assignment is refused.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "cli_role_harnesses": {
+        "review-plan": "unknown"
+      }
+    }
+  ]
+}

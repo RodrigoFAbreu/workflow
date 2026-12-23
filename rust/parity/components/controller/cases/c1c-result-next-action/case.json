@@ -1,0 +1,57 @@
+{
+  "id": "c1c-result-next-action",
+  "kind": "function",
+  "note": "A wrong type inside a next-action result.",
+  "function": {
+    "python": "schema_wrappers.validate_result",
+    "rust_op": "protocol_schema.validate_result",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    "next-action",
+    {
+      "row": 1,
+      "basis": {
+        "work_item_id": "wi",
+        "state_revision": 3,
+        "state_identity": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "phase": "PLANNING",
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "checkpoints": {
+          "CP1": "COMPLETE"
+        }
+      },
+      "snapshot": {
+        "phase": "PLANNING"
+      },
+      "disposition": "automatic",
+      "action": {
+        "id": "plan.author",
+        "arguments": {
+          "work_item_id": "wi"
+        },
+        "invocation": "/milestone-plan wi",
+        "worker": {
+          "role": "planner",
+          "fresh_session": true,
+          "independent_of": [],
+          "user_only": false
+        },
+        "allowed_results": [
+          "progress",
+          "gate_reached"
+        ]
+      },
+      "satisfied_by": null,
+      "alternatives": [],
+      "reason": {
+        "code": "plan_needed",
+        "text": "a plan is needed",
+        "remedy": null
+      }
+    }
+  ]
+}

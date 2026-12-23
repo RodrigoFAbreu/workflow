@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-tree-double-slash",
+  "kind": "function",
+  "note": "// is not / for pathlib.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "/",
+    "//x"
+  ],
+  "cwd_tree": true
+}

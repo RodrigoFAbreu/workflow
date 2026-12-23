@@ -1,0 +1,17 @@
+{
+  "id": "c2-restrict-link",
+  "kind": "function",
+  "note": "A symlink is refused.",
+  "function": {
+    "python": "runtime_wrappers.restrict_to_owner",
+    "rust_op": "runtime.restrict_to_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "l"
+  ],
+  "cwd_tree": true
+}

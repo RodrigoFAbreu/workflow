@@ -1,0 +1,32 @@
+{
+  "id": "c2-settings-write",
+  "kind": "function",
+  "note": "A symlinked file stays a symlink.",
+  "function": {
+    "python": "runtime_wrappers.write_settings_atomically",
+    "rust_op": "runtime.write_settings_atomically",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "l.json",
+    {
+      "b": [
+        1,
+        {
+          "__float__": "1e-07"
+        },
+        null
+      ],
+      "a": "é"
+    }
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

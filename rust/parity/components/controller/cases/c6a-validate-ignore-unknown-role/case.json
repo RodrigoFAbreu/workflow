@@ -1,0 +1,25 @@
+{
+  "id": "c6a-validate-ignore-unknown-role",
+  "kind": "function",
+  "note": "An unknown role is left out and listed in the settings section.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "roles": {
+        "nobody": {}
+      }
+    }
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "where": "routing.",
+    "require_schema_version": false,
+    "unknown": "ignore"
+  }
+}

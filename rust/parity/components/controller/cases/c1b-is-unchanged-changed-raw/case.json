@@ -1,0 +1,16 @@
+{
+  "id": "c1b-is-unchanged-changed-raw",
+  "kind": "function",
+  "note": "A newline in the output changes its digest.",
+  "function": {
+    "python": "controller.pr_report.is_unchanged",
+    "rust_op": "pr_report.is_unchanged",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "abc\n",
+    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  ]
+}

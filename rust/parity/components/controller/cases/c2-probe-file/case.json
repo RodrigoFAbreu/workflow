@@ -1,0 +1,15 @@
+{
+  "id": "c2-probe-file",
+  "kind": "function",
+  "note": "A missing file, a held one, a free one.",
+  "function": {
+    "python": "runtime_wrappers.lock_probe_file",
+    "rust_op": "lock.probe_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "jobs/j/supervisor.lock"
+  ]
+}

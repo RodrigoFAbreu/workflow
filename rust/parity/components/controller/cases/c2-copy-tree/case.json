@@ -1,0 +1,33 @@
+{
+  "id": "c2-copy-tree",
+  "kind": "function",
+  "note": "Order, links as links, modes, skipped entries.",
+  "function": {
+    "python": "runtime_wrappers.copy_tree",
+    "rust_op": "runtime.copy_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "src",
+    "t/u",
+    [
+      "d/skipped",
+      "skip.me"
+    ]
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "src/d/run.sh": "0o750",
+    "src/a.txt": "0o400",
+    "src/d": "0o500"
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "c6b-check-extra",
+  "kind": "function",
+  "note": "An added model is accepted for its harness.",
+  "function": {
+    "python": "routing_wrappers.check_route_values",
+    "rust_op": "routing.check_route_values",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    "claude-code",
+    "custom",
+    null,
+    {
+      "claude-code": [
+        "custom"
+      ]
+    }
+  ]
+}

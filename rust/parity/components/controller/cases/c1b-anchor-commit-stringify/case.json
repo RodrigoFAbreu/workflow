@@ -1,0 +1,24 @@
+{
+  "id": "c1b-anchor-commit-stringify",
+  "kind": "function",
+  "note": "A truthy commit value uses Python's string conversion.",
+  "function": {
+    "python": "rounds_wrappers.anchor_commit",
+    "rust_op": "pr_report.anchor_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "technical_approval": {
+        "reviewed_content_commit": [
+          true,
+          null,
+          123456789012345678901234567890
+        ],
+        "approved_review_content_id": 1
+      }
+    }
+  ]
+}

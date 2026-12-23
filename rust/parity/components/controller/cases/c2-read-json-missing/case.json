@@ -1,0 +1,16 @@
+{
+  "id": "c2-read-json-missing",
+  "kind": "function",
+  "note": "A missing file is None.",
+  "function": {
+    "python": "runtime_wrappers.read_json",
+    "rust_op": "runtime.read_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "d/r"
+  ],
+  "cwd_tree": true
+}

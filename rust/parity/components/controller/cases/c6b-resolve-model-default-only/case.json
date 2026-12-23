@@ -1,0 +1,22 @@
+{
+  "id": "c6b-resolve-model-default-only",
+  "kind": "function",
+  "note": "A configured default model overrides the built-in model.",
+  "function": {
+    "python": "routing_wrappers.resolve_route",
+    "rust_op": "routing.resolve_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan"
+  ],
+  "kwargs": {
+    "config": {
+      "default": {
+        "model": "default-only"
+      }
+    }
+  }
+}

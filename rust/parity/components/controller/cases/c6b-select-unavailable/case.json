@@ -1,0 +1,23 @@
+{
+  "id": "c6b-select-unavailable",
+  "kind": "function",
+  "note": "The first launcher error is retained.",
+  "function": {
+    "python": "routing_wrappers.select",
+    "rust_op": "routing.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "claude-code",
+      "codex"
+    ],
+    {
+      "claude-code": "first",
+      "codex": "second"
+    },
+    {}
+  ]
+}

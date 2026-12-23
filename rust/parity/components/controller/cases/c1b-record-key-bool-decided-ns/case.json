@@ -1,0 +1,21 @@
+{
+  "id": "c1b-record-key-bool-decided-ns",
+  "kind": "function",
+  "note": "A boolean decision time sorts as zero.",
+  "function": {
+    "python": "rounds_wrappers.record_key",
+    "rust_op": "review_rounds.record_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "created_at": true,
+      "protocol": {
+        "decided_ns": true
+      },
+      "job_id": 41
+    }
+  ]
+}

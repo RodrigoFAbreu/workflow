@@ -1,0 +1,18 @@
+{
+  "id": "c2-root-named-user",
+  "kind": "function",
+  "note": "~root, from the password database.",
+  "function": {
+    "python": "runtime_wrappers.resolve_runtime_root",
+    "rust_op": "runtime.resolve_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "~root/no-such-c2",
+    ".",
+    "source",
+    {}
+  ]
+}

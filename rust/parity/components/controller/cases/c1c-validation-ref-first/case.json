@@ -1,0 +1,24 @@
+{
+  "id": "c1c-validation-ref-first",
+  "kind": "function",
+  "note": "The schema behind a $ref is checked before its neighbours.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "$defs": {
+        "x": {
+          "type": "integer"
+        }
+      },
+      "$ref": "#/$defs/x",
+      "type": "string"
+    },
+    false
+  ]
+}

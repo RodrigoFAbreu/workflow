@@ -1,0 +1,24 @@
+{
+  "id": "c2-create-json-dangling",
+  "kind": "function",
+  "note": "A dangling symlink inside the root: its target is made.",
+  "function": {
+    "python": "runtime_wrappers.create_json",
+    "rust_op": "runtime.create_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "l",
+    {}
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

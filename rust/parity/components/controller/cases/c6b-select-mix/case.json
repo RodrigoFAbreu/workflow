@@ -1,0 +1,27 @@
+{
+  "id": "c6b-select-mix",
+  "kind": "function",
+  "note": "A hold wins over an earlier launcher error.",
+  "function": {
+    "python": "routing_wrappers.select",
+    "rust_op": "routing.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "claude-code",
+      "codex"
+    ],
+    {
+      "claude-code": "missing"
+    },
+    {
+      "codex": {
+        "waitable": true,
+        "resume_at": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "c6d-id-int-implementing-gate",
+  "kind": "function",
+  "note": "A true id of type int cannot be quoted for the gate.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": 5,
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      }
+    ]
+  ]
+}

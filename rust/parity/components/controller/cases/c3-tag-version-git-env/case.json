@@ -1,0 +1,132 @@
+{
+  "id": "c3-tag-version-git-env",
+  "kind": "function",
+  "note": "A GIT_DIR of the caller does not point the reader at another repository.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/__init__.py",
+        "# pkg\n"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"generation\": 1}\n"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\ndynamic = [\"version\"]\n"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "-m",
+        "one"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "tag",
+        "v1.0.0"
+      ],
+      [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "other"
+      ],
+      [
+        "write",
+        "other/controller/__init__.py",
+        "# pkg\n"
+      ],
+      [
+        "write",
+        "other/controller/GENERATION.json",
+        "{\"generation\": 9}\n"
+      ],
+      [
+        "write",
+        "other/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\ndynamic = [\"version\"]\n"
+      ],
+      [
+        "git",
+        "-C",
+        "other",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "other",
+        "commit",
+        "-q",
+        "-m",
+        "one"
+      ],
+      [
+        "git",
+        "-C",
+        "other",
+        "tag",
+        "v2.0.0"
+      ],
+      [
+        "env",
+        "GIT_DIR",
+        "../other/.git"
+      ],
+      [
+        "version.tag_version",
+        "repo",
+        "HEAD"
+      ],
+      [
+        "version.source_version",
+        "repo"
+      ],
+      [
+        "env",
+        "GIT_DIR",
+        null
+      ],
+      [
+        "version.tag_version",
+        "repo",
+        "HEAD"
+      ]
+    ]
+  ]
+}

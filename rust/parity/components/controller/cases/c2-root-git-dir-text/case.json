@@ -1,0 +1,20 @@
+{
+  "id": "c2-root-git-dir-text",
+  "kind": "function",
+  "note": "Python reads git's answer as UTF-8 and only the exit code matters.",
+  "function": {
+    "python": "runtime_wrappers.resolve_runtime_root",
+    "rust_op": "runtime.resolve_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    "missing",
+    "source",
+    {
+      "XDG_STATE_HOME": "/x"
+    }
+  ]
+}

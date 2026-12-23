@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-file",
+  "kind": "function",
+  "note": "A file.",
+  "function": {
+    "python": "runtime_wrappers.remove_file",
+    "rust_op": "runtime.remove_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "d/f"
+  ],
+  "cwd_tree": true
+}

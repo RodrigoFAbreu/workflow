@@ -1,0 +1,16 @@
+{
+  "id": "c6d-files-order-read-before-unknown",
+  "kind": "function",
+  "note": "The files are taken in order, so an unknown name before an unreadable file wins.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "commands"
+  ],
+  "cwd_tree": true
+}

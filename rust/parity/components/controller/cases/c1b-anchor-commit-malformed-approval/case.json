@@ -1,0 +1,25 @@
+{
+  "id": "c1b-anchor-commit-malformed-approval",
+  "kind": "function",
+  "note": "The head can supply an anchor when approval is not an object.",
+  "function": {
+    "python": "rounds_wrappers.anchor_commit",
+    "rust_op": "pr_report.anchor_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "technical_approval": [
+        {
+          "reviewed_content_commit": "approved",
+          "approved_review_content_id": "content"
+        }
+      ],
+      "reviewed_implementation_head": {
+        "commit": "head"
+      }
+    }
+  ]
+}

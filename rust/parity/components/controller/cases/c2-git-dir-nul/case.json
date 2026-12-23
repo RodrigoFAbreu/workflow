@@ -1,0 +1,15 @@
+{
+  "id": "c2-git-dir-nul",
+  "kind": "function",
+  "note": "A NUL in the path.",
+  "function": {
+    "python": "runtime_wrappers.lock_resolve_git_dir",
+    "rust_op": "lock.resolve_git_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "a\u0000b"
+  ]
+}

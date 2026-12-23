@@ -1,0 +1,21 @@
+{
+  "id": "c6d-classify-blank",
+  "kind": "function",
+  "note": "A blank command raises an index error.",
+  "function": {
+    "python": "decision_wrappers.classify_selected_action",
+    "rust_op": "decision.classify_selected_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "PLANNING",
+        "2.1",
+        " \t "
+      ]
+    ]
+  ]
+}

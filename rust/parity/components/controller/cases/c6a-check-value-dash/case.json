@@ -1,0 +1,15 @@
+{
+  "id": "c6a-check-value-dash",
+  "kind": "function",
+  "note": "A leading dash would be read as an option.",
+  "function": {
+    "python": "routing_wrappers.check_value",
+    "rust_op": "routing.check_value",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "-bad"
+  ]
+}

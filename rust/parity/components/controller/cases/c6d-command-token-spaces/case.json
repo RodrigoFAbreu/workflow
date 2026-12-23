@@ -1,0 +1,17 @@
+{
+  "id": "c6d-command-token-spaces",
+  "kind": "function",
+  "note": "A command of Unicode spaces only has no token.",
+  "function": {
+    "python": "decision_wrappers.command_token",
+    "rust_op": "decision.command_token",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "\u00a0\u3000\u001d\n"
+    ]
+  ]
+}

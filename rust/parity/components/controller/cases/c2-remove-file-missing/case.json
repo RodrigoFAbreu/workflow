@@ -1,0 +1,23 @@
+{
+  "id": "c2-remove-file-missing",
+  "kind": "function",
+  "note": "A missing file is an error.",
+  "function": {
+    "python": "runtime_wrappers.remove_file",
+    "rust_op": "runtime.remove_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "none"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

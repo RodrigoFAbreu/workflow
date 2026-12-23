@@ -1,0 +1,33 @@
+{
+  "id": "c2-create-json",
+  "kind": "function",
+  "note": "A new record.",
+  "function": {
+    "python": "runtime_wrappers.create_json",
+    "rust_op": "runtime.create_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "m/r.json",
+    {
+      "b": [
+        1,
+        {
+          "__float__": "1e-07"
+        },
+        null
+      ],
+      "a": "é"
+    }
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

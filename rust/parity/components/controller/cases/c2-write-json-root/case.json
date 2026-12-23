@@ -1,0 +1,24 @@
+{
+  "id": "c2-write-json-root",
+  "kind": "function",
+  "note": "The path . names the root itself: Python's temporary file lies beside the root.",
+  "function": {
+    "python": "runtime_wrappers.write_json",
+    "rust_op": "runtime.write_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    ".",
+    {}
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "c6a-check-harness-type",
+  "kind": "function",
+  "note": "A number is no harness name.",
+  "function": {
+    "python": "routing_wrappers.check_harness",
+    "rust_op": "routing.check_harness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    42
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "c3-handoff-record",
+  "kind": "function",
+  "note": "The record and its file: jobs sorted, unknown values null.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "mkdir",
+        "rt"
+      ],
+      [
+        "handoff.write_handoff_record",
+        "rt",
+        [
+          1,
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          2,
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "repo",
+          "1.0.0",
+          "2.0.0"
+        ],
+        [
+          "b",
+          "a",
+          "\u00e9",
+          "B"
+        ],
+        [
+          "c10",
+          "c9"
+        ],
+        "workflow-controller run --plan p",
+        "2000-01-01T00:00:00Z"
+      ],
+      [
+        "handoff.write_handoff_record",
+        "rt2",
+        [
+          1,
+          null,
+          2,
+          null,
+          "repo/./x",
+          null,
+          null
+        ],
+        [],
+        [],
+        "workflow-controller run --plan p",
+        "2000-01-01T00:00:00Z"
+      ],
+      [
+        "handoff.write_handoff_record",
+        "rt/deep/er",
+        [
+          true,
+          null,
+          1000000000000000000000000000000,
+          null,
+          "repo",
+          null,
+          null
+        ],
+        [],
+        [],
+        "workflow-controller run --plan p",
+        "2000-01-01T00:00:00Z"
+      ],
+      [
+        "write",
+        "file",
+        "x"
+      ],
+      [
+        "handoff.write_handoff_record",
+        "file",
+        [
+          1,
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          2,
+          "cccccccccccccccccccccccccccccccccccccccc",
+          "repo",
+          "1.0.0",
+          "2.0.0"
+        ],
+        [],
+        [],
+        "workflow-controller run --plan p",
+        "2000-01-01T00:00:00Z"
+      ]
+    ]
+  ],
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

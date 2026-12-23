@@ -1,0 +1,15 @@
+{
+  "id": "c6a-check-value-empty",
+  "kind": "function",
+  "note": "An empty model or effort is refused.",
+  "function": {
+    "python": "routing_wrappers.check_value",
+    "rust_op": "routing.check_value",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    ""
+  ]
+}

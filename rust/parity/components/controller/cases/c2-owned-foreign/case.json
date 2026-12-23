@@ -1,0 +1,15 @@
+{
+  "id": "c2-owned-foreign",
+  "kind": "function",
+  "note": "A file of another user (root).",
+  "function": {
+    "python": "runtime_wrappers.read_owned_file",
+    "rust_op": "runtime.read_owned_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "/etc/passwd"
+  ]
+}

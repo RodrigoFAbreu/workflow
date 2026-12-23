@@ -1,0 +1,16 @@
+{
+  "id": "c6d-files-user-only-wins",
+  "kind": "function",
+  "note": "A recogniser outranks the name lists.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "commands"
+  ],
+  "cwd_tree": true
+}

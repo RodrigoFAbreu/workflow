@@ -1,0 +1,99 @@
+{
+  "id": "c6d-approval-wrong-status",
+  "kind": "function",
+  "note": "Only the exact text CURRENT is a current approval.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "status": "current"
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "status": "CURRENT "
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "status": null
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "status": true
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "status": 1
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "status": [
+            "CURRENT"
+          ]
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "status": {
+            "status": "CURRENT"
+          }
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "status": "it's"
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {}
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "Status": "CURRENT"
+        }
+      }
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "c2-locks-hex",
+  "kind": "function",
+  "note": "A line that does not parse.",
+  "function": {
+    "python": "controller.lock._lock_entries",
+    "rust_op": "lock.lock_entries",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "1: FLOCK A W 1 0x:0:1 0 EOF"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "c2-settings-lock-read-only",
+  "kind": "function",
+  "note": "The directory cannot be written.",
+  "function": {
+    "python": "runtime_wrappers.held",
+    "rust_op": "runtime.held",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "settings",
+    "cfg/s.json",
+    "cfg/s.json.lock"
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "cfg": "0o500"
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

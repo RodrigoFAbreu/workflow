@@ -1,0 +1,63 @@
+# Slice C3: `controller/version.py`, `buildinfo.py`, `handoff.py` and `identity.py` without
+# `materialise`, `pin` and `current`. The parity cases are
+# rust/parity/components/controller/cases/c3-*. These classes have no verdict:
+#
+# - `test_identity.py::ResolveRuntimeTest`: the answers and the absent Git calls are mirrored
+#   (c3-resolve-*, tests/identity.rs); the exit codes of `step` and the output of `status` are not.
+# - `test_identity.py::GenerationSourceRuleTest`: the rule is mirrored (c3-read-generation); that
+#   `materialise` records it, and refuses a dirty tree, is not.
+# - `test_version_authority.py::SourceRuntimeTest` and `PackageRuntimeTest`: `resolve_runtime` is
+#   mirrored (c3-resolve-*, c3-package-version-*); `--version` and `pin` are not.
+# - `test_version_authority.py::PinnedChildTest`: the version of a snapshot and the refusal of a pin
+#   without one are mirrored (c3-snapshot-version, c3-pinned-version); `materialise` and `pin` are
+#   not.
+# - `test_version_authority.py::SingleAuthorityTest` and `FixtureTest`, and
+#   `test_buildinfo.py::VersionSourceTest`: about the files of the Python repository, except the tag
+#   round trip, which is mirrored (c3-tags).
+# - The other classes of `test_identity.py`, and `test_packaged_runtime.py`: they need
+#   `materialise`, `pin`, the command line or an installed wheel.
+
+["test_version_authority.py::ReadersTest"]
+verdict = "mirrored"
+reason = "A static version before the tags, none when dynamic or absent, each refusal, and the one distribution that owns the package. A made checkout stands for the Python repository."
+evidence = ["rust/parity/components/controller/cases/c3-static-version", "rust/parity/components/controller/cases/c3-pyproject-read", "rust/parity/components/controller/cases/c3-tag-version", "rust/parity/components/controller/cases/c3-package-version", "rust/parity/components/controller/cases/c3-package-version-two", "rust/crates/workflow-controller/tests/version.rs"]
+
+["test_version_authority.py::TagVersionTest"]
+verdict = "mirrored"
+reason = "The highest reachable release tag of either kind, the ignored names, an unborn HEAD, the refusals, no git, a foreign GIT_DIR, and the version of a local build."
+evidence = ["rust/parity/components/controller/cases/c3-tag-version", "rust/parity/components/controller/cases/c3-tag-version-roots", "rust/parity/components/controller/cases/c3-tag-version-git-env", "rust/parity/components/controller/cases/c3-git-missing", "rust/parity/components/controller/cases/c3-resolve-untracked"]
+
+["test_version_authority.py::HandoffVersionTest"]
+verdict = "mirrored"
+reason = "The version of the committed HEAD, static or from its tags, and none for a malformed one."
+evidence = ["rust/parity/components/controller/cases/c3-committed-version"]
+
+["test_buildinfo.py::PackageDigestTest"]
+verdict = "mirrored"
+reason = "The digest over the same trees, after each kind of change; the change of mode is a Rust test."
+evidence = ["rust/parity/components/controller/cases/c3-package-digest", "rust/parity/components/controller/cases/c3-package-digest-bytes", "rust/parity/components/controller/cases/c3-file-hashes", "rust/crates/workflow-controller/tests/buildinfo.rs"]
+
+["test_buildinfo.py::ValidateBuildInfoTest"]
+verdict = "mirrored"
+reason = "Each accepted form and each refusal, and which one is named when several apply."
+evidence = ["rust/parity/components/controller/cases/c3-build-info", "rust/parity/components/controller/cases/c3-build-info-order"]
+
+["test_identity.py::RuntimeRecordTest"]
+verdict = "mirrored"
+reason = "Every field of the block, for a release package and the other kinds."
+evidence = ["rust/parity/components/controller/cases/c3-runtime-record"]
+
+["test_handoff.py::DetectTest"]
+verdict = "mirrored"
+reason = "A newer, equal or older committed generation, an uncommitted one, an unpinned identity, and a missing or malformed file."
+evidence = ["rust/parity/components/controller/cases/c3-detect-source", "rust/parity/components/controller/cases/c3-detect-source-refused"]
+
+["test_handoff.py::PackageHandoffTest"]
+verdict = "mirrored"
+reason = "A newer, equal, older, missing and dirty installed package; that no git starts is a Rust test."
+evidence = ["rust/parity/components/controller/cases/c3-detect-package", "rust/crates/workflow-controller/tests/identity.rs"]
+
+["test_handoff.py::WriteHandoffRecordTest"]
+verdict = "mirrored"
+reason = "The record that is returned and the file, with the jobs sorted."
+evidence = ["rust/parity/components/controller/cases/c3-handoff-record"]

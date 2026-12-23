@@ -1,0 +1,23 @@
+{
+  "id": "c1b-split-cap-decision-unlisted",
+  "kind": "function",
+  "note": "An unrelated action is uncapped.",
+  "function": {
+    "python": "rounds_wrappers.split_cap_decision",
+    "rust_op": "review_rounds.split_cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.start",
+    [
+      100,
+      100
+    ],
+    [
+      6,
+      4
+    ]
+  ]
+}

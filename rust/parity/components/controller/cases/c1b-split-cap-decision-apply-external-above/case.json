@@ -1,0 +1,23 @@
+{
+  "id": "c1b-split-cap-decision-apply-external-above",
+  "kind": "function",
+  "note": "An apply with local room can hit the external cap.",
+  "function": {
+    "python": "rounds_wrappers.split_cap_decision",
+    "rust_op": "review_rounds.split_cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.apply_review",
+    [
+      5,
+      123456789012345678901234567890
+    ],
+    [
+      6,
+      4
+    ]
+  ]
+}

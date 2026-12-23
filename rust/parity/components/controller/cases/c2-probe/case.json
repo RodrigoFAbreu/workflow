@@ -1,0 +1,26 @@
+{
+  "id": "c2-probe",
+  "kind": "function",
+  "note": "Free, held by this process, free.",
+  "function": {
+    "python": "runtime_wrappers.lock_probe",
+    "rust_op": "lock.probe",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c",
+        "message": "c",
+        "files": {
+          "f": "x"
+        }
+      }
+    ]
+  }
+}

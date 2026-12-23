@@ -1,0 +1,16 @@
+{
+  "id": "c6d-files-body-mention",
+  "kind": "function",
+  "note": "A body that only mentions the flag leaves a selected command selected.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "commands"
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "c6b-select-held",
+  "kind": "function",
+  "note": "A held provider is not asked a second time.",
+  "function": {
+    "python": "routing_wrappers.select",
+    "rust_op": "routing.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "claude-code",
+      "claude-code"
+    ],
+    {},
+    {
+      "claude": {
+        "waitable": true,
+        "resume_at": 10
+      }
+    }
+  ]
+}

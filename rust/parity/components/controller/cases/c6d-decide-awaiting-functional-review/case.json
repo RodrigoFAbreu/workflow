@@ -1,0 +1,53 @@
+{
+  "id": "c6d-decide-awaiting-functional-review",
+  "kind": "function",
+  "note": "Functional review stops for a person.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_FUNCTIONAL_REVIEW",
+        "governing_workflow_version": "1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_FUNCTIONAL_REVIEW",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_FUNCTIONAL_REVIEW",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_FUNCTIONAL_REVIEW",
+        "governing_workflow_version": null,
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_FUNCTIONAL_REVIEW",
+        "governing_workflow_version": "3.0",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_FUNCTIONAL_REVIEW",
+        "governing_workflow_version": 1,
+        "plan_approval": null
+      }
+    ]
+  ]
+}

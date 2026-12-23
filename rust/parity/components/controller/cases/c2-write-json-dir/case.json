@@ -1,0 +1,24 @@
+{
+  "id": "c2-write-json-dir",
+  "kind": "function",
+  "note": "The target is a directory: the rename fails and the temporary file is removed.",
+  "function": {
+    "python": "runtime_wrappers.write_json",
+    "rust_op": "runtime.write_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "d",
+    {}
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

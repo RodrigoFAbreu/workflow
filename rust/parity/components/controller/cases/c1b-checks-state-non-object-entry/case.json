@@ -1,0 +1,21 @@
+{
+  "id": "c1b-checks-state-non-object-entry",
+  "kind": "function",
+  "note": "Apply the Workflow's precedence and normalization to the rollup.",
+  "function": {
+    "python": "controller.pr_report.checks_state",
+    "rust_op": "pr_report.checks_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "status": "COMPLETED",
+        "conclusion": "FAILURE"
+      },
+      true
+    ]
+  ]
+}

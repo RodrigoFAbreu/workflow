@@ -1,0 +1,23 @@
+{
+  "id": "c2-contained-prefix",
+  "kind": "function",
+  "note": "A sibling whose name starts with the root's name is outside.",
+  "function": {
+    "python": "runtime_wrappers.assert_contained",
+    "rust_op": "runtime.assert_contained",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "rt-other/x"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

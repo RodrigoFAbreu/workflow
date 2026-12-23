@@ -1,0 +1,19 @@
+{
+  "id": "c1b-pending-checks-pending",
+  "kind": "function",
+  "note": "Only an evidence gate with an unmet CI requirement and pending checks can wait.",
+  "function": {
+    "python": "rounds_wrappers.pending_checks",
+    "rust_op": "pr_report.pending_checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "[{\"state\": \"OPEN\", \"number\": 7, \"reviewDecision\": \"\", \"statusCheckRollup\": [{\"status\": \"IN_PROGRESS\", \"conclusion\": \"\"}]}]"
+  ],
+  "kwargs": {
+    "row": "38f",
+    "reason_text": "the automatic acceptance gate awaits a pull-request fact: ci_green: pending"
+  }
+}

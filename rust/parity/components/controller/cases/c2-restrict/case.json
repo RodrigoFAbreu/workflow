@@ -1,0 +1,17 @@
+{
+  "id": "c2-restrict",
+  "kind": "function",
+  "note": "Mode 0600.",
+  "function": {
+    "python": "runtime_wrappers.restrict_to_owner",
+    "rust_op": "runtime.restrict_to_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "seed"
+  ],
+  "cwd_tree": true
+}

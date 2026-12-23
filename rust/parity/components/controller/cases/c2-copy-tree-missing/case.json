@@ -1,0 +1,19 @@
+{
+  "id": "c2-copy-tree-missing",
+  "kind": "function",
+  "note": "A missing source; the destination is made first.",
+  "function": {
+    "python": "runtime_wrappers.copy_tree",
+    "rust_op": "runtime.copy_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "none",
+    "t",
+    []
+  ],
+  "cwd_tree": true
+}

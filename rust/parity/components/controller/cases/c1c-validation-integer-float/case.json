@@ -1,0 +1,20 @@
+{
+  "id": "c1c-validation-integer-float",
+  "kind": "function",
+  "note": "1.0 is not an integer.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "type": "integer"
+    },
+    {
+      "__float__": "1.0"
+    }
+  ]
+}

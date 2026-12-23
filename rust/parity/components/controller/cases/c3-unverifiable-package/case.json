@@ -1,0 +1,134 @@
+{
+  "id": "c3-unverifiable-package",
+  "kind": "function",
+  "note": "Built dirty or without provenance is refused unless allowed.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": false,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        false
+      ],
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": false,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        true
+      ],
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": true,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        false
+      ],
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": true,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        true
+      ],
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": null,
+          "source_dirty": null,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        false
+      ],
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": null,
+          "source_dirty": null,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        true
+      ],
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {
+          "source_dirty": 0
+        },
+        false
+      ],
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {
+          "source_dirty": 0
+        },
+        true
+      ],
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {},
+        false
+      ],
+      [
+        "identity.refuse_unverifiable_package",
+        "site",
+        {},
+        true
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c2-private-bytes",
+  "kind": "function",
+  "note": "Mode 0600 whatever the target's was.",
+  "function": {
+    "python": "runtime_wrappers.write_private_bytes",
+    "rust_op": "runtime.write_private_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "seed",
+    "new"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

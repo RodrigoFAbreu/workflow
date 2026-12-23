@@ -1,0 +1,19 @@
+{
+  "id": "c2-owned-group-write",
+  "kind": "function",
+  "note": "Writable by the group.",
+  "function": {
+    "python": "runtime_wrappers.read_owned_file",
+    "rust_op": "runtime.read_owned_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "f"
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "f": "0o620"
+  }
+}

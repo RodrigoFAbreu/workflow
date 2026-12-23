@@ -1,0 +1,16 @@
+{
+  "id": "c2-lifecycle-no-repo",
+  "kind": "function",
+  "note": "No repository, no lock.",
+  "function": {
+    "python": "runtime_wrappers.lock_acquire",
+    "rust_op": "lock.acquire",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "sub"
+  ],
+  "cwd_tree": true
+}

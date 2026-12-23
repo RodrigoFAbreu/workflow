@@ -1,0 +1,29 @@
+{
+  "id": "c6b-options-fallback",
+  "kind": "function",
+  "note": "An invalid fallback model identifies its chain position.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "config": {
+        "roles": {
+          "review-plan": {
+            "fallback": [
+              {
+                "harness": "claude-code",
+                "model": "invalid"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

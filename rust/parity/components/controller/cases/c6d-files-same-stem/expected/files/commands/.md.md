@@ -1,0 +1,1 @@
+Call workflow_state.validate_x_confirmation first.

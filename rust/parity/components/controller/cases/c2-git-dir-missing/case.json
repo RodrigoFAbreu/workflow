@@ -1,0 +1,15 @@
+{
+  "id": "c2-git-dir-missing",
+  "kind": "function",
+  "note": "A directory that does not exist, shown as given.",
+  "function": {
+    "python": "runtime_wrappers.lock_resolve_git_dir",
+    "rust_op": "lock.resolve_git_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "none//x/"
+  ]
+}

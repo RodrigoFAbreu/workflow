@@ -1,0 +1,18 @@
+{
+  "id": "c1b-record-key-malformed-protocol",
+  "kind": "function",
+  "note": "A non-object protocol and missing job ID use the defaults.",
+  "function": {
+    "python": "rounds_wrappers.record_key",
+    "rust_op": "review_rounds.record_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "created_at": "2026-10-01",
+      "protocol": []
+    }
+  ]
+}

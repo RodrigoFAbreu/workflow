@@ -1,0 +1,18 @@
+{
+  "id": "c1c-load-unknown-type",
+  "kind": "function",
+  "note": "A type name that does not exist.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "type": "float"
+    },
+    {}
+  ]
+}

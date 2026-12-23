@@ -1,0 +1,33 @@
+{
+  "id": "c6d-approval-stale",
+  "kind": "function",
+  "note": "A stale plan approval stops for a person.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": {
+          "status": "STALE"
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": {
+          "status": "STALE"
+        }
+      }
+    ]
+  ]
+}

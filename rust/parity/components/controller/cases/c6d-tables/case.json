@@ -1,0 +1,13 @@
+{
+  "id": "c6d-tables",
+  "kind": "function",
+  "note": "Every table and constant of the module, sets sorted and ordered tables in source order.",
+  "function": {
+    "python": "decision_wrappers.tables",
+    "rust_op": "decision.tables",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "c2-exec-dir",
+  "kind": "function",
+  "note": "A directory is refused.",
+  "function": {
+    "python": "runtime_wrappers.make_executable",
+    "rust_op": "runtime.make_executable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "d"
+  ],
+  "cwd_tree": true
+}

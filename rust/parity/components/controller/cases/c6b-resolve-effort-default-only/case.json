@@ -1,0 +1,22 @@
+{
+  "id": "c6b-resolve-effort-default-only",
+  "kind": "function",
+  "note": "A configured default effort overrides the built-in effort.",
+  "function": {
+    "python": "routing_wrappers.resolve_route",
+    "rust_op": "routing.resolve_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan"
+  ],
+  "kwargs": {
+    "config": {
+      "default": {
+        "effort": "default-only"
+      }
+    }
+  }
+}

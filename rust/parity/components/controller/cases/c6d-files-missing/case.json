@@ -1,0 +1,15 @@
+{
+  "id": "c6d-files-missing",
+  "kind": "function",
+  "note": "A missing commands directory is refused.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "nowhere"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "c6d-no-work-item",
+  "kind": "function",
+  "note": "Without a work item the bare plan command starts, or the one on a trunk tip.",
+  "function": {
+    "python": "decision_wrappers.decide_no_work_item",
+    "rust_op": "decision.decide_no_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      null,
+      "0123456789abcdef0123456789abcdef01234567",
+      "",
+      "main branch",
+      "\u00e9\n"
+    ]
+  ]
+}

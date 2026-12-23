@@ -1,0 +1,23 @@
+{
+  "id": "c2-log-create-exists",
+  "kind": "function",
+  "note": "An existing file is refused and kept.",
+  "function": {
+    "python": "runtime_wrappers.create_log_file",
+    "rust_op": "runtime.create_log_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "seed"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

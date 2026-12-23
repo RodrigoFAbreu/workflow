@@ -1,0 +1,18 @@
+{
+  "id": "c2-log-fill-missing",
+  "kind": "function",
+  "note": "The file must exist.",
+  "function": {
+    "python": "runtime_wrappers.fill_log_file",
+    "rust_op": "runtime.fill_log_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "none",
+    "x"
+  ],
+  "cwd_tree": true
+}

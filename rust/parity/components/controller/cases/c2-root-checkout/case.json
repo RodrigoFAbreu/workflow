@@ -1,0 +1,38 @@
+{
+  "id": "c2-root-checkout",
+  "kind": "function",
+  "note": "Row 3: a source runtime inside a Git checkout.",
+  "function": {
+    "python": "runtime_wrappers.resolve_runtime_root",
+    "rust_op": "runtime.resolve_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    ".",
+    "source",
+    {
+      "WORKFLOW_CONTROLLER_HOME": "",
+      "XDG_STATE_HOME": "xdg"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c",
+        "message": "c",
+        "files": {
+          "f": "x"
+        }
+      }
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

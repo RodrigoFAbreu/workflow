@@ -1,0 +1,15 @@
+{
+  "id": "c6a-check-value-type",
+  "kind": "function",
+  "note": "A number is no model or effort.",
+  "function": {
+    "python": "routing_wrappers.check_value",
+    "rust_op": "routing.check_value",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    42
+  ]
+}

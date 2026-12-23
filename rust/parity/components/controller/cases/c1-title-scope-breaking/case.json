@@ -1,0 +1,15 @@
+{
+  "id": "c1-title-scope-breaking",
+  "kind": "function",
+  "note": "Scope alphabet and the breaking mark.",
+  "function": {
+    "python": "controller_wrappers.conventional_commit_parse",
+    "rust_op": "conventional_commit.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "feat(a.b_c/d-9)!: x (#94)"
+  ]
+}

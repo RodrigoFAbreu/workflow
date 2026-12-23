@@ -1,0 +1,53 @@
+{
+  "id": "c6d-decide-awaiting-local-implementation-review",
+  "kind": "function",
+  "note": "The local implementation review starts at 2.2 only.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": "1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": null,
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": "3.0",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": 1,
+        "plan_approval": null
+      }
+    ]
+  ]
+}

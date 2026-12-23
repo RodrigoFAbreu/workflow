@@ -1,0 +1,20 @@
+{
+  "id": "c2-remove-tree-keep-none",
+  "kind": "function",
+  "note": "keep leaves the directory even when it keeps no child.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "job",
+    [
+      "none"
+    ]
+  ],
+  "cwd_tree": true
+}

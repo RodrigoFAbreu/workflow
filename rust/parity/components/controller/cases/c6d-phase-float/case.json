@@ -1,0 +1,25 @@
+{
+  "id": "c6d-phase-float",
+  "kind": "function",
+  "note": "A float phase is refused with its Python repr.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": {
+          "__float__": "1.5"
+        },
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      }
+    ]
+  ]
+}

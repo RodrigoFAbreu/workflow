@@ -1,0 +1,23 @@
+{
+  "id": "c6a-validate-ignore-roles-type",
+  "kind": "function",
+  "note": "Roles that are not an object are refused, in the settings section.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "roles": []
+    }
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "where": "routing.",
+    "require_schema_version": false,
+    "unknown": "ignore"
+  }
+}

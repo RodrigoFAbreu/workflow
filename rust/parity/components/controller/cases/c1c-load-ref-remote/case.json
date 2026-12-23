@@ -1,0 +1,18 @@
+{
+  "id": "c1c-load-ref-remote",
+  "kind": "function",
+  "note": "A $ref to another document.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "$ref": "https://example.invalid/schema"
+    },
+    {}
+  ]
+}

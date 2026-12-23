@@ -1,0 +1,21 @@
+{
+  "id": "c1b-current-round-no-evidence",
+  "kind": "function",
+  "note": "A missing snapshot and no jobs still give round one.",
+  "function": {
+    "python": "controller.review_rounds.current_round",
+    "rust_op": "review_rounds.current_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    "plan",
+    []
+  ],
+  "kwargs": {
+    "target_repo": "owner/repo",
+    "work_item_id": "item-1"
+  }
+}

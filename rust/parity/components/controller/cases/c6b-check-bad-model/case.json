@@ -1,0 +1,19 @@
+{
+  "id": "c6b-check-bad-model",
+  "kind": "function",
+  "note": "A model outside the accepted lists is refused.",
+  "function": {
+    "python": "routing_wrappers.check_route_values",
+    "rust_op": "routing.check_route_values",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    "claude-code",
+    "custom",
+    null,
+    {}
+  ]
+}

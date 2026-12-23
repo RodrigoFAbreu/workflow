@@ -1,0 +1,21 @@
+{
+  "id": "c6a-validate-refuse-top",
+  "kind": "function",
+  "note": "A routing config file must hold an object.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    []
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "where": "",
+    "require_schema_version": true,
+    "unknown": "refuse"
+  }
+}

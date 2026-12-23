@@ -1,0 +1,17 @@
+{
+  "id": "c1b-cap-decision-apply-above",
+  "kind": "function",
+  "note": "Compare a apply action above the legacy cap.",
+  "function": {
+    "python": "controller.review_rounds.cap_decision",
+    "rust_op": "review_rounds.cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.apply_review",
+    5,
+    4
+  ]
+}

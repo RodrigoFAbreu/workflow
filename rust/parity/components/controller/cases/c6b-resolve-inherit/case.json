@@ -1,0 +1,16 @@
+{
+  "id": "c6b-resolve-inherit",
+  "kind": "function",
+  "note": "An unnamed role inherits model and effort.",
+  "function": {
+    "python": "routing_wrappers.resolve_route",
+    "rust_op": "routing.resolve_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "milestone-plan"
+  ],
+  "kwargs": {}
+}

@@ -1,0 +1,71 @@
+# Slice C2: `controller/runtime.py` and `controller/lock.py`. The parity cases are
+# rust/parity/components/controller/cases/c2-*.
+#
+# `test_lock.py::InheritedDescriptorTest` has no verdict: four of its five tests are about the
+# message `controller/job.py` builds. The fifth, a child that inherited the lock keeps it, is
+# mirrored in rust/crates/workflow-controller/tests/lock.rs.
+
+["test_runtime.py::ResolveRuntimeRootTest"]
+verdict = "mirrored"
+reason = "The four rows of the ladder, their order, and row 3 for a source runtime only: the c2-root-* cases."
+evidence = ["rust/parity/components/controller/cases/c2-root-dir", "rust/parity/components/controller/cases/c2-root-env", "rust/parity/components/controller/cases/c2-root-checkout", "rust/parity/components/controller/cases/c2-root-package", "rust/parity/components/controller/cases/c2-root-no-repo", "rust/parity/components/controller/cases/c2-root-home"]
+
+["test_runtime.py::EnsureRuntimeRootTest"]
+verdict = "mirrored"
+reason = "A missing root is made, and one that cannot be made or written is the named refusal with its evidence."
+evidence = ["rust/parity/components/controller/cases/c2-ensure-new", "rust/parity/components/controller/cases/c2-ensure-read-only", "rust/parity/components/controller/cases/c2-ensure-probe-refused"]
+
+["test_runtime.py::WriteJsonTest"]
+verdict = "mirrored"
+reason = "Containment, the written bytes and a missing file are cases. The interrupted write is a Rust test with a real write failure, and the failed rename is a case."
+evidence = ["rust/parity/components/controller/cases/c2-write-json", "rust/parity/components/controller/cases/c2-write-json-escape", "rust/parity/components/controller/cases/c2-write-json-dir", "rust/parity/components/controller/cases/c2-read-json-missing", "rust/crates/workflow-controller/tests/runtime.rs"]
+
+["test_runtime.py::RemoveTreeTest"]
+verdict = "mirrored"
+reason = "A link above, as and beyond the last component, a dotdot component, missing parts, keep, a read-only subtree, and the forms of the root: the c2-remove-tree* cases."
+evidence = ["rust/parity/components/controller/cases/c2-remove-tree", "rust/parity/components/controller/cases/c2-remove-tree-below-link", "rust/parity/components/controller/cases/c2-remove-tree-dangling-above", "rust/parity/components/controller/cases/c2-remove-tree-link", "rust/parity/components/controller/cases/c2-remove-tree-link-out", "rust/parity/components/controller/cases/c2-remove-tree-dotdot", "rust/parity/components/controller/cases/c2-remove-tree-missing", "rust/parity/components/controller/cases/c2-remove-tree-keep", "rust/parity/components/controller/cases/c2-remove-tree-via-link", "rust/parity/components/controller/cases/c2-remove-tree-root-link", "rust/parity/components/controller/cases/c2-remove-tree-root", "rust/crates/workflow-controller/tests/runtime.rs", "rust/parity/components/controller/cases/c2-remove-tree-absolute-out"]
+
+["test_runtime.py::FillLogFileTest"]
+verdict = "mirrored"
+reason = "The file is filled and keeps its mode; a missing file, an escape and a symlink inside the root are refused."
+evidence = ["rust/parity/components/controller/cases/c2-log-fill", "rust/parity/components/controller/cases/c2-log-fill-missing", "rust/parity/components/controller/cases/c2-log-fill-escape", "rust/parity/components/controller/cases/c2-log-fill-link"]
+
+["test_runtime.py::UsageLockTest"]
+verdict = "mirrored"
+reason = "Exclusive while held and free after, in one process as a case and against a Python process in both directions as a Rust test."
+evidence = ["rust/parity/components/controller/cases/c2-usage-lock", "rust/crates/workflow-controller/tests/runtime.rs"]
+
+["test_runtime.py::MakeExecutableTest"]
+verdict = "mirrored"
+reason = "Mode 0700 with the bytes kept; a symlink, a directory, a missing file and an escape are refused."
+evidence = ["rust/parity/components/controller/cases/c2-exec", "rust/parity/components/controller/cases/c2-exec-link", "rust/parity/components/controller/cases/c2-exec-dir", "rust/parity/components/controller/cases/c2-exec-missing", "rust/parity/components/controller/cases/c2-exec-link-out"]
+
+["test_lock.py::AcquireContentionTest"]
+verdict = "mirrored"
+reason = "The second acquire in one process is a case with the whole refusal; other processes, both directions against Python, and nothing written into the target are Rust tests."
+evidence = ["rust/parity/components/controller/cases/c2-lifecycle", "rust/parity/components/controller/cases/c2-lifecycle-active", "rust/crates/workflow-controller/tests/lock.rs"]
+
+["test_lock.py::LifecycleLockErrorTest"]
+verdict = "mirrored"
+reason = "ENOLCK and EBADF from flock are unit tests of the lock module; the open that is refused is a case; the class tree is checked in tests/errors.rs."
+evidence = ["rust/crates/workflow-controller/src/lock.rs", "rust/parity/components/controller/cases/c2-lifecycle-open-failed", "rust/crates/workflow-controller/tests/errors.rs"]
+
+["test_lock.py::GitDirectoryUnresolvableTest"]
+verdict = "mirrored"
+reason = "The refusal with its evidence, no lock without a repository, the unknown probe, and the resolved directory."
+evidence = ["rust/parity/components/controller/cases/c2-git-dir", "rust/parity/components/controller/cases/c2-git-dir-none", "rust/parity/components/controller/cases/c2-lifecycle-no-repo", "rust/parity/components/controller/cases/c2-probe-no-repo"]
+
+["test_lock.py::ProbeRealFilesystemTest"]
+verdict = "mirrored"
+reason = "Held by a Python process, held by this one, free otherwise, and an acquire loop that the probe never disturbs. The mount device against st_dev is in the patched cases."
+evidence = ["rust/crates/workflow-controller/tests/lock.rs", "rust/crates/workflow-controller/src/lock.rs", "rust/parity/components/controller/cases/c2-probe", "rust/parity/components/controller/cases/c2-probe-free"]
+
+["test_lock.py::ProbePatchedProcTest"]
+verdict = "mirrored"
+reason = "Every patched view of the class, grouped by its answer."
+evidence = ["rust/parity/components/controller/cases/c2-probe-held", "rust/parity/components/controller/cases/c2-probe-free", "rust/parity/components/controller/cases/c2-probe-unknown"]
+
+["test_lock.py::ProbeChildPidNamespaceTest"]
+verdict = "mirrored"
+reason = "A probe in a child pid namespace answers unknown for a held lock whose taker it cannot see, and an acquire there is refused. Skipped where namespaces are unavailable, as in Python."
+evidence = ["rust/crates/workflow-controller/tests/lock.rs"]

@@ -1,0 +1,24 @@
+{
+  "id": "c2-private-bytes-escape",
+  "kind": "function",
+  "note": "Outside the root.",
+  "function": {
+    "python": "runtime_wrappers.write_private_bytes",
+    "rust_op": "runtime.write_private_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "../x",
+    "new"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

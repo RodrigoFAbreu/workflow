@@ -1,0 +1,16 @@
+{
+  "id": "c6a-load-missing",
+  "kind": "function",
+  "note": "A config file that does not exist.",
+  "function": {
+    "python": "routing_wrappers.load_routing_config",
+    "rust_op": "routing.load_routing_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "missing.json"
+  ],
+  "cwd_tree": true
+}

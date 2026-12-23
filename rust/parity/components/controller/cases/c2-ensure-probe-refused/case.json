@@ -1,0 +1,19 @@
+{
+  "id": "c2-ensure-probe-refused",
+  "kind": "function",
+  "note": "The root exists and cannot be written.",
+  "function": {
+    "python": "runtime_wrappers.ensure_runtime_root",
+    "rust_op": "runtime.ensure_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "ro"
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "ro": "0o500"
+  }
+}

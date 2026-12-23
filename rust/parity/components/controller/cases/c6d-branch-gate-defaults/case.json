@@ -1,0 +1,57 @@
+{
+  "id": "c6d-branch-gate-defaults",
+  "kind": "function",
+  "note": "The first exit is the resume command, and a missing id is empty.",
+  "function": {
+    "python": "decision_wrappers.branch_human_gate",
+    "rust_op": "decision.branch_human_gate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "/srv/my repo's",
+    [
+      {
+        "code": "dirty_tree",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [
+          "one",
+          "two"
+        ],
+        "merge_method": "merge"
+      },
+      {
+        "code": "dirty_tree",
+        "work_item_id": null,
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "merge"
+      },
+      {
+        "code": "dirty_tree",
+        "work_item_id": "",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "merge"
+      },
+      {
+        "code": "merge_pull_request",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "Squash"
+      },
+      {
+        "code": "merge_pull_request",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [
+          ""
+        ],
+        "merge_method": "rebase"
+      }
+    ]
+  ]
+}

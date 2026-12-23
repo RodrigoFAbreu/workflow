@@ -1,0 +1,28 @@
+{
+  "id": "c6d-command-token",
+  "kind": "function",
+  "note": "The command token ends at any Unicode white space.",
+  "function": {
+    "python": "decision_wrappers.command_token",
+    "rust_op": "decision.command_token",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "/a b",
+      "/a",
+      "  /a\tb",
+      "/a\u00a0b",
+      "/a\u2003b",
+      "/a\u001cb",
+      "/a\u001fb",
+      "/a\u0085b",
+      "/a\u2028b",
+      "/a\u200bb",
+      "/a\u180eb",
+      "\u00e9/x y"
+    ]
+  ]
+}

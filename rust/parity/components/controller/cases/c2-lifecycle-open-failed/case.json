@@ -1,0 +1,35 @@
+{
+  "id": "c2-lifecycle-open-failed",
+  "kind": "function",
+  "note": "The git directory cannot be opened.",
+  "function": {
+    "python": "runtime_wrappers.lock_acquire",
+    "rust_op": "lock.acquire",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "chmod": {
+    ".git": "0o300"
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c",
+        "message": "c",
+        "files": {
+          "f": "x"
+        }
+      }
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

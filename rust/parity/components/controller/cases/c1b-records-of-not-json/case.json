@@ -1,0 +1,15 @@
+{
+  "id": "c1b-records-of-not-json",
+  "kind": "function",
+  "note": "Only JSON lists of objects are forge records.",
+  "function": {
+    "python": "controller.pr_report.records_of",
+    "rust_op": "pr_report.records_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "not JSON"
+  ]
+}

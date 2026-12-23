@@ -1,0 +1,66 @@
+{
+  "id": "c1b-last-functional-run-same-created-at",
+  "kind": "function",
+  "note": "Timestamp ties are broken by job ID, with the first exact tie retained.",
+  "function": {
+    "python": "controller.review_rounds.last_functional_run",
+    "rust_op": "review_rounds.last_functional_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "job_id": "b",
+        "target_repo": "owner/repo",
+        "work_item_id": "item-1",
+        "status": "FINISHED",
+        "created_at": "2026-10-01T12:00:00Z",
+        "pre_state": {},
+        "protocol": {
+          "decided_ns": 0
+        },
+        "kind": "functional_test",
+        "functional": {
+          "launched": true,
+          "outcome": "pass"
+        }
+      },
+      {
+        "job_id": "b",
+        "target_repo": "owner/repo",
+        "work_item_id": "item-1",
+        "status": "FINISHED",
+        "created_at": "2026-10-01T12:00:00Z",
+        "pre_state": {},
+        "protocol": {
+          "decided_ns": 0
+        },
+        "kind": "functional_test",
+        "functional": {
+          "launched": true,
+          "outcome": "findings"
+        }
+      },
+      {
+        "job_id": "a",
+        "target_repo": "owner/repo",
+        "work_item_id": "item-1",
+        "status": "FINISHED",
+        "created_at": "2026-10-01T12:00:00Z",
+        "pre_state": {},
+        "protocol": {
+          "decided_ns": 0
+        },
+        "kind": "functional_test",
+        "functional": {
+          "launched": true,
+          "outcome": "findings"
+        }
+      }
+    ],
+    "owner/repo",
+    "item-1"
+  ]
+}

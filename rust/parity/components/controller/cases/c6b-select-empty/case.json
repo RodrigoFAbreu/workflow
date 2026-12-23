@@ -1,0 +1,17 @@
+{
+  "id": "c6b-select-empty",
+  "kind": "function",
+  "note": "An empty chain is unavailable without an error.",
+  "function": {
+    "python": "routing_wrappers.select",
+    "rust_op": "routing.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    {},
+    {}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "c6b-options-other-harness",
+  "kind": "function",
+  "note": "An extra-model entry for an unknown harness is harmless.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "harness_models": {
+        "unknown": [
+          "custom"
+        ]
+      }
+    }
+  ]
+}

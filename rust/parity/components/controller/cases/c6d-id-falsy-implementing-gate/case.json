@@ -1,0 +1,55 @@
+{
+  "id": "c6d-id-falsy-implementing-gate",
+  "kind": "function",
+  "note": "A false id is quoted as an empty shell word.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": null,
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": false,
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": 0,
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": [],
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": {},
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": {
+          "__float__": "-0.0"
+        },
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      }
+    ]
+  ]
+}

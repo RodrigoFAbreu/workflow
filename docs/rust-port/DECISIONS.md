@@ -294,7 +294,7 @@ merge instead of before it.
 ## D-030: references for the Manager and the Controller, AGREED (joint)
 
 - Manager: v1.23.2, as in the owner decisions above; commit `4480f79a48ff7bc662dc15c9329add2f086102da`, wheel sha256 `d350bd1f4d34984914cca8c330d95f0169c8741ab5198aae95cf6b45e034af4a`.
-- Controller: v1.35.0, commit `2cdbcc94eb8202341260f6f401b8341b25738d04`, wheel sha256 `a00751f2c28b1000feaf4bf7816c23e206a1ac19a4a0ff4a56957fd4ead06d99`. It is the first release that can run the native `workflow` executable, which the cutover needs. From here on only severe hotfixes move it, as in D-019.
+- Controller: v1.35.1, commit `aec88d3d37630575edfa839e96d5b883fdcaa4df`, wheel sha256 `405ab3624287d9da8e8521d20a24b42f5249b913281ca46f5a1f623b7bc4bde5`. Since v1.35.0 it can run the native `workflow` executable, which the cutover needs. v1.35.1 changes only `controller/notify.py` in the package. From here on only severe hotfixes move it, as in D-019.
 - The commit and the digest are the pin, because a tag or a release asset can be replaced.
 - Interpreter: CPython 3.14.10 for both.
 

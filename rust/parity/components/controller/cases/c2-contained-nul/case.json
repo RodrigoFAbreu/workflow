@@ -1,0 +1,23 @@
+{
+  "id": "c2-contained-nul",
+  "kind": "function",
+  "note": "A NUL in the path is reported as outside the root.",
+  "function": {
+    "python": "runtime_wrappers.assert_contained",
+    "rust_op": "runtime.assert_contained",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "rt/a\u0000b"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

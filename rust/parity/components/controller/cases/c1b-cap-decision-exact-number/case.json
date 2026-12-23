@@ -1,0 +1,19 @@
+{
+  "id": "c1b-cap-decision-exact-number",
+  "kind": "function",
+  "note": "Compare an integer and a float exactly beyond the float's unit precision.",
+  "function": {
+    "python": "controller.review_rounds.cap_decision",
+    "rust_op": "review_rounds.cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.review.local",
+    9007199254740993,
+    {
+      "__float__": "9007199254740992.0"
+    }
+  ]
+}

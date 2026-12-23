@@ -1,0 +1,23 @@
+{
+  "id": "c6d-order-quoting-after-status",
+  "kind": "function",
+  "note": "An id that cannot be quoted raises although the approval is wrong too.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": 5,
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": "x"
+      }
+    ]
+  ]
+}

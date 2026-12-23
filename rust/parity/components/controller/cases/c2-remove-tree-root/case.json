@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-tree-root",
+  "kind": "function",
+  "note": "An empty path: the root is removed.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    ""
+  ],
+  "cwd_tree": true
+}

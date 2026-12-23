@@ -1,0 +1,15 @@
+{
+  "id": "c6a-check-harness-empty",
+  "kind": "function",
+  "note": "An empty harness name is not registered.",
+  "function": {
+    "python": "routing_wrappers.check_harness",
+    "rust_op": "routing.check_harness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    ""
+  ]
+}

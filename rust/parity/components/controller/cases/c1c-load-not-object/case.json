@@ -1,0 +1,16 @@
+{
+  "id": "c1c-load-not-object",
+  "kind": "function",
+  "note": "The schema is not an object.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    {}
+  ]
+}

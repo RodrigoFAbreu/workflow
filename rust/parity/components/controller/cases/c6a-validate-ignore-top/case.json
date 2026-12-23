@@ -1,0 +1,21 @@
+{
+  "id": "c6a-validate-ignore-top",
+  "kind": "function",
+  "note": "The settings section must be an object.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    []
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "where": "routing.",
+    "require_schema_version": false,
+    "unknown": "ignore"
+  }
+}

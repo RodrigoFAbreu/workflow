@@ -1,0 +1,37 @@
+{
+  "id": "c6d-wire-read",
+  "kind": "function",
+  "note": "The reserved literal and every known phase read back.",
+  "function": {
+    "python": "decision_wrappers.phase_from_wire",
+    "rust_op": "decision.phase_from_wire",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "__NO_PHASE__",
+      "PLANNING",
+      "SELF_REVIEWING_PLAN",
+      "AWAITING_EXTERNAL_PLAN_REVIEW",
+      "REVISING_PLAN",
+      "IMPLEMENTING",
+      "SELF_REVIEWING_IMPLEMENTATION",
+      "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+      "APPLYING_REVIEW_FEEDBACK",
+      "AWAITING_FUNCTIONAL_REVIEW",
+      "FIXING_FUNCTIONAL_FINDINGS",
+      "AWAITING_USER_ACCEPTANCE",
+      "MILESTONE_COMPLETE",
+      "AWAITING_LOCAL_PLAN_REVIEW",
+      "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW",
+      "AWAITING_PLAN_APPROVAL",
+      "AWAITING_TECHNICAL_APPROVAL",
+      "LEGACY_READY",
+      "AMENDING_PLAN",
+      "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+      "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+    ]
+  ]
+}

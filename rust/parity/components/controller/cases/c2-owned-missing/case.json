@@ -1,0 +1,15 @@
+{
+  "id": "c2-owned-missing",
+  "kind": "function",
+  "note": "A missing file.",
+  "function": {
+    "python": "runtime_wrappers.read_owned_file",
+    "rust_op": "runtime.read_owned_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "f"
+  ]
+}

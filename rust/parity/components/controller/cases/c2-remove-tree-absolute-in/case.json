@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-tree-absolute-in",
+  "kind": "function",
+  "note": "An absolute path inside the root.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "/no-such-c2",
+    "/no-such-c2/a/b"
+  ],
+  "cwd_tree": true
+}

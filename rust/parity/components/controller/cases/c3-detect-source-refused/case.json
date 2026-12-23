@@ -1,0 +1,505 @@
+{
+  "id": "c3-detect-source-refused",
+  "kind": "function",
+  "note": "No repository, no commit, no file, a malformed one; the unpinned check is first.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "mkdir",
+        "plain"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "plain"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": null,
+          "source_root": "repo",
+          "origin_source_root": null,
+          "source_kind": "unpinned",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": null,
+          "generation_source": null,
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "plain"
+      ],
+      [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "repo"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/a",
+        "x"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"generation\": 9}\n"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"generation\": \"1\"}"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"generation\": 1.0}"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"generation\": null}"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"other\": 1}"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "[]"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "[1]"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "\"x\""
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "3"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        },
+        "repo"
+      ]
+    ]
+  ]
+}

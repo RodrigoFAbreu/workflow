@@ -1,0 +1,22 @@
+{
+  "id": "c6b-resolve-harness-default-only",
+  "kind": "function",
+  "note": "A configured default harness supplies the harness source.",
+  "function": {
+    "python": "routing_wrappers.resolve_route",
+    "rust_op": "routing.resolve_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan"
+  ],
+  "kwargs": {
+    "config": {
+      "default": {
+        "harness": "claude-code"
+      }
+    }
+  }
+}
