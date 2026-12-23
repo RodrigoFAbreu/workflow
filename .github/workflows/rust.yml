@@ -2,27 +2,35 @@
 # pull requests and on main pushes. The standalone workflow also runs weekly
 # on main and accepts manual dispatches. It never publishes.
 #
-#   changes       Selects affected crates and their dependents.
+#   changes       Selects affected crates and their dependents, discovers the
+#                 parity components (rust/parity/README.md, "Components") and
+#                 lists their shards. Nothing here names a component.
 #   checks        Runs fmt, clippy, tests, the parity, coverage ledger and
 #                 shadow harness unit tests, and recording manifest validation.
 #                 The private trailer corpus is not run here: it has its own
 #                 workflow, trailer-corpus.yml (docs/rust-port/GOLDENS.md).
-#   parity-shim   Builds once and uploads the binaries needed by the cases.
-#   parity        Two duration-weighted LPT shards. Each checks its whole
-#                 slice against the recordings. PRs run live both for cases
-#                 whose own directories changed. Main pushes select live cases
-#                 by the broader diff, stamps and shard fingerprints. A failed
-#                 diff or a red or unavailable main audit can select every case.
+#   parity-shim   Builds once and uploads the binaries needed by the cases
+#                 of every component.
+#   parity        Duration-weighted LPT shards: `parity (1)` and `parity (2)`
+#                 are the Workflow's, `parity (<name> <i>)` those of any
+#                 other component. Each checks its whole
+#                 slice against the recordings. PRs run live both for the cases
+#                 the diff can affect; when that is every Workflow case, only
+#                 for those whose own directories changed, and the verdict warns
+#                 that a force_full dispatch is needed before the merge. Main pushes
+#                 select live cases by the same diff, stamps and shard
+#                 fingerprints. A failed diff, or a red or unavailable main
+#                 audit, can select every case.
 #                 Each shard verifies the pinned Python oracle and fingerprints
 #                 its environment. Schedules and force_full dispatches run both
 #                 everywhere, including dispatches on integrated PR branches
 #                 for the merge queue.
 #                 bytecode_proof dispatches also repeat both with checked-hash
-#                 bytecode. Bytecode is off by default.
+#                 bytecode, for the Workflow. Bytecode is off by default.
 #   supply-chain  Checks cargo-deny and cargo-audit after checks.
 #   verdict       Requires the jobs above and verifies exact check and live
-#                 coverage using the verified oracle, shard fingerprints,
-#                 and event-specific selection inputs.
+#                 coverage of every component using the verified oracles,
+#                 shard fingerprints, and event-specific selection inputs.
 #                 On proof dispatches it verifies output equality as well.
 #
 # rust-parity-alert.yml files rust-parity-red issues for failed scheduled runs.
@@ -78,6 +86,7 @@ jobs:
       all: ${{ steps.decide.outputs.all }}
       packages: ${{ steps.decide.outputs.packages }}
       audit: ${{ steps.audit.outputs.red }}
+      parity_shards: ${{ steps.shards.outputs.matrix }}
     steps:
       - name: Record explicit full parity request
         if: github.event_name == 'workflow_dispatch' && (inputs.force_full || (github.ref == 'refs/heads/main' && inputs.bytecode_proof))
@@ -109,6 +118,13 @@ jobs:
           print("all=" + ("true" if data["all"] else "false"))
           print("packages=" + " ".join("-p " + c for c in data["crates"]))
           PY
+
+      - name: List the shards of every parity component
+        id: shards
+        if: steps.decide.outputs.any == 'true'
+        run: |
+          matrix="$(python3 rust/parity/components.py matrix)"
+          echo "matrix=$matrix" | tee -a "$GITHUB_OUTPUT"
 
       - name: Read completed main parity audits
         id: audit
@@ -165,7 +181,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/workflow-parity-oracle
-          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}
+          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json', 'rust/parity/components/*/oracle.json') }}
       - name: Ensure the parity oracle
         working-directory: .
         run: python3 rust/parity/oracle.py ensure
@@ -191,6 +207,9 @@ jobs:
       - name: Parity harness tests
         working-directory: .
         run: python3 -m unittest discover -s rust/parity -p 'test_*.py'
+      - name: Parity component tests
+        working-directory: .
+        run: python3 rust/parity/components.py test
       - name: Build workflow for launcher tests
         run: cargo build --locked --bin workflow
       - name: Launcher tests
@@ -223,7 +242,7 @@ jobs:
         working-directory: rust
     steps:
       - uses: actions/checkout@v4
-      # For `parity.py binaries`, which names the binaries to build.
+      # For `components.py binaries`, which names the binaries to build.
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14.10"
@@ -240,12 +259,13 @@ jobs:
           restore-keys: |
             rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-${{ hashFiles('rust/Cargo.lock') }}-
             rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-
-      # Every binary a case runs as {RUST_TARGET}/<name> (`parity.py binaries`,
-      # which fails when there is none), as a debug build in target/debug: the
-      # harness's default {RUST_TARGET}. A new [[bin]] needs no edit here.
+      # Every binary a case of any component runs as {RUST_TARGET}/<name>
+      # (`components.py binaries`, which fails when a component does not declare
+      # the crate that builds it), as a debug build in target/debug: the harness's
+      # default {RUST_TARGET}. A new [[bin]] or component needs no edit here.
       - name: Build the parity binaries
         run: |
-          list="$(python3 parity/parity.py binaries parity/cases)"
+          list="$(python3 parity/components.py binaries)"
           mapfile -t bins <<< "$list"
           args=()
           for bin in "${bins[@]}"; do args+=(--bin "$bin"); done
@@ -263,18 +283,22 @@ jobs:
           retention-days: 1
 
   parity:
+    name: parity (${{ matrix.label }})
     needs: [changes, parity-shim]
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
     # A proof runs both twice on the same runner. Ordinary runs keep 120 minutes.
     timeout-minutes: ${{ inputs.bytecode_proof && 240 || 120 }}
-    # parity.py assigns cases by estimated duration across these shards.
-    # Every shard runs to its end and the verdict checks coverage. Two shards
-    # fit CI's eight-runner cap (docs/RELEASING.md, "GitHub Actions layout").
+    # parity.py assigns a component's cases by estimated duration across its
+    # shards. Every shard runs to its end and the verdict checks coverage. The
+    # Workflow's two shards fit CI's eight-runner cap (docs/RELEASING.md,
+    # "GitHub Actions layout"); each component.json sets its own shard count.
+    # At most two shards run at once, so a new component's wait for the Workflow's instead
+    # of raising that cap.
     strategy:
       fail-fast: false
-      matrix:
-        shard: [1, 2]
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.changes.outputs.parity_shards) }}
     steps:
       # On a pull request's merge ref, HEAD^1 is the base tip for case selection.
       - uses: actions/checkout@v4
@@ -288,31 +312,35 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/workflow-parity-oracle
-          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}
+          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json', 'rust/parity/components/*/oracle.json') }}
       - name: Ensure the parity oracle
         run: python3 rust/parity/oracle.py ensure
       - uses: actions/download-artifact@v4
         with:
           name: parity-binaries
           path: rust/target/debug
+      # Also lets `components.py binaries` read the workspace below.
+      - name: Install toolchain for fingerprinting
+        working-directory: rust
+        run: rustup toolchain install --profile minimal
       # An artifact does not keep the executable bit. Without a binary its
       # cases would SKIP (rust-missing), so the shard refuses to start; the run
       # itself also refuses such a SKIP (`--require-rust`).
       - name: Install the parity binaries
+        env:
+          COMPONENT: ${{ matrix.component }}
         run: |
-          list="$(python3 rust/parity/parity.py binaries rust/parity/cases)"
+          list="$(python3 rust/parity/components.py binaries --component "$COMPONENT")"
           for bin in $list; do
             chmod +x "rust/target/debug/$bin"
             test -x "rust/target/debug/$bin"
           done
-      - name: Install toolchain for fingerprinting
-        working-directory: rust
-        run: rustup toolchain install --profile minimal
       - name: Parity shard
         id: shard
         env:
+          COMPONENT: ${{ matrix.component }}
           SHARD: ${{ matrix.shard }}
-          SHARDS: ${{ strategy.job-total }}
+          SHARDS: ${{ matrix.shards }}
           FORCE_FULL: ${{ inputs.force_full }}
           BYTECODE_PROOF: ${{ inputs.bytecode_proof }}
           AUDIT: ${{ needs.changes.outputs.audit }}
@@ -322,14 +350,14 @@ jobs:
           if [ "$FORCE_FULL" = true ]; then flags+=(--force-full); fi
           if [ "$BYTECODE_PROOF" = true ]; then flags+=(--bytecode-proof); fi
           python3 rust/parity/parity_ci.py shard "$RUNNER_TEMP/parity-reports" \
-            --shard "$SHARD/$SHARDS" --jobs "$(nproc)" --audit "$AUDIT" "${flags[@]}"
+            --component "$COMPONENT" --shard "$SHARD/$SHARDS" --jobs "$(nproc)" --audit "$AUDIT" "${flags[@]}"
       - name: Record full parity shard selection
         if: always() && steps.shard.outputs.full == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.force_full))
         run: echo 'Full shard selected'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: parity-report-${{ matrix.shard }}
+          name: parity-report-${{ matrix.id }}
           path: ${{ runner.temp }}/parity-reports/
           if-no-files-found: error
           retention-days: 7
@@ -417,7 +445,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/workflow-parity-oracle
-          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}
+          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json', 'rust/parity/components/*/oracle.json') }}
       - name: Ensure the parity oracle
         if: needs.parity.result == 'success'
         run: python3 rust/parity/oracle.py ensure

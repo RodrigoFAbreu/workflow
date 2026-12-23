@@ -367,3 +367,7 @@ reason = "the Python test harness: how its worker process publishes a ready file
 ["workflow_state_completion_obligations_test.py::TestNeverPersistedPhaseVocabulary"]
 verdict = "exempt"
 reason = "reads the syntax tree of workflow_state.py and the markers in MILESTONE_WORKFLOW.md; the one check of a value, that KNOWN_PHASES keeps the four phases, is a ported constant"
+
+["workflow_acceptance_matrix_test.py::CheckpointAnchorsEarlyProduct"]
+verdict = "exempt"
+reason = "its own two tests only skip (the stand-in pin runs once, on the process item); the scenarios it inherits are counted at CheckpointAnchorsEarlyProcess"

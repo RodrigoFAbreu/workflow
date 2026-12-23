@@ -307,6 +307,34 @@ class AdapterSelectionTest(unittest.TestCase):
                 self.assertEqual(parity.adapter_imports({"w": src}), {"w": imports})
                 self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
 
+    def test_remaining_dynamic_name_lookups_are_refused(self):
+        # Every subtest exercises a previously accepted append analysis, at both depths.
+        forms = ["from sys import modules\nvalue = modules['w']",
+                 "from sys import modules as m\nvalue = m['w']"]
+        for name in sorted(parity._DYNAMIC_CALLS | parity._SCOPE_CALLS | {"globals"}):
+            args = "" if name in parity._SCOPE_CALLS | {"globals"} else "'x'"
+            forms.extend(("import builtins\nvalue = builtins.%s(%s)" % (name, args),
+                          "alias = %s\nvalue = alias(%s)" % (name, args),
+                          "from builtins import %s as alias\nvalue = alias(%s)" % (name, args)))
+        for form in forms:
+            for inside in (False, True):
+                src = "def f():\n" + textwrap.indent(form, "    ") if inside else form
+                with self.subTest(form=form, inside=inside):
+                    self.assertTrue(parity._dynamic_uses(ast.parse(src), "w"))
+
+    def test_safe_scope_and_unrelated_names_remain_followable(self):
+        for form in ("value = vars(x)", "modules = {}\nvalue = modules['w']",
+                     "value = foo.eval('x')", "import sys\nvalue = sys.modules['other']"):
+            for inside in (False, True):
+                src = "def f(modules):\n" + textwrap.indent(form, "    ") if inside else form
+                with self.subTest(form=form, inside=inside):
+                    self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
+        # A parameter or variable that shares a builtin's name is not the builtin, but a call by that name counts.
+        for src in ("def f(dir):\n    return g(dir)\n", "def f():\n    vars = {}\n    return vars\n"):
+            with self.subTest(src=src):
+                self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
+        self.assertEqual(parity._dynamic_uses(ast.parse("def f(dir):\n    return dir()\n"), "w"), ["dir()"])
+
     def test_any_other_change_selects_every_case_of_the_module(self):
         self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\nws.x = 1\n"), {"c-a", "c-b1", "c-b2", "c-fp"})
         self.assertEqual(self.select("other_wrappers.py", "", "def f():\n    pass\n"), {"c-o"})
@@ -356,11 +384,17 @@ class SelectChangedTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertTrue(self.select([path])[0])
 
+    def test_the_ci_files_of_the_run_rule_select_every_case(self):
+        for path in (".github/workflows/rust.yml", ".github/workflows/ci.yml", "rust/ci/affected_crates.py"):
+            with self.subTest(path=path):
+                self.assertTrue(self.select([path])[0])
+
     def test_files_that_change_no_result_select_nothing(self):
         for path in ("rust/parity/README.md", "rust/parity/test_shard.py", "rust/parity/tools/protocol_p1/arcs.py",
                      "rust/codegen/gen_workflow_state_tables.py", "rust/crates/workflow-core/src/lib.rs",
                      "rust/crates/workflow-pyast/tools/oracle.py",
-                     "docs/x.md", "scripts/workflow_state.py", "payload/scripts/workflow_state.py", ".github/workflows/ci.yml"):
+                     "docs/x.md", "scripts/workflow_state.py", "payload/scripts/workflow_state.py", ".github/workflows/tests.yml",
+                     "rust/ci/affected_crates_test.py"):
             with self.subTest(path=path):
                 self.assertEqual(self.select([path])[0::2], (False, []))
 

@@ -15,11 +15,13 @@ import sysconfig
 import time
 from pathlib import Path
 
+import components
 import oracle
 
 REPO = Path(__file__).resolve().parents[2]
 CHILD_LOCALE = "C.UTF-8"
 CHILD_TZ = "UTC"
+#: The Workflow's inputs. `inputs` derives every other component's from them.
 INPUTS = {
     "payload": ("payload",),
     "parity_and_normalizers": ("rust/parity/parity.py",),
@@ -28,7 +30,7 @@ INPUTS = {
     "harness_and_gate": (
         "rust/parity/fingerprint.py", "rust/parity/recordings.py",
         "rust/parity/parity_ci.py", "rust/parity/stamp_recordings.py", "rust/parity/actions_runs.py",
-        "rust/parity/oracle.py", "rust/parity/oracle.json",
+        "rust/parity/oracle.py", "rust/parity/components.py", "rust/parity/oracle.json",
         "rust/parity/shard-costs.json", "rust/ci/affected_crates.py",
         ".github/workflows/rust.yml", ".github/workflows/ci.yml",
     ),
@@ -43,6 +45,31 @@ FIELDS = {
     "os", "kernel", "architecture", "locale", "tz", "umask", "rustc_version",
     *DIGEST_FIELDS,
 }
+
+
+def inputs(component, repo=REPO):
+    """{digest field: paths}. A component other than the Workflow has the shared files of
+    INPUTS plus its own folder, whole except for what recordings and documentation hold."""
+    if component.is_workflow:
+        return INPUTS
+    # `payload` is the Workflow's own tree: these components keep the field with no path in it.
+    def owned(path):
+        return any(components.path_owner(p, ()) for p in (path, path + "/_"))
+
+    shared = {field: tuple(path for path in paths if path != "payload" and not owned(path))
+              for field, paths in INPUTS.items()}
+    fields = {"adapters": "adapters_and_wrappers", "fixtures": "fixtures", "defects": "defects",
+              "normalizers.py": "parity_and_normalizers"}
+    own = {}
+    for entry in sorted((repo / component.rel).iterdir()):
+        name = entry.name
+        if name == "cases":
+            own.setdefault("fixtures", []).extend(
+                f"{component.rel}/cases/{helper.name}" for helper in sorted(entry.glob("_*")))
+        elif name not in {"recording-env.json", "README.md", "__pycache__"} and not re.fullmatch(
+                r"test_.*\.py|.*\.pyc", name):
+            own.setdefault(fields.get(name, "harness_and_gate"), []).append(f"{component.rel}/{name}")
+    return {field: paths + tuple(own.get(field, ())) for field, paths in shared.items()}
 
 
 def canonical_hash(value):
@@ -179,7 +206,16 @@ def runner_image():
     return image, version
 
 
-def collect(repo=REPO):
+def oracle_digest(component, repo=REPO):
+    """The tree digest of the Python a component runs."""
+    if component.is_workflow and oracle.python_tree_mode() == "repo":
+        return oracle.scripts_digest(repo / "scripts", ignore_bytecode=True)
+    pin = repo / component.rel / "oracle.json"
+    return (oracle.load_pin(pin) if component.is_workflow else oracle.read_pin(pin)).tree_sha256
+
+
+def collect(repo=REPO, component=None):
+    component = component or components.workflow()
     if sys.implementation.name != "cpython" or not all(platform.python_build()):
         raise ValueError("CPython version and build are required")
     git = resolved_executable("git")
@@ -206,17 +242,15 @@ def collect(repo=REPO):
         "tz": f"{os.environ.get('TZ') or 'system'} {','.join(time.tzname)}; child={CHILD_TZ}",
         "umask": f"{mask:04o}",
         "rustc_version": output(["rustc", "-V"], cwd=repo / "rust"),
-        "oracle_scripts": (oracle.scripts_digest(repo / "scripts", ignore_bytecode=True)
-                           if oracle.python_tree_mode() == "repo"
-                           else oracle.load_pin(repo / "rust/parity/oracle.json").scripts_sha256),
-        **{key: input_digest(repo, paths) for key, paths in INPUTS.items()},
+        "oracle_scripts": oracle_digest(component, repo),
+        **{key: input_digest(repo, paths) for key, paths in inputs(component, repo).items()},
     }
     return {"id": fingerprint_id(fields), "fields": fields}
 
 
-def probe(repo=REPO):
+def probe(repo=REPO, component=None):
     try:
-        return collect(repo)
+        return collect(repo, component)
     except (OSError, ValueError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
         print(f"WARNING: parity fingerprint unavailable: {exc}", file=sys.stderr)
         return None

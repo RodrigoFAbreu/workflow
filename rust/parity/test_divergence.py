@@ -124,6 +124,15 @@ class DivergenceTest(unittest.TestCase):
         run("record", str(p))
         self.assertEqual(run("record-rust", str(p))[0], 1)
 
+    def test_record_rust_refuses_a_shim_without_a_frame(self):
+        d = self.make("c1", extra={"kind": "function", "argv": None, "args": [{"a": 1}], "function": {
+            "python": "json.dumps", "rust_op": "x", "rust_shim": [PY, str(self.tmp / "rs_div.py")]}})
+        self.assertEqual(run("record", str(d))[0], 0)
+        code, out = run("record-rust", str(d))
+        self.assertEqual(code, 1, out)
+        self.assertIn("exit 0, no frame on stdout", out)
+        self.assertFalse((d / "expected-rust").exists())
+
     def test_missing_expected_rust(self):
         d = self.make("c1", rust=None)
         run("record", str(d))

@@ -6,7 +6,7 @@
     "python": [
       "{PYTHON}",
       "-c",
-      "import sys\nsys.stdout.write(\"usage: workflow [-h] [--version] {protocol,state} ...\\n\\nThe Workflow's command line.\\n\\nsubcommands:\\n  protocol    scripts/workflow_protocol.py's command line: the same arguments, output and\\n              exit status (0, 1, 2 or 3)\\n  state       scripts/workflow_state.py's command line: the same arguments, output and exit\\n              status (0, 1 or 2)\\n\\noptions:\\n  -h, --help  show this help message and exit\\n  --version   print the version line and exit\\n\")\nsys.stderr.write('')\nsys.exit(0)\n"
+      "import sys\nsys.stdout.write(\"usage: workflow [-h] [--version] {protocol,state,fingerprint,backlog,retention,prepare-review,generator,plan,review,bundle,gate,amendment,checkpoint,impl,functional,remediation,accept,pr,policy,legacy,archive} ...\\n\\nThe Workflow's command line.\\n\\nsubcommands:\\n  protocol        scripts/workflow_protocol.py's command line\\n  state           scripts/workflow_state.py's command line\\n  fingerprint     scripts/workflow_fingerprint.py's command line\\n  backlog         scripts/workflow_backlog.py's command line\\n  retention       scripts/workflow_retention.py's command line\\n  prepare-review  scripts/prepare-ai-review.sh's command line\\n  generator       one helper of the review bundle generator\\n\\nsteps ([--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]):\\n  plan, review, bundle, gate, amendment, checkpoint, impl,\\n  functional, remediation, accept, pr, policy, legacy, archive\\n\\noptions:\\n  -h, --help  show this help message and exit\\n  --version   print the version line and exit\\n\")\nsys.stderr.write('')\nsys.exit(0)\n"
     ],
     "rust": [
       "{RUST_TARGET}/workflow",

@@ -225,10 +225,12 @@ request budget) take it to eight when Python and Rust both change, as on every
 comparison (about 20,000 cases, 20 to 30 minutes a shard); rather than more
 shards, a pull request runs `both` only on the cases it can affect and `main`
 gets 120-minute shards (`rust/parity/README.md`, "Sharding"). A pull request that changes only `rust/` skips `tests` and runs at
-most four. The parity shards are the only matrix; the conformance suites'
+most four. The parity shards are the only matrix. It runs at most two of them at
+once (`max-parallel: 2`), so the shards of a further parity component wait for the
+Workflow's two instead of adding a runner. The conformance suites'
 shards, and the parity cases inside each parity shard (`--jobs`), are
 processes inside their job. `release_test.py` computes this from the `needs:`
-graph, counting each matrix leg as a runner, and fails above eight.
+graph, counting each matrix leg that can run at once as a runner, and fails above eight.
 
 Shared workflows from `RodrigoFAbreu/action-workflows` are used only where their
 semantics are exactly this repository's:

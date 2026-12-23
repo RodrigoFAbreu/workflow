@@ -165,19 +165,13 @@ ALLOWED = {
      'installed = oracle.scripts_digest(oracle.REPO / "scripts", ignore_bytecode=True)'):
         _REPO_MODE,
     ('parity/fingerprint.py',
-     '"oracle_scripts": (oracle.scripts_digest(repo / "scripts", ignore_bytecode=True)'):
+     'return oracle.scripts_digest(repo / "scripts", ignore_bytecode=True)'):
         _REPO_MODE,
     ('parity/oracle.py',
+     'folder = "scripts"'):
+        _ORACLE,
+    ('parity/oracle.py',
      'prefix = (pin.package, "payload", "scripts")'):
-        _ORACLE,
-    ('parity/oracle.py',
-     'scripts = entry / "scripts"'):
-        _ORACLE,
-    ('parity/oracle.py',
-     'scripts = stage / "scripts"'):
-        _ORACLE,
-    ('parity/oracle.py',
-     'return entry / "scripts"'):
         _ORACLE,
     ('parity/oracle.py',
      'if scripts.resolve() == (REPO / "scripts").resolve():'):
