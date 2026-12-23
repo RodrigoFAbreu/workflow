@@ -46,9 +46,9 @@ class ParityCITest(unittest.TestCase):
     def run_ci(self, command, event, ref, *flags, error=None):
         head = parity_ci.git(self.temp, "rev-parse", "HEAD")
         output = self.temp / "output"
-        stderr = io.StringIO()
+        stderr, stdout = io.StringIO(), io.StringIO()
         argv = [command, str(self.temp / "reports"), "--target", str(self.target),
-                "--shards", "1", "--audit", "0", "--manifest", str(self.temp / "manifest.json"), *flags]
+                "--shards", "1", "--audit", '{"workflow":"0"}', "--manifest", str(self.temp / "manifest.json"), *flags]
         (self.temp / "manifest.json").write_text(json.dumps(recordings.EMPTY))
         with (patch.dict(os.environ, {"GITHUB_SHA": head, "GITHUB_REF": ref, "GITHUB_EVENT_NAME": event,
                                       "GITHUB_RUN_ID": "42", "GITHUB_OUTPUT": str(output), "PARITY_BYTECODE": "0"}),
@@ -56,8 +56,9 @@ class ParityCITest(unittest.TestCase):
               patch.object(parity, "python_scripts", return_value=self.temp / "scripts"),
               patch.object(parity_ci.oracle, "scripts_digest", return_value=self.fingerprint["fields"]["oracle_scripts"]),
               patch.object(parity_ci.fingerprint, "probe", return_value=self.fingerprint),
-              contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr)):
+              contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr)):
             code = parity_ci.main(argv)
+        self.stdout = stdout.getvalue()
         self.assertEqual(code, int(error is not None), stderr.getvalue())
         if error is not None:
             self.assertIn(error, stderr.getvalue())
@@ -106,7 +107,69 @@ class ParityCITest(unittest.TestCase):
 
         cases = parity.discover(str(self.target))
         self.assertEqual({case.id for case in cases}, {"alpha-renamed", "delta", "gamma"})
-        self.assertEqual(parity_ci.diff_cases(self.target, cases, "pull_request"), {"alpha-renamed", "gamma"})
+        self.assertEqual(parity_ci.diff_cases(self.target, cases, "pull_request"), {"alpha-renamed": "own-directory", "gamma": "own-directory"})
+
+    def test_pr_runs_every_case_the_broad_selector_picks(self):
+        for cid, argv in (("alpha", "{PARITY}/tools/steps/step.py"), ("beta", "-V")):
+            (self.target / cid / "case.json").write_text(json.dumps({
+                "id": cid, "kind": "cli", "argv": {"python": ["{PYTHON}", argv], "rust": None}}))
+        (self.target / "gamma/case.json").write_text(json.dumps({
+            "id": "gamma", "kind": "function", "function": {"python": "wrap.old", "rust_op": "x", "rust_shim": None}}))
+        harness = self.target.parent
+        for path in ("adapters", "tools/steps"):
+            (harness / path).mkdir(parents=True)
+        (harness / "adapters/wrap.py").write_text("def old():\n    return 1\n")
+        git(self.temp, "init", "-q")
+        self.commit("base")
+        cases = parity.discover(str(self.target))
+        for changes, expected in (
+                ({"adapters/wrap.py": "def old():\n    return 2\n"}, {"gamma": "changed-input"}),
+                ({"tools/steps/step.py": "pass\n"}, {"alpha": "changed-input"}),
+                ({"tools/steps/step.py": "x = 1\n", "cases/alpha/note": "x", "cases/beta/note": "x"},
+                 {"alpha": "own-directory", "beta": "own-directory"}),
+                ({"parity.py": "x", "cases/delta/note": "x"}, {"delta": "own-directory"}),
+                ({"README.md": "x"}, {})):
+            with self.subTest(changes=list(changes)):
+                for path, text in changes.items():
+                    (harness / path).write_text(text)
+                self.commit("change")
+                every, out = [], io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    changed = parity_ci.diff_cases(self.target, cases, "pull_request", every)
+                self.assertEqual(changed, expected)
+                self.assertEqual(parity_ci.select_live(cases, recordings.EMPTY, self.fingerprint, "sha1", changed,
+                                                       False, event="pull_request", audit=None), expected)
+                self.assertEqual(every, ["rust/parity/parity.py changes what every case runs"]
+                                 if "parity.py" in changes else [])
+                self.assertEqual("force_full dispatch is needed" in out.getvalue(), bool(every))
+
+    def test_the_verdict_announces_a_needed_full_run_without_failing(self):
+        self.write_recordings()
+        git(self.temp, "init", "-q")
+        self.commit("base")
+        odd = "rust/parity/100%`\n::error::x"
+        (self.temp / odd).write_text("x")
+        (self.temp / "rust/parity/parity.py").write_text("x")
+        (self.target / "alpha/note").write_text("x")
+        self.commit("every case")
+        event, ref = "pull_request", "refs/pull/42/merge"
+        self.run_ci("shard", event, ref, "--shard", "1/1")
+        summary = self.temp / "summary"
+        with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}):
+            self.run_ci("verdict", event, ref)
+        text = summary.read_text()
+        self.assertIn("workflow: a force_full run on the integrated candidate is needed before the merge", text)
+        self.assertIn("- `rust/parity/parity.py changes what every case runs`", text)
+        self.assertIn("- `rust/parity/100%'\\n::error::x changes", text)
+        warnings = [line for line in self.stdout.splitlines() if line.startswith("::")]
+        self.assertEqual(len(warnings), 1)
+        self.assertTrue(warnings[0].startswith("::warning title=Full parity run needed::workflow: a force_full run"))
+        self.assertIn("rust/parity/parity.py", warnings[0])
+        self.assertIn("100%25`\\n::error::x", warnings[0])
+        self.assertEqual(json.loads((self.temp / "reports/both-1.json").read_text())["live"], {"alpha": "own-directory"})
+        # An unwritable summary does not fail the job either.
+        with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(self.temp)}):
+            self.run_ci("verdict", event, ref)
 
     def test_pr_global_changes_select_nothing_live(self):
         self.write_recordings()
@@ -121,7 +184,8 @@ class ParityCITest(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("updated\n")
                 self.commit(relative)
-                self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), {})
         event, ref = "pull_request", "refs/pull/42/merge"
         self.run_ci("shard", event, ref, "--shard", "1/1")
         self.run_ci("verdict", event, ref)

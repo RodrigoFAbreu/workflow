@@ -33,7 +33,7 @@ class ActionsTest(unittest.TestCase):
 
     def audit(self, *runs):
         def api(path, **params):
-            self.assertEqual(path, "workflows/rust.yml/runs")
+            self.assertEqual(path, f"workflows/{'ci' if params['event'] == 'push' else 'rust'}.yml/runs")
             self.assertEqual(params["branch"], "main")
             self.assertEqual(params["status"], "completed")
             return {"workflow_runs": [run for run in runs if run["event"] == params["event"]]}
@@ -72,7 +72,7 @@ class ActionsTest(unittest.TestCase):
               patch.object(self.actions, "jobs", return_value=jobs),
               patch.object(self.actions, "reported_full", return_value=None)):
             self.assertEqual(self.actions.latest_red(42, stamping=True), 44)
-            self.assertEqual(self.actions.latest_red(42), 0)
+            self.assertEqual(self.actions.latest_red(42), 44)  # its jobs do not show that parity passed
             jobs.pop()
             self.assertEqual(self.actions.latest_red(42, stamping=True), 0)
 
@@ -95,6 +95,48 @@ class ActionsTest(unittest.TestCase):
                 step("Record verified full parity coverage", "skipped"),
                 step("Record verified bytecode comparison", "skipped")]},
         ]
+
+    @classmethod
+    def push_run(cls, run_id=44, **fields):
+        return cls.run_data(run_id, event="push", referenced_workflows=[
+            {"path": f"owner/repo/{RUST_PATH}@{'a' * 40}", "ref": "refs/heads/main"}], **fields)
+
+    @staticmethod
+    def push_jobs(require="success", coverage="success"):
+        """A main push's jobs: selected live cases (no full marker), and another workflow's
+        verdict with a step of the same name."""
+        return [{"name": "tests / verdict", "conclusion": "failure",
+                 "steps": [{"name": "Require every job", "conclusion": "failure"}]},
+                *[{"name": f"rust / parity ({shard})", "conclusion": "success", "steps": []} for shard in (1, 2)],
+                {"name": "rust / verdict", "conclusion": require, "steps": [
+                    {"name": "Require every job", "conclusion": require},
+                    {"name": "Verify parity coverage and proof", "conclusion": coverage}]}]
+
+    def test_red_push_with_green_parity_does_not_count(self):
+        for jobs in (self.push_jobs(), self.push_jobs("failure", "skipped")):  # tests failed; checks failed
+            with patch.object(self.actions, "jobs", return_value=jobs):
+                self.assertEqual(self.audit(self.push_run()), "0")
+
+    def test_red_push_with_red_or_unclear_parity_counts(self):
+        def changed(edit):
+            jobs = self.push_jobs()
+            edit(jobs)
+            return jobs
+        for name, jobs in {
+                "red shard": changed(lambda jobs: jobs[1].update(conclusion="failure")),
+                "cancelled shard": changed(lambda jobs: jobs[2].update(conclusion="cancelled")),
+                "missing shard": changed(lambda jobs: jobs.pop(1)),
+                "repeated shard": changed(lambda jobs: jobs.append(copy.deepcopy(jobs[1]))),
+                "red coverage": self.push_jobs(coverage="failure"),
+                "skipped coverage": self.push_jobs(coverage="skipped"),
+                "coverage without the requirement": self.push_jobs("failure", "success"),
+                "missing verdict": changed(lambda jobs: jobs.pop()),
+                "missing steps": changed(lambda jobs: jobs[-1].pop("steps")),
+                "no rust job": changed(lambda jobs: jobs.__delitem__(slice(1, None))), "no job": []}.items():
+            with self.subTest(name), patch.object(self.actions, "jobs", return_value=jobs):
+                self.assertEqual(self.audit(self.push_run()), "44")
+                self.assertEqual(self.audit(self.push_run(41)), "0")  # older than the stamps
+                self.assertEqual(self.audit(self.push_run(conclusion="success")), "0")
 
     def test_skip_unrelated_scheduled_failure(self):
         with patch.object(self.actions, "jobs", return_value=self.unrelated_failure_jobs()) as jobs:

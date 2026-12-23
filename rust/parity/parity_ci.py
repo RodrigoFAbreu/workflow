@@ -12,11 +12,12 @@ import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 
+import components
 import fingerprint
 import oracle
 import parity
-from recordings import (EMPTY, MANIFEST, SHA, audit_reason, case_digest, live_reasons,
-                        load_manifest, matches, read_json, require, require_bytecode_proof)
+from recordings import (EMPTY, SHA, audit_reason, case_digest, live_reasons,
+                        load_manifest, matches, read_json, require, require_bytecode_proof, unique_object)
 
 GREEN = {"PASS", "DIVERGED"}
 STATUSES = GREEN | {"FAIL", "ERROR", "SKIP"}
@@ -25,9 +26,10 @@ STATUSES = GREEN | {"FAIL", "ERROR", "SKIP"}
 class ShardTimings:
     """Append independent JSON records without feeding them to verdict report readers."""
 
-    def __init__(self, directory, shard):
-        self.path = directory / f"timing-{shard[0]}.jsonl"
+    def __init__(self, directory, shard, component):
+        self.path = directory / f"timing-{component.shard_id(shard[0])}.jsonl"
         self.shard = f"{shard[0]}/{shard[1]}"
+        self.component = component.name
         try:
             directory.mkdir(parents=True, exist_ok=True)
             self.path.write_text("", encoding="utf-8")
@@ -35,7 +37,7 @@ class ShardTimings:
             print(f"WARNING: cannot initialize shard timings: {exc}", file=sys.stderr)
 
     def emit(self, record):
-        record = {"shard": self.shard, **record}
+        record = {"component": self.component, "shard": self.shard, **record}
         line = json.dumps(record, sort_keys=True)
         if record["type"] == "phase":
             print(f"parity-timing {line}", flush=True)
@@ -68,7 +70,7 @@ class ShardTimings:
             try:
                 with self.path.open("a", encoding="utf-8") as stream:
                     for case_id, _status, elapsed in rows:
-                        record = {"type": "case", "shard": self.shard, "command": command,
+                        record = {"type": "case", "component": self.component, "shard": self.shard, "command": command,
                                   "bytecode": metadata.get("bytecode", False),
                                   "case_id": case_id, "elapsed_ms": round(elapsed * 1000)}
                         stream.write(json.dumps(record, sort_keys=True) + "\n")
@@ -97,13 +99,57 @@ def is_full(event, force_full, proof):
     return event == "schedule" or force_full or proof
 
 
-def diff_cases(target, cases, event):
-    """Return case IDs from the event's diff, or None if the PR diff failed."""
+def printable(text):
+    """One line of plain text: a changed path may hold a line break or bytes that are not UTF-8."""
+    return "".join(c if c.isprintable() else c.encode("unicode_escape").decode("ascii") for c in text)
+
+
+def announce_full_run(component, reasons):
+    """Warn on the run page, without failing, that a pull request needs a full run to merge."""
+    shown = [printable(reason) for reason in reasons[:10]]
+    if len(reasons) > 10:
+        shown.append(f"... {len(reasons) - 10} more")
+    message = (f"{component.name}: a force_full run on the integrated candidate is needed before the merge. "
+               "This pull request ran live only the cases whose own directory changed.")
+    # "%" starts an escape in a workflow command.
+    print("::warning title=Full parity run needed::" + (message + " " + "; ".join(shown)).replace("%", "%25"),
+          flush=True)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        try:
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
+                print(f"**Full parity run needed.** {message}\n", file=stream)
+                for reason in shown:
+                    print("- `" + reason.replace("`", "'") + "`", file=stream)
+                print(file=stream)
+        except OSError as exc:
+            print(f"WARNING: cannot write the job summary: {exc}", file=sys.stderr)
+
+
+def pull_request_cases(target, cases, every_reasons):
+    """{case id: live reason} for a pull request: every case the broad selector picks. A change
+    to what every case runs keeps the cases whose own directory changed; the rest of the corpus
+    waits for the full dispatch that such a change needs before it merges, and `every_reasons`
+    receives why."""
+    chosen = dict.fromkeys(parity.changed_own_cases(target, cases, "HEAD^1", "HEAD"), "own-directory")
+    every, reasons, ids, _ = parity.changed_cases(target, "HEAD^1", "HEAD")
+    for reason in reasons:
+        print(printable(reason))
+    if every:
+        print("every case is affected: unless the main audit selects them all, this run covers live only the "
+              "cases whose own directory changed, and a force_full dispatch is needed before the merge")
+        every_reasons.extend(reasons)
+        return chosen
+    return {**dict.fromkeys(ids, "changed-input"), **chosen}
+
+
+def diff_cases(target, cases, event, every_reasons=None):
+    """The cases the event's diff selects: ids on a push, {id: reason} on a pull request, or None
+    if the pull request's diff failed."""
     if event not in {"pull_request", "push"}:
         return set()
     try:
         if event == "pull_request":
-            return parity.changed_own_cases(target, cases, "HEAD^1", "HEAD")
+            return pull_request_cases(target, cases, [] if every_reasons is None else every_reasons)
         _, reasons, ids, _ = parity.changed_cases(target, "HEAD^1", "HEAD")
         for reason in reasons:
             print(reason)
@@ -119,7 +165,7 @@ def select_live(cases, manifest, current, algorithm, changed, full, *, event, au
     if event == "pull_request" and not (full or audit):
         if changed is None:
             return {case.id: "diff-unavailable" for case in cases}
-        return {case.id: "own-directory" for case in cases if case.id in changed}
+        return {case.id: changed[case.id] for case in cases if case.id in changed}
     return live_reasons(cases, manifest, current, algorithm, touched=changed, force_full=full, audit=audit)
 
 
@@ -146,11 +192,11 @@ def prepare_bytecode():
 
 
 def run_shard(args, cases, source, algorithm, changed, full, *, audit=None, output=None, timings=None):
-    shard = args.shard
-    timings = timings or ShardTimings(args.reports, shard)
+    shard, component = args.shard, cases[0].component
+    timings = timings or ShardTimings(args.reports, shard, component)
     with timings.phase("live_selection"):
         cases = parity.select_shard(cases, shard)
-        current = fingerprint.probe()
+        current = fingerprint.probe(component=component)
         manifest = load_for_selection(args.manifest)
         live = select_live(cases, manifest, current, algorithm, changed, full,
                            event=source["event"], audit=audit)
@@ -159,7 +205,11 @@ def run_shard(args, cases, source, algorithm, changed, full, *, audit=None, outp
         with output.open("a", encoding="utf-8") as stream:
             print(f"full={str(len(selected) == len(cases)).lower()}", file=stream)
     bytecode = os.environ.get("PARITY_BYTECODE") == "1"
-    if args.bytecode_proof:
+    if not component.is_workflow:
+        # The bytecode proof covers the Workflow alone, so nothing else runs precompiled.
+        bytecode = False
+        os.environ["PARITY_BYTECODE"] = "0"
+    elif args.bytecode_proof:
         # Keep the control cold with respect to the bytecode cache.
         bytecode = False
         os.environ["PARITY_BYTECODE"] = "0"
@@ -167,10 +217,10 @@ def run_shard(args, cases, source, algorithm, changed, full, *, audit=None, outp
         require_bytecode_proof()
         prepare_bytecode()
     print("live selection:", parity._counts(live.values()), flush=True)
-    metadata = {"source": source, "fingerprint": current}
+    metadata = {"component": component.name, "source": source, "fingerprint": current}
     status = 0
     for command, chosen in (("both", selected), ("check", cases)):
-        report = args.reports / f"{command}-{shard[0]}.json"
+        report = args.reports / f"{command}-{component.shard_id(shard[0])}.json"
         info = {**metadata, "bytecode": bytecode}
         if command == "both":
             info["live"] = live
@@ -199,14 +249,23 @@ def run_shard(args, cases, source, algorithm, changed, full, *, audit=None, outp
     return status
 
 
-def read_reports(directory, shards, commands, source=None, *, ignore_check=False):
-    """Read exactly one report per command and shard, checking internal consistency."""
+def read_reports(directory, shards, commands, source=None, *, ignore_check=False,
+                 component=components.WORKFLOW, known=None):
+    """Read a component's reports: exactly one per command and shard, internally consistent.
+
+    A report without a component is the Workflow's. Another component's report is skipped, and
+    refused when `known` is given and does not name it."""
     expected = {(command, f"{i}/{shards}") for command in commands for i in range(1, shards + 1)}
     reports = {}
     for path in sorted(directory.rglob("*.json")):
         if "bytecode" in path.relative_to(directory).parts[:-1]:
             continue
         report = read_json(path)
+        require(isinstance(report, dict), f"{path}: not a shard report")
+        name = report.get("component", components.WORKFLOW)
+        require(isinstance(name, str) and (known is None or name in known), f"{path}: unknown component {name!r}")
+        if name != component:
+            continue
         if ignore_check and report["command"] == "check":
             continue
         key = (report["command"], report["shard"])
@@ -232,7 +291,7 @@ def read_reports(directory, shards, commands, source=None, *, ignore_check=False
             live = report["live"]
             require(isinstance(live, dict) and live.keys() == statuses.keys() and all(
                 reason in {"unstamped", "digest", "fingerprint", "touched", "forced-full", "audit-red",
-                           "audit-unavailable", "own-directory", "diff-unavailable"}
+                           "audit-unavailable", "own-directory", "changed-input", "diff-unavailable"}
                 for reason in live.values()
             ), f"{path}: invalid live reasons")
         reports[key] = report, statuses
@@ -320,50 +379,108 @@ def compare_proof(control, warmed, cases):
     print(f"bytecode proof: identical verdicts and normalised output digests for {len(cases)} cases")
 
 
+def component_audit(text, name):
+    """A component's watermark in the audit job output, a JSON object keyed by component."""
+    try:
+        data = json.loads(text, object_pairs_hook=unique_object)
+        value = data[name]
+    except (ValueError, TypeError, KeyError):
+        return "unavailable"
+    return value if isinstance(value, str) else "unavailable"
+
+
+def selection(args, component, cases, target, source, every_reasons=None):
+    """What decides a component's live cases, the same for its shards and the verdict."""
+    full = is_full(source["event"], args.force_full, args.bytecode_proof)
+    changed = set() if full else diff_cases(target, cases, source["event"], every_reasons)
+    manifest = load_for_selection(args.manifest or component.manifest)
+    audit = None if args.audit is None else component_audit(args.audit, component.name)
+    return changed, full, manifest, audit_reason(audit, manifest)
+
+
+def verdict(args, found, source, algorithm):
+    """Verify every component's reports; returns whether all of them ran in full."""
+    complete = True
+    for component in found.values():
+        print(f"component {component.name}:", flush=True)
+        target = args.target or component.cases
+        cases = parity.discover(str(target))
+        tree = parity.python_tree(component)
+        every_reasons = []
+        changed, full, manifest, audit = selection(args, component, cases, target, source, every_reasons)
+        if every_reasons and not audit:  # a red main audit runs every case live anyway
+            announce_full_run(component, every_reasons)
+        shards = args.shards or component.shards
+        reports = read_reports(args.reports, shards, ("both", "check"), source,
+                               component=component.name, known=found)
+        whole = verify_verdict(reports, cases, shards, manifest, algorithm, changed, full,
+                               event=source["event"], audit=audit, scripts_digest=oracle.scripts_digest(
+                                   tree, ignore_bytecode=component.is_workflow
+                                   and oracle.python_tree_mode() == "repo"))
+        complete = complete and whole
+        if args.bytecode_proof and component.is_workflow:
+            require(args.warmed is not None, "bytecode proof requires --warmed")
+            control = {key: value for key, value in reports.items() if key[0] == "both"}
+            compare_proof(control, read_reports(args.warmed, shards, ("both",), source, known=found), cases)
+    return complete
+
+
+def compare(args, component):
+    require(args.warmed is not None, "compare requires --warmed")
+    cases = parity.discover(str(args.target or component.cases))
+    shards = args.shards or component.shards
+    compare_proof(read_reports(args.reports, shards, ("both",), ignore_check=True),
+                  read_reports(args.warmed, shards, ("both",)), cases)
+    return 0
+
+
+def shard(args, component, output):
+    require(args.shard is not None, "shard requires --shard I/N")
+    timings = ShardTimings(args.reports, args.shard, component)
+    args.target = args.target or component.cases
+    with timings.phase("setup_oracle"):
+        cases = parity.discover(str(args.target))
+        parity.python_tree(component)
+        source = run_source(parity.REPO)
+        algorithm = git(parity.REPO, "rev-parse", "--show-object-format")
+    with timings.phase("selection_inputs"):
+        changed, full, _, audit = selection(args, component, cases, args.target, source)
+    args.manifest = args.manifest or component.manifest
+    args.bytecode_proof = args.bytecode_proof and component.is_workflow
+    return run_shard(args, cases, source, algorithm, changed, full, audit=audit, output=output, timings=timings)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("shard", "verdict", "compare"))
     parser.add_argument("reports", type=Path)
-    parser.add_argument("--target", type=Path, default=parity.CASES_DIR)
-    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    parser.add_argument("--component", help="shard: its component (default workflow); the verdict covers them all")
+    parser.add_argument("--target", type=Path,
+                        help="cases directory (default: the component's); the run then has this one component")
+    parser.add_argument("--manifest", type=Path, help="recording manifest (default: the component's)")
     parser.add_argument("--shard", type=parity.parse_shard)
-    parser.add_argument("--shards", type=parity.positive_int, default=2)
+    parser.add_argument("--shards", type=parity.positive_int, help="shard count (default: the component's)")
     parser.add_argument("--jobs", type=parity.positive_int, default=1)
-    parser.add_argument("--audit", help="shared completed audit watermark")
+    parser.add_argument("--audit", help="shared completed audit watermarks, a JSON object keyed by component")
     parser.add_argument("--force-full", action="store_true")
     parser.add_argument("--bytecode-proof", action="store_true")
     parser.add_argument("--warmed", type=Path, help="bytecode reports for compare")
     args = parser.parse_args(argv)
-    timings = ShardTimings(args.reports, args.shard) if args.command == "shard" and args.shard else None
     try:
-        with timings.phase("setup_oracle") if timings else contextlib.nullcontext():
-            cases = parity.discover(str(args.target))
-            if args.command != "compare":
-                scripts = parity.python_scripts()
-                source = run_source(parity.REPO)
-                algorithm = git(parity.REPO, "rev-parse", "--show-object-format")
-        if args.command == "compare":
-            require(args.warmed is not None, "compare requires --warmed")
-            compare_proof(read_reports(args.reports, args.shards, ("both",), ignore_check=True),
-                          read_reports(args.warmed, args.shards, ("both",)), cases)
-            return 0
-        with timings.phase("selection_inputs") if timings else contextlib.nullcontext():
-            full = is_full(source["event"], args.force_full, args.bytecode_proof)
-            changed = set() if full else diff_cases(args.target, cases, source["event"])
-            manifest = load_for_selection(args.manifest)
-            audit = audit_reason(args.audit, manifest)
+        found = components.discover()
+        require(args.command == "shard" or args.component is None, "--component is only for shard")
+        name = args.component or components.WORKFLOW
+        require(name in found, f"unknown component: {name}")
         output = Path(os.environ["GITHUB_OUTPUT"]) if os.getenv("GITHUB_OUTPUT") else None
         if args.command == "shard":
-            require(args.shard is not None, "shard requires --shard I/N")
-            return run_shard(args, cases, source, algorithm, changed, full, audit=audit, output=output, timings=timings)
-        reports = read_reports(args.reports, args.shards, ("both", "check"), source)
-        complete = verify_verdict(reports, cases, args.shards, manifest, algorithm, changed, full,
-                                  event=source["event"], audit=audit, scripts_digest=oracle.scripts_digest(
-                                      scripts, ignore_bytecode=oracle.python_tree_mode() == "repo"))
-        if args.bytecode_proof:
-            require(args.warmed is not None, "bytecode proof requires --warmed")
-            control = {key: value for key, value in reports.items() if key[0] == "both"}
-            compare_proof(control, read_reports(args.warmed, args.shards, ("both",), source), cases)
+            return shard(args, found[name], output)
+        if args.command == "compare":
+            return compare(args, found[name])
+        if args.target is not None:
+            found = {name: found[name]}
+        source = run_source(parity.REPO)
+        algorithm = git(parity.REPO, "rev-parse", "--show-object-format")
+        complete = verdict(args, found, source, algorithm)
         if output:
             with output.open("a", encoding="utf-8") as stream:
                 print(f"full={str(complete).lower()}", file=stream)

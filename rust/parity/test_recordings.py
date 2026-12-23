@@ -146,7 +146,7 @@ class RecordingTest(unittest.TestCase):
         self.assertEqual(self.live(), {"one": "digest"})
         self.assertIn("stale recording stamp(s): ['one']", self.stamp(check=True, expected=1))
         touched = parity_ci.diff_cases(self.target, self.cases, "pull_request")
-        self.assertEqual(touched, {"one"})
+        self.assertEqual(touched, {"one": "own-directory"})
         self.assertEqual(self.live(touched=touched, event="pull_request"), {"one": "own-directory"})
         self.source.update(head_sha=self.git("rev-parse", "HEAD"), event="pull_request", ref="refs/pull/42/merge")
         self.reports_green()
@@ -221,7 +221,7 @@ class RecordingTest(unittest.TestCase):
         drift = example_fingerprint("live drift")
         self.assertEqual(self.live(fp=drift)[case.id], "fingerprint")
         self.assertEqual(self.live(fp=drift, event="pull_request"), {})
-        self.assertEqual(self.live(fp=drift, touched={case.id}, event="pull_request"), {case.id: "own-directory"})
+        self.assertEqual(self.live(fp=drift, touched={case.id: "own-directory"}, event="pull_request"), {case.id: "own-directory"})
         self.assertEqual(self.live(full=True)[case.id], "forced-full")
 
     def test_stamp_refuses_wrong_head_run_id_ref_pr_and_partial_coverage(self):
@@ -358,7 +358,7 @@ class RecordingTest(unittest.TestCase):
         touched = parity_ci.diff_cases(self.target, self.cases, "push")
         self.assertEqual(touched, {"one"})
         self.assertEqual(self.live(touched=touched), {"one": "touched"})
-        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), {"one": "changed-input"})
 
     def test_manifest_stamp_changes_and_fingerprint_table_edits_are_touched(self):
         self.reports_green()
@@ -377,12 +377,12 @@ class RecordingTest(unittest.TestCase):
         recordings.write_manifest(self.path, current)
         self.commit()
         self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"two"})
-        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), {"two": "changed-input"})
         current["source"]["run_id"] = "43"
         recordings.write_manifest(self.path, current)
         self.commit()
         self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"two"})
-        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), {"two": "changed-input"})
 
     def test_p2_older_green_run_cannot_restore_revoked_case(self):
         self.reports_green()
