@@ -217,6 +217,11 @@ changes land.
 
 CI runs every case live when a scheduled or explicit full main audit newer
 than the stamped source fails, or when the Actions audit lookup is unavailable.
+A red scheduled run is ignored only when its jobs prove that both parity shards
+ran the whole corpus and passed, and that the stamp validation passed; missing or
+unclear evidence counts as red. A red forced dispatch always counts, because its
+bytecode proof may not have been compared. Choosing the source of new stamps is
+stricter: there every red scheduled run counts.
 The override lasts until a newer green full main run is stamped. Each scheduled
 failure is recorded on the open “Scheduled Rust parity is red” issue with its
 run URL and the failed jobs. If both complete report sets are available from
