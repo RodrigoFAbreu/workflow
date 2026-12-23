@@ -88,6 +88,19 @@ def containment():
     return fixture
 
 
+def pin_mkdir(case):
+    # Install the shim after the repository is built, outside the snapshot.
+    # It runs the real mkdir and rewrites only the text and status of its failure.
+    stub = "#!/bin/sh\nif [ \"$1\" = -p ] && [ \"$2\" = .ai-review/current/files ]; then\n  \"$REAL_MKDIR\" \"$@\" 2>/dev/null && exit 0\n  echo 'mkdir: pinned fixture failure' >&2\n  exit 42\nfi\nexec \"$REAL_MKDIR\" \"$@\"\n"
+    setup = ('REAL_MKDIR="$(command -v mkdir)"; export REAL_MKDIR; '
+             'mkdir -p .git/parity-bin; printf %s ' + shlex.quote(stub) +
+             ' > .git/parity-bin/mkdir; chmod +x .git/parity-bin/mkdir; '
+             'export PATH="$PWD/.git/parity-bin:$PATH"; exec "$@"')
+    for side in ("python", "rust"):
+        case["argv"][side] = ["sh", "-c", setup, "sh", *case["argv"][side]]
+    return case
+
+
 def cases():
     yield spec("args-empty", [])
     yield spec("args-too-many", ["HEAD", "implementation", "wi", "extra"])
@@ -103,6 +116,17 @@ def cases():
     fixture = repo()
     yield spec("args-nonutf8-base-ref", ["base-\udcff", "implementation"], fixture=fixture,
                env={"PARITY_G2_RAW_BASE": "1", "PARITY_G2_FAULT": "archive"}, norm=(date(),))
+
+    for suffix in ("", "-pathspec-env"):
+        fixture, base = p7("plan-2.2")
+        env = {"PARITY_G2_FAULT": "stable-archive", "PARITY_G2_STABLE_ROOT": "1"}
+        if suffix:
+            env["PARITY_G2_PATHSPEC_ENV"] = "1"
+        case, files = spec("plan-success" + suffix, [base, "plan", "wi"], fixture=fixture,
+                           norm=(PLAN_UUID, date(f"{SCOPED}/current")), env=env)
+        if suffix:
+            case = {"id": case["id"], "description": "a successful plan bundle with GIT_LITERAL_PATHSPECS and GIT_ICASE_PATHSPECS in the caller's environment: the script unsets them for every child, including the in-process fingerprint and generator helpers", **{k: v for k, v in case.items() if k != "id"}}
+        yield case, files
 
     fixture, base = p7("plan-2.2")
     yield spec("plan-wrong-base", ["HEAD", "plan", "wi"], fixture=fixture)
@@ -213,22 +237,12 @@ def cases():
     fixture["untracked"] = {"untracked.txt": "new\n"}
     yield spec("signal-cleanup-divergence", ["HEAD", "functional-review"], fixture=fixture,
                env={"PARITY_G2_FAULT": "signal"}, defect="DIV-NO-SIGNAL-HANDLERS", norm=(date(),))
-    fixture = repo()
-    # D-025: the host mkdir words this failure differently on GNU coreutils and on the ubuntu-26.04 runner.
-    yield spec("copy-files-dir-is-file", ["HEAD", "functional-review"], fixture=fixture,
-               files={".ai-review/current/files": "not a directory\n"},
-               norm=[{"name": "host-mkdir-error", "where": "stderr:re:^mkdir: "}])
+    case, files = spec("copy-files-dir-is-file", ["HEAD", "functional-review"], fixture=repo(),
+                       files={".ai-review/current/files": "not a directory\n"})
+    yield pin_mkdir(case), files
     case, files = spec("copy-root-is-file-host-mkdir", ["HEAD", "functional-review"],
                        fixture=repo(), files={".ai-review": "not a directory\n"})
-    # Install the shim after the repository is built, keeping it outside the snapshot.
-    stub = "#!/bin/sh\nif [ \"$1\" = -p ] && [ \"$2\" = .ai-review/current/files ]; then\n  echo 'mkdir: pinned fixture failure' >&2\n  exit 42\nfi\nexec \"$REAL_MKDIR\" \"$@\"\n"
-    setup = ('REAL_MKDIR="$(command -v mkdir)"; export REAL_MKDIR; '
-             'mkdir -p .git/parity-bin; printf %s ' + shlex.quote(stub) +
-             ' > .git/parity-bin/mkdir; chmod +x .git/parity-bin/mkdir; '
-             'export PATH="$PWD/.git/parity-bin:$PATH"; exec "$@"')
-    for side in ("python", "rust"):
-        case["argv"][side] = ["sh", "-c", setup, "sh", *case["argv"][side]]
-    yield case, files
+    yield pin_mkdir(case), files
     fixture = repo()
     yield spec("copy-stub-is-directory", ["HEAD", "functional-review"], fixture=fixture,
                files={".ai-review/current/REVIEW_REQUEST.md/marker": ""})
