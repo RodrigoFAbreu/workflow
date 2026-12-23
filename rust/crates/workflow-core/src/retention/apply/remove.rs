@@ -120,7 +120,15 @@ impl Deletion<'_> {
                 return Err(changed());
             }
             if kind == Kind::Symlink {
-                let target = fs::read_link(&path).map_err(|error| {
+                let read = fs::read_link(&path);
+                #[cfg(test)]
+                let read = crate::retention_archive::AFTER_READLINK.with(|hook| {
+                    match hook.borrow_mut().as_mut() {
+                        Some(hook) => hook(&name).and(read),
+                        None => read,
+                    }
+                });
+                let target = read.map_err(|error| {
                     let message = why(&error);
                     if matches!(error.raw_os_error(), Some(2 | 22)) {
                         self.fail(
@@ -744,4 +752,71 @@ fn move_aside(ai: &File, removing: &File, id: &str, ai_place: &str, left: &Path)
             )
         })?;
     Ok(before)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::retention_archive::AFTER_READLINK;
+    use crate::testdir::TestDir;
+
+    /// The half of `test_w37_t1` of `RetentionReport` where the caller builds the refusal: the
+    /// deletion keeps its count and names the place. The texts are what `_remove_tree` answers for
+    /// the same folder.
+    #[test]
+    fn an_unreadable_link_stops_the_deletion_with_its_count() {
+        struct Clear;
+        impl Drop for Clear {
+            fn drop(&mut self) {
+                AFTER_READLINK.with(|hook| hook.replace(None));
+            }
+        }
+        let _clear = Clear;
+        for (errno, code, why) in [
+            (
+                2,
+                "folder_changed",
+                "changed while it was read (No such file or directory)",
+            ),
+            (
+                22,
+                "folder_changed",
+                "changed while it was read (Invalid argument)",
+            ),
+            (13, "unreadable", "cannot be read (Permission denied)"),
+            (5, "unreadable", "cannot be read (Input/output error)"),
+        ] {
+            let removing = TestDir::new("remove-readlink");
+            let folder = removing.join("w00");
+            fs::create_dir_all(folder.join("sub")).unwrap();
+            for name in ["a.txt", "z.txt", "sub/b.txt", "sub/y.txt"] {
+                fs::write(folder.join(name), name).unwrap();
+            }
+            std::os::unix::fs::symlink("b.txt", folder.join("sub/ln")).unwrap();
+            let parent = File::open(&*removing).unwrap();
+            let records = tar::hash_folder(&parent, OsStr::new("w00")).unwrap();
+            AFTER_READLINK.with(|hook| {
+                hook.replace(Some(Box::new(move |name| {
+                    assert_eq!(name, "ln");
+                    Err(io::Error::from_raw_os_error(errno))
+                })))
+            });
+            let result = remove_tree(&parent, "w00", &records, "PLACE");
+            AFTER_READLINK.with(|hook| hook.replace(None));
+            let Err(Failure::Report(ReportError::Refused(error))) = result else {
+                panic!("errno {errno}: not a refusal");
+            };
+            assert_eq!(error.code, code);
+            assert_eq!(
+                error.message,
+                format!("sub/ln {why}; stopped after deleting 1 entries, each proven archived; the rest is in PLACE")
+            );
+            assert_eq!(error.next_step, "run `remove w00 --apply` again");
+            // `sub` goes first, by name: only `sub/b.txt` was deleted before the link
+            assert!(!folder.join("sub/b.txt").exists());
+            for name in ["sub/ln", "sub/y.txt", "a.txt", "z.txt"] {
+                assert!(fs::symlink_metadata(folder.join(name)).is_ok(), "{name}");
+            }
+        }
+    }
 }

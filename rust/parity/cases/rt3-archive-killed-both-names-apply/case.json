@@ -1,0 +1,90 @@
+{
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.rt3_main",
+    "rust_op": "rt3.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "argv": [
+        "archive",
+        "--repo-root",
+        "repo",
+        "--archive-root",
+        "archives",
+        "--apply",
+        "--json",
+        "item"
+      ],
+      "now": 1767225600000000,
+      "setup": [
+        {
+          "link": "archives/project/.item.partial",
+          "from": "archives/project/item.tar.zst"
+        }
+      ],
+      "settings": {
+        "pulls": {
+          "0000000000000000000000000000000000000000": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000000",
+              "number": 1,
+              "url": "https://example.invalid/pr/1"
+            }
+          ],
+          "0000000000000000000000000000000000000001": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000001",
+              "number": 2,
+              "url": "https://example.invalid/pr/2"
+            }
+          ],
+          "0000000000000000000000000000000000000002": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000002",
+              "number": 3,
+              "url": "https://example.invalid/pr/3"
+            }
+          ],
+          "0000000000000000000000000000000000000003": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000003",
+              "number": 4,
+              "url": "https://example.invalid/pr/4"
+            }
+          ],
+          "0000000000000000000000000000000000000004": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000004",
+              "number": 5,
+              "url": "https://example.invalid/pr/5"
+            }
+          ],
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": [
+            {
+              "state": "OPEN",
+              "headRefOid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "number": 45
+            }
+          ],
+          "cccccccccccccccccccccccccccccccccccccccc": {
+            "error": "ForgeUnavailableError"
+          }
+        }
+      },
+      "zstd": "zstd"
+    }
+  ],
+  "id": "rt3-archive-killed-both-names-apply",
+  "description": "killed both names apply",
+  "cwd_tree": true,
+  "env": {}
+}
