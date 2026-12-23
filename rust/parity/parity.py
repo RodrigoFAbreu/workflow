@@ -1462,7 +1462,8 @@ def setup_failed(result):
             or SETUP_FAILED_MARK in raw(result["stdout"]) or SETUP_FAILED_MARK in raw(result["stderr"]))
 
 
-FRAMES = (b"#bytes", b"#str", b"#json", b"#exception")
+#: The frames of "Function cases" (README.md). `#refusal` is written only by a component's own adapter.
+FRAMES = (b"#bytes", b"#str", b"#json", b"#exception", b"#refusal")
 
 
 def frame_problem(case, result):

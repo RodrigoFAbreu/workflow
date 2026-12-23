@@ -246,7 +246,7 @@ class ParityTest(unittest.TestCase):
         case = parity.Case(d)
         for exit_code, stdout, refused in (
                 (0, b"#json\n1", False), (0, b"#str\n", False), (0, b"#bytes\n\xff", False),
-                (0, b"#exception\nE: m", False), (1, b"#json\n1", True), (0, b"", True),
+                (0, b"#exception\nE: m", False), (0, b"#refusal\n{}", False), (1, b"#json\n1", True), (0, b"", True),
                 (0, b"#json", True), (0, b"#jsonx\n1", True), (0, b"noise\n#json\n1", True)):
             with self.subTest(exit_code=exit_code, stdout=stdout):
                 result = {"exit_code": exit_code, "stdout": stdout, "stderr": b""}
