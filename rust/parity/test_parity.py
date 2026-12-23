@@ -232,6 +232,26 @@ class ParityTest(unittest.TestCase):
         code, out = run("check", str(d))
         self.assertEqual(code, 0, out)
 
+    def test_record_refuses_a_function_case_without_a_result(self):
+        d = self.tmp / "cases" / "f1"
+        d.mkdir(parents=True)
+        (d / "case.json").write_text(json.dumps({
+            "id": "f1", "kind": "function",
+            "function": {"python": "workflow_state.no_such_function", "rust_op": "x", "rust_shim": None}}))
+        code, out = run("record", str(d))
+        self.assertEqual(code, 1, out)
+        self.assertIn("exit 2, no frame on stdout", out)
+        self.assertIn("no_such_function", out)
+        self.assertFalse((d / "expected").exists())
+        case = parity.Case(d)
+        for exit_code, stdout, refused in (
+                (0, b"#json\n1", False), (0, b"#str\n", False), (0, b"#bytes\n\xff", False),
+                (0, b"#exception\nE: m", False), (1, b"#json\n1", True), (0, b"", True),
+                (0, b"#json", True), (0, b"#jsonx\n1", True), (0, b"noise\n#json\n1", True)):
+            with self.subTest(exit_code=exit_code, stdout=stdout):
+                result = {"exit_code": exit_code, "stdout": stdout, "stderr": b""}
+                self.assertEqual(parity.frame_problem(case, result) is not None, refused)
+
     def test_adapter_frames(self):
         sys.path.insert(0, str(parity.HERE / "adapters"))
         import subprocess

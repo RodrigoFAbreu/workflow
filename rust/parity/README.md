@@ -631,7 +631,8 @@ framed result to stdout, exit 0 for every frame; the first line names the frame:
 
 The exception frame is compared as bytes, so a Rust shim must reproduce the
 Python class name and message text (or the case carries a `defect`). An unknown
-op should exit 2 with a message on stderr and no frame.
+op should exit 2 with a message on stderr and no frame. `record` and `record-rust`
+refuse a function case that exits with another status than 0 or writes no frame.
 
 The Rust shim writes a `#json` frame with the compact writer, which keeps
 D-008's 127-level limit, so an op returning a value nested 128 to 1000 levels

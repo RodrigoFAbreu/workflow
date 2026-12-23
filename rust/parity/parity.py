@@ -1462,6 +1462,23 @@ def setup_failed(result):
             or SETUP_FAILED_MARK in raw(result["stdout"]) or SETUP_FAILED_MARK in raw(result["stderr"]))
 
 
+FRAMES = (b"#bytes", b"#str", b"#json", b"#exception")
+
+
+def frame_problem(case, result):
+    """Why a function case's run is not a recording, or None: its adapter or shim exits 0 and names
+    a frame on the first line. Without this a case whose adapter failed is recorded, and with
+    `rust_shim: null` it only ever shows as SKIP."""
+    if case.kind != "function":
+        return None
+    head, newline, _ = result["stdout"].partition(b"\n")
+    if result["exit_code"] == 0 and newline and head in FRAMES:
+        return None
+    return ("the function case has no result: exit %d, %s; not recorded\n%s" % (
+        result["exit_code"], "a frame" if newline and head in FRAMES else "no frame on stdout",
+        result["stderr"].decode("utf-8", "replace"))).rstrip()
+
+
 def cmd_record(case):
     if root_skip(case):
         return root_skip(case)
@@ -1481,6 +1498,8 @@ def cmd_record(case):
                          + "\n".join(drift)), {}
     if setup_failed(first):
         return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
+    if frame_problem(case, first):
+        return "ERROR", frame_problem(case, first), {}
     write_expected(case, first)
     return "RECORDED", "exit %d, stdout %d B, stderr %d B, %d files" % (
         first["exit_code"], len(first["stdout"]), len(first["stderr"]), len(first["files"])), tally(case, c1)
@@ -1604,6 +1623,8 @@ def cmd_record_rust(case):
         return "ERROR", "rust output equals the Python output: this is not a divergence; nothing written", {}
     if setup_failed(first):
         return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
+    if frame_problem(case, first):
+        return "ERROR", frame_problem(case, first), {}
     write_expected(case, first, case.expected_rust)
     return "RECORDED", "expected-rust/ written; differences from the Python side:\n" + "\n".join(problems), {}
 
