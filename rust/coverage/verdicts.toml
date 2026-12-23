@@ -409,7 +409,7 @@ verdict = "mirrored"
 reason = "the w4b-durability-* cases run the review-write, commit and regeneration chains with their interruptions; the a2d, git5c and git5f cases cover the gate and nothing-to-commit rows"
 
 ["workflow_acceptance_matrix_test.py::CheckpointAnchorsEarlyProduct"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "its own two tests only skip (the stand-in pin runs once, on the process item); the scenarios it inherits are counted at CheckpointAnchorsEarlyProcess"
 
 ["workflow_protocol_test.py::TestCommandAgreement"]

@@ -109,7 +109,7 @@ one):
 
 | module | classes / tests | mirrored | function-covered | not-ported | exempt | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|---|
-| acceptance_matrix | 53 / 345 | 5 / 39 | 47 / 304 | - | - | 1 / 2 | - |
+| acceptance_matrix | 53 / 345 | 5 / 39 | 47 / 304 | - | 1 / 2 | - | - |
 | fingerprint_demo | 2 / 15 | - | 2 / 15 | - | - | - | - |
 | fingerprint_generalization | 19 / 154 | 1 / 3 | 18 / 151 | - | - | - | - |
 | fingerprint | 44 / 283 | 5 / 10 | 38 / 272 | - | 1 / 1 | - | - |
@@ -120,19 +120,19 @@ one):
 | state_demo | 7 / 47 | - | 7 / 47 | - | - | - | - |
 | state | 187 / 1252 | 4 / 24 | 178 / 1202 | - | 5 / 26 | - | - |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - | - |
-| **total** | 525 / 3631 | 63 / 425 | 401 / 2919 | - | 60 / 285 | 1 / 2 | - |
+| **total** | 525 / 3631 | 63 / 425 | 401 / 2919 | - | 61 / 287 | - | - |
 
 ## Summary by category
 
 | category | classes / tests | mirrored | function-covered | not-ported | exempt | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|---|
-| behaviour | 336 / 2235 | 28 / 143 | 284 / 1992 | - | 23 / 98 | 1 / 2 | - |
+| behaviour | 336 / 2235 | 28 / 143 | 284 / 1992 | - | 24 / 100 | - | - |
 | doc-text | 45 / 296 | 1 / 31 | 14 / 114 | - | 30 / 151 | - | - |
 | generator | 109 / 775 | 29 / 191 | 73 / 548 | - | 7 / 36 | - | - |
 | backlog | 16 / 121 | 2 / 4 | 14 / 117 | - | - | - | - |
 | retention | 10 / 142 | 3 / 56 | 7 / 86 | - | - | - | - |
 | live-repo | 9 / 62 | - | 9 / 62 | - | - | - | - |
-| **total** | 525 / 3631 | 63 / 425 | 401 / 2919 | - | 60 / 285 | 1 / 2 | - |
+| **total** | 525 / 3631 | 63 / 425 | 401 / 2919 | - | 61 / 287 | - | - |
 
 ## Needs a verdict
 
@@ -192,7 +192,7 @@ None.
 | `FunctionalFixCommitOrderProcess` | 11 | generator | function-covered | case: `assert_local_generation_matches`, `mark_functional_review_consumed`, `run`, `apply_implementation_provenance_recovery`, `create_remediation_child_work_item`, `implementation_provenance_interval_reachable`, `mark_technical_approval_stale`, `record_bundle_generation`, `record_local_implementation_review`, `record_manual_implementation_review`, `resolve_bundle_generation_outcome`, `validate_bundle_generation_record_commit`, `validate_implementation_provenance_recovery_confirmation`, `verify_implementation_provenance_recovery`; ported, no own case: `stage_scoped_state`; runs `prepare-ai-review.sh` through helpers `bounded_round`, `generate_impl_bundle`, `generate_plan_bundle`, `prepare` and more [tier: ported, no own case] |
 | `RetiredDefaultVersionProcess` | 14 | generator | function-covered | case: `artifacts_path_for_work_item`, `mark_functional_review_consumed`, `run`, `assert_default_admits_new_work_item`, `begin_pr_review`, `create_remediation_child_work_item`, `incomplete_children`, `mark_pr_key_applied`, `promote_legacy_work_item`, `query_and_store_pr_fact`, `record_local_implementation_review`, `record_manual_implementation_review`, `route_work_item`, `validate_bundle_generation_record_commit`; runs `prepare-ai-review.sh` through helpers `functional_round`, `generate_impl_bundle`, `generate_plan_bundle`, `pr_round` and more |
 | `CheckpointAnchorsEarlyProcess` | 17 | generator | function-covered | case: `assert_plan_checkpoint_anchors`, `generate_registry`, `select_next_checkpoint`, `validate_local_plan_review_preconditions_bound`, `withdraw_plan_review`; runs `prepare-ai-review.sh` through helpers `amending_item`, `assert_generator_refuses`, `generate_impl_bundle`, `generate_plan_bundle` and more |
-| `CheckpointAnchorsEarlyProduct` | 2 | behaviour | exempt-candidate | manual: its own two tests only skip (the stand-in pin runs once, on the process item); the scenarios it inherits are counted at CheckpointAnchorsEarlyProcess (computed: needs-verdict, references no function of a ported module) |
+| `CheckpointAnchorsEarlyProduct` | 2 | behaviour | exempt | manual: its own two tests only skip (the stand-in pin runs once, on the process item); the scenarios it inherits are counted at CheckpointAnchorsEarlyProcess (computed: needs-verdict, references no function of a ported module) |
 | `BacklogLifecycle` | 14 | backlog | function-covered | case: `assert_human_acceptance_pr_approved`, `complete_work_item`, `generate_artifacts_declarations`, `record_functional_evidence`, `satisfy_acceptance_gate`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_acceptance`, `reach_plan_approved`, `reach_technical_approved` |
 | `BacklogLifecycleDeclaredGenerator` | 6 | backlog | function-covered | case: `milestone_complete_gate_reachable`; runs `prepare-ai-review.sh` through helpers `reach_acceptance` [tier: one function] |
 | `BacklogProtectedDeclaredPath` | 3 | backlog | function-covered | case: `generate_artifacts_declarations` [tier: one function] |
