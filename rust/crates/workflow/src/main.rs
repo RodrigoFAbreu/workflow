@@ -1,5 +1,5 @@
-//! The `workflow` binary (step 7, slice A1): the version line, and the two pass-through
-//! subcommands of the Python Workflow's command lines.
+//! The `workflow` binary (step 7): the version line, the pass-through subcommands of the Python
+//! Workflow's command lines, and the step subcommands. `dispatch::WORDS` lists the former.
 //!
 //! - `workflow` and `workflow --version` print the version line.
 //! - `workflow -h` and `workflow --help` print the usage.
@@ -190,10 +190,11 @@ mod tests {
         assert_eq!(out.status, 2);
         assert_eq!(
             out.stderr,
-            format!(
-                "{}workflow: error: unknown subcommand \"bogus\" (choose from 'protocol', 'state')\n",
-                dispatch::USAGE
-            ).into_bytes()
+            dispatch::usage_error(&format!(
+                "unknown subcommand \"bogus\" (choose from {})",
+                dispatch::choices()
+            ))
+            .into_bytes()
         );
     }
 }
