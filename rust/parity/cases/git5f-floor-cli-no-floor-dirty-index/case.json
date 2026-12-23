@@ -1,0 +1,34 @@
+{
+  "id": "git5f-floor-cli-no-floor-dirty-index",
+  "kind": "function",
+  "description": "no floor recorded and none due answers null, a foreign path staged",
+  "function": {
+    "python": "parity_wrappers.g5f_commit_gate_policy_floor_cli",
+    "rust_op": "git.commit_gate_policy_floor_cli",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "message": "complete\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi\": {\n      \"phase\": \"MILESTONE_COMPLETE\",\n      \"work_item_id\": \"wi\"\n    }\n  }\n}\n"
+        }
+      }
+    ],
+    "staged": {
+      "x.txt": "x"
+    }
+  }
+}

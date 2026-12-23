@@ -6,6 +6,9 @@ use crate::pyfmt::os::O_NOFOLLOW;
 
 use super::*;
 
+#[cfg(test)]
+mod tests;
+
 const PARTIAL_STEP: &str =
     "confirm no other `archive` run is active, remove that file by hand and run it again";
 const PLACE_STEP: &str = "check the permissions and free space of the archive directory";

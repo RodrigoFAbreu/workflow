@@ -764,6 +764,92 @@ mod tests {
         );
     }
 
+    /// `test_t4_every_query_outcome_and_a_missing_anchor_is_not_finished_with_its_reason`: one
+    /// query for each item with an anchor, the newest first. The cases show the reasons.
+    #[test]
+    fn the_report_queries_each_candidate_once_and_the_newest_first() {
+        use crate::forge::{GhLocation, SystemEnviron};
+        use crate::git::{FakeGit, GitOutput, Timeout};
+        use crate::temp::SystemTempRoot;
+        use std::cell::RefCell;
+
+        #[derive(Default)]
+        struct Record(RefCell<Vec<String>>);
+        impl GhRunner for Record {
+            fn run(&self, argv: &[Value], _: Timeout) -> Result<String, Error> {
+                let text = Value::from(argv).to_string();
+                let commit = text
+                    .split(|c: char| !c.is_ascii_hexdigit())
+                    .find(|part| part.len() == 40)
+                    .expect("a query names its commit");
+                self.0.borrow_mut().push(commit.into());
+                Err(Error::builtin("RuntimeError", "x"))
+            }
+        }
+
+        let commit = |digit: &str| digit.repeat(40);
+        let item = |last: &str, digit: &str| {
+            json!({"phase": COMPLETE, "last_transition": last,
+                "reviewed_implementation_head": commit(digit)})
+        };
+        // neither the order of the names nor that of the file is the order of the dates
+        let items = json!({
+            "old": item("2026-10-03T00:00:00Z", "3"),
+            "new": item("2026-10-09T00:00:00Z", "1"),
+            "tie-b": item("2026-10-05T00:00:00Z", "5"),
+            "tie-a": item("2026-10-05T00:00:00Z", "4"),
+            "anchorless": {"phase": COMPLETE, "last_transition": "2026-10-08T00:00:00Z"},
+            "busy": {"phase": "IMPLEMENTING", "reviewed_implementation_head": commit("6")},
+            "Bad Id": item("2026-10-08T00:00:00Z", "7"),
+        });
+        let git = FakeGit::new();
+        for _ in 0..4 {
+            git.push(Ok(GitOutput {
+                status: 0,
+                stdout: b"https://github.com/owner/project.git\n".to_vec(),
+                stderr: Vec::new(),
+            }));
+        }
+        let run = Record::default();
+        let context = ReportContext {
+            forge: Forge {
+                git: &git,
+                temp: &SystemTempRoot,
+                environ: &SystemEnviron,
+            },
+            run: &run,
+            resolve: Some(&|_| {
+                Ok(GhLocation {
+                    path: "/fixture/gh".into(),
+                    sha256: "fixture".into(),
+                })
+            }),
+            platform_ok: true,
+        };
+        let (merged, not_finished) =
+            classify(&context, Path::new("/fixture"), items.as_object().unwrap()).unwrap();
+        assert!(merged.is_empty());
+        let reasons: Vec<_> = not_finished
+            .iter()
+            .map(|row| (row["work_item_id"].as_str(), row["reason"].as_str()))
+            .map(|(id, reason)| (id.unwrap(), reason.unwrap()))
+            .collect();
+        let failed = "query_failed:unexpected";
+        assert_eq!(
+            reasons,
+            [
+                ("Bad Id", "invalid_id"),
+                ("anchorless", "no_anchor"),
+                ("busy", "open_phase"),
+                ("new", failed),
+                ("old", failed),
+                ("tie-a", failed),
+                ("tie-b", failed),
+            ]
+        );
+        assert_eq!(run.0.into_inner(), ["1", "4", "5", "3"].map(commit));
+    }
+
     #[test]
     fn report_checks_origin_then_reuses_git_for_the_query_and_index() {
         use crate::forge::{GhLocation, SystemEnviron};

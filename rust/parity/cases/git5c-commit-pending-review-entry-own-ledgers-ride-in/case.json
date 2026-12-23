@@ -1,0 +1,35 @@
+{
+  "id": "git5c-commit-pending-review-entry-own-ledgers-ride-in",
+  "kind": "function",
+  "description": "the item's optional findings and review stages are committed, another item's findings are not",
+  "function": {
+    "python": "parity_wrappers.g5c_commit_pending_applying_review_feedback_entry",
+    "rust_op": "git.commit_pending_applying_review_feedback_entry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 3,\n      \"review_round_counts\": {\n        \"local\": 1\n      }\n    },\n    \"w2\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"state_revision\": 1\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"APPLYING_REVIEW_FEEDBACK\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 4,\n      \"review_round_counts\": {\n        \"local\": 1\n      },\n      \"last_transition\": \"t\",\n      \"optional_findings\": {\n        \"F-0123456789ab\": {\n          \"digest\": \"0123456789ab0000000000000000000000000000000000000000000000000000\",\n          \"text\": \"O1: x\",\n          \"raised\": [\n            {\n              \"stage\": \"implementation\",\n              \"role\": \"LOCAL_MODEL_IMPLEMENTATION_REVIEW\",\n              \"round\": 1,\n              \"review_content_id\": \"c-1\",\n              \"verdict\": \"REVISE\",\n              \"at\": \"t\"\n            }\n          ]\n        }\n      },\n      \"implementation_review_stages\": {\n        \"local\": {\n          \"verdict\": \"APPROVE\"\n        }\n      }\n    },\n    \"w2\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"state_revision\": 1,\n      \"optional_findings\": {\n        \"F-0123456789ab\": {\n          \"digest\": \"0123456789ab0000000000000000000000000000000000000000000000000000\",\n          \"text\": \"O1: x\",\n          \"raised\": [\n            {\n              \"stage\": \"implementation\",\n              \"role\": \"LOCAL_MODEL_IMPLEMENTATION_REVIEW\",\n              \"round\": 1,\n              \"review_content_id\": \"c-1\",\n              \"verdict\": \"REVISE\",\n              \"at\": \"t\"\n            }\n          ]\n        }\n      }\n    }\n  }\n}\n"
+    }
+  }
+}

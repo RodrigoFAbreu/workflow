@@ -1,0 +1,2 @@
+#exception
+ReviewStageWriteNotCommittableError: the pending write moves 'w1' from 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW' (HEAD) to 'APPLYING_REVIEW_FEEDBACK' (working tree), not into APPLYING_REVIEW_FEEDBACK from one of ['AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW']; an APPROVE-shaped review-stage write is never committed on its own -- leave it uncommitted for the approval commit (REVIEW_PROTOCOL.md, commit rule)
