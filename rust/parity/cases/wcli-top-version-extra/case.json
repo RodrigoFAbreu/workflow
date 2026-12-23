@@ -6,7 +6,7 @@
     "python": [
       "{PYTHON}",
       "-c",
-      "import sys\nsys.stdout.write('')\nsys.stderr.write('usage: workflow [-h] [--version] {protocol,state} ...\\nworkflow: error: --version takes no arguments (got \"state\")\\n')\nsys.exit(2)\n"
+      "import sys\nsys.stdout.write('')\nsys.stderr.write('usage: workflow [-h] [--version] {protocol,state,fingerprint,backlog,retention,prepare-review,generator,plan,review,bundle,gate,amendment,checkpoint,impl,functional,remediation,accept,pr,policy,legacy,archive} ...\\nworkflow: error: --version takes no arguments (got \"state\")\\n')\nsys.exit(2)\n"
     ],
     "rust": [
       "{RUST_TARGET}/workflow",

@@ -759,11 +759,13 @@ def portable_problems(paths, prefix=CHECKOUT_PREFIX):
     out, children = {}, {}
     for p in paths:
         parts = p.split(b"/")
+        top = 4 if parts[:3] == [b"rust", b"parity", b"components"] else 2
+        in_tree = top + 3 if parts[:2] == [b"rust", b"parity"] and parts[top:top + 1] == [b"cases"] else len(parts)
         for i, n in enumerate(parts):
             children.setdefault(b"/".join(parts[:i]), set()).add(n)
             for c in portable_classes(n):
-                # an attributes file matters only inside a case's trees: rust/parity/cases/<id>/<tree>/...
-                if c != "git-attributes" or (parts[:3] == [b"rust", b"parity", b"cases"] and i >= 5):
+                # an attributes file matters only inside a case's trees: <component>/cases/<id>/<tree>/...
+                if c != "git-attributes" or i >= in_tree:
                     out.setdefault(c, []).append(p)
         if prefix + len(p.decode("utf-8", "surrogateescape")) > MAX_PATH:
             out.setdefault("long-path", []).append(p)
@@ -1462,6 +1464,24 @@ def setup_failed(result):
             or SETUP_FAILED_MARK in raw(result["stdout"]) or SETUP_FAILED_MARK in raw(result["stderr"]))
 
 
+#: The frames of "Function cases" (README.md). `#refusal` is written only by a component's own adapter.
+FRAMES = (b"#bytes", b"#str", b"#json", b"#exception", b"#refusal")
+
+
+def frame_problem(case, result):
+    """Why a function case's run is not a recording, or None: its adapter or shim exits 0 and names
+    a frame on the first line. Without this a case whose adapter failed is recorded, and with
+    `rust_shim: null` it only ever shows as SKIP."""
+    if case.kind != "function":
+        return None
+    head, newline, _ = result["stdout"].partition(b"\n")
+    if result["exit_code"] == 0 and newline and head in FRAMES:
+        return None
+    return ("the function case has no result: exit %d, %s; not recorded\n%s" % (
+        result["exit_code"], "a frame" if newline and head in FRAMES else "no frame on stdout",
+        result["stderr"].decode("utf-8", "replace"))).rstrip()
+
+
 def cmd_record(case):
     if root_skip(case):
         return root_skip(case)
@@ -1481,6 +1501,8 @@ def cmd_record(case):
                          + "\n".join(drift)), {}
     if setup_failed(first):
         return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
+    if frame_problem(case, first):
+        return "ERROR", frame_problem(case, first), {}
     write_expected(case, first)
     return "RECORDED", "exit %d, stdout %d B, stderr %d B, %d files" % (
         first["exit_code"], len(first["stdout"]), len(first["stderr"]), len(first["files"])), tally(case, c1)
@@ -1604,6 +1626,8 @@ def cmd_record_rust(case):
         return "ERROR", "rust output equals the Python output: this is not a divergence; nothing written", {}
     if setup_failed(first):
         return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
+    if frame_problem(case, first):
+        return "ERROR", frame_problem(case, first), {}
     write_expected(case, first, case.expected_rust)
     return "RECORDED", "expected-rust/ written; differences from the Python side:\n" + "\n".join(problems), {}
 
