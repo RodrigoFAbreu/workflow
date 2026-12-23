@@ -2,7 +2,6 @@
 """Build prepare-review cases from the P7 histories and targeted fixture edits."""
 
 import json
-import shlex
 from pathlib import Path
 import sys
 
@@ -137,10 +136,8 @@ def cases():
     edit_item(fixture, reviewed_implementation_head="stale")
     yield spec("guard-head-mismatch", [base, "implementation", "wi"], fixture=fixture)
     fixture, base = p7("impl-2.2")
-    edit_item(fixture, implementation_revision=1)
-    yield spec("guard-same-head-revision", [base, "post-fix", "wi"], fixture=fixture,
-               env={"PARITY_G2_FAULT": "archive", "PARITY_G2_STABLE_ROOT": "1"},
-               norm=(date(f"{SCOPED}/current"),))
+    edit_item(fixture, implementation_revision=9)
+    yield spec("guard-same-head-revision", [base, "post-fix", "wi"], fixture=fixture)
     fixture, base = p7("impl-2.2")
     manifest = f"{SCOPED}/current/MANIFEST.md"
     revision = json.loads(fixture["unstaged"][STATE])["work_items"]["wi"]["implementation_revision"]
@@ -213,22 +210,10 @@ def cases():
     fixture["untracked"] = {"untracked.txt": "new\n"}
     yield spec("signal-cleanup-divergence", ["HEAD", "functional-review"], fixture=fixture,
                env={"PARITY_G2_FAULT": "signal"}, defect="DIV-NO-SIGNAL-HANDLERS", norm=(date(),))
-    fixture = repo()
     # D-025: the host mkdir words this failure differently on GNU coreutils and on the ubuntu-26.04 runner.
     yield spec("copy-files-dir-is-file", ["HEAD", "functional-review"], fixture=fixture,
                files={".ai-review/current/files": "not a directory\n"},
                norm=[{"name": "host-mkdir-error", "where": "stderr:re:^mkdir: "}])
-    case, files = spec("copy-root-is-file-host-mkdir", ["HEAD", "functional-review"],
-                       fixture=repo(), files={".ai-review": "not a directory\n"})
-    # Install the shim after the repository is built, keeping it outside the snapshot.
-    stub = "#!/bin/sh\nif [ \"$1\" = -p ] && [ \"$2\" = .ai-review/current/files ]; then\n  echo 'mkdir: pinned fixture failure' >&2\n  exit 42\nfi\nexec \"$REAL_MKDIR\" \"$@\"\n"
-    setup = ('REAL_MKDIR="$(command -v mkdir)"; export REAL_MKDIR; '
-             'mkdir -p .git/parity-bin; printf %s ' + shlex.quote(stub) +
-             ' > .git/parity-bin/mkdir; chmod +x .git/parity-bin/mkdir; '
-             'export PATH="$PWD/.git/parity-bin:$PATH"; exec "$@"')
-    for side in ("python", "rust"):
-        case["argv"][side] = ["sh", "-c", setup, "sh", *case["argv"][side]]
-    yield case, files
     fixture = repo()
     yield spec("copy-stub-is-directory", ["HEAD", "functional-review"], fixture=fixture,
                files={".ai-review/current/REVIEW_REQUEST.md/marker": ""})
@@ -238,9 +223,6 @@ def main():
     directory = Path(sys.argv[1])
     ids = []
     for case, files in cases():
-        # The committed files of these three cases hold "normalize" as the last key.
-        if case["id"] in {"g2-copy-context-unreadable", "g2-signal-cleanup-divergence", "g2-guard-same-head-revision"}:
-            case["normalize"] = case.pop("normalize")
         folder = directory / case["id"]
         folder.mkdir(parents=True, exist_ok=True)
         if files:

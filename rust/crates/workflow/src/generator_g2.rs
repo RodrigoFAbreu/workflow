@@ -274,7 +274,7 @@ impl Shell<'_> {
 
     fn prepare_dirs(&mut self, review: &mut Review<'_>) -> Step {
         if review.plan() {
-            self.mkdir(&review.root_dir, 200)?;
+            self.mkdir(&review.root_dir)?;
             for prefix in [
                 "current.staging-",
                 ".pin.staging-",
@@ -307,7 +307,7 @@ impl Shell<'_> {
                 self.copy(&manifest, &outgoing.join(MANIFEST), false)?;
             }
         }
-        self.mkdir(&review.files, 226)
+        self.mkdir(&review.files)
     }
 
     fn cleanup(&mut self, review: &Review<'_>) -> Step {
