@@ -1,0 +1,323 @@
+governing version 1
+$ workflow plan route --work-item milestone-9 --work-item-type product --work-item-kind product --plan-path docs/milestones/milestone-9-plan.md --registry-path docs/ai-workflow/registry/milestone-9-registry.json --mapping-path docs/ai-workflow/requirements/milestone-9-mapping.json --plan-revision 1 --base-commit 3bb3a461eb44ccba92c317392df2284564f1f887
+{
+  "active_work_item_id": "milestone-9",
+  "commit": null,
+  "created": true,
+  "governing_workflow_version": "2.2",
+  "ok": true,
+  "phase": "PLANNING",
+  "plan_revision": 1,
+  "result": "routed",
+  "state_changed": true,
+  "state_revision": 1,
+  "step": "plan route",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow plan sync-registry --work-item milestone-9 --checkpoints-file .ai-review/checkpoints.json --requirements-file .ai-review/requirements.json --plan-revision 1 --artifacts write
+exit 0
+$ workflow plan publish --work-item milestone-9 --plan-revision 1
+{
+  "advisories": null,
+  "commit": null,
+  "ok": true,
+  "phase": "AWAITING_EXTERNAL_PLAN_REVIEW",
+  "plan_revision": 1,
+  "record": null,
+  "result": "published",
+  "review_content_id": null,
+  "state_changed": true,
+  "step": "plan publish",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow bundle inputs-context --stage plan --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "head": "3bb3a461eb44ccba92c317392df2284564f1f887",
+  "inputs_dir": ".ai-review/milestone-9/plan-inputs",
+  "ok": true,
+  "plan_revision": 1,
+  "result": "context",
+  "review_content_id": "df37dd98345bb1be9ca1f76b386dfde6ad75d7b6ffb3fae59e0f920f499c926a",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review plan milestone-9
+=== derived plan-stage document (WFR-67) ===
+work_item_id: milestone-9
+=== wrote MANIFEST.md (stage: plan) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): df37dd98345bb1be9ca1f76b386dfde6ad75d7b6ffb3fae59e0f920f499c926a
+bundle_id (write -> recompute -> equal): 05604995aa1e93037e8c8260ebdf7412e0000cafebb1c8751a3e45c345028c04
+Bundle ready:
+  stage:        plan
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         3bb3a461eb44ccba92c317392df2284564f1f887
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+$ workflow plan entry --work-item milestone-9 --command apply-plan-review
+exit 0
+== row 17 -> row 17 automatic plan.apply_review phase AWAITING_EXTERNAL_PLAN_REVIEW
+$ workflow review apply-check --work-item milestone-9 --stage plan
+exit 0
+guard: True applicable bundle
+$ workflow plan entry --work-item milestone-9 --command apply-plan-review
+exit 0
+== row 18 -> row 18 automatic plan.apply_review phase AWAITING_EXTERNAL_PLAN_REVIEW
+$ workflow review apply-check --work-item milestone-9 --stage plan
+exit 0
+guard: True applicable bundle
+$ workflow gate approve --work-item milestone-9 --stage plan --confirmation I approve milestone-9 at the plan stage
+{
+  "amended": false,
+  "approval_commit": "a145e57707f92efedafe04849e42e1538245756d",
+  "basis": "EXTERNAL_APPROVE",
+  "bundle_id": "05604995aa1e93037e8c8260ebdf7412e0000cafebb1c8751a3e45c345028c04",
+  "commit": "a145e57707f92efedafe04849e42e1538245756d",
+  "journal_closed": true,
+  "leftover": {
+    "members": [],
+    "staged": []
+  },
+  "materialize": "WRITE",
+  "ok": true,
+  "outcome": "COMMITTED",
+  "phase": "IMPLEMENTING",
+  "reconciliation_outcome": null,
+  "record": {
+    "approved_review_content_id": "df37dd98345bb1be9ca1f76b386dfde6ad75d7b6ffb3fae59e0f920f499c926a",
+    "basis": "EXTERNAL_APPROVE",
+    "legacy_evidence": null,
+    "recorded_at": "2026-12-12T00:00:00Z",
+    "review_content_manifest": [
+      {
+        "blob": "e66eee88e1d1073562c6cba8b1ae17f8338018bc",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/registry/milestone-9-registry.json"
+      },
+      {
+        "blob": "5826c7551e4b1914180e995c0116e1883a4d57fb",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/requirements/milestone-9-mapping.json"
+      },
+      {
+        "blob": "560c1e70a7f6be57ab5542fe35e3e5909f75e47e",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/milestones/milestone-9-plan.md"
+      }
+    ],
+    "reviewed_bundle_id": "05604995aa1e93037e8c8260ebdf7412e0000cafebb1c8751a3e45c345028c04",
+    "reviewed_content_commit": null,
+    "status": "CURRENT",
+    "user_confirmation": "I approve milestone-9 at the plan stage",
+    "waived_guarantees": []
+  },
+  "result": "approved",
+  "resumed": false,
+  "review_content_id": "df37dd98345bb1be9ca1f76b386dfde6ad75d7b6ffb3fae59e0f920f499c926a",
+  "stage": "plan",
+  "state_changed": true,
+  "step": "gate approve",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+== implementation
+$ workflow bundle record-generation --work-item milestone-9 --stage implementation
+exit 0
+$ workflow bundle inputs-context --stage implementation --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "fdbba578530073f619b740c645f2775a09dda3c9",
+  "implementation_revision": 1,
+  "inputs_dir": ".ai-review/milestone-9/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "e517f448ef580abf087f2c5f13ce0b792cde2bec184dbebda447e66acccba441",
+  "stage": "implementation",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review implementation milestone-9
+=== wrote MANIFEST.md (stage: implementation) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): e517f448ef580abf087f2c5f13ce0b792cde2bec184dbebda447e66acccba441
+bundle_id (write -> recompute -> equal): 4d4ed6bb32fc5226063e48f491277a47a5b3f5f7953099544ae6c1c692a888ad
+Bundle ready:
+  stage:        implementation
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         fdbba578530073f619b740c645f2775a09dda3c9
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+== row 31 -> row 31 automatic implementation.apply_review phase AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW
+$ workflow review apply-begin --work-item milestone-9 --stage implementation
+exit 0
+guard: True begun bundle
+== row 36 -> row 36 automatic implementation.apply_review phase APPLYING_REVIEW_FEEDBACK
+$ workflow review apply-begin --work-item milestone-9 --stage implementation
+exit 0
+guard: True begun bundle
+$ workflow bundle record-generation --work-item milestone-9 --stage post-fix
+exit 0
+$ workflow bundle inputs-context --stage post-fix --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "7b40588a37bfc064c702e8792c2492394ea5b787",
+  "implementation_revision": 2,
+  "inputs_dir": ".ai-review/milestone-9/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "f26bf715e32f87900534aff32bf62650e4cd7a5ac816d61faef97ad8584d1477",
+  "stage": "post-fix",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review post-fix milestone-9
+=== wrote MANIFEST.md (stage: implementation) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): f26bf715e32f87900534aff32bf62650e4cd7a5ac816d61faef97ad8584d1477
+bundle_id (write -> recompute -> equal): dc1f13be30d84e0199743dd3ece155d828617ba3e82ca4a91c95ee1734d7475b
+Bundle ready:
+  stage:        post-fix
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         7b40588a37bfc064c702e8792c2492394ea5b787
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+== row 32 -> row 32 automatic implementation.apply_review phase AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW
+$ workflow review apply-begin --work-item milestone-9 --stage implementation
+exit 0
+guard: True begun bundle
+== row 36 -> row 36 automatic implementation.apply_review phase APPLYING_REVIEW_FEEDBACK
+$ workflow review apply-begin --work-item milestone-9 --stage implementation
+exit 0
+guard: True begun bundle
+$ workflow bundle record-generation --work-item milestone-9 --stage post-fix
+exit 0
+$ workflow bundle inputs-context --stage post-fix --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "fdfb3026a521cbbbefc2a9669320086cbac2f2bc",
+  "implementation_revision": 3,
+  "inputs_dir": ".ai-review/milestone-9/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "b060d54cb517b6655b6a0b3d3efb28271aed22e2f685fb9713adee7e006f578c",
+  "stage": "post-fix",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review post-fix milestone-9
+=== wrote MANIFEST.md (stage: implementation) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): b060d54cb517b6655b6a0b3d3efb28271aed22e2f685fb9713adee7e006f578c
+bundle_id (write -> recompute -> equal): fcc93640ba9ab84f10bc1783677f5648194cb8d07e7a685276fbd4c86baf436b
+Bundle ready:
+  stage:        post-fix
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         fdfb3026a521cbbbefc2a9669320086cbac2f2bc
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+$ workflow gate approve --work-item milestone-9 --stage implementation --confirmation I approve milestone-9 at the implementation stage
+{
+  "basis": "EXTERNAL_APPROVE",
+  "bundle_id": "fcc93640ba9ab84f10bc1783677f5648194cb8d07e7a685276fbd4c86baf436b",
+  "commit": "08e6ebfce7676c8e8d65d34601e0520ab45785a5",
+  "ok": true,
+  "phase": "AWAITING_FUNCTIONAL_REVIEW",
+  "pin_recorded": false,
+  "record": {
+    "approved_review_content_id": "b060d54cb517b6655b6a0b3d3efb28271aed22e2f685fb9713adee7e006f578c",
+    "basis": "EXTERNAL_APPROVE",
+    "legacy_evidence": null,
+    "recorded_at": "2026-12-12T00:00:00Z",
+    "review_content_manifest": [
+      {
+        "blob": "7e41b47047873ccd79cc647628d176234066f733",
+        "exists": true,
+        "mode": "100644",
+        "path": "app/src/main/kotlin/Feature.kt"
+      },
+      {
+        "blob": "2e8ae8214c13b6678d06c40d800003411cd8905f",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/registry/milestone-9-artifacts.json"
+      }
+    ],
+    "reviewed_bundle_id": "fcc93640ba9ab84f10bc1783677f5648194cb8d07e7a685276fbd4c86baf436b",
+    "reviewed_content_commit": "e88e8f805da9637908a7dcee0ada669e275219cd",
+    "status": "CURRENT",
+    "user_confirmation": "I approve milestone-9 at the implementation stage",
+    "waived_guarantees": []
+  },
+  "recovered": false,
+  "result": "approved",
+  "review_content_id": "b060d54cb517b6655b6a0b3d3efb28271aed22e2f685fb9713adee7e006f578c",
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "gate approve",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+== functional review
+== row 37 -> row 37 automatic functional.prepare phase AWAITING_FUNCTIONAL_REVIEW
+$ workflow functional checklist-commit --work-item milestone-9
+exit 0
+guard: True created 
+== row 38 -> row 38 automatic functional.apply_findings phase AWAITING_FUNCTIONAL_REVIEW
+$ workflow functional begin-apply --work-item milestone-9
+exit 0
+guard: True ready 

@@ -1,0 +1,197 @@
+"""Run a whole sequence of commands on one side of a parity case.
+
+The generator writes this file, followed by one scenario, into a case's `input/drive.py`.
+Usage: drive.py SIDE GENERATOR_SCRIPT BINARY FIXTURE NEXT_PROGRAM_JSON STEP_PROGRAM...
+Every command's output is printed, so the case's stdout is the record of the sequence.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+SIDE, SCRIPT, BINARY, FIXTURE = sys.argv[1:5]
+NEXT = json.loads(sys.argv[5])
+STEPS = sys.argv[6:]
+STATE = "docs/ai-workflow/WORKFLOW_STATE.json"
+HOOK = ".git/hooks/pre-commit"
+
+
+def say(*text):
+    print(*text, flush=True)
+
+
+def git(*args):
+    return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w") as handle:
+        handle.write(text)
+
+
+def read(path):
+    with open(path) as handle:
+        return handle.read()
+
+
+def exclude(line):
+    with open(".git/info/exclude", "a") as handle:
+        handle.write(line + "\n")
+
+
+def stable_root():
+    """A `git` that answers `/proc/self/cwd` for the worktree root, as the generator's fixture
+    does under PARITY_G2_STABLE_ROOT, so the manifest's `worktree_root` matches in every run."""
+    tools = os.path.join(os.environ["HOME"], "drive-tools")
+    os.makedirs(tools, exist_ok=True)
+    real = shutil.which("git")
+    with open(os.path.join(tools, "git"), "w") as handle:
+        handle.write('#!/bin/bash\nif [[ "$*" == "rev-parse --show-toplevel" ]]; then\n'
+                     f'  {real!r} "$@" >/dev/null || exit $?\n  echo /proc/self/cwd; exit 0\nfi\n'
+                     f'exec {real!r} "$@"\n')
+    os.chmod(os.path.join(tools, "git"), 0o755)
+    return dict(os.environ, PATH=tools + ":" + os.environ["PATH"])
+
+
+def step(*args, show=True):
+    """One `workflow <noun> <verb>` command; a checkpoint owner token is random, so it is masked."""
+    done = subprocess.run([*STEPS, *args], capture_output=True, text=True, env=STABLE)
+    say("$ workflow", re.sub(r"(--owner-token )\S+", r"\1<token>", " ".join(args)))
+    if show or done.returncode != 0:
+        say(re.sub(r'("owner_token": )"[^"]+"', r'\1"<token>"', done.stdout).rstrip())
+        if done.stderr:
+            say("stderr:", done.stderr.rstrip())
+    say("exit", done.returncode)
+    try:
+        return json.loads(done.stdout)
+    except ValueError:
+        return {}
+
+
+def generate(stage, work_item, base):
+    """The bundle generator of this side; the per-run names it prints are left out."""
+    done = subprocess.run([sys.executable, FIXTURE, SIDE, SCRIPT, BINARY, base, stage, work_item],
+                          capture_output=True, text=True)
+    say("$ prepare-ai-review", stage, work_item)
+    for line in (done.stdout + done.stderr).splitlines():
+        if not line.startswith(("wrote:", "pinned snapshot:")):
+            say(line)
+    say("exit", done.returncode)
+
+
+def state():
+    return json.loads(read(STATE))
+
+
+def item(work_item):
+    return state()["work_items"][work_item]
+
+
+def inputs(stage, work_item):
+    """The author-written bundle inputs, from the values `bundle inputs-context` gives."""
+    context = step("bundle", "inputs-context", "--stage", stage, "--work-item", work_item)
+    directory, content = context["inputs_dir"], context["review_content_id"]
+    write(f"{directory}/REVIEW_REQUEST.md",
+          f"# Review request\n\nstage: {stage}\nwork item: {work_item}\nreview_content_id: {content}\n")
+    if stage == "plan":
+        write(f"{directory}/TEST_RESULTS.md",
+              f"stage: plan (revision {context['plan_revision']})\nhead: {context['head']}\n")
+    else:
+        write(f"{directory}/IMPLEMENTATION_SUMMARY.md",
+              f"implementation_revision: {context['implementation_revision']}\n\nWhat was built.\n")
+        write(f"{directory}/TEST_RESULTS.md", "ran: the narrow checks for this round\n")
+    write(f"{directory}/CONTEXT_FILES.txt", "")
+
+
+def manifest_field(manifest, name):
+    return re.search(rf"^{name}: (\S+)$", read(manifest), re.M).group(1)
+
+
+def verdict(path, manifest, status, work_item, role=None, findings="None."):
+    lines = ["# Review Decision", "", f"Status: {status}", ""]
+    if role:
+        lines.append(f"Reviewer role: {role}")
+    lines += [f"Reviewed bundle ID: {manifest_field(manifest, 'bundle_id')}",
+              f"Reviewed base commit: {manifest_field(manifest, 'base_commit')}",
+              f"Work item: {work_item}"]
+    if role:
+        lines.append(f"Reviewed review_content_id: {manifest_field(manifest, 'review_content_id')}")
+    lines += ["", "## Blocking findings", "", findings, "", "## Important findings", "", "None.", "",
+              "## Optional findings", "", "None.", ""]
+    write(path, "\n".join(lines))
+
+
+def refuse_commits():
+    write(HOOK, "#!/bin/sh\necho 'interrupted before the commit' >&2\nexit 1\n")
+    os.chmod(HOOK, 0o755)
+
+
+def allow_commits():
+    os.remove(HOOK)
+
+
+def summary(entry):
+    stages = entry.get("implementation_review_stages") or {}
+    return "phase=%s implementation_revision=%s reviews=%s" % (
+        entry.get("phase"), entry.get("implementation_revision"),
+        sorted((name, value.get("verdict")) for name, value in stages.items() if isinstance(value, dict)))
+
+
+def snap(label, work_item):
+    """What HEAD, the index and the working tree hold now."""
+    say("--", label)
+    say("head:", git("rev-parse", "HEAD").strip(), "commits:", git("rev-list", "--count", "HEAD").strip())
+    say(git("log", "-1", "--format=%B").rstrip())
+    say("staged:", git("diff", "--cached", "--name-only").split())
+    say("status:", git("status", "--porcelain=v1", "--untracked-files=no").splitlines())
+    for where, rev in (("HEAD", "HEAD:"), ("index", ":"), ("worktree", None)):
+        document = json.loads(git("show", rev + STATE)) if rev else state()
+        items = document["work_items"]
+        say(f"{where}: {summary(items[work_item])} items={sorted(items)}")
+
+
+def finish():
+    shutil.rmtree(".ai-review", ignore_errors=True)
+    os.remove("drive.py")
+
+
+exclude("/drive.py")
+STABLE = stable_root()
+
+
+# A "1" or "2.1" item at external implementation review: the apply command's step 0 with its
+# commit, then the same entry left uncommitted.
+WI = "wi"
+BUNDLE = ".ai-review/wi/current/MANIFEST.md"
+FEEDBACK = ".ai-review/wi/feedback/REVIEW_FEEDBACK.md"
+
+
+def fix(text):
+    write("impl.txt", text)
+    git("commit", "-q", "-m", "fix(wi): review finding", "-m", "Workflow-Work-Item: wi", "--", "impl.txt")
+
+
+BASE = item(WI)["base_commit"]
+say("== governing version", item(WI)["governing_workflow_version"])
+say("== round 1: the entry is committed, then the round regenerates")
+verdict(FEEDBACK, BUNDLE, "REVISE", WI, findings="- a finding")
+step("review", "apply-begin", "--stage", "implementation")
+snap("entered", WI)
+fix("fix 1\n")
+step("bundle", "record-generation", "--stage", "post-fix")
+inputs("post-fix", WI)
+generate("post-fix", WI, BASE)
+snap("regenerated", WI)
+
+say("== round 2: the entry is left uncommitted (the feedback still names the old bundle)")
+step("review", "apply-begin", "--stage", "implementation")
+snap("uncommitted entry", WI)
+fix("fix 2\n")
+step("bundle", "record-generation", "--stage", "post-fix")
+inputs("post-fix", WI)
+generate("post-fix", WI, BASE)
+snap("refused", WI)
+finish()
