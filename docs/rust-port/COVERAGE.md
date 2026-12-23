@@ -101,7 +101,7 @@ one):
 - Command-line rule only: `workflow_protocol_test.py::TestSchema`.
 - 93 / 617 classes / tests call a helper identified as running the bundle generator.
   Helpers are matched by name, so this can miss calls or include unrelated helpers.
-  25 / 150 of those classes / tests are `mirrored`.
+  26 / 153 of those classes / tests are `mirrored`.
 - Partly mirrored (a manual verdict): 1 / 5 classes / tests; the reason names
   the part that waits.
 
@@ -111,38 +111,36 @@ one):
 |---|---|---|---|---|---|---|---|
 | acceptance_matrix | 53 / 345 | 1 / 1 | 47 / 304 | - | - | - | 5 / 40 |
 | fingerprint_demo | 2 / 15 | - | 2 / 15 | - | - | - | - |
-| fingerprint_generalization | 19 / 154 | - | 18 / 151 | - | - | - | 1 / 3 |
+| fingerprint_generalization | 19 / 154 | 1 / 3 | 18 / 151 | - | - | - | - |
 | fingerprint | 44 / 283 | 5 / 10 | 38 / 272 | - | 1 / 1 | - | - |
 | gate_policy | 55 / 443 | - | 52 / 405 | - | 2 / 7 | - | 1 / 31 |
-| integration | 65 / 399 | - | 21 / 168 | - | 42 / 216 | - | 2 / 15 |
+| integration | 65 / 399 | 2 / 15 | 21 / 168 | - | 42 / 216 | - | - |
 | protocol | 55 / 344 | 40 / 240 | 12 / 95 | - | 2 / 5 | - | 1 / 4 |
 | state_completion_obligations | 31 / 322 | 2 / 5 | 26 / 260 | - | 1 / 3 | - | 2 / 54 |
 | state_demo | 7 / 47 | - | 7 / 47 | - | - | - | - |
-| state | 187 / 1252 | 1 / 1 | 178 / 1202 | - | 5 / 26 | - | 3 / 23 |
+| state | 187 / 1252 | 3 / 22 | 178 / 1202 | - | 5 / 26 | - | 1 / 2 |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - | - |
-| **total** | 525 / 3631 | 49 / 257 | 401 / 2919 | - | 60 / 285 | - | 15 / 170 |
+| **total** | 525 / 3631 | 54 / 296 | 401 / 2919 | - | 60 / 285 | - | 10 / 131 |
 
 ## Summary by category
 
 | category | classes / tests | mirrored | function-covered | not-ported | exempt | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|---|
-| behaviour | 336 / 2235 | 22 / 102 | 284 / 1992 | - | 23 / 98 | - | 7 / 43 |
+| behaviour | 336 / 2235 | 24 / 123 | 284 / 1992 | - | 23 / 98 | - | 5 / 22 |
 | doc-text | 45 / 296 | - | 14 / 114 | - | 30 / 151 | - | 1 / 31 |
-| generator | 109 / 775 | 24 / 149 | 73 / 548 | - | 7 / 36 | - | 5 / 42 |
+| generator | 109 / 775 | 27 / 167 | 73 / 548 | - | 7 / 36 | - | 2 / 24 |
 | backlog | 16 / 121 | 2 / 4 | 14 / 117 | - | - | - | - |
 | retention | 10 / 142 | 1 / 2 | 7 / 86 | - | - | - | 2 / 54 |
 | live-repo | 9 / 62 | - | 9 / 62 | - | - | - | - |
-| **total** | 525 / 3631 | 49 / 257 | 401 / 2919 | - | 60 / 285 | - | 15 / 170 |
+| **total** | 525 / 3631 | 54 / 296 | 401 / 2919 | - | 60 / 285 | - | 10 / 131 |
 
 ## Needs a verdict
 
 - `workflow_acceptance_matrix_test.py`: `PlanLifecycleProduct`, `ImplementationLifecycleProduct`, `FunctionalLifecycleProduct`, `ReviewStageWriteDurabilityProcess`, `CheckpointAnchorsEarlyProduct`
-- `workflow_fingerprint_generalization_test.py`: `TestPrepareAiReviewShCopyContainment`
 - `workflow_gate_policy_test.py`: `TestCommitFloorCommand`
-- `workflow_integration_test.py`: `TestGoverningVersionSweepEarlyCommandConformance`, `TestDeclarationCoverageEarlyCommandConformance`
 - `workflow_protocol_test.py`: `TestCommandAgreement`
 - `workflow_state_completion_obligations_test.py`: `RetentionReport`, `RetentionArchive`
-- `workflow_state_test.py`: `TestGlobalLockOrderItem372h`, `TestManualVerdictIngestRecordsOptionalFindings`, `TestCommitPendingApplyingReviewFeedbackEntry`
+- `workflow_state_test.py`: `TestGlobalLockOrderItem372h`
 
 ## Classes
 
@@ -233,7 +231,7 @@ one):
 | `TestChangesSinceReview` | 13 | generator | function-covered | case: `compute_archived_bundle_id`, `read_manifest_identifiers`, `record_bundle_generation`; runs `prepare-ai-review.sh` through helpers `_round_one`, `_run_generator`, `generate_implementation_bundle`, `generate_plan_bundle` |
 | `TestChangesSinceReviewSections` | 12 | generator | function-covered | case: `_collect_sections`, `artifacts_path_for_work_item`, `load_implementation_stage_classification`, `read_manifest_identifiers`, `read_stage_baseline`, `record_stage_baseline`, `resolve_plan_stage_metadata`; named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md`; runs `prepare-ai-review.sh` through helpers `_impl_round_one`, `generate_implementation_bundle`, `generate_plan_bundle` |
 | `TestUnclassifiedPathMessage` | 9 | behaviour | function-covered | case: `artifacts_path_for_work_item`, `classify_path`, `classify_path_implementation_stage`, `compute_review_content_id_implementation_stage`, `compute_review_content_id_implementation_stage_at_commit`, `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_at_commit`, `naming_work_item`, `unclassified_path_message` |
-| `TestPrepareAiReviewShCopyContainment` | 3 | generator | needs-verdict | references no function of a ported module; runs `prepare-ai-review.sh` through helpers `generate` |
+| `TestPrepareAiReviewShCopyContainment` | 3 | generator | mirrored | manual: cases g2-copy-containment (listed paths and changed symlinks) and g2-copy-symlinked-directory (a tracked file below a symlinked directory, a link to a directory, a listed glob name) (computed: needs-verdict, references no function of a ported module; runs `prepare-ai-review.sh` through helpers `generate`) |
 
 ### `workflow_fingerprint_test.py`
 
@@ -244,10 +242,10 @@ one):
 | `TestDeterministicBase` | 4 | behaviour | function-covered | case: `resolve_base` [tier: one function] |
 | `TestWorktreeCommitParity` | 4 | behaviour | function-covered | case: `_hash_object`, `compute_review_content_manifest_plan_stage_commit`, `compute_review_content_manifest_plan_stage_worktree` |
 | `TestCommitSourceClassification` | 2 | behaviour | mirrored | manual: cases fg-cid-unclassified (commit source), fg-wcid-unclassified-before-absent and fg-wcid-untracked-unclassified-named-other (worktree source): an unclassified path raises (computed: needs-verdict, references no function of a ported module) |
-| `TestFileModeParity` | 3 | behaviour | mirrored | manual: cases fg-wcid-exec-protected-filemode-false (100644), fg-wimc-exec-file and fg-manifest-tree-exec (100755), and a_regular_file_asks_git_for_the_file_mode_then_hashes_the_path (tests/fingerprint_worktree_calls.rs); no case compares ids under both settings without a chmod (computed: needs-verdict, references no function of a ported module) |
+| `TestFileModeParity` | 3 | behaviour | mirrored | manual: cases fg-wcid-exec-protected-filemode-false (100644), fg-wimc-exec-file and fg-manifest-tree-exec (100755), a_regular_file_asks_git_for_the_file_mode_then_hashes_the_path (tests/fingerprint_worktree_calls.rs), and fg-wfwi-filemode-true and fg-wfwi-filemode-false, which record one id for the unchanged tree under both settings (computed: needs-verdict, references no function of a ported module) |
 | `TestSymlinkAndUnsupportedEntries` | 4 | behaviour | function-covered | case: `compute_bundle_id` [tier: one function] |
-| `TestExcludedFieldWriteDoesNotAffectIdentity` | 1 | behaviour | mirrored | manual: cases fg-cid-ok, fg-fwi-state-changes-after-commit and fg-wfwi-ambient-excluded give the same digest across a state file rewrite and an excluded file; none leaves the state file rewritten but unstaged (computed: needs-verdict, references no function of a ported module) |
-| `TestRegistryAndMappingAreProtected` | 2 | behaviour | mirrored | manual: constants_equal_the_live_module (tests/fingerprint_tables.rs) pins the plan-stage protected list, and case fg-fwi-protected-change shows a protected edit changing the digest; no case edits the registry or mapping file itself (computed: needs-verdict, references no function of a ported module) |
+| `TestExcludedFieldWriteDoesNotAffectIdentity` | 1 | behaviour | mirrored | manual: cases fg-cid-ok, fg-fwi-state-changes-after-commit and fg-wfwi-ambient-excluded give the same digest across a state file rewrite and an excluded file, and fg-wfwi-state-rewritten-unstaged records that digest with the state file rewritten and unstaged (computed: needs-verdict, references no function of a ported module) |
+| `TestRegistryAndMappingAreProtected` | 2 | behaviour | mirrored | manual: constants_equal_the_live_module (tests/fingerprint_tables.rs) pins the plan-stage protected list, case fg-fwi-protected-change shows a protected edit changing the digest, and fg-wfwi-registry-edited and fg-wfwi-mapping-edited record digests that differ from fg-wfwi-ambient-excluded's (computed: needs-verdict, references no function of a ported module) |
 | `TestLedgerDocIsExcludedFromPlanStageIdentity` | 2 | behaviour | mirrored | manual: constants_equal_the_live_module (tests/fingerprint_tables.rs) pins the excluded prefix; cases fp-classify-excluded-prefix and fg-fwi-doc-excluded-change keep the digest (computed: needs-verdict, references no function of a ported module) |
 | `TestIdentityScalars` | 4 | behaviour | function-covered | case: `compute_review_content_id_plan_stage` [tier: one function] |
 | `TestWF8bSyntheticWorkItemIdCanonicalization` | 2 | behaviour | function-covered | case: `validate_work_item_id` [tier: one function] |
@@ -365,8 +363,8 @@ one):
 | `TestGoldenCommandFileHashes` | 1 | doc-text | exempt | manual: command and document text: the command files in the test's list match their recorded SHA-256 (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files; calls no ported function) |
 | `TestUserOnlyCommandLineWidth` | 1 | doc-text | exempt | manual: command and document text: no prose line of the nine user-only command files is longer than 90 columns (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `accept-milestone.md`, `adopt-gate-policy.md`, `approve-review.md` (+6 more); calls no ported function) |
 | `TestCheckpointAnchorsEarlyCommandConformance` | 8 | doc-text | exempt | manual: command and document text: the plan commands check the checkpoint anchors before they publish and bind, and name each refusal (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `apply-plan-review.md`, `milestone-plan.md`, `request-plan-amendment.md`; calls no ported function) |
-| `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | needs-verdict | references no function of a ported module |
-| `TestDeclarationCoverageEarlyCommandConformance` | 8 | generator | needs-verdict | references no function of a ported module |
+| `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | mirrored | manual: the generator's checks: cases g2-plan-anchors-missing, g2-plan-sweep and g2-plan-anchors-before-sweep (the order); its other methods check command and document text, which no case covers (computed: needs-verdict, references no function of a ported module) |
+| `TestDeclarationCoverageEarlyCommandConformance` | 8 | generator | mirrored | manual: the generator's checks: cases g2-plan-declaration and g2-plan-sweep-before-declaration (the order); its other methods check command and document text, which no case covers (computed: needs-verdict, references no function of a ported module) |
 | `TestRetiredDefaultCommandConformance` | 3 | doc-text | exempt | manual: command and document text: milestone-plan.md, apply-functional-review.md and apply-pr-review.md refuse a retired default version before they write (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `apply-functional-review.md`, `apply-pr-review.md`, `milestone-plan.md`; calls no ported function) |
 | `TestFunctionalFixCommitOrderConformance` | 4 | generator | exempt | manual: command text: the order of the commits apply-functional-review.md states (computed: needs-verdict, references no function of a ported module) |
 | `TestReviewStageWriteCommitRuleConformance` | 3 | doc-text | exempt | manual: command and document text: the review commands say which review-stage writes are committed and which stay uncommitted (computed: exempt-candidate, command or document text (the name contains `Conformance`): reads the command files, `apply-implementation-review.md`, `apply-plan-review.md`, `record-manual-implementation-review.md` (+3 more); calls no ported function) |
@@ -508,7 +506,7 @@ one):
 | `RetentionPrune` | 12 | retention | function-covered | ported, no own case: `_check_id`, `_has_leftover`, `_ttl_of` [tier: ported, no own case] |
 | `RetentionErrorPathsTwo` | 23 | retention | function-covered | case: `main` [tier: one function] |
 | `RetentionTestPins` | 6 | retention | function-covered | ported, no own case: `_archive_table`, `build_report` [tier: ported, no own case] |
-| `RetentionCrossDeviceWording` | 2 | retention | mirrored | manual: cases rt3-remove-cross-device-selection and rt3-remove-cross-device-rename record the exact next-step text; the selection case is the preview only (computed: needs-verdict, references no function of a ported module) |
+| `RetentionCrossDeviceWording` | 2 | retention | mirrored | manual: cases rt3-remove-cross-device-selection, rt3-remove-cross-device-selection-apply and rt3-remove-cross-device-rename record the exact next-step text for the preview, the apply at the selection and the rename (computed: needs-verdict, references no function of a ported module) |
 
 ### `workflow_state_demo_test.py`
 
@@ -660,7 +658,7 @@ one):
 | `TestRecordBundleGenerationImplementationReviewTargetPhase` | 4 | behaviour | function-covered | case: `record_bundle_generation` [tier: one function] |
 | `TestValidateBundleGenerationRecordCommitVersionDependence` | 5 | behaviour | function-covered | case: `record_bundle_generation`, `validate_bundle_generation_record_commit` |
 | `TestImplementationProvenanceRecoveryWidenedForV2_2` | 3 | behaviour | function-covered | case: `apply_implementation_provenance_recovery` [tier: one function] |
-| `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites` | 1 | behaviour | mirrored | manual: case git5f-interval-reachable-ok for the reachable interval, and the ps5o-local- and ps-record-manual-implementation-review- cases for the two ledger writes, which are pure and take no repository; no single case chains them (computed: needs-verdict, no parity case: `_run`) |
+| `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites` | 1 | behaviour | mirrored | manual: cases git5f-interval-reachable-ok, the ps5o-local- and ps-record-manual-implementation-review- cases for the two ledger writes, and a2d-rec-then-ing-gate-check, which chains record-local, ingest-manual and the gate check that reads the interval (computed: needs-verdict, no parity case: `_run`) |
 | `TestPromoteLegacyWorkItemDestinationLiteral` | 1 | behaviour | function-covered | case: `artifacts_path_for_work_item`, `build_approval_record`, `promote_legacy_work_item` |
 | `ReviewMaterialLifecycleClassificationTest` | 11 | behaviour | function-covered | case: `check_narrative_content`, `document_level_unit`, `parse_markdown_units`, `render_marker`, `unit_state` |
 | `ReviewMaterialLifecycleMarkerPresenceTest` | 5 | behaviour | function-covered | case: `check_marker_presence_plan_sections`, `check_marker_presence_whole_document`, `render_marker` |
@@ -690,7 +688,7 @@ one):
 | `TestTechnicalApprovalGateStatus` | 4 | generator | function-covered | case: `compute_bundle_id`, `apply_implementation_provenance_recovery`, `is_technical_review_block_pinned`, `record_technical_review_block_pin`, `technical_approval_gate_reachable`, `technical_approval_gate_status`, `verify_implementation_provenance_recovery`; ported, no own case: `state_transaction`; runs `prepare-ai-review.sh` through helpers `_cp4_external_item`, `_run_generator` [tier: ported, no own case] |
 | `TestVerifyImplementationReviewBundle` | 3 | generator | function-covered | case: `compute_bundle_id`, `verify_implementation_review_bundle`; runs `prepare-ai-review.sh` through helpers `generate_implementation_bundle`, `publish_and_bind_plan_bundle` |
 | `TestManualVerdictIngestRecordsAs260` | 5 | behaviour | function-covered | case: `read_review_feedback` [tier: one function] |
-| `TestManualVerdictIngestRecordsOptionalFindings` | 2 | behaviour | needs-verdict | references no function of a ported module |
+| `TestManualVerdictIngestRecordsOptionalFindings` | 2 | behaviour | mirrored | manual: cases git5g3-ing-plan-ok-empty-reviewed-bundle-optional-human (plan APPROVE), a2bii-ing-revise-optional, a2d-ing-approve-optional, a2d-ing-revise-optional, and the refusals a2bii-ing-approve-blocking and a2d-ing-approve-blocking (computed: needs-verdict, references no function of a ported module) |
 | `TestManualVerdictIngestRefusals` | 7 | behaviour | function-covered | case: `_two_stage_manual_verdict_guards` [tier: one function] |
 | `TestManualVerdictRoundAndBundleId` | 4 | behaviour | function-covered | case: `check_manual_stage_bundle_id_advisory`, `validate_state` |
 | `TestManualVerdictIngestCrashWindow` | 1 | behaviour | function-covered | case: `read_review_feedback` [tier: one function] |
@@ -705,7 +703,7 @@ one):
 | `TestResumeImplementationCommitValidation` | 8 | behaviour | function-covered | case: `resume_implementation`, `validate_resume_implementation_commit` |
 | `TestResumeImplementationLifecycleWitnesses` | 5 | behaviour | function-covered | case: `amendment_witness_path`, `claim_checkpoint`, `release_checkpoint`, `resolve_claim`, `resume_implementation` |
 | `TestResumeImplementationCommandFile` | 2 | doc-text | exempt | manual: command text and one protocol action: resume-implementation.md; the user-only implementation.resume action it checks is in the Rust catalogue and in recorded cases (computed: exempt-candidate, command or document text (the name contains `Command`): reads `resume-implementation.md`; calls no ported function) |
-| `TestCommitPendingApplyingReviewFeedbackEntry` | 19 | behaviour | needs-verdict | no parity case: `_run` |
+| `TestCommitPendingApplyingReviewFeedbackEntry` | 19 | behaviour | mirrored | manual: the git5c-commit-pending-review-entry- cases, among them version-2-1-local-head-refused, version-2-1-terminal-head-commits, version-2-2-terminal-head-commits, own-ledgers-ride-in and staged-scoped-state-resumes (computed: needs-verdict, no parity case: `_run`) |
 | `TestNewWorkItemsAreRefusedUnderARetiredDefault` | 12 | behaviour | function-covered | case: `assert_default_admits_new_work_item`, `default_config`, `route_work_item`, `validate_config`, `validate_governing_version` |
 | `TestStageBaselineRecording` | 13 | generator | function-covered | case: `artifacts_path_for_work_item`, `compute_bundle_id`, `compute_review_content_id_plan_stage_for_work_item`, `read_stage_baseline`, `record_stage_baseline`, `remove_stage_baseline`, `ingest_manual_review_verdict`, `read_review_feedback`; ported, no own case: `held_primitives`; named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md`; runs `prepare-ai-review.sh` through helpers `_cp5_feedback_only_item`, `_cp5_impl_at_manual`, `_cp5_plan_at_manual`, `generate_plan_bundle` [tier: ported, no own case] |
 | `TestOptionalFindingsLedger` | 8 | behaviour | function-covered | case: `parse_optional_findings`, `optional_findings_errors`, `record_local_implementation_review`, `record_local_plan_review`, `record_manual_implementation_review`, `record_manual_plan_review`, `validate_state`; ported, no own case: `merge_optional_findings` [tier: ported, no own case] |
