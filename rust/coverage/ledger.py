@@ -17,11 +17,9 @@ of precedence:
    sentence: not inside a "Not mirrored" list, not in a sentence that leaves it for later (the
    files are cited);
 3. `exempt-candidate`: the test harness's own tests (by module);
-4. `not-ported`: a generator or retention class (the generator also through the test
-   module's or the harness's helpers), or a class whose only functions without a parity case are
-   the fingerprint generator half;
+4. `not-ported`: a class in an explicitly listed unported component category;
 5. `function-covered`: every function of a ported module the class references has a parity case
-   (D-004's per-public-function criterion; a static proxy, see the ledger's "Method");
+   or a same-named Rust port (D-004; a static proxy, see the ledger's "Method");
 6. `exempt-candidate`: a doc-text or live-repository name, only for a class that calls no ported
    function and whose body names what it reads;
 7. `needs-verdict`: none of the above.
@@ -87,6 +85,8 @@ HARNESS_TEST_MODULE = "workflow_test_harness_test.py"
 HARNESS_MODULE = "workflow_test_harness"
 CATEGORIES = ("behaviour", "doc-text", "generator", "backlog", "retention", "live-repo")
 VERDICTS = ("mirrored", "function-covered", "not-ported", "exempt-candidate", "needs-verdict")
+# Category -> component explanation; add entries only for components that have not landed.
+UNPORTED_COMPONENTS = {}
 NOT_MIRRORED_START = re.compile(r"^\s*(?:-\s+)?Not mirrored, and why:")
 WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
@@ -634,7 +634,8 @@ def collect_classes(defs, inherited=None):
                     tests=len(tests),
                     category=_category(n.name, f, used, generator or bool(via)),
                     fns=fns,
-                    generator_via=[] if generator else via,
+                    generator_run=_runs_generator(n),
+                    generator_via=via,
                     subjects=_subjects(n),
                     repo_root="_repo_root" in _calls(n),
                 )
@@ -760,7 +761,19 @@ def _computed(row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared)
     if not named.get(cls) and not_mirrored.get(cls):
         note = "named only negatively in " + _cite(not_mirrored[cls])
         evidence = f"{evidence}; {note}" if evidence else note
-    return verdict, evidence
+    return verdict, _generator_evidence(row, evidence)
+
+
+def _generator_evidence(row, evidence):
+    via = row.get("generator_via", [])
+    if row.get("generator_run") or via:
+        note = "runs `prepare-ai-review.sh`"
+        if via:
+            note += " through helpers " + ", ".join(f"`{h}`" for h in via[:MAX_CITED])
+            if len(via) > MAX_CITED:
+                note += " and more"
+        evidence = f"{evidence}; {note}" if evidence else note
+    return evidence
 
 
 def _computed_verdict(row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared):
@@ -781,13 +794,8 @@ def _computed_verdict(row, named, not_mirrored, case_fns, cli_modules, rust_fns,
             "which the port does not replace"
         )
     cat = row["category"]
-    if cat in ("generator", "retention"):
-        component = {"generator": "the bundle generator", "retention": "workflow_retention"}[cat]
-        if cat == "generator" and row["generator_via"]:
-            component += " (run through the helpers " + ", ".join(
-                f"`{h}`" for h in row["generator_via"][:MAX_CITED]
-            ) + (" and more" if len(row["generator_via"]) > MAX_CITED else "") + ")"
-        return "not-ported", component
+    if cat in UNPORTED_COMPONENTS:
+        return "not-ported", UNPORTED_COMPONENTS[cat]
     uncovered = check["uncovered"]
     if row["fns"] and not uncovered:
         row["tiers"] = _tiers(row, check)
@@ -874,7 +882,7 @@ def _optimism(rows):
     def tier(name):
         return [r for r in fc if name in r["tiers"]]
 
-    via = [r for r in rows if r["generator_via"] and r["verdict"] == "not-ported"]
+    via = [r for r in rows if r["generator_via"]]
     via_mirrored = [r for r in rows if r["generator_via"] and r["verdict"] == "mirrored"]
     partly = [r for r in rows if r["manual"] and "partly mirrored" in r["evidence"]]
     cli_only = tier("command-line rule only")
@@ -894,12 +902,9 @@ def _optimism(rows):
         "",
         "- Command-line rule only: "
         + (", ".join(f"`{r['module']}::{r['cls']}`" for r in cli_only) or "none") + ".",
-        f"- Classes whose helpers run the unported bundle generator are `not-ported`, not",
-        f"  `function-covered`: {_cell(via)} classes / tests found through the test module's and",
-        "  the harness's helper functions (a helper is matched by name, so a lower bound of the",
-        "  classes that need the generator, and an upper bound of those that run it).",
-        f"- {_cell(via_mirrored)} `mirrored` classes / tests build their fixtures through such a",
-        "  helper; their verdict rests on the port documents' positive statement.",
+        f"- {_cell(via)} classes / tests call a helper identified as running the bundle generator.",
+        "  Helpers are matched by name, so this can miss calls or include unrelated helpers.",
+        f"  {_cell(via_mirrored)} of those classes / tests are `mirrored`.",
         f"- Partly mirrored (a manual verdict): {_cell(partly)} classes / tests; the reason names",
         "  the part that waits.",
         "",
@@ -942,8 +947,8 @@ def render(rows, inherited=None):
         "- `function-covered`: every function of a ported module the class references has a parity",
         "  case or is ported (D-004); it counts as covered under the function-level arm, read with",
         "  the \"Optimism\" section below.",
-        "- `not-ported`: the class needs a component the port has not reached (the bundle generator,",
-        "  `workflow_retention`); it stays open until that component's slice",
+        "- `not-ported`: the class needs an explicitly listed component the port has not reached;",
+        "  it stays open until that component's slice",
         "  lands and the class is re-verdicted.",
         "- `exempt-candidate`: the class checks something the port does not replace (command or",
         "  document text, this repository's own history, the Python test harness, a comparison of",
@@ -974,7 +979,7 @@ def render(rows, inherited=None):
         + ", ".join(f"\"{p}\"" for p in NEGATIVE_PHRASES) + ";",
         "  3. `exempt-candidate`: a class of `" + HARNESS_TEST_MODULE + "` (the Python test",
         "     harness's own tests, by module);",
-        "  4. `not-ported`: a generator or retention class;",
+        "  4. `not-ported`: a category in the explicit unported-components table (currently empty);",
         "  5. `function-covered`: every function of a ported module the class body references as",
         "     `alias.function` has a parity function case, matched by name (the case's Python function,",
         "     its wrapper name less the slice prefix, or its Rust op's last segment; `main` and `run`",
@@ -984,6 +989,8 @@ def render(rows, inherited=None):
         "     its own but a Rust function of the same name (leading underscores dropped, at least",
         f"     {MIN_STRIPPED_NAME} characters left) counts as ported under D-004's slice exit, and is",
         "     listed apart as \"ported, no own case\";",
+        "     Generator command cases do not credit referenced functions or establish class coverage;",
+        "     classes running the command follow the same function check, and command use is noted;",
         "  6. `exempt-candidate` by name: a doc-text class that calls no ported function and whose",
         "     body names what it reads (Markdown files, the command files), or a live-repo class that",
         "     calls no ported function and runs against `_repo_root()`. The reason names the trigger",
@@ -994,7 +1001,8 @@ def render(rows, inherited=None):
         "  It reads the class body only, not the test module's helpers or base classes, nor functions",
         "  patched or named in strings: a class working through helpers shows \"references no",
         "  function of a ported module\" (pessimistic) or misses a helper's unported function",
-        "  (optimistic; the bundle generator is the exception, followed through helpers).",
+        "  (optimistic). Generator command use is also detected through helpers, matched by name;",
+        "  this static detection can miss indirect calls or mistake an unrelated helper for one.",
         "- **Known limits of `mirrored`:** the negative phrases are a short, fixed list, so a sentence",
         "  worded otherwise (\"its other half is ...\") still counts, and names are matched without",
         "  their module: a name two modules share is flagged in the evidence. A sentence is judged",

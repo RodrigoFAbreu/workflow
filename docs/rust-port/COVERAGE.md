@@ -17,8 +17,8 @@ class ledger, with exemptions that state their reason. Under it a verdict means:
 - `function-covered`: every function of a ported module the class references has a parity
   case or is ported (D-004); it counts as covered under the function-level arm, read with
   the "Optimism" section below.
-- `not-ported`: the class needs a component the port has not reached (the bundle generator,
-  `workflow_retention`); it stays open until that component's slice
+- `not-ported`: the class needs an explicitly listed component the port has not reached;
+  it stays open until that component's slice
   lands and the class is re-verdicted.
 - `exempt-candidate`: the class checks something the port does not replace (command or
   document text, this repository's own history, the Python test harness, a comparison of
@@ -48,7 +48,7 @@ a computed verdict is not an owner decision.
      in a sentence (a source file's line) with one of these phrases, case ignored: "not mirrored", "not yet mirrored", "left for later", "waiting:", "waits for", "remain outside", "remains outside", "stays in python", "stay in python";
   3. `exempt-candidate`: a class of `workflow_test_harness_test.py` (the Python test
      harness's own tests, by module);
-  4. `not-ported`: a generator or retention class;
+  4. `not-ported`: a category in the explicit unported-components table (currently empty);
   5. `function-covered`: every function of a ported module the class body references as
      `alias.function` has a parity function case, matched by name (the case's Python function,
      its wrapper name less the slice prefix, or its Rust op's last segment; `main` and `run`
@@ -58,6 +58,8 @@ a computed verdict is not an owner decision.
      its own but a Rust function of the same name (leading underscores dropped, at least
      5 characters left) counts as ported under D-004's slice exit, and is
      listed apart as "ported, no own case";
+     Generator command cases do not credit referenced functions or establish class coverage;
+     classes running the command follow the same function check, and command use is noted;
   6. `exempt-candidate` by name: a doc-text class that calls no ported function and whose
      body names what it reads (Markdown files, the command files), or a live-repo class that
      calls no ported function and runs against `_repo_root()`. The reason names the trigger
@@ -68,7 +70,8 @@ a computed verdict is not an owner decision.
   It reads the class body only, not the test module's helpers or base classes, nor functions
   patched or named in strings: a class working through helpers shows "references no
   function of a ported module" (pessimistic) or misses a helper's unported function
-  (optimistic; the bundle generator is the exception, followed through helpers).
+  (optimistic). Generator command use is also detected through helpers, matched by name;
+  this static detection can miss indirect calls or mistake an unrelated helper for one.
 - **Known limits of `mirrored`:** the negative phrases are a short, fixed list, so a sentence
   worded otherwise ("its other half is ...") still counts, and names are matched without
   their module: a name two modules share is flagged in the evidence. A sentence is judged
@@ -82,23 +85,20 @@ a computed verdict is not an owner decision.
 
 ## Optimism
 
-Read `function-covered`'s total (312 / 2223 classes / tests) as an upper bound. Each
+Read `function-covered`'s total (392 / 2857 classes / tests) as an upper bound. Each
 row names the tier it rests on; the counts (classes / tests, a class can be in more than
 one):
 
 | tier | classes / tests |
 |---|---|
-| rests partly on a function ported with no case of its own ("ported, no own case") | 63 / 587 |
-| references one function only | 79 / 403 |
+| rests partly on a function ported with no case of its own ("ported, no own case") | 85 / 777 |
+| references one function only | 89 / 465 |
 | credited only through the command-line rule (`main`, `run`) | 1 / 6 |
 
 - Command-line rule only: `workflow_protocol_test.py::TestSchema`.
-- Classes whose helpers run the unported bundle generator are `not-ported`, not
-  `function-covered`: 59 / 378 classes / tests found through the test module's and
-  the harness's helper functions (a helper is matched by name, so a lower bound of the
-  classes that need the generator, and an upper bound of those that run it).
-- 20 / 116 `mirrored` classes / tests build their fixtures through such a
-  helper; their verdict rests on the port documents' positive statement.
+- 93 / 617 classes / tests call a helper identified as running the bundle generator.
+  Helpers are matched by name, so this can miss calls or include unrelated helpers.
+  24 / 149 of those classes / tests are `mirrored`.
 - Partly mirrored (a manual verdict): 1 / 5 classes / tests; the reason names
   the part that waits.
 
@@ -106,18 +106,18 @@ one):
 
 | module | classes / tests | mirrored | function-covered | not-ported | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|
-| acceptance_matrix | 53 / 345 | - | 5 / 26 | 43 / 298 | - | 5 / 21 |
+| acceptance_matrix | 53 / 345 | - | 47 / 304 | - | - | 6 / 41 |
 | fingerprint_demo | 2 / 15 | - | - | - | 2 / 15 | - |
-| fingerprint_generalization | 19 / 154 | - | 10 / 66 | 9 / 88 | - | - |
-| fingerprint | 44 / 283 | - | 34 / 211 | 4 / 61 | - | 6 / 11 |
-| gate_policy | 55 / 443 | - | 46 / 375 | 6 / 30 | 2 / 7 | 1 / 31 |
-| integration | 65 / 399 | - | 18 / 143 | 11 / 71 | 25 / 143 | 11 / 42 |
-| protocol | 55 / 344 | 39 / 232 | 8 / 68 | 5 / 31 | 2 / 5 | 1 / 8 |
-| state_completion_obligations | 31 / 322 | - | 20 / 176 | 9 / 140 | - | 2 / 6 |
+| fingerprint_generalization | 19 / 154 | - | 18 / 151 | - | - | 1 / 3 |
+| fingerprint | 44 / 283 | - | 38 / 272 | - | - | 6 / 11 |
+| gate_policy | 55 / 443 | - | 52 / 405 | - | 2 / 7 | 1 / 31 |
+| integration | 65 / 399 | - | 21 / 168 | - | 25 / 143 | 19 / 88 |
+| protocol | 55 / 344 | 39 / 232 | 12 / 95 | - | 2 / 5 | 2 / 12 |
+| state_completion_obligations | 31 / 322 | - | 26 / 260 | - | - | 5 / 62 |
 | state_demo | 7 / 47 | - | - | - | 7 / 47 | - |
-| state | 187 / 1252 | - | 171 / 1158 | 7 / 44 | 1 / 2 | 8 / 48 |
+| state | 187 / 1252 | - | 178 / 1202 | - | 1 / 2 | 8 / 48 |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - |
-| **total** | 525 / 3631 | 39 / 232 | 312 / 2223 | 94 / 763 | 46 / 246 | 34 / 167 |
+| **total** | 525 / 3631 | 39 / 232 | 392 / 2857 | - | 46 / 246 | 48 / 296 |
 
 ## Summary by category
 
@@ -125,20 +125,21 @@ one):
 |---|---|---|---|---|---|---|
 | behaviour | 336 / 2235 | 15 / 83 | 284 / 1992 | - | 6 / 28 | 31 / 132 |
 | doc-text | 45 / 296 | - | 14 / 114 | - | 30 / 151 | 1 / 31 |
-| generator | 109 / 775 | 24 / 149 | - | 84 / 621 | 1 / 5 | - |
+| generator | 109 / 775 | 24 / 149 | 73 / 548 | - | 1 / 5 | 11 / 73 |
 | backlog | 16 / 121 | - | 14 / 117 | - | - | 2 / 4 |
-| retention | 10 / 142 | - | - | 10 / 142 | - | - |
+| retention | 10 / 142 | - | 7 / 86 | - | - | 3 / 56 |
 | live-repo | 9 / 62 | - | - | - | 9 / 62 | - |
-| **total** | 525 / 3631 | 39 / 232 | 312 / 2223 | 94 / 763 | 46 / 246 | 34 / 167 |
+| **total** | 525 / 3631 | 39 / 232 | 392 / 2857 | - | 46 / 246 | 48 / 296 |
 
 ## Needs a verdict
 
-- `workflow_acceptance_matrix_test.py`: `PlanLifecycleProduct`, `ImplementationLifecycleProduct`, `FunctionalLifecycleProduct`, `CheckpointAnchorsEarlyProduct`, `BacklogUndeclared`
+- `workflow_acceptance_matrix_test.py`: `PlanLifecycleProduct`, `ImplementationLifecycleProduct`, `FunctionalLifecycleProduct`, `ReviewStageWriteDurabilityProcess`, `CheckpointAnchorsEarlyProduct`, `BacklogUndeclared`
+- `workflow_fingerprint_generalization_test.py`: `TestPrepareAiReviewShCopyContainment`
 - `workflow_fingerprint_test.py`: `TestCommitSourceClassification`, `TestFileModeParity`, `TestExcludedFieldWriteDoesNotAffectIdentity`, `TestRegistryAndMappingAreProtected`, `TestLedgerDocIsExcludedFromPlanStageIdentity`, `TestMutableDefaultArgumentSafety`
 - `workflow_gate_policy_test.py`: `TestCommitFloorCommand`
-- `workflow_integration_test.py`: `TestReviewPlanRefusalGoldenHash`, `TestReviewPlanStep8OwnershipGuardIsPresent`, `TestApplyImplementationReviewStep0SkipIsPhaseConditional`, `TestBundleProtectedPathCorrectionLint`, `TestReviewPlanWriteSetConsistencyLint`, `TestWorkItemTargetingContract`, `TestLifecycleDiagramMatchesTheModelItCarries`, `TestLifecycleDiagramLayout`, `TestApproveReviewLifecycleEntryTable`, `TestReviewProtocolBaselineClauses`, `TestBundleRevisionSectionsContract`
-- `workflow_protocol_test.py`: `TestCatalogueStructure`
-- `workflow_state_completion_obligations_test.py`: `TestNeverPersistedPhaseVocabulary`, `BacklogDeclarationConflict`
+- `workflow_integration_test.py`: `TestDualModeBranchConformance`, `TestRevertingTheAuthoringInstructionsFailsConformance`, `TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract`, `TestGoverningVersionSweepEarlyCommandConformance`, `TestDeclarationCoverageEarlyCommandConformance`, `TestFunctionalFixCommitOrderConformance`, `TestAssertLocalGenerationMatchesCallSiteConformance`, `TestGoldenV1BehaviorAgainstPreV21BaseCommit`, `TestReviewPlanRefusalGoldenHash`, `TestReviewPlanStep8OwnershipGuardIsPresent`, `TestApplyImplementationReviewStep0SkipIsPhaseConditional`, `TestBundleProtectedPathCorrectionLint`, `TestReviewPlanWriteSetConsistencyLint`, `TestWorkItemTargetingContract`, `TestLifecycleDiagramMatchesTheModelItCarries`, `TestLifecycleDiagramLayout`, `TestApproveReviewLifecycleEntryTable`, `TestReviewProtocolBaselineClauses`, `TestBundleRevisionSectionsContract`
+- `workflow_protocol_test.py`: `TestCatalogueStructure`, `TestCommandAgreement`
+- `workflow_state_completion_obligations_test.py`: `TestNeverPersistedPhaseVocabulary`, `BacklogDeclarationConflict`, `RetentionReport`, `RetentionArchive`, `RetentionCrossDeviceWording`
 - `workflow_state_test.py`: `TestGlobalLockOrderItem372h`, `TestPublishAtomically`, `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites`, `DeclarationSymmetryHelperTest`, `FindingTaxonomyCircuitBreakerTest`, `ReviewProtocolManualExternalCircuitBreakerScopeTest`, `TestManualVerdictIngestRecordsOptionalFindings`, `TestCommitPendingApplyingReviewFeedbackEntry`
 
 ## Classes
@@ -147,59 +148,59 @@ one):
 
 | class | tests | category | verdict | evidence |
 |---|---|---|---|---|
-| `PlanLifecycleProcess` | 5 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `prepare`) |
+| `PlanLifecycleProcess` | 5 | generator | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `discover_plan_approval_commit`, `implementing_entry_reachable`, `plan_review_publication_status`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `prepare` |
 | `PlanLifecycleProduct` | 2 | behaviour | needs-verdict | references no function of a ported module |
-| `ImplementationLifecycleProcess` | 14 | generator | not-ported | the bundle generator (run through the helpers `generate_impl_bundle`, `generate_plan_bundle`, `prepare`, `reach_first_bundle` and more) |
+| `ImplementationLifecycleProcess` | 14 | generator | function-covered | case: `assert_local_generation_matches`, `resolve_bundle_dir`, `discover_current_bundle_generation_record_commit`, `discover_technical_approval_commit`, `enter_applying_review_feedback`, `implementation_provenance_interval_reachable`, `implementing_entry_reachable`, `milestone_complete_gate_reachable`, `resolve_bundle_generation_outcome`, `resolve_checkpoint_ownership`, `resolve_own_registry_completion_status`, `select_next_checkpoint`, `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval`, `verify_implementation_provenance_recovery`; ported, no own case: `approval_is_current`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle`, `prepare`, `reach_first_bundle` and more [tier: ported, no own case] |
 | `ImplementationLifecycleProduct` | 9 | behaviour | needs-verdict | references no function of a ported module |
-| `FunctionalLifecycleProcess` | 9 | generator | not-ported | the bundle generator (run through the helpers `generate_impl_bundle`, `generate_plan_bundle`, `prepare`, `reach_technical_approved`) |
+| `FunctionalLifecycleProcess` | 9 | generator | function-covered | case: `assert_functional_review_not_already_consumed`, `mark_functional_review_consumed`, `resolve_rejected_marker_path`, `complete_work_item`, `create_remediation_child_work_item`, `discover_current_functional_checklist_evidence`, `enter_self_reviewing_implementation`, `incomplete_children`, `milestone_complete_gate_reachable`, `resolve_own_registry_completion_status`, `select_next_checkpoint`, `validate_bundle_generation_record_commit`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle`, `prepare`, `reach_technical_approved` |
 | `FunctionalLifecycleProduct` | 7 | behaviour | needs-verdict | references no function of a ported module |
-| `RecoveryAndConcurrency` | 5 | generator | not-ported | the bundle generator (run through the helpers `generate_impl_bundle`, `prepare`, `reach_first_bundle`, `reach_plan_approved` and more) |
+| `RecoveryAndConcurrency` | 5 | generator | function-covered | case: `assert_local_generation_matches`, `implementation_provenance_interval_reachable`, `implementing_entry_reachable`, `record_bundle_generation`, `resolve_bundle_generation_outcome`, `select_next_checkpoint`, `verify_implementation_provenance_interval`; ported, no own case: `approval_is_current`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `prepare`, `reach_first_bundle`, `reach_plan_approved` and more [tier: ported, no own case] |
 | `LegacyAdoption` | 1 | behaviour | function-covered | case: `artifacts_path_for_work_item`, `load_implementation_stage_classification`, `any_protected_path_changed_since`, `import_legacy_work_item`, `promote_legacy_work_item` |
-| `ProvenanceChainIntegrity` | 4 | generator | not-ported | the bundle generator (run through the helpers `prepare`, `reach_first_bundle`) |
-| `StalenessAndIdentityGuards` | 4 | generator | not-ported | the bundle generator (run through the helpers `prepare`, `reach_first_bundle`, `reach_plan_approved`) |
-| `PlanApprovalTransactionRecovery` | 2 | generator | not-ported | the bundle generator (run through the helpers `_open_transaction`, `generate_plan_bundle`) |
-| `RemediationChildFullCycle` | 1 | generator | not-ported | the bundle generator (run through the helpers `generate_impl_bundle`, `generate_plan_bundle`, `reach_technical_approved`) |
-| `ConcurrentWorkItems` | 1 | generator | not-ported | the bundle generator (run through the helpers `generate_impl_bundle`, `generate_plan_bundle`) |
-| `InvalidAndMalformedState` | 6 | generator | not-ported | the bundle generator (run through the helpers `_assert_both_stages_refuse_cleanly`, `prepare`, `reach_first_bundle`, `reach_technical_approved`) |
-| `GeneratedArtifactsAreUsable` | 6 | generator | not-ported | the bundle generator (run through the helpers `generate_impl_bundle`, `generate_plan_bundle`) |
-| `LiveWedgeReplay` | 1 | generator | not-ported | the bundle generator (run through the helpers `generate_impl_bundle`, `reach_first_bundle`) |
-| `CheckpointOwnership` | 4 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `reach_plan_approved`) |
-| `FirstAttemptPlanBundleResolution` | 7 | generator | not-ported | the bundle generator |
-| `CrossStageGenerationReuse` | 8 | generator | not-ported | the bundle generator |
-| `UserOverrideApprovalBasis` | 4 | generator | not-ported | the bundle generator (run through the helpers `reach_first_bundle`) |
-| `PlanDocumentRegistryTableFreshness` | 3 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`) |
-| `TechnicalApprovalCommitValidation` | 4 | generator | not-ported | the bundle generator (run through the helpers `_approve_with_a_malformed_commit`, `reach_first_bundle`, `reach_technical_approved`) |
-| `CanonicalReviewContentIdRecipe` | 5 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `prepare`, `reach_first_bundle`) |
-| `PlanReviewBindVerifierRefusals` | 8 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `reach_local_revise`) |
-| `PlanReviewGeneratorRecovery` | 8 | generator | not-ported | the bundle generator (run through the helpers `_assert_failed_generation_leaves_bound_bundle`, `_stale_inputs_round`, `cp4_regenerate_wrapper_only`, `generate_impl_bundle` and more) |
-| `PlanReviewConsumedContent` | 5 | generator | not-ported | the bundle generator (run through the helpers `_assert_consumed_refused_then_edit_binds`, `cp4_regenerate_wrapper_only`, `generate_plan_bundle`, `reach_amending` and more) |
-| `PlanReviewMidEditCrash` | 5 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `reach_amending`, `reach_local_revise`) |
-| `PlanReviewLegacyItems` | 5 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `reach_amending`, `reach_local_revise`, `reach_manual`) |
-| `PlanReviewStatusTable` | 18 | generator | not-ported | the bundle generator |
-| `PlanReviewReadyPhaseWriters` | 8 | generator | not-ported | the bundle generator (run through the helpers `_withdraw_then_rebind`, `cp4_regenerate_wrapper_only`, `generate_plan_bundle`, `reach_amending` and more) |
-| `PlanReviewWrapperOnlyRegeneration` | 2 | generator | not-ported | the bundle generator (run through the helpers `cp4_regenerate_wrapper_only`, `reach_approval`, `reach_manual`) |
-| `PlanReviewSelfReviewEditsBind` | 6 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `reach_amending`) |
-| `PlanReviewPhaseAllowList` | 4 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `reach_plan_approved`, `reach_technical_approved`) |
-| `PlanReviewUnreadableFreshId` | 6 | generator | not-ported | the bundle generator (run through the helpers `_bound_case`, `_legacy_case`, `_reach_bound_with_extra_protected_path`, `generate_plan_bundle` and more) |
-| `PlanReviewWithdrawalGuards` | 4 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `reach_approval`, `reach_bound`) |
-| `PlanReviewNoExitBetweenPublishAndBind` | 6 | generator | not-ported | the bundle generator (run through the helpers `generate_plan_bundle`, `reach_local_revise`) |
-| `PlanApprovalClosureMembers` | 9 | generator | not-ported | the bundle generator (run through the helpers `amend_to`, `approve_with_companion`, `plan_with`) |
-| `PlanApprovalClosureFreshness` | 8 | generator | not-ported | the bundle generator (run through the helpers `amend_to`, `approve_with_companion`, `generate_plan_bundle`, `plan_with`) |
-| `PlanApprovalClosureLiteralPaths` | 8 | generator | not-ported | the bundle generator (run through the helpers `amend_to`, `approve_member`, `plan_with`) |
-| `AmendedApprovalLiteralMetadataPath` | 1 | generator | not-ported | the bundle generator (run through the helpers `amend_to`, `plan_with`) |
+| `ProvenanceChainIntegrity` | 4 | generator | function-covered | case: `_generation_record_interval_first_parent_members`, `discover_bundle_generation_record_commits`, `implementation_provenance_interval_reachable`, `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval`; ported, no own case: `_assert_generation_record_terminal_chain_continuity`; runs `prepare-ai-review.sh` through helpers `prepare`, `reach_first_bundle` [tier: ported, no own case] |
+| `StalenessAndIdentityGuards` | 4 | generator | function-covered | case: `assert_local_generation_matches`, `compute_bundle_id`, `read_manifest_generation_metadata`, `write_manifest_with_verified_identifiers_implementation_stage_for_work_item`, `implementing_entry_reachable`, `route_work_item`; ported, no own case: `approval_is_current`; runs `prepare-ai-review.sh` through helpers `prepare`, `reach_first_bundle`, `reach_plan_approved` [tier: ported, no own case] |
+| `PlanApprovalTransactionRecovery` | 2 | generator | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `read_manifest_identifiers`, `resolve_plan_stage_approval_commit_paths`, `acquire_plan_approval_guard`, `build_approval_record`, `classify_plan_approval_outcome`, `open_plan_approval_journal`, `pin_plan_approval_state_blob`, `plan_approval_guarded_mutation`, `plan_approval_takeover_authorization_literal`, `plan_approval_takeover_evidence`, `read_plan_approval_journal`, `release_plan_approval_guard`, `rollback_plan_approval_transaction`, `stage_plan_approval_commit_paths`, `take_over_plan_approval_transaction`; ported, no own case: `assert_plan_approval_journal_owner`; runs `prepare-ai-review.sh` through helpers `_open_transaction`, `generate_plan_bundle` [tier: ported, no own case] |
+| `RemediationChildFullCycle` | 1 | generator | function-covered | case: `mark_functional_review_consumed`, `complete_work_item`, `incomplete_children`, `resolve_completion_obligations`, `resolve_own_registry_completion_status`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle`, `reach_technical_approved` |
+| `ConcurrentWorkItems` | 1 | generator | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`; ported, no own case: `approval_is_current`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle` [tier: ported, no own case] |
+| `InvalidAndMalformedState` | 6 | generator | function-covered | case: `assert_feedback_matches_bundle`, `assert_feedback_not_owned_by_other_work_item`, `resolve_plan_stage_metadata`, `write_manifest_with_verified_identifiers_implementation_stage_for_work_item`, `is_technical_review_block_pinned`, `record_technical_review_block_pin`, `resolve_approval_basis`, `resolve_bundle_generation_outcome`, `resolve_own_registry_completion_status`, `technical_approval_gate_reachable`, `validate_state`; runs `prepare-ai-review.sh` through helpers `_assert_both_stages_refuse_cleanly`, `prepare`, `reach_first_bundle`, `reach_technical_approved` |
+| `GeneratedArtifactsAreUsable` | 6 | generator | function-covered | case: `artifacts_path_for_work_item`, `classify_path`, `classify_path_implementation_stage`, `compute_review_content_id_plan_stage_for_work_item`, `load_plan_stage_classification`, `generate_artifacts_declarations`, `implementing_entry_reachable`, `resolve_own_registry_completion_status`; ported, no own case: `approval_is_current`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle` [tier: ported, no own case] |
+| `LiveWedgeReplay` | 1 | generator | function-covered | case: `assert_local_generation_matches`, `verify_implementation_provenance_interval`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `reach_first_bundle` |
+| `CheckpointOwnership` | 4 | generator | function-covered | case: `claim_path`, `committed_checkpoint_status`, `resolve_checkpoint_ownership`, `resolve_claim`, `select_next_checkpoint`, `takeover_authorization_literal`, `takeover_evidence`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_plan_approved` |
+| `FirstAttemptPlanBundleResolution` | 7 | generator | function-covered | case: `assert_bundle_not_rejected`, `compute_review_content_id_plan_stage_for_work_item`, `resolve_bundle_dir`, `resolve_plan_review_inputs_dir`, `resolve_plan_stage_metadata`, `withdraw_bundle`, `create_remediation_child_work_item`, `record_bundle_generation`, `resolve_bundle_generation_outcome`; runs `prepare-ai-review.sh` through helpers `author_plan_bundle_and_generate`, `prepare` |
+| `CrossStageGenerationReuse` | 8 | generator | function-covered | case: `assert_bundle_not_rejected`, `assert_feedback_matches_bundle`, `compute_bundle_id`, `read_manifest_identifiers`; runs `prepare-ai-review.sh` through helpers `generate_impl_bundle`, `generate_plan_bundle`, `prepare`, `reach_first_bundle` and more |
+| `UserOverrideApprovalBasis` | 4 | generator | function-covered | case: `is_technical_review_block_pinned`, `record_technical_review_block_pin`, `resolve_approval_basis`, `technical_approval_gate_reachable`, `validate_technical_approval_commit`; runs `prepare-ai-review.sh` through helpers `reach_first_bundle` |
+| `PlanDocumentRegistryTableFreshness` | 3 | generator | function-covered | case: `generate_mapping`, `generate_registry`, `render_registry_markdown`, `write_registry_and_mapping`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle` |
+| `TechnicalApprovalCommitValidation` | 4 | generator | function-covered | case: `apply_technical_approval`, `build_approval_record`, `discover_technical_approval_commit`, `validate_technical_approval_commit`, `verify_post_approval_manifest_match`; runs `prepare-ai-review.sh` through helpers `_approve_with_a_malformed_commit`, `reach_first_bundle`, `reach_technical_approved` |
+| `CanonicalReviewContentIdRecipe` | 5 | generator | function-covered | case: `artifacts_path_for_work_item`, `compute_review_content_id_implementation_stage`, `compute_review_content_id_plan_stage_for_work_item`, `read_manifest_identifiers`, `resolve_plan_stage_metadata`, `approval_review_content_id`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `prepare`, `reach_first_bundle` |
+| `PlanReviewBindVerifierRefusals` | 8 | generator | function-covered | case: `generate_artifacts_declarations`, `verify_plan_review_bundle`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_local_revise` |
+| `PlanReviewGeneratorRecovery` | 8 | generator | function-covered | case: `assert_plan_review_bundle_bound`, `validate_local_plan_review_preconditions_bound`; runs `prepare-ai-review.sh` through helpers `_assert_failed_generation_leaves_bound_bundle`, `_stale_inputs_round`, `cp4_regenerate_wrapper_only`, `generate_impl_bundle` and more |
+| `PlanReviewConsumedContent` | 5 | generator | function-covered | case: `verify_plan_review_bundle`; runs `prepare-ai-review.sh` through helpers `_assert_consumed_refused_then_edit_binds`, `cp4_regenerate_wrapper_only`, `generate_plan_bundle`, `reach_amending` and more [tier: one function] |
+| `PlanReviewMidEditCrash` | 5 | generator | function-covered | case: `ensure_plan_review_binding_marker`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_amending`, `reach_local_revise` [tier: one function] |
+| `PlanReviewLegacyItems` | 5 | generator | function-covered | case: `assert_apply_plan_review_feedback`, `assert_plan_review_bundle_bound`, `ensure_plan_review_binding_marker`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_amending`, `reach_local_revise`, `reach_manual` |
+| `PlanReviewStatusTable` | 18 | generator | function-covered | case: `assert_apply_plan_review_feedback`, `assert_plan_review_bundle_bound`, `generate_artifacts_declarations`, `withdraw_plan_review`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_bound`, `reach_local_revise`, `reach_plan_approved` |
+| `PlanReviewReadyPhaseWriters` | 8 | generator | function-covered | case: `assert_plan_review_bundle_bound`, `assert_plan_review_withdrawal_allowed`, `record_local_plan_review`, `record_manual_plan_review`, `route_work_item`, `validate_local_plan_review_preconditions_bound`, `withdraw_plan_review`; runs `prepare-ai-review.sh` through helpers `_withdraw_then_rebind`, `cp4_regenerate_wrapper_only`, `generate_plan_bundle`, `reach_amending` and more |
+| `PlanReviewWrapperOnlyRegeneration` | 2 | generator | function-covered | case: `assert_plan_review_bundle_bound`, `record_manual_plan_review`; runs `prepare-ai-review.sh` through helpers `cp4_regenerate_wrapper_only`, `reach_approval`, `reach_manual` |
+| `PlanReviewSelfReviewEditsBind` | 6 | generator | function-covered | case: `ensure_plan_review_binding_marker`, `generate_artifacts_declarations`, `render_registry_markdown`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_amending` |
+| `PlanReviewPhaseAllowList` | 4 | generator | function-covered | case: `assert_plan_review_entry_phase`, `create_remediation_child_work_item`, `publish_plan_revision`, `route_work_item`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_plan_approved`, `reach_technical_approved` |
+| `PlanReviewUnreadableFreshId` | 6 | generator | function-covered | case: `assert_plan_review_bundle_bound`, `generate_artifacts_declarations`, `plan_review_publication_status`, `validate_local_plan_review_preconditions_bound`, `withdraw_plan_review`; runs `prepare-ai-review.sh` through helpers `_bound_case`, `_legacy_case`, `_reach_bound_with_extra_protected_path`, `generate_plan_bundle` and more |
+| `PlanReviewWithdrawalGuards` | 4 | generator | function-covered | case: `assert_plan_review_withdrawal_allowed`, `withdraw_plan_review`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_approval`, `reach_bound` |
+| `PlanReviewNoExitBetweenPublishAndBind` | 6 | generator | function-covered | case: `assert_apply_plan_review_feedback`, `assert_plan_review_bundle_bound`, `validate_local_plan_review_preconditions_bound`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_local_revise` |
+| `PlanApprovalClosureMembers` | 9 | generator | function-covered | case: `resolve_fresh_plan_approval_members`; runs `prepare-ai-review.sh` through helpers `amend_to`, `approve_with_companion`, `plan_with` [tier: one function] |
+| `PlanApprovalClosureFreshness` | 8 | generator | function-covered | case: `assert_plan_approval_members_fresh`, `assert_plan_review_bundle_bound`, `resolve_fresh_plan_approval_members`; runs `prepare-ai-review.sh` through helpers `amend_to`, `approve_with_companion`, `generate_plan_bundle`, `plan_with` |
+| `PlanApprovalClosureLiteralPaths` | 8 | generator | function-covered | case: `_snapshot_commit`, `_validate_plan_stage_metadata_path`, `resolve_fresh_plan_approval_members`; runs `prepare-ai-review.sh` through helpers `amend_to`, `approve_member`, `plan_with` |
+| `AmendedApprovalLiteralMetadataPath` | 1 | generator | function-covered | case: `load_pre_amendment_snapshot`; runs `prepare-ai-review.sh` through helpers `amend_to`, `plan_with` [tier: one function] |
 | `DeclaredPathGitReads` | 2 | behaviour | function-covered | case: `load_pre_amendment_snapshot`, `verify_staged_blob_sha256` |
-| `PlanApprovalClosureProof` | 2 | generator | not-ported | the bundle generator (run through the helpers `plan_with`) |
-| `PlanApprovalCommittedTruth` | 12 | generator | not-ported | the bundle generator (run through the helpers `amend_to`, `approve_with_companion`, `plan_with`, `reach_technical_approved`) |
-| `RepoGlobalLifecycleAcrossWorktrees` | 18 | generator | not-ported | the bundle generator (run through the helpers `_amend_recovery`, `_divergent_concurrent_resolution`, `_open_amendment_in_two_worktrees`, `_review_amended_plan` and more) |
-| `ReviewStageWriteDurabilityProcess` | 20 | generator | not-ported | the bundle generator (run through the helpers `assert_generation_refused_for_missing_phase_transition`, `generate_impl_bundle`, `generate_plan_bundle`, `plan_item` and more) |
-| `FunctionalFixCommitOrderProcess` | 11 | generator | not-ported | the bundle generator (run through the helpers `bounded_round`, `generate_impl_bundle`, `generate_plan_bundle`, `prepare` and more) |
-| `RetiredDefaultVersionProcess` | 14 | generator | not-ported | the bundle generator (run through the helpers `functional_round`, `generate_impl_bundle`, `generate_plan_bundle`, `pr_round` and more) |
-| `CheckpointAnchorsEarlyProcess` | 17 | generator | not-ported | the bundle generator |
+| `PlanApprovalClosureProof` | 2 | generator | function-covered | case: `compute_review_content_id_plan_stage_at_commit_for_work_item`, `read_plan_approval_journal`; runs `prepare-ai-review.sh` through helpers `plan_with` |
+| `PlanApprovalCommittedTruth` | 12 | generator | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `build_approval_record`, `classify_plan_approval_materialize_target`, `classify_plan_approval_outcome`, `classify_post_commit_verification_failure`, `plan_approval_takeover_authorization_literal`, `plan_approval_takeover_evidence`, `read_plan_approval_journal`, `take_over_plan_approval_transaction`, `verify_plan_approval_commit`, `verify_post_approval_manifest_match`; runs `prepare-ai-review.sh` through helpers `amend_to`, `approve_with_companion`, `plan_with`, `reach_technical_approved` |
+| `RepoGlobalLifecycleAcrossWorktrees` | 18 | generator | function-covered | case: `acquire_plan_approval_guard`, `advance_amendment_witness`, `amendment_resolution_projection_sha256`, `amendment_witness_path`, `assert_amendment_resolution_held`, `claim_checkpoint`, `plan_approval_journal_path`, `plan_approval_takeover_authorization_literal`, `plan_approval_takeover_evidence`, `read_amendment_witness`, `read_amendment_witness_bytes`, `read_plan_approval_journal`, `release_plan_approval_guard`, `reserve_amendment_resolution`, `take_over_plan_approval_transaction`; ported, no own case: `held_primitives`, `read_plan_approval_owner_progress`; runs `prepare-ai-review.sh` through helpers `_amend_recovery`, `_divergent_concurrent_resolution`, `_open_amendment_in_two_worktrees`, `_review_amended_plan` and more [tier: ported, no own case] |
+| `ReviewStageWriteDurabilityProcess` | 20 | generator | needs-verdict | no parity case: `_run`; runs `prepare-ai-review.sh` through helpers `assert_generation_refused_for_missing_phase_transition`, `generate_impl_bundle`, `generate_plan_bundle`, `plan_item` and more |
+| `FunctionalFixCommitOrderProcess` | 11 | generator | function-covered | case: `assert_local_generation_matches`, `mark_functional_review_consumed`, `run`, `apply_implementation_provenance_recovery`, `create_remediation_child_work_item`, `implementation_provenance_interval_reachable`, `mark_technical_approval_stale`, `record_bundle_generation`, `record_local_implementation_review`, `record_manual_implementation_review`, `resolve_bundle_generation_outcome`, `validate_bundle_generation_record_commit`, `validate_implementation_provenance_recovery_confirmation`, `verify_implementation_provenance_recovery`; ported, no own case: `stage_scoped_state`; runs `prepare-ai-review.sh` through helpers `bounded_round`, `generate_impl_bundle`, `generate_plan_bundle`, `prepare` and more [tier: ported, no own case] |
+| `RetiredDefaultVersionProcess` | 14 | generator | function-covered | case: `artifacts_path_for_work_item`, `mark_functional_review_consumed`, `run`, `assert_default_admits_new_work_item`, `begin_pr_review`, `create_remediation_child_work_item`, `incomplete_children`, `mark_pr_key_applied`, `promote_legacy_work_item`, `query_and_store_pr_fact`, `record_local_implementation_review`, `record_manual_implementation_review`, `route_work_item`, `validate_bundle_generation_record_commit`; runs `prepare-ai-review.sh` through helpers `functional_round`, `generate_impl_bundle`, `generate_plan_bundle`, `pr_round` and more |
+| `CheckpointAnchorsEarlyProcess` | 17 | generator | function-covered | case: `assert_plan_checkpoint_anchors`, `generate_registry`, `select_next_checkpoint`, `validate_local_plan_review_preconditions_bound`, `withdraw_plan_review`; runs `prepare-ai-review.sh` through helpers `amending_item`, `assert_generator_refuses`, `generate_impl_bundle`, `generate_plan_bundle` and more |
 | `CheckpointAnchorsEarlyProduct` | 2 | behaviour | needs-verdict | references no function of a ported module |
-| `BacklogLifecycle` | 14 | backlog | function-covered | case: `assert_human_acceptance_pr_approved`, `complete_work_item`, `generate_artifacts_declarations`, `record_functional_evidence`, `satisfy_acceptance_gate` |
-| `BacklogLifecycleDeclaredGenerator` | 6 | backlog | function-covered | case: `milestone_complete_gate_reachable` [tier: one function] |
+| `BacklogLifecycle` | 14 | backlog | function-covered | case: `assert_human_acceptance_pr_approved`, `complete_work_item`, `generate_artifacts_declarations`, `record_functional_evidence`, `satisfy_acceptance_gate`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `reach_acceptance`, `reach_plan_approved`, `reach_technical_approved` |
+| `BacklogLifecycleDeclaredGenerator` | 6 | backlog | function-covered | case: `milestone_complete_gate_reachable`; runs `prepare-ai-review.sh` through helpers `reach_acceptance` [tier: one function] |
 | `BacklogProtectedDeclaredPath` | 3 | backlog | function-covered | case: `generate_artifacts_declarations` [tier: one function] |
-| `BacklogUndeclared` | 1 | backlog | needs-verdict | references no function of a ported module |
+| `BacklogUndeclared` | 1 | backlog | needs-verdict | references no function of a ported module; runs `prepare-ai-review.sh` through helpers `reach_technical_approved` |
 
 ### `workflow_fingerprint_demo_test.py`
 
@@ -217,26 +218,26 @@ one):
 | `TestSyntheticWorkItemKind` | 1 | behaviour | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `default_work_item` |
 | `TestCommitSourceMetadataPinning` | 2 | behaviour | function-covered | case: `compute_review_content_id_plan_stage_at_commit_for_work_item` [tier: one function] |
 | `TestFailClosedMatrix` | 28 | behaviour | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `resolve_plan_stage_metadata`, `write_manifest_with_verified_identifiers_for_work_item`, `default_work_item` |
-| `TestRouteWorkItemResumeBranchDeclarationFacts` | 5 | generator | not-ported | the bundle generator |
+| `TestRouteWorkItemResumeBranchDeclarationFacts` | 5 | generator | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `current_worktree_root_and_head`, `default_config`, `default_work_item`, `route_work_item` |
 | `TestArtifactsDeclarationsGenerator` | 2 | behaviour | function-covered | case: `classify_path_implementation_stage`, `generate_artifacts_declarations` |
 | `TestArtifactsDeclarationsGeneratorIsUsableAtBothStages` | 11 | behaviour | function-covered | case: `classify_path`, `classify_path_implementation_stage`, `generate_artifacts_declarations` |
 | `TestValidateStateDuplicatePathDetection` | 1 | behaviour | function-covered | case: `default_work_item`, `validate_state` |
-| `TestPrepareAiReviewShPlanStageRequiredArgument` | 6 | generator | not-ported | the bundle generator |
-| `TestPrepareAiReviewShAmendmentDiffWorkingTreeAnchor` | 17 | generator | not-ported | the bundle generator |
-| `TestPrepareAiReviewShImplementationStageHeadGuard` | 13 | generator | not-ported | the bundle generator |
+| `TestPrepareAiReviewShPlanStageRequiredArgument` | 6 | generator | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `current_worktree_root_and_head` |
+| `TestPrepareAiReviewShAmendmentDiffWorkingTreeAnchor` | 17 | generator | function-covered | case: `compute_bundle_id`, `compute_review_content_id_plan_stage_for_work_item`, `current_worktree_root_and_head`, `literal_pathspec_env`, `read_manifest_identifiers` |
+| `TestPrepareAiReviewShImplementationStageHeadGuard` | 13 | generator | function-covered | case: `artifacts_path_for_work_item`, `compute_review_content_id_implementation_stage_at_commit`, `load_implementation_stage_classification`, `default_work_item`, `generate_artifacts_declarations` |
 | `TestBundleRelocation` | 5 | behaviour | function-covered | case: `relocate_flat_bundle_to_scoped_layout`, `render_manifest_md`, `verify_relocation_file_set_complete` |
-| `TestPrepareAiReviewShPlanStageStaging` | 8 | generator | not-ported | the bundle generator |
-| `TestPrepareAiReviewShEarlyAnchorCheck` | 11 | generator | not-ported | the bundle generator |
-| `TestChangesSinceReview` | 13 | generator | not-ported | the bundle generator (run through the helpers `_round_one`, `_run_generator`, `generate_implementation_bundle`, `generate_plan_bundle`) |
-| `TestChangesSinceReviewSections` | 12 | generator | not-ported | the bundle generator (run through the helpers `_impl_round_one`, `generate_implementation_bundle`, `generate_plan_bundle`); named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md` |
+| `TestPrepareAiReviewShPlanStageStaging` | 8 | generator | function-covered | case: `assert_bundle_not_rejected`, `compute_archived_bundle_id`, `compute_bundle_id`, `compute_review_content_id_plan_stage_for_work_item`, `current_worktree_root_and_head`, `plan_stage_staging_paths`, `read_manifest_identifiers`, `resolve_bundle_dir`, `resolve_plan_review_inputs_dir`, `seed_plan_review_inputs` |
+| `TestPrepareAiReviewShEarlyAnchorCheck` | 11 | generator | function-covered | case: `assert_bundle_not_rejected`, `compute_review_content_id_plan_stage_for_work_item`, `current_worktree_root_and_head`, `resolve_plan_stage_metadata`, `assert_plan_checkpoint_anchors`; runs `prepare-ai-review.sh` through helpers `publish_and_bind_plan_bundle` |
+| `TestChangesSinceReview` | 13 | generator | function-covered | case: `compute_archived_bundle_id`, `read_manifest_identifiers`, `record_bundle_generation`; runs `prepare-ai-review.sh` through helpers `_round_one`, `_run_generator`, `generate_implementation_bundle`, `generate_plan_bundle` |
+| `TestChangesSinceReviewSections` | 12 | generator | function-covered | case: `_collect_sections`, `artifacts_path_for_work_item`, `load_implementation_stage_classification`, `read_manifest_identifiers`, `read_stage_baseline`, `record_stage_baseline`, `resolve_plan_stage_metadata`; named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md`; runs `prepare-ai-review.sh` through helpers `_impl_round_one`, `generate_implementation_bundle`, `generate_plan_bundle` |
 | `TestUnclassifiedPathMessage` | 9 | behaviour | function-covered | case: `artifacts_path_for_work_item`, `classify_path`, `classify_path_implementation_stage`, `compute_review_content_id_implementation_stage`, `compute_review_content_id_implementation_stage_at_commit`, `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_at_commit`, `naming_work_item`, `unclassified_path_message` |
-| `TestPrepareAiReviewShCopyContainment` | 3 | generator | not-ported | the bundle generator |
+| `TestPrepareAiReviewShCopyContainment` | 3 | generator | needs-verdict | references no function of a ported module; runs `prepare-ai-review.sh` through helpers `generate` |
 
 ### `workflow_fingerprint_test.py`
 
 | class | tests | category | verdict | evidence |
 |---|---|---|---|---|
-| `TestFailClosedClassification` | 15 | generator | not-ported | the bundle generator |
+| `TestFailClosedClassification` | 15 | generator | function-covered | case: `_hash_object`, `assert_all_changed_paths_classified_worktree`, `classify_path`, `resolve_base` |
 | `TestExclusionListStructure` | 5 | behaviour | function-covered | case: `_validate_exclusion_prefixes`, `classify_path` |
 | `TestDeterministicBase` | 4 | behaviour | function-covered | case: `resolve_base` [tier: one function] |
 | `TestWorktreeCommitParity` | 4 | behaviour | function-covered | case: `_hash_object`, `compute_review_content_manifest_plan_stage_commit`, `compute_review_content_manifest_plan_stage_worktree` |
@@ -248,7 +249,7 @@ one):
 | `TestLedgerDocIsExcludedFromPlanStageIdentity` | 2 | behaviour | needs-verdict | references no function of a ported module |
 | `TestIdentityScalars` | 4 | behaviour | function-covered | case: `compute_review_content_id_plan_stage` [tier: one function] |
 | `TestWF8bSyntheticWorkItemIdCanonicalization` | 2 | behaviour | function-covered | case: `validate_work_item_id` [tier: one function] |
-| `TestNonStringIdentityValuesFailClosed` | 3 | generator | not-ported | the bundle generator |
+| `TestNonStringIdentityValuesFailClosed` | 3 | generator | function-covered | case: `validate_work_item_id`, `validate_work_item_type` |
 | `TestProtectedAndExclusionSetsInProjection` | 4 | behaviour | function-covered | case: `compute_review_content_manifest_plan_stage_commit`, `compute_review_content_manifest_plan_stage_worktree` |
 | `TestMutableDefaultArgumentSafety` | 1 | behaviour | needs-verdict | references no function of a ported module |
 | `TestModeDetectionIsStatBased` | 2 | behaviour | function-covered | case: `_owner_executable`, `compute_bundle_id` |
@@ -264,7 +265,7 @@ one):
 | `TestToolingAmbientExcludedPaths` | 8 | behaviour | function-covered | case: `classify_path`, `classify_path_implementation_stage`, `compute_review_content_id_implementation_stage`, `compute_review_content_id_implementation_stage_at_commit`, `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_at_commit` |
 | `TestApprovalRecordManifestUsesTheRealComputeFunctions` | 4 | behaviour | function-covered | case: `compute_review_content_id_implementation_stage`, `build_approval_record` |
 | `TestBundleLayoutResolver` | 4 | behaviour | function-covered | case: `resolve_bundle_dir`, `resolve_feedback_dir` |
-| `TestBundleLayoutResolverStageAwareness` | 10 | generator | not-ported | the bundle generator |
+| `TestBundleLayoutResolverStageAwareness` | 10 | generator | function-covered | case: `resolve_bundle_dir`, `resolve_feedback_dir` |
 | `TestRejectedBundleMarker` | 12 | behaviour | function-covered | case: `assert_bundle_not_rejected`, `clear_rejected_marker_if_present`, `resolve_bundle_dir`, `resolve_rejected_marker_path` |
 | `TestFunctionalReviewConsumedMarker` | 7 | behaviour | function-covered | case: `assert_functional_review_not_already_consumed`, `mark_functional_review_consumed`, `resolve_feedback_dir`, `resolve_functional_review_consumed_marker_path` |
 | `TestGenerationDiagnosticMetadata` | 17 | behaviour | function-covered | case: `assert_local_generation_matches`, `current_worktree_root_and_head`, `read_manifest_generation_metadata`, `write_manifest_with_verified_identifiers` |
@@ -276,7 +277,7 @@ one):
 | `TestReviewImplementationFeedbackBindingRoundTrip` | 1 | behaviour | function-covered | case: `assert_feedback_matches_bundle`, `parse_review_feedback_binding_fields` |
 | `TestPinnedReviewContentIdLabel` | 15 | behaviour | function-covered | case: `parse_feedback_review_content_id`, `parse_feedback_reviewer_model`, `parse_review_feedback_binding_fields`, `parse_review_feedback_header` |
 | `TestBinaryAndUnusualPathBundleEntries` | 4 | behaviour | function-covered | case: `compute_bundle_id` [tier: one function] |
-| `TestGeneratorSideStageDocumentBinding` | 33 | generator | not-ported | the bundle generator; named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md` |
+| `TestGeneratorSideStageDocumentBinding` | 33 | generator | function-covered | case: `assert_plan_stage_document_matches_pin`, `capture_plan_stage_pin`, `clear_rejected_marker_if_present`, `compute_bundle_id`, `compute_review_content_id_plan_stage_from_pin`, `current_worktree_root_and_head`, `derive_plan_stage_document`, `finalize_bundle_generation`, `refresh_files_copy_from_pin`, `withdraw_bundle`, `write_manifest_with_verified_identifiers`; named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md` |
 | `TestFeedbackLayout` | 16 | behaviour | function-covered | case: `assert_feedback_not_owned_by_other_work_item`, `assert_functional_review_not_already_consumed`, `assert_manual_feedback_names_work_item`, `ensure_feedback_dir`, `mark_functional_review_consumed`, `resolve_feedback_dir`, `resolve_feedback_layout`, `resolve_feedback_path_contract`, `resolve_functional_review_consumed_marker_path` |
 | `VerdictWellFormedTest` | 15 | behaviour | function-covered | case: `assert_verdict_well_formed`, `parse_optional_findings`, `parse_review_scope` |
 | `TestParseOptionalFindings` | 11 | behaviour | function-covered | case: `parse_optional_findings` [tier: one function] |
@@ -304,12 +305,12 @@ one):
 | `TestAllHumanEquivalence` | 2 | behaviour | function-covered | manual: not the protocol class of that name the port documents cite (their line numbers are workflow_protocol_test.py's); it calls wp.run and wp.state_identity and runs the adoption and floor through the module's PolicyRepo helpers; case: `run`, `state_identity` (computed: mirrored by a name shared with `workflow_protocol_test.py`) |
 | `TestEvaluateGateHuman` | 3 | behaviour | function-covered | case: `effective_policy`, `evaluate_gate`, `gate_mode` |
 | `TestReviewerModelParsing` | 3 | behaviour | function-covered | case: `parse_review_feedback_header`, `distinct_reviewer_models`, `reviewer_family` |
-| `TestAuditKeysAndTheIngestRefusal` | 9 | generator | not-ported | the bundle generator (run through the helpers `plan_at_manual`, `publish_and_bind_plan_bundle`) |
-| `TestEvaluateGateAutomatic` | 4 | generator | not-ported | the bundle generator (run through the helpers `at_approval`, `plan_at_manual`) |
-| `TestPolicySatisfiedRecord` | 8 | generator | not-ported | the bundle generator (run through the helpers `build_plan`, `implementation_at_manual`, `plan_at_manual`) |
-| `TestTrustBoundaryAndPlanCommit` | 4 | generator | not-ported | the bundle generator (run through the helpers `plan_at_manual`) |
-| `TestVerifyWarnsOnAnUnreferencedRun` | 1 | generator | not-ported | the bundle generator (run through the helpers `plan_at_manual`) |
-| `TestCommandTextAgreement` | 4 | generator | not-ported | the bundle generator (run through the helpers `plan_at_manual`) |
+| `TestAuditKeysAndTheIngestRefusal` | 9 | generator | function-covered | case: `evaluate_gate`, `adopt_gate_policy`, `validate_state`; runs `prepare-ai-review.sh` through helpers `plan_at_manual`, `publish_and_bind_plan_bundle` |
+| `TestEvaluateGateAutomatic` | 4 | generator | function-covered | case: `evaluate_gate`, `build_policy_approval_record`; runs `prepare-ai-review.sh` through helpers `at_approval`, `plan_at_manual` |
+| `TestPolicySatisfiedRecord` | 8 | generator | function-covered | case: `evaluate_gate`, `apply_plan_approval`, `apply_technical_approval`, `assert_policy_still_satisfied`, `build_approval_record`, `build_policy_approval_record`, `discover_technical_approval_commit`, `gate_satisfied_by_trailer`, `record_technical_review_block_pin`, `resolve_policy_approval_basis`, `validate_approval_record`, `validate_policy_satisfied_confirmation`, `validate_technical_approval_commit`, `verify_post_approval_manifest_match`; ported, no own case: `state_transaction`; runs `prepare-ai-review.sh` through helpers `build_plan`, `implementation_at_manual`, `plan_at_manual` [tier: ported, no own case] |
+| `TestTrustBoundaryAndPlanCommit` | 4 | generator | function-covered | case: `evaluate_gate`, `apply_plan_approval`, `build_policy_approval_record`, `gate_satisfied_by_trailer`; ported, no own case: `state_transaction`; runs `prepare-ai-review.sh` through helpers `plan_at_manual` [tier: ported, no own case] |
+| `TestVerifyWarnsOnAnUnreferencedRun` | 1 | generator | function-covered | case: `verify_check`; runs `prepare-ai-review.sh` through helpers `plan_at_manual` [tier: one function] |
+| `TestCommandTextAgreement` | 4 | generator | function-covered | case: `main`; runs `prepare-ai-review.sh` through helpers `plan_at_manual` [tier: one function] |
 | `TestForgeParser` | 11 | behaviour | function-covered | case: `gh_argv`, `parse_forge_raw`, `cause_key`; ported, no own case: `_checks` [tier: ported, no own case] |
 | `TestForgeReviewAuthors` | 14 | behaviour | function-covered | case: `owner_argv`, `parse_forge_raw`, `parse_owner_raw`, `evidential_causes`, `gate_evidence_errors`, `query_and_store_pr_fact` |
 | `TestResolveGh` | 4 | behaviour | function-covered | case: `resolve_gh` [tier: one function] |
@@ -349,23 +350,23 @@ one):
 | `TestTemplateDefaultCreatesTwoPointTwoItem` | 1 | behaviour | function-covered | case: `default_config`, `route_work_item`, `validate_config` |
 | `TestSelectNextCheckpointDeterminismAlongFullWalk` | 1 | behaviour | function-covered | case: `select_next_checkpoint` [tier: one function] |
 | `TestBootstrapCommandStaticConformance` | 7 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `ACTIVE_MILESTONE.md`, `ROADMAP.md`, `bootstrap-workflow-v2.md`; calls no ported function |
-| `TestDualModeBranchConformance` | 4 | generator | not-ported | the bundle generator |
+| `TestDualModeBranchConformance` | 4 | generator | needs-verdict | references no function of a ported module |
 | `TestReviewImplementationCommandStaticConformance` | 12 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `PLAN.md`, `REVIEW_FEEDBACK.md`, `review-implementation.md`; calls no ported function |
 | `TestReviewFunctionalCommandStaticConformance` | 7 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `ACTIVE_MILESTONE.md`, `FUNCTIONAL_REVIEW.md`, `review-functional.md`; calls no ported function |
 | `TestVersion21OnlyCommandsRefuseCleanlyForV1` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `record-manual-plan-review.md`, `review-plan.md`; calls no ported function |
 | `TestPlanApprovalGuardCarriesNoWorkItemLiteral` | 1 | behaviour | function-covered | case: `acquire_plan_approval_guard`, `release_plan_approval_guard`; ported, no own case: `read_plan_approval_guard` [tier: ported, no own case] |
 | `TestGenerationCommandsNameTheCompleteAuthorInputSet` | 21 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `IMPLEMENTATION_SUMMARY.md`, `PLAN.md`, `REVIEW_PROTOCOL.md` (+13 more); calls no ported function |
-| `TestRevertingTheAuthoringInstructionsFailsConformance` | 5 | generator | not-ported | the bundle generator |
-| `TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract` | 9 | generator | not-ported | the bundle generator |
+| `TestRevertingTheAuthoringInstructionsFailsConformance` | 5 | generator | needs-verdict | references no function of a ported module |
+| `TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract` | 9 | generator | needs-verdict | references no function of a ported module |
 | `TestMatrixHelpersDoNotOutrunTheirCommands` | 4 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `REVIEW_PROTOCOL.md`, `apply-plan-review.md`, `approve-review.md`; calls no ported function |
 | `TestFindingDispositionsCommandConformance` | 2 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `accept-milestone.md`, `satisfy-gate.md`; calls no ported function |
 | `TestGoldenCommandFileHashes` | 1 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files; calls no ported function |
 | `TestUserOnlyCommandLineWidth` | 1 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `accept-milestone.md`, `adopt-gate-policy.md`, `approve-review.md` (+6 more); calls no ported function |
 | `TestCheckpointAnchorsEarlyCommandConformance` | 8 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `apply-plan-review.md`, `milestone-plan.md`, `request-plan-amendment.md`; calls no ported function |
-| `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | not-ported | the bundle generator |
-| `TestDeclarationCoverageEarlyCommandConformance` | 8 | generator | not-ported | the bundle generator |
+| `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | needs-verdict | references no function of a ported module |
+| `TestDeclarationCoverageEarlyCommandConformance` | 8 | generator | needs-verdict | references no function of a ported module |
 | `TestRetiredDefaultCommandConformance` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `apply-functional-review.md`, `apply-pr-review.md`, `milestone-plan.md`; calls no ported function |
-| `TestFunctionalFixCommitOrderConformance` | 4 | generator | not-ported | the bundle generator |
+| `TestFunctionalFixCommitOrderConformance` | 4 | generator | needs-verdict | references no function of a ported module |
 | `TestReviewStageWriteCommitRuleConformance` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Conformance`): reads the command files, `apply-implementation-review.md`, `apply-plan-review.md`, `record-manual-implementation-review.md` (+3 more); calls no ported function |
 | `TestReconciliationOutcomeReportingConformance` | 1 | doc-text | exempt-candidate | command or document text (the name contains `Conformance`): reads the command files, `approve-review.md`; calls no ported function |
 | `TestPlanApprovalCommitTrailerFinalParagraphConformance` | 12 | doc-text | exempt-candidate | command or document text (the name contains `Conformance`): reads the command files, `accept-milestone.md`, `apply-functional-review.md`, `apply-implementation-review.md` (+5 more); calls no ported function |
@@ -374,10 +375,10 @@ one):
 | `TestTrailerParagraphWordingConformance` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Wording`): reads `accept-milestone.md`, `adopt-gate-policy.md`, `apply-functional-review.md`, `apply-implementation-review.md` (+10 more); calls no ported function |
 | `TestAcceptMilestoneCompletionCommitTrailerShape` | 2 | behaviour | function-covered | case: `_commit_trailers` [tier: one function] |
 | `TestBaselinePortabilityCommandsCommitTrailerShape` | 11 | doc-text | function-covered | case: `_bundle_generation_record_role`, `_commit_trailers` |
-| `TestAssertLocalGenerationMatchesCallSiteConformance` | 2 | generator | not-ported | the bundle generator |
+| `TestAssertLocalGenerationMatchesCallSiteConformance` | 2 | generator | needs-verdict | references no function of a ported module |
 | `TestGenerationDiagnosticMetadataCallerWordingConformance` | 4 | doc-text | exempt-candidate | command or document text (the name contains `Wording`): reads `REVIEW_PROTOCOL.md`; calls no ported function |
 | `TestDemoTestNoLiveAnchorStaticConformance` | 3 | doc-text | exempt-candidate | manual: the Python test sources: a static lint that no call site in the two *_demo_test.py files passes a live HEAD to five functions (inspect.signature); it runs none of them (computed: function-covered, case: `compute_review_content_id_implementation_stage_at_commit`, `compute_review_content_id_plan_stage_at_commit`, `compute_review_content_id_plan_stage_at_commit_for_work_item`, `implementing_entry_reachable`; ported, no own case: `approval_is_current`) |
-| `TestGoldenV1BehaviorAgainstPreV21BaseCommit` | 7 | generator | not-ported | the bundle generator |
+| `TestGoldenV1BehaviorAgainstPreV21BaseCommit` | 7 | generator | needs-verdict | references no function of a ported module |
 | `TestReviewPlanRefusalGoldenHash` | 1 | behaviour | needs-verdict | references no function of a ported module |
 | `TestReviewPlanStep8OwnershipGuardIsPresent` | 1 | behaviour | needs-verdict | references no function of a ported module |
 | `TestApplyImplementationReviewStep0SkipIsPhaseConditional` | 1 | behaviour | needs-verdict | references no function of a ported module |
@@ -385,7 +386,7 @@ one):
 | `TestReviewPlanWriteSetConsistencyLint` | 3 | behaviour | needs-verdict | references no function of a ported module |
 | `TestRequirementsMappingTableConformance` | 3 | doc-text | exempt-candidate | manual: document text: every WFR row of WORKFLOW_V2_PLAN.md's requirements table equals its description in docs/ai-workflow/requirements/workflow-v2-1-core-mapping.json under the test's own normalization; runs no Workflow function (computed: exempt-candidate, command or document text (the name contains `Conformance`): reads `WORKFLOW_V2_PLAN.md`; calls no ported function) |
 | `TestTwoStagePlanReviewIntegration` | 3 | behaviour | function-covered | case: `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_for_work_item`, `bind_plan_review_bundle`, `default_work_item`, `plan_approval_gate_reachable`, `publish_plan_revision`, `record_local_plan_review`, `record_manual_plan_review`, `transition_to_awaiting_local_plan_review` |
-| `TestPlanStageApprovalCommitMembership` | 12 | generator | not-ported | the bundle generator |
+| `TestPlanStageApprovalCommitMembership` | 12 | generator | function-covered | case: `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_at_commit_for_work_item`, `resolve_plan_stage_approval_commit_paths`, `assert_committed_path_set_matches`, `build_approval_record`, `rollback_plan_approval_write`, `stage_plan_approval_commit_paths`, `verify_committed_blob_sha256`, `verify_post_approval_manifest_match`, `verify_staged_blob_sha256`; ported, no own case: `approval_is_current` [tier: ported, no own case] |
 | `TestPlanApprovalFailureAtomicityTransaction` | 20 | behaviour | function-covered | case: `compute_review_content_id_plan_stage`, `resolve_plan_stage_approval_commit_paths`, `_serialize_state`, `apply_plan_approval`, `build_approval_record`, `classify_plan_approval_outcome`, `close_plan_approval_journal`, `open_plan_approval_journal`, `plan_approval_guarded_mutation`, `plan_approval_journal_path`, `read_plan_approval_journal`, `rollback_plan_approval_transaction`, `stage_plan_approval_commit_paths`; ported, no own case: `assert_plan_approval_journal_owner`, `read_plan_approval_owner_progress` [tier: ported, no own case] |
 | `TestPlanApprovalMutationGuardAndTakeover` | 41 | behaviour | function-covered | case: `_close_plan_approval_owner_progress`, `acquire_plan_approval_guard`, `plan_approval_guard_path`, `plan_approval_guard_release_authorization_literal`, `plan_approval_guarded_mutation`, `plan_approval_journal_path`, `plan_approval_takeover_authorization_literal`, `plan_approval_takeover_evidence`, `read_plan_approval_journal`, `release_plan_approval_guard`, `take_over_plan_approval_transaction`; ported, no own case: `_advance_plan_approval_owner_progress`, `_replace_plan_approval_journal`, `assert_plan_approval_journal_owner`, `plan_approval_owner_progress_path`, `plan_approval_owner_token_ok`, `plan_approval_step_class`, `read_plan_approval_guard`, `read_plan_approval_owner_progress` [tier: ported, no own case] |
 | `TestLiveGuardVisibilityJournal` | 5 | behaviour | function-covered | case: `acquire_plan_approval_guard`, `release_plan_approval_guard`; ported, no own case: `_publish_plan_approval_guard`, `held_primitives`, `read_plan_approval_guard` [tier: ported, no own case] |
@@ -403,8 +404,8 @@ one):
 | `TestBacklogCommandConformance` | 13 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `ACTIVE_MILESTONE.md`, `MILESTONE_WORKFLOW.md`, `ROADMAP.md` (+4 more); calls no ported function |
 | `TestCommandFilesContractDocument` | 7 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `COMMAND_FILES.md`, `MILESTONE_WORKFLOW.md`, `REVIEW_PROTOCOL.md` (+1 more); calls no ported function |
 | `TestHarnessNeutralCommandBodies` | 6 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `COMMAND_FILES.md`, `accept-milestone.md`, `adopt-gate-policy.md` (+7 more); calls no ported function |
-| `TestArchiveFinishedItemCommand` | 7 | retention | not-ported | workflow_retention |
-| `TestPruneArchivesCommand` | 6 | retention | not-ported | workflow_retention |
+| `TestArchiveFinishedItemCommand` | 7 | retention | function-covered | ported, no own case: `_parse` [tier: ported, no own case, one function] |
+| `TestPruneArchivesCommand` | 6 | retention | function-covered | ported, no own case: `_parse` [tier: ported, no own case, one function] |
 | `TestReviewProtocolBaselineClauses` | 4 | behaviour | needs-verdict | references no function of a ported module |
 | `TestBundleRevisionSectionsContract` | 2 | behaviour | needs-verdict | references no function of a ported module |
 | `TestBundleRevisionSectionsDocumentedForm` | 2 | doc-text | function-covered | case: `assert_stage_completeness`, `compute_bundle_id` |
@@ -426,50 +427,50 @@ one):
 | `TestActionsAndEdges` | 7 | behaviour | function-covered | case: `edge_is_legal`, `phase_legal_for_version`, `render_action`, `bundle_generation_target_phase` |
 | `TestNoItemRows` | 9 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md` |
 | `TestFixedRows` | 14 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` |
-| `TestTwoStagePlanRows` | 12 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md` |
-| `TestRevisingPlanRows` | 12 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5b2.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs`, `rust/parity/tools/protocol_p9d/histories.py` |
-| `TestV1PlanRound` | 7 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs` |
+| `TestTwoStagePlanRows` | 12 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`; runs `prepare-ai-review.sh` through helpers `plan_item_at`, `regenerate_wrapper_only` |
+| `TestRevisingPlanRows` | 12 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5b2.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs`, `rust/parity/tools/protocol_p9d/histories.py`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `plan_item_at` |
+| `TestV1PlanRound` | 7 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs`; runs `prepare-ai-review.sh` through helpers `apply_writer_sequence`, `generate_plan_bundle`, `v1_plan` |
 | `TestImplementingRows` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/parity/tools/protocol_p5e/fixture.py`, `rust/parity/tools/protocol_p5e/gen_cases.py` |
-| `TestImplementationReviewRows2_2` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/parity/tools/protocol_p5e/gen_cases.py` |
-| `TestImplementationReviewRowsV1` | 6 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs`, `rust/parity/tools/protocol_p9d/histories.py` |
-| `TestApplyingRows` | 7 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs`, `rust/parity/tools/external_review_p5d/trim.py` (+1 more) |
+| `TestImplementationReviewRows2_2` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/parity/tools/protocol_p5e/gen_cases.py`; runs `prepare-ai-review.sh` through helpers `applying_2_2`, `generate_implementation_bundle`, `implementation_at_external_2_2`, `implementation_at_manual` and more |
+| `TestImplementationReviewRowsV1` | 6 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs`, `rust/parity/tools/protocol_p9d/histories.py`; runs `prepare-ai-review.sh` through helpers `external`, `generate_implementation_bundle`, `implementation_item_at`, `pin_then_post_fix` |
+| `TestApplyingRows` | 7 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs`, `rust/parity/tools/external_review_p5d/trim.py` (+1 more); runs `prepare-ai-review.sh` through helpers `applying_2_2`, `generate_implementation_bundle`, `implementation_item_at`, `plan_item_at` |
 | `TestFunctionalRows` | 8 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5f.md` |
-| `TestRaisingConditions` | 5 | generator | mirrored | manual: partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (docs/protocol/p5a.md and p5f.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (docs/protocol/p5e.md, its Waiting list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`) |
-| `TestDeclaredCalls` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` (+1 more) |
-| `TestCommandAgreement` | 4 | generator | not-ported | the bundle generator (run through the helpers `_automatic_scenarios`); named only negatively in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` |
+| `TestRaisingConditions` | 5 | generator | mirrored | manual: partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (docs/protocol/p5a.md and p5f.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (docs/protocol/p5e.md, its Waiting list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`; runs `prepare-ai-review.sh` through helpers `assert_acceptance`, `generate_plan_bundle`, `plan_item_at`) |
+| `TestDeclaredCalls` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` (+1 more); runs `prepare-ai-review.sh` through helpers `_scenarios`, `plan_item_at` |
+| `TestCommandAgreement` | 4 | generator | needs-verdict | references no function of a ported module; named only negatively in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`; runs `prepare-ai-review.sh` through helpers `_automatic_scenarios` |
 | `TestRemedyCommands` | 4 | doc-text | function-covered | case: `resolve_own_registry_completion_status`, `transition_checkpoint_in_progress`; named only negatively in `rust/crates/workflow-core/docs/protocol/p5f.md` |
-| `TestWriterSequencesEndOnLegalEdges` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/crates/workflow-core/docs/protocol/p9a.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
+| `TestWriterSequencesEndOnLegalEdges` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/crates/workflow-core/docs/protocol/p9a.md`, `rust/parity/tools/protocol_p9a/gen_cases.py`; runs `prepare-ai-review.sh` through helpers `implementation_item_at`, `plan_item_at`, `publish_and_bind_plan_bundle` |
 | `TestStaleDecision` | 1 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md` |
-| `TestReconcile` | 16 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
-| `TestNeverWrites` | 1 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` (+5 more) |
-| `TestIngestToApplyRouting` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5b2.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs` (+2 more) |
-| `TestPlanGateRace` | 1 | generator | not-ported | the bundle generator (run through the helpers `plan_item_at`); named only negatively in `rust/crates/workflow-core/docs/protocol/p5c.md` |
-| `TestRecordExternalResultTwoStage` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md` |
-| `TestRecordExternalResultFeedbackOnly` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md`, `rust/parity/tools/protocol_p7/gen_cases.py` |
+| `TestReconcile` | 16 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/parity/tools/protocol_p9a/gen_cases.py`; runs `prepare-ai-review.sh` through helpers `generate_plan_bundle`, `plan_item_at`, `publish_and_bind_plan_bundle` |
+| `TestNeverWrites` | 1 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` (+5 more); runs `prepare-ai-review.sh` through helpers `plan_item_at` |
+| `TestIngestToApplyRouting` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5b2.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs` (+2 more); runs `prepare-ai-review.sh` through helpers `implementation_at_external_2_2`, `implementation_at_manual`, `implementation_item_at`, `plan_item_at` |
+| `TestPlanGateRace` | 1 | generator | function-covered | case: `plan_review_publication_status`; named only negatively in `rust/crates/workflow-core/docs/protocol/p5c.md`; runs `prepare-ai-review.sh` through helpers `plan_item_at` [tier: one function] |
+| `TestRecordExternalResultTwoStage` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md`; runs `prepare-ai-review.sh` through helpers `_run_generator`, `regenerate_wrapper_only` |
+| `TestRecordExternalResultFeedbackOnly` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md`, `rust/parity/tools/protocol_p7/gen_cases.py`; runs `prepare-ai-review.sh` through helpers `_feedback_only_item` |
 | `TestRecordExternalResultApplicability` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md` |
 | `TestSpecificationWording` | 2 | doc-text | exempt-candidate | manual: document text: ORCHESTRATION_PROTOCOL.md (read through the module constant SPEC_PATH) carries the owner-configuration wording of courier condition 5 and a reachable next-action example; runs no Workflow function (computed: needs-verdict, references no function of a ported module; a doc-text name, but no subject found in its body) |
 | `TestSpecificationTablesEqualTheCode` | 8 | doc-text | function-covered | case: `select_manual_verdict_row` [tier: one function] |
 | `TestOperatorDocuments` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Document`): reads the command files, `MILESTONE_WORKFLOW.md`, `ORCHESTRATION_PROTOCOL.md`, `WORKFLOW_V2_1_OPERATOR_REFERENCE.md`; calls no ported function |
 | `TestLifecycleEndToEnd2_2` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
-| `TestLifecycleEndToEndV1` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
-| `TestAllHumanEquivalence` | 8 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side (docs/protocol/p9b.md, P9b's matrix and describe families); its comparison with the 2.7.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p5f.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py` (the name is shared with `workflow_gate_policy_test.py`)) |
-| `TestPlanAndTechnicalGateRows` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/parity/tools/external_review_p5d/gen_cases.py` |
+| `TestLifecycleEndToEndV1` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py`; runs `prepare-ai-review.sh` through helpers `generate_implementation_bundle`, `generate_plan_bundle` |
+| `TestAllHumanEquivalence` | 8 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side (docs/protocol/p9b.md, P9b's matrix and describe families); its comparison with the 2.7.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p5f.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py` (the name is shared with `workflow_gate_policy_test.py`); runs `prepare-ai-review.sh` through helpers `_scenarios`, `equivalence_scenarios`, `implementation_at_manual`, `plan_item_at`) |
+| `TestPlanAndTechnicalGateRows` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/parity/tools/external_review_p5d/gen_cases.py`; runs `prepare-ai-review.sh` through helpers `at_approval`, `generate_plan_bundle`, `implementation_item_at`, `publish_and_bind_plan_bundle` |
 | `TestAcceptanceRows` | 13 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5f.md` |
-| `TestTriggerAndRemedyRuns` | 6 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/parity/tools/protocol_p5c/gen_cases.py`, `rust/parity/tools/protocol_p9d/fuzz.py` (+2 more) |
-| `TestNewActionEdgesAndReconcile` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/crates/workflow-core/docs/protocol/p9a.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
-| `TestUnawareConsumer` | 1 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p8.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/crates/workflow-core/docs/protocol/refactor_b1.md` (+2 more) |
+| `TestTriggerAndRemedyRuns` | 6 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/parity/tools/protocol_p5c/gen_cases.py`, `rust/parity/tools/protocol_p9d/fuzz.py` (+2 more); runs `prepare-ai-review.sh` through helpers `at_approval`, `publish_and_bind_plan_bundle` |
+| `TestNewActionEdgesAndReconcile` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/crates/workflow-core/docs/protocol/p9a.md`, `rust/parity/tools/protocol_p9a/gen_cases.py`; runs `prepare-ai-review.sh` through helpers `at_approval` |
+| `TestUnawareConsumer` | 1 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p8.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/crates/workflow-core/docs/protocol/refactor_b1.md` (+2 more); runs `prepare-ai-review.sh` through helpers `at_approval` |
 | `TestUnaware1_1Consumer` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`, `rust/crates/workflow-core/docs/protocol/p8.md`, `rust/crates/workflow-core/tests/protocol_next.rs` |
 | `TestEvidenceResultKinds` | 7 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md`, `rust/parity/tools/protocol_p7/build_fixtures.py` |
-| `TestProtocolSchemaAndDescribe` | 6 | generator | not-ported | the bundle generator (run through the helpers `at_approval`) |
-| `TestEquivalenceAgainstV280` | 6 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side; its comparison with the 2.8.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`) |
-| `TestUpdateSimulation27To28` | 5 | generator | mirrored | manual: slice P9b's update family mirrors both configurations after the update; the 2.7.0 module's own reads are Python against older Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`) |
-| `TestUpdateSimulationLegacyDeclaration` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py` |
-| `TestUpdateSimulationInFlightDefault` | 4 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py` |
+| `TestProtocolSchemaAndDescribe` | 6 | generator | function-covered | case: `code_for_workflow_exception`, `is_workflow_exception`; runs `prepare-ai-review.sh` through helpers `at_approval` |
+| `TestEquivalenceAgainstV280` | 6 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side; its comparison with the 2.8.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `equivalence_scenarios`) |
+| `TestUpdateSimulation27To28` | 5 | generator | mirrored | manual: slice P9b's update family mirrors both configurations after the update; the 2.7.0 module's own reads are Python against older Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `equivalence_scenarios`, `scenarios`) |
+| `TestUpdateSimulationLegacyDeclaration` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `generate_implementation_bundle`, `implementation_at_external_2_2`, `plan_item_at`, `publish_and_bind_plan_bundle` |
+| `TestUpdateSimulationInFlightDefault` | 4 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `build`, `generate_implementation_bundle`, `implementation_at_external_2_2`, `plan_item_at` and more |
 | `TestAutomaticLifecycle` | 2 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/parity/tools/protocol_p9c/selfcheck.py`, `rust/parity/tools/protocol_p9d/histories.py` (+1 more) |
 | `TestMixedLifecycle` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/parity/tools/protocol_p9d/histories.py` |
 | `TestAllHumanLifecycle` | 1 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
-| `TestReviewRoundField` | 10 | generator | not-ported | the bundle generator (run through the helpers `_drive_legacy_item`, `generate_plan_bundle`, `plan_item_at`, `publish_and_bind_plan_bundle`) |
-| `TestPerRoleRoundFields` | 10 | generator | not-ported | the bundle generator (run through the helpers `_feedback_only_item`, `implementation_item_at`, `plan_item_at`, `publish_and_bind_plan_bundle`) |
+| `TestReviewRoundField` | 10 | generator | function-covered | case: `compute_review_content_id_plan_stage_at_commit_for_work_item`, `compute_review_content_id_plan_stage_for_work_item`, `_review_round`, `apply_plan_approval`, `bind_plan_review_bundle`, `build_approval_record`, `publish_plan_revision`, `record_local_plan_review`, `record_manual_plan_review`, `request_plan_amendment_transaction`, `verify_plan_review_bundle`, `withdraw_plan_review`; ported, no own case: `state_transaction`; runs `prepare-ai-review.sh` through helpers `_drive_legacy_item`, `generate_plan_bundle`, `plan_item_at`, `publish_and_bind_plan_bundle` [tier: ported, no own case] |
+| `TestPerRoleRoundFields` | 10 | generator | function-covered | case: `_review_round`, `record_local_implementation_review`, `record_local_plan_review`, `record_manual_implementation_review`, `record_manual_plan_review`; runs `prepare-ai-review.sh` through helpers `_feedback_only_item`, `implementation_item_at`, `plan_item_at`, `publish_and_bind_plan_bundle` |
 
 ### `workflow_state_completion_obligations_test.py`
 
@@ -479,7 +480,7 @@ one):
 | `TestNeverPersistedPhaseVocabulary` | 3 | behaviour | needs-verdict | references no function of a ported module |
 | `TestDiscoverStateWriters` | 7 | behaviour | function-covered | case: `discover_state_writers` [tier: one function] |
 | `TestDiscoverReviewSubjectDeclarations` | 7 | behaviour | function-covered | case: `discover_review_subject_declarations` [tier: one function] |
-| `TestVerifyWfoStateSerialization` | 11 | generator | not-ported | the bundle generator |
+| `TestVerifyWfoStateSerialization` | 11 | generator | function-covered | case: `verify_wfo_state_serialization`; ported, no own case: `state_lock` [tier: ported, no own case] |
 | `TestStaticImportClosure` | 9 | behaviour | function-covered | ported, no own case: `_static_import_closure` [tier: ported, no own case, one function] |
 | `TestIsolatedExecution` | 3 | behaviour | function-covered | case: `_blob_mode_and_sha_at_commit`; ported, no own case: `_execute_verifier_isolated` [tier: ported, no own case] |
 | `TestResolveCompletionObligationsPipeline` | 20 | behaviour | function-covered | case: `completion_obligations_satisfied`, `resolve_completion_obligations` |
@@ -498,14 +499,14 @@ one):
 | `BacklogAcceptAtomicity` | 2 | backlog | function-covered | ported, no own case: `cmd_accept` [tier: ported, no own case, one function] |
 | `BacklogDeclarationConflict` | 3 | backlog | needs-verdict | references no function of a ported module |
 | `BacklogDocument` | 11 | backlog | function-covered | case: `parse_and_validate` [tier: one function] |
-| `RetentionReport` | 19 | retention | not-ported | workflow_retention |
-| `RetentionReportUnreadable` | 7 | retention | not-ported | workflow_retention |
-| `RetentionArchive` | 35 | retention | not-ported | workflow_retention |
-| `RetentionRemove` | 25 | retention | not-ported | workflow_retention |
-| `RetentionPrune` | 12 | retention | not-ported | workflow_retention |
-| `RetentionErrorPathsTwo` | 23 | retention | not-ported | workflow_retention |
-| `RetentionTestPins` | 6 | retention | not-ported | workflow_retention |
-| `RetentionCrossDeviceWording` | 2 | retention | not-ported | workflow_retention |
+| `RetentionReport` | 19 | retention | needs-verdict | no parity case: `_readlink_at` |
+| `RetentionReportUnreadable` | 7 | retention | function-covered | case: `main`; ported, no own case: `render_text` [tier: ported, no own case] |
+| `RetentionArchive` | 35 | retention | needs-verdict | no parity case: `_scan` |
+| `RetentionRemove` | 25 | retention | function-covered | case: `main`; ported, no own case: `_differences`, `archive_item`, `build_report`, `remove_item`, `render_text` [tier: ported, no own case] |
+| `RetentionPrune` | 12 | retention | function-covered | ported, no own case: `_check_id`, `_has_leftover`, `_ttl_of` [tier: ported, no own case] |
+| `RetentionErrorPathsTwo` | 23 | retention | function-covered | case: `main` [tier: one function] |
+| `RetentionTestPins` | 6 | retention | function-covered | ported, no own case: `_archive_table`, `build_report` [tier: ported, no own case] |
+| `RetentionCrossDeviceWording` | 2 | retention | needs-verdict | references no function of a ported module |
 
 ### `workflow_state_demo_test.py`
 
@@ -683,9 +684,9 @@ one):
 | `TestEnsurePlanReviewBindingMarker` | 3 | behaviour | function-covered | case: `ensure_plan_review_binding_marker` [tier: one function] |
 | `TestAssertApplyPlanReviewFeedback` | 4 | behaviour | function-covered | case: `assert_apply_plan_review_feedback` [tier: one function] |
 | `TestPlanApprovalClosureUnits` | 11 | behaviour | function-covered | case: `read_plan_stage_manifest_base_commit`, `read_plan_stage_manifest_protected_paths`, `assert_plan_approval_index_clean`, `classify_post_commit_verification_failure`, `open_plan_approval_journal`, `plan_approval_journal_path`, `read_plan_approval_journal`, `stage_plan_approval_commit_paths`, `verify_post_approval_manifest_match` |
-| `TestPlanApprovalGateStatus` | 3 | generator | not-ported | the bundle generator (run through the helpers `_cp4_plan_approval_item`, `generate_plan_bundle`) |
-| `TestTechnicalApprovalGateStatus` | 4 | generator | not-ported | the bundle generator (run through the helpers `_cp4_external_item`, `_run_generator`) |
-| `TestVerifyImplementationReviewBundle` | 3 | generator | not-ported | the bundle generator (run through the helpers `generate_implementation_bundle`, `publish_and_bind_plan_bundle`) |
+| `TestPlanApprovalGateStatus` | 3 | generator | function-covered | case: `compute_bundle_id`, `plan_approval_gate_reachable`, `plan_approval_gate_status`; runs `prepare-ai-review.sh` through helpers `_cp4_plan_approval_item`, `generate_plan_bundle` |
+| `TestTechnicalApprovalGateStatus` | 4 | generator | function-covered | case: `compute_bundle_id`, `apply_implementation_provenance_recovery`, `is_technical_review_block_pinned`, `record_technical_review_block_pin`, `technical_approval_gate_reachable`, `technical_approval_gate_status`, `verify_implementation_provenance_recovery`; ported, no own case: `state_transaction`; runs `prepare-ai-review.sh` through helpers `_cp4_external_item`, `_run_generator` [tier: ported, no own case] |
+| `TestVerifyImplementationReviewBundle` | 3 | generator | function-covered | case: `compute_bundle_id`, `verify_implementation_review_bundle`; runs `prepare-ai-review.sh` through helpers `generate_implementation_bundle`, `publish_and_bind_plan_bundle` |
 | `TestManualVerdictIngestRecordsAs260` | 5 | behaviour | function-covered | case: `read_review_feedback` [tier: one function] |
 | `TestManualVerdictIngestRecordsOptionalFindings` | 2 | behaviour | needs-verdict | references no function of a ported module |
 | `TestManualVerdictIngestRefusals` | 7 | behaviour | function-covered | case: `_two_stage_manual_verdict_guards` [tier: one function] |
@@ -693,7 +694,7 @@ one):
 | `TestManualVerdictIngestCrashWindow` | 1 | behaviour | function-covered | case: `read_review_feedback` [tier: one function] |
 | `TestStateTransactionOnFailure` | 5 | behaviour | function-covered | case: `record_technical_review_block_pin`; ported, no own case: `held_primitives`, `state_transaction` [tier: ported, no own case] |
 | `TestStateTransactionBeforePublish` | 3 | behaviour | function-covered | case: `record_technical_review_block_pin`; ported, no own case: `_assert_technical_review_block_pins_monotonic`, `_publish_state_file`, `state_transaction` [tier: ported, no own case] |
-| `TestConcurrentManualVerdictIngests` | 2 | generator | not-ported | the bundle generator (run through the helpers `_cp5_feedback_only_item`) |
+| `TestConcurrentManualVerdictIngests` | 2 | generator | function-covered | case: `parse_review_feedback_header`, `ingest_manual_review_verdict`, `read_review_feedback`; runs `prepare-ai-review.sh` through helpers `_cp5_feedback_only_item` |
 | `TestUserOnlyConfirmation` | 7 | behaviour | function-covered | case: `validate_user_confirmation`, `validate_user_only_confirmation` |
 | `TestRetireLegacyWorkItem` | 9 | behaviour | function-covered | case: `retire_legacy_work_item`, `validate_state` |
 | `TestRetireLegacyWorkItemLifecycleWitnesses` | 1 | behaviour | function-covered | case: `retire_legacy_work_item`; ported, no own case: `state_transaction` [tier: ported, no own case] |
@@ -704,12 +705,12 @@ one):
 | `TestResumeImplementationCommandFile` | 2 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads `resume-implementation.md`; calls no ported function |
 | `TestCommitPendingApplyingReviewFeedbackEntry` | 19 | behaviour | needs-verdict | no parity case: `_run` |
 | `TestNewWorkItemsAreRefusedUnderARetiredDefault` | 12 | behaviour | function-covered | case: `assert_default_admits_new_work_item`, `default_config`, `route_work_item`, `validate_config`, `validate_governing_version` |
-| `TestStageBaselineRecording` | 13 | generator | not-ported | the bundle generator (run through the helpers `_cp5_feedback_only_item`, `_cp5_impl_at_manual`, `_cp5_plan_at_manual`, `generate_plan_bundle`); named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md` |
+| `TestStageBaselineRecording` | 13 | generator | function-covered | case: `artifacts_path_for_work_item`, `compute_bundle_id`, `compute_review_content_id_plan_stage_for_work_item`, `read_stage_baseline`, `record_stage_baseline`, `remove_stage_baseline`, `ingest_manual_review_verdict`, `read_review_feedback`; ported, no own case: `held_primitives`; named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md`; runs `prepare-ai-review.sh` through helpers `_cp5_feedback_only_item`, `_cp5_impl_at_manual`, `_cp5_plan_at_manual`, `generate_plan_bundle` [tier: ported, no own case] |
 | `TestOptionalFindingsLedger` | 8 | behaviour | function-covered | case: `parse_optional_findings`, `optional_findings_errors`, `record_local_implementation_review`, `record_local_plan_review`, `record_manual_implementation_review`, `record_manual_plan_review`, `validate_state`; ported, no own case: `merge_optional_findings` [tier: ported, no own case] |
-| `TestReviewRoundCounts` | 14 | generator | not-ported | the bundle generator (run through the helpers `generate_implementation_bundle`) |
+| `TestReviewRoundCounts` | 14 | generator | function-covered | case: `artifacts_path_for_work_item`, `compute_review_content_id_plan_stage_for_work_item`, `approval_review_content_id`, `create_remediation_child_work_item`, `default_config`, `default_work_item`, `import_legacy_work_item`, `initial_review_round_counts`, `record_local_plan_review`, `record_manual_implementation_review`, `record_manual_plan_review`, `review_round_counts_errors`, `validate_review_round_counts`, `validate_state`; runs `prepare-ai-review.sh` through helpers `generate_implementation_bundle` |
 | `TestReviewRoundCountsDowngrade` | 3 | behaviour | function-covered | case: `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval` |
 | `GeneratedDeclarationsBacklogClassificationTest` | 10 | backlog | function-covered | case: `classify_path`, `classify_path_implementation_stage`, `generate_artifacts_declarations`; ported, no own case: `protected_conflicts` [tier: ported, no own case] |
-| `TestUnclassifiedPathMessageCallers` | 5 | generator | not-ported | the bundle generator (run through the helpers `gate_case`) |
+| `TestUnclassifiedPathMessageCallers` | 5 | generator | function-covered | case: `unclassified_path_message`, `assert_plan_review_entry_phase`, `verify_implementation_provenance_recovery`; runs `prepare-ai-review.sh` through helpers `gate_case` |
 
 ### `workflow_test_harness_test.py`
 
@@ -720,5 +721,5 @@ one):
 | `TestScratchRepoPlanDocs` | 4 | doc-text | exempt-candidate | the Python test harness: tests `scripts/workflow_test_harness.py`'s own fixtures, which the port does not replace |
 | `TestBaseWorkItemAndState` | 4 | behaviour | exempt-candidate | the Python test harness: tests `scripts/workflow_test_harness.py`'s own fixtures, which the port does not replace |
 | `TestBaseRegistryAndMapping` | 5 | behaviour | exempt-candidate | the Python test harness: tests `scripts/workflow_test_harness.py`'s own fixtures, which the port does not replace |
-| `TestBundleFixtures` | 5 | generator | exempt-candidate | the Python test harness: tests `scripts/workflow_test_harness.py`'s own fixtures, which the port does not replace |
+| `TestBundleFixtures` | 5 | generator | exempt-candidate | the Python test harness: tests `scripts/workflow_test_harness.py`'s own fixtures, which the port does not replace; runs `prepare-ai-review.sh` through helpers `generate_implementation_bundle`, `publish_and_bind_plan_bundle` |
 | `TestSeedExistingWorkItems` | 3 | behaviour | exempt-candidate | the Python test harness: tests `scripts/workflow_test_harness.py`'s own fixtures, which the port does not replace |

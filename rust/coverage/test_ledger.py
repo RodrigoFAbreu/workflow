@@ -219,6 +219,29 @@ class TestComputedVerdicts(unittest.TestCase):
         self.assertEqual(self._decide(row)[0], "function-covered")
         self.assertEqual(row["tiers"], ["ported, no own case", "one function"])
 
+    def test_retention_port_only_tier(self):
+        row = _row("RetentionExample", [("workflow_retention", "port_only_fn")], "retention")
+        verdict, evidence = self._decide(row)
+        self.assertEqual(verdict, "function-covered")
+        self.assertIn("ported, no own case", row["tiers"])
+        self.assertIn("ported, no own case", evidence)
+
+    def test_retention_checks_all_referenced_functions(self):
+        row = _row("RetentionExample", [("workflow_retention", "ported_fn"),
+                                        ("workflow_retention", "missing")], "retention")
+        verdict, evidence = self._decide(row)
+        self.assertEqual(verdict, "needs-verdict")
+        self.assertIn("no parity case: `missing`", evidence)
+        self.assertEqual(self._decide(_row("RetentionExample", [], "retention"))[0], "needs-verdict")
+        self.assertEqual(self._decide(_row("RetentionExample", [("workflow_retention", "ported_fn")],
+                                           "retention"))[0], "function-covered")
+
+    def test_explicit_unported_table_still_applies(self):
+        from unittest.mock import patch
+        with patch.dict(ledger.UNPORTED_COMPONENTS, {"retention": "an unported component"}):
+            self.assertEqual(self._decide(_row("RetentionExample", [], "retention")),
+                             ("not-ported", "an unported component"))
+
     def test_a_manual_function_covered_verdict_runs_the_function_check(self):
         manual = {"workflow_x_test.py::TestFoo": dict(verdict="function-covered", reason="r")}
         ok = _row("TestFoo", [("workflow_state", "ported_fn")])
@@ -292,6 +315,20 @@ class TestLocal(unittest.TestCase):
         classes = {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}
         self.assertEqual(ledger._helper_calls(classes["TestUses"]) & gen, {"reach"})
         self.assertEqual(ledger._helper_calls(classes["TestLocal"]) & gen, set())
+
+    def test_helper_command_is_evidence_but_not_function_coverage(self):
+        tree = ast.parse(self.SOURCE)
+        cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "TestUses")
+        row = _row("TestUses", category="generator")
+        row["generator_via"] = sorted(ledger._helper_calls(cls) & ledger.generator_helpers(tree, {}))
+        verdict, evidence = ledger.decide(row, {}, {}, set(), set(), set(), {}, {})
+        self.assertEqual(verdict, "needs-verdict")
+        self.assertIn("references no function of a ported module", evidence)
+        self.assertIn("runs `prepare-ai-review.sh` through helpers `reach`", evidence)
+        row["fns"] = [("workflow_state", "covered")]
+        verdict, evidence = ledger.decide(row, {}, {}, {"covered"}, set(), set(), {}, {})
+        self.assertEqual(verdict, "function-covered")
+        self.assertIn("runs `prepare-ai-review.sh`", evidence)
 
 
 if __name__ == "__main__":
