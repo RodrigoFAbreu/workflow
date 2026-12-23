@@ -277,9 +277,10 @@ their existing parity selection.
 
 ## D-031: scope and dependencies of the Manager and Controller ports, DECIDED (owner, 2026-12-23)
 
+- HTTPS: Rust uses a Rust HTTPS library, not `curl`, because the owner chose the more robust option over the cheaper one. It trusts the system's certificate store, as Python does by default. The lanes compare the candidates; the owner approves the exact crates before any is added. The `workflow` binary does not depend on them.
 - Parity runs: once each component has its own corpus, a pull request that changes only the Manager or only the Controller skips the live Python rerun of the Workflow corpus. The changed component's own corpus still runs live, and Rust is still checked against every recorded result. A change to `workflow-core` or to the shared harness, and the weekly audit on `main`, still run everything. Until that harness change merges, D-024 applies in full.
 - Dropped requirement: the Controller's legacy mode, which serves only Workflow 2.5.1 and 2.6.0, is not ported. The Rust Controller refuses those releases by name. The owner's condition is that no repository in use depends on them: none of the active repositories checked on 2026-12-23 does. The check is repeated before the Controller's cutover.
-- Not decided here: how Rust makes HTTPS requests (`curl` or a TLS crate; open with the owner), switchovers, releases, Rust acting on a real repository, and whether the Manager's `package build` is ported.
+- Not decided here: switchovers, releases, Rust acting on a real repository, and whether the Manager's `package build` is ported.
 
 ## D-032: technical choices for the Controller port, AGREED (joint)
 
