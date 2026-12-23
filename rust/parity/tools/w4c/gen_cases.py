@@ -74,18 +74,22 @@ def cases():
         command("archive", f"ancestor-execute-only-{mode}", apply=apply, archive_root="anc/root",
                 files=fixture(**{"anc/root/keep": ""}), chmod={"anc": "0o311"})
 
+    # The archive keeps the modes of what it packs. The harness copies those of the checkout, which
+    # follow its umask, so the cases that record an archive name them.
+    modes = {ITEM: "0o755", ITEM + "a": "0o644"}
+
     # -- the controls of test_a13: links on the way to the repository and to the archive root --------
     rt3.add("archive", "repository-through-a-link",
             ["archive", "--repo-root", "repo-link", "--archive-root", "archives", "--apply", "--json", "item"],
-            files=fixture(), setup=[*stamps, {"symlink": "repo-link", "to": "repo"}], zstd="zstd")
+            files=fixture(), setup=[*stamps, {"symlink": "repo-link", "to": "repo"}], zstd="zstd", chmod=modes)
     command("archive", "archive-root-through-a-link", apply=True, archive_root="root-link",
-            files=fixture(**{"real-root/keep": ""}), setup=[*stamps, {"symlink": "root-link", "to": "real-root"}])
+            files=fixture(**{"real-root/keep": ""}), setup=[*stamps, {"symlink": "root-link", "to": "real-root"}],
+            chmod=modes)
 
     # -- the pack (test_a5_*) ------------------------------------------------------------------------
     # a file that arrives after the selection scan is archived and counted
-    # (moved in from the fixture: the harness sets its mode, which goes into the archive, where a file
-    # the action writes would have the umask's)
-    command("archive", "late-file-is-counted", apply=True, setup=stamps,
+    # (moved in from the fixture, so that its mode can be set)
+    command("archive", "late-file-is-counted", apply=True, setup=stamps, chmod={**modes, "outside/late": "0o644"},
             files=fixture(**{"outside/late": "late arrival\n"}),
             fault=failure("partial.open", None, actions=[
                 {"link": ITEM + "late", "from": "outside/late"}, {"unlink": "outside/late"},
