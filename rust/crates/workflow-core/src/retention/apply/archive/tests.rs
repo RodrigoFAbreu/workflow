@@ -1132,16 +1132,29 @@ fn a_tracked_entry_at_or_under_the_folder_is_refused_in_a_real_index() {
     repo.archive("w00", false).unwrap();
 }
 
-/// `test_a5_a_failed_pack_reaps_its_child`: a process that was not waited for stays in `/proc`.
+/// A `zstd` of the shell commands `body`, beside a FIFO or file `pid` that they may write.
+/// A child writes the script: a descriptor of this process open for writing could be inherited by
+/// a fork of another test thread, and the exec would then answer "text file busy".
+fn stand_in(repo: &Repo, body: &str) -> PathBuf {
+    let program = repo.outside().join("zstd stand-in");
+    let script = r#"printf '#!/bin/sh\n%s\n' "$2" > "$1" && chmod 755 "$1""#;
+    let path = program.to_str().unwrap();
+    run(&repo.outside(), "sh", &["-c", script, "sh", path, body]);
+    program
+}
+
+fn gone(pid: &str) -> bool {
+    // a process that was not waited for stays in `/proc`
+    let pid: u32 = pid.trim().parse().unwrap();
+    !Path::new("/proc").join(pid.to_string()).exists()
+}
+
+/// `test_a5_a_failed_pack_reaps_its_child`.
 #[test]
 fn a_failed_pack_reaps_its_child() {
     let repo = Repo::with_folder("ra-reap");
-    let program = repo.outside().join("zstd stand-in");
-    // a child writes the script: a descriptor of this process open for writing could be inherited
-    // by a fork of another test thread, and the exec would then answer "text file busy"
-    let script = r#"printf '%s\n' '#!/bin/sh' 'echo $$ > "$(dirname "$0")/pid"' 'cat > /dev/null' 'exit 1' > "$1" && chmod 755 "$1""#;
-    let path = program.to_str().unwrap();
-    run(&repo.outside(), "sh", &["-c", script, "sh", path]);
+    let body = "echo $$ > \"$(dirname \"$0\")/pid\"\ncat > /dev/null\nexit 1";
+    let program = stand_in(&repo, body);
     let result = repo.archive_with("w00", true, &repo.archives(), Some(&program));
     assert_eq!(
         result,
@@ -1151,7 +1164,37 @@ fn a_failed_pack_reaps_its_child() {
             "check free space and the zstd program"
         ))
     );
-    let pid = fs::read_to_string(repo.outside().join("pid")).unwrap();
-    assert!(!Path::new("/proc").join(pid.trim()).exists());
+    assert!(gone(
+        &fs::read_to_string(repo.outside().join("pid")).unwrap()
+    ));
+    assert_eq!(names(&repo.adir()), Vec::<String>::new());
+}
+
+/// The `finally` of `_pack_to`: a pack that ends in a refusal of the walk, while the program still
+/// waits for its input, stops the program and waits for it.
+#[test]
+fn a_refused_pack_reaps_its_child() {
+    let repo = Repo::with_folder("ra-reap-refused");
+    let pipe = repo.outside().join("pid");
+    run(&repo.outside(), "mkfifo", &["pid"]);
+    let body = "echo $$ > \"$(dirname \"$0\")/pid\"\ncat > /dev/null";
+    let program = stand_in(&repo, body);
+    let pid = Rc::new(RefCell::new(String::new()));
+    let seen = Rc::clone(&pid);
+    let action = move || {
+        // answers once the program runs
+        *seen.borrow_mut() = fs::read_to_string(&pipe)?;
+        Err(io::Error::from_raw_os_error(EIO))
+    };
+    let (result, reads) = at_readlink("ln", 2, action, || {
+        repo.archive_with("w00", true, &repo.archives(), Some(&program))
+    });
+    let expected = refused(
+        "unreadable",
+        "ln cannot be read (Input/output error)",
+        NO_READ,
+    );
+    assert_eq!((result, reads), (Err(expected), 2));
+    assert!(gone(&pid.borrow()));
     assert_eq!(names(&repo.adir()), Vec::<String>::new());
 }
