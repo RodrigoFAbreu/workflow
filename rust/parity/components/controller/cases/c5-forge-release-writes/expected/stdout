@@ -1,0 +1,128 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.create_release ["v1.0.0", ["dist/./pkg.whl", "/abs//SHA256SUMS"], "1.0.0", "the notes\n"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "dist/pkg.whl", "/abs/SHA256SUMS", "--verify-tag", "--title", "1.0.0", "--notes", "the notes\n", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", [], "", ""]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "--verify-tag", "--title", "", "--notes", "", "--repo", "owner/name"] stdin=null
+== forge.create_release ["--draft", ["--clobber", ""], "--title", "é"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "--draft", "--clobber", ".", "--verify-tag", "--title", "--title", "--notes", "é", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", ["a"], "1.0.0", "n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release create failed (exit 1)","evidence":{"argv":["gh","release","create","v1.0.0","a","--verify-tag","--title","1.0.0","--notes","n","--repo","owner/name"],"exit_code":1,"stderr":"tag v1.0.0 doesn't exist in the repo owner/name, aborting due to --verify-tag flag","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "a", "--verify-tag", "--title", "1.0.0", "--notes", "n", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", ["a"], "1.0.0", "n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release create failed (exit 1)","evidence":{"argv":["gh","release","create","v1.0.0","a","--verify-tag","--title","1.0.0","--notes","n","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "a", "--verify-tag", "--title", "1.0.0", "--notes", "n", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", ["a"], "1.0.0", "n"]
+   {"timeout": 3}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'release', 'create', 'v1.0.0', 'a', '--verify-tag', '--title', '1.0.0', '--notes', 'n', '--repo', 'owner/name']' timed out after 3 seconds","evidence":{"argv":["gh","release","create","v1.0.0","a","--verify-tag","--title","1.0.0","--notes","n","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "a", "--verify-tag", "--title", "1.0.0", "--notes", "n", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", ["a\u0000"], "1.0.0", "n"]
+#exception ValueError: embedded null byte
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "upload", "v1.0.0", "dist/late.whl", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", []]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "upload", "v1.0.0", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["a", "b/../c"]]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "upload", "v1.0.0", "a", "b/../c", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"refusing to upload to v1.0.0: it is not a draft","evidence":{"tag":"v1.0.0","exists":true}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"refusing to upload to v1.0.0: no such release","evidence":{"tag":"v1.0.0","exists":false}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 returned other","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'isDraft' = None, not <class 'bool'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":"v1.0.0","isDraft":null,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg.whl","size":11},{"name":"SHA256SUMS","size":4}]}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release upload failed (exit 1)","evidence":{"argv":["gh","release","upload","v1.0.0","dist/late.whl","--repo","owner/name"],"exit_code":1,"stderr":"asset under the same name already exists: [late.whl]","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "upload", "v1.0.0", "dist/late.whl", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release upload failed (exit 1)","evidence":{"argv":["gh","release","upload","v1.0.0","dist/late.whl","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 422: Cannot upload assets to an immutable release. (https://uploads.github.com/)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "upload", "v1.0.0", "dist/late.whl", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release upload failed (exit 1)","evidence":{"argv":["gh","release","upload","v1.0.0","dist/late.whl","--repo","owner/name"],"exit_code":1,"stderr":"release not found","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "upload", "v1.0.0", "dist/late.whl", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release upload failed (exit 1)","evidence":{"argv":["gh","release","upload","v1.0.0","dist/late.whl","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "upload", "v1.0.0", "dist/late.whl", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","release","upload","v1.0.0","dist/late.whl","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release upload failed (exit -9)","evidence":{"argv":["gh","release","upload","v1.0.0","dist/late.whl","--repo","owner/name"],"exit_code":-9,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "upload", "v1.0.0", "dist/late.whl", "--repo", "owner/name"] stdin=null
+== forge.upload_assets ["v1.0.0", ["dist//late.whl"]]
+   {"timeout": 3}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'release', 'upload', 'v1.0.0', 'dist/late.whl', '--repo', 'owner/name']' timed out after 3 seconds","evidence":{"argv":["gh","release","upload","v1.0.0","dist/late.whl","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "upload", "v1.0.0", "dist/late.whl", "--repo", "owner/name"] stdin=null
+== forge.publish_draft ["v1.0.0"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "edit", "v1.0.0", "--draft=false", "--repo", "owner/name"] stdin=null
+== forge.publish_draft ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release edit failed (exit 1)","evidence":{"argv":["gh","release","edit","v1.0.0","--draft=false","--repo","owner/name"],"exit_code":1,"stderr":"release not found","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "edit", "v1.0.0", "--draft=false", "--repo", "owner/name"] stdin=null
+== forge.publish_draft ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release edit failed (exit 1)","evidence":{"argv":["gh","release","edit","v1.0.0","--draft=false","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "edit", "v1.0.0", "--draft=false", "--repo", "owner/name"] stdin=null
+== forge.download_assets ["v1.0.0", "out//dir/"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "download", "v1.0.0", "--dir", "out/dir", "--repo", "owner/name"] stdin=null
+== forge.download_assets ["v1.0.0", ""]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "download", "v1.0.0", "--dir", ".", "--repo", "owner/name"] stdin=null
+== forge.download_assets ["v1.0.0", "out"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release download failed (exit 1)","evidence":{"argv":["gh","release","download","v1.0.0","--dir","out","--repo","owner/name"],"exit_code":1,"stderr":"out/pkg.whl already exists (use `--clobber` to overwrite file or `--skip-existing` to skip file)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "download", "v1.0.0", "--dir", "out", "--repo", "owner/name"] stdin=null
+== forge.download_assets ["v1.0.0", "out"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","release","download","v1.0.0","--dir","out","--repo","owner/name"]}}

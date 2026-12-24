@@ -1,0 +1,28 @@
+{
+  "id": "c5-forge-constants",
+  "kind": "cli",
+  "note": "The field lists, limits and sets; when two pull request texts are the same; the registry of git hosts.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/forge_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "forge_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/forge_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

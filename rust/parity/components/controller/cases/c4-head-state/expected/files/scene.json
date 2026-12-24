@@ -1,0 +1,22 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "head_state", "args": ["repo"]},
+    {"call": "head_state", "args": ["repo"], "options": {"no_optional_locks": true}},
+    {"call": "head_symref", "args": ["repo"]},
+    {"before": [["git", "repo", "switch", "-q", "-c", "topic/é"]], "call": "head_state", "args": ["repo"]},
+    {"before": [["git", "repo", "switch", "-q", "--detach"]], "call": "head_state", "args": ["repo"]},
+    {"call": "head_symref", "args": ["repo"]},
+    {"before": [["git", ".", "init", "-q", "--initial-branch=trunk", "unborn"]], "call": "head_state", "args": ["unborn"]},
+    {"call": "head_state", "args": ["nowhere"]},
+    {"call": "head_symref", "args": ["nowhere"]},
+    {"call": "head_state", "args": ["repo"], "replies": [{"out": "refs/notes/x\n"}]},
+    {"call": "head_state", "args": ["repo"], "replies": [{"out": "refs/heads/a\nrefs/heads/b\n"}]},
+    {"call": "head_state", "args": ["repo"], "replies": [{"out": ""}]},
+    {"call": "head_state", "args": ["repo"], "replies": [{"out": "refs/heads/a b\n"}]},
+    {"call": "head_state", "args": ["repo"], "replies": [{"exit": 1, "err": "warning: x\n"}]},
+    {"call": "head_state", "args": ["repo"], "replies": [{"exit": 1, "err": " \n"}, {"out": "\n"}]},
+    {"call": "head_state", "args": ["repo"], "replies": [{"exit": 1, "out": "x"}]},
+    {"call": "head_symref", "args": ["repo"], "replies": [{"out": "a\nb\n"}]}
+  ]
+}

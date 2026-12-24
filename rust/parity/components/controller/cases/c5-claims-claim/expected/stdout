@@ -1,0 +1,80 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+first = 9cf1e26cb1a94643ccc8636ceeb12c8721e5292c
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "other"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_present: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa.json holds a checkpoint claim for other; resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa.json","cause":"managed_claim_present"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_present: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json holds a checkpoint claim for wi-1; resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_present"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_present: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json holds a checkpoint claim for wi-1; resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_present"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_present: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json holds a checkpoint claim for wi-1; resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_present"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_present: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json holds a checkpoint claim for wi-1; resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_present"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_present: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json holds a checkpoint claim for wi-1; resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_present"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_present: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json holds a checkpoint claim for wi-1; resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_present"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json cannot be read (not a regular file); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json cannot be read (not a regular file); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json cannot be read (not a regular file); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json cannot be read (not a regular file); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json cannot be read (too large); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_present: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json holds a checkpoint claim for wi-1; resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_present"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json cannot be read (not a regular file); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json cannot be read (not a regular file); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null

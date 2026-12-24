@@ -1,0 +1,10 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"tag": "v1.0.0", "at": "$a"}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"release": "v1.0.0", "at": "$a", "draft": true}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a"}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "options": {"verify_assets": false, "fetch_tags": false}}]
+}

@@ -1,0 +1,64 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = 512edeb24b9235a74f1208b1be7a997db5658e5f
+b = a146dd0be309139f12d3b0b88d0cbc55412af295
+== publish ["$root/repo", "$b", "$b", "$b"]
+#json {"state":"RELEASE_DUE","tag":"v0.1.0","target":"a146dd0be309139f12d3b0b88d0cbc55412af295","action":"created","tagged":false,"uploaded":["pkg-0.1.0.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v0.1.0","notes":""}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "a146dd0be309139f12d3b0b88d0cbc55412af295", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "a146dd0be309139f12d3b0b88d0cbc55412af295^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "a146dd0be309139f12d3b0b88d0cbc55412af295^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "a146dd0be309139f12d3b0b88d0cbc55412af295^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a146dd0be309139f12d3b0b88d0cbc55412af295", "a146dd0be309139f12d3b0b88d0cbc55412af295"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "a146dd0be309139f12d3b0b88d0cbc55412af295"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "9e4d13c5d692745c913315b365ac5d127f4b85a8", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "a146dd0be309139f12d3b0b88d0cbc55412af295", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v0.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   env of tool: unchanged
+   tool ["verify", "<ROOT>/repo/dist/pkg-0.1.0.txt", "0.1.0", "a146dd0be309139f12d3b0b88d0cbc55412af295", "v0.1.0"] stdin=null (in <ROOT>/repo)
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v0.1.0^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "tag", "-a", "--no-sign", "--cleanup=verbatim", "-m", "pkg v0.1.0\n", "--", "v0.1.0", "a146dd0be309139f12d3b0b88d0cbc55412af295"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v0.1.0^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v0.1.0", "refs/tags/v0.1.0^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "push", "--porcelain", "--", "origin", "refs/tags/v0.1.0:refs/tags/v0.1.0"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v0.1.0", "refs/tags/v0.1.0^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "a146dd0be309139f12d3b0b88d0cbc55412af295^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a146dd0be309139f12d3b0b88d0cbc55412af295", "a146dd0be309139f12d3b0b88d0cbc55412af295"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a146dd0be309139f12d3b0b88d0cbc55412af295", "a146dd0be309139f12d3b0b88d0cbc55412af295"] stdin=null
+   gh ["release", "view", "v0.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v0.1.0", "refs/tags/v0.1.0^{}"] stdin=null
+   gh ["release", "view", "v0.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "create", "v0.1.0", "<ROOT>/repo/dist/pkg-0.1.0.txt", "<ROOT>/tmp/release-publish-XXXXXXXX/stage/SHA256SUMS", "--verify-tag", "--title", "Release v0.1.0", "--notes", "pkg v0.1.0\n", "--repo", "owner/name"] stdin=null
+   gh ["release", "view", "v0.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   gh ["release", "download", "v0.1.0", "--dir", "<ROOT>/tmp/release-assets-XXXXXXXX", "--repo", "owner/name"] stdin=null
+   tool ["verify", "<ROOT>/tmp/release-assets-XXXXXXXX/pkg-0.1.0.txt", "0.1.0", "a146dd0be309139f12d3b0b88d0cbc55412af295", "v0.1.0"] stdin=null (in <ROOT>/repo)
+   +origin.git: ref refs/tags/v0.1.0 d73c58c0cbb09c0ad45a2802a72db01df2299e70
+   +repo: ref refs/tags/v0.1.0 77b808f582f309587b60d99326eec96a9d93c642
+   +repo: tag ["v0.1.0", "tag", "a146dd0be309139f12d3b0b88d0cbc55412af295", "Nobody <nobody@example.invalid>", "pkg v0.1.0\n"]
+   +origin.git: tag ["v0.1.0", "tag", "a146dd0be309139f12d3b0b88d0cbc55412af295", "O <o@example.invalid>", "theirs\n"]
+   +release {"tagName": "v0.1.0", "isDraft": false, "title": "Release v0.1.0", "notes": "pkg v0.1.0\n", "assets": {"pkg-0.1.0.txt": "ca2d02d99f967e63", "SHA256SUMS": "f2662546b311e856"}}
+== classify ["$root/repo", "$b", "$b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git fetch failed (exit 1): <stderr of git fetch>","evidence":{"argv":["git","-C","<ROOT>/repo","fetch","--no-tags","--no-write-fetch-head","--","origin","refs/tags/*:refs/tags/*"],"exit_code":1,"stderr":"<stderr of git fetch>"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "a146dd0be309139f12d3b0b88d0cbc55412af295", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "a146dd0be309139f12d3b0b88d0cbc55412af295^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a146dd0be309139f12d3b0b88d0cbc55412af295", "a146dd0be309139f12d3b0b88d0cbc55412af295"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null

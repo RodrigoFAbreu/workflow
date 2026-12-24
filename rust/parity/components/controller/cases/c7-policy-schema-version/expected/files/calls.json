@@ -1,0 +1,20 @@
+{
+  "calls": [
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": 2"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": 0"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": -1"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": 01"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": 1.0"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": 1e0"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": true"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": false"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": null"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": \"1\""]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": [1]"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": {\"a\": 1.0}"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": NaN"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": -Infinity"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": -0"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "replace": [["\"schema_version\": 1", "\"schema_version\": 123456789012345678901234567890"]]}]
+  ]
+}

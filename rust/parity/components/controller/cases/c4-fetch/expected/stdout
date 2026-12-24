@@ -1,0 +1,40 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+theirs = 1778c1b526ccdb34c1868ddf7c05b2dd479339d8
+== fetch_branch ["repo", "origin", "main"]
+#str 1778c1b526ccdb34c1868ddf7c05b2dd479339d8
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   -repo: ref refs/remotes/origin/main 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   +repo: ref refs/remotes/origin/main 1778c1b526ccdb34c1868ddf7c05b2dd479339d8
+== fetch_branch ["repo", "origin", "absent"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git fetch failed (exit 128): <stderr of git fetch>","evidence":{"argv":["git","-C","repo","fetch","--no-tags","--no-write-fetch-head","--","origin","refs/heads/absent:refs/remotes/origin/absent"],"exit_code":128,"stderr":"<stderr of git fetch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/absent:refs/remotes/origin/absent"] stdin=null
+== fetch_branch ["repo", "nowhere", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git fetch failed (exit 128): <stderr of git fetch>","evidence":{"argv":["git","-C","repo","fetch","--no-tags","--no-write-fetch-head","--","nowhere","refs/heads/main:refs/remotes/nowhere/main"],"exit_code":128,"stderr":"<stderr of git fetch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "nowhere", "refs/heads/main:refs/remotes/nowhere/main"] stdin=null
+== fetch ["repo", "origin", ["refs/tags/*:refs/tags/*"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git fetch failed (exit 1): <stderr of git fetch>","evidence":{"argv":["git","-C","repo","fetch","--no-tags","--no-write-fetch-head","--","origin","refs/tags/*:refs/tags/*"],"exit_code":1,"stderr":"<stderr of git fetch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   +repo: ref refs/tags/v2 1778c1b526ccdb34c1868ddf7c05b2dd479339d8
+== fetch ["repo", "origin", ["refs/tags/*:refs/tags/*"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git fetch failed (exit 1): <stderr of git fetch>","evidence":{"argv":["git","-C","repo","fetch","--no-tags","--no-write-fetch-head","--","origin","refs/tags/*:refs/tags/*"],"exit_code":1,"stderr":"<stderr of git fetch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+== fetch ["repo", "origin", ["refs/heads/main:refs/remotes/origin/main", "refs/heads/topic:refs/remotes/origin/topic"]]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main", "refs/heads/topic:refs/remotes/origin/topic"] stdin=null
+   +repo: ref refs/remotes/origin/topic 1778c1b526ccdb34c1868ddf7c05b2dd479339d8
+== fetch_branch ["repo", "origin", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refs/remotes/origin/main is missing right after fetching it","evidence":{"ref":"refs/remotes/origin/main"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+== fetch_branch ["repo", "origin", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git fetch failed (exit 1): <stderr of git fetch>","evidence":{"argv":["git","-C","repo","fetch","--no-tags","--no-write-fetch-head","--","origin","refs/heads/main:refs/remotes/origin/main"],"exit_code":1,"stderr":"<stderr of git fetch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null

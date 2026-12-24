@@ -1,0 +1,29 @@
+{
+  "id": "c15a-notes-resume-direct",
+  "kind": "cli",
+  "note": "The notes of an existing tag, read from the local or the remote repository, with the lower tag as the start of its range.",
+  "cwd_tree": true,
+  "timeout": 300,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/release_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "release_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/release_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

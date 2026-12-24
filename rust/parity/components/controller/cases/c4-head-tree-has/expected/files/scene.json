@@ -1,0 +1,16 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"dir/a.txt": "a\n"}},
+    ["git", ".", "init", "-q", "--initial-branch=trunk", "unborn"]
+  ],
+  "calls": [
+    {"call": "head_tree_has", "args": ["repo", "README.md"]},
+    {"call": "head_tree_has", "args": ["repo", "absent"]},
+    {"call": "head_tree_has", "args": ["repo", "dir"]},
+    {"call": "head_tree_has", "args": ["unborn", "README.md"]},
+    {"call": "head_tree_has", "args": ["nowhere", "README.md"]},
+    {"call": "head_tree_has", "args": ["repo", "x"], "replies": [{"exit": 128, "err": "fatal: a\n"}, {"exit": 1, "out": "y"}, {"out": "refs/heads/x\n"}]},
+    {"call": "head_tree_has", "args": ["repo", "x"], "replies": [{"exit": 128, "err": "fatal: a\n"}, {"exit": 1}, {"exit": 1}]},
+    {"call": "head_tree_has", "args": ["repo", "x"], "replies": [{"exit": 1, "err": "fatal: a\n"}]}
+  ]
+}

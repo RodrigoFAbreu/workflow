@@ -1,0 +1,17 @@
+{
+ "setup": [
+  {"write": "out/x", "text": "abc"},
+  {"write": "blocked", "text": "a file\n"},
+  {"link": "out/link", "to": "../blocked"},
+  {"write": "empty", "text": ""}],
+ "calls": [
+  {"call": "write_checksums", "args": ["$root/out", {"b": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a": "1111111111111111111111111111111111111111111111111111111111111111"}, "SHA256SUMS"]},
+  {"call": "sha256_file", "args": ["$root/out/SHA256SUMS"]},
+  {"call": "sha256_file", "args": ["$root/empty"]},
+  {"call": "sha256_file", "args": ["$root/none"]},
+  {"call": "sha256_file", "args": ["$root/out"]},
+  {"call": "write_checksums", "args": ["$root/out", {}, "../escaped"]},
+  {"call": "write_checksums", "args": ["$root/out", {}, "link"]},
+  {"call": "write_checksums", "args": ["$root/none", {}, "SHA256SUMS"]},
+  {"call": "write_checksums", "args": ["$root/blocked", {}, "SHA256SUMS"]}]
+}

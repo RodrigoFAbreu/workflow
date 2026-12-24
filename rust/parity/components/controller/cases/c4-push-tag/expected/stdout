@@ -1,0 +1,57 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+== push_tag ["repo", "origin", "v1"]
+#str f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v1^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/v1", "refs/tags/v1^{}"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/tags/v1:refs/tags/v1"] stdin=null
+   +origin.git: ref refs/tags/v1 43380a51294e757bdcf32ebe4963881df785dcee
+== push_tag ["repo", "origin", "v1"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to push tag v1: origin already has it at f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f","evidence":{"tag":"v1","remote":"origin","remote_commit":"f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f","local_commit":"f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f","reason":"exists"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v1^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/v1", "refs/tags/v1^{}"] stdin=null
+== push_tag ["repo", "origin", "moved"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to push tag moved: origin already has it at 4a4e43ab05a2d6712ee75f46a592e617fa85e497","evidence":{"tag":"moved","remote":"origin","remote_commit":"4a4e43ab05a2d6712ee75f46a592e617fa85e497","local_commit":"f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f","reason":"exists"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/moved^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/moved", "refs/tags/moved^{}"] stdin=null
+== push_tag ["repo", "origin", "none"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to push tag none: no such local tag","evidence":{"tag":"none"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/none^{commit}"] stdin=null
+== push_tag ["repo", "nowhere", "v1"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote failed (exit 128): <stderr of git ls-remote>","evidence":{"argv":["git","-C","repo","ls-remote","--","nowhere","refs/tags/v1","refs/tags/v1^{}"],"exit_code":128,"stderr":"<stderr of git ls-remote>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v1^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "nowhere", "refs/tags/v1", "refs/tags/v1^{}"] stdin=null
+== push_tag ["repo", "origin", "light"]
+#str f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/light^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/light", "refs/tags/light^{}"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/tags/light:refs/tags/light"] stdin=null
+   +origin.git: ref refs/tags/light f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+== push_tag ["repo", "origin", "late"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"pushing tag late to origin was rejected; the remote now has it at 4a4e43ab05a2d6712ee75f46a592e617fa85e497","evidence":{"argv":["git","-C","repo","push","--porcelain","--","origin","refs/tags/late:refs/tags/late"],"exit_code":1,"stderr":"<stderr of git push>","tag":"late","remote":"origin","remote_commit":"4a4e43ab05a2d6712ee75f46a592e617fa85e497","local_commit":"f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f","reason":"exists"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/late^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/late", "refs/tags/late^{}"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/tags/late:refs/tags/late"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/late", "refs/tags/late^{}"] stdin=null
+   +origin.git: ref refs/tags/late 63efca313f91f7009b39b859ef3f6763faf27948
+== push_tag ["repo", "origin", "last"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"pushing tag last to origin was rejected; the remote now has it absent","evidence":{"argv":["git","-C","repo","push","--porcelain","--","origin","refs/tags/last:refs/tags/last"],"exit_code":1,"stderr":"<stderr of git push>","tag":"last","remote":"origin","remote_commit":null,"local_commit":"f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f","reason":"rejected"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/last^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/last", "refs/tags/last^{}"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/tags/last:refs/tags/last"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/last", "refs/tags/last^{}"] stdin=null
+== push_tag ["repo", "origin", "last"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote failed (exit 128): fatal: gone","evidence":{"argv":["git","-C","repo","ls-remote","--","origin","refs/tags/last","refs/tags/last^{}"],"exit_code":128,"stderr":"fatal: gone"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/last^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/last", "refs/tags/last^{}"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/tags/last:refs/tags/last"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/last", "refs/tags/last^{}"] stdin=null

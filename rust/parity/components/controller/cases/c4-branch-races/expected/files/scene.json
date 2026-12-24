@@ -1,0 +1,15 @@
+{
+  "setup": [
+    ["git", "repo", "branch", "same"],
+    ["git", "repo", "branch", "other"],
+    ["git", "repo", "switch", "-q", "-c", "ahead"],
+    {"commit": "repo", "as": "ahead", "files": {"a.txt": "a\n"}},
+    ["git", "repo", "switch", "-q", "main"]
+  ],
+  "calls": [
+    {"call": "create_and_switch", "args": ["repo", "new"], "race": {"at": "switch", "do": [["git", "repo", "branch", "new", "$ahead"]]}},
+    {"call": "switch_at_head", "args": ["repo", "same"], "race": {"at": "switch", "do": [["git", "repo", "branch", "-f", "same", "$ahead"]]}},
+    {"call": "switch", "args": ["repo", "main"], "race": {"at": "switch", "do": [{"write": "repo/a.txt", "text": "edited\n"}]}},
+    {"before": [["git", "repo", "checkout", "-q", "-f", "main"]], "call": "fast_forward", "args": ["repo", "main", "ahead"], "race": {"at": "merge", "do": [["git", "repo", "switch", "-q", "other"]]}}
+  ]
+}

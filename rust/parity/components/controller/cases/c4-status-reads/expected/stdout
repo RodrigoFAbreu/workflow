@@ -1,0 +1,108 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = 1bd8fdafde10542012ffcd64584a99200a5989bb
+== tracked_changes ["repo"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_change_paths ["repo"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== untracked_files ["repo"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-files", "--others", "--exclude-standard", "-z"] stdin=null
+== intent_to_add_paths ["repo"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_changes ["repo"]
+#json [" M a.txt","R  moved here.txt"," D é.txt"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_changes ["repo"]
+   {"no_optional_locks": true}
+#json [" M a.txt","R  moved here.txt"," D é.txt"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_change_paths ["repo"]
+#json ["a.txt","gone.txt","moved here.txt","é.txt"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_change_paths ["repo"]
+   {"no_optional_locks": true}
+#json ["a.txt","gone.txt","moved here.txt","é.txt"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== untracked_files ["repo"]
+#json [":odd","new file.txt"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-files", "--others", "--exclude-standard", "-z"] stdin=null
+== untracked_files ["repo"]
+   {"no_optional_locks": true}
+#json [":odd","new file.txt"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "ls-files", "--others", "--exclude-standard", "-z"] stdin=null
+== add_intent_to_add ["repo", []]
+#json null
+== add_intent_to_add ["repo", ["new file.txt", ":odd"]]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "add", "-N", "--", ":(literal)new file.txt", ":(literal):odd"] stdin=null
+   +repo: index '100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\t:odd'
+   +repo: index '100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\tnew file.txt'
+   +repo: status ' A :odd'
+   +repo: status ' A new file.txt'
+   -repo: status '?? :odd'
+   -repo: status '?? new file.txt'
+== add_intent_to_add ["repo", ["absent*"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git add failed (exit 128): <stderr of git add>","evidence":{"argv":["git","-C","repo","add","-N","--",":(literal)absent*"],"exit_code":128,"stderr":"<stderr of git add>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "add", "-N", "--", ":(literal)absent*"] stdin=null
+== intent_to_add_paths ["repo"]
+#json [":odd","new file.txt"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== intent_to_add_paths ["repo"]
+   {"no_optional_locks": true}
+#json [":odd","new file.txt"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== status_path [" M a b.txt"]
+#str a b.txt
+== status_path ["é"]
+#str b''
+== status_path ["éé é.txt"]
+#str é.txt
+== tracked_changes ["repo"]
+#json ["R  new"," M x","C  last"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_change_paths ["repo"]
+#json ["last","new","old","x","y"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_change_paths ["repo"]
+#json ["","a"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_changes ["repo"]
+#json [" M r�aw"," M �"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_changes ["nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git status failed (exit 128): <stderr of git status>","evidence":{"argv":["git","-C","nowhere","status","--porcelain","--untracked-files=no","-z"],"exit_code":128,"stderr":"<stderr of git status>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_change_paths ["nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git status failed (exit 128): <stderr of git status>","evidence":{"argv":["git","-C","nowhere","status","--porcelain","--untracked-files=no","-z"],"exit_code":128,"stderr":"<stderr of git status>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== untracked_files ["nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-files failed (exit 128): <stderr of git ls-files>","evidence":{"argv":["git","-C","nowhere","ls-files","--others","--exclude-standard","-z"],"exit_code":128,"stderr":"<stderr of git ls-files>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "ls-files", "--others", "--exclude-standard", "-z"] stdin=null
+== intent_to_add_paths ["nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git status failed (exit 128): <stderr of git status>","evidence":{"argv":["git","-C","nowhere","status","--porcelain","--untracked-files=no","-z"],"exit_code":128,"stderr":"<stderr of git status>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null

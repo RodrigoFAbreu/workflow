@@ -1,0 +1,11 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n", "dir/b c.txt": "b\n", "gone.txt": "gone, with enough text to be found as a rename\n", "é.txt": "e\n", ":n.txt": "1\n", "link.txt": "l\n", "kept.txt": "k\n", "removed.txt": "r\n"}}
+  ],
+  "calls": [
+    {"call": "tracked_change_digests", "args": ["repo"]},
+    {"before": [{"write": "repo/a.txt", "text": "two\n"}, {"write": "repo/dir/b c.txt", "text": "b\n", "mode": "755"}, ["git", "repo", "mv", "gone.txt", "moved.txt"], {"remove": "repo/é.txt"}, {"write": "repo/:n.txt", "text": "2\n"}, ["git", "repo", "add", "--", ":(literal):n.txt"], {"write": "repo/:n.txt", "text": "3\n"}, {"remove": "repo/link.txt"}, {"link": "repo/link.txt", "to": "a.txt"}, {"write": "repo/new.txt", "text": "n\n"}, ["git", "repo", "add", "-N", "new.txt"], {"write": "repo/seen.txt", "text": "x\n"}, ["git", "repo", "rm", "-q", "--cached", "kept.txt"], ["git", "repo", "rm", "-q", "removed.txt"]], "call": "tracked_change_digests", "args": ["repo"]},
+    {"call": "tracked_change_digests", "args": ["repo"], "options": {"env": {"GIT_LITERAL_PATHSPECS": "1"}}},
+    {"call": "tracked_change_digests", "args": ["nowhere"]}
+  ]
+}

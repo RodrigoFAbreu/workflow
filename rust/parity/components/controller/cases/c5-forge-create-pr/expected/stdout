@@ -1,0 +1,188 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"gh pr create made https://github.com/fork/name/pull/7, outside owner/name","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"url":"https://github.com/fork/name/pull/7","expected":"owner/name"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"\n \n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"created"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner/name/pull/7/files"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner/name/pull/7#x"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"http://github.com/owner/name/pull/7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner/name/pull/"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner/name/pull/7x"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner/name/pull/٧"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner/name/pull/-7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"see https://github.com/owner/name/pull/7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner/name/pull/7\nbye"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https:///owner/name/pull/7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner/na me/pull/7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/a/owner/name/pull/7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner//pull/7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://git hub.com/owner/name/pull/7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"stdout":"https://github.com/owner/name/issues/7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#json {"number":999999999999999999999999999999,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "999999999999999999999999999999", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#exception ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#exception ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create failed (exit 1)","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"exit_code":1,"stderr":"pull request create failed: GraphQL: No commits between main and milestone/wi-1 (createPullRequest)","stdout":"https://github.com/owner/name/pull/7"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create failed (exit 1)","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","feat: a title","--body","the body\n","--repo","owner/name"],"exit_code":1,"stderr":"a pull request for branch \"milestone/wi-1\" into branch \"main\" already exists:\nhttps://github.com/owner/name/pull/7","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit 1)","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit 4)","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit 1)","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":1,"stderr":"","stdout":"{\"number\": 7, \"state\": \"OPEN\", \"isDraft\": true, \"headRefName\": \"milestone/wi-1\", \"headRefOid\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"baseRefName\": \"main\", \"isCrossRepository\": false, \"url\": \"https://github.com/owner/name/pull/7\", \"mergedAt\": null, \"mergeCommit\": null, \"title\": \"feat: a title\", \"body\": \"the body\\n\", \"mergeStateStatus\": \"CLEAN\"}\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit -9)","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":-9,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view 7 returned #8","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#json {"number":7,"state":"CLOSED","is_draft":true,"head_ref":"other","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"x","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+   {"timeout": 4}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'pr', 'view', '7', '--json', 'number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus', '--repo', 'owner/name']' timed out after 4 seconds","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["", "", "", ""]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "", "--base", "", "--title", "", "--body", "", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["-h", "--web", "--fill", "multi\nline 'quoted' \"x\" é"]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "-h", "--base", "--web", "--title", "--fill", "--body", "multi\nline 'quoted' \"x\" é", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null

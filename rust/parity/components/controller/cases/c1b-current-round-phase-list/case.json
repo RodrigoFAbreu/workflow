@@ -1,0 +1,39 @@
+{
+  "id": "c1b-current-round-phase-list",
+  "kind": "function",
+  "note": "A list in place of a phase: no plan round is counted.",
+  "defect": "DIV-CONTROLLER-ROUND-PHASE",
+  "function": {
+    "python": "controller.review_rounds.current_round",
+    "rust_op": "review_rounds.current_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    "plan",
+    [
+      {
+        "job_id": "j1-0",
+        "target_repo": "owner/repo",
+        "work_item_id": "item-1",
+        "status": "FINISHED",
+        "created_at": "2026-10-01T12:00:00Z",
+        "pre_state": {
+          "phase": [
+            "AWAITING_LOCAL_PLAN_REVIEW"
+          ],
+          "plan_revision": 1
+        },
+        "protocol": {
+          "decided_ns": 0
+        }
+      }
+    ]
+  ],
+  "kwargs": {
+    "target_repo": "owner/repo",
+    "work_item_id": "item-1"
+  }
+}

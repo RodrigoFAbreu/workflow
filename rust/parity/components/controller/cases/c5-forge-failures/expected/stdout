@@ -1,0 +1,295 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.mark_ready [7]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "ready", "7", "--repo", "owner/name"] stdin=null
+== forge.mark_ready [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr ready failed (exit 1)","evidence":{"argv":["gh","pr","ready","7","--repo","owner/name"],"exit_code":1,"stderr":"Pull request #7 is closed. Only draft pull requests can be marked as \"ready for review\"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "ready", "7", "--repo", "owner/name"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh repo view failed (exit 4)","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 4)","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_pr [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit 4)","evidence":{"argv":["gh","pr","view","1","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "t", "b"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create failed (exit 4)","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","t","--body","b","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "t", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.mark_ready [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr ready failed (exit 4)","evidence":{"argv":["gh","pr","ready","1","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "ready", "1", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [1]
+   {"title": "t"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr edit failed (exit 4)","evidence":{"argv":["gh","pr","edit","1","--title","t","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "1", "--title", "t", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [1]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "s", "body": "b"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 4)","evidence":{"argv":["gh","pr","merge","1","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","s","--body","b","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "1", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "s", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 1 is undecidable (exit 4)","evidence":{"argv":["gh","pr","checks","1","--json","name,state,bucket","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "1", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 4)","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.commit_runs ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "main", "main.yml"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh run list failed (exit 4)","evidence":{"argv":["gh","run","list","--commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--branch","main","--event","push","--workflow","main.yml","--json","databaseId,workflowName,status,conclusion,attempt,url","--limit","200","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["run", "list", "--commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--branch", "main", "--event", "push", "--workflow", "main.yml", "--json", "databaseId,workflowName,status,conclusion,attempt,url", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 4)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", [], "t", "n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release create failed (exit 4)","evidence":{"argv":["gh","release","create","v1.0.0","--verify-tag","--title","t","--notes","n","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "--verify-tag", "--title", "t", "--notes", "n", "--repo", "owner/name"] stdin=null
+== forge.publish_draft ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release edit failed (exit 4)","evidence":{"argv":["gh","release","edit","v1.0.0","--draft=false","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "edit", "v1.0.0", "--draft=false", "--repo", "owner/name"] stdin=null
+== forge.download_assets ["v1.0.0", "out"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release download failed (exit 4)","evidence":{"argv":["gh","release","download","v1.0.0","--dir","out","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "download", "v1.0.0", "--dir", "out", "--repo", "owner/name"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh repo view failed (exit 1)","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 1)","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_pr [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit 1)","evidence":{"argv":["gh","pr","view","1","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "t", "b"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create failed (exit 1)","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","t","--body","b","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "t", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.mark_ready [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr ready failed (exit 1)","evidence":{"argv":["gh","pr","ready","1","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "ready", "1", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [1]
+   {"title": "t"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr edit failed (exit 1)","evidence":{"argv":["gh","pr","edit","1","--title","t","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "1", "--title", "t", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [1]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "s", "body": "b"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 1)","evidence":{"argv":["gh","pr","merge","1","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","s","--body","b","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "1", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "s", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 1 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","1","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "1", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 1)","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.commit_runs ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "main", "main.yml"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh run list failed (exit 1)","evidence":{"argv":["gh","run","list","--commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--branch","main","--event","push","--workflow","main.yml","--json","databaseId,workflowName,status,conclusion,attempt,url","--limit","200","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["run", "list", "--commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--branch", "main", "--event", "push", "--workflow", "main.yml", "--json", "databaseId,workflowName,status,conclusion,attempt,url", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", [], "t", "n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release create failed (exit 1)","evidence":{"argv":["gh","release","create","v1.0.0","--verify-tag","--title","t","--notes","n","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "--verify-tag", "--title", "t", "--notes", "n", "--repo", "owner/name"] stdin=null
+== forge.publish_draft ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release edit failed (exit 1)","evidence":{"argv":["gh","release","edit","v1.0.0","--draft=false","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "edit", "v1.0.0", "--draft=false", "--repo", "owner/name"] stdin=null
+== forge.download_assets ["v1.0.0", "out"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release download failed (exit 1)","evidence":{"argv":["gh","release","download","v1.0.0","--dir","out","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "download", "v1.0.0", "--dir", "out", "--repo", "owner/name"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh repo view failed (exit 1)","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 1)","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_pr [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit 1)","evidence":{"argv":["gh","pr","view","1","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "t", "b"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create failed (exit 1)","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","t","--body","b","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "t", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.mark_ready [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr ready failed (exit 1)","evidence":{"argv":["gh","pr","ready","1","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "ready", "1", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [1]
+   {"title": "t"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr edit failed (exit 1)","evidence":{"argv":["gh","pr","edit","1","--title","t","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "1", "--title", "t", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [1]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "s", "body": "b"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 1)","evidence":{"argv":["gh","pr","merge","1","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","s","--body","b","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "1", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "s", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 1 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","1","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "1", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 1)","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.commit_runs ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "main", "main.yml"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh run list failed (exit 1)","evidence":{"argv":["gh","run","list","--commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--branch","main","--event","push","--workflow","main.yml","--json","databaseId,workflowName,status,conclusion,attempt,url","--limit","200","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["run", "list", "--commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--branch", "main", "--event", "push", "--workflow", "main.yml", "--json", "databaseId,workflowName,status,conclusion,attempt,url", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", [], "t", "n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release create failed (exit 1)","evidence":{"argv":["gh","release","create","v1.0.0","--verify-tag","--title","t","--notes","n","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "--verify-tag", "--title", "t", "--notes", "n", "--repo", "owner/name"] stdin=null
+== forge.publish_draft ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release edit failed (exit 1)","evidence":{"argv":["gh","release","edit","v1.0.0","--draft=false","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "edit", "v1.0.0", "--draft=false", "--repo", "owner/name"] stdin=null
+== forge.download_assets ["v1.0.0", "out"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release download failed (exit 1)","evidence":{"argv":["gh","release","download","v1.0.0","--dir","out","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "download", "v1.0.0", "--dir", "out", "--repo", "owner/name"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh repo view failed (exit -15)","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit -15)","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_pr [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit -15)","evidence":{"argv":["gh","pr","view","1","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "t", "b"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create failed (exit -15)","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","t","--body","b","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "t", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.mark_ready [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr ready failed (exit -15)","evidence":{"argv":["gh","pr","ready","1","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "ready", "1", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [1]
+   {"title": "t"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr edit failed (exit -15)","evidence":{"argv":["gh","pr","edit","1","--title","t","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "1", "--title", "t", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [1]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "s", "body": "b"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit -15)","evidence":{"argv":["gh","pr","merge","1","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","s","--body","b","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "1", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "s", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 1 is undecidable (exit -15)","evidence":{"argv":["gh","pr","checks","1","--json","name,state,bucket","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "1", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit -15)","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.commit_runs ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "main", "main.yml"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh run list failed (exit -15)","evidence":{"argv":["gh","run","list","--commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--branch","main","--event","push","--workflow","main.yml","--json","databaseId,workflowName,status,conclusion,attempt,url","--limit","200","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["run", "list", "--commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--branch", "main", "--event", "push", "--workflow", "main.yml", "--json", "databaseId,workflowName,status,conclusion,attempt,url", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit -15)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", [], "t", "n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release create failed (exit -15)","evidence":{"argv":["gh","release","create","v1.0.0","--verify-tag","--title","t","--notes","n","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "--verify-tag", "--title", "t", "--notes", "n", "--repo", "owner/name"] stdin=null
+== forge.publish_draft ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release edit failed (exit -15)","evidence":{"argv":["gh","release","edit","v1.0.0","--draft=false","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "edit", "v1.0.0", "--draft=false", "--repo", "owner/name"] stdin=null
+== forge.download_assets ["v1.0.0", "out"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release download failed (exit -15)","evidence":{"argv":["gh","release","download","v1.0.0","--dir","out","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "download", "v1.0.0", "--dir", "out", "--repo", "owner/name"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_pr [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","pr","view","1","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "t", "b"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr create did not print a pull request URL","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","t","--body","b","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "t", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.mark_ready [1]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "ready", "1", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [1]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "s", "body": "b"}
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "1", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "s", "--body", "b", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 1 is undecidable (exit 0)","evidence":{"argv":["gh","pr","checks","1","--json","name,state,bucket","--repo","owner/name"],"exit_code":0,"stderr":"","stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "1", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#str <html>not json</html>
+
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.commit_runs ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "main", "main.yml"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","run","list","--commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--branch","main","--event","push","--workflow","main.yml","--json","databaseId,workflowName,status,conclusion,attempt,url","--limit","200","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["run", "list", "--commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--branch", "main", "--event", "push", "--workflow", "main.yml", "--json", "databaseId,workflowName,status,conclusion,attempt,url", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.create_release ["v1.0.0", [], "t", "n"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "create", "v1.0.0", "--verify-tag", "--title", "t", "--notes", "n", "--repo", "owner/name"] stdin=null
+== forge.publish_draft ["v1.0.0"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "edit", "v1.0.0", "--draft=false", "--repo", "owner/name"] stdin=null
+== forge.download_assets ["v1.0.0", "out"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "download", "v1.0.0", "--dir", "out", "--repo", "owner/name"] stdin=null

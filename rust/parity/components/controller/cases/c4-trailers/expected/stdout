@@ -1,0 +1,57 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = cd205a1995603dda1edd1c3c83a2689236795ccd
+== commit_trailers ["repo", "cd205a1995603dda1edd1c3c83a2689236795ccd"]
+#json [["Workflow-Checkpoint","CP3"],["Workflow-Work-Item","wi-1 more"]]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "cd205a1995603dda1edd1c3c83a2689236795ccd"] stdin=null
+== commit_trailers ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"] stdin=null
+== commit_trailers ["repo", "nope"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git show failed (exit 128): <stderr of git show>","evidence":{"argv":["git","-C","repo","show","-s","--format=%(trailers:only=true,unfold=true)","--end-of-options","nope"],"exit_code":128,"stderr":"<stderr of git show>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "nope"] stdin=null
+== commit_trailers ["repo", "x"]
+#refusal b'{"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"unexpected trailer line \'no colon\' in x","evidence":{"commit":"x","stdout":"A:b:c\\n\\n \xc3\xa9 : x \xe2\x80\xa8no colon\\n"}}'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "x"] stdin=null
+== commit_trailers ["repo", "x"]
+#json [["A",""]]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "x"] stdin=null
+== parse_trailers ["Key: value\nOther-Key: a\n  folded"]
+#str Key: value
+Other-Key: a folded
+
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\nKey: value\nOther-Key: a\n  folded\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== parse_trailers ["just prose\nover two lines"]
+#str b''
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\njust prose\nover two lines\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== parse_trailers [""]
+#str b''
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\n\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== parse_trailers ["Key: café\nKey: two\n"]
+#str Key: café
+Key: two
+
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\nKey: caf\xc3\xa9\nKey: two\n\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== parse_trailers ["Key= value"]
+#str b''
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\nKey= value\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== parse_trailers ["K: v"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git interpret-trailers failed (exit 5): fatal: é","evidence":{"argv":["git","interpret-trailers","--parse"],"exit_code":5,"stderr":"fatal: é"}}
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\nK: v\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== parse_trailers ["K: v"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git interpret-trailers could not run: [Errno 2] No such file or directory: 'git'","evidence":{"argv":["git","interpret-trailers","--parse"]}}
+== parse_trailers ["K: v"]
+   {"timeout": {"__float__": "0.3"}}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git interpret-trailers could not run: Command '['git', 'interpret-trailers', '--parse']' timed out after 0.3 seconds","evidence":{"argv":["git","interpret-trailers","--parse"]}}
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\nK: v\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)

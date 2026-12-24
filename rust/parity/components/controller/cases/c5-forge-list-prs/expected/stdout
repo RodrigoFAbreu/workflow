@@ -1,0 +1,89 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.list_prs ["milestone/wi-1"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#json [{"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"},{"number":4,"state":"MERGED","is_draft":false,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":"2026-09-01T00:00:00Z","merge_commit":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","title":"feat: a title","body":"the body\n","merge_state":"UNKNOWN"},{"number":3,"state":"CLOSED","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"other","is_cross_repository":true,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list --head milestone/wi-1 returned another head","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'url' = None, not <class 'str'>","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"record":{"number":7,"state":"OPEN","isDraft":true,"headRefName":"milestone/wi-1","headRefOid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","baseRefName":"main","isCrossRepository":false,"url":null,"mergedAt":null,"mergeCommit":null,"title":"feat: a title","body":"the body\n","mergeStateStatus":"CLEAN"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh returned an unexpected pull request record","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"record":{"number":7,"state":"open","isDraft":true,"headRefName":"milestone/wi-1","headRefOid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","baseRefName":"main","isCrossRepository":false,"url":"https://github.com/owner/name/pull/7","mergedAt":null,"mergeCommit":null,"title":"feat: a title","body":"the body\n","mergeStateStatus":"CLEAN"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list returned a full page of 200; the list may be truncated","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+   {"pr_list_limit": 2}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list returned a full page of 2; the list may be truncated","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","2","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "2", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+   {"pr_list_limit": 2}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list returned a full page of 2; the list may be truncated","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","2","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "2", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+   {"pr_list_limit": 2}
+#json [{"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "2", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+   {"pr_list_limit": 2}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list returned a full page of 2; the list may be truncated","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","2","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "2", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'state'","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"record":1}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'state'","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"record":null}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'state'","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"record":[]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not a JSON list","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"stdout":"{\"number\": 7, \"state\": \"OPEN\", \"isDraft\": true, \"headRefName\": \"milestone/wi-1\", \"headRefOid\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"baseRefName\": \"main\", \"isCrossRepository\": false, \"url\": \"https://github.com/owner/name/pull/7\", \"mergedAt\": null, \"mergeCommit\": null, \"title\": \"feat: a title\", \"body\": \"the body\\n\", \"mergeStateStatus\": \"CLEAN\"}\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 1)","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 1)","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"exit_code":1,"stderr":"","stdout":"[{\"number\": 7, \"state\": \"OPEN\", \"isDraft\": true, \"headRefName\": \"milestone/wi-1\", \"headRefOid\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"baseRefName\": \"main\", \"isCrossRepository\": false, \"url\": \"https://github.com/owner/name/pull/7\", \"mergedAt\": null, \"mergeCommit\": null, \"title\": \"feat: a title\", \"body\": \"the body\\n\", \"mergeStateStatus\": \"CLEAN\"}]\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs [""]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["--web"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "--web", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["ünï\nx y"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 1)","evidence":{"argv":["gh","pr","list","--head","ünï\nx y","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "ünï\nx y", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null

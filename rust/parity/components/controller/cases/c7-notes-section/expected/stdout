@@ -1,0 +1,58 @@
+== ["release_notes.extract_section", "# M\n\n## Goal\n\nx\n\n## Release notes\n\n\nFirst line.\n\n### Sub\n- item\n  \n\n## Next\nno\n", "Release notes"]
+   {"ok": "First line.\n\n### Sub\n- item"}
+== ["release_notes.extract_section", "# M\n\n## Goal\n\nx\n\n## Release notes\n\n\nFirst line.\n\n### Sub\n- item\n  \n\n## Next\nno\n", "Next"]
+   {"ok": "no"}
+== ["release_notes.extract_section", "# M\n\n## Goal\n\nx\n\n## Release notes\n\n\nFirst line.\n\n### Sub\n- item\n  \n\n## Next\nno\n", "Goal"]
+   {"ok": "x"}
+== ["release_notes.extract_section", "# M\n\n## Goal\n\nx\n\n## Release notes\n\n\nFirst line.\n\n### Sub\n- item\n  \n\n## Next\nno\n", "M"]
+   {"ok": null}
+== ["release_notes.extract_section", "", ""]
+   {"ok": null}
+== ["release_notes.extract_section", "## \nx", ""]
+   {"ok": "x"}
+== ["release_notes.extract_section", "## Release notes\nonly\n", "Release notes"]
+   {"ok": "only"}
+== ["release_notes.extract_section", "## Release notes and more\nx\n", "Release notes"]
+   {"ok": null}
+== ["release_notes.extract_section", "### Release notes\nx\n", "Release notes"]
+   {"ok": null}
+== ["release_notes.extract_section", " ## Release notes\nx", "Release notes"]
+   {"ok": null}
+== ["release_notes.extract_section", "## Release notes \nx", "Release notes"]
+   {"ok": null}
+== ["release_notes.extract_section", "## Release notes\n\n   \n## Next\n", "Release notes"]
+   {"ok": ""}
+== ["release_notes.extract_section", "## Release notes", "Release notes"]
+   {"ok": ""}
+== ["release_notes.extract_section", "## a\n1\n## a\n2", "a"]
+   {"ok": "1"}
+== ["release_notes.extract_section", "## a\r\nx\r\n\r\n## b\r\n", "a"]
+   {"ok": "x\r"}
+== ["release_notes.extract_section", "## a\r\r\nx", "a"]
+   {"ok": null}
+== ["release_notes.extract_section", "## a\rx\n## a\ny", "a"]
+   {"ok": "y"}
+== ["release_notes.extract_section", "## a\nx\n##\ty\n##b\n##\n## ", "a"]
+   {"ok": "x\n##\ty\n##b\n##"}
+== ["release_notes.extract_section", "## a\n \n\u001f\n x \n \n", "a"]
+   {"ok": " x "}
+== ["release_notes.extract_section", "## a\nx ## by", "a"]
+   {"ok": "x ## by"}
+== ["release_notes.extract_section", "## é\nü", "é"]
+   {"ok": "ü"}
+== ["release_notes.trim", ""]
+   {"ok": ""}
+== ["release_notes.trim", "\n"]
+   {"ok": ""}
+== ["release_notes.trim", " \n\t\n"]
+   {"ok": ""}
+== ["release_notes.trim", "a"]
+   {"ok": "a"}
+== ["release_notes.trim", "\n\n a \n\nb \n \n"]
+   {"ok": " a \n\nb "}
+== ["release_notes.trim", "\r\na\r\n"]
+   {"ok": "a\r"}
+== ["release_notes.trim", "\na"]
+   {"ok": "a"}
+== ["release_notes.trim", "​\na\n"]
+   {"ok": "​\na"}

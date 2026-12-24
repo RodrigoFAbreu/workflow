@@ -1,0 +1,49 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+== config_probe ["repo", ["--get-regexp", "^hook\\."]]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--get-regexp", "^hook\\."] stdin=null
+== config_probe ["repo", ["--get-regexp", "^hook\\."]]
+#str hook.x.event post-merge
+
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--get-regexp", "^hook\\."] stdin=null
+== config_probe ["repo", ["--get-regexp", "["]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 6): <stderr of git config>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","config","--get-regexp","["],"exit_code":6,"stderr":"<stderr of git config>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--get-regexp", "["] stdin=null
+== config_probe ["repo", ["--bad-option"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 129): <stderr of git config>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","config","--bad-option"],"exit_code":129,"stderr":"<stderr of git config>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--bad-option"] stdin=null
+== checkout_branch_at ["repo", "work", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "checkout", "-q", "-B", "work", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "--"] stdin=null
+   -repo: HEAD refs/heads/main
+   +repo: HEAD refs/heads/work
+   +repo: ref refs/heads/work 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   -repo: index '100644 78981922613b2afb6025042ff6bd878ac1994e85 0\ta.txt'
+   -repo: file b'a.txt' - 87428fc522803d31
+== checkout_branch_at ["repo", "work", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "checkout", "-q", "-B", "work", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "--"] stdin=null
+   -repo: ref refs/heads/work 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   +repo: ref refs/heads/work f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   +repo: index '100644 78981922613b2afb6025042ff6bd878ac1994e85 0\ta.txt'
+   +repo: file b'a.txt' - 87428fc522803d31
+== checkout_branch_at ["repo", "work", "nope"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c failed (exit 128): <stderr of git checkout>","evidence":{"argv":["git","-C","repo","-c","core.hooksPath=/dev/null","-c","gc.auto=0","-c","maintenance.auto=false","checkout","-q","-B","work","nope","--"],"exit_code":128,"stderr":"<stderr of git checkout>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "checkout", "-q", "-B", "work", "nope", "--"] stdin=null
+== switch ["repo", "main"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "switch", "--no-guess", "main"] stdin=null
+   -repo: HEAD refs/heads/work
+   +repo: HEAD refs/heads/main
+   +repo: status '?? hook-ran'
+   +repo: file b'hook-ran' - f4472a14b6160e58

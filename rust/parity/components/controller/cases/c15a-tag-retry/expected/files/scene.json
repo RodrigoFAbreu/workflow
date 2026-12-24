@@ -1,0 +1,12 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  {"tag": "v1.0.0", "at": "$a"},
+  {"release": "v1.0.0", "at": "$a"}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "options": {"tag_retry": true, "verify_assets": false}, "on": [{"at": ["git", "ls-remote"], "nth": 1, "out": ""}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "options": {"tag_retry": true}, "on": [{"at": ["git", "ls-remote"], "nth": 1, "out": ""}, {"at": ["git", "ls-remote"], "nth": 2, "out": ""}, {"at": ["git", "ls-remote"], "nth": 3, "out": ""}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "options": {"tag_retry": true, "verify_assets": false}, "on": [{"at": ["git", "ls-remote"], "nth": 1, "out": ""}, {"at": ["git", "ls-remote"], "nth": 2, "out": ""}, {"at": ["git", "ls-remote"], "nth": 3, "out": ""}, {"at": ["git", "ls-remote"], "nth": 4, "out": ""}, {"at": ["git", "ls-remote"], "nth": 5, "out": ""}, {"at": ["git", "ls-remote"], "nth": 6, "out": ""}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "on": [{"at": ["git", "ls-remote"], "nth": 1, "out": ""}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "options": {"tag_retry": true, "verify_assets": false}}]
+}

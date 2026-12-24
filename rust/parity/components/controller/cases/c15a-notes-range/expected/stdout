@@ -1,0 +1,122 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = c3219148d23a80dabf744c9737aeb282a775e65c
+b = 2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c
+c = 0227e881d5336c225c782e93ed197e6f1403f564
+d = 6b6fdb91a9e10167e77b61181e4c319d7d1dad76
+e = 70fc88cef52a7cb372b1f32821e3bed1411c12c3
+f = b5fe7532be8d6e54dcbff06253b9b2e8160953cf
+g = 975b62f6a509424dca5b58d7f24a40f4ab277997
+== range_notes ["$root/repo", "$a", [null, "$a"], "v9"]
+#json {"text":"First.","used":[{"commit":"c3219148d23a80dabf744c9737aeb282a775e65c","block":{"work_item_id":"one","digest":"6ccbae3c549451073bfcd5d56254fc65cba81b7c44192ef9fb4e68b91872d342","notes":"First.","problem":null}}],"superseded":[],"summary":"included one (c3219148d23a80dabf744c9737aeb282a775e65c)"}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "c3219148d23a80dabf744c9737aeb282a775e65c"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "9e4d13c5d692745c913315b365ac5d127f4b85a8"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "c3219148d23a80dabf744c9737aeb282a775e65c"] stdin=null
+== range_notes ["$root/repo", "$a", [null, "$c"], "v9"]
+#json {"text":"### two\n\nSecond.\n\n- x\n\n### one\n\nFirst, better.","used":[{"commit":"2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c","block":{"work_item_id":"two","digest":"57e1ad8c58eaf1e69334301e95a130422881b007975ac4f8cfd0868ca3f08c4c","notes":"Second.\n\n- x","problem":null}},{"commit":"0227e881d5336c225c782e93ed197e6f1403f564","block":{"work_item_id":"one","digest":"7794bbe2d4ec293387efd73521496625d012d7c673c40504ce75e5ddcddf0918","notes":"First, better.","problem":null}}],"superseded":[["c3219148d23a80dabf744c9737aeb282a775e65c","one"]],"summary":"included two (2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c), one (0227e881d5336c225c782e93ed197e6f1403f564); superseded one (c3219148d23a80dabf744c9737aeb282a775e65c)"}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "0227e881d5336c225c782e93ed197e6f1403f564"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "9e4d13c5d692745c913315b365ac5d127f4b85a8"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "c3219148d23a80dabf744c9737aeb282a775e65c"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "0227e881d5336c225c782e93ed197e6f1403f564"] stdin=null
+== range_notes ["$root/repo", "$a", ["$a", "$b"], "v9"]
+#json {"text":"Second.\n\n- x","used":[{"commit":"2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c","block":{"work_item_id":"two","digest":"57e1ad8c58eaf1e69334301e95a130422881b007975ac4f8cfd0868ca3f08c4c","notes":"Second.\n\n- x","problem":null}}],"superseded":[],"summary":"included two (2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c)"}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "c3219148d23a80dabf744c9737aeb282a775e65c..2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"] stdin=null
+== range_notes ["$root/repo", "$a", ["$b", "$b"], "v9"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v9 are missing: no commit of the release range carries a release-notes block; fix: supply the notes in a later trunk commit, which the publish then releases, whose message carries a release-notes block for each milestone of the range: the merged pull request's block copied verbatim, or one printed by `python3 tools/release.py notes-block --work-item <id> <file>`; or opt out for this release: a trunk commit that removes {release_notes} from release.publication.notes in .workflow-controller/policy.json makes the publish render the fixed text","evidence":{"notes_outcome":"missing","notes_problems":["no commit of the release range carries a release-notes block"],"release_range":["2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c","2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c..2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"] stdin=null
+== range_notes ["$root/repo", "$a", ["$c", "$d"], "v9"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v9 are missing: no commit of the release range carries a release-notes block; fix: supply the notes in a later trunk commit, which the publish then releases, whose message carries a release-notes block for each milestone of the range: the merged pull request's block copied verbatim, or one printed by `python3 tools/release.py notes-block --work-item <id> <file>`; or opt out for this release: a trunk commit that removes {release_notes} from release.publication.notes in .workflow-controller/policy.json makes the publish render the fixed text","evidence":{"notes_outcome":"missing","notes_problems":["no commit of the release range carries a release-notes block"],"release_range":["0227e881d5336c225c782e93ed197e6f1403f564","6b6fdb91a9e10167e77b61181e4c319d7d1dad76"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "0227e881d5336c225c782e93ed197e6f1403f564..6b6fdb91a9e10167e77b61181e4c319d7d1dad76"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "6b6fdb91a9e10167e77b61181e4c319d7d1dad76"] stdin=null
+== range_notes ["$root/repo", "$a", ["$d", "$e"], "v9"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v9 are unverified: commit 70fc88cef52a7cb372b1f32821e3bed1411c12c3: the notes of three have SHA-256 8f6684b56dc41a02cca06030cb05f9f2a83092e7d86ce013f0467f2367be66c2, the marker records 0000000000000000000000000000000000000000000000000000000000000000; fix: supply the notes in a later trunk commit, which the publish then releases, whose message carries a release-notes block for three: the merged pull request's block copied verbatim, or one printed by `python3 tools/release.py notes-block --work-item <id> <file>`; or opt out for this release: a trunk commit that removes {release_notes} from release.publication.notes in .workflow-controller/policy.json makes the publish render the fixed text","evidence":{"notes_outcome":"unverified","notes_problems":["commit 70fc88cef52a7cb372b1f32821e3bed1411c12c3: the notes of three have SHA-256 8f6684b56dc41a02cca06030cb05f9f2a83092e7d86ce013f0467f2367be66c2, the marker records 0000000000000000000000000000000000000000000000000000000000000000"],"release_range":["6b6fdb91a9e10167e77b61181e4c319d7d1dad76","70fc88cef52a7cb372b1f32821e3bed1411c12c3"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "6b6fdb91a9e10167e77b61181e4c319d7d1dad76..70fc88cef52a7cb372b1f32821e3bed1411c12c3"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "70fc88cef52a7cb372b1f32821e3bed1411c12c3"] stdin=null
+== range_notes ["$root/repo", "$a", ["$d", "$f"], "v9"]
+#json {"text":"Good.","used":[{"commit":"b5fe7532be8d6e54dcbff06253b9b2e8160953cf","block":{"work_item_id":"three","digest":"2c33dcef91e066247cc05cc403f99dcf572e5bb8f45656fec462270e689916b6","notes":"Good.","problem":null}}],"superseded":[["70fc88cef52a7cb372b1f32821e3bed1411c12c3","three"]],"summary":"included three (b5fe7532be8d6e54dcbff06253b9b2e8160953cf); superseded three (70fc88cef52a7cb372b1f32821e3bed1411c12c3)"}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "6b6fdb91a9e10167e77b61181e4c319d7d1dad76..b5fe7532be8d6e54dcbff06253b9b2e8160953cf"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "70fc88cef52a7cb372b1f32821e3bed1411c12c3"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "b5fe7532be8d6e54dcbff06253b9b2e8160953cf"] stdin=null
+== range_notes ["$root/repo", "$a", ["$f", "$g"], "v9"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v9 are missing: no commit of the release range carries a release-notes block; fix: supply the notes in a later trunk commit, which the publish then releases, whose message carries a release-notes block for each milestone of the range: the merged pull request's block copied verbatim, or one printed by `python3 tools/release.py notes-block --work-item <id> <file>`; or opt out for this release: a trunk commit that removes {release_notes} from release.publication.notes in .workflow-controller/policy.json makes the publish render the fixed text","evidence":{"notes_outcome":"missing","notes_problems":["no commit of the release range carries a release-notes block"],"release_range":["b5fe7532be8d6e54dcbff06253b9b2e8160953cf","975b62f6a509424dca5b58d7f24a40f4ab277997"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "b5fe7532be8d6e54dcbff06253b9b2e8160953cf..975b62f6a509424dca5b58d7f24a40f4ab277997"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "975b62f6a509424dca5b58d7f24a40f4ab277997"] stdin=null
+== range_notes ["$root/repo", "$a", [null, "$g"], "v9"]
+#json {"text":"### two\n\nSecond.\n\n- x\n\n### one\n\nFirst, better.\n\n### three\n\nGood.","used":[{"commit":"2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c","block":{"work_item_id":"two","digest":"57e1ad8c58eaf1e69334301e95a130422881b007975ac4f8cfd0868ca3f08c4c","notes":"Second.\n\n- x","problem":null}},{"commit":"0227e881d5336c225c782e93ed197e6f1403f564","block":{"work_item_id":"one","digest":"7794bbe2d4ec293387efd73521496625d012d7c673c40504ce75e5ddcddf0918","notes":"First, better.","problem":null}},{"commit":"b5fe7532be8d6e54dcbff06253b9b2e8160953cf","block":{"work_item_id":"three","digest":"2c33dcef91e066247cc05cc403f99dcf572e5bb8f45656fec462270e689916b6","notes":"Good.","problem":null}}],"superseded":[["c3219148d23a80dabf744c9737aeb282a775e65c","one"],["70fc88cef52a7cb372b1f32821e3bed1411c12c3","three"]],"summary":"included two (2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c), one (0227e881d5336c225c782e93ed197e6f1403f564), three (b5fe7532be8d6e54dcbff06253b9b2e8160953cf); superseded one (c3219148d23a80dabf744c9737aeb282a775e65c), three (70fc88cef52a7cb372b1f32821e3bed1411c12c3)"}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "975b62f6a509424dca5b58d7f24a40f4ab277997"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "9e4d13c5d692745c913315b365ac5d127f4b85a8"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "c3219148d23a80dabf744c9737aeb282a775e65c"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "0227e881d5336c225c782e93ed197e6f1403f564"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "6b6fdb91a9e10167e77b61181e4c319d7d1dad76"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "70fc88cef52a7cb372b1f32821e3bed1411c12c3"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "b5fe7532be8d6e54dcbff06253b9b2e8160953cf"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "975b62f6a509424dca5b58d7f24a40f4ab277997"] stdin=null
+== range_notes ["$root/repo", "$a", ["$a", "nothing"], "v9"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v9 are unreadable: git -C <ROOT>/repo rev-list --first-parent --reverse --format=%H%x00%s --end-of-options c3219148d23a80dabf744c9737aeb282a775e65c..nothing failed (exit 128): git rev-list failed (exit 128): <stderr of git rev-list>; fix: rerun the publish","evidence":{"notes_outcome":"unreadable","git":{"argv":["git","-C","<ROOT>/repo","rev-list","--first-parent","--reverse","--format=%H%x00%s","--end-of-options","c3219148d23a80dabf744c9737aeb282a775e65c..nothing"],"exit_code":128,"stderr":"<stderr of git rev-list>"}}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "c3219148d23a80dabf744c9737aeb282a775e65c..nothing"] stdin=null
+== range_notes ["$root/repo", "$a", [null, "$b"], "v9"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v9 are unreadable: git -C <ROOT>/repo cat-file commit 2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c failed (exit 128): git cat-file commit 2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c failed (exit 128): broken; fix: rerun the publish","evidence":{"notes_outcome":"unreadable","git":{"argv":["git","-C","<ROOT>/repo","cat-file","commit","2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"],"exit_code":128,"stderr":"broken","commit":"2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"}}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "9e4d13c5d692745c913315b365ac5d127f4b85a8"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "c3219148d23a80dabf744c9737aeb282a775e65c"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"] stdin=null
+== range_notes ["$root/repo", "$a", [null, "$b"], "v9"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v9 are unreadable: git -C <ROOT>/repo rev-list --first-parent --reverse --format=%H%x00%s --end-of-options 2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c failed (exit 128): git rev-list failed (exit 128): broken; fix: rerun the publish","evidence":{"notes_outcome":"unreadable","git":{"argv":["git","-C","<ROOT>/repo","rev-list","--first-parent","--reverse","--format=%H%x00%s","--end-of-options","2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"],"exit_code":128,"stderr":"broken"}}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"] stdin=null
+== range_notes ["$root/repo", "$a", [null, "$b"], "v9"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v9 are unreadable: git failed: git rev-list returned an odd listing: 'odd\\n'; fix: rerun the publish","evidence":{"notes_outcome":"unreadable","git":{"stdout":"odd\n"}}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c3219148d23a80dabf744c9737aeb282a775e65c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "2c6c9487a7df350c75e363d57e68ea0ec7c9bd2c"] stdin=null

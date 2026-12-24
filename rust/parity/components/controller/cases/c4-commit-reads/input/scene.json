@@ -1,0 +1,38 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n"}, "message": "feat: two\nlines é (#3)\n\nbody\n\nKey: value\n"},
+    ["git", "repo", "switch", "-q", "-c", "side", "$base"],
+    {"commit": "repo", "as": "side", "files": {"b.txt": "b\n"}},
+    ["git", "repo", "switch", "-q", "main"],
+    ["git", "repo", "merge", "-q", "--no-ff", "-m", "Merge side", "side"],
+    {"commit": "repo", "as": "merge", "files": {}, "message": "after the merge\n"},
+    ["git", "repo", "switch", "-q", "-c", "blank"],
+    ["git", "repo", "commit", "-q", "--allow-empty", "--allow-empty-message", "-m", ""],
+    {"commit": "repo", "as": "empty", "files": {}, "message": "last\n"}
+  ],
+  "calls": [
+    {"call": "commit_parents", "args": ["repo", "$merge"]},
+    {"call": "commit_parents", "args": ["repo", "$base"]},
+    {"call": "commit_parents", "args": ["repo", "nope"]},
+    {"call": "commit_parents", "args": ["repo", "x"], "replies": [{"out": ""}]},
+    {"call": "tree_of", "args": ["repo", "$one"]},
+    {"call": "tree_of", "args": ["repo", "nope"]},
+    {"call": "commit_subject", "args": ["repo", "$one"]},
+    {"call": "commit_subject", "args": ["repo", "$empty"]},
+    {"call": "commit_subject", "args": ["repo", "nope"]},
+    {"call": "commit_subject", "args": ["repo", "x"], "replies": [{"out": "two\n\n"}]},
+    {"call": "commit_subject", "args": ["repo", "x"], "replies": [{"out_hex": "ff0d0a"}]},
+    {"call": "commit_identity", "args": ["repo", "$one"]},
+    {"call": "commit_identity", "args": ["repo", "nope"]},
+    {"call": "first_parent_subjects", "args": ["repo", null, "$merge"]},
+    {"call": "first_parent_subjects", "args": ["repo", "$one", "$merge"]},
+    {"call": "first_parent_subjects", "args": ["repo", "$merge", "$merge"]},
+    {"call": "first_parent_subjects", "args": ["repo", null, "nope"]},
+    {"call": "first_parent_subjects", "args": ["repo", null, "$empty"]},
+    {"call": "first_parent_subjects", "args": ["repo", null, "x"], "replies": [{"out": "commit a\n"}]},
+    {"call": "first_parent_subjects", "args": ["repo", null, "x"], "replies": [{"out": "commit 0000000000000000000000000000000000000000\n0000000000000000000000000000000000000000\n"}]},
+    {"call": "first_parent_subjects", "args": ["repo", null, "x"], "replies": [{"out": "commit 0000000000000000000000000000000000000000\n000000000000000000000000000000000000000\u0000s\n"}]},
+    {"call": "first_parent_subjects", "args": ["repo", null, "x"], "replies": [{"out": "commit abc\nabc\u0000s\n"}]},
+    {"call": "first_parent_subjects", "args": ["repo", null, "x"], "replies": [{"out": "commit 0000000000000000000000000000000000000000\n0000000000000000000000000000000000000000\u0000a b\u0000c"}]}
+  ]
+}

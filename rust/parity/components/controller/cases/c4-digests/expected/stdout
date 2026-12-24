@@ -1,0 +1,21 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = 0d9640e8d7abd432cc56790df95b934c93afe94c
+== tracked_change_digests ["repo"]
+#json {}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== tracked_change_digests ["repo"]
+#json {":n.txt":{"entry":"MM :n.txt","comparable":true,"staged":"100644 0cfbf08886fca9a91cb753ec8734c84fcbe52c9f","digest":"1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2","executable":false},"a.txt":{"entry":" M a.txt","comparable":true,"staged":"100644 78981922613b2afb6025042ff6bd878ac1994e85","digest":"27dd8ed44a83ff94d557f9fd0412ed5a8cbca69ea04922d88c01184a07300a5a","executable":false},"dir/b c.txt":{"entry":" M dir/b c.txt","comparable":true,"staged":"100644 61780798228d17af2d34fce4cfbdf35556832472","digest":"0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f","executable":true},"kept.txt":{"entry":"D  kept.txt","comparable":true,"staged":null,"digest":"19732980d68fbd00358a0a4d98246c960400b87e4fa2a2e155db98be2b42ed6c","executable":false},"link.txt":{"entry":" T link.txt","comparable":false},"moved.txt":{"entry":"R  moved.txt","comparable":true,"staged":"100644 1fe83aec9e187164da3aad92b197bf750d40972d","source":"gone.txt","digest":"631a3c663cd14fb176b44b926a8a896b8828dff9eec907dfefb93ecde575be51","executable":false},"new.txt":{"entry":" A new.txt","comparable":true,"staged":"100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391","digest":"a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0","executable":false},"removed.txt":{"entry":"D  removed.txt","comparable":true,"staged":null,"digest":"deleted","executable":"deleted"},"é.txt":{"entry":" D é.txt","comparable":true,"staged":"100644 d905d9da82c97264ab6f4920e20242e088850ce9","digest":"deleted","executable":"deleted"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal):n.txt", ":(literal)a.txt", ":(literal)dir/b c.txt", ":(literal)kept.txt", ":(literal)link.txt", ":(literal)moved.txt", ":(literal)new.txt", ":(literal)removed.txt", ":(literal)é.txt"] stdin=null
+== tracked_change_digests ["repo"]
+   {"env": {"GIT_LITERAL_PATHSPECS": "1"}}
+#json {":n.txt":{"entry":"MM :n.txt","comparable":false},"a.txt":{"entry":" M a.txt","comparable":false},"dir/b c.txt":{"entry":" M dir/b c.txt","comparable":false},"kept.txt":{"entry":"D  kept.txt","comparable":true,"staged":null,"digest":"19732980d68fbd00358a0a4d98246c960400b87e4fa2a2e155db98be2b42ed6c","executable":false},"link.txt":{"entry":" T link.txt","comparable":false},"moved.txt":{"entry":"R  moved.txt","comparable":false,"source":"gone.txt"},"new.txt":{"entry":" A new.txt","comparable":false},"removed.txt":{"entry":"D  removed.txt","comparable":true,"staged":null,"digest":"deleted","executable":"deleted"},"é.txt":{"entry":" D é.txt","comparable":false}}
+   env GH_PROMPT_DISABLED=1 GIT_LITERAL_PATHSPECS=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal):n.txt", ":(literal)a.txt", ":(literal)dir/b c.txt", ":(literal)kept.txt", ":(literal)link.txt", ":(literal)moved.txt", ":(literal)new.txt", ":(literal)removed.txt", ":(literal)é.txt"] stdin=null
+== tracked_change_digests ["nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git status failed (exit 128): <stderr of git status>","evidence":{"argv":["git","-C","nowhere","status","--porcelain","--untracked-files=no","-z"],"exit_code":128,"stderr":"<stderr of git status>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null

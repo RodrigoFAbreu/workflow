@@ -1,0 +1,30 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: new", "body": "new body\n"}, "gh": [{"out": "https://github.com/owner/name/pull/7"}, {"like": "pr", "with": {"title": "fix: new", "body": "new body\r\n"}}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "docs: only"}, "gh": [{}, {"like": "pr", "with": {"title": "docs: only"}}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"body": "x\n\n"}, "gh": [{}, {"like": "pr", "with": {"body": "x"}}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "", "body": ""}, "gh": [{}, {"like": "pr", "with": {"title": "", "body": ""}}]},
+    {"call": "forge.edit_pr", "args": [7]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": null, "body": null}},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"like": "pr"}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"body": "other"}, "gh": [{}, {"like": "pr"}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x", "body": "other"}, "gh": [{}, {"like": "pr", "with": {"body": "other"}}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x", "body": "other"}, "gh": [{}, {"like": "pr", "with": {"title": "fix: x"}}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"like": "pr", "with": {"title": "fix: x "}}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "a\nb"}, "gh": [{}, {"like": "pr", "with": {"title": "a\r\nb"}}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{"exit": 1, "err": "Pull request #7 is closed\n"}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"exit": 1, "err": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com\n"}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"exit": 4, "err": "To get started with GitHub CLI, please run:  gh auth login\n"}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"out": "<html>not json</html>\n"}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"out": ""}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"exit": 1, "like": "pr"}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"signal": 9}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{"vanish": true}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"like": "pr", "with": {"number": 8, "title": "fix: x"}}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x", "timeout": 4}, "gh": [{}, {"hang": 60}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x", "timeout": 4}, "gh": [{"hang": 60}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "fix: x"}, "gh": [{}, {"like": "pr", "with": {"state": "MERGED", "title": "fix: x", "mergeCommit": {"oid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}}}]},
+    {"call": "forge.edit_pr", "args": [7], "options": {"title": "--web", "body": "é"}, "gh": [{}, {"like": "pr", "with": {"title": "--web", "body": "é"}}]}
+  ]
+}

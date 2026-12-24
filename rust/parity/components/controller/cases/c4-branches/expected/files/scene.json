@@ -1,0 +1,31 @@
+{
+  "setup": [
+    ["git", "repo", "switch", "-q", "-c", "ahead"],
+    {"commit": "repo", "as": "ahead", "files": {"a.txt": "a\n"}},
+    ["git", "repo", "switch", "-q", "-c", "side", "$base"],
+    {"commit": "repo", "as": "side", "files": {"s.txt": "s\n"}},
+    ["git", "repo", "switch", "-q", "main"],
+    ["git", ".", "init", "-q", "--initial-branch=trunk", "unborn"]
+  ],
+  "calls": [
+    {"before": [{"write": "repo/README.md", "text": "in flight\n"}], "call": "create_and_switch", "args": ["repo", "milestone/wi-1"]},
+    {"call": "create_and_switch", "args": ["repo", "main"]},
+    {"call": "create_and_switch", "args": ["repo", "bad..name"]},
+    {"call": "create_and_switch", "args": ["nowhere", "x"]},
+    {"call": "switch", "args": ["repo", "main"]},
+    {"call": "switch_at_head", "args": ["repo", "main"]},
+    {"call": "switch_at_head", "args": ["repo", "ahead"]},
+    {"call": "switch_at_head", "args": ["repo", "absent"]},
+    {"call": "switch_at_head", "args": ["unborn", "absent"]},
+    {"before": [["git", "repo", "checkout", "-q", "--", "README.md"]], "call": "switch", "args": ["repo", "ahead"]},
+    {"call": "switch", "args": ["repo", "absent"]},
+    {"before": [{"write": "repo/new.txt", "text": "untracked\n"}], "call": "switch", "args": ["repo", "main"]},
+    {"before": [{"write": "repo/a.txt", "text": "in the way\n"}], "call": "switch", "args": ["repo", "ahead"]},
+    {"before": [{"remove": "repo/a.txt"}], "call": "fast_forward", "args": ["repo", "main", "ahead"]},
+    {"call": "fast_forward", "args": ["repo", "main", "ahead"]},
+    {"call": "fast_forward", "args": ["repo", "ahead", "main"]},
+    {"call": "fast_forward", "args": ["repo", "main", "nope"]},
+    {"before": [["git", "repo", "switch", "-q", "side"]], "call": "fast_forward", "args": ["repo", "side", "main"]},
+    {"before": [["git", "repo", "switch", "-q", "--detach"]], "call": "fast_forward", "args": ["repo", "side", "main"]}
+  ]
+}

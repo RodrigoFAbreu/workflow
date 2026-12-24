@@ -1,0 +1,21 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "first", "files": {"docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi-1\": {\"amendment_history\": [{\"requested_at\": \"2026-01-01T00:00:00Z\", \"reason\": \"r\", \"resolved_at_plan_revision\": 2, \"reconciliation_outcome\": \"same_content\", \"resolved_review_content_id\": \"abc\"}]}}}"}}
+  ],
+  "calls": [
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "before": [{"mkdir": "repo/.git/ai-workflow"}, {"mkdir": "elsewhere"}, {"link": "repo/.git/ai-workflow/checkpoint-claims", "to": "$root/elsewhere"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "before": [{"remove": "repo/.git/ai-workflow/checkpoint-claims"}, {"link": "repo/.git/ai-workflow/checkpoint-claims", "to": "none"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "before": [{"remove": "repo/.git/ai-workflow/checkpoint-claims"}, {"write": "repo/.git/ai-workflow/checkpoint-claims", "text": "x"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "before": [{"remove": "repo/.git/ai-workflow/checkpoint-claims"}, {"fifo": "repo/.git/ai-workflow/checkpoint-claims"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "before": [{"remove": "repo/.git/ai-workflow/checkpoint-claims"}, ["git", "repo", "config", "--file", ".git/moved", "a.b", "c"]], "git": [{"out": "$root/repo/.git/moved\n"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [{"out": "$root/none\n"}, {"out": "worktree $root/repo\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [{"out": "$root/elsewhere//.\n"}, {"out": "worktree $root/repo\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [{"exit": 128, "err": "fatal: not a git repository\n"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [{"out": ""}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [{"out": "a\nb\n"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "options": {"timeout": 3}, "git": [{"hang": 60}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [{"out": "$root/a\u0000b\n"}]},
+    {"call": "checkpoint_claims.check", "args": ["re\u0000po", "wi-1"]},
+    {"call": "checkpoint_claims.check", "args": ["none", "wi-1"], "git": [{"exit": 128, "err": "fatal: cannot change to 'none'\n"}]}
+  ]
+}

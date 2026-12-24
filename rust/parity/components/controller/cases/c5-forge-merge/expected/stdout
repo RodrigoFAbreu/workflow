@@ -1,0 +1,136 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "subject": "feat: a title (#7)", "body": "the body\n"}
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "subject": "feat: a title (#7)", "body": "the body\n"}
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "", "body": ""}
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "", "--body", "", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "--auto", "body": "--admin\n\n'x' é"}
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "--auto", "--body", "--admin\n\n'x' é", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not 'aaaaaaaaaaaa'
+== forge.merge_squash [7]
+   {"head": "", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not ''
+== forge.merge_squash [7]
+   {"head": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n'
+== forge.merge_squash [7]
+   {"head": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not ' aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+== forge.merge_squash [7]
+   {"head": "HEAD", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not 'HEAD'
+== forge.merge_squash [7]
+   {"head": "it's", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not "it's"
+== forge.merge_squash [7]
+   {"head": "éééééééééééééééééééé", "subject": "feat: a title (#7)", "body": "the body\n"}
+#exception ValueError: merge_squash needs a full commit id, not 'éééééééééééééééééééé'
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 1)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":1,"stderr":"GraphQL: Head branch was modified. Review and try the merge again. (mergePullRequest)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 1)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":1,"stderr":"X Pull request #7 is not mergeable: the base branch policy prohibits the merge.\nTo have the pull request merged after all the requirements have been met, add the `--auto` flag.","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 1)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":1,"stderr":"GraphQL: Pull Request is still a draft (mergePullRequest)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 1)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":1,"stderr":"X Pull request #7 was already closed","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 1)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 4)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 1)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 8)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":8,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit 255)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":255,"stderr":"","stdout":"merged"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit -15)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr merge failed (exit -9)","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"],"exit_code":-9,"stderr":"","stdout":"✓ Squashed and merged pull request #7\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n", "timeout": 4}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'pr', 'merge', '7', '--squash', '--match-head-commit', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '--subject', 'feat: a title (#7)', '--body', 'the body\\n', '--repo', 'owner/name']' timed out after 4 seconds","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "merge", "7", "--squash", "--match-head-commit", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--subject", "feat: a title (#7)", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "feat: a title (#7)", "body": "the body\n"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","merge","7","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","feat: a title (#7)","--body","the body\n","--repo","owner/name"]}}
+== forge.merge_squash [7]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "a\u0000b", "body": "the body\n"}
+#exception ValueError: embedded null byte
+== forge.view_pr [7]
+#json {"number":7,"state":"MERGED","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":"2026-10-01T12:00:00Z","merge_commit":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","title":"feat: a title","body":"the body\n","merge_state":"UNKNOWN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null

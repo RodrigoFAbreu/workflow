@@ -1,0 +1,30 @@
+{
+  "record": true,
+  "calls": [
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "\n"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\tother\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\té'\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out_hex": "ff09fe00"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100644 blob\t.workflow-controller/policy.json\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb x\t.workflow-controller/policy.json\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t.workflow-controller/policy.json\u0000100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\tx\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb .workflow-controller/policy.json\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "120000 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t.workflow-controller/policy.json\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "160000 commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t.workflow-controller/policy.json\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100664 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t.workflow-controller/policy.json\u0000"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out_hex": "ffc3a920626c6f622061092e776f726b666c6f772d636f6e74726f6c6c65722f706f6c6963792e6a736f6e00"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100755\u000bblob \n bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t.workflow-controller/policy.json\u0000"}, {"out": "text"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t.workflow-controller/policy.json\u0000"}, {"out_hex": "00ff"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t.workflow-controller/policy.json\u0000"}, {}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"out": "100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t.workflow-controller/policy.json\u0000"}, {"exit": 128, "err": " no blob \n", "out": "x"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"exit": 128, "err_hex": "ff20c2a00a"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"exit": 1}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "replies": [{"signal": 15, "out": "x"}]},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "git": "missing"},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "git": "denied"},
+    {"call": ["repo_policy.read_committed_policy_bytes", "$root/repo"], "git": "no-shebang"},
+    {"call": ["repo_policy.read_committed_policy", "$root/repo"], "replies": [{"out": "100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\t.workflow-controller/policy.json\u0000"}, {"exit": 1}]}
+  ]
+}

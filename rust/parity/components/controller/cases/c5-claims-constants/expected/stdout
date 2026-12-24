@@ -1,0 +1,51 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== checkpoint_claims.constants []
+#json {"CLAIMS_RELDIR":"ai-workflow/checkpoint-claims","WITNESS_SCHEMA_VERSION":1,"WITNESS_STATUSES":["NONE","OPEN","RESOLVED","RESOLVING"],"OPEN_STATUSES":["OPEN","RESOLVING"],"RESOLUTION_TIME_KEYS":["reconciliation_outcome","resolved_at_plan_revision","resolved_review_content_id"],"STATE_PATH":"docs/ai-workflow/WORKFLOW_STATE.json","INSTALLATION_RECORD_PATH":".workflow-manager/installation.json","LIFECYCLE_MIN_RELEASE":"2.6.0","MAX_BYTES":4194304,"REMEDIES":{"managed_tree_not_clean":"commit, or reset, the managed tree's own uncommitted work, or route the role to `claude-code`","managed_claim_present":"resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","managed_claim_unreadable":"inspect and repair the claim path by hand, or route the role to `claude-code`","managed_amendment_open":"finish the amendment (`/milestone-plan`, review, `/approve-review plan`) and merge its approval into this branch, or route the role to `claude-code`","managed_amendment_stale":"merge the resolved amendment into this branch, or route the role to `claude-code`","managed_amendment_conflict":"discard the divergent approval on this branch and merge the recorded one, or route the role to `claude-code`","managed_amendment_lagging":"finish or discard the amendment in that worktree, or merge the Workflow update into its branch, or route the role to `claude-code`","managed_amendment_unreadable":"inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`"},"CAUSES":["managed_tree_not_clean","managed_claim_present","managed_claim_unreadable","managed_amendment_open","managed_amendment_stale","managed_amendment_conflict","managed_amendment_lagging","managed_amendment_unreadable"]}
+== checkpoint_claims.claim_path ["/c//common/.", "wi-1"]
+#str /c/common/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json
+== checkpoint_claims.claim_path ["common", "../../escape"]
+#str common/ai-workflow/checkpoint-claims/efbf103bcec54b370d5fdbcd97c853944c0e6bf61a446c27f2552c06847c5df6.json
+== checkpoint_claims.claim_path ["/", "a/b/c"]
+#str /ai-workflow/checkpoint-claims/d76a7b72669c9cec266b566bdec68efbc8d4f22d1f2689bbf0146bf0b88fdbe9.json
+== checkpoint_claims.claim_path ["", "/abs/path"]
+#str ai-workflow/checkpoint-claims/6d80187b454107127bf995f2c31a2a92940d931c228d612aee955facb08fe415.json
+== checkpoint_claims.claim_path ["//x", "ünï-çode"]
+#str //x/ai-workflow/checkpoint-claims/698390e51c2024c20c7c3e11fcc225dbba0e55b8ba029cfef2b776e6b1fc3000.json
+== checkpoint_claims.claim_path ["x", ""]
+#str x/ai-workflow/checkpoint-claims/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.json
+== checkpoint_claims.witness_path ["/c//common/.", "wi-1"]
+#str /c/common/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json
+== checkpoint_claims.witness_path ["common", "../../escape"]
+#str common/ai-workflow/checkpoint-claims/efbf103bcec54b370d5fdbcd97c853944c0e6bf61a446c27f2552c06847c5df6.amendment.json
+== checkpoint_claims.witness_path ["/", "a/b/c"]
+#str /ai-workflow/checkpoint-claims/d76a7b72669c9cec266b566bdec68efbc8d4f22d1f2689bbf0146bf0b88fdbe9.amendment.json
+== checkpoint_claims.witness_path ["", "/abs/path"]
+#str ai-workflow/checkpoint-claims/6d80187b454107127bf995f2c31a2a92940d931c228d612aee955facb08fe415.amendment.json
+== checkpoint_claims.witness_path ["//x", "ünï-çode"]
+#str //x/ai-workflow/checkpoint-claims/698390e51c2024c20c7c3e11fcc225dbba0e55b8ba029cfef2b776e6b1fc3000.amendment.json
+== checkpoint_claims.witness_path ["x", ""]
+#str x/ai-workflow/checkpoint-claims/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.amendment.json
+== checkpoint_claims.request_projection_sha256 [{"requested_at": "2026-01-01T00:00:00Z", "reason": "r", "resolved_at_plan_revision": 2, "reconciliation_outcome": "same_content", "resolved_review_content_id": "abc"}]
+#str 865cd10eef37f63f3f3edbc07ef6799a76d23f1382751017ac898a9df3e46a10
+== checkpoint_claims.request_projection_sha256 [{"requested_at": "x"}]
+#str f7559326e67c260b10498d159e5ff6362fa1a570ddb93d23d7c0a3b30524f183
+== checkpoint_claims.request_projection_sha256 [{"reason": "naïve — ünï\n \u0001\"", "resolved_at_plan_revision": 1}]
+#str 6a8fcaa4c6cc74f514c846286f193dbd1e9b24753ef65535b86ddfadd8aff4e8
+== checkpoint_claims.request_projection_sha256 [{"requested_at": "2026-01-01T00:00:00Z", "reason": "r", "resolved_at_plan_revision": 2, "reconciliation_outcome": null, "resolved_review_content_id": null}]
+#str 865cd10eef37f63f3f3edbc07ef6799a76d23f1382751017ac898a9df3e46a10
+== checkpoint_claims.request_projection_sha256 [{}]
+#str 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+== checkpoint_claims.request_projection_sha256 [{"b": [true, null, {"z": 1, "a": {"__float__": "1e+22"}}], "a": 1000000000000000000000000000000, "😀": 1, "￿": 2}]
+#str 024aafd8bd2ed6280135387f4979e09069d71aa507c9d07cad596434e4a79474
+== checkpoint_claims.resolution_projection_sha256 [{"requested_at": "2026-01-01T00:00:00Z", "reason": "r", "resolved_at_plan_revision": 2, "reconciliation_outcome": "same_content", "resolved_review_content_id": "abc"}]
+#str a30e173ec9ab942f80ffbcee36c15a2e15cd7d543912fe26842a3bda84d3fc02
+== checkpoint_claims.resolution_projection_sha256 [{"requested_at": "x"}]
+#str a8231163c50e313a4de77e5d9fceb9f88071398356dc15bfeaf56c3b7af175e5
+== checkpoint_claims.resolution_projection_sha256 [{"reason": "naïve — ünï\n \u0001\"", "resolved_at_plan_revision": 1}]
+#str 66042fd1fc784d354ffd715efbdd69348f9b000f749af2d1c0344b048abb2bf0
+== checkpoint_claims.resolution_projection_sha256 [{"requested_at": "2026-01-01T00:00:00Z", "reason": "r", "resolved_at_plan_revision": 2, "reconciliation_outcome": null, "resolved_review_content_id": null}]
+#str aff35a4ff1fa08f6598230ff712a549f55b7f61466e654e525bcd7a65ea70d9b
+== checkpoint_claims.resolution_projection_sha256 [{}]
+#str 8fa1eea703c5913784df72e688352caf9bbeb20f4ddd6273e437dd16c292af8c
+== checkpoint_claims.resolution_projection_sha256 [{"b": [true, null, {"z": 1, "a": {"__float__": "1e+22"}}], "a": 1000000000000000000000000000000, "😀": 1, "￿": 2}]
+#str 6d35bdc90bc33e9132553a8c0832918beac6ffa1aba036c0f4e3e1d3637e0149

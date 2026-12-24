@@ -1,0 +1,70 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = 68a5a579d5b2ab90c3e6b988c896d7acdee96e3e
+== stopped after process 1: git ["-C", "<ROOT>/repo", "ls-tree", "-z", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "--", ".workflow-controller/policy.json"] stdin=other
+== publish ["$root/repo", "$a", "$a", "$a"]
+#json {"state":"RESUME","tag":"v1.0.0","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","action":"resumed_draft","tagged":false,"uploaded":["pkg-1.0.0.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v1.0.0","notes":""}
+   -release {"tagName": "v1.0.0", "isDraft": true, "title": "seeded", "notes": "seeded", "assets": {}}
+   +release {"tagName": "v1.0.0", "isDraft": false, "title": "seeded", "notes": "seeded", "assets": {"pkg-1.0.0.txt": "a8d9bf7b4a0c3919", "SHA256SUMS": "6e32d74ac30e2e3a"}}
+== publish ["$root/repo", "$a", "$a", "$a"]
+#json {"state":"ALREADY_RELEASED","tag":"v1.0.0","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","action":"already_published","tagged":false,"uploaded":[],"url":"https://github.com/owner/name/releases/tag/v1.0.0","notes":""}
+== stopped after process 2: git ["-C", "<ROOT>/repo", "cat-file", "blob", "4bff4daaf9536fd8e6714aefef5a5cf54911b6c9"] stdin=other
+   the state after process 1
+== stopped after process 3: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e^{commit}"] stdin=null
+   the state after process 1
+== stopped after process 4: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e^{commit}"] stdin=null
+   the state after process 1
+== stopped after process 5: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e^{commit}"] stdin=null
+   the state after process 1
+== stopped after process 6: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   the state after process 1
+== stopped after process 7: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   the state after process 1
+== stopped after process 8: git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"] stdin=null
+   the state after process 1
+== stopped after process 9: git ["-C", "<ROOT>/repo", "ls-tree", "-z", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "--", "pyproject.toml"] stdin=other
+   the state after process 1
+== stopped after process 10: git ["-C", "<ROOT>/repo", "cat-file", "blob", "aaca48e86c7d1b5c6fdcf2647c90f41b31192849"] stdin=other
+   the state after process 1
+== stopped after process 11: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   the state after process 1
+== stopped after process 12: git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   the state after process 1
+== stopped after process 13: git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"] stdin=null
+   the state after process 1
+== stopped after process 14: gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   the state after process 1
+== stopped after process 15: tool ["verify", "<ROOT>/repo/dist/pkg-1.0.0.txt", "1.0.0", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "v1.0.0"] stdin=null (in <ROOT>/repo)
+   the state after process 1
+== stopped after process 16: git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v1.0.0", "refs/tags/v1.0.0^{}"] stdin=null
+   the state after process 1
+== stopped after process 17: gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   the state after process 1
+== stopped after process 18: gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   left tmp: release-publish-XXXXXXXX
+   the state after process 1
+== stopped after process 19: gh ["release", "upload", "v1.0.0", "<ROOT>/repo/dist/pkg-1.0.0.txt", "<ROOT>/tmp/release-publish-XXXXXXXX/stage/SHA256SUMS", "--repo", "owner/name"] stdin=null
+   left tmp: release-publish-XXXXXXXX
+   -release {"tagName": "v1.0.0", "isDraft": true, "title": "seeded", "notes": "seeded", "assets": {}}
+   +release {"tagName": "v1.0.0", "isDraft": true, "title": "seeded", "notes": "seeded", "assets": {"pkg-1.0.0.txt": "a8d9bf7b4a0c3919", "SHA256SUMS": "6e32d74ac30e2e3a"}}
+== publish ["$root/repo", "$a", "$a", "$a"]
+#json {"state":"RESUME","tag":"v1.0.0","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","action":"resumed_draft","tagged":false,"uploaded":[],"url":"https://github.com/owner/name/releases/tag/v1.0.0","notes":""}
+   -release {"tagName": "v1.0.0", "isDraft": true, "title": "seeded", "notes": "seeded", "assets": {"pkg-1.0.0.txt": "a8d9bf7b4a0c3919", "SHA256SUMS": "6e32d74ac30e2e3a"}}
+   +release {"tagName": "v1.0.0", "isDraft": false, "title": "seeded", "notes": "seeded", "assets": {"pkg-1.0.0.txt": "a8d9bf7b4a0c3919", "SHA256SUMS": "6e32d74ac30e2e3a"}}
+== publish ["$root/repo", "$a", "$a", "$a"]
+#json {"state":"ALREADY_RELEASED","tag":"v1.0.0","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","action":"already_published","tagged":false,"uploaded":[],"url":"https://github.com/owner/name/releases/tag/v1.0.0","notes":""}
+== stopped after process 20: gh ["release", "edit", "v1.0.0", "--draft=false", "--repo", "owner/name"] stdin=null
+   left tmp: release-publish-XXXXXXXX
+   -release {"tagName": "v1.0.0", "isDraft": true, "title": "seeded", "notes": "seeded", "assets": {}}
+   +release {"tagName": "v1.0.0", "isDraft": false, "title": "seeded", "notes": "seeded", "assets": {"pkg-1.0.0.txt": "a8d9bf7b4a0c3919", "SHA256SUMS": "6e32d74ac30e2e3a"}}
+== publish ["$root/repo", "$a", "$a", "$a"]
+#json {"state":"ALREADY_RELEASED","tag":"v1.0.0","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","action":"already_published","tagged":false,"uploaded":[],"url":"https://github.com/owner/name/releases/tag/v1.0.0","notes":""}
+== publish ["$root/repo", "$a", "$a", "$a"]
+#json {"state":"ALREADY_RELEASED","tag":"v1.0.0","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","action":"already_published","tagged":false,"uploaded":[],"url":"https://github.com/owner/name/releases/tag/v1.0.0","notes":""}
+== stopped after process 21: gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   the state after process 20
+== stopped after process 22: gh ["release", "download", "v1.0.0", "--dir", "<ROOT>/tmp/release-assets-XXXXXXXX", "--repo", "owner/name"] stdin=null
+   left tmp: release-assets-XXXXXXXX
+   the state after process 20
+== stopped after process 23: tool ["verify", "<ROOT>/tmp/release-assets-XXXXXXXX/pkg-1.0.0.txt", "1.0.0", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "v1.0.0"] stdin=null (in <ROOT>/repo)
+   left tmp: release-assets-XXXXXXXX
+   the state after process 20

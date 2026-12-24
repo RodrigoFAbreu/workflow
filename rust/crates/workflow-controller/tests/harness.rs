@@ -108,7 +108,23 @@ fn missing_role_is_typed() {
     assert_eq!(e.kind, ErrorKind::HarnessRoleError);
     assert!(e.kind.is_a(ErrorKind::ControllerError));
     assert!(e.message.contains("codex"));
-    assert!(matches!(&e.evidence[2].1,Value::List(v) if v.len()==5));
+    let text = |text: &str| Value::Str(text.to_owned());
+    let roles = [
+        "implementer",
+        "local-reviewer",
+        "local-applier",
+        "reviewer",
+        "functional-tester",
+    ];
+    let expected = [
+        ("harness".to_owned(), text("codex")),
+        ("role".to_owned(), text("worker")),
+        (
+            "declared_roles".to_owned(),
+            Value::List(roles.map(text).into()),
+        ),
+    ];
+    assert_eq!(e.evidence, expected);
 }
 
 // LookupTest.test_declared_role_passes

@@ -1,0 +1,19 @@
+{
+  "record": true,
+  "calls": [
+    ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": []}],
+    ["repo_policy.read_committed_version", "$root/repo", {"policy": "conventional", "edit": []}],
+    ["repo_policy.read_committed_version", "$root/no/such", {"policy": "conventional", "edit": []}, "r"],
+    {"before": [{"commit": "repo", "as": "v", "files": {"pyproject.toml": "[project]\nname = \"x\"\nversion = \"3.1.4\"\n"}}, {"write": "repo/pyproject.toml", "text": "[project]\nname = \"x\"\nversion = \"9.9.9\"\n"}], "call": ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": []}]},
+    {"before": [{"commit": "repo", "as": "dynamic", "files": {"pyproject.toml": "[project]\nname = \"x\"\ndynamic = [\"version\"]\n"}}], "call": ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": []}]},
+    ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": []}, "$v"],
+    {"before": [{"commit": "repo", "as": "badtoml", "files": {"pyproject.toml": "[project"}}], "call": ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": []}, "main"]},
+    {"before": [{"commit": "repo", "as": "badversion", "files": {"pyproject.toml": "[project]\nversion = \"1\"\n"}}], "call": ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": []}]},
+    {"before": [{"commit": "repo", "as": "digits", "files": {"pyproject.toml": {"join": ["a = ", {"repeat": "1", "times": 4301}, "\n"]}}}], "call": ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": []}]},
+    {"before": [{"write": "repo/pyproject.toml", "hex": "61ff"}, ["git", "repo", "commit", "-qam", "bytes"]], "call": ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": []}]},
+    {"before": [{"commit": "repo", "as": "nested", "files": {"a/b.toml": "[project]\nname = \"x\"\nversion = \"0.0.1\"\n"}}], "call": ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": [[["release", "version_source", "path"], "a/b.toml"]]}]},
+    ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": [[["release", "version_source", "path"], "a"]]}],
+    ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": [[["release", "version_source", "path"], "a\u0000b"]]}],
+    ["repo_policy.read_committed_version", "$root/repo", {"policy": "legacy", "edit": []}, "nope"]
+  ]
+}

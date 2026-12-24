@@ -1,0 +1,22 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "forge.constants"},
+    {"call": "forge.constants", "options": {"pr_list_limit": 50}},
+    {"call": "forge.same_text", "args": ["a\r\nb\r\n", "a\nb\n"]},
+    {"call": "forge.same_text", "args": ["a\nb", "a\nb\n"]},
+    {"call": "forge.same_text", "args": ["a\nb", "a\nc"]},
+    {"call": "forge.same_text", "args": ["a\r", "a"]},
+    {"call": "forge.same_text", "args": ["a\r\n\r\n", "a"]},
+    {"call": "forge.same_text", "args": ["a\n ", "a"]},
+    {"call": "forge.same_text", "args": ["", "\r\n\n"]},
+    {"call": "forge.same_text", "args": ["\r\r\n", "\r\n"]},
+    {"call": "forge.same_text", "args": ["a\r\r\n", "a\r"]},
+    {"call": "forge.same_text", "args": [" a", "a"]},
+    {"call": "forge.adapter_for", "args": ["github"]},
+    {"call": "forge.adapter_for", "args": ["gitlab"]},
+    {"call": "forge.adapter_for", "args": ["GitHub"]},
+    {"call": "forge.adapter_for", "args": ["it's\n"]},
+    {"call": "forge.adapter_for", "args": [""]}
+  ]
+}

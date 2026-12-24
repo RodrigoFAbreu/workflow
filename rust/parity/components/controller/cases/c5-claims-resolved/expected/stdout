@@ -1,0 +1,212 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+first = 9cf1e26cb1a94643ccc8636ceeb12c8721e5292c
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "8b38f0a0e957b2fa98d75b26c1c4272be329f016"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "8b38f0a0e957b2fa98d75b26c1c4272be329f016"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_stale: the amendment of wi-1 resolved elsewhere (sequence 2) is not in this branch's committed state; merge the resolved amendment into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":2,"cause":"managed_amendment_stale"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "8b38f0a0e957b2fa98d75b26c1c4272be329f016"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_stale: the amendment of wi-1 resolved elsewhere (sequence 1000000000000000000000000000000) is not in this branch's committed state; merge the resolved amendment into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1000000000000000000000000000000,"cause":"managed_amendment_stale"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "8b38f0a0e957b2fa98d75b26c1c4272be329f016"] stdin=null
+stalea = aa01ad6d3714820c99cf63267c15c128ccdfe571
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_stale: the amendment of wi-1 resolved elsewhere (sequence 1) is not in this branch's committed state; merge the resolved amendment into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1,"cause":"managed_amendment_stale"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "3c0a88bd4a0df2571ad43dc138aa100dc9badd16"] stdin=null
+staleb = db50efbf3d3cad2f24993655e9df525a1a5642ec
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_stale: the amendment of wi-1 resolved elsewhere (sequence 1) is not in this branch's committed state; merge the resolved amendment into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1,"cause":"managed_amendment_stale"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "a6e71c440786fc9a355fcec978a2d6102162d9ba"] stdin=null
+stalec = acb23e34f32daedf650fa95ff066cce4db923926
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_stale: the amendment of wi-1 resolved elsewhere (sequence 1) is not in this branch's committed state; merge the resolved amendment into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1,"cause":"managed_amendment_stale"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "2a49804139a8bfb29b10d917ecad28f6e68d7794"] stdin=null
+staled = 734e50db7b515aac2413034b2a2b9261532eb385
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_stale: the amendment of wi-1 resolved elsewhere (sequence 1) is not in this branch's committed state; merge the resolved amendment into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1,"cause":"managed_amendment_stale"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "30184d3d4a5a9e612ffa05fa95ef5e576b6e3c44"] stdin=null
+conflicta = 77c4335b87ba74a0785c479af5606318ee59223b
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_conflict: this branch's resolution of amendment 1 of wi-1 differs from the one the repository records; discard the divergent approval on this branch and merge the recorded one, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1,"recorded":"a30e173ec9ab942f80ffbcee36c15a2e15cd7d543912fe26842a3bda84d3fc02","committed":"0c0f5fc107b8b16d31ec6eed94441face9b2834a98f7f245ea68f6ea9a9c8464","cause":"managed_amendment_conflict"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "acd5a1daaec796651a0a47754724aca708887939"] stdin=null
+conflictb = 7b33891f27ca156e51ae2057b86ebc4e97182c97
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_conflict: this branch's resolution of amendment 1 of wi-1 differs from the one the repository records; discard the divergent approval on this branch and merge the recorded one, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1,"recorded":"a30e173ec9ab942f80ffbcee36c15a2e15cd7d543912fe26842a3bda84d3fc02","committed":"edbc5e6ca550d27e864a41ee4dfd47e9c1835c2e1f132fb08c7e887313cc84cc","cause":"managed_amendment_conflict"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "77f294d6b610d5a5216b53e51a46c1de9ce44b1c"] stdin=null
+conflictc = 642b1d16beac6dfb1f8f49f4693bb6c7f27a2513
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_conflict: this branch's resolution of amendment 1 of wi-1 differs from the one the repository records; discard the divergent approval on this branch and merge the recorded one, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1,"recorded":"a30e173ec9ab942f80ffbcee36c15a2e15cd7d543912fe26842a3bda84d3fc02","committed":"b0c514d093035b0a83c37a80a6758f7849c77b41a9fc5de9c6da5ec7814a5abd","cause":"managed_amendment_conflict"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "b4fe07be5c83342a8f316af8c18fad096bc6d20b"] stdin=null
+falsy = a88e4b420398586f3deed9097c385153797c2518
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_conflict: this branch's resolution of amendment 1 of wi-1 differs from the one the repository records; discard the divergent approval on this branch and merge the recorded one, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1,"recorded":"a30e173ec9ab942f80ffbcee36c15a2e15cd7d543912fe26842a3bda84d3fc02","committed":"9bb2e4b8d3d7478388c235e65bb41afb7ee3ce3a1479fdce63f682a220e38181","cause":"managed_amendment_conflict"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "466938036436872c1a85eb59afa829a62e138542"] stdin=null
+float = 1255750cd4a6ec2354ff87017253377051dab8dd
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_conflict: this branch's resolution of amendment 1 of wi-1 differs from the one the repository records; discard the divergent approval on this branch and merge the recorded one, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","amendment_seq":1,"recorded":"a30e173ec9ab942f80ffbcee36c15a2e15cd7d543912fe26842a3bda84d3fc02","committed":"7d97291ac2f825d35b8a59a2468186f958c870dd587fe363d756269fddbddd2b","cause":"managed_amendment_conflict"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "f036a34a5a7d2605a7c0af6c86a642f28bd73027"] stdin=null
+bada = 03ba943dc1070b200acf3e0433eb2210d008c40e
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is not the Workflow's state shape; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "5666257d5b7044107dec36b59a423095096ab410"] stdin=null
+badb = 9c7fe70a4f6e1484770db8ba230353049718ab18
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is not the Workflow's state shape; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"] stdin=null
+badc = a2767097d711606224f82565f6c3428bca270bfd
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is not the Workflow's state shape; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "ec747fa47ddb81e9bf2d282011ed32aa4c59f932"] stdin=null
+badd = b07edc91e84403475636f7f34f0a34bc7e749703
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is not the Workflow's state shape; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "9e26dfeeb6e641a33dae4961196235bdb965b21b"] stdin=null
+bade = 9d7876428b58d52e067c83d4dfeedb3a6463079a
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is not the Workflow's state shape; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "442522ed7ad2d4aae8d5c1c0108291279d5e8e3d"] stdin=null
+badf = b6b92d62de3bff576b257f1aa261d1ff655711b9
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is not the Workflow's state shape; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "fe99129ab6aa3f00231d7620af8b207a1a5c9172"] stdin=null
+badg = 3a06c85761c381d7a2e3fe2969a8a8a4926811f3
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is not the Workflow's state shape; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "7069efa70920ba5fe547927bd981fcc113515bfb"] stdin=null
+badh = c422d6fd14e6533b0a69b141d762248698e7516b
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is not the Workflow's state shape; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "0d32e7e3f14ee5792790479057d24dbec64079eb"] stdin=null
+badi = a27f9b230a94206b8879a6167abafbeee32fa25a
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state holds an amendment_history that is not a list; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "4083c32a83be2d2716f28bc52fae0c8f9077cadd"] stdin=null
+badj = d15b932e867d58d8fd81c2e3c45d51eec4ed575d
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state holds an amendment_history entry that is not an object; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "b360a96baad2a3ddfa37ce0733c83fd706ee3874"] stdin=null
+badk = 8a8931a246dea4eaf7999f4ee80444ebb3cf6879
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state holds an amendment_history entry that is not an object; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "7a446530bf6b8b0f79f4ba37864b482900d25ef8"] stdin=null
+badl = 8aa24656feb2568f042a940351d2b851d1bfa126
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state holds an amendment_history that is not a list; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "b9bf44053542d7df5d7d66a0240a541b36517603"] stdin=null
+big = 81c14d1f4476600ebac8856eafb70c65ac987c5e
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is absent or too large; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "repo", "cat-file", "blob", "00e15ae20c7255610c6530b0f50cbc8e181c72cb"] stdin=null
+gone = 48929ca4581b61579fcde64b149fc98950865ee5
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state is absent or too large; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+linked = 2eca1c7a23e7b28d28cd88a55dfc7cb51361078c
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state cannot be read (docs/ai-workflow/WORKFLOW_STATE.json at HEAD is a blob with mode 120000, not a regular file); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state cannot be read (git ls-tree failed (exit 128): fatal: bad object); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+   {"timeout": 3}
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state cannot be read (git ls-tree could not run: Command '['git', '-C', 'repo', 'ls-tree', '-z', '--end-of-options', 'HEAD', '--', 'docs/ai-workflow/WORKFLOW_STATE.json']' timed out after 3 seconds); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the managed repository's committed state cannot be read (docs/ai-workflow/WORKFLOW_STATE.json at HEAD is a blob with mode 120000, not a regular file); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"docs/ai-workflow/WORKFLOW_STATE.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null

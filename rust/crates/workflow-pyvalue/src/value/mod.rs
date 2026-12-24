@@ -115,7 +115,7 @@ impl Value {
         }
     }
 
-    /// `str(value)`, as `{value}` shows it.
+    /// `str(value)`, as `{value}` shows it. Not for a date or time: this gives its `repr`.
     pub fn py_str(&self) -> Result<String, WorkflowError> {
         match self {
             Value::Str(text) => Ok(text.clone()),

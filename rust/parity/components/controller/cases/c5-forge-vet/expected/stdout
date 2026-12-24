@@ -1,0 +1,110 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+   {"vet_root": "repo"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/bin/gh' is inside the temporary directory","evidence":{"argv":["gh","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["gh", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/bin/gh' is inside the temporary directory","evidence":{"argv":["gh","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["gh", "$root"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/bin/gh' is inside the repository or a worktree","evidence":{"argv":["gh","pr","list"]}}
+   env unchanged
+   git ["-C", "<ROOT>", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["gh", "."]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/bin/gh' is inside the repository or a worktree","evidence":{"argv":["gh","pr","list"]}}
+   env unchanged
+   git ["-C", ".", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["gh", "repo//./"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/bin/gh' is inside the temporary directory","evidence":{"argv":["gh","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["gh", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh is not installed (not found on PATH)","evidence":{"argv":["gh","pr","list"]}}
+== forge.vet_gh ["gh", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh is not installed (not found on PATH)","evidence":{"argv":["gh","pr","list"]}}
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+   {"vet_root": "repo"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh is not installed (not found on PATH)","evidence":{"argv":["gh","pr","list"]}}
+== forge.vet_gh ["repo/tool", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/repo/tool' is inside the repository or a worktree","evidence":{"argv":["repo/tool","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["link", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh is not installed (not found on PATH)","evidence":{"argv":["link","pr","list"]}}
+== forge.vet_gh ["./link", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/repo/tool' is inside the repository or a worktree","evidence":{"argv":["./link","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["$root/link", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/repo/tool' is inside the repository or a worktree","evidence":{"argv":["<ROOT>/link","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["repo", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh is not installed (not found on PATH)","evidence":{"argv":["repo","pr","list"]}}
+== forge.vet_gh ["./repo", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh is not installed (not found on PATH)","evidence":{"argv":["./repo","pr","list"]}}
+== forge.vet_gh ["./none", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh is not installed (not found on PATH)","evidence":{"argv":["./none","pr","list"]}}
+== forge.vet_gh ["linked/tool", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/linked/tool' is inside the repository or a worktree","evidence":{"argv":["linked/tool","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["./linked/tool", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/linked/tool' is inside the repository or a worktree","evidence":{"argv":["./linked/tool","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["./linked/tool", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/linked/tool' is inside the repository or a worktree","evidence":{"argv":["./linked/tool","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["./linked/tool", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/linked/tool' is inside the temporary directory","evidence":{"argv":["./linked/tool","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["./linked/tool", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/linked/tool' is inside the temporary directory","evidence":{"argv":["./linked/tool","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["./linked/tool", "repo"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 9: invalid start byte
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["./linked/tool", "repo"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["./linked/tool", "none"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/linked/tool' is inside the temporary directory","evidence":{"argv":["./linked/tool","pr","list"]}}
+   env unchanged
+   git ["-C", "none", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["/usr/bin/env", "repo"]
+#json null
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["$root/tools/gh", "$root/tools-link"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/tools/gh' is inside the repository or a worktree","evidence":{"argv":["<ROOT>/tools/gh","pr","list"]}}
+   env unchanged
+   git ["-C", "<ROOT>/tools-link", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["$root/tools/gh", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/tools/gh' is inside the repository or a worktree","evidence":{"argv":["<ROOT>/tools/gh","pr","list"]}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+   {"vet_root": "repo", "gh": "/bin/true"}
+#str b''
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+   {"vet_root": "repo", "gh": "/bin/false"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 1)","evidence":{"argv":["/bin/false","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"],"exit_code":1,"stderr":"","stdout":""}}
+   env unchanged
+   git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["gh", "re\u0000po"]
+#exception ValueError: lstat: embedded null character in path
+== forge.list_prs ["milestone/wi-1"]
+   {"vet_root": "repo"}
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null

@@ -1,0 +1,12 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a"},
+  {"tag": "v0.1.0", "at": "$a"},
+  {"land": "no type at all", "as": "b"},
+  {"land": "feat: c", "as": "c"}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$c", "$c"]},
+  {"call": "classify", "args": ["$root/repo", "$c", "$c"], "before": [{"release": "v0.1.0", "at": "$a", "draft": true}]},
+  {"call": "classify", "args": ["$root/repo", "$c", "$c"], "before": [{"forget": "v0.1.0"}, {"release": "v0.1.0", "at": "$a"}]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"], "before": [{"forget": "v0.1.0"}, {"land": "docs: d", "as": "d", "edit": [[["release", "abandoned_tags"], ["v0.1.0"]], [["release", "bump_overrides"], {"$b": "none"}]]}]}]
+}

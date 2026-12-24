@@ -1,0 +1,57 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== merge_drivers ["repo"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "config", "--get-regexp", "^merge\\..*\\.driver$"] stdin=null
+== merge_drivers ["repo"]
+#json ["merge.ours-please.driver","merge.With"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "config", "--get-regexp", "^merge\\..*\\.driver$"] stdin=null
+== merge_drivers ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 2): bad","evidence":{"argv":["git","-C","repo","config","--get-regexp","^merge\\..*\\.driver$"],"exit_code":2,"stderr":"bad"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "config", "--get-regexp", "^merge\\..*\\.driver$"] stdin=null
+== merge_tree ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
+#str 0000000000000000000000000000000000000000
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#str aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-tree failed (exit 0): 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'","evidence":{"argv":["git","-C","repo","merge-tree","--write-tree","--no-messages","--end-of-options","a","b"],"exit_code":0,"stderr":"","stdout":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-tree failed (exit 1): '0000000000000000000000000000000000000000'","evidence":{"argv":["git","-C","repo","merge-tree","--write-tree","--no-messages","--end-of-options","a","b"],"exit_code":1,"stderr":"","stdout":"0000000000000000000000000000000000000000\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-tree failed (exit 1): 'merge-tree: nope - not something we can merge'","evidence":{"argv":["git","-C","repo","merge-tree","--write-tree","--no-messages","--end-of-options","a","b"],"exit_code":1,"stderr":"merge-tree: nope - not something we can merge","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-tree failed (exit 0): '0000000000000000000000000000000000000000\\nmore'","evidence":{"argv":["git","-C","repo","merge-tree","--write-tree","--no-messages","--end-of-options","a","b"],"exit_code":0,"stderr":"","stdout":"0000000000000000000000000000000000000000\nmore\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-tree failed (exit 0): 'warning: \\'q\\' \"d\"'","evidence":{"argv":["git","-C","repo","merge-tree","--write-tree","--no-messages","--end-of-options","a","b"],"exit_code":0,"stderr":"warning: 'q' \"d\"","stdout":"0000000000000000000000000000000000000000\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-tree failed (exit 0): 'not a tree'","evidence":{"argv":["git","-C","repo","merge-tree","--write-tree","--no-messages","--end-of-options","a","b"],"exit_code":0,"stderr":"","stdout":"not a tree\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-tree failed (exit 0): ''","evidence":{"argv":["git","-C","repo","merge-tree","--write-tree","--no-messages","--end-of-options","a","b"],"exit_code":0,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null
+== merge_tree ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-tree failed (exit 129): 'usage'","evidence":{"argv":["git","-C","repo","merge-tree","--write-tree","--no-messages","--end-of-options","a","b"],"exit_code":129,"stderr":"usage","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-tree", "--write-tree", "--no-messages", "--end-of-options", "a", "b"] stdin=null

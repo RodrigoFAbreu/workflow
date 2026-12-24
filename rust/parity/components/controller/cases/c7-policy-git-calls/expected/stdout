@@ -1,0 +1,104 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"ok": {"sha256": "99eae7d0061046b75fdb83526027721d2bbff1c23039b827c322327e188a40de", "trunk_branch": "main", "trunk_remote": "origin", "forge_kind": "github", "forge_repository": "owner/name", "milestone_branches": {"enabled": true, "branch_format": "milestone/{work_item_id}", "draft": true, "ready_requires_green_checks": true, "merge_method": "merge", "release_notes": null, "auto_merge": false, "release_workflow": "main.yml"}, "release": {"enabled": true, "trigger": "version_change", "version_source_kind": "pyproject", "version_source_path": "pyproject.toml", "version_scheme": "semver", "tag_format": "v{version}", "abandoned_tags": ["v1.1.0"], "build": {"argv": ["python", "-m", "pip", "wheel", "."], "env": {"RELEASE_TAG": "{tag}"}}, "verify": {"argv": ["verify", "{artifact}", "--tag", "{tag}", "--commit", "{commit}"], "env": {}}, "artifact_paths": ["dist/name-{version}-py3-none-any.whl"], "checksums": "SHA256SUMS", "publication_kind": "github_release", "publication_title": "{tag}", "publication_notes": "name {tag}", "change_types": {}, "bump_overrides": {}}, "uses_release_notes": false, "switches": [true, true]}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/z9"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a-"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a_"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0-_z"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/l"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lo"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/loc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/o"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/oc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/c"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ck"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/k"] stdin=b''
+   git ["check-ref-format", "refs/tags/v0.0.0"] stdin=b''
+   git ["check-ref-format", "refs/tags/v1.2.3"] stdin=b''
+   git ["check-ref-format", "refs/tags/v10.20.30"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["trunk", "branch"], "a..b"]]}]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: trunk.branch: 'a..b' is not a valid branch name", "evidence": {"path": ".workflow-controller/policy.json", "field": "trunk.branch", "problem": "'a..b' is not a valid branch name"}}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "a..b"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: trunk.branch: 'main' is not a valid branch name", "evidence": {"path": ".workflow-controller/policy.json", "field": "trunk.branch", "problem": "'main' is not a valid branch name"}}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git check-ref-format ['--branch', 'main'] is undecidable (exit 128): fatal: no", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git check-ref-format ['--branch', 'main'] is undecidable (exit 128): fatal: no"}}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git check-ref-format ['--branch', 'main'] is undecidable (exit 1): fatal: 'x' is not a valid branch name", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git check-ref-format ['--branch', 'main'] is undecidable (exit 1): fatal: 'x' is not a valid branch name"}}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git check-ref-format ['--branch', 'main'] is undecidable (exit 129): �", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git check-ref-format ['--branch', 'main'] is undecidable (exit 129): �"}}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git check-ref-format ['--branch', 'main'] is undecidable (exit -9): ", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git check-ref-format ['--branch', 'main'] is undecidable (exit -9): "}}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: milestone_branches.branch_format: 'milestone/{work_item_id}' renders 'milestone/a' for work item 'a', which is not a valid branch name", "evidence": {"path": ".workflow-controller/policy.json", "field": "milestone_branches.branch_format", "problem": "'milestone/{work_item_id}' renders 'milestone/a' for work item 'a', which is not a valid branch name"}}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: release.tag_format: 'v{version}' renders 'v0.0.0' for version 0.0.0, which is not a valid tag name", "evidence": {"path": ".workflow-controller/policy.json", "field": "release.tag_format", "problem": "'v{version}' renders 'v0.0.0' for version 0.0.0, which is not a valid tag name"}}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/z9"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a-"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a_"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0-_z"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/l"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lo"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/loc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/o"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/oc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/c"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ck"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/k"] stdin=b''
+   git ["check-ref-format", "refs/tags/v0.0.0"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git check-ref-format ['refs/tags/v0.0.0'] is undecidable (exit 128): no", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git check-ref-format ['refs/tags/v0.0.0'] is undecidable (exit 128): no"}}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/z9"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a-"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a_"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0-_z"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/l"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lo"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/loc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/o"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/oc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/c"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ck"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/k"] stdin=b''
+   git ["check-ref-format", "refs/tags/v0.0.0"] stdin=b''
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"raised": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"}
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]
+   {"raised": "PermissionError: [Errno 13] Permission denied: 'git'"}
+== ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["trunk", "branch"], "a\u0000b"]]}]
+   {"raised": "ValueError: embedded null byte"}

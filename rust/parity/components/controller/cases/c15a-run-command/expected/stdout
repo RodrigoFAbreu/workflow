@@ -1,0 +1,29 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== run_command [["tool", "a b", "$(x)", ""], {"NEW": "1", "GIT_TERMINAL_PROMPT": "changed", "EMPTY": ""}, "$root/work dir"]
+#json [3,"out\n","err\n"]
+   env of tool: EMPTY= GIT_TERMINAL_PROMPT=changed NEW=1
+   tool ["a b", "$(x)", ""] stdin=null (in <ROOT>/work dir)
+== run_command [["./here", "x"], {}, "$root/work dir"]
+#json [0,"here x\n",""]
+== run_command [["$root/plain"], {}, "$root"]
+#exception PermissionError: [Errno 13] Permission denied: '<ROOT>/plain'
+== run_command [["nothing-here"], {}, "$root"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: 'nothing-here'
+== run_command [["tool"], {"PATH": "$root/none"}, "$root"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: 'tool'
+== run_command [["tool"], {}, "$root/none"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<ROOT>/none')
+== run_command [["tool"], {}, "$root/plain"]
+#exception NotADirectoryError: [Errno 20] Not a directory: PosixPath('<ROOT>/plain')
+== run_command [["nothing-here"], {}, "$root/none"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<ROOT>/none')
+== run_command [["tool", "slow"], {}, "$root"]
+   {"timeout": 1}
+#exception TimeoutExpired: Command '['tool', 'slow']' timed out after 1 seconds
+   env of tool: unchanged
+   tool ["slow"] stdin=null
+== run_command [["tool", "slow"], {}, "$root"]
+   {"timeout": {"__float__": "0.5"}}
+#exception TimeoutExpired: Command '['tool', 'slow']' timed out after 0.5 seconds
+   env of tool: unchanged
+   tool ["slow"] stdin=null

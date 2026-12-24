@@ -1,0 +1,19 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "gh": [{"out": "[{\"number\": 1}]\n"}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "gh": [{"out": ""}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "gh": [{"out": "not json \r\n\n"}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "gh": [{"out_hex": "5bff5d"}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "gh": [{"out": "[]", "err": "a warning\n"}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "gh": [{"out": "[]", "exit": 1, "err": "x"}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "gh": [{"exit": 4, "err": "To get started with GitHub CLI, please run:  gh auth login\n"}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "options": {"pr_list_limit": 50}, "gh": [{"out": "[]"}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "options": {"repository": "Other/repo"}, "gh": [{"out": "[]"}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "gh": [{"signal": 9}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "options": {"timeout": 3}, "gh": [{"hang": 60}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "program": "missing"},
+    {"call": "forge.query_pull_requests", "args": [""], "gh": [{"out": "[]"}]},
+    {"call": "forge.query_pull_requests", "args": ["a\u0000"]}
+  ]
+}

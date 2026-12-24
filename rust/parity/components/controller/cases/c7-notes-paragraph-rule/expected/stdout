@@ -1,0 +1,60 @@
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "Intro.\n\nFixes: the thing\nBreaking-Change: none\n\nOutro."}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": {"rule": "the paragraph parses as a Git trailer block", "line": null, "excerpt": "Fixes: the thing", "remedy": "reword the paragraph or join it to its neighbour", "describe": "'Fixes: the thing': the paragraph parses as a Git trailer block; reword the paragraph or join it to its neighbour"}}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "Intro.\n\nNote: this changes.\n\nOutro."}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": {"rule": "the paragraph parses as a Git trailer block", "line": null, "excerpt": "Note: this changes.", "remedy": "reword the paragraph or join it to its neighbour", "describe": "'Note: this changes.': the paragraph parses as a Git trailer block; reword the paragraph or join it to its neighbour"}}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "A colon: inside prose is fine."}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "- a list\nFixes: the thing"}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "Upgrade note: read the guide."}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "**Breaking:** none"}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "| a | b |\n|---|---|\n| 1 | 2 |"}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "see=thing"}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "it's-a: x\n more"}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "Signed-off-by: A <a@b.invalid>"}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": {"rule": "the paragraph parses as a Git trailer block", "line": null, "excerpt": "<!-- workflow-controller: release-notes ", "remedy": "reword the paragraph or join it to its neighbour", "describe": "'<!-- workflow-controller: release-notes ': the paragraph parses as a Git trailer block; reword the paragraph or join it to its neighbour"}}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "a: b\n \nc: d"}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "# x: y"}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": [{"block": "demo", "notes": "---\nA: b"}, "\n\nMilestone `demo`, planned in `p`.\nAccepted.\n\n<!-- workflow-controller: work_item=demo -->\n"]}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", ""]
+   {"ok": null}
+== ["release_notes.paragraph_problem", "\n"]
+   {"ok": null}
+== ["release_notes.paragraph_problem", "Fixes: x"]
+   {"ok": {"rule": "the paragraph parses as a Git trailer block", "line": null, "excerpt": "Fixes: x", "remedy": "reword the paragraph or join it to its neighbour", "describe": "'Fixes: x': the paragraph parses as a Git trailer block; reword the paragraph or join it to its neighbour"}}
+== ["release_notes.paragraph_problem", {"repeat": "x", "times": 65536}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"repeat": "x", "times": 65537}]
+   {"ok": {"rule": "the text holds 65537 characters, over GitHub's limit of 65536", "line": null, "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "remedy": "shorten the notes", "describe": "'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx': the text holds 65537 characters, over GitHub's limit of 65536; shorten the notes"}}
+== ["release_notes.paragraph_problem", {"repeat": "é", "times": 65536}]
+   {"ok": null}
+== ["release_notes.paragraph_problem", {"join": ["Fixes: ", {"repeat": "x", "times": 65536}]}]
+   {"ok": {"rule": "the text holds 65543 characters, over GitHub's limit of 65536", "line": null, "excerpt": "Fixes: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "remedy": "shorten the notes", "describe": "'Fixes: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx': the text holds 65543 characters, over GitHub's limit of 65536; shorten the notes"}}
+== ["release_notes.block_problem", "demo", "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."]
+   {"ok": null}
+== ["release_notes.block_problem", "Bad/Id", ""]
+   {"ok": {"rule": "the work-item id does not match ^[a-z0-9][a-z0-9_-]{0,63}$", "line": null, "excerpt": "Bad/Id", "remedy": "name a valid work-item id", "describe": "'Bad/Id': the work-item id does not match ^[a-z0-9][a-z0-9_-]{0,63}$; name a valid work-item id"}}
+== ["release_notes.block_problem", "", "x"]
+   {"ok": {"rule": "the work-item id does not match ^[a-z0-9][a-z0-9_-]{0,63}$", "line": null, "excerpt": "", "remedy": "name a valid work-item id", "describe": "'': the work-item id does not match ^[a-z0-9][a-z0-9_-]{0,63}$; name a valid work-item id"}}
+== ["release_notes.block_problem", "a\n", "x"]
+   {"ok": {"rule": "the work-item id does not match ^[a-z0-9][a-z0-9_-]{0,63}$", "line": null, "excerpt": "a\n", "remedy": "name a valid work-item id", "describe": "'a\\n': the work-item id does not match ^[a-z0-9][a-z0-9_-]{0,63}$; name a valid work-item id"}}
+== ["release_notes.block_problem", {"repeat": "a", "times": 65}, "x"]
+   {"ok": {"rule": "the work-item id does not match ^[a-z0-9][a-z0-9_-]{0,63}$", "line": null, "excerpt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "remedy": "name a valid work-item id", "describe": "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': the work-item id does not match ^[a-z0-9][a-z0-9_-]{0,63}$; name a valid work-item id"}}
+== ["release_notes.block_problem", "demo", ""]
+   {"ok": {"rule": "the notes hold no non-blank line", "line": null, "excerpt": "", "remedy": "write the notes", "describe": "'': the notes hold no non-blank line; write the notes"}}
+== ["release_notes.block_problem", "demo", "a\tb"]
+   {"ok": {"rule": "the line holds a tab", "line": 1, "excerpt": "a\tb", "remedy": "replace the tab with spaces", "describe": "line 1 'a\\tb': the line holds a tab; replace the tab with spaces"}}
+== ["release_notes.block_problem", "demo", "Intro.\n\nNote: x"]
+   {"ok": null}
+== ["release_notes.block_problem", "demo", "x "]
+   {"ok": {"rule": "the line ends in a space", "line": 1, "excerpt": "x ", "remedy": "remove the trailing space", "describe": "line 1 'x ': the line ends in a space; remove the trailing space"}}

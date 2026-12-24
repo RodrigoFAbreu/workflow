@@ -1,0 +1,33 @@
+{
+  "record": true,
+  "calls": [
+    ["repo_policy.read_committed_policy", "$root/repo"],
+    ["repo_policy.read_committed_policy_bytes", "$root/repo", "$base"],
+    {"before": [{"write": "repo/.workflow-controller/policy.json", "text": "not json"}, ["git", "repo", "add", "-A"]], "call": ["repo_policy.read_committed_policy", "$root/repo"]},
+    {"before": [{"commit": "repo", "as": "good", "files": {".workflow-controller/policy.json": {"policy": "legacy", "edit": []}}}, {"write": "repo/.workflow-controller/policy.json", "text": "not json"}], "call": ["repo_policy.read_committed_policy", "$root/repo"]},
+    {"before": [{"remove": "repo/.workflow-controller/policy.json"}], "call": ["repo_policy.read_committed_policy_bytes", "$root/repo/", "$good"]},
+    {"before": [{"commit": "repo", "as": "off", "files": {".workflow-controller/policy.json": {"policy": "legacy", "edit": [[["release", "enabled"], false]]}}}], "call": ["repo_policy.read_committed_policy", "$root/repo", "main"]},
+    ["repo_policy.read_committed_policy", "$root/repo", "$good"],
+    ["repo_policy.read_committed_policy", "$root/repo", "$base"],
+    {"before": [{"commit": "repo", "as": "bad", "files": {".workflow-controller/policy.json": "{\"schema_version\": 2}"}}, {"write": "repo/.workflow-controller/policy.json", "text": "{}"}], "call": ["repo_policy.read_committed_policy", "$root/repo"]},
+    {"before": [{"write": "repo/.workflow-controller/policy.json", "hex": "ff00"}, ["git", "repo", "commit", "-qam", "bytes"]], "call": ["repo_policy.read_committed_policy_bytes", "$root/repo"]},
+    ["repo_policy.read_committed_policy", "$root/repo"],
+    {"before": [{"remove": "repo/.workflow-controller/policy.json"}, {"link": "repo/.workflow-controller/policy.json", "to": "elsewhere.json"}, ["git", "repo", "commit", "-qam", "link"]], "call": ["repo_policy.read_committed_policy", "$root/repo"]},
+    {"before": [{"remove": "repo/.workflow-controller/policy.json"}, {"commit": "repo", "as": "folder", "files": {".workflow-controller/policy.json/x": "x"}}], "call": ["repo_policy.read_committed_policy", "$root/repo"]},
+    {"before": [["git", "repo", "rm", "-rqf", ".workflow-controller/policy.json"], {"write": "repo/.workflow-controller/policy.json", "text": "", "mode": "755"}, ["git", "repo", "add", "-A"], ["git", "repo", "commit", "-qm", "empty"]], "call": ["repo_policy.read_committed_policy_bytes", "$root/repo"]},
+    ["repo_policy.read_committed_policy", "$root/repo"],
+    ["repo_policy.read_committed_policy", "$root/repo", "no-such-rev"],
+    ["repo_policy.read_committed_policy", "$root/repo", "main:README.md"],
+    ["repo_policy.read_committed_policy", "$root/repo", ""],
+    ["repo_policy.read_committed_policy", "$root/repo", "-x"],
+    ["repo_policy.read_committed_policy", "$root/origin.git"],
+    ["repo_policy.read_committed_policy", "$root/tmp"],
+    ["repo_policy.read_committed_policy", "$root/no/such"],
+    ["repo_policy.read_committed_policy", "$root/repo\u0000"],
+    {"before": [["git", ".", "init", "-q", "--initial-branch=main", "unborn"]], "call": ["repo_policy.read_committed_policy", "$root/unborn"]},
+    ["repo_policy.parse_committed_policy", null, "r"],
+    ["repo_policy.parse_committed_policy", "{}", "r"],
+    ["repo_policy.parse_committed_policy", {"policy": "legacy", "edit": []}, "r"],
+    ["repo_policy.parse_committed_policy", {"join": ["[", {"repeat": "1", "times": 4301}, "]"]}, "r"]
+  ]
+}

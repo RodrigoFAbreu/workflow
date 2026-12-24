@@ -1,0 +1,200 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== ["repo_policy.read_committed_policy", "$root/repo"]
+   {"ok": null}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo", "$base"]
+   {"ok": null}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "9e4d13c5d692745c913315b365ac5d127f4b85a8", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo"]
+   {"ok": null}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo"]
+   {"ok": {"sha256": "99eae7d0061046b75fdb83526027721d2bbff1c23039b827c322327e188a40de", "trunk_branch": "main", "trunk_remote": "origin", "forge_kind": "github", "forge_repository": "owner/name", "milestone_branches": {"enabled": true, "branch_format": "milestone/{work_item_id}", "draft": true, "ready_requires_green_checks": true, "merge_method": "merge", "release_notes": null, "auto_merge": false, "release_workflow": "main.yml"}, "release": {"enabled": true, "trigger": "version_change", "version_source_kind": "pyproject", "version_source_path": "pyproject.toml", "version_scheme": "semver", "tag_format": "v{version}", "abandoned_tags": ["v1.1.0"], "build": {"argv": ["python", "-m", "pip", "wheel", "."], "env": {"RELEASE_TAG": "{tag}"}}, "verify": {"argv": ["verify", "{artifact}", "--tag", "{tag}", "--commit", "{commit}"], "env": {}}, "artifact_paths": ["dist/name-{version}-py3-none-any.whl"], "checksums": "SHA256SUMS", "publication_kind": "github_release", "publication_title": "{tag}", "publication_notes": "name {tag}", "change_types": {}, "bump_overrides": {}}, "uses_release_notes": false, "switches": [true, true]}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "200c5efdba72ed1dcce67286204c681e419d4d70"] stdin=b''
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/z9"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a-"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a_"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0-_z"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/l"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lo"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/loc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/o"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/oc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/c"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ck"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/k"] stdin=b''
+   git ["check-ref-format", "refs/tags/v0.0.0"] stdin=b''
+   git ["check-ref-format", "refs/tags/v1.2.3"] stdin=b''
+   git ["check-ref-format", "refs/tags/v10.20.30"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo/", "$good"]
+   {"ok": "{\n  \"schema_version\": 1,\n  \"trunk\": {\n    \"branch\": \"main\",\n    \"remote\": \"origin\"\n  },\n  \"forge\": {\n    \"kind\": \"github\",\n    \"repository\": \"owner/name\"\n  },\n  \"milestone_branches\": {\n    \"enabled\": true,\n    \"branch_format\": \"milestone/{work_item_id}\",\n    \"pull_request\": {\n      \"draft\": true,\n      \"ready_requires_green_checks\": true\n    }\n  },\n  \"release\": {\n    \"enabled\": true,\n    \"trigger\": \"version_change\",\n    \"version_source\": {\n      \"kind\": \"pyproject\",\n      \"path\": \"pyproject.toml\"\n    },\n    \"version_scheme\": \"semver\",\n    \"tag_format\": \"v{version}\",\n    \"abandoned_tags\": [\n      \"v1.1.0\"\n    ],\n    \"build\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"python\",\n        \"-m\",\n        \"pip\",\n        \"wheel\",\n        \".\"\n      ],\n      \"env\": {\n        \"RELEASE_TAG\": \"{tag}\"\n      }\n    },\n    \"verify\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"verify\",\n        \"{artifact}\",\n        \"--tag\",\n        \"{tag}\",\n        \"--commit\",\n        \"{commit}\"\n      ]\n    },\n    \"artifacts\": {\n      \"paths\": [\n        \"dist/name-{version}-py3-none-any.whl\"\n      ],\n      \"checksums\": \"SHA256SUMS\"\n    },\n    \"publication\": {\n      \"kind\": \"github_release\",\n      \"title\": \"{tag}\",\n      \"notes\": \"name {tag}\"\n    }\n  }\n}"}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "2e909f4a19d818bc179ac80b4b856ff517f46ee1", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "200c5efdba72ed1dcce67286204c681e419d4d70"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo", "main"]
+   {"ok": {"sha256": "3509bac2f9ad89228ff1e5e00f34a6668debb52f87629e67c2c83bd56d4b4d26", "trunk_branch": "main", "trunk_remote": "origin", "forge_kind": "github", "forge_repository": "owner/name", "milestone_branches": {"enabled": true, "branch_format": "milestone/{work_item_id}", "draft": true, "ready_requires_green_checks": true, "merge_method": "merge", "release_notes": null, "auto_merge": false, "release_workflow": "main.yml"}, "release": {"enabled": false, "trigger": "version_change", "version_source_kind": "pyproject", "version_source_path": "pyproject.toml", "version_scheme": "semver", "tag_format": "v{version}", "abandoned_tags": ["v1.1.0"], "build": {"argv": ["python", "-m", "pip", "wheel", "."], "env": {"RELEASE_TAG": "{tag}"}}, "verify": {"argv": ["verify", "{artifact}", "--tag", "{tag}", "--commit", "{commit}"], "env": {}}, "artifact_paths": ["dist/name-{version}-py3-none-any.whl"], "checksums": "SHA256SUMS", "publication_kind": "github_release", "publication_title": "{tag}", "publication_notes": "name {tag}", "change_types": {}, "bump_overrides": {}}, "uses_release_notes": false, "switches": [true, false]}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "main", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "47940c63e59dc821ab3f10add9f39192c6191ea7"] stdin=b''
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/z9"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a-"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a_"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0-_z"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/l"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lo"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/loc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/o"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/oc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/c"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ck"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/k"] stdin=b''
+   git ["check-ref-format", "refs/tags/v0.0.0"] stdin=b''
+   git ["check-ref-format", "refs/tags/v1.2.3"] stdin=b''
+   git ["check-ref-format", "refs/tags/v10.20.30"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo", "$good"]
+   {"ok": {"sha256": "99eae7d0061046b75fdb83526027721d2bbff1c23039b827c322327e188a40de", "trunk_branch": "main", "trunk_remote": "origin", "forge_kind": "github", "forge_repository": "owner/name", "milestone_branches": {"enabled": true, "branch_format": "milestone/{work_item_id}", "draft": true, "ready_requires_green_checks": true, "merge_method": "merge", "release_notes": null, "auto_merge": false, "release_workflow": "main.yml"}, "release": {"enabled": true, "trigger": "version_change", "version_source_kind": "pyproject", "version_source_path": "pyproject.toml", "version_scheme": "semver", "tag_format": "v{version}", "abandoned_tags": ["v1.1.0"], "build": {"argv": ["python", "-m", "pip", "wheel", "."], "env": {"RELEASE_TAG": "{tag}"}}, "verify": {"argv": ["verify", "{artifact}", "--tag", "{tag}", "--commit", "{commit}"], "env": {}}, "artifact_paths": ["dist/name-{version}-py3-none-any.whl"], "checksums": "SHA256SUMS", "publication_kind": "github_release", "publication_title": "{tag}", "publication_notes": "name {tag}", "change_types": {}, "bump_overrides": {}}, "uses_release_notes": false, "switches": [true, true]}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "2e909f4a19d818bc179ac80b4b856ff517f46ee1", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "200c5efdba72ed1dcce67286204c681e419d4d70"] stdin=b''
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/z9"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a-"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a_"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0-_z"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/l"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lo"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/loc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/o"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/oc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/c"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ck"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/k"] stdin=b''
+   git ["check-ref-format", "refs/tags/v0.0.0"] stdin=b''
+   git ["check-ref-format", "refs/tags/v1.2.3"] stdin=b''
+   git ["check-ref-format", "refs/tags/v10.20.30"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo", "$base"]
+   {"ok": null}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "9e4d13c5d692745c913315b365ac5d127f4b85a8", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: (top level): missing required key(s) ['forge', 'milestone_branches', 'release', 'trunk']", "evidence": {"path": ".workflow-controller/policy.json", "field": "(top level)", "problem": "missing required key(s) ['forge', 'milestone_branches', 'release', 'trunk']", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "27f997f953fbf0d30beec8f945a430319e51597f"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"ok": {"hex": "ff00"}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "5d983463ed9b1bcb008a040949025e83abf576d1"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: is not UTF-8: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "is not UTF-8: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "5d983463ed9b1bcb008a040949025e83abf576d1"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: .workflow-controller/policy.json at HEAD is a blob with mode 120000, not a regular file", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": ".workflow-controller/policy.json at HEAD is a blob with mode 120000, not a regular file", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: .workflow-controller/policy.json at HEAD is a tree with mode 040000, not a regular file", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": ".workflow-controller/policy.json at HEAD is a tree with mode 040000, not a regular file", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"ok": ""}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: is not valid JSON: Expecting value: line 1 column 1 (char 0)", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "is not valid JSON: Expecting value: line 1 column 1 (char 0)", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo", "no-such-rev"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at no-such-rev: <stderr of git ls-tree>", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at no-such-rev: <stderr of git ls-tree>", "rev": "no-such-rev", "git_exit": 128}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "no-such-rev", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo", "main:README.md"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at main:README.md: <stderr of git ls-tree>", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at main:README.md: <stderr of git ls-tree>", "rev": "main:README.md", "git_exit": 128}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "main:README.md", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo", ""]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at : <stderr of git ls-tree>", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at : <stderr of git ls-tree>", "rev": "", "git_exit": 128}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo", "-x"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at -x: <stderr of git ls-tree>", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at -x: <stderr of git ls-tree>", "rev": "-x", "git_exit": 129}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "-x", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/origin.git"]
+   {"ok": null}
+   env unchanged
+   git ["-C", "<ROOT>/origin.git", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/tmp"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at HEAD: <stderr of git ls-tree>", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at HEAD: <stderr of git ls-tree>", "rev": "HEAD", "git_exit": 128}}}
+   env unchanged
+   git ["-C", "<ROOT>/tmp", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/no/such"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at HEAD: <stderr of git ls-tree>", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at HEAD: <stderr of git ls-tree>", "rev": "HEAD", "git_exit": 128}}}
+   env unchanged
+   git ["-C", "<ROOT>/no/such", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy", "$root/repo\u0000"]
+   {"raised": "ValueError: embedded null byte"}
+== ["repo_policy.read_committed_policy", "$root/unborn"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at HEAD: <stderr of git ls-tree>", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at HEAD: <stderr of git ls-tree>", "rev": "HEAD", "git_exit": 128}}}
+   env unchanged
+   git ["-C", "<ROOT>/unborn", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.parse_committed_policy", null, "r"]
+   {"ok": null}
+== ["repo_policy.parse_committed_policy", "{}", "r"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: (top level): missing required key(s) ['forge', 'milestone_branches', 'release', 'schema_version', 'trunk']", "evidence": {"path": ".workflow-controller/policy.json", "field": "(top level)", "problem": "missing required key(s) ['forge', 'milestone_branches', 'release', 'schema_version', 'trunk']", "rev": "r"}}}
+== ["repo_policy.parse_committed_policy", {"policy": "legacy", "edit": []}, "r"]
+   {"ok": {"sha256": "99eae7d0061046b75fdb83526027721d2bbff1c23039b827c322327e188a40de", "trunk_branch": "main", "trunk_remote": "origin", "forge_kind": "github", "forge_repository": "owner/name", "milestone_branches": {"enabled": true, "branch_format": "milestone/{work_item_id}", "draft": true, "ready_requires_green_checks": true, "merge_method": "merge", "release_notes": null, "auto_merge": false, "release_workflow": "main.yml"}, "release": {"enabled": true, "trigger": "version_change", "version_source_kind": "pyproject", "version_source_path": "pyproject.toml", "version_scheme": "semver", "tag_format": "v{version}", "abandoned_tags": ["v1.1.0"], "build": {"argv": ["python", "-m", "pip", "wheel", "."], "env": {"RELEASE_TAG": "{tag}"}}, "verify": {"argv": ["verify", "{artifact}", "--tag", "{tag}", "--commit", "{commit}"], "env": {}}, "artifact_paths": ["dist/name-{version}-py3-none-any.whl"], "checksums": "SHA256SUMS", "publication_kind": "github_release", "publication_title": "{tag}", "publication_notes": "name {tag}", "change_types": {}, "bump_overrides": {}}, "uses_release_notes": false, "switches": [true, true]}}
+   env LC_ALL=C
+   git ["check-ref-format", "--branch", "main"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/z9"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a-"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/a_"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/0-_z"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/l"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lo"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/loc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/lock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/o"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/oc"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ock"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/c"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/ck"] stdin=b''
+   git ["check-ref-format", "--branch", "milestone/k"] stdin=b''
+   git ["check-ref-format", "refs/tags/v0.0.0"] stdin=b''
+   git ["check-ref-format", "refs/tags/v1.2.3"] stdin=b''
+   git ["check-ref-format", "refs/tags/v10.20.30"] stdin=b''
+== ["repo_policy.parse_committed_policy", {"join": ["[", {"repeat": "1", "times": 4301}, "]"]}, "r"]
+   {"raised": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"}

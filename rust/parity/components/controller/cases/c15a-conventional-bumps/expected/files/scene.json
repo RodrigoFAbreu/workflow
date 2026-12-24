@@ -1,0 +1,16 @@
+{
+ "setup": [
+  {"land": "chore: start", "as": "a"}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"]},
+  {"call": "classify", "args": ["$root/repo", "$b", "$b"], "before": [{"land": "docs: words", "as": "b"}]},
+  {"call": "classify", "args": ["$root/repo", "$c", "$c"], "before": [{"land": "fix: c", "as": "c"}]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"], "before": [{"land": "feat(x): d", "as": "d"}]},
+  {"call": "classify", "args": ["$root/repo", "$e", "$e"], "before": [{"land": "chore: e", "as": "e"}]},
+  {"call": "classify", "args": ["$root/repo", "$f", "$f"], "before": [{"land": "fix!: f", "as": "f"}]},
+  {"call": "classify", "args": ["$root/repo", "$f", "$f"], "before": [{"tag": "v1.9.9", "at": "$d"}, {"release": "v1.9.9", "at": "$d"}]},
+  {"call": "classify", "args": ["$root/repo", "$g", "$g"], "before": [{"tag": "v2.9.9", "at": "$f"}, {"release": "v2.9.9", "at": "$f"}, {"land": "fix: g", "as": "g"}]},
+  {"call": "classify", "args": ["$root/repo", "$h", "$h"], "before": [{"land": "feat: h", "as": "h"}]},
+  {"call": "classify", "args": ["$root/repo", "$f", "$f"]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"]}]
+}

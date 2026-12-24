@@ -1,0 +1,35 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n"}, "message": "Subject é\n\n\nBody  \n\n# kept\n\n"},
+    {"write": "latin.txt", "hex": "636166e90a0a626f6479ff0a"},
+    ["git", "repo", "-c", "i18n.commitEncoding=ISO-8859-1", "commit", "-q", "--allow-empty", "-F", "../latin.txt"],
+    {"commit": "repo", "as": "latin", "files": {}, "message": "x\n"},
+    ["git", "repo", "tag", "-a", "--cleanup=verbatim", "-m", "# one\n\n  two  \n\n", "v1"],
+    ["git", "repo", "tag", "light"],
+    ["git", ".", "clone", "-q", "origin.git", "other"],
+    ["git", "other", "remote", "set-url", "origin", "../origin.git"],
+    {"commit": "other", "as": "far", "files": {"f.txt": "f\n"}},
+    ["git", "other", "tag", "-a", "--cleanup=verbatim", "-m", "# theirs\n", "theirs"],
+    ["git", "other", "tag", "their-light"],
+    ["git", "other", "push", "-q", "origin", "refs/tags/theirs", "refs/tags/their-light"]
+  ],
+  "calls": [
+    {"call": "commit_message", "args": ["repo", "$one"]},
+    {"call": "commit_message", "args": ["repo", "$latin~1"]},
+    {"call": "commit_message", "args": ["repo", "nope"]},
+    {"call": "commit_message", "args": ["repo", "x"], "replies": [{"out": "tree x\n"}]},
+    {"call": "commit_message", "args": ["repo", "x"], "replies": [{"out": "a\n\n\nb\n\nc"}]},
+    {"call": "tag_message", "args": ["repo", "v1"]},
+    {"call": "tag_message", "args": ["repo", "light"]},
+    {"call": "tag_message", "args": ["repo", "none"]},
+    {"call": "tag_message", "args": ["repo", "x"], "replies": [{"out": "tag\n"}, {"exit": 128, "err": "fatal: gone\n"}]},
+    {"call": "tag_message", "args": ["repo", "x"], "replies": [{"out": "tag\ntag\n"}]},
+    {"call": "remote_tag_message", "args": ["repo", "origin", "theirs"]},
+    {"call": "remote_tag_message", "args": ["repo", "origin", "their-light"]},
+    {"call": "remote_tag_message", "args": ["repo", "origin", "none"]},
+    {"call": "remote_tag_message", "args": ["repo", "nowhere", "v1"]},
+    {"call": "remote_tag_message", "args": ["repo", "origin", "x"], "replies": [{"out": "0000000000000000000000000000000000000000\trefs/tags/x\n0000000000000000000000000000000000000000\trefs/tags/x\n"}]},
+    {"call": "remote_tag_message", "args": ["repo", "origin", "x"], "replies": [{"out": "0000000000000000000000000000000000000000\trefs/tags/x\n"}, {"exit": 1, "err": "no\n"}]},
+    {"call": "remote_tag_message", "args": ["repo", "origin", "x"], "replies": [{"out": "0000000000000000000000000000000000000000\trefs/tags/x\n"}, {}, {"out": "tag\n"}, {"exit": 1, "err": "no\n"}]}
+  ]
+}

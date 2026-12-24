@@ -1,0 +1,11 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  {"tag": "v1.0.0", "at": "$a"},
+  {"write": "repo/dist/pkg-1.0.0.txt", "text": "pkg 1.0.0 built from $a\nnonce local\n"}],
+ "calls": [
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "draft": true, "assets": {}}]},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "draft": true, "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from $a\nnonce seed\n"}}]},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "draft": true, "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from $a\nnonce seed\n", "SHA256SUMS": {"sums": {"pkg-1.0.0.txt": "pkg 1.0.0 built from $a\nnonce seed\n"}}}}]},
+  {"call": "publish", "args": ["$root/repo", "$b", "$b", "$a"], "before": [{"land": "same", "as": "b", "version": "1.0.0"}, {"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "draft": true, "assets": {}}]}]
+}

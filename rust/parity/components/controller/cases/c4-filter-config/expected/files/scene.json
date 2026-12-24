@@ -1,0 +1,11 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "filter_disabling_config", "args": ["repo"]},
+    {"before": [["git", "repo", "config", "filter.lfs.clean", "prog clean"], ["git", "repo", "config", "filter.lfs.required", "true"], ["git", "repo", "config", "filter.dotted.name.process", "p"], ["git", "repo", "config", "filter.a b;c.smudge", "s"], ["git", "repo", "config", "core.autocrlf", "false"], {"write": "repo/extra.cfg", "text": "[filter \"inc\"]\n\tclean = prog\n"}, ["git", "repo", "config", "include.path", "../extra.cfg"]], "call": "filter_disabling_config", "args": ["repo"]},
+    {"before": [["git", "repo", "config", "extensions.worktreeConfig", "true"], ["git", "repo", "config", "--worktree", "filter.wt.clean", "prog"]], "call": "filter_disabling_config", "args": ["repo"]},
+    {"call": "filter_disabling_config", "args": ["repo"], "replies": [{"out": "filter..x\u0000filter.a.\u0000filter.b\u0000filter.x\ny.clean\u0000filter.c.d\n\u0000Filter.e.clean\u0000filter.f.\n\u0000filter.é.clean\u0000a.filter.g.clean\u0000filter...clean"}]},
+    {"before": [{"write": "repo/.git/config.worktree", "text": "[filter \"x\"\n"}], "call": "filter_disabling_config", "args": ["repo"]},
+    {"call": "filter_disabling_config", "args": ["nowhere"]}
+  ]
+}

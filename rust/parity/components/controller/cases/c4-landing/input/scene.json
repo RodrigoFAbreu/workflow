@@ -1,0 +1,32 @@
+{
+  "setup": [
+    {"write": "repo/.git/info/exclude", "text": "ign.txt\nhook-ran\n"},
+    {"write": "repo/ign.txt", "text": "mine\n"},
+    {"write": "repo/.git/hooks/post-merge", "text": "#!/bin/sh\necho ran > hook-ran\n", "mode": "755"},
+    {"write": "repo/.git/hooks/reference-transaction", "text": "#!/bin/sh\necho ran > hook-ran\n", "mode": "755"},
+    {"write": "repo/.git/hooks/post-index-change", "text": "#!/bin/sh\necho ran > hook-ran\n", "mode": "755"},
+    ["git", ".", "clone", "-q", "origin.git", "work"],
+    {"commit": "work", "as": "one", "files": {"a.txt": "a\n"}},
+    {"commit": "work", "as": "two", "files": {"b.txt": "b\n"}},
+    ["git", "work", "switch", "-q", "-c", "ign", "$one"],
+    {"commit": "work", "as": "ignored", "files": {"ign.txt": "theirs\n"}},
+    ["git", "work", "switch", "-q", "main"],
+    ["git", "repo", "-c", "core.hooksPath=/dev/null", "fetch", "-q", "--no-write-fetch-head", "../work", "ign:refs/controller/landing/ign"]
+  ],
+  "calls": [
+    {"call": "landing_fetch", "args": ["repo", "work//./", "main", "j1"]},
+    {"call": "landing_fetch", "args": ["repo", "work", "absent", "j2"]},
+    {"call": "landing_fetch", "args": ["repo", "nowhere", "main", "j2"]},
+    {"call": "landing_fetch", "args": ["repo", "work", "main", "j1\n"]},
+    {"call": "landing_merge", "args": ["repo", "$ignored"]},
+    {"call": "landing_merge", "args": ["repo", "$one"]},
+    {"call": "landing_merge", "args": ["repo", "$one"]},
+    {"call": "landing_merge", "args": ["repo", "0000000000000000000000000000000000000000"]},
+    {"before": [{"commit": "repo", "as": "mine", "files": {"m.txt": "m\n"}}], "call": "landing_merge", "args": ["repo", "$two"]},
+    {"before": [["git", "work", "commit", "-q", "--amend", "-m", "rewritten"]], "call": "landing_fetch", "args": ["repo", "work", "main", "j1"]},
+    {"call": "landing_delete_ref", "args": ["repo", "j1"]},
+    {"call": "landing_delete_ref", "args": ["repo", "j1"]},
+    {"call": "landing_delete_ref", "args": ["repo", "a.lock"]},
+    {"before": [["git", "repo", "update-ref", "refs/controller/landing/j3", "$base"]], "call": "landing_delete_ref", "args": ["repo", "j3"], "race": {"at": "update-ref", "do": [["git", "repo", "update-ref", "refs/controller/landing/j3", "$one"]]}}
+  ]
+}

@@ -1,0 +1,61 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+first = 9cf1e26cb1a94643ccc8636ceeb12c8721e5292c
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims is a link or not a directory; inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims is a link or not a directory; inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims is a link or not a directory; inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/ai-workflow/checkpoint-claims is a link or not a directory; inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: <ROOT>/repo/.git/moved/ai-workflow/checkpoint-claims is a link or not a directory; inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/moved/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: the managed repository's common directory cannot be read (git rev-parse failed (exit 128): fatal: not a git repository); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"argv":["git","-C","repo","rev-parse","--path-format=absolute","--git-common-dir"],"exit_code":128,"stderr":"fatal: not a git repository","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: the managed repository's common directory cannot be read (git rev-parse --git-common-dir returned unexpected output: ''); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"argv":"git rev-parse --git-common-dir","stdout":"","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: the managed repository's common directory cannot be read (git rev-parse --git-common-dir returned unexpected output: 'a\\nb\\n'); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"argv":"git rev-parse --git-common-dir","stdout":"a\nb\n","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+   {"timeout": 3}
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: the managed repository's common directory cannot be read (git rev-parse could not run: Command '['git', '-C', 'repo', 'rev-parse', '--path-format=absolute', '--git-common-dir']' timed out after 3 seconds); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"argv":["git","-C","repo","rev-parse","--path-format=absolute","--git-common-dir"],"cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#exception ValueError: lstat: embedded null character in path
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["re\u0000po", "wi-1"]
+#exception ValueError: embedded null byte
+== checkpoint_claims.check ["none", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: the managed repository's common directory cannot be read (git rev-parse failed (exit 128): fatal: cannot change to 'none'); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"argv":["git","-C","none","rev-parse","--path-format=absolute","--git-common-dir"],"exit_code":128,"stderr":"fatal: cannot change to 'none'","cause":"managed_claim_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "none", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null

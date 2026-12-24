@@ -1,0 +1,25 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "first", "files": {"docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi-1\": {\"amendment_history\": [{\"requested_at\": \"2026-01-01T00:00:00Z\", \"reason\": \"r\", \"resolved_at_plan_revision\": 2, \"reconciliation_outcome\": \"same_content\", \"resolved_review_content_id\": \"abc\"}]}}}"}},
+    ["git", "repo", "worktree", "add", "-q", "-b", "other", "../linked"]
+  ],
+  "calls": [
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"exit": 128, "err": "fatal: x\n"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": "HEAD x\u0000\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": "worktree $root/repo\u0000branch refs/x\u0000\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "options": {"timeout": 3}, "git": [null, {"hang": 60}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": ""}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": "worktree $root/none\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000worktree $root/repo/README.md\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b1\u0000\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "before": [{"link": "alias", "to": "repo"}], "git": [null, {"out": "worktree $root/alias\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "before": [{"commit": "linked", "as": "a", "files": {".workflow-manager/installation.json": "{\"workflow_version\": \"2.5.1\"}", "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi-1\": {\"amendment_history\": [{\"requested_at\": \"2026-01-01T00:00:00Z\", \"reason\": \"r\", \"resolved_at_plan_revision\": null, \"reconciliation_outcome\": \"same_content\", \"resolved_review_content_id\": \"abc\"}]}}}"}}], "git": [null, {"out": "worktree $root/linked\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": "worktree $root/linked\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000worktree $root/repo//\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b1\u0000\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": "worktree $root/repo\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000worktree $root/linked\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b1\u0000\u0000"}, null, null, {"exit": 128, "err": "fatal: a\n"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": "worktree $root/linked\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000"}, null, null, {"exit": 128, "err": "fatal: b\n"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": "worktree $root/linked\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000"}, null, null, null, {"exit": 1, "err": "fatal: c\n"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": "worktree $root/linked\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000"}, {"exit": 128, "err": "fatal: d\n"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "git": [null, {"out": "worktree $root/linked\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000"}, {"out": "\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["linked", "wi-1"], "git": [null, {"out": "worktree $root/repo\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000worktree $root/linked\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b1\u0000\u0000"}]},
+    {"call": "checkpoint_claims.check", "args": ["linked", "wi-1"], "before": [{"write": "repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json", "text": "{}"}]},
+    {"call": "checkpoint_claims.check", "args": ["repo", "wi-1"], "before": [{"remove": "repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json"}, {"mkdir": "bare"}, ["git", "bare", "init", "-q"]], "git": [null, {"out": "worktree $root/bare\u0000HEAD 0000000000000000000000000000000000000000\u0000branch refs/heads/b0\u0000\u0000"}]}
+  ]
+}

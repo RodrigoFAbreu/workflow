@@ -1,0 +1,15 @@
+{
+  "setup": [
+    {"write": "repo/.git/hooks/post-index-change", "text": "#!/bin/sh\necho ran > hook-ran\n", "mode": "755"},
+    {"write": "repo/README.md", "text": "fixture\n"},
+    {"write": "repo/.git/info/exclude", "text": "hook-ran\n"},
+    ["git", "repo", "update-index", "--no-assume-unchanged", "README.md"],
+    {"remove": "repo/README.md"},
+    {"write": "repo/README.md", "text": "fixture\n"}
+  ],
+  "calls": [
+    {"before": [{"remove": "repo/hook-ran"}], "call": "tracked_changes", "args": ["repo"], "options": {"no_optional_locks": true}},
+    {"call": "status_counts", "args": ["repo"]},
+    {"call": "tracked_changes", "args": ["repo"]}
+  ]
+}

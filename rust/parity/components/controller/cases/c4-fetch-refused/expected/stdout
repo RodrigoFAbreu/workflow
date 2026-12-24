@@ -1,0 +1,29 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== fetch ["repo", "origin", []]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"fetch needs at least one refspec","evidence":{"remote":"origin"}}
+== fetch ["repo", "origin", ["+refs/heads/main:refs/remotes/origin/main"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec '+refs/heads/main:refs/remotes/origin/main': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"+refs/heads/main:refs/remotes/origin/main","remote":"origin"}}
+== fetch ["repo", "origin", ["refs/heads/main:refs/heads/main"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec 'refs/heads/main:refs/heads/main': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"refs/heads/main:refs/heads/main","remote":"origin"}}
+== fetch ["repo", "origin", ["refs/heads/main"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec 'refs/heads/main': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"refs/heads/main","remote":"origin"}}
+== fetch ["repo", "origin", ["refs/tags/v1:refs/tags/v1"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec 'refs/tags/v1:refs/tags/v1': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"refs/tags/v1:refs/tags/v1","remote":"origin"}}
+== fetch ["repo", "origin", ["+refs/tags/*:refs/tags/*"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec '+refs/tags/*:refs/tags/*': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"+refs/tags/*:refs/tags/*","remote":"origin"}}
+== fetch ["repo", "origin", ["refs/heads/main:refs/remotes/other/main"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec 'refs/heads/main:refs/remotes/other/main': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"refs/heads/main:refs/remotes/other/main","remote":"origin"}}
+== fetch ["repo", "origin", ["main:refs/remotes/origin/main"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec 'main:refs/remotes/origin/main': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"main:refs/remotes/origin/main","remote":"origin"}}
+== fetch ["repo", "origin", [""]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec '': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"","remote":"origin"}}
+== fetch ["repo", "origin", [":"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec ':': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":":","remote":"origin"}}
+== fetch ["repo", "origin", ["refs/heads/main:refs/remotes/origin/main", "refs/heads/it's:x"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec \"refs/heads/it's:x\": only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"refs/heads/it's:x","remote":"origin"}}
+== fetch ["repo", "origin", ["refs/heads/main:refs/remotes/origin/a:b"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git fetch failed (exit 128): <stderr of git fetch>","evidence":{"argv":["git","-C","repo","fetch","--no-tags","--no-write-fetch-head","--","origin","refs/heads/main:refs/remotes/origin/a:b"],"exit_code":128,"stderr":"<stderr of git fetch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/a:b"] stdin=null
+== fetch ["repo", "origin", ["refs/heads/x:refs/remotes/origin"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing fetch refspec 'refs/heads/x:refs/remotes/origin': only a non-forced refspec into refs/remotes/origin/, or refs/tags/*:refs/tags/*, is allowed","evidence":{"refspec":"refs/heads/x:refs/remotes/origin","remote":"origin"}}

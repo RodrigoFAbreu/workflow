@@ -3,7 +3,11 @@
 //! (`rust/parity/components/controller/README.md`).
 
 mod decision;
+mod forge;
+mod gitops;
 mod identity;
+mod policy;
+mod release_txn;
 mod rounds;
 mod routing;
 mod runtime;
@@ -25,7 +29,11 @@ const GROUPS: &[&[(&str, Op)]] = &[
     titles::OPS,
     rounds::OPS,
     runtime::OPS,
+    gitops::OPS,
+    forge::OPS,
     identity::OPS,
+    policy::OPS,
+    release_txn::OPS,
     schema::OPS,
     routing::OPS,
     decision::OPS,
