@@ -1,0 +1,17 @@
+{
+  "id": "c1b-cap-decision-external-at",
+  "kind": "function",
+  "note": "Compare a external action at the legacy cap.",
+  "function": {
+    "python": "controller.review_rounds.cap_decision",
+    "rust_op": "review_rounds.cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.review.external",
+    4,
+    4
+  ]
+}

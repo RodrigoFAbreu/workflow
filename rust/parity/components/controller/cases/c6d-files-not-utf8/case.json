@@ -1,0 +1,16 @@
+{
+  "id": "c6d-files-not-utf8",
+  "kind": "function",
+  "note": "A command file that is not UTF-8 raises the decode error.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "commands"
+  ],
+  "cwd_tree": true
+}

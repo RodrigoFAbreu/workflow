@@ -1,0 +1,19 @@
+{
+  "id": "c1b-forge-block-normal",
+  "kind": "function",
+  "note": "Preserve raw output and write provenance fields in recorder order.",
+  "function": {
+    "python": "controller.pr_report.forge_block",
+    "rust_op": "pr_report.forge_block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "kwargs": {
+    "repository": "owner/repo",
+    "queried_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "raw": "[{\"number\":7,\"state\":\"OPEN\"}]",
+    "fetched_at": "2026-10-18T00:00:00Z",
+    "version": "1.35.0"
+  }
+}

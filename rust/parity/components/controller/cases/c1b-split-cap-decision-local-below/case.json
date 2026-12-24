@@ -1,0 +1,23 @@
+{
+  "id": "c1b-split-cap-decision-local-below",
+  "kind": "function",
+  "note": "Check a local action below its split cap.",
+  "function": {
+    "python": "rounds_wrappers.split_cap_decision",
+    "rust_op": "review_rounds.split_cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.review.local",
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      4
+    ]
+  ]
+}

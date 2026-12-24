@@ -1,0 +1,16 @@
+workflow-controller: the Rust port of the Workflow Controller.
+
+This crate contains code derived from CPython, Copyright (c) 2001 Python
+Software Foundation; All Rights Reserved. It is used under the PYTHON SOFTWARE
+FOUNDATION LICENSE VERSION 2, whose full text, with the history of the software
+and the other licenses it carries, is in LICENSE-PSF (a copy of CPython's
+LICENSE file).
+
+Reference: CPython tag v3.14.10, commit b703b2c5e704341d61e367b9b940b77ed11dded0.
+
+Derived files:
+
+  src/pytoml.rs
+      a translation of Lib/tomllib/_parser.py and Lib/tomllib/_re.py,
+      SPDX-License-Identifier: MIT, SPDX-FileCopyrightText: 2021 Taneli
+      Hukkinen, licensed to PSF under a Contributor Agreement

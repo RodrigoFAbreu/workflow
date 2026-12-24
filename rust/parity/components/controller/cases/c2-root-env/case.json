@@ -1,0 +1,27 @@
+{
+  "id": "c2-root-env",
+  "kind": "function",
+  "note": "Row 2: the environment variable, with ~.",
+  "function": {
+    "python": "runtime_wrappers.resolve_runtime_root",
+    "rust_op": "runtime.resolve_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    ".",
+    "source",
+    {
+      "WORKFLOW_CONTROLLER_HOME": "~/ctl/",
+      "XDG_STATE_HOME": "xdg"
+    }
+  ],
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

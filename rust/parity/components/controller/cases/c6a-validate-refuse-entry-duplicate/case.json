@@ -1,0 +1,37 @@
+{
+  "id": "c6a-validate-refuse-entry-duplicate",
+  "kind": "function",
+  "note": "The second of two equal fallback entries is refused, in a routing config file.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "roles": {
+        "review-plan": {
+          "fallback": [
+            {
+              "harness": "claude-code",
+              "model": "m"
+            },
+            {
+              "harness": "claude-code",
+              "model": "m"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "where": "",
+    "require_schema_version": true,
+    "unknown": "refuse"
+  }
+}

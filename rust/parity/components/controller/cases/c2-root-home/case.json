@@ -1,0 +1,26 @@
+{
+  "id": "c2-root-home",
+  "kind": "function",
+  "note": "Row 4 without XDG_STATE_HOME: below the home directory.",
+  "function": {
+    "python": "runtime_wrappers.resolve_runtime_root",
+    "rust_op": "runtime.resolve_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    ".",
+    "source",
+    {
+      "XDG_STATE_HOME": ""
+    }
+  ],
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

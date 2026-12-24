@@ -1,0 +1,32 @@
+{
+  "id": "c6b-resolve-cli-model",
+  "kind": "function",
+  "note": "The global model wins over the role configuration.",
+  "function": {
+    "python": "routing_wrappers.resolve_route",
+    "rust_op": "routing.resolve_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan"
+  ],
+  "kwargs": {
+    "config": {
+      "default": {
+        "model": "default-model",
+        "effort": "default-effort",
+        "harness": "claude-code"
+      },
+      "roles": {
+        "review-plan": {
+          "model": "role-model",
+          "effort": "role-effort",
+          "harness": "codex"
+        }
+      }
+    },
+    "cli_model": "cli-model"
+  }
+}

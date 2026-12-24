@@ -260,7 +260,7 @@ pub(crate) fn replace(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
 /// `os.link(src, dst)`: the error names both paths. A NUL in either path is the path
 /// converter's `ValueError` (`link: embedded null character in src` / `dst`) before any system
 /// call; the source is converted first (CPython 3.14).
-pub(crate) fn link(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+pub fn link(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
     let mut c_paths = Vec::with_capacity(2);
     for (path, name) in [(src, "src"), (dst, "dst")] {
         match std::ffi::CString::new(path.as_os_str().as_encoded_bytes()) {

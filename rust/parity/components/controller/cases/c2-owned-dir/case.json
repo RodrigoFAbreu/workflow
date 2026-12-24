@@ -1,0 +1,16 @@
+{
+  "id": "c2-owned-dir",
+  "kind": "function",
+  "note": "A directory.",
+  "function": {
+    "python": "runtime_wrappers.read_owned_file",
+    "rust_op": "runtime.read_owned_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "d"
+  ],
+  "cwd_tree": true
+}

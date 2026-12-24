@@ -1,0 +1,30 @@
+{
+  "id": "c6b-options-source-discovered",
+  "kind": "function",
+  "note": "The refusal lists the models that a lookup found.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "cli_role_models": {
+        "review-plan": "missing"
+      },
+      "discovery": {
+        "claude-code": {
+          "source": "discovered",
+          "models": [
+            "found"
+          ],
+          "fetched_at": "2020",
+          "reason": "offline"
+        }
+      }
+    }
+  ]
+}

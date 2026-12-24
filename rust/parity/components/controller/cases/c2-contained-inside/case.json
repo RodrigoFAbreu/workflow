@@ -1,0 +1,17 @@
+{
+  "id": "c2-contained-inside",
+  "kind": "function",
+  "note": "A symlink that stays inside is contained.",
+  "function": {
+    "python": "runtime_wrappers.assert_contained",
+    "rust_op": "runtime.assert_contained",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "rt/in/x"
+  ],
+  "cwd_tree": true
+}

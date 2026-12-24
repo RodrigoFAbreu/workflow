@@ -1,0 +1,26 @@
+{
+  "id": "c2-remove-tree-parent-read-only",
+  "kind": "function",
+  "note": "The parent cannot be written.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "ro/f"
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "rt/ro": "0o500"
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

@@ -1,0 +1,719 @@
+{
+  "id": "c3-describe-runtime",
+  "kind": "function",
+  "note": "The one line for each kind, also of build info that nothing validated.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/__init__.py",
+        "# pkg\n"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"generation\": 1}\n"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\ndynamic = [\"version\"]\n"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "-m",
+        "one"
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "worktree",
+          "source_commit": null,
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": null,
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": null,
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": null,
+          "source_root": "repo",
+          "origin_source_root": null,
+          "source_kind": "unpinned",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": null,
+          "generation_source": null,
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": true,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": null,
+            "source_dirty": null,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "release",
+            "release_tag": "v1.2.3"
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "unidentified",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": "why"
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "unidentified",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "unidentified",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": ""
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "other",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {},
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": null
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": null,
+            "build_origin": "local"
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": "",
+            "build_origin": "release"
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": "",
+            "build_origin": "release",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "build_origin": "release",
+            "release_tag": 3,
+            "package_digest": 4
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": 5,
+            "build_origin": "local",
+            "source_dirty": 0
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": 0,
+            "build_origin": "local",
+            "source_dirty": 0
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "build_origin": "local",
+            "source_dirty": 0
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "build_origin": "local",
+            "source_dirty": "x"
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": [
+              "a",
+              "b"
+            ],
+            "build_origin": "local",
+            "source_dirty": ""
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": {
+              "a": 1
+            },
+            "build_origin": "local",
+            "source_dirty": null
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": [],
+            "build_origin": "release",
+            "release_tag": [],
+            "package_digest": [
+              1
+            ]
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "source_commit": {},
+            "build_origin": "local",
+            "source_dirty": []
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "write",
+        "repo/controller/z.py",
+        ""
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": null,
+          "source_root": "repo",
+          "origin_source_root": null,
+          "source_kind": "unpinned",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": null,
+          "generation_source": null,
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": null,
+          "source_root": "repo",
+          "origin_source_root": null,
+          "source_kind": "unpinned",
+          "source_commit": null,
+          "tree_digest": null,
+          "generation_source": null,
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "env",
+        "PATH",
+        "/nonexistent"
+      ],
+      [
+        "identity.describe_runtime",
+        {
+          "generation": null,
+          "source_root": "repo",
+          "origin_source_root": null,
+          "source_kind": "unpinned",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": null,
+          "generation_source": null,
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ]
+    ]
+  ]
+}

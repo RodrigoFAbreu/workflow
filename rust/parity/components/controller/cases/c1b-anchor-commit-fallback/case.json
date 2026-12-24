@@ -1,0 +1,21 @@
+{
+  "id": "c1b-anchor-commit-fallback",
+  "kind": "function",
+  "note": "An empty approved content ID makes the reporter use the implementation head.",
+  "function": {
+    "python": "rounds_wrappers.anchor_commit",
+    "rust_op": "pr_report.anchor_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "technical_approval": {
+        "reviewed_content_commit": "approved",
+        "approved_review_content_id": []
+      },
+      "reviewed_implementation_head": "head"
+    }
+  ]
+}

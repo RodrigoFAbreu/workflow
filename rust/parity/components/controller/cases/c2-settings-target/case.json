@@ -1,0 +1,21 @@
+{
+  "id": "c2-settings-target",
+  "kind": "function",
+  "note": "~ and symlinks.",
+  "function": {
+    "python": "runtime_wrappers.settings_target",
+    "rust_op": "runtime.settings_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "~/a/../s.json"
+  ],
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

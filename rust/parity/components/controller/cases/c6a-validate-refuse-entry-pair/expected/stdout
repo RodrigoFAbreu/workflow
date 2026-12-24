@@ -1,0 +1,2 @@
+#refusal
+{"class":"RoutingConfigError","code":"ROUTING_CONFIG_ERROR","message":"the routing config cfg.json cannot be used: roles.milestone-plan.fallback[1].harness: role 'milestone-plan' runs as a 'worker' and harness 'codex' declares only ['implementer', 'local-reviewer', 'local-applier', 'reviewer', 'functional-tester']","evidence":{"path":"cfg.json","where":"roles.milestone-plan.fallback[1].harness","role":"milestone-plan","adapter_role":"worker","harness":"codex","declared_roles":["implementer","local-reviewer","local-applier","reviewer","functional-tester"],"entry":1}}

@@ -1,0 +1,23 @@
+{
+  "id": "c6d-order-phase-hash-first",
+  "kind": "function",
+  "note": "A list phase raises before the version or the id.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": 5,
+        "phase": [],
+        "governing_workflow_version": {},
+        "plan_approval": null
+      }
+    ]
+  ]
+}

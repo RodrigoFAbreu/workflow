@@ -1,0 +1,15 @@
+{
+  "id": "c6b-provider-claude",
+  "kind": "function",
+  "note": "The Anthropic harness uses the Claude provider.",
+  "function": {
+    "python": "routing_wrappers.usage_provider",
+    "rust_op": "routing.usage_provider",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "claude-code"
+  ]
+}

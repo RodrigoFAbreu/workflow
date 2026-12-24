@@ -1,0 +1,23 @@
+{
+  "id": "c2-remove-tree-dangling-above",
+  "kind": "function",
+  "note": "So is a dangling one.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "dang/x"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "id": "c3-runtime-record",
+  "kind": "function",
+  "note": "The recorded block for each kind.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "identity.runtime_record",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.runtime_record",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.runtime_record",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": null,
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "release",
+            "release_tag": "v1.2.3"
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.runtime_record",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {},
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.runtime_record",
+        {
+          "generation": null,
+          "source_root": "repo",
+          "origin_source_root": null,
+          "source_kind": "unpinned",
+          "source_commit": null,
+          "tree_digest": null,
+          "generation_source": null,
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.runtime_record",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "unidentified",
+          "version": "unknown",
+          "build": null,
+          "runtime_reason": "r"
+        }
+      ],
+      [
+        "identity.runtime_record",
+        {
+          "generation": true,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.runtime_record",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.resolution",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "source",
+          "version": "1.2.3",
+          "build": null,
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.resolution",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        }
+      ],
+      [
+        "identity.resolution",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "commit",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "head",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "unidentified",
+          "version": "unknown",
+          "build": null,
+          "runtime_reason": "r"
+        }
+      ],
+      [
+        "identity.package_commit",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": false,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        }
+      ],
+      [
+        "identity.package_commit",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": true,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        }
+      ],
+      [
+        "identity.package_commit",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": null,
+          "source_dirty": null,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        }
+      ],
+      [
+        "identity.package_commit",
+        {}
+      ],
+      [
+        "identity.package_commit",
+        {
+          "source_dirty": false
+        }
+      ],
+      [
+        "identity.package_commit",
+        {
+          "source_dirty": 0
+        }
+      ],
+      [
+        "identity.short",
+        null
+      ],
+      [
+        "identity.short",
+        ""
+      ],
+      [
+        "identity.short",
+        "abc"
+      ],
+      [
+        "identity.short",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      [
+        "identity.short",
+        "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
+      ]
+    ]
+  ]
+}

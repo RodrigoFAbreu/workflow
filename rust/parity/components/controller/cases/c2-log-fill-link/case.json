@@ -1,0 +1,18 @@
+{
+  "id": "c2-log-fill-link",
+  "kind": "function",
+  "note": "A symlink inside the root is refused, its target not truncated.",
+  "function": {
+    "python": "runtime_wrappers.fill_log_file",
+    "rust_op": "runtime.fill_log_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "l",
+    "x"
+  ],
+  "cwd_tree": true
+}

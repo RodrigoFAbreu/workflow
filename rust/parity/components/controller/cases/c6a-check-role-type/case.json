@@ -1,0 +1,15 @@
+{
+  "id": "c6a-check-role-type",
+  "kind": "function",
+  "note": "A number is no role.",
+  "function": {
+    "python": "routing_wrappers.check_role",
+    "rust_op": "routing.check_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    42
+  ]
+}

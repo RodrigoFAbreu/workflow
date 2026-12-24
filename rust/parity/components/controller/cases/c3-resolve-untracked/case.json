@@ -1,0 +1,58 @@
+{
+  "id": "c3-resolve-untracked",
+  "kind": "function",
+  "note": "A checkout that does not track the package, and one inside another.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/__init__.py",
+        ""
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\nversion = \"1.0.0\"\n"
+      ],
+      [
+        "identity.resolve_runtime",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/in/.git/x",
+        ""
+      ],
+      [
+        "write",
+        "repo/in/pyproject.toml",
+        "["
+      ],
+      [
+        "identity.resolve_runtime",
+        "repo/in"
+      ]
+    ]
+  ],
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "c2-mount-device",
+  "kind": "function",
+  "note": "No colon in the device.",
+  "function": {
+    "python": "controller.lock._mount_device",
+    "rust_op": "lock.mount_device",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "8 1 0-1 /\n",
+    8
+  ]
+}

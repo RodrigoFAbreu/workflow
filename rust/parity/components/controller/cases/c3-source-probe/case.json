@@ -1,0 +1,83 @@
+{
+  "id": "c3-source-probe",
+  "kind": "function",
+  "note": "What keeps a directory from being a source checkout.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "mkdir",
+        "plain"
+      ],
+      [
+        "identity.source_probe_failure",
+        "plain"
+      ],
+      [
+        "identity.source_probe_failure",
+        "absent"
+      ],
+      [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "repo"
+      ],
+      [
+        "identity.source_probe_failure",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/__init__.py",
+        ""
+      ],
+      [
+        "identity.source_probe_failure",
+        "repo"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "identity.source_probe_failure",
+        "repo"
+      ],
+      [
+        "identity.source_probe_failure",
+        "repo/controller"
+      ],
+      [
+        "symlink",
+        "repo",
+        "link"
+      ],
+      [
+        "identity.source_probe_failure",
+        "link"
+      ],
+      [
+        "identity.source_probe_failure",
+        "./repo/"
+      ]
+    ]
+  ],
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

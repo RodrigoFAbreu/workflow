@@ -101,6 +101,28 @@ impl Value {
         }
     }
 
+    /// `bool(value)`
+    pub fn truthy(&self) -> bool {
+        match self {
+            Value::None => false,
+            Value::Bool(flag) => *flag,
+            Value::Int(number) => number != "0",
+            Value::Float(number) => *number != 0.0,
+            Value::Str(text) => !text.is_empty(),
+            Value::List(items) => !items.is_empty(),
+            Value::Dict(items) => !items.is_empty(),
+            Value::Temporal(_) => true,
+        }
+    }
+
+    /// `str(value)`, as `{value}` shows it.
+    pub fn py_str(&self) -> Result<String, WorkflowError> {
+        match self {
+            Value::Str(text) => Ok(text.clone()),
+            other => other.py_repr(),
+        }
+    }
+
     /// `repr(value)`, as `{value!r}` shows it. A `ValueError` for an integer over the 4300-digit
     /// limit.
     pub fn py_repr(&self) -> Result<String, WorkflowError> {
@@ -358,6 +380,20 @@ mod tests {
             ["NoneType", "bool", "int", "float", "str", "list", "dict"]
         );
         assert!(Value::Int("1".repeat(4301)).py_repr().is_err());
+    }
+
+    #[test]
+    fn truth_and_str() {
+        for text in [
+            "null", "false", "0", "-0", "0.0", "-0.0", "\"\"", "[]", "{}",
+        ] {
+            assert!(!v(text).truthy(), "{text}");
+        }
+        for text in ["true", "-1", "0.5", "NaN", "\" \"", "[0]", "{\"a\": 0}"] {
+            assert!(v(text).truthy(), "{text}");
+        }
+        assert_eq!(v("\"it's\"").py_str().unwrap(), "it's");
+        assert_eq!(v("[\"a\", null]").py_str().unwrap(), "['a', None]");
     }
 
     #[test]

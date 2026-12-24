@@ -1,0 +1,22 @@
+{
+  "id": "c2-settings-read-dir",
+  "kind": "function",
+  "note": "A directory.",
+  "function": {
+    "python": "runtime_wrappers.read_settings_bytes",
+    "rust_op": "runtime.read_settings_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "d"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

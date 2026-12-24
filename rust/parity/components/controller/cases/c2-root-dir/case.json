@@ -1,0 +1,28 @@
+{
+  "id": "c2-root-dir",
+  "kind": "function",
+  "note": "Row 1: the explicit directory wins, symlinks and .. resolved.",
+  "function": {
+    "python": "runtime_wrappers.resolve_runtime_root",
+    "rust_op": "runtime.resolve_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "link/../x//.",
+    ".",
+    "source",
+    {
+      "WORKFLOW_CONTROLLER_HOME": "home-dir",
+      "XDG_STATE_HOME": "xdg"
+    }
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

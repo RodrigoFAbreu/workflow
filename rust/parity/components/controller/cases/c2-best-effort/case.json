@@ -1,0 +1,27 @@
+{
+  "id": "c2-best-effort",
+  "kind": "function",
+  "note": "Both best-effort writes.",
+  "function": {
+    "python": "runtime_wrappers.best_effort",
+    "rust_op": "runtime.best_effort",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "x",
+    {
+      "b": [
+        1,
+        {
+          "__float__": "1e-07"
+        },
+        null
+      ],
+      "a": "é"
+    }
+  ],
+  "cwd_tree": true
+}

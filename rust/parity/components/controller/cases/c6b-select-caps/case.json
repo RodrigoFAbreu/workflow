@@ -1,0 +1,29 @@
+{
+  "id": "c6b-select-caps",
+  "kind": "function",
+  "note": "The first hold is reported when neither hold can be waited out.",
+  "function": {
+    "python": "routing_wrappers.select",
+    "rust_op": "routing.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "claude-code",
+      "codex"
+    ],
+    {},
+    {
+      "claude": {
+        "waitable": false,
+        "resume_at": null
+      },
+      "codex": {
+        "waitable": false,
+        "resume_at": null
+      }
+    }
+  ]
+}

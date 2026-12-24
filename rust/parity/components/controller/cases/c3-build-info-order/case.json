@@ -1,0 +1,197 @@
+{
+  "id": "c3-build-info-order",
+  "kind": "function",
+  "note": "With several things wrong the first rule in order is named.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 2,
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": false,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "version": "x",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": false,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null,
+          "zz": 1
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "x",
+          "version": "x",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": false,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "x",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": false,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        "9.9.9"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "x",
+          "source_dirty": false,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        "9.9.9"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "x",
+          "source_dirty": 3,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": 3,
+          "package_digest": "x",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": null,
+          "package_digest": "x",
+          "build_origin": "local",
+          "release_tag": null
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": false,
+          "package_digest": "x",
+          "build_origin": "x",
+          "release_tag": null
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": false,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "x",
+          "release_tag": "x"
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": null,
+          "source_dirty": null,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "release",
+          "release_tag": null
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_dirty": true,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "release",
+          "release_tag": "x"
+        },
+        "1.2.3"
+      ],
+      [
+        "buildinfo.validate_build_info",
+        {
+          "schema_version": 1,
+          "name": "workflow-controller",
+          "version": "1.2.3",
+          "source_commit": null,
+          "source_dirty": null,
+          "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_origin": "release",
+          "release_tag": "v1.2.3"
+        },
+        "1.2.3"
+      ]
+    ]
+  ]
+}

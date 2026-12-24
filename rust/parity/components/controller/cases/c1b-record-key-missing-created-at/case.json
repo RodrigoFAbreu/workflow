@@ -1,0 +1,27 @@
+{
+  "id": "c1b-record-key-missing-created-at",
+  "kind": "function",
+  "note": "Stringify a missing timestamp and preserve a list's Python spelling.",
+  "function": {
+    "python": "rounds_wrappers.record_key",
+    "rust_op": "review_rounds.record_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "protocol": {
+        "decided_ns": 5
+      },
+      "job_id": [
+        null,
+        true,
+        9,
+        {
+          "__float__": "1.0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "c6a-role-milestone-plan-implementing",
+  "kind": "function",
+  "note": "The role of /milestone-plan in the phase IMPLEMENTING.",
+  "function": {
+    "python": "routing_wrappers.role_for",
+    "rust_op": "routing.role_for",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "IMPLEMENTING",
+    "/milestone-plan wi-1",
+    true
+  ]
+}

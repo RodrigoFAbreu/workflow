@@ -1,0 +1,21 @@
+{
+  "id": "c1c-validation-required",
+  "kind": "function",
+  "note": "A required property is missing.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "type": "object",
+      "required": [
+        "a"
+      ]
+    },
+    {}
+  ]
+}

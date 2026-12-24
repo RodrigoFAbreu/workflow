@@ -1,0 +1,23 @@
+{
+  "id": "c2-remove-file-escape",
+  "kind": "function",
+  "note": "Outside the root.",
+  "function": {
+    "python": "runtime_wrappers.remove_file",
+    "rust_op": "runtime.remove_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "../o"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

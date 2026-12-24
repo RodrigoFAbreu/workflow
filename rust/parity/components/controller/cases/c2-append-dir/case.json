@@ -1,0 +1,24 @@
+{
+  "id": "c2-append-dir",
+  "kind": "function",
+  "note": "The log is a directory.",
+  "function": {
+    "python": "runtime_wrappers.append_jsonl",
+    "rust_op": "runtime.append_jsonl",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "d",
+    {}
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

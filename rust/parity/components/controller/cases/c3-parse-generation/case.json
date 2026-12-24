@@ -1,0 +1,116 @@
+{
+  "id": "c3-parse-generation",
+  "kind": "function",
+  "note": "An integer, a bool or a big integer; anything else is refused with its error.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "identity.parse_generation",
+        "{\"generation\": 3}",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{\"generation\": true}",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{\"generation\": -1}",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{\"generation\": 1000000000000000000000000000000}",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{\"generation\": 1, \"generation\": 2}",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{\"generation\": \"1\"}",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{\"generation\": 1.0}",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{\"generation\": null}",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{\"other\": 1}",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "[]",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "[1]",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "\"x\"",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "3",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "null",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "true",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "1.5",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "{\"generation\": 1",
+        "HEAD:controller/GENERATION.json"
+      ],
+      [
+        "identity.parse_generation",
+        "\ufeff{\"generation\": 1}",
+        "HEAD:controller/GENERATION.json"
+      ]
+    ]
+  ]
+}

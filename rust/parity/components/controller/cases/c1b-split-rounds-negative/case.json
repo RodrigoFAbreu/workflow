@@ -1,0 +1,21 @@
+{
+  "id": "c1b-split-rounds-negative",
+  "kind": "function",
+  "note": "Both counts must be nonnegative integers.",
+  "function": {
+    "python": "rounds_wrappers.split_rounds",
+    "rust_op": "review_rounds.split_rounds",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "review_round": {
+        "plan_local": 2,
+        "plan_external": -1
+      }
+    },
+    "plan"
+  ]
+}

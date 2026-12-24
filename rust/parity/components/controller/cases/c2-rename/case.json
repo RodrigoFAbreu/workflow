@@ -1,0 +1,24 @@
+{
+  "id": "c2-rename",
+  "kind": "function",
+  "note": "Moved, parents made.",
+  "function": {
+    "python": "runtime_wrappers.rename_exclusive",
+    "rust_op": "runtime.rename_exclusive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "seed",
+    "d/n"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

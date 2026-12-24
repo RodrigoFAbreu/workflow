@@ -1,0 +1,20 @@
+{
+  "id": "c1c-result-verify",
+  "kind": "function",
+  "note": "A wrong type inside a verify result.",
+  "function": {
+    "python": "schema_wrappers.validate_result",
+    "rust_op": "protocol_schema.validate_result",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    "verify",
+    {
+      "healthy": "yes",
+      "checks": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c6b-select-later",
+  "kind": "function",
+  "note": "A later route is chosen when the first launcher is unavailable.",
+  "function": {
+    "python": "routing_wrappers.select",
+    "rust_op": "routing.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "claude-code",
+      "codex"
+    ],
+    {
+      "claude-code": "missing"
+    },
+    {
+      "codex": "token"
+    }
+  ]
+}

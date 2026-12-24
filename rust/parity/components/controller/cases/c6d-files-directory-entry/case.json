@@ -1,0 +1,16 @@
+{
+  "id": "c6d-files-directory-entry",
+  "kind": "function",
+  "note": "A directory named like a command file cannot be read.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "commands"
+  ],
+  "cwd_tree": true
+}

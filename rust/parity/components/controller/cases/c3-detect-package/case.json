@@ -1,0 +1,668 @@
+{
+  "id": "c3-detect-package",
+  "kind": "function",
+  "note": "The installed package approves; no checkout is asked.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/GENERATION.json",
+        "{\"generation\": 2}\n"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"1.2.3\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "env",
+        "PATH",
+        "/nonexistent"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 2,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": null,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"1.2.3\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"release\", \"release_tag\": \"v1.2.3\"}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"1.2.3\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": true, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 3,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"1.2.3\", \"source_commit\": null, \"source_dirty\": null, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"4.0.0\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": null, \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"x\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"x\", \"version\": \"1.2.3\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 2,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "[]"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/GENERATION.json",
+        "[]"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/GENERATION.json",
+        "{}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/GENERATION.json",
+        "{\"generation\":\"2\"}"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/GENERATION.json",
+        "null"
+      ],
+      [
+        "handoff.detect",
+        {
+          "generation": 1,
+          "source_root": "snap",
+          "origin_source_root": "repo",
+          "source_kind": "package",
+          "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "generation_source": "package",
+          "pinned_at": "2000-01-01T00:00:00Z",
+          "runtime_kind": "package",
+          "version": "1.2.3",
+          "build": {
+            "schema_version": 1,
+            "name": "workflow-controller",
+            "version": "1.2.3",
+            "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_dirty": false,
+            "package_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "build_origin": "local",
+            "release_tag": null
+          },
+          "runtime_reason": null
+        },
+        "site"
+      ]
+    ]
+  ]
+}

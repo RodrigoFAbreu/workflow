@@ -1,0 +1,23 @@
+{
+  "id": "c1b-split-rounds-float",
+  "kind": "function",
+  "note": "Both counts must be nonnegative integers.",
+  "function": {
+    "python": "rounds_wrappers.split_rounds",
+    "rust_op": "review_rounds.split_rounds",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "review_round": {
+        "plan_local": {
+          "__float__": "1.0"
+        },
+        "plan_external": 1
+      }
+    },
+    "plan"
+  ]
+}

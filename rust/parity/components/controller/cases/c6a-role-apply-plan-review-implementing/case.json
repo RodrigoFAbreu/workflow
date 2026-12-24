@@ -1,0 +1,17 @@
+{
+  "id": "c6a-role-apply-plan-review-implementing",
+  "kind": "function",
+  "note": "The role of /apply-plan-review in the phase IMPLEMENTING.",
+  "function": {
+    "python": "routing_wrappers.role_for",
+    "rust_op": "routing.role_for",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "IMPLEMENTING",
+    "/apply-plan-review wi-1",
+    true
+  ]
+}

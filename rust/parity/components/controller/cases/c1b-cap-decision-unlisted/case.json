@@ -1,0 +1,17 @@
+{
+  "id": "c1b-cap-decision-unlisted",
+  "kind": "function",
+  "note": "An unlisted action is uncapped.",
+  "function": {
+    "python": "controller.review_rounds.cap_decision",
+    "rust_op": "review_rounds.cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.start",
+    100,
+    4
+  ]
+}

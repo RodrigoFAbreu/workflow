@@ -1,0 +1,83 @@
+{
+  "id": "c3-exec-handoff",
+  "kind": "function",
+  "note": "Unset and empty are none; anything else is JSON.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "identity.read_exec_handoff"
+      ],
+      [
+        "env",
+        "WORKFLOW_CONTROLLER_EXEC_HANDOFF",
+        ""
+      ],
+      [
+        "identity.read_exec_handoff"
+      ],
+      [
+        "env",
+        "WORKFLOW_CONTROLLER_EXEC_HANDOFF",
+        "{\"exec_depth\": 1, \"source_kind\": \"commit\"}"
+      ],
+      [
+        "identity.read_exec_handoff"
+      ],
+      [
+        "env",
+        "WORKFLOW_CONTROLLER_EXEC_HANDOFF",
+        "[1]"
+      ],
+      [
+        "identity.read_exec_handoff"
+      ],
+      [
+        "env",
+        "WORKFLOW_CONTROLLER_EXEC_HANDOFF",
+        "null"
+      ],
+      [
+        "identity.read_exec_handoff"
+      ],
+      [
+        "env",
+        "WORKFLOW_CONTROLLER_EXEC_HANDOFF",
+        "{"
+      ],
+      [
+        "identity.read_exec_handoff"
+      ],
+      [
+        "env",
+        "WORKFLOW_CONTROLLER_EXEC_HANDOFF",
+        "  "
+      ],
+      [
+        "identity.read_exec_handoff"
+      ],
+      [
+        "env",
+        "WORKFLOW_CONTROLLER_EXEC_HANDOFF",
+        "{\"a\":1} x"
+      ],
+      [
+        "identity.read_exec_handoff"
+      ],
+      [
+        "env",
+        "WORKFLOW_CONTROLLER_EXEC_HANDOFF",
+        "NaN"
+      ],
+      [
+        "identity.read_exec_handoff"
+      ]
+    ]
+  ]
+}

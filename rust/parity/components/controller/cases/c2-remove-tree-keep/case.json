@@ -1,0 +1,21 @@
+{
+  "id": "c2-remove-tree-keep",
+  "kind": "function",
+  "note": "Kept children, and the directory with them; only at the top.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "job",
+    [
+      "sessions",
+      "none"
+    ]
+  ],
+  "cwd_tree": true
+}

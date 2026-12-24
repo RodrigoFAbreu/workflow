@@ -1,0 +1,16 @@
+{
+  "id": "c2-read-json-dir",
+  "kind": "function",
+  "note": "A directory.",
+  "function": {
+    "python": "runtime_wrappers.read_json",
+    "rust_op": "runtime.read_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "d"
+  ],
+  "cwd_tree": true
+}

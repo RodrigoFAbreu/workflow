@@ -1,0 +1,34 @@
+{
+  "id": "c6b-options-chain",
+  "kind": "function",
+  "note": "Fallback entries preserve their own model and effort sources.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "config": {
+        "roles": {
+          "review-plan": {
+            "fallback": [
+              {
+                "harness": "claude-code",
+                "model": "claude-opus-5-5"
+              },
+              {
+                "harness": "claude-code",
+                "model": "claude-sonnet-5-5",
+                "effort": "high"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

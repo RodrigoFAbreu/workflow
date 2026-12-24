@@ -1,0 +1,17 @@
+{
+  "id": "c6d-wire-read-int",
+  "kind": "function",
+  "note": "A number as wire phase is refused.",
+  "function": {
+    "python": "decision_wrappers.phase_from_wire",
+    "rust_op": "decision.phase_from_wire",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      0
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "c1b-record-key-normal",
+  "kind": "function",
+  "note": "Return the timestamp, exact decision time, and job ID.",
+  "function": {
+    "python": "rounds_wrappers.record_key",
+    "rust_op": "review_rounds.record_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "job_id": "j1-123456789012345678901234567890",
+      "target_repo": "owner/repo",
+      "work_item_id": "item-1",
+      "status": "FINISHED",
+      "created_at": "2026-10-01T12:00:00Z",
+      "pre_state": {},
+      "protocol": {
+        "decided_ns": 123456789012345678901234567890
+      }
+    }
+  ]
+}

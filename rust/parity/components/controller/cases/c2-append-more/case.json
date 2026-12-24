@@ -1,0 +1,24 @@
+{
+  "id": "c2-append-more",
+  "kind": "function",
+  "note": "A line after the others, the mode kept.",
+  "function": {
+    "python": "runtime_wrappers.append_jsonl",
+    "rust_op": "runtime.append_jsonl",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "e.jsonl",
+    {}
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

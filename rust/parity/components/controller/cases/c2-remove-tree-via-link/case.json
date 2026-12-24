@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-tree-via-link",
+  "kind": "function",
+  "note": "The root reached through a symlink.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "via",
+    "p/x"
+  ],
+  "cwd_tree": true
+}

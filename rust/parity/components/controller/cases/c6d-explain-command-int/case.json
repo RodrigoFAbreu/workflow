@@ -1,0 +1,18 @@
+{
+  "id": "c6d-explain-command-int",
+  "kind": "function",
+  "note": "A number as the id cannot be quoted.",
+  "function": {
+    "python": "decision_wrappers.explain_gate_command",
+    "rust_op": "decision.explain_gate_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "x",
+    [
+      3
+    ]
+  ]
+}

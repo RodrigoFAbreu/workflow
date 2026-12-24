@@ -1,0 +1,89 @@
+{
+  "id": "c3-package-version-egg",
+  "kind": "function",
+  "note": "egg-info: SOURCES.txt, installed-files.txt, an old single file, an egg directory.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "write",
+        "site/controller/__init__.py",
+        ""
+      ],
+      [
+        "write",
+        "site/workflow_controller.egg-info/PKG-INFO",
+        "Name: workflow-controller\nVersion: 5.0.0\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller.egg-info/SOURCES.txt",
+        "setup.py\ncontroller/__init__.py\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller.egg-info/installed-files.txt",
+        "PKG-INFO\n../controller/__init__.py\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller.egg-info/installed-files.txt",
+        "PKG-INFO\n../../x\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "remove",
+        "site/workflow_controller.egg-info"
+      ],
+      [
+        "write",
+        "site/workflow_controller.egg-info",
+        "Name: workflow-controller\nVersion: 5.0.0\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "a.egg/controller/__init__.py",
+        ""
+      ],
+      [
+        "write",
+        "a.egg/EGG-INFO/PKG-INFO",
+        "Name: workflow-controller\nVersion: 6.0.0\n"
+      ],
+      [
+        "write",
+        "a.egg/EGG-INFO/SOURCES.txt",
+        "controller/__init__.py\n"
+      ],
+      [
+        "version.package_version",
+        "a.egg"
+      ]
+    ]
+  ]
+}

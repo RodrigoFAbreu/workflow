@@ -1,0 +1,119 @@
+{
+  "id": "c3-resolve-source",
+  "kind": "function",
+  "note": "A checkout: static and tag version, dirty, without a version.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/__init__.py",
+        "# pkg\n"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"generation\": 1}\n"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\ndynamic = [\"version\"]\n"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "-m",
+        "one"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "tag",
+        "v2.0.1"
+      ],
+      [
+        "identity.resolve_runtime",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/x.py",
+        ""
+      ],
+      [
+        "identity.resolve_runtime",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\nversion = \"3.3.3\"\n"
+      ],
+      [
+        "identity.resolve_runtime",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/workflow_controller.egg-info/PKG-INFO",
+        "Name: workflow-controller\nVersion: 5.0.0\n"
+      ],
+      [
+        "write",
+        "repo/workflow_controller.egg-info/SOURCES.txt",
+        "controller/__init__.py\n"
+      ],
+      [
+        "identity.resolve_runtime",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\nversion = \"3.3\"\n"
+      ],
+      [
+        "identity.resolve_runtime",
+        "repo"
+      ],
+      [
+        "remove",
+        "repo/pyproject.toml"
+      ],
+      [
+        "identity.resolve_runtime",
+        "repo"
+      ],
+      [
+        "identity.resolve_runtime",
+        "./repo//"
+      ]
+    ]
+  ]
+}

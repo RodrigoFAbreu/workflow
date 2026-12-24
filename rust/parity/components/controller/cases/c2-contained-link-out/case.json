@@ -1,0 +1,23 @@
+{
+  "id": "c2-contained-link-out",
+  "kind": "function",
+  "note": "A symlink that leaves the root.",
+  "function": {
+    "python": "runtime_wrappers.assert_contained",
+    "rust_op": "runtime.assert_contained",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "rt/out/x"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

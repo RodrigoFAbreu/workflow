@@ -1,0 +1,20 @@
+{
+  "id": "c6b-options-effort-model-words",
+  "kind": "function",
+  "note": "Model words in an effort refusal trigger model evidence.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "cli_role_efforts": {
+        "review-plan": "routes the model"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "c2-ensure-new",
+  "kind": "function",
+  "note": "The missing root and its parents are made; the probe file is gone.",
+  "function": {
+    "python": "runtime_wrappers.ensure_runtime_root",
+    "rust_op": "runtime.ensure_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "a/b"
+  ]
+}

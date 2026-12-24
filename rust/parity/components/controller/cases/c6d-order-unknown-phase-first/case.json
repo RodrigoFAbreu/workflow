@@ -1,0 +1,25 @@
+{
+  "id": "c6d-order-unknown-phase-first",
+  "kind": "function",
+  "note": "An unknown phase is refused before a bad version is looked at.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": 5,
+        "phase": "NEW_PHASE",
+        "governing_workflow_version": [
+          "2.1"
+        ],
+        "plan_approval": "x"
+      }
+    ]
+  ]
+}

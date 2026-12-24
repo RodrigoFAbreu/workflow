@@ -1,0 +1,29 @@
+{
+  "id": "c1b-counted-pre-state-malformed-state",
+  "kind": "function",
+  "note": "A non-object pre-state carries no evidence.",
+  "function": {
+    "python": "controller.review_rounds.counted_pre_state",
+    "rust_op": "review_rounds.counted_pre_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "job_id": "j1-0",
+      "target_repo": "owner/repo",
+      "work_item_id": "item-1",
+      "status": "FINISHED",
+      "created_at": "2026-10-01T12:00:00Z",
+      "pre_state": [
+        "ready"
+      ],
+      "protocol": {
+        "decided_ns": 0
+      }
+    },
+    "owner/repo",
+    "item-1"
+  ]
+}

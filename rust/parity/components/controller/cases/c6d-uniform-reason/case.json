@@ -1,0 +1,57 @@
+{
+  "id": "c6d-uniform-reason",
+  "kind": "function",
+  "note": "The decline reason writes None bare, any other version in quotes.",
+  "function": {
+    "python": "decision_wrappers.uniform_decline_reason",
+    "rust_op": "decision.uniform_decline_reason",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "AMENDING_PLAN",
+        "2.2",
+        "/milestone-plan wi-1"
+      ],
+      [
+        "PLANNING",
+        null,
+        "/milestone-plan wi-1"
+      ],
+      [
+        {
+          "no_phase": true
+        },
+        null,
+        "/milestone-plan"
+      ],
+      [
+        "PLANNING",
+        true,
+        "/x"
+      ],
+      [
+        "PLANNING",
+        [
+          "a'b"
+        ],
+        "/x y"
+      ],
+      [
+        "PLANNING",
+        {
+          "__float__": "1e+16"
+        },
+        "/x"
+      ],
+      [
+        "",
+        "",
+        "/x"
+      ]
+    ]
+  ]
+}

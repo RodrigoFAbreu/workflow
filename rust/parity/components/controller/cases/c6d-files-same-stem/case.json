@@ -1,0 +1,16 @@
+{
+  "id": "c6d-files-same-stem",
+  "kind": "function",
+  "note": "Two files with one stem leave one entry, with the later category.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "commands"
+  ],
+  "cwd_tree": true
+}

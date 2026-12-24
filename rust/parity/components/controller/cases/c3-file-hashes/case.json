@@ -1,0 +1,36 @@
+{
+  "id": "c3-file-hashes",
+  "kind": "function",
+  "note": "The canonical form of the package digest.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "buildinfo.digest_of_file_hashes",
+        {}
+      ],
+      [
+        "buildinfo.digest_of_file_hashes",
+        {
+          "b": "2",
+          "a": "1"
+        }
+      ],
+      [
+        "buildinfo.digest_of_file_hashes",
+        {
+          "\u00e9": "\u00e9",
+          "\ud83d\ude00": "x",
+          "\uffff": "y",
+          "a\"b\\\n\u007f": "z"
+        }
+      ]
+    ]
+  ]
+}

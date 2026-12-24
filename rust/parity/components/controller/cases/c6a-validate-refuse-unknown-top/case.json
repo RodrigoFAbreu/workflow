@@ -1,0 +1,24 @@
+{
+  "id": "c6a-validate-refuse-unknown-top",
+  "kind": "function",
+  "note": "An unknown top-level key is refused in a routing config file.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "extra": 1
+    }
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "where": "",
+    "require_schema_version": true,
+    "unknown": "refuse"
+  }
+}

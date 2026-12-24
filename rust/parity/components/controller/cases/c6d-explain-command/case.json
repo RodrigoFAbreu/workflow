@@ -1,0 +1,27 @@
+{
+  "id": "c6d-explain-command",
+  "kind": "function",
+  "note": "The explain command quotes like shlex.",
+  "function": {
+    "python": "decision_wrappers.explain_gate_command",
+    "rust_op": "decision.explain_gate_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "/srv/a b/",
+    [
+      "wi-1",
+      "",
+      null,
+      0,
+      "a'b",
+      "a=b,c",
+      "$x",
+      "\u00e9",
+      "A~",
+      "-x"
+    ]
+  ]
+}

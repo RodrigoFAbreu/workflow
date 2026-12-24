@@ -1,0 +1,19 @@
+{
+  "id": "c6a-validate-invalid-policy",
+  "kind": "function",
+  "note": "The mode for unknown keys must be refuse or ignore.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "unknown": "other"
+  }
+}

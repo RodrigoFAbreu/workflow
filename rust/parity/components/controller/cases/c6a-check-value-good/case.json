@@ -1,0 +1,15 @@
+{
+  "id": "c6a-check-value-good",
+  "kind": "function",
+  "note": "A plain model name is returned.",
+  "function": {
+    "python": "routing_wrappers.check_value",
+    "rust_op": "routing.check_value",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "opus"
+  ]
+}

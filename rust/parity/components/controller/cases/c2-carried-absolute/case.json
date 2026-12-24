@@ -1,0 +1,19 @@
+{
+  "id": "c2-carried-absolute",
+  "kind": "function",
+  "note": "Not a relative path inside the root.",
+  "function": {
+    "python": "runtime_wrappers.write_carried_file",
+    "rust_op": "runtime.write_carried_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "/a",
+    "x",
+    "0o644"
+  ],
+  "cwd_tree": true
+}

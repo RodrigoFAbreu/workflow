@@ -1,0 +1,15 @@
+{
+  "id": "c2-owned-nul",
+  "kind": "function",
+  "note": "A NUL in the path.",
+  "function": {
+    "python": "runtime_wrappers.read_owned_file",
+    "rust_op": "runtime.read_owned_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "a\u0000b"
+  ]
+}

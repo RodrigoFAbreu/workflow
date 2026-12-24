@@ -1,0 +1,19 @@
+{
+  "id": "c2-carried-file-above",
+  "kind": "function",
+  "note": "A regular file above the target.",
+  "function": {
+    "python": "runtime_wrappers.write_carried_file",
+    "rust_op": "runtime.write_carried_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "seed/f",
+    "x",
+    "0o644"
+  ],
+  "cwd_tree": true
+}

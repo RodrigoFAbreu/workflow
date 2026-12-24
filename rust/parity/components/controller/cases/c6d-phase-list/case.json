@@ -1,0 +1,25 @@
+{
+  "id": "c6d-phase-list",
+  "kind": "function",
+  "note": "A list as the phase raises the hashing error.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": [
+          "PLANNING"
+        ],
+        "governing_workflow_version": "2.1",
+        "plan_approval": null
+      }
+    ]
+  ]
+}

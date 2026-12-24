@@ -1,0 +1,16 @@
+{
+  "id": "c1-bump-grammar-first",
+  "kind": "function",
+  "note": "The grammar is checked before the table.",
+  "function": {
+    "python": "controller.conventional_commit.bump",
+    "rust_op": "conventional_commit.bump",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "Wip: x",
+    {}
+  ]
+}

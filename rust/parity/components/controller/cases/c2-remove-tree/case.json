@@ -1,0 +1,21 @@
+{
+  "id": "c2-remove-tree",
+  "kind": "function",
+  "note": "A directory with a link and a read-only part.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "job"
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "rt/job/ro/in": "0o500",
+    "rt/job/ro": "0o500"
+  }
+}

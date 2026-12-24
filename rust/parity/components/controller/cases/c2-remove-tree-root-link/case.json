@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-tree-root-link",
+  "kind": "function",
+  "note": "The path . of a root that is a symlink: the link is unlinked.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "h/via",
+    "."
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "c2-write-json-link",
+  "kind": "function",
+  "note": "A symlink inside the root is written through and stays a symlink.",
+  "function": {
+    "python": "runtime_wrappers.write_json",
+    "rust_op": "runtime.write_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "l.json",
+    {
+      "a": 1
+    }
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

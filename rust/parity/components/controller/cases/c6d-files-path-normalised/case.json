@@ -1,0 +1,16 @@
+{
+  "id": "c6d-files-path-normalised",
+  "kind": "function",
+  "note": "The refusal writes the path as pathlib does.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "./a//b/./"
+  ],
+  "cwd_tree": true
+}

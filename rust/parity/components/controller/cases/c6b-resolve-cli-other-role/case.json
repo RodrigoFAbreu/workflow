@@ -1,0 +1,20 @@
+{
+  "id": "c6b-resolve-cli-other-role",
+  "kind": "function",
+  "note": "Another role’s command-line model does not affect this role.",
+  "function": {
+    "python": "routing_wrappers.resolve_route",
+    "rust_op": "routing.resolve_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan"
+  ],
+  "kwargs": {
+    "cli_role_models": {
+      "review-implementation": "other"
+    }
+  }
+}

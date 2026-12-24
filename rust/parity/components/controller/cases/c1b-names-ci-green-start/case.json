@@ -1,0 +1,15 @@
+{
+  "id": "c1b-names-ci-green-start",
+  "kind": "function",
+  "note": "An unmet CI requirement must start an entry.",
+  "function": {
+    "python": "controller.pr_report.names_ci_green",
+    "rust_op": "pr_report.names_ci_green",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "ci_green: pending"
+  ]
+}

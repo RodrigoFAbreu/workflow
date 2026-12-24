@@ -1,0 +1,18 @@
+{
+  "id": "c1c-load-additional-number",
+  "kind": "function",
+  "note": "additionalProperties is a number.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "additionalProperties": 3
+    },
+    {}
+  ]
+}

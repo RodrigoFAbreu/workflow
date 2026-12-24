@@ -1,0 +1,18 @@
+{
+  "id": "c2-carried-no-root",
+  "kind": "function",
+  "note": "A missing root with a name directly below it.",
+  "function": {
+    "python": "runtime_wrappers.write_carried_file",
+    "rust_op": "runtime.write_carried_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "f",
+    "x",
+    "0o644"
+  ]
+}

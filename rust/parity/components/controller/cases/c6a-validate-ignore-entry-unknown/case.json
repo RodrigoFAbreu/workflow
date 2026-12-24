@@ -1,0 +1,31 @@
+{
+  "id": "c6a-validate-ignore-entry-unknown",
+  "kind": "function",
+  "note": "An unknown key in a fallback entry is refused in both modes, in the settings section.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "roles": {
+        "review-plan": {
+          "fallback": [
+            {
+              "speed": "fast"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "where": "routing.",
+    "require_schema_version": false,
+    "unknown": "ignore"
+  }
+}

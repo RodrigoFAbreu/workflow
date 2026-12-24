@@ -1,0 +1,16 @@
+{
+  "id": "c2-probe-no-repo",
+  "kind": "function",
+  "note": "Not a repository is unknown.",
+  "function": {
+    "python": "controller.lock.probe_lifecycle_lock",
+    "rust_op": "lock.probe_lifecycle_lock",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "sub"
+  ],
+  "cwd_tree": true
+}

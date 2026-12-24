@@ -1,0 +1,73 @@
+{
+  "id": "c3-package-generation",
+  "kind": "function",
+  "note": "Missing, unreadable or malformed.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "identity.read_package_generation",
+        "snap"
+      ],
+      [
+        "write",
+        "snap/controller/GENERATION.json",
+        "{\"generation\": 4}\n"
+      ],
+      [
+        "identity.read_package_generation",
+        "snap"
+      ],
+      [
+        "write",
+        "snap/controller/GENERATION.json",
+        "{"
+      ],
+      [
+        "identity.read_package_generation",
+        "snap"
+      ],
+      [
+        "write",
+        "snap/controller/GENERATION.json",
+        "[]"
+      ],
+      [
+        "identity.read_package_generation",
+        "snap"
+      ],
+      [
+        "remove",
+        "snap/controller/GENERATION.json"
+      ],
+      [
+        "mkdir",
+        "snap/controller/GENERATION.json"
+      ],
+      [
+        "identity.read_package_generation",
+        "snap"
+      ],
+      [
+        "remove",
+        "snap/controller/GENERATION.json"
+      ],
+      [
+        "write-hex",
+        "snap/controller",
+        "47454e45524154494f4e2e6a736f6e",
+        "ff"
+      ],
+      [
+        "identity.read_package_generation",
+        "snap"
+      ]
+    ]
+  ]
+}

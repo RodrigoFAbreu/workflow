@@ -1,0 +1,24 @@
+{
+  "id": "c6d-branch-gate-unknown",
+  "kind": "function",
+  "note": "An unknown gate code raises.",
+  "function": {
+    "python": "decision_wrappers.branch_human_gate",
+    "rust_op": "decision.branch_human_gate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "r",
+    [
+      {
+        "code": "new_gate",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "squash"
+      }
+    ]
+  ]
+}

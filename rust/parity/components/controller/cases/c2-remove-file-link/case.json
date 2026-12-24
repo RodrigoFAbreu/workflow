@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-file-link",
+  "kind": "function",
+  "note": "A symlink: its target is removed and the link stays.",
+  "function": {
+    "python": "runtime_wrappers.remove_file",
+    "rust_op": "runtime.remove_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "l"
+  ],
+  "cwd_tree": true
+}

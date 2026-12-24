@@ -1,0 +1,23 @@
+{
+  "id": "c2-exec-link-out",
+  "kind": "function",
+  "note": "A symlink out of the root is refused by the containment check.",
+  "function": {
+    "python": "runtime_wrappers.make_executable",
+    "rust_op": "runtime.make_executable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "l"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

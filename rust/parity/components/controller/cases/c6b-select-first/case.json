@@ -1,0 +1,21 @@
+{
+  "id": "c6b-select-first",
+  "kind": "function",
+  "note": "The first admitted route is chosen.",
+  "function": {
+    "python": "routing_wrappers.select",
+    "rust_op": "routing.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "claude-code"
+    ],
+    {},
+    {
+      "claude": "token"
+    }
+  ]
+}

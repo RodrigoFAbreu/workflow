@@ -1,0 +1,17 @@
+{
+  "id": "c2-remove-tree-file",
+  "kind": "function",
+  "note": "A regular file.",
+  "function": {
+    "python": "runtime_wrappers.remove_tree",
+    "rust_op": "runtime.remove_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "./d//f"
+  ],
+  "cwd_tree": true
+}

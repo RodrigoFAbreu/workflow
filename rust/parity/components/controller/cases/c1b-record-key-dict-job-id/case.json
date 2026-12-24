@@ -1,0 +1,28 @@
+{
+  "id": "c1b-record-key-dict-job-id",
+  "kind": "function",
+  "note": "Stringify a dict in insertion order, and ignore a float decision time.",
+  "function": {
+    "python": "rounds_wrappers.record_key",
+    "rust_op": "review_rounds.record_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "created_at": {
+        "__float__": "-0.0"
+      },
+      "protocol": {
+        "decided_ns": {
+          "__float__": "1.0"
+        }
+      },
+      "job_id": {
+        "z": null,
+        "a": false
+      }
+    }
+  ]
+}

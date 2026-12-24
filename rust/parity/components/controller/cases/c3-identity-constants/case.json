@@ -1,0 +1,19 @@
+{
+  "id": "c3-identity-constants",
+  "kind": "function",
+  "note": "The closed names.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "identity.constants"
+      ]
+    ]
+  ]
+}

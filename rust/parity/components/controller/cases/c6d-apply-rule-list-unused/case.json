@@ -1,0 +1,27 @@
+{
+  "id": "c6d-apply-rule-list-unused",
+  "kind": "function",
+  "note": "A list version is never hashed for decisions that select nothing.",
+  "function": {
+    "python": "decision_wrappers.apply_dispatch_rule",
+    "rust_op": "decision.apply_dispatch_rule",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "phase": "AMENDING_PLAN",
+        "command": "/milestone-plan w",
+        "automatic": false
+      },
+      {
+        "phase": "AMENDING_PLAN",
+        "command": null,
+        "automatic": true
+      }
+    ],
+    []
+  ]
+}

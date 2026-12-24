@@ -1,0 +1,33 @@
+{
+  "id": "c2-nofollow",
+  "kind": "function",
+  "note": "A new record with mode 0600.",
+  "function": {
+    "python": "runtime_wrappers.write_private_json_nofollow",
+    "rust_op": "runtime.write_private_json_nofollow",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "d/r.json",
+    {
+      "b": [
+        1,
+        {
+          "__float__": "1e-07"
+        },
+        null
+      ],
+      "a": "é"
+    }
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "c2-usage-lock",
+  "kind": "function",
+  "note": "Held inside, free after.",
+  "function": {
+    "python": "runtime_wrappers.held",
+    "rust_op": "runtime.held",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "usage",
+    "rt",
+    "rt/usage.lock"
+  ],
+  "cwd_tree": true
+}

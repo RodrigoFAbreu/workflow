@@ -1,0 +1,19 @@
+{
+  "id": "c1b-anchor-commit-missing",
+  "kind": "function",
+  "note": "An absent approval and false head supply no anchor.",
+  "function": {
+    "python": "rounds_wrappers.anchor_commit",
+    "rust_op": "pr_report.anchor_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "reviewed_implementation_head": {
+        "__float__": "-0.0"
+      }
+    }
+  ]
+}

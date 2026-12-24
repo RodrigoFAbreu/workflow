@@ -1,0 +1,23 @@
+{
+  "id": "c1b-split-cap-decision-external-at",
+  "kind": "function",
+  "note": "Check a external action at its split cap.",
+  "function": {
+    "python": "rounds_wrappers.split_cap_decision",
+    "rust_op": "review_rounds.split_cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.review.external",
+    [
+      0,
+      4
+    ],
+    [
+      6,
+      4
+    ]
+  ]
+}

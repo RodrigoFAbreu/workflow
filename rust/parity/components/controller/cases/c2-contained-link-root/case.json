@@ -1,0 +1,17 @@
+{
+  "id": "c2-contained-link-root",
+  "kind": "function",
+  "note": "The root itself reached through a symlink.",
+  "function": {
+    "python": "runtime_wrappers.assert_contained",
+    "rust_op": "runtime.assert_contained",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "via",
+    "rt/x"
+  ],
+  "cwd_tree": true
+}

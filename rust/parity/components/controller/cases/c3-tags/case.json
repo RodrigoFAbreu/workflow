@@ -1,0 +1,88 @@
+{
+  "id": "c3-tags",
+  "kind": "function",
+  "note": "The tag of a version and the version of a tag.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "buildinfo.tag_for_version",
+        "1.2.3"
+      ],
+      [
+        "buildinfo.tag_for_version",
+        "1.2"
+      ],
+      [
+        "buildinfo.tag_for_version",
+        "01.2.3"
+      ],
+      [
+        "buildinfo.tag_for_version",
+        "v1.2.3"
+      ],
+      [
+        "buildinfo.tag_for_version",
+        "1.2.3\n"
+      ],
+      [
+        "buildinfo.tag_for_version",
+        ""
+      ],
+      [
+        "buildinfo.tag_for_version",
+        "0.0.0"
+      ],
+      [
+        "buildinfo.tag_for_version",
+        "1.\u0663.0"
+      ],
+      [
+        "buildinfo.tag_for_version",
+        "1.1\u0663.0"
+      ],
+      [
+        "buildinfo.version_for_tag",
+        "v1.2.3"
+      ],
+      [
+        "buildinfo.version_for_tag",
+        "1.2.3"
+      ],
+      [
+        "buildinfo.version_for_tag",
+        "vv1.2.3"
+      ],
+      [
+        "buildinfo.version_for_tag",
+        "v1.2"
+      ],
+      [
+        "buildinfo.version_for_tag",
+        "v1.2.3\n"
+      ],
+      [
+        "buildinfo.version_for_tag",
+        "V1.2.3"
+      ],
+      [
+        "buildinfo.version_for_tag",
+        ""
+      ],
+      [
+        "buildinfo.version_for_tag",
+        "v"
+      ],
+      [
+        "buildinfo.version_for_tag",
+        "it's"
+      ]
+    ]
+  ]
+}

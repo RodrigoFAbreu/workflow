@@ -1,0 +1,21 @@
+{
+  "id": "c1-bump-unknown",
+  "kind": "function",
+  "note": "An unknown type names the allowed ones, sorted.",
+  "function": {
+    "python": "controller.conventional_commit.bump",
+    "rust_op": "conventional_commit.bump",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "wip: x",
+    {
+      "feat": "minor",
+      "fix": "patch",
+      "docs": "none",
+      "chore": "none"
+    }
+  ]
+}

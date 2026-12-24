@@ -1,0 +1,24 @@
+{
+  "id": "c2-nofollow-link-out",
+  "kind": "function",
+  "note": "A symlink out of the root: only the parent is containment-checked, so this is the OSError.",
+  "function": {
+    "python": "runtime_wrappers.write_private_json_nofollow",
+    "rust_op": "runtime.write_private_json_nofollow",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "l",
+    {}
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

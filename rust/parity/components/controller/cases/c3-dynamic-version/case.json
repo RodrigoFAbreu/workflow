@@ -1,0 +1,56 @@
+{
+  "id": "c3-dynamic-version",
+  "kind": "function",
+  "note": "Only a list that has `version` counts as dynamic.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "version.declares_dynamic_version",
+        "[project]\nname = \"workflow-controller\"\ndynamic = [\"version\"]\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.declares_dynamic_version",
+        "[project]\nname = \"workflow-controller\"\nversion = \"1.2.3\"\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.declares_dynamic_version",
+        "[project]\ndynamic='version'\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.declares_dynamic_version",
+        "[project]\ndynamic=['readme']\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.declares_dynamic_version",
+        "[project]\ndynamic=[]\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.declares_dynamic_version",
+        "project=[]\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.declares_dynamic_version",
+        "[[",
+        "pyproject.toml"
+      ],
+      [
+        "version.declares_dynamic_version",
+        "[project]\ndynamic=[1,['version']]\n",
+        "pyproject.toml"
+      ]
+    ]
+  ]
+}

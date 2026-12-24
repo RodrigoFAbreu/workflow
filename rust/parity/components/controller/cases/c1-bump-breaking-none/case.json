@@ -1,0 +1,21 @@
+{
+  "id": "c1-bump-breaking-none",
+  "kind": "function",
+  "note": "A breaking change on a type that releases nothing.",
+  "function": {
+    "python": "controller.conventional_commit.bump",
+    "rust_op": "conventional_commit.bump",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "docs!: x",
+    {
+      "feat": "minor",
+      "fix": "patch",
+      "docs": "none",
+      "chore": "none"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c2-append-escape",
+  "kind": "function",
+  "note": "Outside the root.",
+  "function": {
+    "python": "runtime_wrappers.append_jsonl",
+    "rust_op": "runtime.append_jsonl",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "../e",
+    {}
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

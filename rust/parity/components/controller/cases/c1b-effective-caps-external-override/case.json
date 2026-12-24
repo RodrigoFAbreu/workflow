@@ -1,0 +1,20 @@
+{
+  "id": "c1b-effective-caps-external-override",
+  "kind": "function",
+  "note": "Individual settings precede the given legacy cap and built-in defaults.",
+  "function": {
+    "python": "rounds_wrappers.effective_caps",
+    "rust_op": "review_rounds.effective_caps",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    3,
+    9
+  ],
+  "kwargs": {
+    "deprecated_given": true
+  }
+}

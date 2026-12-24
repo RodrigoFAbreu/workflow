@@ -1,0 +1,65 @@
+{
+  "id": "c3-pinned-version",
+  "kind": "function",
+  "note": "A pin must record a valid version.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "identity.pinned_version",
+        {
+          "version": "1.2.3"
+        },
+        "snap"
+      ],
+      [
+        "identity.pinned_version",
+        {},
+        "snap"
+      ],
+      [
+        "identity.pinned_version",
+        {
+          "version": null
+        },
+        "snap"
+      ],
+      [
+        "identity.pinned_version",
+        {
+          "version": "1.2"
+        },
+        "snap"
+      ],
+      [
+        "identity.pinned_version",
+        {
+          "version": "1.2.3\n"
+        },
+        "snap"
+      ],
+      [
+        "identity.pinned_version",
+        {
+          "version": 3
+        },
+        "snap"
+      ],
+      [
+        "identity.pinned_version",
+        {
+          "version": [
+            "x"
+          ]
+        },
+        "snap"
+      ]
+    ]
+  ]
+}

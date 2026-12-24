@@ -1,0 +1,17 @@
+{
+  "id": "c2-lock-file-exists",
+  "kind": "function",
+  "note": "An existing lock file keeps its content.",
+  "function": {
+    "python": "runtime_wrappers.open_lock_file",
+    "rust_op": "runtime.open_lock_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "seed"
+  ],
+  "cwd_tree": true
+}

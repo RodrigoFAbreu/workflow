@@ -1,0 +1,18 @@
+{
+  "id": "c1-bump-odd-value",
+  "kind": "function",
+  "note": "A value outside the known bumps passes through.",
+  "function": {
+    "python": "controller.conventional_commit.bump",
+    "rust_op": "conventional_commit.bump",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "feat: x",
+    {
+      "feat": "huge"
+    }
+  ]
+}

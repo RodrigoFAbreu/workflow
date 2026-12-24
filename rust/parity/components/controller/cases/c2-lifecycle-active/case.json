@@ -1,0 +1,32 @@
+{
+  "id": "c2-lifecycle-active",
+  "kind": "function",
+  "note": "Taken twice: the exit-45 refusal.",
+  "function": {
+    "python": "runtime_wrappers.lock_acquire_twice",
+    "rust_op": "lock.acquire_twice",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c",
+        "message": "c",
+        "files": {
+          "f": "x"
+        }
+      }
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

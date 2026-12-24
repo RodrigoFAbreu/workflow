@@ -1,0 +1,41 @@
+{
+  "id": "c6d-flag",
+  "kind": "function",
+  "note": "The flag counts only as a whole line of the first front matter block.",
+  "function": {
+    "python": "decision_wrappers.recognisers",
+    "rust_op": "decision.recognisers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "",
+      "---",
+      "---\ndisable-model-invocation: true",
+      "---\ndisable-model-invocation: true\n---",
+      "---\r\ndisable-model-invocation: true\r\n---\r\n",
+      "---\rdisable-model-invocation: true\r---",
+      "  ---  \n  disable-model-invocation: true  \n\t---",
+      "\n---\ndisable-model-invocation: true\n---",
+      "disable-model-invocation: true",
+      "---\n---\ndisable-model-invocation: true",
+      "---\nx\n---\ndisable-model-invocation: true\n---",
+      "---\ndisable-model-invocation: true # c\n---",
+      "---\ndisable-model-invocation:  true\n---",
+      "---\ndisable-model-invocation: True\n---",
+      "---\ndisable-model-invocation: true\n----",
+      "----\ndisable-model-invocation: true\n---",
+      "\ufeff---\ndisable-model-invocation: true\n---",
+      "---\u00a0\n\u3000disable-model-invocation: true\u00a0\n\u001f---",
+      "---\u200b\ndisable-model-invocation: true\n---",
+      "---\u2028disable-model-invocation: true\u2029---",
+      "---\u000bdisable-model-invocation: true\f---",
+      "---\u0085disable-model-invocation: true\u001c---",
+      "---\n---",
+      "---\n\ndisable-model-invocation: true\n\n---\n",
+      "---\nname: x\u001edisable-model-invocation: true\n---"
+    ]
+  ]
+}

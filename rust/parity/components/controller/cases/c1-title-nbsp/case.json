@@ -1,0 +1,15 @@
+{
+  "id": "c1-title-nbsp",
+  "kind": "function",
+  "note": "U+00A0 is whitespace.",
+  "function": {
+    "python": "controller_wrappers.conventional_commit_parse",
+    "rust_op": "conventional_commit.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "feat:  x"
+  ]
+}

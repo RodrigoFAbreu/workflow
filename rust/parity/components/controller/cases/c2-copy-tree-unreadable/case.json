@@ -1,0 +1,22 @@
+{
+  "id": "c2-copy-tree-unreadable",
+  "kind": "function",
+  "note": "A source file that cannot be read.",
+  "function": {
+    "python": "runtime_wrappers.copy_tree",
+    "rust_op": "runtime.copy_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "src",
+    "t",
+    []
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "src/a": "0o0"
+  }
+}

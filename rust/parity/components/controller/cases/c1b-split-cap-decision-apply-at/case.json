@@ -1,0 +1,23 @@
+{
+  "id": "c1b-split-cap-decision-apply-at",
+  "kind": "function",
+  "note": "Check a apply action at its split cap.",
+  "function": {
+    "python": "rounds_wrappers.split_cap_decision",
+    "rust_op": "review_rounds.split_cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.apply_review",
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      4
+    ]
+  ]
+}

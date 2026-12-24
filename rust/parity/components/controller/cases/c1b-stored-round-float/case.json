@@ -1,0 +1,22 @@
+{
+  "id": "c1b-stored-round-float",
+  "kind": "function",
+  "note": "Read the stage only when its value is a positive integer.",
+  "function": {
+    "python": "controller.review_rounds.stored_round",
+    "rust_op": "review_rounds.stored_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "review_round": {
+        "plan": {
+          "__float__": "1.0"
+        }
+      }
+    },
+    "plan"
+  ]
+}

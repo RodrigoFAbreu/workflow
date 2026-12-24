@@ -1,0 +1,17 @@
+{
+  "id": "c2-lock-file",
+  "kind": "function",
+  "note": "The lock file is made with mode 0600.",
+  "function": {
+    "python": "runtime_wrappers.open_lock_file",
+    "rust_op": "runtime.open_lock_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "jobs/j/supervisor.lock"
+  ],
+  "cwd_tree": true
+}

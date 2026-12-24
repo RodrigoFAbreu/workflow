@@ -1,0 +1,18 @@
+{
+  "id": "c1c-type-string-accept",
+  "kind": "function",
+  "note": "The type string accepts a string.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "type": "string"
+    },
+    "x"
+  ]
+}

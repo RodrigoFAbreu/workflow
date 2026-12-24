@@ -1,0 +1,15 @@
+{
+  "id": "c6a-parse-role-harness-refused",
+  "kind": "function",
+  "note": "A harness that the role cannot take.",
+  "function": {
+    "python": "routing_wrappers.parse_role_harness",
+    "rust_op": "routing.parse_role_harness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "milestone-plan=codex"
+  ]
+}

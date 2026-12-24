@@ -1,0 +1,17 @@
+{
+  "id": "c1b-cap-decision-local-at",
+  "kind": "function",
+  "note": "Compare a local action at the legacy cap.",
+  "function": {
+    "python": "controller.review_rounds.cap_decision",
+    "rust_op": "review_rounds.cap_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.review.local",
+    4,
+    4
+  ]
+}

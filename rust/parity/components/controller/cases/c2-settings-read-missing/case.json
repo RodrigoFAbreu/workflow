@@ -1,0 +1,15 @@
+{
+  "id": "c2-settings-read-missing",
+  "kind": "function",
+  "note": "Missing is None.",
+  "function": {
+    "python": "runtime_wrappers.read_settings_bytes",
+    "rust_op": "runtime.read_settings_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "none/s"
+  ]
+}

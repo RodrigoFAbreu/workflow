@@ -1,0 +1,18 @@
+{
+  "id": "c6a-tools-1-1",
+  "kind": "function",
+  "note": "Tools denied to a single-agent worker, on a milestone branch.",
+  "function": {
+    "python": "routing_wrappers.worker_disallowed_tools",
+    "rust_op": "routing.worker_disallowed_tools",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {
+    "branch_bound": true
+  }
+}

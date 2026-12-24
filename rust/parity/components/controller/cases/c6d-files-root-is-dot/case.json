@@ -1,0 +1,16 @@
+{
+  "id": "c6d-files-root-is-dot",
+  "kind": "function",
+  "note": "Files of the current directory are named without a dot prefix.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": true
+}

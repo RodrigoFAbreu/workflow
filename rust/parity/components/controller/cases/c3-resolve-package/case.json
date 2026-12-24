@@ -1,0 +1,174 @@
+{
+  "id": "c3-resolve-package",
+  "kind": "function",
+  "note": "An installed package, and each reason that it is not one.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "write",
+        "site/controller/__init__.py",
+        ""
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"1.2.3\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"1.2.3\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"release\", \"release_tag\": \"v1.2.3\"}"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"1.2.3\", \"source_commit\": null, \"source_dirty\": null, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"1.2.4\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"junk\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": 7, \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"x\", \"version\": \"1.2.3\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null}"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{\"schema_version\": 1, \"name\": \"workflow-controller\", \"version\": \"1.2.3\", \"source_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"source_dirty\": false, \"package_digest\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"build_origin\": \"local\", \"release_tag\": null, \"zz\": 1}"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "{"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        ""
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "[]"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/BUILD_INFO.json",
+        "3"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "write-hex",
+        "site/controller",
+        "4255494c445f494e464f2e6a736f6e",
+        "ff"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "remove",
+        "site/controller/BUILD_INFO.json"
+      ],
+      [
+        "mkdir",
+        "site/controller/BUILD_INFO.json"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ],
+      [
+        "remove",
+        "site/controller/BUILD_INFO.json"
+      ],
+      [
+        "symlink",
+        "gone",
+        "site/controller/BUILD_INFO.json"
+      ],
+      [
+        "identity.resolve_runtime",
+        "site"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "c3-dirty",
+  "kind": "function",
+  "note": "Only controller/ and pyproject.toml count; no repository is clean.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "mkdir",
+        "repo"
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "remove",
+        "repo"
+      ],
+      [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/__init__.py",
+        "# pkg\n"
+      ],
+      [
+        "write",
+        "repo/controller/GENERATION.json",
+        "{\"generation\": 1}\n"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\ndynamic = [\"version\"]\n"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "-m",
+        "one"
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/other.txt",
+        "x"
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/controller/new.py",
+        ""
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "remove",
+        "repo/controller/new.py"
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\nversion = \"1.0.0\"\n"
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "pyproject.toml"
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "add",
+        "-A"
+      ],
+      [
+        "git",
+        "-C",
+        "repo",
+        "commit",
+        "-q",
+        "--allow-empty",
+        "-m",
+        "more"
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "remove",
+        "repo/controller/__init__.py"
+      ],
+      [
+        "identity.is_dirty",
+        "repo"
+      ],
+      [
+        "identity.is_dirty",
+        "repo/controller"
+      ]
+    ]
+  ]
+}

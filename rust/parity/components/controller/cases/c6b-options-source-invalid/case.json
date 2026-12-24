@@ -1,0 +1,18 @@
+{
+  "id": "c6b-options-source-invalid",
+  "kind": "function",
+  "note": "An unknown configuration source is refused.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "config_source": "bad"
+    }
+  ]
+}

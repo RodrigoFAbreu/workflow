@@ -1,0 +1,27 @@
+{
+  "id": "c2-write-json-read-only",
+  "kind": "function",
+  "note": "The directory cannot be written.",
+  "function": {
+    "python": "runtime_wrappers.write_json",
+    "rust_op": "runtime.write_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "x.json",
+    {}
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "rt": "0o500"
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

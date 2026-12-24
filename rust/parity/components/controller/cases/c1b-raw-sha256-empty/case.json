@@ -1,0 +1,15 @@
+{
+  "id": "c1b-raw-sha256-empty",
+  "kind": "function",
+  "note": "An empty output still has a digest.",
+  "function": {
+    "python": "controller.pr_report.raw_sha256",
+    "rust_op": "pr_report.raw_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    ""
+  ]
+}

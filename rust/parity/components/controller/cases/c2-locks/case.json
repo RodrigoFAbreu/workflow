@@ -1,0 +1,15 @@
+{
+  "id": "c2-locks",
+  "kind": "function",
+  "note": "Every accepted form.",
+  "function": {
+    "python": "controller.lock._lock_entries",
+    "rust_op": "lock.lock_entries",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "1: POSIX  ADVISORY  WRITE 2387 00:1d:7639376 0 EOF\n2: OFDLCK ADVISORY  READ  -1 00:06:9391 0 EOF\n3: LEASE  ACTIVE    READ  4411 00:1d:55 0 EOF\n4: FLOCK  ADVISORY  WRITE 4412 <none>:0 0 EOF\n5: FLOCK  ADVISORY  WRITE 4413 00:1d:55 0 EOF\n23: FLOCK  ADVISORY  WRITE 1618310 00:1d:7639376 0 EOF\n6: -> FLOCK A W 0 0x1D:+0X_a:1_0 0 EOF extra\n7: X A W -1 -f:٣:5 0 EOF\n"
+  ]
+}

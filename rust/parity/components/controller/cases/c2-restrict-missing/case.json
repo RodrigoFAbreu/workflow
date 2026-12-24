@@ -1,0 +1,17 @@
+{
+  "id": "c2-restrict-missing",
+  "kind": "function",
+  "note": "A missing file.",
+  "function": {
+    "python": "runtime_wrappers.restrict_to_owner",
+    "rust_op": "runtime.restrict_to_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "none"
+  ],
+  "cwd_tree": true
+}

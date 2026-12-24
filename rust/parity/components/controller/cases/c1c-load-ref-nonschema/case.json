@@ -1,0 +1,19 @@
+{
+  "id": "c1c-load-ref-nonschema",
+  "kind": "function",
+  "note": "A $ref that names a string.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "$ref": "#/title",
+      "title": "x"
+    },
+    {}
+  ]
+}

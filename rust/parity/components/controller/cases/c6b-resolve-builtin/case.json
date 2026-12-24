@@ -1,0 +1,16 @@
+{
+  "id": "c6b-resolve-builtin",
+  "kind": "function",
+  "note": "The built-in route supplies its model and effort.",
+  "function": {
+    "python": "routing_wrappers.resolve_route",
+    "rust_op": "routing.resolve_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan"
+  ],
+  "kwargs": {}
+}

@@ -1,0 +1,19 @@
+{
+  "id": "c1b-input-document-normal",
+  "kind": "function",
+  "note": "Wrap the forge block and attach the job reference.",
+  "function": {
+    "python": "controller.pr_report.input_document",
+    "rust_op": "pr_report.input_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "source": "github",
+      "raw": "[]"
+    },
+    "controller:j1"
+  ]
+}

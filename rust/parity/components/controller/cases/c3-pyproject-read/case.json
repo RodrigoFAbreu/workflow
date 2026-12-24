@@ -1,0 +1,97 @@
+{
+  "id": "c3-pyproject-read",
+  "kind": "function",
+  "note": "A missing, unreadable or badly encoded pyproject.toml.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "version.static_pyproject_version",
+        "repo"
+      ],
+      [
+        "mkdir",
+        "repo/pyproject.toml"
+      ],
+      [
+        "version.static_pyproject_version",
+        "repo"
+      ],
+      [
+        "version.source_version",
+        "repo"
+      ],
+      [
+        "version.local_build_version",
+        "repo"
+      ],
+      [
+        "remove",
+        "repo/pyproject.toml"
+      ],
+      [
+        "write-hex",
+        "repo",
+        "707970726f6a6563742e746f6d6c",
+        "ff"
+      ],
+      [
+        "version.static_pyproject_version",
+        "repo"
+      ],
+      [
+        "version.local_build_version",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nname = \"workflow-controller\"\nversion = \"4.5.6\"\n"
+      ],
+      [
+        "version.static_pyproject_version",
+        "repo"
+      ],
+      [
+        "version.source_version",
+        "repo"
+      ],
+      [
+        "version.local_build_version",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\r\nname = \"workflow-controller\"\r\nversion = \"4.5.6\"\r\n"
+      ],
+      [
+        "version.static_pyproject_version",
+        "repo"
+      ],
+      [
+        "write",
+        "repo/pyproject.toml",
+        "[project]\nversion=1\n"
+      ],
+      [
+        "version.source_version",
+        "repo"
+      ],
+      [
+        "version.local_build_version",
+        "repo"
+      ],
+      [
+        "version.static_pyproject_version",
+        "repo/x/../"
+      ]
+    ]
+  ]
+}

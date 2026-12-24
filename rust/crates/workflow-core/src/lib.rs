@@ -11,7 +11,7 @@ pub mod backlog_commands;
 mod backlog_io;
 pub mod claims_io;
 pub mod clock;
-pub(crate) mod entropy;
+pub mod entropy;
 pub mod errors;
 pub mod feedback;
 pub mod fingerprint;

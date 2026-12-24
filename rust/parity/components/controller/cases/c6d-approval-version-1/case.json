@@ -1,0 +1,45 @@
+{
+  "id": "c6d-approval-version-1",
+  "kind": "function",
+  "note": "A version 1 item is declined, not gated, whatever its approval says.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "1",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "1",
+        "plan_approval": {
+          "status": "STALE"
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "1",
+        "plan_approval": "CURRENT"
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "1",
+        "plan_approval": {
+          "status": "CURRENT"
+        }
+      }
+    ]
+  ]
+}

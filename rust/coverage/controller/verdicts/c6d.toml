@@ -1,0 +1,59 @@
+# Slice C6, the decision table. Classes only partly covered stay not-ported, with the open part named here.
+# AutomaticTriplesTest: the comparison with job.EXPECTED_OUTCOMES needs job; the other three are mirrored.
+# DecideNoWorkItemTest: the re-export by target_state needs target_state.
+# DispatchRuleTest: the two tests that remove a triple patch the table, which is a constant here.
+# KnownPhaseSetTest: the re-export by target_state needs target_state.
+# NoMilestonePlanAtPlanReviewReadyPhaseTest: the ready-phase sets and the sweep need evidence and the golden.
+# Revision64PhaseWideningTest: the bundle gate and the evidence handlers need evidence.
+# PerPhaseSetRemovalTest, InterimSetRemovalTest: they check names in the Python sources.
+# test_golden_plan_stage_decisions.py: both classes need evidence and the golden generator.
+
+["test_decision.py::CommandFilePartitionTest"]
+verdict = "mirrored"
+reason = "all six tests, and the c6d-files- and c6d-surface- cases"
+evidence = ["rust/crates/workflow-controller/tests/decision.rs", "rust/parity/components/controller/cases/c6d-surface-2-6-0"]
+
+["test_decision.py::DecideNeverReturnsUserOnlyCommandTest"]
+verdict = "mirrored"
+reason = "the test, with the denylist the c6d-surface- cases derive"
+evidence = ["rust/crates/workflow-controller/tests/decision.rs", "rust/parity/components/controller/cases/c6d-surface-2-6-0"]
+
+["test_decision.py::HumanGateShapeTest"]
+verdict = "mirrored"
+reason = "all three gates, in the c6d-decide- cases"
+evidence = ["rust/parity/components/controller/cases/c6d-decide-awaiting-plan-approval", "rust/parity/components/controller/cases/c6d-decide-applying-review-feedback", "rust/parity/components/controller/cases/c6d-decide-awaiting-manual-external-implementation-review"]
+
+["test_decision.py::ImplementingDispatchTest"]
+verdict = "mirrored"
+reason = "all four tests, and the c6d-approval- cases"
+evidence = ["rust/crates/workflow-controller/tests/decision.rs", "rust/parity/components/controller/cases/c6d-approval-version-1"]
+
+["test_decision.py::PhaseWireRoundTripTest"]
+verdict = "mirrored"
+reason = "all six tests, and the c6d-wire- cases"
+evidence = ["rust/crates/workflow-controller/tests/decision.rs", "rust/parity/components/controller/cases/c6d-wire-read"]
+
+["test_decision.py::ProtocolTwoTwoCompatibilityParityTest"]
+verdict = "mirrored"
+reason = "all three tests, and the c6d-decide- cases"
+evidence = ["rust/crates/workflow-controller/tests/decision.rs", "rust/parity/components/controller/cases/c6d-tables"]
+
+["test_decision.py::ScopeAssertionTest"]
+verdict = "mirrored"
+reason = "all four tests, and the c6d-decide- cases"
+evidence = ["rust/crates/workflow-controller/tests/decision.rs", "rust/parity/components/controller/cases/c6d-decide-planning"]
+
+["test_decision.py::TableDrivenPhaseDecisionTest"]
+verdict = "mirrored"
+reason = "every phase at every version, and the unknown phases"
+evidence = ["rust/parity/components/controller/cases/c6d-decide-planning", "rust/parity/components/controller/cases/c6d-phase-future", "rust/parity/components/controller/cases/c6d-vocabulary-self-reviewing-plan", "rust/crates/workflow-controller/tests/decision.rs"]
+
+["test_decision.py::TwoShapeAssertionTest"]
+verdict = "mirrored"
+reason = "the invariant over every phase, version and approval"
+evidence = ["rust/crates/workflow-controller/tests/decision.rs"]
+
+["test_decision.py::UserOnlyDenylistTest"]
+verdict = "mirrored"
+reason = "both releases' command files, each recogniser alone and both surface forms"
+evidence = ["rust/parity/components/controller/cases/c6d-surface-2-5-1", "rust/parity/components/controller/cases/c6d-surface-2-6-0", "rust/crates/workflow-controller/tests/decision.rs"]

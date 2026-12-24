@@ -1,13 +1,13 @@
 # Parity component: the Workflow Controller
 
-Compares the Rust Controller with the published Controller v1.35.0, commit
-`2cdbcc94eb8202341260f6f401b8341b25738d04` (D-030). The general rules are in
+Compares the Rust Controller with the published Controller v1.35.1, commit
+`aec88d3d37630575edfa839e96d5b883fdcaa4df` (D-030). The general rules are in
 `rust/parity/README.md`; this file holds only what differs.
 
 ## Adding a function
 
-1. Rust: one line in `OPS` and one function in
-   `rust/crates/workflow-controller/src/parity_ops.rs`.
+1. Rust: one line in `OPS` and one function in the slice's file under
+   `rust/crates/workflow-controller/src/parity_ops/`.
 2. Python: name `controller.<module>.<function>` in the case. When an argument or the
    result is not plain JSON, add a wrapper to `adapters/controller_wrappers.py`.
 3. Case: `cases/<slice>-<name>/case.json`; copy `c0-echo-scalars`. Then run

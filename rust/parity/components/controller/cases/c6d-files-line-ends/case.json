@@ -1,0 +1,16 @@
+{
+  "id": "c6d-files-line-ends",
+  "kind": "function",
+  "note": "A front matter with carriage returns still declares the flag.",
+  "function": {
+    "python": "decision_wrappers.classify_command_files",
+    "rust_op": "decision.classify_command_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "commands"
+  ],
+  "cwd_tree": true
+}

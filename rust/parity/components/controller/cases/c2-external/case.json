@@ -1,0 +1,18 @@
+{
+  "id": "c2-external",
+  "kind": "function",
+  "note": "The mode is set whatever the umask.",
+  "function": {
+    "python": "runtime_wrappers.replace_external_file",
+    "rust_op": "runtime.replace_external_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "d/auth",
+    "new",
+    "0o666"
+  ],
+  "cwd_tree": true
+}

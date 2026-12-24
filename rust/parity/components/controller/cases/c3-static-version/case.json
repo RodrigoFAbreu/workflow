@@ -1,0 +1,126 @@
+{
+  "id": "c3-static-version",
+  "kind": "function",
+  "note": "A static version is semver or refused; dynamic and absent ones are none.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "version.parse_static_version",
+        "[project]\nname = \"workflow-controller\"\nversion = \"1.2.3\"\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nname = \"workflow-controller\"\ndynamic = [\"version\"]\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "project = 3\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[tool.x]\nversion='1.2.3'\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = '1.2'\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = '01.2.3'\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = '1.2.3\\n'\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = '1.2.3-rc1'\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = \"1.2.3\\n\"\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = ''\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = 3\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = 1.5\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = true\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = ['1.2.3']\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = {a=1}\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = '1\u0663.0.0'\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = '\u0663.0.0'\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion = 1979-05-27\n",
+        "pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project\n",
+        "HEAD:pyproject.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "a=1\na=2\n",
+        "x.toml"
+      ],
+      [
+        "version.parse_static_version",
+        "[project]\nversion='1.x.3'\n",
+        "some where"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+# Slice C1. Classes only partly covered stay not-ported, with the open part named here.
+# test_harness.py: the other classes need modules that are not ported yet.
+# PlanCountTest: seven of eight tests; the last one compares with the Workflow's own calculator.
+# ReadyPhasesPinTest: compares constants of modules that are not ported yet.
+
+["test_conventional_commit.py::GrammarTest"]
+verdict = "mirrored"
+reason = "every accepted and refused title, and the c1-title- cases"
+evidence = ["rust/crates/workflow-controller/tests/conventional_commit.rs", "rust/parity/components/controller/cases/c1-title-body"]
+
+["test_conventional_commit.py::BumpTest"]
+verdict = "mirrored"
+reason = "every row, the refusals and the c1-bump- cases"
+evidence = ["rust/crates/workflow-controller/tests/conventional_commit.rs", "rust/parity/components/controller/cases/c1-bump-table"]
+
+["test_harness.py::LookupTest"]
+verdict = "mirrored"
+reason = "lookup by both names, unknown names and missing roles"
+evidence = ["rust/crates/workflow-controller/tests/harness.rs"]
+
+["test_review_rounds.py::WorkflowIntegerTest"]
+verdict = "mirrored"
+reason = "all three tests, and the c1b-stored-round- cases"
+evidence = ["rust/crates/workflow-controller/tests/review_rounds.rs", "rust/parity/components/controller/cases/c1b-stored-round-float"]
+
+["test_review_rounds.py::ImplementationCountTest"]
+verdict = "mirrored"
+reason = "all six tests, and the c1b-current-round- cases"
+evidence = ["rust/crates/workflow-controller/tests/review_rounds.rs", "rust/parity/components/controller/cases/c1b-current-round-out-of-order-tied-time"]
+
+["test_review_rounds.py::CapDecisionTest"]
+verdict = "mirrored"
+reason = "all four tests, and the c1b-cap-decision- cases"
+evidence = ["rust/crates/workflow-controller/tests/review_rounds.rs", "rust/parity/components/controller/cases/c1b-cap-decision-apply-at"]
+
+["test_review_rounds.py::SplitRoundsTest"]
+verdict = "mirrored"
+reason = "both tests, and the c1b-split-rounds- cases"
+evidence = ["rust/crates/workflow-controller/tests/review_rounds.rs", "rust/parity/components/controller/cases/c1b-split-rounds-negative"]
+
+["test_review_rounds.py::EffectiveCapsTest"]
+verdict = "mirrored"
+reason = "all five tests, and the c1b-effective-caps- cases"
+evidence = ["rust/crates/workflow-controller/tests/review_rounds.rs", "rust/parity/components/controller/cases/c1b-effective-caps-deprecated"]
+
+["test_review_rounds.py::SplitCapDecisionTest"]
+verdict = "mirrored"
+reason = "all five tests, and the c1b-split-cap-decision- cases"
+evidence = ["rust/crates/workflow-controller/tests/review_rounds.rs", "rust/parity/components/controller/cases/c1b-split-cap-decision-apply-at"]
+
+["test_pr_report.py::PurePartsTest"]
+verdict = "mirrored"
+reason = "all five tests, and the cases of the pr_report functions"
+evidence = ["rust/crates/workflow-controller/tests/pr_report.rs", "rust/parity/components/controller/cases/c1b-checks-state-expected"]
+
+["test_protocol_schema.py::SchemaLoadTest"]
+verdict = "mirrored"
+reason = "all five tests, and the c1c-load- cases"
+evidence = ["rust/crates/workflow-controller/tests/protocol_schema.rs", "rust/parity/components/controller/cases/c1c-load-root-keyword"]
+
+["test_protocol_schema.py::EnumRulesTest"]
+verdict = "mirrored"
+reason = "all seven tests, and the enum rules case"
+evidence = ["rust/crates/workflow-controller/tests/protocol_schema.rs", "rust/parity/components/controller/cases/c1c-enum-rules"]

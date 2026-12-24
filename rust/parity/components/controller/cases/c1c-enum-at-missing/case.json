@@ -1,0 +1,16 @@
+{
+  "id": "c1c-enum-at-missing",
+  "kind": "function",
+  "note": "A pointer that does not resolve.",
+  "function": {
+    "python": "schema_wrappers.enum_at",
+    "rust_op": "protocol_schema.enum_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    "#/$defs/missing"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "c6b-resolve-cli-empty-effort",
+  "kind": "function",
+  "note": "An empty global effort remains a supplied value.",
+  "function": {
+    "python": "routing_wrappers.resolve_route",
+    "rust_op": "routing.resolve_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan"
+  ],
+  "kwargs": {
+    "cli_effort": ""
+  }
+}

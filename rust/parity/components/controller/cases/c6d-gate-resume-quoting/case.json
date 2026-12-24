@@ -1,0 +1,77 @@
+{
+  "id": "c6d-gate-resume-quoting",
+  "kind": "function",
+  "note": "The gate's resume command quotes the root and the id for a shell.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "my target/it's//here/",
+    [
+      {
+        "work_item_id": "",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "a b",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "it's",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "\u00e9",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "x;rm",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "a/b.c:d=e@f%g+h,i-j_k",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "~",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "*",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "\n",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "\u00a0",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.2",
+        "plan_approval": null
+      }
+    ]
+  ]
+}

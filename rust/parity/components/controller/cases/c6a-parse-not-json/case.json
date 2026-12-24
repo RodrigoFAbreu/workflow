@@ -1,0 +1,18 @@
+{
+  "id": "c6a-parse-not-json",
+  "kind": "function",
+  "note": "Text that is not JSON.",
+  "function": {
+    "python": "routing_wrappers.parse_routing_config",
+    "rust_op": "routing.parse_routing_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{no"
+  ],
+  "kwargs": {
+    "path": "cfg.json"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "c1b-functional-rounds-matching",
+  "kind": "function",
+  "note": "Count only matching functional findings, regardless of launch or job status.",
+  "function": {
+    "python": "controller.review_rounds.functional_rounds",
+    "rust_op": "review_rounds.functional_rounds",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "job_id": "a",
+        "target_repo": "owner/repo",
+        "work_item_id": "item-1",
+        "status": "FINISHED",
+        "created_at": "2026-10-01T12:00:00Z",
+        "pre_state": {},
+        "protocol": {
+          "decided_ns": 0
+        },
+        "kind": "functional_test",
+        "functional": {
+          "launched": true,
+          "outcome": "findings"
+        }
+      },
+      {
+        "job_id": "b",
+        "target_repo": "owner/repo",
+        "work_item_id": "item-1",
+        "status": "GATE_BLOCKED",
+        "created_at": "2026-10-02T12:00:00Z",
+        "pre_state": {},
+        "protocol": {
+          "decided_ns": 0
+        },
+        "kind": "functional_test",
+        "functional": {
+          "launched": false,
+          "outcome": "findings"
+        }
+      },
+      {
+        "job_id": "c",
+        "target_repo": "owner/repo",
+        "work_item_id": "item-1",
+        "status": "FINISHED",
+        "created_at": "2026-10-03T12:00:00Z",
+        "pre_state": {},
+        "protocol": {
+          "decided_ns": 0
+        },
+        "kind": "functional_test",
+        "functional": {
+          "launched": true,
+          "outcome": "pass"
+        }
+      },
+      {
+        "job_id": "d",
+        "target_repo": "owner/repo",
+        "work_item_id": "item-2",
+        "status": "FINISHED",
+        "created_at": "2026-10-04T12:00:00Z",
+        "pre_state": {},
+        "protocol": {
+          "decided_ns": 0
+        },
+        "kind": "functional_test",
+        "functional": {
+          "launched": true,
+          "outcome": "findings"
+        }
+      },
+      {
+        "job_id": "e",
+        "target_repo": "other/repo",
+        "work_item_id": "item-1",
+        "status": "FINISHED",
+        "created_at": "2026-10-05T12:00:00Z",
+        "pre_state": {},
+        "protocol": {
+          "decided_ns": 0
+        },
+        "kind": "functional_test",
+        "functional": {
+          "launched": true,
+          "outcome": "findings"
+        }
+      }
+    ],
+    "owner/repo",
+    "item-1"
+  ]
+}

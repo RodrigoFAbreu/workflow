@@ -1,0 +1,25 @@
+{
+  "id": "c6b-options-added",
+  "kind": "function",
+  "note": "A configured extra model is accepted.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "cli_role_models": {
+        "review-plan": "custom"
+      },
+      "harness_models": {
+        "claude-code": [
+          "custom"
+        ]
+      }
+    }
+  ]
+}

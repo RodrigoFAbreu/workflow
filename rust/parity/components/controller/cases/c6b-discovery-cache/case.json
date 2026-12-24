@@ -1,0 +1,20 @@
+{
+  "id": "c6b-discovery-cache",
+  "kind": "function",
+  "note": "Cached models retain their fetch time.",
+  "function": {
+    "python": "routing_wrappers.model_discovery",
+    "rust_op": "routing.model_discovery",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "custom"
+    ],
+    "cache",
+    "2020-01-01",
+    null
+  ]
+}

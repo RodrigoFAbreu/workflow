@@ -1,0 +1,33 @@
+{
+  "id": "c2-append",
+  "kind": "function",
+  "note": "A new log with mode 0600.",
+  "function": {
+    "python": "runtime_wrappers.append_jsonl",
+    "rust_op": "runtime.append_jsonl",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "runs/r/e.jsonl",
+    {
+      "b": [
+        1,
+        {
+          "__float__": "1e-07"
+        },
+        null
+      ],
+      "a": "é"
+    }
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

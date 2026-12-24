@@ -1,0 +1,16 @@
+{
+  "id": "c2-ensure-file",
+  "kind": "function",
+  "note": "The root is a regular file.",
+  "function": {
+    "python": "runtime_wrappers.ensure_runtime_root",
+    "rust_op": "runtime.ensure_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "f"
+  ],
+  "cwd_tree": true
+}

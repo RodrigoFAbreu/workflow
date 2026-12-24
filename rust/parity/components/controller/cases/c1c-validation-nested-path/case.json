@@ -1,0 +1,46 @@
+{
+  "id": "c1c-validation-nested-path",
+  "kind": "function",
+  "note": "The path names each property and list index.",
+  "function": {
+    "python": "schema_wrappers.validate_envelope",
+    "rust_op": "protocol_schema.validate_envelope",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "properties": {
+        "a": {
+          "properties": {
+            "b": {
+              "items": {
+                "properties": {
+                  "c": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "a": {
+        "b": [
+          {
+            "c": "x"
+          },
+          {
+            "c": "y"
+          },
+          {
+            "c": 1
+          }
+        ]
+      }
+    }
+  ]
+}

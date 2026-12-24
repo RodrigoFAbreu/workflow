@@ -1,0 +1,18 @@
+{
+  "id": "c6a-tools-0-0",
+  "kind": "function",
+  "note": "Tools denied to a worker that may start agents, without a milestone branch.",
+  "function": {
+    "python": "routing_wrappers.worker_disallowed_tools",
+    "rust_op": "routing.worker_disallowed_tools",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    false
+  ],
+  "kwargs": {
+    "branch_bound": false
+  }
+}

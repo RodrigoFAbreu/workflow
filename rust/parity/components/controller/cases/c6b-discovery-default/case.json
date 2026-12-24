@@ -1,0 +1,13 @@
+{
+  "id": "c6b-discovery-default",
+  "kind": "function",
+  "note": "A lookup that did not run has no models or timestamp.",
+  "function": {
+    "python": "routing_wrappers.model_discovery",
+    "rust_op": "routing.model_discovery",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": []
+}

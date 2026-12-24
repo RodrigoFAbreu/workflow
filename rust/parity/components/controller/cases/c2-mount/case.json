@@ -1,0 +1,16 @@
+{
+  "id": "c2-mount",
+  "kind": "function",
+  "note": "The last line with the id wins.",
+  "function": {
+    "python": "controller.lock._mount_device",
+    "rust_op": "lock.mount_device",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "\n7 1 0:1 /\n7 1 8:-2 /\n",
+    7
+  ]
+}

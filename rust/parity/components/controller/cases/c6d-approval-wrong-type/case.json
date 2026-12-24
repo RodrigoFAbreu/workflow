@@ -1,0 +1,75 @@
+{
+  "id": "c6d-approval-wrong-type",
+  "kind": "function",
+  "note": "An approval that is not an object is named by its Python type.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": "CURRENT"
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": [
+          "CURRENT"
+        ]
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": []
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": true
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": false
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": 0
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": 3
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": {
+          "__float__": "nan"
+        }
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": "2.1",
+        "plan_approval": ""
+      }
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "c6b-options-source-unsupported",
+  "kind": "function",
+  "note": "The refusal leaves out a lookup that the harness does not support.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "cli_role_models": {
+        "review-plan": "missing"
+      },
+      "discovery": {
+        "claude-code": {
+          "source": "unsupported",
+          "models": [
+            "found"
+          ],
+          "fetched_at": "2020",
+          "reason": "offline"
+        }
+      }
+    }
+  ]
+}

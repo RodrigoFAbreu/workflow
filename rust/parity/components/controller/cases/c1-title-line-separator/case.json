@@ -1,0 +1,15 @@
+{
+  "id": "c1-title-line-separator",
+  "kind": "function",
+  "note": "U+2028 inside a description is not a newline for a dot.",
+  "function": {
+    "python": "controller_wrappers.conventional_commit_parse",
+    "rust_op": "conventional_commit.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "feat: a b"
+  ]
+}

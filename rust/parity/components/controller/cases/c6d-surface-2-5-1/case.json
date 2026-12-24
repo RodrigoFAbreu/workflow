@@ -1,0 +1,16 @@
+{
+  "id": "c6d-surface-2-5-1",
+  "kind": "function",
+  "note": "The command files of release 2.5.1 partition into 8, 5 and 4, and each recogniser alone finds 3.",
+  "function": {
+    "python": "decision_wrappers.command_surface",
+    "rust_op": "decision.command_surface",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "commands"
+  ],
+  "cwd_tree": true
+}

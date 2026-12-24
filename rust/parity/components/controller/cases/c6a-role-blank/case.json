@@ -1,0 +1,17 @@
+{
+  "id": "c6a-role-blank",
+  "kind": "function",
+  "note": "A blank command has no first word.",
+  "function": {
+    "python": "routing_wrappers.role_for",
+    "rust_op": "routing.role_for",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "PLANNING",
+    "",
+    false
+  ]
+}

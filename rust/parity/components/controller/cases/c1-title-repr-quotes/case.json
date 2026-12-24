@@ -1,0 +1,15 @@
+{
+  "id": "c1-title-repr-quotes",
+  "kind": "function",
+  "note": "The repr of a title with both quotes and a control character.",
+  "function": {
+    "python": "controller_wrappers.conventional_commit_parse",
+    "rust_op": "conventional_commit.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "It's \"x\"\té😀\\"
+  ]
+}

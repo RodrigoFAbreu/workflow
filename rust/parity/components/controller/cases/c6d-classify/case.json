@@ -1,0 +1,119 @@
+{
+  "id": "c6d-classify",
+  "kind": "function",
+  "note": "The rule launches a listed triple only, by exact equality of each part.",
+  "function": {
+    "python": "decision_wrappers.classify_selected_action",
+    "rust_op": "decision.classify_selected_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "PLANNING",
+        "2.1",
+        "/milestone-plan wi-1"
+      ],
+      [
+        "PLANNING",
+        "2.1",
+        "/milestone-plan"
+      ],
+      [
+        "PLANNING",
+        "2.1",
+        " \t/milestone-plan\u00a0x"
+      ],
+      [
+        "PLANNING",
+        "2.1",
+        "milestone-plan wi-1"
+      ],
+      [
+        "PLANNING",
+        "2.1",
+        "/Milestone-plan wi-1"
+      ],
+      [
+        "PLANNING",
+        " 2.1",
+        "/milestone-plan"
+      ],
+      [
+        "PLANNING",
+        null,
+        "/milestone-plan wi-1"
+      ],
+      [
+        {
+          "no_phase": true
+        },
+        null,
+        "/milestone-plan"
+      ],
+      [
+        {
+          "no_phase": true
+        },
+        "2.1",
+        "/milestone-plan"
+      ],
+      [
+        {
+          "no_phase": true
+        },
+        null,
+        "/review-plan"
+      ],
+      [
+        "__NO_PHASE__",
+        null,
+        "/milestone-plan"
+      ],
+      [
+        "PLANNING",
+        true,
+        "/milestone-plan"
+      ],
+      [
+        "PLANNING",
+        1,
+        "/milestone-plan"
+      ],
+      [
+        "PLANNING",
+        {
+          "__float__": "2.1"
+        },
+        "/milestone-plan"
+      ],
+      [
+        "AWAITING_EXTERNAL_PLAN_REVIEW",
+        "1",
+        "/apply-plan-review a b"
+      ],
+      [
+        "APPLYING_REVIEW_FEEDBACK",
+        "2.2",
+        "/apply-implementation-review wi-1"
+      ],
+      [
+        "APPLYING_REVIEW_FEEDBACK",
+        "2.1",
+        "/apply-implementation-review wi-1"
+      ],
+      [
+        "AWAITING_PLAN_APPROVAL",
+        "2.2",
+        "/approve-review plan wi-1"
+      ],
+      [
+        "NEW",
+        "2.2",
+        "/milestone-plan"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "c2-external-dir",
+  "kind": "function",
+  "note": "The target is a directory.",
+  "function": {
+    "python": "runtime_wrappers.replace_external_file",
+    "rust_op": "runtime.replace_external_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "d",
+    "new",
+    "0o600"
+  ],
+  "cwd_tree": true
+}

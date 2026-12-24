@@ -1,0 +1,18 @@
+{
+  "id": "c2-root-no-user",
+  "kind": "function",
+  "note": "A ~user that does not exist.",
+  "function": {
+    "python": "runtime_wrappers.resolve_runtime_root",
+    "rust_op": "runtime.resolve_runtime_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "~no-such-user-c2/x",
+    ".",
+    "source",
+    {}
+  ]
+}

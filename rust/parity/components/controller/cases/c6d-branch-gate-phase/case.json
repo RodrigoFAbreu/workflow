@@ -1,0 +1,25 @@
+{
+  "id": "c6d-branch-gate-phase",
+  "kind": "function",
+  "note": "A caller can name another phase.",
+  "function": {
+    "python": "decision_wrappers.branch_human_gate",
+    "rust_op": "decision.branch_human_gate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "r",
+    [
+      {
+        "code": "merge_held",
+        "work_item_id": "wi-1",
+        "message": "m: \u00e9.",
+        "exits": [],
+        "merge_method": "merge"
+      }
+    ],
+    "IMPLEMENTING"
+  ]
+}

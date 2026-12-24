@@ -1,0 +1,28 @@
+{
+  "id": "c6b-options-discovered",
+  "kind": "function",
+  "note": "A discovered model is accepted.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "cli_role_models": {
+        "review-plan": "custom"
+      },
+      "discovery": {
+        "claude-code": {
+          "models": [
+            "custom"
+          ],
+          "source": "discovered"
+        }
+      }
+    }
+  ]
+}

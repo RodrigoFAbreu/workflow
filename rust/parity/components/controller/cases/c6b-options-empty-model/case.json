@@ -1,0 +1,18 @@
+{
+  "id": "c6b-options-empty-model",
+  "kind": "function",
+  "note": "An empty model is refused before routes are checked.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "cli_model": ""
+    }
+  ]
+}

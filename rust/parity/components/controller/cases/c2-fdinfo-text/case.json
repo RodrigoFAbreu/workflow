@@ -1,0 +1,15 @@
+{
+  "id": "c2-fdinfo-text",
+  "kind": "function",
+  "note": "Not an integer.",
+  "function": {
+    "python": "controller.lock._fdinfo_ids",
+    "rust_op": "lock.fdinfo_ids",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "mnt_id: 1_\n"
+  ]
+}

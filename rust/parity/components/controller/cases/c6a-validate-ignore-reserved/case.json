@@ -1,0 +1,23 @@
+{
+  "id": "c6a-validate-ignore-reserved",
+  "kind": "function",
+  "note": "The settings section may not carry a schema_version.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1
+    }
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "where": "routing.",
+    "require_schema_version": false,
+    "unknown": "ignore"
+  }
+}

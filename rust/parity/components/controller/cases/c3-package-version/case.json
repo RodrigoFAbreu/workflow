@@ -1,0 +1,237 @@
+{
+  "id": "c3-package-version",
+  "kind": "function",
+  "note": "The one distribution that owns the package.",
+  "function": {
+    "python": "identity_wrappers.script",
+    "rust_op": "identity.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/controller/__init__.py",
+        ""
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Name: workflow-controller\n\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: Workflow_.Controller\nVersion: 3.0.0\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-manager\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Version: 1.0.0\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        ""
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Name:\nVersion: 1.0.0\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/cli.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "./controller//__init__.py,sha256=x,12\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "\"controller/__init__.py\",,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        ""
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "remove",
+        "site/workflow_controller-1.2.3.dist-info/RECORD"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "remove",
+        "site/controller/__init__.py"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/METADATA",
+        "Metadata-Version: 2.1\nName: workflow-controller\nVersion: 1.2.3\n"
+      ],
+      [
+        "write",
+        "site/workflow_controller-1.2.3.dist-info/RECORD",
+        "controller/__init__.py,,\n"
+      ],
+      [
+        "version.package_version",
+        "site"
+      ],
+      [
+        "version.package_version",
+        "site/controller/.."
+      ]
+    ]
+  ]
+}

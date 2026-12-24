@@ -1,0 +1,41 @@
+{
+  "id": "c6d-version-list-gate",
+  "kind": "function",
+  "note": "A gate passes through the rule, so a list version does not raise there.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "AWAITING_PLAN_APPROVAL",
+        "governing_workflow_version": [
+          "2.1"
+        ],
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "APPLYING_REVIEW_FEEDBACK",
+        "governing_workflow_version": [
+          "2.1"
+        ],
+        "plan_approval": null
+      },
+      {
+        "work_item_id": "wi-1",
+        "phase": "LEGACY_READY",
+        "governing_workflow_version": [
+          "2.1"
+        ],
+        "plan_approval": null
+      }
+    ]
+  ]
+}

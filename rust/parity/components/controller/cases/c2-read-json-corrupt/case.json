@@ -1,0 +1,16 @@
+{
+  "id": "c2-read-json-corrupt",
+  "kind": "function",
+  "note": "Corrupt content is never replaced by a default.",
+  "function": {
+    "python": "runtime_wrappers.read_json",
+    "rust_op": "runtime.read_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "r"
+  ],
+  "cwd_tree": true
+}

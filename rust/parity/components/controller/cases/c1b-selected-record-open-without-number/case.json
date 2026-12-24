@@ -1,0 +1,23 @@
+{
+  "id": "c1b-selected-record-open-without-number",
+  "kind": "function",
+  "note": "Choose the only open record or the first closed record with the highest number.",
+  "function": {
+    "python": "controller.pr_report.selected_record",
+    "rust_op": "pr_report.selected_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "state": "OPEN"
+      },
+      {
+        "state": "CLOSED",
+        "number": 7
+      }
+    ]
+  ]
+}

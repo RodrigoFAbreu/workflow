@@ -1,0 +1,16 @@
+{
+  "id": "c1b-input-document-empty-block",
+  "kind": "function",
+  "note": "Preserve an empty forge block.",
+  "function": {
+    "python": "controller.pr_report.input_document",
+    "rust_op": "pr_report.input_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    "controller:j2"
+  ]
+}

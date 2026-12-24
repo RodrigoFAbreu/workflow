@@ -1,0 +1,15 @@
+{
+  "id": "c2-locks-pid",
+  "kind": "function",
+  "note": "A line that does not parse.",
+  "function": {
+    "python": "controller.lock._lock_entries",
+    "rust_op": "lock.lock_entries",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "1: FLOCK A W p 0:0:1 0 EOF"
+  ]
+}

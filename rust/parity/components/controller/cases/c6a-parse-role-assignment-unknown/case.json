@@ -1,0 +1,15 @@
+{
+  "id": "c6a-parse-role-assignment-unknown",
+  "kind": "function",
+  "note": "An assignment to an unknown role.",
+  "function": {
+    "python": "routing_wrappers.parse_role_assignment",
+    "rust_op": "routing.parse_role_assignment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "nobody=codex"
+  ]
+}

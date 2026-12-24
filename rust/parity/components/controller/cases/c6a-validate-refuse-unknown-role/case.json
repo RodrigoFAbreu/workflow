@@ -1,0 +1,26 @@
+{
+  "id": "c6a-validate-refuse-unknown-role",
+  "kind": "function",
+  "note": "An unknown role is refused in a routing config file.",
+  "function": {
+    "python": "routing_wrappers.validate_routing_mapping",
+    "rust_op": "routing.validate_routing_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "roles": {
+        "nobody": {}
+      }
+    }
+  ],
+  "kwargs": {
+    "path": "cfg.json",
+    "where": "",
+    "require_schema_version": true,
+    "unknown": "refuse"
+  }
+}

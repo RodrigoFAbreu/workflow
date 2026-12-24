@@ -1,0 +1,27 @@
+{
+  "id": "c6d-version-dict-implementing",
+  "kind": "function",
+  "note": "An object as the version raises at the approval check, although the approval is current.",
+  "function": {
+    "python": "decision_wrappers.decide",
+    "rust_op": "decision.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    [
+      {
+        "work_item_id": "wi-1",
+        "phase": "IMPLEMENTING",
+        "governing_workflow_version": {
+          "v": "2.1"
+        },
+        "plan_approval": {
+          "status": "CURRENT"
+        }
+      }
+    ]
+  ]
+}

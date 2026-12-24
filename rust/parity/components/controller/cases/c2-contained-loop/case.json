@@ -1,0 +1,17 @@
+{
+  "id": "c2-contained-loop",
+  "kind": "function",
+  "note": "A symlink loop is left as it is.",
+  "function": {
+    "python": "runtime_wrappers.assert_contained",
+    "rust_op": "runtime.assert_contained",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "rt",
+    "rt/loop/x"
+  ],
+  "cwd_tree": true
+}

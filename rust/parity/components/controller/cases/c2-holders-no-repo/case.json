@@ -1,0 +1,16 @@
+{
+  "id": "c2-holders-no-repo",
+  "kind": "function",
+  "note": "Not a repository has no known holder.",
+  "function": {
+    "python": "controller.lock.lifecycle_lock_holders",
+    "rust_op": "lock.lifecycle_lock_holders",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "sub"
+  ],
+  "cwd_tree": true
+}

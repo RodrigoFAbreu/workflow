@@ -1,0 +1,17 @@
+{
+  "id": "c1b-counted-pre-state-non-object",
+  "kind": "function",
+  "note": "Ignore a record that is not an object.",
+  "function": {
+    "python": "controller.review_rounds.counted_pre_state",
+    "rust_op": "review_rounds.counted_pre_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    false,
+    "owner/repo",
+    "item-1"
+  ]
+}
