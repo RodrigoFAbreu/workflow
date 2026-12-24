@@ -1,0 +1,19 @@
+{
+ "id": "m7-anywhere-scalar",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.anywhere",
+  "rust_op": "compatibility.anywhere",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  "x",
+  "k",
+  "v"
+ ]
+}

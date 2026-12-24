@@ -1,0 +1,319 @@
+{
+ "id": "m7-report-hazard",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.report",
+  "rust_op": "compatibility.report",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.5.1",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "removals": [
+      "scripts/gone.py"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.6.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "removals": [
+      "scripts/gone.py"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.4.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "removals": [
+      "scripts/gone.py"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "removals": [
+      "scripts/gone.py"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": null,
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "t/.workflow-manager/installation.json",
+    {
+     "schema_version": 1,
+     "workflow_version": "2.5.1",
+     "profile": "runtime",
+     "upstream": {
+      "name": "x"
+     },
+     "installed_at": "2000-01-01T00:00:00Z",
+     "managed": {}
+    }
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/WORKFLOW_STATE.json",
+    {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "p": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      },
+      "q": {
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "product"
+      },
+      "r": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      },
+      "s": {
+       "phase": "WEIRD",
+       "governing_workflow_version": "2.1",
+       "work_item_type": "process"
+      },
+      "t": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "product"
+      },
+      "Bad Id": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      },
+      "u": {
+       "phase": "AWAITING_PLAN_APPROVAL",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      }
+     }
+    }
+   ],
+   [
+    "write",
+    "t/docs/ACTIVE_MILESTONE.md",
+    "milestone\n"
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/WORKFLOW_CONFIG.json",
+    {
+     "default_workflow_version": "2.2"
+    }
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/registry/p-artifacts.json",
+    {
+     "plan_stage": {
+      "protected_paths": [
+       "docs/ai-workflow/REVIEW_PROTOCOL.md"
+      ],
+      "excluded_prefixes": [
+       "scripts/"
+      ],
+      "excluded_paths": {
+       "CLAUDE.md": "r"
+      }
+     },
+     "implementation_stage": {
+      "protected_prefixes": [
+       "scripts/"
+      ],
+      "excluded_paths": [
+       ".gitignore"
+      ],
+      "excluded_prefixes": [
+       ".claude/"
+      ]
+     }
+    }
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/registry/q-artifacts.json",
+    {
+     "plan_stage": {
+      "protected_paths": [
+       "docs/ai-workflow/REVIEW_PROTOCOL.md"
+      ],
+      "excluded_prefixes": [
+       "scripts/"
+      ],
+      "excluded_paths": {
+       "CLAUDE.md": "r"
+      }
+     }
+    }
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/registry/s-artifacts.json",
+    {
+     "plan_stage": {},
+     "implementation_stage": {}
+    }
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/registry/t-artifacts.json",
+    {
+     "plan_stage": {
+      "protected_paths": [
+       "docs/ai-workflow/REVIEW_PROTOCOL.md"
+      ],
+      "excluded_prefixes": [
+       "scripts/"
+      ],
+      "excluded_paths": {
+       "CLAUDE.md": "r"
+      }
+     },
+     "implementation_stage": {
+      "protected_prefixes": [
+       "scripts/"
+      ],
+      "excluded_paths": [
+       ".gitignore"
+      ],
+      "excluded_prefixes": [
+       ".claude/"
+      ]
+     }
+    }
+   ],
+   [
+    "repo",
+    "t"
+   ]
+  ]
+ }
+}

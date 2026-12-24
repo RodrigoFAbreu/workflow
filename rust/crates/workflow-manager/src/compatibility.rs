@@ -1,6 +1,6 @@
-//! Port of `workflow_manager/compatibility.py`, its repository facts: release versions, the
-//! printed commands, the hermetic Git runner, the reader and the read-only destinations. The
-//! report (release tables, detectors, findings and rendering) is not ported yet.
+//! Port of `workflow_manager/compatibility.py`: release versions, the printed commands, the
+//! hermetic Git runner, the reader and the read-only destinations here; the release tables in
+//! `releases` and the report in `report`.
 //!
 //! Git's standard input, the environment and the paths are bytes here as in Python. Text that
 //! is printed shows a byte that is not UTF-8 as its surrogate escape.
@@ -31,6 +31,12 @@ use crate::installation::{self, Installation, InstallationError};
 use crate::pyops::shell_quoted;
 use crate::release::{self, Natural, ReleaseError, STATE_TEMPLATES};
 use crate::source::{self, Environ};
+
+mod releases;
+mod report;
+
+pub use releases::*;
+pub use report::*;
 
 pub const GOVERNING_VERSIONS: [&str; 3] = ["1", "2.1", "2.2"];
 pub const STATE_SCHEMA_VERSION: i64 = 1;

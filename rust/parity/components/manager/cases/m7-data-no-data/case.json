@@ -1,0 +1,41 @@
+{
+ "id": "m7-data-no-data",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.data",
+  "rust_op": "compatibility.data",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  "t",
+  [
+   "docs/ACTIVE_MILESTONE.md"
+  ],
+  [
+   {
+    "severity": "warning",
+    "id": "incomplete-inspection",
+    "title": "the inspection could not be completed",
+    "detail": "x"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/README.md",
+    "readme\n"
+   ],
+   [
+    "repo",
+    "t"
+   ]
+  ]
+ }
+}

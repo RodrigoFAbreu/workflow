@@ -1,0 +1,1261 @@
+{
+ "id": "m7-blocks-bad-version",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.report",
+  "rust_op": "compatibility.report",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.12.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.6.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.6.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.0.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.0.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.1.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.1.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.6.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.6.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.9.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.5.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.5.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "2.3.1",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.0.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.4.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.7.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "2.8.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "4.0.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.0.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.3.1",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "x"
+      ]
+     },
+     "latest_note": "note"
+    }
+   }
+  ]
+ ]
+}

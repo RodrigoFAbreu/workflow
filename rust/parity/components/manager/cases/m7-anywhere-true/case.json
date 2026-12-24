@@ -1,0 +1,57 @@
+{
+ "id": "m7-anywhere-true",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.anywhere",
+  "rust_op": "compatibility.anywhere",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  {
+   "status": "A",
+   "a": {
+    "": {
+     "status": "A"
+    },
+    "status": [
+     "A"
+    ]
+   },
+   "l": [
+    [
+     {
+      "status": 1
+     }
+    ],
+    {
+     "status": true
+    }
+   ],
+   "": {
+    "status": ""
+   },
+   "e": {
+    "status": []
+   },
+   "f": {
+    "status": {}
+   },
+   "n": {
+    "status": null
+   },
+   "z": {
+    "status": 0
+   },
+   "b": {
+    "status": false
+   }
+  },
+  "status",
+  true
+ ]
+}

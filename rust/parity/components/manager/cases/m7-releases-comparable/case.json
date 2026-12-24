@@ -1,0 +1,57 @@
+{
+ "id": "m7-releases-comparable",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.releases",
+  "rust_op": "compatibility.releases",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "version": ""
+   },
+   {
+    "version": "."
+   },
+   {
+    "version": "1"
+   },
+   {
+    "version": "1."
+   },
+   {
+    "version": ".1"
+   },
+   {
+    "version": "1..2"
+   },
+   {
+    "version": "1.2\n"
+   },
+   {
+    "version": "\u0661.2"
+   },
+   {
+    "version": "1.\u00b2"
+   },
+   {
+    "version": "v1"
+   },
+   {
+    "version": " 1"
+   },
+   {
+    "version": "1-2"
+   },
+   {
+    "version": "2.13.0"
+   }
+  ]
+ ]
+}

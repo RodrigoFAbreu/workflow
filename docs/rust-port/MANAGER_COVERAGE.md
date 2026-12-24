@@ -10,10 +10,10 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 17 | 113 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 32 | 235 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 1 | 4 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 146 | 643 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 239 | 1463 | open: its slice has not landed, or left it for later |
+| `not-ported` | 224 | 1341 | open: its slice has not landed, or left it for later |
 | Total | 403 | 2223 | 37 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -41,22 +41,22 @@ in its own setting, so it needs its own verdict.
 | `test_bootstrap_e2e.py` | `TestCliDrivesTheSameOperations` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap_e2e.py` | `TestUpdatePreservesLiveWorkItemState` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_compatibility.py` | `TestClassifiersMatchTheWorkflow` | 4 | 0 | `function-covered` | the two path classifiers, the stage reader and the artifacts path: the m6-classify-* and m6-artifacts-path-* cases. The comparison with the Workflow's own classifiers stays a test of the Python `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
-| `test_compatibility.py` | `TestDowngrade` | 8 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestGatesChange` | 3 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestDowngrade` | 8 | 0 | `mirrored` | the crossed boundaries, each signal present and absent, the witnesses, plan inputs, trailers and suffixed checkpoint ids: the m7-report-every-signal*, m7-edges-* and m7-published-* cases `rust/parity/components/manager/tools/gen_m7_cases.py` |
+| `test_compatibility.py` | `TestGatesChange` | 3 | 0 | `mirrored` | crossing 2.8.0 with and without a policy, outside the range, and a gate change from a manifest block: the m7-report-gates-* and m7-blocks-* cases `rust/parity/components/manager/tools/gen_m7_cases.py` |
 | `test_compatibility.py` | `TestGitEnv` | 5 | 0 | `mirrored` | selectors, config parameters, appended config pairs and a bad count: the m6-env-* and m6-run-env-and-argv cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
-| `test_compatibility.py` | `TestHazardV240001` | 16 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestIncompleteInspection` | 23 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestLegacy` | 8 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestMiscFindings` | 12 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestHazardV240001` | 16 | 0 | `mirrored` | protected paths by stage, phase and item type, removals, the fallback rule and the old-target warning: the m7-report-hazard* and m7-edges-* cases `rust/parity/components/manager/tools/gen_m7_cases.py`, `rust/crates/workflow-manager/src/compatibility/report.rs` |
+| `test_compatibility.py` | `TestIncompleteInspection` | 23 | 0 | `mirrored` | every kind of damaged state, item, declaration and configuration and each skipped Git read, with the finding, headline and exit code it gives: the m7-damaged-*, m7-report-filter and m7-edges-problems cases; the filter selections themselves are the m6-read-filter-* cases `rust/parity/components/manager/tools/gen_m7_cases.py`, `rust/parity/components/manager/tools/gen_m6_cases.py` |
+| `test_compatibility.py` | `TestLegacy` | 8 | 0 | `mirrored` | the legacy finding and every refusal and offer of retirement: the m7-report-legacy and m7-edges-* cases. The comparison with the Workflow's writer stays a test of the Python `rust/parity/components/manager/tools/gen_m7_cases.py` |
+| `test_compatibility.py` | `TestMiscFindings` | 12 | 0 | `mirrored` | dirty tree, worktrees, new-work-only notes, the refusals, the unverified-release note, headlines and exit codes: the m7-report-*, m7-damaged-* and m7-edges-* cases, and m6-recorded-release-* `rust/parity/components/manager/tools/gen_m7_cases.py`, `rust/parity/components/manager/tools/gen_m6_cases.py` |
 | `test_compatibility.py` | `TestPartialClone` | 5 | 0 | `mirrored` | an ordinary repository, each partial-clone marker, a failed detection and the skipped reads: the m6-read-git-calls, m6-read-partial-*, m6-detect-partial-* and m6-read-git-fails-partial* cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
-| `test_compatibility.py` | `TestReader` | 6 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestReader` | 6 | 0 | `mirrored` | managed, unmanaged and corrupt records, the items and configuration read, active and legacy, the gate policy, and that reading writes nothing: the m6-read-* and m7-report-* and m7-damaged-* cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/parity/components/manager/tools/gen_m7_cases.py` |
 | `test_compatibility.py` | `TestRendering` | 4 | 0 | `mirrored` | quoting, the place of the release version, the refused family and version keys: the m6-render-*, m6-manager-command-*, m6-command-* and m6-version-* cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
-| `test_compatibility.py` | `TestReportText` | 8 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestRetiredDefault` | 6 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestReportText` | 8 | 0 | `mirrored` | every m7 report case compares the whole text and every recovery command: updated time, withheld and downgrade steps and quoted targets among them `rust/parity/components/manager/tools/gen_m7_cases.py` |
+| `test_compatibility.py` | `TestRetiredDefault` | 6 | 0 | `mirrored` | the retired "2.1" default before, at and after 2.10.0: the m7-report-default-21-* and m7-edges-target-* cases, and m6-constants for the next step's text `rust/parity/components/manager/tools/gen_m7_cases.py`, `rust/parity/components/manager/tools/gen_m6_cases.py` |
 | `test_compatibility.py` | `TestRunGit` | 6 | 0 | `mirrored` | the flags and environment, the exit status and its failures, the two trailer searches and how a printed Git path is taken: the m6-run-*, m6-argv-*, m6-env-*, m6-read-git-calls, m6-read-trailer-* and m6-plan-common-dir-* cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
-| `test_compatibility.py` | `TestTables` | 7 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestTrailers` | 6 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestUnclassifiedPaths` | 4 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestTables` | 7 | 0 | `mirrored` | the three tables for every built-in release, the gate modes and the coverage titles: the m7-tables case. The comparisons with the Workflow package stay tests of the Python `rust/parity/components/manager/tools/gen_m7_cases.py`, `rust/crates/workflow-manager/src/compatibility/releases.rs` |
+| `test_compatibility.py` | `TestTrailers` | 6 | 0 | `mirrored` | both trailer searches, an unborn HEAD and the report's trailer-shaped wording: the m6-read-trailer-*, m7-report-every-signal and m7-report-no-head cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/parity/components/manager/tools/gen_m7_cases.py` |
+| `test_compatibility.py` | `TestUnclassifiedPaths` | 4 | 0 | `mirrored` | unclassified paths per stage and the installation record's exclusion: the m7-report-hazard* and m7-edges-* cases `rust/parity/components/manager/tools/gen_m7_cases.py` |
 | `test_compatibility.py` | `TestWorktreesAndWitnesses` | 3 | 0 | `mirrored` | the worktree count and the amendment witnesses, from the main and a linked worktree: the m6-read-worktrees, m6-read-linked-worktree and m6-read-witnesses* cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
 | `test_conformance_suite.py` | `TestAuthoredReleaseCiTemplateSuiteNames` | 1 | 0 | `exempt-candidate` | compares published Workflow releases with the suite counts recorded in tests/support.py |
 | `test_conformance_suite.py` | `TestBootstrappedTarget` | 0 | 5 | `not-ported` | not yet mirrored |
@@ -242,11 +242,11 @@ in its own setting, so it needs its own verdict.
 | `test_release_metadata.py` | `TestMinManagerVersion` | 13 | 0 | `not-ported` | not yet mirrored |
 | `test_release_metadata.py` | `TestReportsFromTheBlock` | 10 | 0 | `not-ported` | not yet mirrored |
 | `test_release_metadata.py` | `TestTheBlockReader` | 8 | 0 | `mirrored` | the manager block's shapes, defaults, refusals and missing items, and the minimum version comparison: the m1-block-*, m1-missing-items-* and m1-version-ok-* cases `rust/parity/components/manager/tools/gen_m1_cases.py`, `rust/crates/workflow-manager/src/release.rs` |
-| `test_release_metadata.py` | `TestTheDeclarativeDetectors` | 3 | 0 | `not-ported` | not yet mirrored |
+| `test_release_metadata.py` | `TestTheDeclarativeDetectors` | 3 | 0 | `mirrored` | each detector kind with a match and a near miss: the m7-blocks-* and m7-anywhere-* cases `rust/parity/components/manager/tools/gen_m7_cases.py` |
 | `test_release_metadata.py` | `TestTheDocs` | 2 | 0 | `not-ported` | not yet mirrored |
 | `test_release_metadata.py` | `TestTheLatestFilterKeepsTheDefault` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_release_metadata.py` | `TestTheListedReleasesOfTheMetadata` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_release_metadata.py` | `TestTheResolver` | 8 | 0 | `not-ported` | not yet mirrored |
+| `test_release_metadata.py` | `TestTheListedReleasesOfTheMetadata` | 4 | 0 | `mirrored` | newest listed and read, and the latest of an explicit run with its note for each reason to drop a release: the m7-releases-latest case `rust/parity/components/manager/tools/gen_m7_cases.py` |
+| `test_release_metadata.py` | `TestTheResolver` | 8 | 0 | `mirrored` | built-in data over a block, missing blocks and items, the range's direction and the catalog finding, and that none withholds a write: the m7-blocks-*, m7-releases-ranges and m7-data-withheld-* cases `rust/parity/components/manager/tools/gen_m7_cases.py` |
 | `test_release_source.py` | `TestCache` | 9 | 0 | `not-ported` | not yet mirrored |
 | `test_release_source.py` | `TestDeterministicBuild` | 10 | 0 | `not-ported` | not yet mirrored |
 | `test_release_source.py` | `TestFetch` | 10 | 0 | `not-ported` | not yet mirrored |

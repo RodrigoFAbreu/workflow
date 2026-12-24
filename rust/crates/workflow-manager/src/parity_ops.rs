@@ -15,6 +15,7 @@ const OPS: &[&[(&str, Op)]] = &[
     crate::parity_release::OPS,
     crate::parity_retention_policy::OPS,
     crate::parity_compatibility::OPS,
+    crate::parity_report::OPS,
 ];
 
 pub(crate) type Op = fn(&Args) -> Result<Outcome, BadRequest>;
