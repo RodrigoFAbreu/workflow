@@ -1,0 +1,23 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n", "m.txt": "base\n"}},
+    {"write": {"hex": "7265706f2f7261772dff2e747874"}, "text": "one\n"},
+    {"write": {"hex": "7265706f2f6d6f76652dff2e747874"}, "text": "text long enough for a rename to be found\n"},
+    {"commit": "repo", "as": "raw", "files": {}},
+    {"write": {"hex": "7265706f2f7261772dff2e747874"}, "text": "two\n"},
+    {"write": "repo/moved.txt", "text": "text long enough for a rename to be found\n"},
+    {"remove": {"hex": "7265706f2f6d6f76652dff2e747874"}},
+    ["git", "repo", "add", "-A"]
+  ],
+  "calls": [
+    {"call": "tracked_change_digests", "args": ["repo"]},
+    {"before": [["git", "repo", "reset", "-q", "--hard"], ["git", "repo", "switch", "-q", "-c", "side"], {"commit": "repo", "as": "theirs", "files": {"m.txt": "side\n"}}, ["git", "repo", "switch", "-q", "main"], {"commit": "repo", "as": "ours", "files": {"m.txt": "main\n"}}, {"write": "repo/.git/MERGE_HEAD", "text": "$theirs\n"}, ["git", "repo", "read-tree", "-m", "$one", "$ours", "$theirs"]], "call": "tracked_change_digests", "args": ["repo"]},
+    {"call": "tracked_change_digests", "args": ["repo"], "replies": [{"out": "M  a.txt\u0000"}, {"out": ""}]},
+    {"call": "tracked_change_digests", "args": ["repo"], "replies": [{"out": "D  a.txt\u0000"}, {"out": ""}]},
+    {"call": "tracked_change_digests", "args": ["repo"], "replies": [{"out": "DD a.txt\u0000DU b\u0000UD c\u0000AU d\u0000UA e\u0000AA f\u0000UU g\u0000"}, {"out": ""}]},
+    {"call": "tracked_change_digests", "args": ["repo"], "replies": [{"out": " D m.txt/below\u0000 M .git\u0000 D none\u0000"}, {"out": "100644 0000000000000000000000000000000000000000 0\tm.txt/below\u0000040000 0000000000000000000000000000000000000000 0\t.git\u0000100644 0000000000000000000000000000000000000000 0\tnone\u0000no tab\u0000a b\tnone\u0000"}]},
+    {"call": "tracked_change_digests", "args": ["repo"], "replies": [{"out": "MM a.txt\u0000"}, {"out": "100644 0000000000000000000000000000000000000000 0\ta.txt\b0644 0000000000000000000000000000000000000000 0\ta.txt\u0000"}]},
+    {"call": "tracked_change_digests", "args": ["repo"], "replies": [{"out": "R  a.txt\u0000first\u0000 M a.txt\u0000"}, {"out": "100755 0000000000000000000000000000000000000000 0\ta.txt\u0000"}]},
+    {"call": "tracked_change_digests", "args": ["repo"], "replies": [{"out": "M  a.txt\u0000"}, {"exit": 128, "err": "fatal: x\n"}]}
+  ]
+}

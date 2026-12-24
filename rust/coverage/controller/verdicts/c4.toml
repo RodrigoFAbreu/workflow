@@ -1,0 +1,114 @@
+# Slice C4: the Git boundary, `controller/gitrepo.py`. The `c4-*` parity cases compare results,
+# refusals, exact Git calls and the repositories afterwards.
+
+["test_gitrepo.py::ReadTest"]
+verdict = "mirrored"
+reason = "each read has a case, with unborn, detached, absent and failing variants; a real worktree listing needs Git 2.36 and is a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c4-head-state",
+    "rust/parity/components/controller/cases/c4-ref-reads",
+    "rust/parity/components/controller/cases/c4-commit-reads",
+    "rust/parity/components/controller/cases/c4-status-reads",
+    "rust/parity/components/controller/cases/c4-quiet-hooks",
+    "rust/parity/components/controller/cases/c4-private-clone",
+    "rust/parity/components/controller/cases/c4-show",
+    "rust/parity/components/controller/cases/c4-trailers",
+    "rust/parity/components/controller/cases/c4-ls-remote",
+    "rust/parity/components/controller/cases/c4-directories",
+    "rust/crates/workflow-controller/tests/gitrepo.rs",
+]
+
+["test_gitrepo.py::TrackedChangeDigestsTest"]
+verdict = "mirrored"
+reason = "every kind of change, renames, literal and undecodable names, unmerged and unreadable paths"
+evidence = [
+    "rust/parity/components/controller/cases/c4-digests",
+    "rust/parity/components/controller/cases/c4-digests-odd",
+]
+
+["test_gitrepo.py::FetchTest"]
+verdict = "mirrored"
+reason = "remote-tracking and tag fetches, a differing local tag, and the refspecs refused before any Git call"
+evidence = [
+    "rust/parity/components/controller/cases/c4-fetch",
+    "rust/parity/components/controller/cases/c4-fetch-refused",
+]
+
+["test_gitrepo.py::BranchTest"]
+verdict = "mirrored"
+reason = "creation, switches and fast-forwards with their refusals and the state afterwards"
+evidence = [
+    "rust/parity/components/controller/cases/c4-branches",
+    "rust/parity/components/controller/cases/c4-branch-races",
+    "rust/crates/workflow-controller/tests/gitrepo.rs",
+]
+
+["test_gitrepo.py::PushBranchTest"]
+verdict = "mirrored"
+reason = "new, fast-forward, diverged and rejected pushes, and a remote that moves before the push"
+evidence = [
+    "rust/parity/components/controller/cases/c4-push-branch",
+    "rust/parity/components/controller/cases/c4-push-branch-race",
+    "rust/crates/workflow-controller/tests/gitrepo.rs",
+]
+
+["test_gitrepo.py::TagTest"]
+verdict = "mirrored"
+reason = "tag creation, tagger, refusals, pushes, and a remote tag's message read without writing a ref"
+evidence = [
+    "rust/parity/components/controller/cases/c4-create-tag",
+    "rust/parity/components/controller/cases/c4-push-tag",
+    "rust/parity/components/controller/cases/c4-messages",
+]
+
+["test_gitrepo.py::MergeTrunkTest"]
+verdict = "mirrored"
+reason = "clean, conflicting, dirty and failing merges; the search for callers is made over the Rust sources"
+evidence = [
+    "rust/parity/components/controller/cases/c4-merge-trunk",
+    "rust/crates/workflow-controller/tests/gitrepo.rs",
+]
+
+["test_gitrepo.py::SquashReadTest"]
+verdict = "mirrored"
+reason = "commit reads and merge drivers with real Git, versions and merge-tree answers scripted; a real merge-tree needs Git 2.38 and is a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c4-commit-reads",
+    "rust/parity/components/controller/cases/c4-git-version",
+    "rust/parity/components/controller/cases/c4-merge-reads",
+    "rust/crates/workflow-controller/tests/gitrepo.rs",
+]
+
+["test_gitrepo.py::LandingWritesTest"]
+verdict = "mirrored"
+reason = "the refspec check, the hardened options of the three writes with hooks planted, and the reads of the clone"
+evidence = [
+    "rust/parity/components/controller/cases/c4-landing-refspec",
+    "rust/parity/components/controller/cases/c4-landing",
+    "rust/parity/components/controller/cases/c4-clone-reads",
+    "rust/parity/components/controller/cases/c4-constants",
+    "rust/crates/workflow-controller/tests/gitrepo.rs",
+]
+
+["test_gitrepo.py::RunnerTest"]
+verdict = "mirrored"
+reason = "a missing Git and a timeout, with a given runner and with the real one"
+evidence = [
+    "rust/parity/components/controller/cases/c4-cannot-run",
+    "rust/crates/workflow-controller/tests/gitrepo.rs",
+]
+
+["test_gitrepo.py::DiffRawTest"]
+verdict = "mirrored"
+reason = "the raw records of a range with modes, links and spaces, and the ids that are refused"
+evidence = ["rust/parity/components/controller/cases/c4-range-diffs"]
+
+["test_gitrepo.py::FilterAndStatusTest"]
+verdict = "mirrored"
+reason = "the named filters of every scope, that a disabled one does not run, and the counts; a conditional include needs Git 2.36 and is a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c4-filter-config",
+    "rust/parity/components/controller/cases/c4-filter-worktrees",
+    "rust/parity/components/controller/cases/c4-status-counts",
+    "rust/crates/workflow-controller/tests/gitrepo.rs",
+]

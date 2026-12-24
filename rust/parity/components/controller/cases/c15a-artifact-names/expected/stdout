@@ -1,0 +1,64 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = 1dcbcca4e4931788421b6ec8fe80e2d556bdf301
+b = c8b9b468d20fa3427211df3f56072eee789ab6d0
+c = 55d3463047da0e87df97ea493a96d342dbbd51a5
+== artifact_paths ["$root/repo", "$a", "1.0.0"]
+#json ["dist/pkg-1.0.0.txt","other/1.0.0/b.txt"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "1dcbcca4e4931788421b6ec8fe80e2d556bdf301", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "546b6dd08a864207db9e9066952dd18a97b241e7"] stdin=other
+== artifact_paths ["$root/repo", "$a", "2.0.0"]
+#json ["dist/pkg-2.0.0.txt","other/2.0.0/b.txt"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "1dcbcca4e4931788421b6ec8fe80e2d556bdf301", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "546b6dd08a864207db9e9066952dd18a97b241e7"] stdin=other
+== asset_names ["$root/repo", "$a", "1.0.0"]
+#json ["pkg-1.0.0.txt","b.txt","SHA256SUMS"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "1dcbcca4e4931788421b6ec8fe80e2d556bdf301", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "546b6dd08a864207db9e9066952dd18a97b241e7"] stdin=other
+== asset_names ["$root/repo", "$a", "2.0.0"]
+#json ["pkg-2.0.0.txt","b.txt","SHA256SUMS"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "1dcbcca4e4931788421b6ec8fe80e2d556bdf301", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "546b6dd08a864207db9e9066952dd18a97b241e7"] stdin=other
+== artifact_paths ["$root/repo", "$b", "1.0.0"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the artifact paths ['x/pkg-1.0.0', 'y/pkg-1.0.0'] do not have distinct file names apart from SHA256SUMS","evidence":{"paths":["x/pkg-1.0.0","y/pkg-1.0.0"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c8b9b468d20fa3427211df3f56072eee789ab6d0", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "7a53a804c12815fe4b9fd2c603ceda09ad4f7530"] stdin=other
+== artifact_paths ["$root/repo", "$b", "2.0.0"]
+#json ["x/pkg-2.0.0","y/pkg-1.0.0"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c8b9b468d20fa3427211df3f56072eee789ab6d0", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "7a53a804c12815fe4b9fd2c603ceda09ad4f7530"] stdin=other
+== asset_names ["$root/repo", "$b", "1.0.0"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the artifact paths ['x/pkg-1.0.0', 'y/pkg-1.0.0'] do not have distinct file names apart from SHA256SUMS","evidence":{"paths":["x/pkg-1.0.0","y/pkg-1.0.0"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c8b9b468d20fa3427211df3f56072eee789ab6d0", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "7a53a804c12815fe4b9fd2c603ceda09ad4f7530"] stdin=other
+== asset_names ["$root/repo", "$b", "2.0.0"]
+#json ["pkg-2.0.0","pkg-1.0.0","SHA256SUMS"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c8b9b468d20fa3427211df3f56072eee789ab6d0", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "7a53a804c12815fe4b9fd2c603ceda09ad4f7530"] stdin=other
+== artifact_paths ["$root/repo", "$c", "1.0.0"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the artifact paths ['x/1.0.0'] do not have distinct file names apart from 1.0.0","evidence":{"paths":["x/1.0.0"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "55d3463047da0e87df97ea493a96d342dbbd51a5", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "3ebf867845585780c200d36fa4f5943d13dc10f1"] stdin=other
+== artifact_paths ["$root/repo", "$c", "2.0.0"]
+#json ["x/2.0.0"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "55d3463047da0e87df97ea493a96d342dbbd51a5", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "3ebf867845585780c200d36fa4f5943d13dc10f1"] stdin=other
+== asset_names ["$root/repo", "$c", "1.0.0"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the artifact paths ['x/1.0.0'] do not have distinct file names apart from 1.0.0","evidence":{"paths":["x/1.0.0"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "55d3463047da0e87df97ea493a96d342dbbd51a5", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "3ebf867845585780c200d36fa4f5943d13dc10f1"] stdin=other
+== asset_names ["$root/repo", "$c", "2.0.0"]
+#json ["2.0.0","1.0.0"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "55d3463047da0e87df97ea493a96d342dbbd51a5", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "3ebf867845585780c200d36fa4f5943d13dc10f1"] stdin=other

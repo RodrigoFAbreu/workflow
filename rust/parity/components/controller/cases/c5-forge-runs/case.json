@@ -1,0 +1,28 @@
+{
+  "id": "c5-forge-runs",
+  "kind": "cli",
+  "note": "The runs of a workflow for a pushed commit: an open conclusion, a full page, and malformed records.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/forge_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "forge_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/forge_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

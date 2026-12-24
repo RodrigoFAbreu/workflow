@@ -1,0 +1,87 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = 512edeb24b9235a74f1208b1be7a997db5658e5f
+== stopped after process 1: git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+b = a146dd0be309139f12d3b0b88d0cbc55412af295
+== publish ["$root/repo", "$b", "$b", "$a"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"RELEASE_DUE targets a146dd0be309139f12d3b0b88d0cbc55412af295, but the build is of 512edeb24b9235a74f1208b1be7a997db5658e5f","evidence":{"state":"RELEASE_DUE","target":"a146dd0be309139f12d3b0b88d0cbc55412af295","built_commit":"512edeb24b9235a74f1208b1be7a997db5658e5f"}}
+== classify ["$root/repo", "$b", "$b"]
+#json {"state":"RELEASE_DUE","version":"0.1.0","tag":"v0.1.0","commit":"a146dd0be309139f12d3b0b88d0cbc55412af295","target":"a146dd0be309139f12d3b0b88d0cbc55412af295","tag_commit":null,"release":null,"detail":"0.1.0 has no tag and no release","unsettled":[],"problems":[],"release_range":[null,"a146dd0be309139f12d3b0b88d0cbc55412af295"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"0.1.0","tag":"v0.1.0","commit":"a146dd0be309139f12d3b0b88d0cbc55412af295"}}
+== stopped after process 2: git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   the state after process 1
+== stopped after process 3: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f^{commit}"] stdin=null
+   the state after process 1
+== stopped after process 4: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f^{commit}"] stdin=null
+   the state after process 1
+== stopped after process 5: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f^{commit}"] stdin=null
+   the state after process 1
+== stopped after process 6: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   the state after process 1
+== stopped after process 7: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   the state after process 1
+== stopped after process 8: git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "512edeb24b9235a74f1208b1be7a997db5658e5f", "512edeb24b9235a74f1208b1be7a997db5658e5f"] stdin=null
+   the state after process 1
+== stopped after process 9: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   the state after process 1
+== stopped after process 10: git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   the state after process 1
+== stopped after process 11: git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f"] stdin=null
+   the state after process 1
+== stopped after process 12: git ["-C", "<ROOT>/repo", "ls-tree", "-z", "9e4d13c5d692745c913315b365ac5d127f4b85a8", "--", ".workflow-controller/policy.json"] stdin=other
+   the state after process 1
+== stopped after process 13: git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   the state after process 1
+== stopped after process 14: git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   the state after process 1
+== stopped after process 15: gh ["release", "view", "v0.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   the state after process 1
+== stopped after process 16: tool ["verify", "<ROOT>/repo/dist/pkg-0.1.0.txt", "0.1.0", "512edeb24b9235a74f1208b1be7a997db5658e5f", "v0.1.0"] stdin=null (in <ROOT>/repo)
+   the state after process 1
+== stopped after process 17: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v0.1.0^{commit}"] stdin=null
+   the state after process 1
+== stopped after process 18: git ["-C", "<ROOT>/repo", "tag", "-a", "--no-sign", "--cleanup=verbatim", "-m", "pkg v0.1.0\n", "--", "v0.1.0", "512edeb24b9235a74f1208b1be7a997db5658e5f"] stdin=null
+   +repo: ref refs/tags/v0.1.0 79462979097822ebc5556dd65140b28b19826ec4
+   +repo: tag ["v0.1.0", "tag", "512edeb24b9235a74f1208b1be7a997db5658e5f", "Nobody <nobody@example.invalid>", "pkg v0.1.0\n"]
+b = a146dd0be309139f12d3b0b88d0cbc55412af295
+== publish ["$root/repo", "$b", "$b", "$a"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"RELEASE_DUE targets a146dd0be309139f12d3b0b88d0cbc55412af295, but the build is of 512edeb24b9235a74f1208b1be7a997db5658e5f","evidence":{"state":"RELEASE_DUE","target":"a146dd0be309139f12d3b0b88d0cbc55412af295","built_commit":"512edeb24b9235a74f1208b1be7a997db5658e5f"}}
+== classify ["$root/repo", "$b", "$b"]
+#json {"state":"RELEASE_DUE","version":"0.1.0","tag":"v0.1.0","commit":"a146dd0be309139f12d3b0b88d0cbc55412af295","target":"a146dd0be309139f12d3b0b88d0cbc55412af295","tag_commit":null,"release":null,"detail":"0.1.0 has no tag and no release","unsettled":[],"problems":[],"release_range":[null,"a146dd0be309139f12d3b0b88d0cbc55412af295"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"0.1.0","tag":"v0.1.0","commit":"a146dd0be309139f12d3b0b88d0cbc55412af295"}}
+== stopped after process 19: git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v0.1.0^{commit}"] stdin=null
+   the state after process 18
+== stopped after process 20: git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v0.1.0", "refs/tags/v0.1.0^{}"] stdin=null
+   the state after process 18
+== stopped after process 21: git ["-C", "<ROOT>/repo", "push", "--porcelain", "--", "origin", "refs/tags/v0.1.0:refs/tags/v0.1.0"] stdin=null
+   +origin.git: ref refs/tags/v0.1.0 79462979097822ebc5556dd65140b28b19826ec4
+   +repo: ref refs/tags/v0.1.0 79462979097822ebc5556dd65140b28b19826ec4
+   +repo: tag ["v0.1.0", "tag", "512edeb24b9235a74f1208b1be7a997db5658e5f", "Nobody <nobody@example.invalid>", "pkg v0.1.0\n"]
+   +origin.git: tag ["v0.1.0", "tag", "512edeb24b9235a74f1208b1be7a997db5658e5f", "Nobody <nobody@example.invalid>", "pkg v0.1.0\n"]
+b = a146dd0be309139f12d3b0b88d0cbc55412af295
+== publish ["$root/repo", "$b", "$b", "$a"]
+#json {"state":"RESUME","tag":"v0.1.0","target":"512edeb24b9235a74f1208b1be7a997db5658e5f","action":"created","tagged":false,"uploaded":["pkg-0.1.0.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v0.1.0","notes":""}
+   +release {"tagName": "v0.1.0", "isDraft": false, "title": "Release v0.1.0", "notes": "pkg v0.1.0\n", "assets": {"pkg-0.1.0.txt": "5366b329138a0f1a", "SHA256SUMS": "4bb3d89878e9dd28"}}
+== classify ["$root/repo", "$b", "$b"]
+#json {"state":"NO_CHANGE","version":"0.1.0","tag":"v0.1.0","commit":"a146dd0be309139f12d3b0b88d0cbc55412af295","target":"512edeb24b9235a74f1208b1be7a997db5658e5f","tag_commit":"512edeb24b9235a74f1208b1be7a997db5658e5f","release":{"tag":"v0.1.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v0.1.0","assets":[{"name":"pkg-0.1.0.txt","size":74},{"name":"SHA256SUMS","size":80}]},"detail":"v0.1.0 is published at 512edeb24b9235a74f1208b1be7a997db5658e5f, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"0.1.0","tag":"v0.1.0","commit":"512edeb24b9235a74f1208b1be7a997db5658e5f"}}
+== stopped after process 22: git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v0.1.0", "refs/tags/v0.1.0^{}"] stdin=null
+   the state after process 21
+== stopped after process 23: gh ["release", "view", "v0.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   the state after process 21
+== stopped after process 24: gh ["release", "create", "v0.1.0", "<ROOT>/repo/dist/pkg-0.1.0.txt", "<ROOT>/tmp/release-publish-XXXXXXXX/stage/SHA256SUMS", "--verify-tag", "--title", "Release v0.1.0", "--notes", "pkg v0.1.0\n", "--repo", "owner/name"] stdin=null
+   left tmp: release-publish-XXXXXXXX
+   +origin.git: ref refs/tags/v0.1.0 79462979097822ebc5556dd65140b28b19826ec4
+   +repo: ref refs/tags/v0.1.0 79462979097822ebc5556dd65140b28b19826ec4
+   +repo: tag ["v0.1.0", "tag", "512edeb24b9235a74f1208b1be7a997db5658e5f", "Nobody <nobody@example.invalid>", "pkg v0.1.0\n"]
+   +origin.git: tag ["v0.1.0", "tag", "512edeb24b9235a74f1208b1be7a997db5658e5f", "Nobody <nobody@example.invalid>", "pkg v0.1.0\n"]
+   +release {"tagName": "v0.1.0", "isDraft": false, "title": "Release v0.1.0", "notes": "pkg v0.1.0\n", "assets": {"pkg-0.1.0.txt": "5366b329138a0f1a", "SHA256SUMS": "4bb3d89878e9dd28"}}
+b = a146dd0be309139f12d3b0b88d0cbc55412af295
+== publish ["$root/repo", "$b", "$b", "$a"]
+#json {"state":"NO_CHANGE","tag":"v0.1.0","target":"512edeb24b9235a74f1208b1be7a997db5658e5f","action":"already_published","tagged":false,"uploaded":[],"url":"https://github.com/owner/name/releases/tag/v0.1.0","notes":""}
+== classify ["$root/repo", "$b", "$b"]
+#json {"state":"NO_CHANGE","version":"0.1.0","tag":"v0.1.0","commit":"a146dd0be309139f12d3b0b88d0cbc55412af295","target":"512edeb24b9235a74f1208b1be7a997db5658e5f","tag_commit":"512edeb24b9235a74f1208b1be7a997db5658e5f","release":{"tag":"v0.1.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v0.1.0","assets":[{"name":"pkg-0.1.0.txt","size":74},{"name":"SHA256SUMS","size":80}]},"detail":"v0.1.0 is published at 512edeb24b9235a74f1208b1be7a997db5658e5f, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"0.1.0","tag":"v0.1.0","commit":"512edeb24b9235a74f1208b1be7a997db5658e5f"}}
+== stopped after process 25: gh ["release", "view", "v0.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   the state after process 24
+== stopped after process 26: gh ["release", "download", "v0.1.0", "--dir", "<ROOT>/tmp/release-assets-XXXXXXXX", "--repo", "owner/name"] stdin=null
+   left tmp: release-assets-XXXXXXXX
+   the state after process 24
+== stopped after process 27: tool ["verify", "<ROOT>/tmp/release-assets-XXXXXXXX/pkg-0.1.0.txt", "0.1.0", "512edeb24b9235a74f1208b1be7a997db5658e5f", "v0.1.0"] stdin=null (in <ROOT>/repo)
+   left tmp: release-assets-XXXXXXXX
+   the state after process 24

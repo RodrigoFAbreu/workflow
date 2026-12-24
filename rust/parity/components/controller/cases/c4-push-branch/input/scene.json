@@ -1,0 +1,15 @@
+{
+  "setup": [
+    ["git", "repo", "switch", "-q", "-c", "milestone/wi-1"],
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n"}}
+  ],
+  "calls": [
+    {"call": "push_branch", "args": ["repo", "origin", "milestone/wi-1"]},
+    {"call": "push_branch", "args": ["repo", "origin", "milestone/wi-1"]},
+    {"before": [{"commit": "repo", "as": "two", "files": {"b.txt": "b\n"}}], "call": "push_branch", "args": ["repo", "origin", "milestone/wi-1"]},
+    {"call": "push_branch", "args": ["repo", "origin", "absent"]},
+    {"call": "push_branch", "args": ["repo", "nowhere", "main"]},
+    {"before": [["git", ".", "clone", "-q", "origin.git", "other"], ["git", "other", "remote", "set-url", "origin", "../origin.git"], ["git", "other", "switch", "-q", "milestone/wi-1"], {"commit": "other", "as": "theirs", "files": {"t.txt": "t\n"}}, ["git", "other", "push", "-q", "origin", "milestone/wi-1"], {"commit": "repo", "as": "ours", "files": {"o.txt": "o\n"}}], "call": "push_branch", "args": ["repo", "origin", "milestone/wi-1"]},
+    {"before": [["git", "repo", "branch", "refused"], {"write": "origin.git/hooks/pre-receive", "text": "#!/bin/sh\nexit 1\n", "mode": "755"}], "call": "push_branch", "args": ["repo", "origin", "refused"]}
+  ]
+}

@@ -1,0 +1,87 @@
+# Slice C15: the release transaction, `controller/release_txn.py`. The `c15a-*` parity cases compare
+# every value and refusal, every process that is started, in order, and the tags and releases that
+# each call leaves.
+#
+# Left without a verdict:
+# - test_release_txn.py::ReleaseNotesTransactionTest: all 23 tests are in tests/release_txn.rs, but
+#   the one of the notes-block tool only in part: open is that the tool refuses bad notes, which
+#   needs `tools/release.py`. Two helpers stand in for `milestone_branch.py`, whose pull request body
+#   the tests publish. The publish itself is compared in `c15a-notes-*` and `c15a-stop-notes`.
+
+["test_release_txn.py::ClassificationTest"]
+verdict = "mirrored"
+reason = "every state under the version trigger with its target and text, the lower tags, the retry delays, the covering tag and the reads that fail"
+evidence = [
+    "rust/parity/components/controller/cases/c15a-constants",
+    "rust/parity/components/controller/cases/c15a-version-first",
+    "rust/parity/components/controller/cases/c15a-version-later",
+    "rust/parity/components/controller/cases/c15a-version-odd-tags",
+    "rust/parity/components/controller/cases/c15a-elsewhere",
+    "rust/parity/components/controller/cases/c15a-abandoned",
+    "rust/parity/components/controller/cases/c15a-baseline",
+    "rust/parity/components/controller/cases/c15a-published-assets",
+    "rust/parity/components/controller/cases/c15a-tag-retry",
+    "rust/parity/components/controller/cases/c15a-covering-tag",
+    "rust/parity/components/controller/cases/c15a-classify-refusals",
+    "rust/parity/components/controller/cases/c15a-asset-set",
+    "rust/crates/workflow-controller/tests/release_txn.rs",
+]
+
+["test_release_txn.py::TransactionTest"]
+verdict = "mirrored"
+reason = "each path of a publish with every process in order, a stop after any one of them with what the next run does, drafts, and lost races"
+evidence = [
+    "rust/parity/components/controller/cases/c15a-publish-version",
+    "rust/parity/components/controller/cases/c15a-publish-refusals",
+    "rust/parity/components/controller/cases/c15a-publish-draft",
+    "rust/parity/components/controller/cases/c15a-publish-bad-draft",
+    "rust/parity/components/controller/cases/c15a-publish-resume-tag",
+    "rust/parity/components/controller/cases/c15a-publish-race",
+    "rust/parity/components/controller/cases/c15a-publish-race-lost",
+    "rust/parity/components/controller/cases/c15a-publish-race-unknown-commit",
+    "rust/parity/components/controller/cases/c15a-publish-remote-tag",
+    "rust/parity/components/controller/cases/c15a-publish-local-tag",
+    "rust/parity/components/controller/cases/c15a-publish-after-check",
+    "rust/parity/components/controller/cases/c15a-create-half-done",
+    "rust/parity/components/controller/cases/c15a-stop-version",
+    "rust/parity/components/controller/cases/c15a-stop-draft",
+    "rust/parity/components/controller/cases/c15a-missing-programs",
+    "rust/crates/workflow-controller/tests/release_txn.rs",
+]
+
+["test_release_txn.py::ConventionalClassificationTest"]
+verdict = "mirrored"
+reason = "the version of each kind of range, invalid subjects, overrides, and policies in the range that are old, missing or unreadable"
+evidence = [
+    "rust/parity/components/controller/cases/c15a-conventional-bumps",
+    "rust/parity/components/controller/cases/c15a-conventional-unreleased-base",
+    "rust/parity/components/controller/cases/c15a-invalid-subjects",
+    "rust/parity/components/controller/cases/c15a-range-policies",
+    "rust/parity/components/controller/cases/c15a-range-unreadable-policy",
+    "rust/crates/workflow-controller/tests/release_txn.rs",
+]
+
+["test_release_txn.py::ConventionalTransactionTest"]
+verdict = "mirrored"
+reason = "the same transaction tests under the other trigger, and the version that a build and a verification carry"
+evidence = [
+    "rust/parity/components/controller/cases/c15a-publish-conventional",
+    "rust/parity/components/controller/cases/c15a-publish-race",
+    "rust/parity/components/controller/cases/c15a-build",
+    "rust/parity/components/controller/cases/c15a-build-version",
+    "rust/parity/components/controller/cases/c15a-verify",
+    "rust/parity/components/controller/cases/c15a-stop-newer-commit",
+    "rust/crates/workflow-controller/tests/release_txn.rs",
+]
+
+["test_release_txn.py::ReleaseRangeTest"]
+verdict = "mirrored"
+reason = "the range of each due release under both triggers, and none in every other state"
+evidence = [
+    "rust/parity/components/controller/cases/c15a-version-first",
+    "rust/parity/components/controller/cases/c15a-version-later",
+    "rust/parity/components/controller/cases/c15a-version-odd-tags",
+    "rust/parity/components/controller/cases/c15a-conventional-bumps",
+    "rust/parity/components/controller/cases/c15a-conventional-unreleased-base",
+    "rust/crates/workflow-controller/tests/release_txn.rs",
+]

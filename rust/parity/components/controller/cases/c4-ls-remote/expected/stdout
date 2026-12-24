@@ -1,0 +1,62 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+== ls_remote ["repo", "origin", ["refs/tags/v1", "refs/heads/main", "refs/heads/absent", "refs/heads/main"]]
+#json {"refs/heads/main":"4a4e43ab05a2d6712ee75f46a592e617fa85e497","refs/tags/v1":"4a4e43ab05a2d6712ee75f46a592e617fa85e497"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/absent", "refs/heads/absent^{}", "refs/heads/main", "refs/heads/main^{}", "refs/tags/v1", "refs/tags/v1^{}"] stdin=null
+== ls_remote ["repo", "origin", []]
+#json {}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin"] stdin=null
+== ls_remote ["repo", "origin", ["main"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"ls_remote needs full ref names, got 'main'","evidence":{"ref":"main"}}
+== ls_remote ["repo", "origin", ["refs/heads/main", "it's"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"ls_remote needs full ref names, got \"it's\"","evidence":{"ref":"it's"}}
+== ls_remote ["repo", "nowhere", ["refs/heads/main"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote failed (exit 128): <stderr of git ls-remote>","evidence":{"argv":["git","-C","repo","ls-remote","--","nowhere","refs/heads/main","refs/heads/main^{}"],"exit_code":128,"stderr":"<stderr of git ls-remote>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "nowhere", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+== ls_remote_tags ["repo", "origin"]
+#json {"light":"f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f","v1":"4a4e43ab05a2d6712ee75f46a592e617fa85e497"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+== ls_remote_tags ["repo", "nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote failed (exit 128): <stderr of git ls-remote>","evidence":{"argv":["git","-C","repo","ls-remote","--tags","--","nowhere"],"exit_code":128,"stderr":"<stderr of git ls-remote>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--tags", "--", "nowhere"] stdin=null
+== remote_tag_commit ["repo", "origin", "v1"]
+#str 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/v1", "refs/tags/v1^{}"] stdin=null
+== remote_tag_commit ["repo", "origin", "light"]
+#str f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/light", "refs/tags/light^{}"] stdin=null
+== remote_tag_commit ["repo", "origin", "none"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/none", "refs/tags/none^{}"] stdin=null
+== ls_remote ["repo", "origin", ["refs/x"]]
+#json {}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/x", "refs/x^{}"] stdin=null
+== ls_remote ["repo", "origin", ["refs/x", "refs/y"]]
+#json {"refs/y":"2222222222222222222222222222222222222222222222222222222222222222","refs/x":"3333333333333333333333333333333333333333"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/x", "refs/x^{}", "refs/y", "refs/y^{}"] stdin=null
+== ls_remote ["repo", "origin", ["refs/x"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote returned an unexpected line: 'abc\\trefs/x'","evidence":{"stdout":"abc\trefs/x\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/x", "refs/x^{}"] stdin=null
+== ls_remote ["repo", "origin", ["refs/x"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote returned an unexpected line: '0000000000000000000000000000000000000000 refs/x'","evidence":{"stdout":"0000000000000000000000000000000000000000 refs/x\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/x", "refs/x^{}"] stdin=null
+== ls_remote ["repo", "origin", ["refs/x"]]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote returned an unexpected line: ''","evidence":{"stdout":"0000000000000000000000000000000000000000\trefs/x\n\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/x", "refs/x^{}"] stdin=null
+== ls_remote_tags ["repo", "origin"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote --tags returned 'refs/heads/x'","evidence":{"stdout":"0000000000000000000000000000000000000000\trefs/heads/x\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--tags", "--", "origin"] stdin=null

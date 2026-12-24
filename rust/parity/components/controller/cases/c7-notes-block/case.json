@@ -1,0 +1,28 @@
+{
+  "id": "c7-notes-block",
+  "kind": "cli",
+  "note": "The rendered block, byte for byte, with its digest, and the texts that every reader looks for.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/policy_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "policy_wrappers.calls"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/policy_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+# Slice C5: the GitHub boundary, `controller/forge.py`, and `controller/checkpoint_claims.py`. The
+# `c5-*` parity cases compare results, refusals, and the exact calls of a scripted `gh` and of Git.
+#
+# Left without a verdict:
+# - test_forge.py::MergeTest: the merge itself is covered by `c5-forge-merge` and tests/forge.rs.
+#   Open are the tests that check the Python tests' own model of GitHub (which states merge, the
+#   squash commit, the refused flags), which waits for a port of that fake.
+# - test_forge_adapter.py::ContextForgeTest: needs the context of `milestone_branch.py`.
+# - test_checkpoint_claims.py::LaggingAgreementTest and PinTest: they ask a released Workflow, whose
+#   files are not in this repository. tests/checkpoint_claims.rs has the expected decisions, and
+#   compares the layout with this repository's own port of the Workflow.
+
+["test_forge.py::RepositoryTest"]
+verdict = "mirrored"
+reason = "the name and address, another repository, and the repository on every call"
+evidence = [
+    "rust/parity/components/controller/cases/c5-forge-repository",
+    "rust/parity/components/controller/cases/c5-forge-failures",
+    "rust/crates/workflow-controller/tests/forge.rs",
+]
+
+["test_forge.py::PullRequestTest"]
+verdict = "mirrored"
+reason = "creation, lists, views and the merge states, with every wrong field and the refusals that gh gives"
+evidence = [
+    "rust/parity/components/controller/cases/c5-forge-create-pr",
+    "rust/parity/components/controller/cases/c5-forge-list-prs",
+    "rust/parity/components/controller/cases/c5-forge-view-pr",
+    "rust/parity/components/controller/cases/c5-forge-record-fields",
+    "rust/parity/components/controller/cases/c5-forge-failures",
+]
+
+["test_forge.py::ChecksTest"]
+verdict = "mirrored"
+reason = "every documented exit status and bucket, and each mixture that means nothing"
+evidence = [
+    "rust/parity/components/controller/cases/c5-forge-checks",
+    "rust/crates/workflow-controller/tests/forge.rs",
+]
+
+["test_forge.py::ReleaseTest"]
+verdict = "mirrored"
+reason = "absent, draft and published releases; the exact writes, and each refusal of gh"
+evidence = [
+    "rust/parity/components/controller/cases/c5-forge-view-release",
+    "rust/parity/components/controller/cases/c5-forge-release-writes",
+    "rust/parity/components/controller/cases/c5-forge-failures",
+]
+
+["test_forge.py::UndecidableTest"]
+verdict = "mirrored"
+reason = "every method with every failure, a missing and a slow gh, and a full page"
+evidence = [
+    "rust/parity/components/controller/cases/c5-forge-failures",
+    "rust/parity/components/controller/cases/c5-forge-cannot-run",
+    "rust/parity/components/controller/cases/c5-forge-list-prs",
+    "rust/crates/workflow-controller/tests/forge.rs",
+]
+
+["test_forge.py::EditTest"]
+verdict = "mirrored"
+reason = "the exact edit, the read after it, and the refusals when they differ or the read fails"
+evidence = [
+    "rust/parity/components/controller/cases/c5-forge-edit-pr",
+    "rust/parity/components/controller/cases/c5-forge-view-pr",
+    "rust/parity/components/controller/cases/c5-forge-constants",
+]
+
+["test_forge.py::RunsTest"]
+verdict = "mirrored"
+reason = "the exact call, whose filters gh applies, the records, a full page and malformed records"
+evidence = [
+    "rust/parity/components/controller/cases/c5-forge-runs",
+    "rust/crates/workflow-controller/tests/forge.rs",
+]
+
+["test_forge.py::NoMergeOperationTest"]
+verdict = "mirrored"
+reason = "the same names are looked for in the source of the module"
+evidence = [
+    "rust/crates/workflow-controller/tests/forge.rs",
+]
+
+["test_checkpoint_claims.py::ClaimTest"]
+verdict = "mirrored"
+reason = "every kind of file in the claim's and the directory's place, and a claim seen from a linked worktree"
+evidence = [
+    "rust/parity/components/controller/cases/c5-claims-claim",
+    "rust/parity/components/controller/cases/c5-claims-directory",
+    "rust/crates/workflow-controller/tests/checkpoint_claims.rs",
+]
+
+["test_checkpoint_claims.py::WitnessTest"]
+verdict = "mirrored"
+reason = "every status and wrong shape, and a resolved witness against each kind of committed state"
+evidence = [
+    "rust/parity/components/controller/cases/c5-claims-witness",
+    "rust/parity/components/controller/cases/c5-claims-resolved",
+]
+
+["test_checkpoint_claims.py::LaggingWorktreeTest"]
+verdict = "mirrored"
+reason = "the releases that lag, amendments with and without a record, and unreadable state"
+evidence = [
+    "rust/parity/components/controller/cases/c5-claims-lagging",
+    "rust/parity/components/controller/cases/c5-claims-lagging-shared",
+    "rust/parity/components/controller/cases/c5-claims-release-order",
+    "rust/parity/components/controller/cases/c5-claims-worktree-state",
+    "rust/parity/components/controller/cases/c5-claims-worktree-list",
+    "rust/crates/workflow-controller/tests/checkpoint_claims.rs",
+]

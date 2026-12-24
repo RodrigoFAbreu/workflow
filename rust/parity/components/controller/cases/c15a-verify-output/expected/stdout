@@ -1,0 +1,55 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = 512edeb24b9235a74f1208b1be7a997db5658e5f
+== verify ["$root/repo", "$a", "$a", "0.1.0"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"pkg-0.1.0.txt fails verify (exit 1)","evidence":{"artifact":"<ROOT>/repo/dist/pkg-0.1.0.txt","commit":"512edeb24b9235a74f1208b1be7a997db5658e5f"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f^{commit}"] stdin=null
+   env of tool: unchanged
+   tool ["verify", "<ROOT>/repo/dist/pkg-0.1.0.txt", "0.1.0", "512edeb24b9235a74f1208b1be7a997db5658e5f", "v0.1.0"] stdin=null (in <ROOT>/repo)
+== verify ["$root/repo", "$a", "$a", "0.1.0"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"pkg-0.1.0.txt fails verify (exit 2: out \n err)","evidence":{"artifact":"<ROOT>/repo/dist/pkg-0.1.0.txt","commit":"512edeb24b9235a74f1208b1be7a997db5658e5f"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f^{commit}"] stdin=null
+   env of tool: unchanged
+   tool ["verify", "<ROOT>/repo/dist/pkg-0.1.0.txt", "0.1.0", "512edeb24b9235a74f1208b1be7a997db5658e5f", "v0.1.0"] stdin=null (in <ROOT>/repo)
+== verify ["$root/repo", "$a", "$a", "0.1.0"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"pkg-0.1.0.txt fails verify (exit 3: <1954 times x>éyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n end)","evidence":{"artifact":"<ROOT>/repo/dist/pkg-0.1.0.txt","commit":"512edeb24b9235a74f1208b1be7a997db5658e5f"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f^{commit}"] stdin=null
+   env of tool: unchanged
+   tool ["verify", "<ROOT>/repo/dist/pkg-0.1.0.txt", "0.1.0", "512edeb24b9235a74f1208b1be7a997db5658e5f", "v0.1.0"] stdin=null (in <ROOT>/repo)
+== verify ["$root/repo", "$a", "$a", "0.1.0"]
+#json ["<ROOT>/repo/dist/pkg-0.1.0.txt"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f^{commit}"] stdin=null
+   env of tool: unchanged
+   tool ["verify", "<ROOT>/repo/dist/pkg-0.1.0.txt", "0.1.0", "512edeb24b9235a74f1208b1be7a997db5658e5f", "v0.1.0"] stdin=null (in <ROOT>/repo)
+== verify ["$root/repo", "$a", "$a", "0.1.0"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"tool could not run: [Errno 2] No such file or directory: 'tool'","evidence":{"argv":["tool","verify","<ROOT>/repo/dist/pkg-0.1.0.txt","0.1.0","512edeb24b9235a74f1208b1be7a997db5658e5f","v0.1.0"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f^{commit}"] stdin=null
+== verify ["$root/repo", "$a", "$a", "0.1.0"]
+   {"timeout": 1}
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"tool could not run: Command '['tool', 'verify', '<ROOT>/repo/dist/pkg-0.1.0.txt', '0.1.0', '512edeb24b9235a74f1208b1be7a997db5658e5f', 'v0.1.0']' timed out after 1 seconds","evidence":{"argv":["tool","verify","<ROOT>/repo/dist/pkg-0.1.0.txt","0.1.0","512edeb24b9235a74f1208b1be7a997db5658e5f","v0.1.0"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f^{commit}"] stdin=null
+   env of tool: unchanged
+   tool ["verify", "<ROOT>/repo/dist/pkg-0.1.0.txt", "0.1.0", "512edeb24b9235a74f1208b1be7a997db5658e5f", "v0.1.0"] stdin=null (in <ROOT>/repo)

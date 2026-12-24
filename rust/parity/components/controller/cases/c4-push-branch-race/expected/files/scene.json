@@ -1,0 +1,17 @@
+{
+  "setup": [
+    ["git", ".", "clone", "-q", "origin.git", "other"],
+    ["git", "other", "remote", "set-url", "origin", "../origin.git"],
+    {"commit": "other", "as": "theirs", "files": {"t.txt": "t\n"}},
+    {"commit": "repo", "as": "ours", "files": {"o.txt": "o\n"}},
+    ["git", "repo", "branch", "new"],
+    ["git", "repo", "switch", "-q", "-c", "late"],
+    {"commit": "repo", "as": "later", "files": {"l.txt": "l\n"}},
+    ["git", "repo", "switch", "-q", "main"]
+  ],
+  "calls": [
+    {"call": "push_branch", "args": ["repo", "origin", "main"], "race": {"at": "push", "do": [["git", "other", "push", "-q", "origin", "main"]]}},
+    {"call": "push_branch", "args": ["repo", "origin", "new"], "race": {"at": "push", "do": [["git", "other", "push", "-q", "origin", "main:refs/heads/new"]]}},
+    {"before": [["git", "other", "push", "-q", "-f", "origin", "$base:refs/heads/main"]], "call": "push_branch", "args": ["repo", "origin", "main"], "race": {"at": "push", "do": [["git", "repo", "branch", "-f", "late", "$ours"], ["git", "repo", "update-ref", "refs/heads/main", "$later"]]}}
+  ]
+}

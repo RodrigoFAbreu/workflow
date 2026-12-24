@@ -1,0 +1,16 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0", "edit": [[["release", "artifacts", "paths"], ["dist/pkg-{version}.txt", "other/{version}/b.txt"]]]},
+  {"land": "feat: b", "as": "b"},
+  {"write": "out/dist/pkg-1.0.0.txt", "text": "pkg 1.0.0 built from $a\nnonce seed\n"},
+  {"write": "out/other/1.0.0/b.txt", "text": "?"},
+  {"mkdir": "odd/dist/pkg-1.0.0.txt"}],
+ "calls": [
+  {"call": "verify", "args": ["$root/repo", "$a", "$a", null], "options": {"root": "$root/out"}},
+  {"call": "verify", "args": ["$root/repo", "$a", "$a", "1.0.0"], "options": {"root": "$root/out"}, "on": [{"at": ["tool", "$root/out/other/1.0.0/b.txt"], "exit": 0}]},
+  {"call": "verify", "args": ["$root/repo", "$a", "$a", null]},
+  {"call": "verify", "args": ["$root/repo", "$a", "$a", null], "options": {"root": "$root/odd"}},
+  {"call": "verify", "args": ["$root/repo", "$b", "$b", "1.0.0"], "options": {"root": "$root/out"}},
+  {"call": "verify", "args": ["$root/repo", "$b", "$b", null], "options": {"root": "$root/out"}},
+  {"call": "verify", "args": ["$root/repo", "$a", "nothing", null]}]
+}

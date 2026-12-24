@@ -1,0 +1,17 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  {"tag": "v1.0.0", "at": "$a"},
+  {"release": "v1.0.0", "at": "$a"},
+  {"land": "same", "as": "b", "version": "1.0.0"},
+  {"land": "up", "as": "c", "version": "1.1.0"},
+  {"land": "down", "as": "d", "version": "0.9.0"}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$b", "$b"]},
+  {"call": "classify", "args": ["$root/repo", "$c", "$c"]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"], "before": [{"tag": "v1.1.0", "at": "$c"}]},
+  {"call": "classify", "args": ["$root/repo", "$c", "$c"], "before": [{"release": "v1.1.0", "at": "$c", "draft": true}]},
+  {"call": "classify", "args": ["$root/repo", "$b", "$b"]},
+  {"call": "classify", "args": ["$root/repo", "$d", "main"], "before": [{"forget": "v1.1.0"}, {"release": "v1.1.0", "at": "$c"}]}]
+}

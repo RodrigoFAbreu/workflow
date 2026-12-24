@@ -1,0 +1,33 @@
+{
+  "calls": [
+    ["repo_policy.template_placeholders", "", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "plain", "a.field", []],
+    ["repo_policy.template_placeholders", "{tag}{version}{tag}", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "a{tag}b", "a.field", ["version", "tag"]],
+    ["repo_policy.template_placeholders", "{tag", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "tag}", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "{{tag}}", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "{{tag}", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "{}", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "{ tag}", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "{tag\n}", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "{Tag}", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "{nope}{commit}", "a.field", ["tag"]],
+    ["repo_policy.template_placeholders", "{commit}{nope}", "a.field", ["tag"]],
+    ["repo_policy.template_placeholders", "{commit}", "a.field", ["version", "tag"]],
+    ["repo_policy.template_placeholders", "{commit}", "a.field", []],
+    ["repo_policy.template_placeholders", "{é}'\"", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "}{", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.template_placeholders", "{nope}{", "a.field", ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"]],
+    ["repo_policy.render", "", {}],
+    ["repo_policy.render", "a{tag}b{tag}", {"tag": "x"}],
+    ["repo_policy.render", "{tag}", {"tag": "{version}", "version": "1"}],
+    ["repo_policy.render", "{tag}{commit}", {"tag": "x"}],
+    ["repo_policy.render", "{it's}", {}],
+    ["repo_policy.render", "{", {}],
+    ["repo_policy.render", "{{tag}}", {"tag": "x"}],
+    ["repo_policy.render", "{a{tag}", {"tag": "x"}],
+    ["repo_policy.render", "}{tag}é", {"tag": "ü"}],
+    ["repo_policy.render", "{}", {"": "empty"}]
+  ]
+}

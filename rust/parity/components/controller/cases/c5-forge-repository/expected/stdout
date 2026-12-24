@@ -1,0 +1,104 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.repository_identity []
+#json {"name_with_owner":"owner/name","url":"https://github.com/owner/name"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+   {"repository": "someone/else"}
+#json {"name_with_owner":"owner/name","url":"https://github.com/owner/name"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "someone/else", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+   {"repository": "someone/else"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh repo view failed (exit 1)","evidence":{"argv":["gh","repo","view","someone/else","--json","nameWithOwner,url"],"exit_code":1,"stderr":"GraphQL: Could not resolve to a Repository with the name 'someone/else'. (repository)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "someone/else", "--json", "nameWithOwner,url"] stdin=null
+== forge.verify_repository []
+#json {"name_with_owner":"owner/name","url":"https://github.com/owner/name"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.verify_repository []
+#json {"name_with_owner":"Owner/NAME","url":"https://github.com/owner/name"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.verify_repository []
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"gh resolves owner/name to upstream/name","evidence":{"expected":"owner/name","actual":"upstream/name","url":"u"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.verify_repository []
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"gh resolves owner/name to owner/name ","evidence":{"expected":"owner/name","actual":"owner/name ","url":"https://github.com/owner/name"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.verify_repository []
+   {"repository": "i̇/x"}
+#json {"name_with_owner":"İ/x","url":"https://github.com/owner/name"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "i̇/x", "--json", "nameWithOwner,url"] stdin=null
+== forge.verify_repository []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh repo view failed (exit 1)","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'url'","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"record":{"nameWithOwner":"owner/name"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'nameWithOwner'","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"record":{}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'nameWithOwner' = None, not <class 'str'>","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"record":{"nameWithOwner":null,"url":"https://github.com/owner/name"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'url' = 5, not <class 'str'>","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"record":{"nameWithOwner":"owner/name","url":5}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'nameWithOwner' = 1, not <class 'str'>","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"record":{"nameWithOwner":1,"url":null}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not a JSON dict","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":"[]"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not a JSON dict","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":"null"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not a JSON dict","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":"\"x\""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":"{"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":"{} {}"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal b'{"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":"\xef\xbb\xbf{}"}}'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not a JSON dict","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":"NaN"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#json {"name_with_owner":"owner/name","url":"u"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh repo view failed (exit 1)","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"],"exit_code":1,"stderr":"","stdout":"{\"nameWithOwner\": \"owner/name\", \"url\": \"u\"}"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["repo", "view", "owner/name", "--json", "nameWithOwner,url"] stdin=null

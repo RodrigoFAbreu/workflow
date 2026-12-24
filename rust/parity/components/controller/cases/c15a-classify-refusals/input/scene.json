@@ -1,0 +1,19 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a"},
+  ["git", "repo", "checkout", "-q", "-b", "side"],
+  {"land": "feat: s", "as": "s", "push": false},
+  ["git", "repo", "checkout", "-q", "main"],
+  {"land": "feat: b", "as": "b", "edit": [[["release", "enabled"], false]]}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$b", "$b"]},
+  {"call": "classify", "args": ["$root/repo", "$a", "nothing"]},
+  {"call": "classify", "args": ["$root/repo", "$s", "$s"]},
+  {"call": "publish", "args": ["$root/repo", "$s", "$s", "$s"]},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "nothing"]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "on": [{"at": ["git", "fetch"], "exit": 128, "err": "no route\n"}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "on": [{"at": ["git", "ls-remote"], "exit": 128, "err": "no route\n"}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "on": [{"at": ["gh", "view"], "exit": 1, "err": "HTTP 401: Bad credentials\n"}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "on": [{"at": ["gh", "view"], "exit": 0, "out": "{"}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "on": [{"at": ["git", "refs/tags/*:refs/tags/*"], "exit": 1, "err": "rejected\n"}]}]
+}

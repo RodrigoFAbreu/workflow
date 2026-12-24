@@ -1,0 +1,30 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "forge.repository_identity", "gh": [{"like": "repository", "with": {}}]},
+    {"call": "forge.repository_identity", "options": {"repository": "someone/else"}, "gh": [{"like": "repository", "with": {}}]},
+    {"call": "forge.repository_identity", "options": {"repository": "someone/else"}, "gh": [{"exit": 1, "err": "GraphQL: Could not resolve to a Repository with the name 'someone/else'. (repository)\n"}]},
+    {"call": "forge.verify_repository", "gh": [{"like": "repository", "with": {}}]},
+    {"call": "forge.verify_repository", "gh": [{"like": "repository", "with": {"nameWithOwner": "Owner/NAME"}}]},
+    {"call": "forge.verify_repository", "gh": [{"like": "repository", "with": {"nameWithOwner": "upstream/name", "url": "u"}}]},
+    {"call": "forge.verify_repository", "gh": [{"like": "repository", "with": {"nameWithOwner": "owner/name "}}]},
+    {"call": "forge.verify_repository", "options": {"repository": "i̇/x"}, "gh": [{"like": "repository", "with": {"nameWithOwner": "İ/x"}}]},
+    {"call": "forge.verify_repository", "gh": [{"exit": 1, "err": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com\n"}]},
+    {"call": "forge.repository_identity", "gh": [{"like": "repository", "drop": ["url"]}]},
+    {"call": "forge.repository_identity", "gh": [{"like": "repository", "drop": ["nameWithOwner", "url"]}]},
+    {"call": "forge.repository_identity", "gh": [{"like": "repository", "with": {"nameWithOwner": null}}]},
+    {"call": "forge.repository_identity", "gh": [{"like": "repository", "with": {"url": 5}}]},
+    {"call": "forge.repository_identity", "gh": [{"like": "repository", "with": {"nameWithOwner": 1, "url": null}}]},
+    {"call": "forge.repository_identity", "gh": [{"out": "[]"}]},
+    {"call": "forge.repository_identity", "gh": [{"out": "null"}]},
+    {"call": "forge.repository_identity", "gh": [{"out": "\"x\""}]},
+    {"call": "forge.repository_identity", "gh": [{"out": ""}]},
+    {"call": "forge.repository_identity", "gh": [{"out": "{"}]},
+    {"call": "forge.repository_identity", "gh": [{"out": "{} {}"}]},
+    {"call": "forge.repository_identity", "gh": [{"out": "﻿{}"}]},
+    {"call": "forge.repository_identity", "gh": [{"out": "NaN"}]},
+    {"call": "forge.repository_identity", "gh": [{"out": "{\"nameWithOwner\": \"a\", \"nameWithOwner\": \"owner/name\", \"url\": \"u\", \"more\": 1.50}"}]},
+    {"call": "forge.repository_identity", "gh": [{"out": "<html>not json</html>\n"}]},
+    {"call": "forge.repository_identity", "gh": [{"exit": 1, "out": "{\"nameWithOwner\": \"owner/name\", \"url\": \"u\"}"}]}
+  ]
+}

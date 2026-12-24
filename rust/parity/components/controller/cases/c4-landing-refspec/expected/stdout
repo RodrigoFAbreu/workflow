@@ -1,0 +1,99 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/job-1"]
+#json null
+== check_landing_refspec ["refs/heads/feature/x:refs/controller/landing/job.1"]
+#json null
+== check_landing_refspec ["+refs/heads/main:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec '+refs/heads/main:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"+refs/heads/main:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/*:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/*:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/*:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/*"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/controller/landing/*': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/controller/landing/*"}}
+== check_landing_refspec ["refs/tags/v1:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/tags/v1:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/tags/v1:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/main:refs/heads/main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/heads/main': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/heads/main"}}
+== check_landing_refspec ["refs/heads/main:refs/remotes/origin/main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/remotes/origin/main': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/remotes/origin/main"}}
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/controller/landing/': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/controller/landing/"}}
+== check_landing_refspec ["refs/heads/main:refs/controller/other/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/controller/other/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/controller/other/j"}}
+== check_landing_refspec ["refs/heads/main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main"}}
+== check_landing_refspec ["refs/heads/:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/a:b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/controller/landing/a:b': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/controller/landing/a:b"}}
+== check_landing_refspec ["refs/heads/a..b:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a..b:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a..b:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/a b:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a b:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a b:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/a b:refs/controller/landing/j"]
+#refusal b'{"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec \'refs/heads/a\\\\xa0b:refs/controller/landing/j\': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a\xc2\xa0b:refs/controller/landing/j"}}'
+== check_landing_refspec ["refs/heads/a\\b:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a\\\\b:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a\\b:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/a[b:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a[b:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a[b:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/a?:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a?:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a?:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/a~1:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a~1:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a~1:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/a^:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a^:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a^:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/é:refs/controller/landing/j"]
+#json null
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/é"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/controller/landing/é': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/controller/landing/é"}}
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/-j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/controller/landing/-j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/controller/landing/-j"}}
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/a/b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/controller/landing/a/b': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/controller/landing/a/b"}}
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/a..b"]
+#json null
+== check_landing_refspec [""]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec '': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":""}}
+== check_landing_refspec ["refs/heads/main\n:refs/controller/landing/j"]
+#json null
+== check_landing_refspec ["refs/heads/\n:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/\\n:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/\n:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/a\nb:refs/controller/landing/j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a\\nb:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a\nb:refs/controller/landing/j"}}
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/j\n"]
+#json null
+== check_landing_refspec ["refs/heads/main:refs/controller/landing/j\n\n"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/main:refs/controller/landing/j\\n\\n': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/main:refs/controller/landing/j\n\n"}}
+== landing_fetch ["repo", "origin.git", "a*", "j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a*:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a*:refs/controller/landing/j"}}
+== landing_fetch ["repo", "origin.git", "main", "../x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing ref for job id '../x'","evidence":{"job_id":"../x"}}
+== landing_fetch ["repo", "origin.git", "main", "a/b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing ref for job id 'a/b'","evidence":{"job_id":"a/b"}}
+== landing_fetch ["repo", "origin.git", "main", ""]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing ref for job id ''","evidence":{"job_id":""}}
+== landing_fetch ["repo", "origin.git", "a b", "j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a b:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a b:refs/controller/landing/j"}}
+== landing_fetch ["repo", "origin.git", "a:b", "j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing refspec 'refs/heads/a:b:refs/controller/landing/j': only refs/heads/<name>:refs/controller/landing/<job id> is allowed","evidence":{"refspec":"refs/heads/a:b:refs/controller/landing/j"}}
+== landing_fetch ["repo", "origin.git", "main", "a..b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing ref for job id 'a..b'","evidence":{"job_id":"a..b"}}
+== landing_fetch ["repo", "origin.git", "main", "a.lock"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing ref for job id 'a.lock'","evidence":{"job_id":"a.lock"}}
+== landing_fetch ["repo", "origin.git", "main", "a."]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing ref for job id 'a.'","evidence":{"job_id":"a."}}
+== landing_fetch ["repo", "origin.git", "main", ".a"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing ref for job id '.a'","evidence":{"job_id":".a"}}
+== landing_fetch ["repo", "origin.git", "main", "it's"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing ref for job id \"it's\"","evidence":{"job_id":"it's"}}
+== landing_delete_ref ["repo", "../heads/main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing landing ref for job id '../heads/main'","evidence":{"job_id":"../heads/main"}}
+== landing_merge ["repo", "HEAD"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to merge 'HEAD': not a full commit id","evidence":{"commit":"HEAD"}}
+== landing_merge ["repo", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to merge 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA': not a full commit id","evidence":{"commit":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}}
+== landing_merge ["repo", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to merge 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': not a full commit id","evidence":{"commit":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}
+== landing_merge ["repo", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to merge 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n': not a full commit id","evidence":{"commit":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"}}
+== landing_merge ["repo", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to merge 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': not a full commit id","evidence":{"commit":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}

@@ -1,0 +1,8 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  {"tag": "v1.0.0", "at": "$a"},
+  {"release": "v1.0.0", "at": "$a", "draft": true, "assets": {}},
+  {"write": "repo/dist/pkg-1.0.0.txt", "text": "pkg 1.0.0 built from $a\nnonce local\n"}],
+ "stops": {"call": {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"]}, "then": [{"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"]}, {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"]}]}
+}

@@ -1,0 +1,34 @@
+== ["release_notes.constants"]
+   {"ok": {"CONTROLLER_MARKER_TEXT": "<!-- workflow-controller:", "MARKER_LINE_PREFIX": "<!-- workflow-controller: release-notes", "END_MARKER": "<!-- workflow-controller: release-notes end -->", "MAX_LINE_BYTES": 72, "MAX_BODY_CHARS": 65536, "MISSING": "missing", "UNREADABLE": "unreadable", "UNVERIFIED": "unverified"}}
+== ["release_notes.digest", ""]
+   {"ok": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+== ["release_notes.digest", "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."]
+   {"ok": "d0a1929695b1682a8b17600854d5d83766c3661a184e37392939acafc75be082"}
+== ["release_notes.digest", "é\n"]
+   {"ok": "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"}
+== ["release_notes.digest", "x\r\n"]
+   {"ok": "b35e09fa2ced9ebcad9d16336fb961146fe34bfbebc562679da85f8a314c9dca"}
+== ["release_notes.start_marker", "demo-milestone", "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."]
+   {"ok": "<!-- workflow-controller: release-notes work_item=demo-milestone sha256=d0a1929695b1682a8b17600854d5d83766c3661a184e37392939acafc75be082 -->"}
+== ["release_notes.start_marker", "{digest}", ""]
+   {"ok": "<!-- workflow-controller: release-notes work_item={digest} sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -->"}
+== ["release_notes.start_marker", "a b", "x"]
+   {"ok": "<!-- workflow-controller: release-notes work_item=a b sha256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 -->"}
+== ["release_notes.render_block", "demo-milestone", "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."]
+   {"ok": "<!-- workflow-controller: release-notes work_item=demo-milestone sha256=d0a1929695b1682a8b17600854d5d83766c3661a184e37392939acafc75be082 -->\nThe settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job.\n<!-- workflow-controller: release-notes end -->"}
+== ["release_notes.render_block", "a", ""]
+   {"ok": "<!-- workflow-controller: release-notes work_item=a sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -->\n\n<!-- workflow-controller: release-notes end -->"}
+== ["release_notes.render_block", "a", "x\n"]
+   {"ok": "<!-- workflow-controller: release-notes work_item=a sha256=73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac -->\nx\n\n<!-- workflow-controller: release-notes end -->"}
+== ["release_notes.render_block", "é", "ü %s {0}"]
+   {"ok": "<!-- workflow-controller: release-notes work_item=é sha256=b65a5d4ecb0b0b4e2f76f41dfa14e37716da90194d1f7a8d893cbe9e8350eb59 -->\nü %s {0}\n<!-- workflow-controller: release-notes end -->"}
+== ["release_notes.render_text", []]
+   {"ok": ""}
+== ["release_notes.render_text", [["a", "A."]]]
+   {"ok": "A."}
+== ["release_notes.render_text", [["a", null]]]
+   {"ok": ""}
+== ["release_notes.render_text", [["b", "B."], ["a", "A.\n\nx"]]]
+   {"ok": "### b\n\nB.\n\n### a\n\nA.\n\nx"}
+== ["release_notes.render_text", [["a", null], ["b", ""]]]
+   {"ok": "### a\n\nNone\n\n### b\n\n"}

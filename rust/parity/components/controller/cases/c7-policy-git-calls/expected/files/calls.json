@@ -1,0 +1,18 @@
+{
+  "record": true,
+  "calls": [
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}]},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["trunk", "branch"], "a..b"]]}], "texts": true},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "replies": [{"exit": 128, "err": "fatal: 'x' is not a valid branch name\n"}]},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "replies": [{"exit": 128, "err": " fatal: no \n"}]},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "replies": [{"exit": 1, "err": "fatal: 'x' is not a valid branch name\n"}]},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "replies": [{"exit": 129, "err_hex": "ff200a"}]},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "replies": [{"signal": 9}]},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "replies": [{"exit": 0, "err": "fatal: 'x' is not a valid branch name\n"}, {"exit": 128, "err": "fatal: 'x' is not a valid branch name\n"}]},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "replies": [{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {"exit": 1, "err": "anything"}]},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "replies": [{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {"exit": 128, "err": "no"}]},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "git": "missing"},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}], "git": "denied"},
+    {"call": ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["trunk", "branch"], "a\u0000b"]]}]}
+  ]
+}

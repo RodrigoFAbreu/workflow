@@ -1,0 +1,25 @@
+{
+  "setup": [
+    {"write": "repo/raw.bin", "hex": "00ff0d0a"},
+    {"write": "repo/run.sh", "text": "#!/bin/sh\n", "mode": "755"},
+    {"link": "repo/link", "to": "run.sh"},
+    {"commit": "repo", "as": "one", "files": {"dir/a.txt": "a\n", "dir/b.txt": "b\n", "empty": ""}}
+  ],
+  "calls": [
+    {"call": "show", "args": ["repo", "HEAD", "README.md"]},
+    {"call": "show", "args": ["repo", "HEAD", "raw.bin"]},
+    {"call": "show", "args": ["repo", "HEAD", "run.sh"]},
+    {"call": "show", "args": ["repo", "HEAD", "empty"]},
+    {"call": "show", "args": ["repo", "HEAD", "missing.txt"]},
+    {"call": "show", "args": ["repo", "no-such-rev", "README.md"]},
+    {"call": "show", "args": ["repo", "HEAD", "dir"]},
+    {"call": "show", "args": ["repo", "HEAD", "dir/"]},
+    {"call": "show", "args": ["repo", "HEAD", "link"]},
+    {"call": "show", "args": ["repo", "HEAD", "x"], "replies": [{"out": "100644 blob 0000000000000000000000000000000000000000\tx\b0644 blob 0000000000000000000000000000000000000000\ty\u0000"}]},
+    {"call": "show", "args": ["repo", "HEAD", "x"], "replies": [{"out": "100644 blob\tx\u0000"}]},
+    {"call": "show", "args": ["repo", "HEAD", "x"], "replies": [{"out": "x"}]},
+    {"call": "show", "args": ["repo", "HEAD", "x"], "replies": [{"out": "\u0000"}]},
+    {"call": "show", "args": ["repo", "HEAD", "x"], "replies": [{"out": "100600 blob 0000000000000000000000000000000000000000\tx\u0000"}]},
+    {"call": "show", "args": ["repo", "HEAD", "x"], "replies": [{"out": "100644 blob 0000000000000000000000000000000000000000\tx\u0000"}]}
+  ]
+}

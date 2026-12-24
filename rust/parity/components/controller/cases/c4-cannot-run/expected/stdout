@@ -1,0 +1,48 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== ref_commit ["repo", "HEAD"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse could not run: [Errno 2] No such file or directory: 'git'","evidence":{"argv":["git","-C","repo","rev-parse","-q","--verify","--end-of-options","HEAD^{commit}"]}}
+== ref_commit ["repo", "HEAD"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse could not run: [Errno 13] Permission denied: 'git'","evidence":{"argv":["git","-C","repo","rev-parse","-q","--verify","--end-of-options","HEAD^{commit}"]}}
+== ref_commit ["repo", "HEAD"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse could not run: [Errno 8] Exec format error: 'git'","evidence":{"argv":["git","-C","repo","rev-parse","-q","--verify","--end-of-options","HEAD^{commit}"]}}
+== ref_commit ["repo", "HEAD"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse could not run: [Errno 2] No such file or directory: 'git'","evidence":{"argv":["git","-C","repo","rev-parse","-q","--verify","--end-of-options","HEAD^{commit}"]}}
+== status_counts ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git status could not run: [Errno 2] No such file or directory: 'git'","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","status","--porcelain=v1","-z","--untracked-files=all","--no-renames"]}}
+== status_counts ["repo"]
+   {"config": ["-c", "a=b"]}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c could not run: [Errno 2] No such file or directory: 'git'","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","-c","a=b","status","--porcelain=v1","-z","--untracked-files=all","--no-renames"]}}
+== landing_delete_ref ["repo", "j"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git update-ref could not run: [Errno 2] No such file or directory: 'git'","evidence":{"argv":["git","-C","repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","-c","gc.auto=0","-c","maintenance.auto=false","-c","hook.reference-transaction.enabled=false","-c","hook.post-index-change.enabled=false","-c","hook.post-merge.enabled=false","-c","hook.pre-merge-commit.enabled=false","-c","hook.post-checkout.enabled=false","-c","hook.post-commit.enabled=false","-c","hook.post-rewrite.enabled=false","-c","hook.pre-auto-gc.enabled=false","update-ref","-d","refs/controller/landing/j"]}}
+== clone_refs ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c could not run: [Errno 2] No such file or directory: 'git'","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","-c","core.commitGraph=false","for-each-ref","--format=%(refname)"]}}
+== head_state ["a//b/./it's/"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git symbolic-ref could not run: [Errno 2] No such file or directory: 'git'","evidence":{"argv":["git","-C","a/b/it's","symbolic-ref","-q","HEAD"]}}
+== ref_commit ["repo", "HEAD"]
+   {"timeout": {"__float__": "0.3"}}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse could not run: Command '['git', '-C', 'repo', 'rev-parse', '-q', '--verify', '--end-of-options', 'HEAD^{commit}']' timed out after 0.3 seconds","evidence":{"argv":["git","-C","repo","rev-parse","-q","--verify","--end-of-options","HEAD^{commit}"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== push_branch ["repo", "origin", "main"]
+   {"timeout": 8}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git push could not run: Command '['git', '-C', 'repo', 'push', '--porcelain', '--', 'origin', 'refs/heads/main:refs/heads/main']' timed out after 8 seconds","evidence":{"argv":["git","-C","repo","push","--porcelain","--","origin","refs/heads/main:refs/heads/main"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/main^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "repo", "merge-base", "--is-ancestor", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/heads/main:refs/heads/main"] stdin=null
+== landing_merge ["repo", "0000000000000000000000000000000000000000"]
+   {"timeout": {"__float__": "0.3"}}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge could not run: Command '['git', '-C', 'repo', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'hook.reference-transaction.enabled=false', '-c', 'hook.post-index-change.enabled=false', '-c', 'hook.post-merge.enabled=false', '-c', 'hook.pre-merge-commit.enabled=false', '-c', 'hook.post-checkout.enabled=false', '-c', 'hook.post-commit.enabled=false', '-c', 'hook.post-rewrite.enabled=false', '-c', 'hook.pre-auto-gc.enabled=false', 'merge', '--ff-only', '--no-overwrite-ignore', '--no-edit', '0000000000000000000000000000000000000000']' timed out after 0.3 seconds","evidence":{"argv":["git","-C","repo","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","-c","gc.auto=0","-c","maintenance.auto=false","-c","hook.reference-transaction.enabled=false","-c","hook.post-index-change.enabled=false","-c","hook.post-merge.enabled=false","-c","hook.pre-merge-commit.enabled=false","-c","hook.post-checkout.enabled=false","-c","hook.post-commit.enabled=false","-c","hook.post-rewrite.enabled=false","-c","hook.pre-auto-gc.enabled=false","merge","--ff-only","--no-overwrite-ignore","--no-edit","0000000000000000000000000000000000000000"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "-c", "hook.reference-transaction.enabled=false", "-c", "hook.post-index-change.enabled=false", "-c", "hook.post-merge.enabled=false", "-c", "hook.pre-merge-commit.enabled=false", "-c", "hook.post-checkout.enabled=false", "-c", "hook.post-commit.enabled=false", "-c", "hook.post-rewrite.enabled=false", "-c", "hook.pre-auto-gc.enabled=false", "merge", "--ff-only", "--no-overwrite-ignore", "--no-edit", "0000000000000000000000000000000000000000"] stdin=null
+== ref_commit ["repo", "a\u0000b"]
+#exception ValueError: embedded null byte
+== landing_merge ["re\u0000po", "0000000000000000000000000000000000000000"]
+#exception ValueError: embedded null byte
+== create_annotated_tag ["repo", "big", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "<200000 times x>"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git tag could not run: [Errno 7] Argument list too long: 'git'","evidence":{"argv":["git","-C","repo","tag","-a","--no-sign","--cleanup=verbatim","-m","<200000 times x>\n","--","big","4a4e43ab05a2d6712ee75f46a592e617fa85e497"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/big^{commit}"] stdin=null

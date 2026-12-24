@@ -67,5 +67,5 @@ evidence = ["rust/parity/components/controller/cases/c2-probe-held", "rust/parit
 
 ["test_lock.py::ProbeChildPidNamespaceTest"]
 verdict = "mirrored"
-reason = "A probe in a child pid namespace answers unknown for a held lock whose taker it cannot see, and an acquire there is refused. Skipped where namespaces are unavailable, as in Python."
+reason = "In a child pid namespace a probe answers held while the taker lives and unknown once it is dead and its child has the lock, or when it cannot see the taker; an acquire there is refused. Skipped where namespaces are unavailable, as in Python."
 evidence = ["rust/crates/workflow-controller/tests/lock.rs"]

@@ -1,0 +1,12 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  ["git", "repo", "checkout", "-q", "$a"]],
+ "calls": [
+  {"call": "build", "args": ["$root/repo", "$a", "$a", null], "quiet": true},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "options": {"tagger": ["Release Bot", "bot@example.invalid"]}},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "options": {"tagger": ["Release Bot", "bot@example.invalid"]}},
+  {"call": "publish", "args": ["$root/repo", "$b", "$b", "$a"], "before": [{"land": "same", "as": "b", "version": "1.0.0"}]},
+  {"call": "publish", "args": ["$root/repo", "$b", "$b", "$b"]},
+  {"call": "classify", "args": ["$root/repo", "$b", "$b"]}]
+}

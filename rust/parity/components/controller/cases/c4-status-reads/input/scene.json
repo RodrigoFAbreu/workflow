@@ -1,0 +1,33 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n", "dir/b c.txt": "b\n", "gone.txt": "gone, with enough text to be found as a rename\n", "é.txt": "e\n", ".gitignore": "ign/\n"}}
+  ],
+  "calls": [
+    {"call": "tracked_changes", "args": ["repo"]},
+    {"call": "tracked_change_paths", "args": ["repo"]},
+    {"call": "untracked_files", "args": ["repo"]},
+    {"call": "intent_to_add_paths", "args": ["repo"]},
+    {"before": [{"write": "repo/a.txt", "text": "changed\n"}, {"write": "repo/new file.txt", "text": "n\n"}, {"write": "repo/ign/x", "text": "x\n"}, ["git", "repo", "mv", "gone.txt", "moved here.txt"], {"remove": "repo/é.txt"}, {"write": "repo/:odd", "text": "o\n"}], "call": "tracked_changes", "args": ["repo"]},
+    {"call": "tracked_changes", "args": ["repo"], "options": {"no_optional_locks": true}},
+    {"call": "tracked_change_paths", "args": ["repo"]},
+    {"call": "tracked_change_paths", "args": ["repo"], "options": {"no_optional_locks": true}},
+    {"call": "untracked_files", "args": ["repo"]},
+    {"call": "untracked_files", "args": ["repo"], "options": {"no_optional_locks": true}},
+    {"call": "add_intent_to_add", "args": ["repo", []]},
+    {"call": "add_intent_to_add", "args": ["repo", ["new file.txt", ":odd"]]},
+    {"call": "add_intent_to_add", "args": ["repo", ["absent*"]]},
+    {"call": "intent_to_add_paths", "args": ["repo"]},
+    {"call": "intent_to_add_paths", "args": ["repo"], "options": {"no_optional_locks": true}},
+    {"call": "status_path", "args": [" M a b.txt"]},
+    {"call": "status_path", "args": ["é"]},
+    {"call": "status_path", "args": ["éé é.txt"]},
+    {"call": "tracked_changes", "args": ["repo"], "replies": [{"out": "R  new\u0000old\u0000\u0000 M x\u0000C  last\u0000"}]},
+    {"call": "tracked_change_paths", "args": ["repo"], "replies": [{"out": "R  new\u0000old\u0000\u0000 M x\u0000 R y\u0000\u0000CC last"}]},
+    {"call": "tracked_change_paths", "args": ["repo"], "replies": [{"out": "R\u0000a\u0000é\u0000"}]},
+    {"call": "tracked_changes", "args": ["repo"], "replies": [{"out_hex": "204d2072ff617700204d20e282"}]},
+    {"call": "tracked_changes", "args": ["nowhere"]},
+    {"call": "tracked_change_paths", "args": ["nowhere"]},
+    {"call": "untracked_files", "args": ["nowhere"]},
+    {"call": "intent_to_add_paths", "args": ["nowhere"]}
+  ]
+}

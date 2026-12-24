@@ -1,0 +1,60 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+== push_branch ["repo", "origin", "milestone/wi-1"]
+#str f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/wi-1^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/milestone/wi-1", "refs/heads/milestone/wi-1^{}"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/heads/milestone/wi-1:refs/heads/milestone/wi-1"] stdin=null
+   +origin.git: ref refs/heads/milestone/wi-1 f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   +repo: ref refs/remotes/origin/milestone/wi-1 f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+== push_branch ["repo", "origin", "milestone/wi-1"]
+#str f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/wi-1^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/milestone/wi-1", "refs/heads/milestone/wi-1^{}"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/wi-1:refs/remotes/origin/milestone/wi-1"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/wi-1^{commit}"] stdin=null
+   git ["-C", "repo", "merge-base", "--is-ancestor", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/heads/milestone/wi-1:refs/heads/milestone/wi-1"] stdin=null
+two = dd2b7e428185e58e2923e9bbb48721723fa86013
+== push_branch ["repo", "origin", "milestone/wi-1"]
+#str dd2b7e428185e58e2923e9bbb48721723fa86013
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/wi-1^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/milestone/wi-1", "refs/heads/milestone/wi-1^{}"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/wi-1:refs/remotes/origin/milestone/wi-1"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/wi-1^{commit}"] stdin=null
+   git ["-C", "repo", "merge-base", "--is-ancestor", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "dd2b7e428185e58e2923e9bbb48721723fa86013"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/heads/milestone/wi-1:refs/heads/milestone/wi-1"] stdin=null
+   -origin.git: ref refs/heads/milestone/wi-1 f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   +origin.git: ref refs/heads/milestone/wi-1 dd2b7e428185e58e2923e9bbb48721723fa86013
+   -repo: ref refs/remotes/origin/milestone/wi-1 f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   +repo: ref refs/remotes/origin/milestone/wi-1 dd2b7e428185e58e2923e9bbb48721723fa86013
+== push_branch ["repo", "origin", "absent"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to push absent: no such local branch","evidence":{"branch":"absent"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/absent^{commit}"] stdin=null
+== push_branch ["repo", "nowhere", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote failed (exit 128): <stderr of git ls-remote>","evidence":{"argv":["git","-C","repo","ls-remote","--","nowhere","refs/heads/main","refs/heads/main^{}"],"exit_code":128,"stderr":"<stderr of git ls-remote>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/main^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "nowhere", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+theirs = f9cc729ec90ecf31097343f9eb0fe1ec05ec2d97
+ours = fbc1120c17ee6db6b7f77abfd6ff7f8db3dba3ae
+== push_branch ["repo", "origin", "milestone/wi-1"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to push milestone/wi-1: origin's milestone/wi-1 (f9cc729ec90ecf31097343f9eb0fe1ec05ec2d97) is not an ancestor of the local tip (fbc1120c17ee6db6b7f77abfd6ff7f8db3dba3ae)","evidence":{"branch":"milestone/wi-1","remote":"origin","remote_commit":"f9cc729ec90ecf31097343f9eb0fe1ec05ec2d97","local_commit":"fbc1120c17ee6db6b7f77abfd6ff7f8db3dba3ae","reason":"not_fast_forward"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/wi-1^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/milestone/wi-1", "refs/heads/milestone/wi-1^{}"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/wi-1:refs/remotes/origin/milestone/wi-1"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/wi-1^{commit}"] stdin=null
+   git ["-C", "repo", "merge-base", "--is-ancestor", "f9cc729ec90ecf31097343f9eb0fe1ec05ec2d97", "fbc1120c17ee6db6b7f77abfd6ff7f8db3dba3ae"] stdin=null
+   -repo: ref refs/remotes/origin/milestone/wi-1 dd2b7e428185e58e2923e9bbb48721723fa86013
+   +repo: ref refs/remotes/origin/milestone/wi-1 f9cc729ec90ecf31097343f9eb0fe1ec05ec2d97
+== push_branch ["repo", "origin", "refused"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git push failed (exit 1): <stderr of git push>","evidence":{"argv":["git","-C","repo","push","--porcelain","--","origin","refs/heads/refused:refs/heads/refused"],"exit_code":1,"stderr":"<stderr of git push>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/refused^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/refused", "refs/heads/refused^{}"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/heads/refused:refs/heads/refused"] stdin=null

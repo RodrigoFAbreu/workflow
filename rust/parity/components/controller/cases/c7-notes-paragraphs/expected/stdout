@@ -1,0 +1,16 @@
+== ["release_notes.paragraphs", ""]
+   {"ok": []}
+== ["release_notes.paragraphs", "\n\n"]
+   {"ok": []}
+== ["release_notes.paragraphs", "a"]
+   {"ok": ["a"]}
+== ["release_notes.paragraphs", "a\nb\n\nc"]
+   {"ok": ["a\nb", "c"]}
+== ["release_notes.paragraphs", "\n a\n \t\nb\n"]
+   {"ok": [" a", "b"]}
+== ["release_notes.paragraphs", "a\r\n\r\nb"]
+   {"ok": ["a\r", "b"]}
+== ["release_notes.paragraphs", "a\n \nb\n\u001f\nc\n​\nd"]
+   {"ok": ["a", "b", "c\n​\nd"]}
+== ["release_notes.paragraphs", "a \n\nb"]
+   {"ok": ["a ", "b"]}

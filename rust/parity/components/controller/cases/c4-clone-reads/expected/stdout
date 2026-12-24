@@ -1,0 +1,90 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+side = 29c74becbccecb293342655c5fae2961e273187e
+two = 051b54d25c905b057df9287ba488144549366ff5
+merge = 914fd3f3db23c2f0740f4d0f857bcc721da925cd
+link = 946f99272572afc000881ed20afbb58315a8d25b
+modules = 34a536a3df2b1ddb67420d00238afbae3d7c9ce4
+nested = d4b811e66cce640ce8bd125ea56355c7d22e2d38
+== clone_refs ["repo"]
+#json ["refs/heads/main","refs/heads/side","refs/remotes/origin/main"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "for-each-ref", "--format=%(refname)"] stdin=null
+== clone_refs ["nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c failed (exit 128): <stderr of git for-each-ref>","evidence":{"argv":["git","-C","nowhere","-c","core.fsmonitor=false","-c","core.commitGraph=false","for-each-ref","--format=%(refname)"],"exit_code":128,"stderr":"<stderr of git for-each-ref>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "for-each-ref", "--format=%(refname)"] stdin=null
+== clone_refs ["repo"]
+#json ["refs/a","refs/b","refs/é"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "for-each-ref", "--format=%(refname)"] stdin=null
+== strict_descendant ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "051b54d25c905b057df9287ba488144549366ff5"]
+#json true
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "merge-base", "--is-ancestor", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "051b54d25c905b057df9287ba488144549366ff5"] stdin=null
+== strict_descendant ["repo", "051b54d25c905b057df9287ba488144549366ff5", "051b54d25c905b057df9287ba488144549366ff5"]
+#json false
+== strict_descendant ["repo", "051b54d25c905b057df9287ba488144549366ff5", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
+#json false
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "merge-base", "--is-ancestor", "051b54d25c905b057df9287ba488144549366ff5", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"] stdin=null
+== strict_descendant ["repo", "nope", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot decide whether nope is an ancestor of 4a4e43ab05a2d6712ee75f46a592e617fa85e497","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","-c","core.commitGraph=false","merge-base","--is-ancestor","nope","4a4e43ab05a2d6712ee75f46a592e617fa85e497"],"exit_code":128,"stderr":"<stderr of git merge-base>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "merge-base", "--is-ancestor", "nope", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"] stdin=null
+== strict_descendant ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot decide whether a is an ancestor of b","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","-c","core.commitGraph=false","merge-base","--is-ancestor","a","b"],"exit_code":1,"stderr":"x"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "merge-base", "--is-ancestor", "a", "b"] stdin=null
+== range_commits ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "914fd3f3db23c2f0740f4d0f857bcc721da925cd", 10]
+#json [["f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f",["4a4e43ab05a2d6712ee75f46a592e617fa85e497"]],["29c74becbccecb293342655c5fae2961e273187e",["f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"]],["051b54d25c905b057df9287ba488144549366ff5",["f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"]],["b6d78a3175b931665704f914af26379acac54347",["051b54d25c905b057df9287ba488144549366ff5","29c74becbccecb293342655c5fae2961e273187e"]],["914fd3f3db23c2f0740f4d0f857bcc721da925cd",["b6d78a3175b931665704f914af26379acac54347"]]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "rev-list", "--parents", "--reverse", "--max-count=10", "--end-of-options", "4a4e43ab05a2d6712ee75f46a592e617fa85e497..914fd3f3db23c2f0740f4d0f857bcc721da925cd"] stdin=null
+== range_commits ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "914fd3f3db23c2f0740f4d0f857bcc721da925cd", 1]
+#json [["914fd3f3db23c2f0740f4d0f857bcc721da925cd",["b6d78a3175b931665704f914af26379acac54347"]]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "rev-list", "--parents", "--reverse", "--max-count=1", "--end-of-options", "4a4e43ab05a2d6712ee75f46a592e617fa85e497..914fd3f3db23c2f0740f4d0f857bcc721da925cd"] stdin=null
+== range_commits ["repo", "914fd3f3db23c2f0740f4d0f857bcc721da925cd", "914fd3f3db23c2f0740f4d0f857bcc721da925cd", 5]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "rev-list", "--parents", "--reverse", "--max-count=5", "--end-of-options", "914fd3f3db23c2f0740f4d0f857bcc721da925cd..914fd3f3db23c2f0740f4d0f857bcc721da925cd"] stdin=null
+== range_commits ["repo", "nope", "914fd3f3db23c2f0740f4d0f857bcc721da925cd", 5]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c failed (exit 128): <stderr of git rev-list>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","-c","core.commitGraph=false","rev-list","--parents","--reverse","--max-count=5","--end-of-options","nope..914fd3f3db23c2f0740f4d0f857bcc721da925cd"],"exit_code":128,"stderr":"<stderr of git rev-list>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "rev-list", "--parents", "--reverse", "--max-count=5", "--end-of-options", "nope..914fd3f3db23c2f0740f4d0f857bcc721da925cd"] stdin=null
+== range_commits ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "914fd3f3db23c2f0740f4d0f857bcc721da925cd", -1]
+#json [["f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f",["4a4e43ab05a2d6712ee75f46a592e617fa85e497"]],["29c74becbccecb293342655c5fae2961e273187e",["f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"]],["051b54d25c905b057df9287ba488144549366ff5",["f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"]],["b6d78a3175b931665704f914af26379acac54347",["051b54d25c905b057df9287ba488144549366ff5","29c74becbccecb293342655c5fae2961e273187e"]],["914fd3f3db23c2f0740f4d0f857bcc721da925cd",["b6d78a3175b931665704f914af26379acac54347"]]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "rev-list", "--parents", "--reverse", "--max-count=-1", "--end-of-options", "4a4e43ab05a2d6712ee75f46a592e617fa85e497..914fd3f3db23c2f0740f4d0f857bcc721da925cd"] stdin=null
+== range_commits ["repo", "a", "b", 5]
+#json [["a",["b","c"]],["d",[]]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "rev-list", "--parents", "--reverse", "--max-count=5", "--end-of-options", "a..b"] stdin=null
+== commit_touches_submodule ["repo", "051b54d25c905b057df9287ba488144549366ff5", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"]
+#json false
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "051b54d25c905b057df9287ba488144549366ff5", "--"] stdin=null
+== commit_touches_submodule ["repo", "946f99272572afc000881ed20afbb58315a8d25b", "914fd3f3db23c2f0740f4d0f857bcc721da925cd"]
+#json true
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "914fd3f3db23c2f0740f4d0f857bcc721da925cd", "946f99272572afc000881ed20afbb58315a8d25b", "--"] stdin=null
+== commit_touches_submodule ["repo", "34a536a3df2b1ddb67420d00238afbae3d7c9ce4", "946f99272572afc000881ed20afbb58315a8d25b"]
+#json true
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "946f99272572afc000881ed20afbb58315a8d25b", "34a536a3df2b1ddb67420d00238afbae3d7c9ce4", "--"] stdin=null
+== commit_touches_submodule ["repo", "d4b811e66cce640ce8bd125ea56355c7d22e2d38", "34a536a3df2b1ddb67420d00238afbae3d7c9ce4"]
+#json true
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "34a536a3df2b1ddb67420d00238afbae3d7c9ce4", "d4b811e66cce640ce8bd125ea56355c7d22e2d38", "--"] stdin=null
+== commit_touches_submodule ["repo", "nope", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c failed (exit 128): <stderr of git diff-tree>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","-c","core.commitGraph=false","diff-tree","-r","-z","--raw","--no-renames","--no-textconv","--no-ext-diff","--ignore-submodules=none","4a4e43ab05a2d6712ee75f46a592e617fa85e497","nope","--"],"exit_code":128,"stderr":"<stderr of git diff-tree>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "nope", "--"] stdin=null
+== commit_touches_submodule ["repo", "a", "b"]
+#json false
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "b", "a", "--"] stdin=null
+== commit_touches_submodule ["repo", "a", "b"]
+#json true
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "b", "a", "--"] stdin=null

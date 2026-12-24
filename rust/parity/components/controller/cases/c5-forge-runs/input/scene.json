@@ -1,0 +1,33 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"out": "[]"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"databaseId": 12, "status": "in_progress", "conclusion": "", "attempt": 2}, {}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"conclusion": null}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"conclusion": "failure", "status": ""}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"databaseId": 10000000000000000000000000}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "times": 200}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "options": {"pr_list_limit": 50}, "gh": [{"like": "run", "times": 50}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "options": {"pr_list_limit": 50}, "gh": [{"like": "run", "times": 49}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"attempt": "1"}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"databaseId": true}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"status": null}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"conclusion": 0}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"conclusion": false}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"workflowName": null}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"url": 1}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"attempt": null}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{"databaseId": null, "url": null}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run", "each": [{}, {"attempt": []}]}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"out": "[{\"workflowName\": \"M\", \"status\": \"s\", \"conclusion\": \"c\", \"attempt\": 1, \"url\": \"u\"}]"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"out": "[{\"databaseId\": 1, \"status\": \"s\", \"conclusion\": \"c\", \"attempt\": 1, \"url\": \"u\"}]"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"out": "[{\"databaseId\": 1, \"workflowName\": \"M\", \"conclusion\": \"c\", \"attempt\": 1, \"url\": \"u\"}]"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"out": "[{\"databaseId\": 1, \"workflowName\": \"M\", \"status\": \"s\", \"attempt\": 1, \"url\": \"u\"}]"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"out": "[{\"databaseId\": 1, \"workflowName\": \"M\", \"status\": \"s\", \"conclusion\": \"c\", \"url\": \"u\"}]"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"out": "[{\"databaseId\": 1, \"workflowName\": \"M\", \"status\": \"s\", \"conclusion\": \"c\", \"attempt\": 1}]"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"like": "run"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"out": "<html>not json</html>\n"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"exit": 1, "err": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com\n"}]},
+    {"call": "forge.commit_runs", "args": ["cccccccccccccccccccccccccccccccccccccccc", "main", "main.yml"], "gh": [{"exit": 1, "like": "run", "each": [{}]}]}
+  ]
+}

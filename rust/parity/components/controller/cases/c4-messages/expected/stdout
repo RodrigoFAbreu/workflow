@@ -1,0 +1,84 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = bee368c894f013d850caf643552e531b57599363
+latin = cf43b8c1217279b6e5149f2e5a193e83ee46cad4
+far = 62fd222b2e57cdd1743034f9effe0e2eba38b7f9
+== commit_message ["repo", "bee368c894f013d850caf643552e531b57599363"]
+#bytes b'Subject \xc3\xa9\n\n\nBody  \n\n# kept\n\n'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "commit", "bee368c894f013d850caf643552e531b57599363"] stdin=null
+== commit_message ["repo", "cf43b8c1217279b6e5149f2e5a193e83ee46cad4~1"]
+#bytes b'caf\xe9\n\nbody\xff\n'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "commit", "cf43b8c1217279b6e5149f2e5a193e83ee46cad4~1"] stdin=null
+== commit_message ["repo", "nope"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git cat-file commit nope failed (exit 128): <stderr of git cat-file>","evidence":{"argv":["git","-C","repo","cat-file","commit","nope"],"exit_code":128,"stderr":"<stderr of git cat-file>","commit":"nope"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "commit", "nope"] stdin=null
+== commit_message ["repo", "x"]
+#bytes b''
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "commit", "x"] stdin=null
+== commit_message ["repo", "x"]
+#bytes b'\nb\n\nc'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "commit", "x"] stdin=null
+== tag_message ["repo", "v1"]
+#bytes b'# one\n\n  two  \n\n'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "-t", "refs/tags/v1"] stdin=null
+   git ["-C", "repo", "cat-file", "tag", "refs/tags/v1"] stdin=null
+== tag_message ["repo", "light"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "-t", "refs/tags/light"] stdin=null
+== tag_message ["repo", "none"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git cat-file failed (exit 128): <stderr of git cat-file>","evidence":{"argv":["git","-C","repo","cat-file","-t","refs/tags/none"],"exit_code":128,"stderr":"<stderr of git cat-file>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "-t", "refs/tags/none"] stdin=null
+== tag_message ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git cat-file tag refs/tags/x failed (exit 128): fatal: gone","evidence":{"argv":["git","-C","repo","cat-file","tag","refs/tags/x"],"exit_code":128,"stderr":"fatal: gone","tag":"x"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "-t", "refs/tags/x"] stdin=null
+   git ["-C", "repo", "cat-file", "tag", "refs/tags/x"] stdin=null
+== tag_message ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git cat-file -t refs/tags/x returned unexpected output: 'tag\\ntag\\n'","evidence":{"argv":"git cat-file -t refs/tags/x","stdout":"tag\ntag\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "-t", "refs/tags/x"] stdin=null
+== remote_tag_message ["repo", "origin", "theirs"]
+#bytes # theirs
+
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/theirs"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/theirs"] stdin=null
+   git ["-C", "repo", "cat-file", "-t", "c1f4580f0139cb406a7f3a3786d182111f94ad22"] stdin=null
+   git ["-C", "repo", "cat-file", "tag", "c1f4580f0139cb406a7f3a3786d182111f94ad22"] stdin=null
+== remote_tag_message ["repo", "origin", "their-light"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/their-light"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/their-light"] stdin=null
+   git ["-C", "repo", "cat-file", "-t", "62fd222b2e57cdd1743034f9effe0e2eba38b7f9"] stdin=null
+== remote_tag_message ["repo", "origin", "none"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"origin has no single tag none to read","evidence":{"tag":"none","remote":"origin","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/none"] stdin=null
+== remote_tag_message ["repo", "nowhere", "v1"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote failed (exit 128): <stderr of git ls-remote>","evidence":{"argv":["git","-C","repo","ls-remote","--","nowhere","refs/tags/v1"],"exit_code":128,"stderr":"<stderr of git ls-remote>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "nowhere", "refs/tags/v1"] stdin=null
+== remote_tag_message ["repo", "origin", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"origin has no single tag x to read","evidence":{"tag":"x","remote":"origin","stdout":"0000000000000000000000000000000000000000\trefs/tags/x\n0000000000000000000000000000000000000000\trefs/tags/x\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/x"] stdin=null
+== remote_tag_message ["repo", "origin", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git fetch failed (exit 1): no","evidence":{"argv":["git","-C","repo","fetch","--no-tags","--no-write-fetch-head","--","origin","refs/tags/x"],"exit_code":1,"stderr":"no"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/x"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/x"] stdin=null
+== remote_tag_message ["repo", "origin", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git cat-file tag 0000000000000000000000000000000000000000 failed (exit 1): no","evidence":{"argv":["git","-C","repo","cat-file","tag","0000000000000000000000000000000000000000"],"exit_code":1,"stderr":"no","tag":"x","remote":"origin"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/tags/x"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/x"] stdin=null
+   git ["-C", "repo", "cat-file", "-t", "0000000000000000000000000000000000000000"] stdin=null
+   git ["-C", "repo", "cat-file", "tag", "0000000000000000000000000000000000000000"] stdin=null

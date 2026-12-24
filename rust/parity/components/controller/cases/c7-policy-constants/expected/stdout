@@ -1,0 +1,34 @@
+== ["repo_policy.constants"]
+   {"ok": {"POLICY_PATH": ".workflow-controller/policy.json", "SCHEMA_VERSION": 1, "PLACEHOLDERS": ["artifact", "commit", "release_notes", "tag", "version", "work_item_id"], "VERSION_SOURCES": ["pyproject"], "VERSION_SCHEMES": ["semver"], "COMMAND_KINDS": ["command"], "PUBLICATION_KINDS": ["github_release"], "FORGE_KINDS": ["github"], "TRIGGER_VERSION_CHANGE": "version_change", "TRIGGER_CONVENTIONAL_COMMIT": "conventional_commit", "RELEASE_TRIGGERS": ["conventional_commit", "version_change"], "MERGE_METHOD_MERGE": "merge", "MERGE_METHOD_SQUASH": "squash", "MERGE_METHODS": ["merge", "squash"], "DEFAULT_RELEASE_WORKFLOW": "main.yml", "WORK_ITEM_ID_PATTERN": "^[a-z0-9][a-z0-9_-]{0,63}$"}}
+== ["repo_policy.switches_without_policy"]
+   {"ok": [false, false]}
+== ["repo_policy.is_work_item_id", "a"]
+   {"ok": true}
+== ["repo_policy.is_work_item_id", "0"]
+   {"ok": true}
+== ["repo_policy.is_work_item_id", "a-_9"]
+   {"ok": true}
+== ["repo_policy.is_work_item_id", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+   {"ok": true}
+== ["repo_policy.is_work_item_id", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", ""]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", "-a"]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", "_a"]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", "A"]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", "a\n"]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", "a.b"]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", "a/b"]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", "é"]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", "٣"]
+   {"ok": false}
+== ["repo_policy.is_work_item_id", " a"]
+   {"ok": false}

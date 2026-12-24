@@ -2,7 +2,7 @@
 
 use crate::errors::{ControllerError, ErrorKind};
 use crate::value::{dict_from_pairs, duplicate_keys, loads_with_pairs_hook, HookError, Value};
-use workflow_core::pyfmt::os::{read_text, ReadTextFail};
+use workflow_core::pyfmt::os::{py_normalize, read_text, ReadTextFail};
 use workflow_core::pyfmt::{py_repr_list, py_repr_str};
 
 /// The checkpoint implementation role.
@@ -845,7 +845,7 @@ pub fn parse_routing_config(text: &str, path: &str) -> Result<RoutingConfig, Con
 
 /// Read and validate a routing configuration file.
 pub fn load_routing_config(path: &str) -> Result<RoutingConfig, ControllerError> {
-    let p = std::path::Path::new(path);
+    let p = &py_normalize(std::path::Path::new(path));
     let text = read_text(p).map_err(|e| {
         let message = match e {
             ReadTextFail::Os(e) => e.text(p),

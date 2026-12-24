@@ -1,0 +1,100 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"ok": null}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"raised": "IndexError: list index out of range"}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'\\n'", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'\\n'", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\tother\\x00'", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\tother\\x00'", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b\"100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\t\\xc3\\xa9'\\x00\"", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b\"100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\t\\xc3\\xa9'\\x00\"", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'\\xff\\t\\xfe\\x00'", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'\\xff\\t\\xfe\\x00'", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob\\t.workflow-controller/policy.json\\x00'", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob\\t.workflow-controller/policy.json\\x00'", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb x\\t.workflow-controller/policy.json\\x00'", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb x\\t.workflow-controller/policy.json\\x00'", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\t.workflow-controller/policy.json\\x00100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\tx\\x00'", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\t.workflow-controller/policy.json\\x00100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\tx\\x00'", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb .workflow-controller/policy.json\\x00'", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "git ls-tree returned an unexpected listing for .workflow-controller/policy.json at HEAD: b'100644 blob bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb .workflow-controller/policy.json\\x00'", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: .workflow-controller/policy.json at HEAD is a blob with mode 120000, not a regular file", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": ".workflow-controller/policy.json at HEAD is a blob with mode 120000, not a regular file", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: .workflow-controller/policy.json at HEAD is a commit with mode 160000, not a regular file", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": ".workflow-controller/policy.json at HEAD is a commit with mode 160000, not a regular file", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: .workflow-controller/policy.json at HEAD is a blob with mode 100664, not a regular file", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": ".workflow-controller/policy.json at HEAD is a blob with mode 100664, not a regular file", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: .workflow-controller/policy.json at HEAD is a blob with mode ���, not a regular file", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": ".workflow-controller/policy.json at HEAD is a blob with mode ���, not a regular file", "rev": "HEAD"}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"ok": "text"}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"ok": {"hex": "00ff"}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"ok": ""}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot read .workflow-controller/policy.json (bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) at HEAD: no blob", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot read .workflow-controller/policy.json (bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) at HEAD: no blob", "rev": "HEAD", "git_exit": 128}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at HEAD: �", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at HEAD: �", "rev": "HEAD", "git_exit": 128}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at HEAD: ", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at HEAD: ", "rev": "HEAD", "git_exit": 1}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at HEAD: ", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at HEAD: ", "rev": "HEAD", "git_exit": -15}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"raised": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"}
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"raised": "PermissionError: [Errno 13] Permission denied: 'git'"}
+== ["repo_policy.read_committed_policy_bytes", "$root/repo"]
+   {"raised": "OSError: [Errno 8] Exec format error: 'git'"}
+== ["repo_policy.read_committed_policy", "$root/repo"]
+   {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot read .workflow-controller/policy.json (bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) at HEAD: ", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot read .workflow-controller/policy.json (bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) at HEAD: ", "rev": "HEAD", "git_exit": 1}}}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"] stdin=b''

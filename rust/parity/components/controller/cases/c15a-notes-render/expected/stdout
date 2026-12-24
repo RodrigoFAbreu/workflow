@@ -1,0 +1,33 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = c329142c9696757a9811a202e6df0bcce189cc6a
+b = b57e58f327e83d2fb5c63df2c441ca2de342b68c
+== render_notes ["$root/repo", "$a", "1.0.0", "$a", ""]
+#str pkg v1.0.0
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c329142c9696757a9811a202e6df0bcce189cc6a", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+== render_notes ["$root/repo", "$a", "1.0.0", "$a", "Text {tag}.\n\n"]
+#str b'pkg v1.0.0\n\nText {tag}.'
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c329142c9696757a9811a202e6df0bcce189cc6a", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+== render_notes ["$root/repo", "$a", "1.0.0", "$a", "x"]
+#str b'pkg v1.0.0\n\nx'
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "c329142c9696757a9811a202e6df0bcce189cc6a", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+== render_notes ["$root/repo", "$b", "1.0.0", "$a", ""]
+#str  1.0.0 c329142c9696757a9811a202e6df0bcce189cc6a
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "b57e58f327e83d2fb5c63df2c441ca2de342b68c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "c76ebfeb4620e34c5cb92febbc6e683899655e16"] stdin=other
+== render_notes ["$root/repo", "$b", "1.0.0", "$a", "Text {tag}.\n\n"]
+#str b'Text {tag}.\n\n 1.0.0 c329142c9696757a9811a202e6df0bcce189cc6a'
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "b57e58f327e83d2fb5c63df2c441ca2de342b68c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "c76ebfeb4620e34c5cb92febbc6e683899655e16"] stdin=other
+== render_notes ["$root/repo", "$b", "1.0.0", "$a", "x"]
+#str x 1.0.0 c329142c9696757a9811a202e6df0bcce189cc6a
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "b57e58f327e83d2fb5c63df2c441ca2de342b68c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "c76ebfeb4620e34c5cb92febbc6e683899655e16"] stdin=other

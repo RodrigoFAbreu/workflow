@@ -1,0 +1,23 @@
+{
+  "calls": [
+    ["release_notes.resolve", []],
+    ["release_notes.resolve", [["c1", "feat: x\n"], ["c2", "docs: y\n\nbody\n"]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"hex": "ff"}], ["c2", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "b-item", "notes": "Old B."}, "\n"]}], ["c2", {"join": ["docs: notes\n\n", {"block": "a-item", "notes": "A."}, "\n"]}], ["c3", {"join": ["docs: notes\n\n", {"block": "c-item", "notes": "C."}, "\n\n", {"block": "b-item", "notes": "New B."}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "a", "notes": "1"}, "\n"]}], ["c2", {"join": ["docs: notes\n\n", {"block": "a", "notes": "2"}, "\n"]}], ["c3", {"join": ["docs: notes\n\n", {"block": "a", "notes": "3"}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "Edited.", "digest": "d0a1929695b1682a8b17600854d5d83766c3661a184e37392939acafc75be082"}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "Edited.", "digest": "d0a1929695b1682a8b17600854d5d83766c3661a184e37392939acafc75be082"}, "\n"]}], ["c2", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}], ["c2", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "Edited.", "digest": "d0a1929695b1682a8b17600854d5d83766c3661a184e37392939acafc75be082"}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "demo", "notes": ""}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "demo", "notes": ""}, "\n"]}], ["c2", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "a", "notes": "x", "digest": "0000000000000000000000000000000000000000000000000000000000000000"}, "\n", {"block": "b", "notes": ""}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", "<!-- workflow-controller: release-notes end -->"], ["c2", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "A", "notes": "x"}, "\n", "<!-- workflow-controller: release-notes end -->", "\n"]}], ["c2", "<!-- workflow-controller: release-notes end -->"], ["c3", {"join": ["docs: notes\n\n", {"block": "demo", "notes": ""}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"hex": "3c212d2d20776f726b666c6f772d636f6e74726f6c6c65723a2072656c656173652d6e6f74657320656e64202d2d3e0aff"}], ["c2", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", "<!-- workflow-controller: release-notes end -->"], ["c2", {"hex": "3c212d2d20776f726b666c6f772d636f6e74726f6c6c65723a2072656c656173652d6e6f74657320656e64202d2d3e0aff"}], ["c3", {"hex": "3c212d2d20776f726b666c6f772d636f6e74726f6c6c65723a2072656c656173652d6e6f74657320656e64202d2d3e0aff"}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "1"}, "\n", {"block": "demo", "notes": "2"}, "\n"]}], ["c2", {"join": ["docs: notes\n\n", {"block": "x", "notes": "X"}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "a", "notes": " é \n\n### x\n"}, "\n", {"block": "b", "notes": "B"}, "\n"]}]]],
+    ["release_notes.resolve", [["c1", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}], ["c1", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]]]
+  ]
+}

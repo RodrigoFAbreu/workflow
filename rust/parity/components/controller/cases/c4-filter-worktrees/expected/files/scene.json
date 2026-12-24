@@ -1,0 +1,18 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n", ".gitattributes": "a.txt filter=plant\n"}},
+    ["git", "repo", "config", "filter.loc.clean", "prog"],
+    ["git", "repo", "worktree", "add", "-q", "../linked"]
+  ],
+  "calls": [
+    {"call": "filter_disabling_config", "args": ["repo"]},
+    {"call": "filter_disabling_config", "args": ["linked"]},
+    {"before": [["git", "repo", "config", "extensions.worktreeConfig", "true"]], "call": "filter_disabling_config", "args": ["repo"]},
+    {"call": "filter_disabling_config", "args": ["linked"]},
+    {"before": [["git", "repo", "config", "--worktree", "filter.plant.clean", "test -n \"$SCENE_ITSELF\" || touch filter-ran; cat"]], "call": "filter_disabling_config", "args": ["repo"]},
+    {"call": "filter_disabling_config", "args": ["linked"]},
+    {"before": [{"remove": "repo/a.txt"}, {"write": "repo/a.txt", "text": "a\n"}], "call": "status_counts", "args": ["repo"], "options": {"config": ["-c", "filter.plant.process=", "-c", "filter.plant.clean=", "-c", "filter.plant.smudge=", "-c", "filter.plant.required=false"]}},
+    {"call": "status_counts", "args": ["repo"]},
+    {"before": [{"remove": "repo/.git/config.worktree"}, {"mkdir": "repo/.git/config.worktree"}], "call": "filter_disabling_config", "args": ["repo"]}
+  ]
+}

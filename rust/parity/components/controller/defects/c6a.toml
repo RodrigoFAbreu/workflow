@@ -1,0 +1,8 @@
+# The Controller's defect register, slice C6a: routing.py.
+
+[[defect]]
+id = "DIV-CONTROLLER-ROUTING-JSON"
+kind = "divergence"
+description = "D-006, D-011: a routing config with a lone surrogate or more than 1000 levels is refused as not JSON, where Python reads it and refuses or accepts its content. An integer of more than 4300 digits is refused in the same way, where Python ends with a ValueError."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c6a-parse-long-integer", "c6a-parse-surrogate", "c6a-parse-nesting"]

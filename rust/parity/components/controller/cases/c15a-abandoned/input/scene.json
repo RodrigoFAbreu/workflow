@@ -1,0 +1,11 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0", "edit": [[["release", "abandoned_tags"], ["v1.0.0"]]]}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"tag": "v1.0.0", "at": "$a"}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"release": "v1.0.0", "at": "$a", "draft": true}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a"}]},
+  {"call": "classify", "args": ["$root/repo", "$b", "$b"], "before": [{"land": "two", "as": "b", "version": "1.1.0"}]},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "before": [{"forget": "v1.0.0"}]}]
+}

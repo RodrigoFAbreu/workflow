@@ -1,0 +1,125 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+ahead = 33aa2cda8bc1bda5f704061d80adfb62394d3c0d
+side = 4addfbc109098fe5c3e8e84c62da7d8d0381ef07
+== create_and_switch ["repo", "milestone/wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/wi-1^{commit}"] stdin=null
+   git ["-C", "repo", "switch", "-c", "milestone/wi-1"] stdin=null
+   -repo: HEAD refs/heads/main
+   +repo: HEAD refs/heads/milestone/wi-1
+   +repo: ref refs/heads/milestone/wi-1 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== create_and_switch ["repo", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to create main: it already exists","evidence":{"branch":"main"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/main^{commit}"] stdin=null
+== create_and_switch ["repo", "bad..name"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git switch failed (exit 128): <stderr of git switch>","evidence":{"argv":["git","-C","repo","switch","-c","bad..name"],"exit_code":128,"stderr":"<stderr of git switch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/bad..name^{commit}"] stdin=null
+   git ["-C", "repo", "switch", "-c", "bad..name"] stdin=null
+== create_and_switch ["nowhere", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit 128): <stderr of git rev-parse>","evidence":{"argv":["git","-C","nowhere","rev-parse","-q","--verify","--end-of-options","refs/heads/x^{commit}"],"exit_code":128,"stderr":"<stderr of git rev-parse>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/x^{commit}"] stdin=null
+== switch ["repo", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to switch to main: the tracked tree has changes","evidence":{"tracked_changes":[" M README.md"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+== switch_at_head ["repo", "main"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/main^{commit}"] stdin=null
+   git ["-C", "repo", "switch", "--no-guess", "main"] stdin=null
+   -repo: HEAD refs/heads/milestone/wi-1
+   +repo: HEAD refs/heads/main
+== switch_at_head ["repo", "ahead"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to switch to ahead: it is at 33aa2cda8bc1bda5f704061d80adfb62394d3c0d, not at HEAD (4a4e43ab05a2d6712ee75f46a592e617fa85e497)","evidence":{"branch":"ahead","branch_commit":"33aa2cda8bc1bda5f704061d80adfb62394d3c0d","head":"4a4e43ab05a2d6712ee75f46a592e617fa85e497"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/ahead^{commit}"] stdin=null
+== switch_at_head ["repo", "absent"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to switch to absent: it is at None, not at HEAD (4a4e43ab05a2d6712ee75f46a592e617fa85e497)","evidence":{"branch":"absent","branch_commit":null,"head":"4a4e43ab05a2d6712ee75f46a592e617fa85e497"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/absent^{commit}"] stdin=null
+== switch_at_head ["unborn", "absent"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to switch to absent: it is at None, not at HEAD (None)","evidence":{"branch":"absent","branch_commit":null,"head":null}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "unborn", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "unborn", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "unborn", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/absent^{commit}"] stdin=null
+== switch ["repo", "ahead"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "switch", "--no-guess", "ahead"] stdin=null
+   -repo: HEAD refs/heads/main
+   +repo: HEAD refs/heads/ahead
+   +repo: index '100644 78981922613b2afb6025042ff6bd878ac1994e85 0\ta.txt'
+   +repo: file b'a.txt' - 87428fc522803d31
+== switch ["repo", "absent"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git switch failed (exit 128): <stderr of git switch>","evidence":{"argv":["git","-C","repo","switch","--no-guess","absent"],"exit_code":128,"stderr":"<stderr of git switch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "switch", "--no-guess", "absent"] stdin=null
+== switch ["repo", "main"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "switch", "--no-guess", "main"] stdin=null
+   -repo: HEAD refs/heads/ahead
+   +repo: HEAD refs/heads/main
+   -repo: index '100644 78981922613b2afb6025042ff6bd878ac1994e85 0\ta.txt'
+   -repo: file b'a.txt' - 87428fc522803d31
+== switch ["repo", "ahead"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git switch failed (exit 1): <stderr of git switch>","evidence":{"argv":["git","-C","repo","switch","--no-guess","ahead"],"exit_code":1,"stderr":"<stderr of git switch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "switch", "--no-guess", "ahead"] stdin=null
+== fast_forward ["repo", "main", "ahead"]
+#str 33aa2cda8bc1bda5f704061d80adfb62394d3c0d
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "repo", "merge", "--ff-only", "--no-edit", "ahead"] stdin=null
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   -repo: ref refs/heads/main 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   +repo: ref refs/heads/main 33aa2cda8bc1bda5f704061d80adfb62394d3c0d
+   +repo: index '100644 78981922613b2afb6025042ff6bd878ac1994e85 0\ta.txt'
+   +repo: file b'a.txt' - 87428fc522803d31
+== fast_forward ["repo", "main", "ahead"]
+#str 33aa2cda8bc1bda5f704061d80adfb62394d3c0d
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "repo", "merge", "--ff-only", "--no-edit", "ahead"] stdin=null
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== fast_forward ["repo", "ahead", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to fast-forward ahead: HEAD is on main","evidence":{"branch":"ahead","head_branch":"main"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== fast_forward ["repo", "main", "nope"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge failed (exit 1): <stderr of git merge>","evidence":{"argv":["git","-C","repo","merge","--ff-only","--no-edit","nope"],"exit_code":1,"stderr":"<stderr of git merge>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "repo", "merge", "--ff-only", "--no-edit", "nope"] stdin=null
+== fast_forward ["repo", "side", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge failed (exit 128): <stderr of git merge>","evidence":{"argv":["git","-C","repo","merge","--ff-only","--no-edit","main"],"exit_code":128,"stderr":"<stderr of git merge>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "repo", "merge", "--ff-only", "--no-edit", "main"] stdin=null
+== fast_forward ["repo", "side", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to fast-forward side: HEAD is on a detached commit","evidence":{"branch":"side","head_branch":null}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null

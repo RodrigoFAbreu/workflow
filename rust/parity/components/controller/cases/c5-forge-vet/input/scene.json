@@ -1,0 +1,35 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "options": {"vet_root": "repo"}},
+    {"call": "forge.vet_gh", "args": ["gh", "repo"]},
+    {"call": "forge.vet_gh", "args": ["gh", "$root"]},
+    {"call": "forge.vet_gh", "args": ["gh", "."]},
+    {"call": "forge.vet_gh", "args": ["gh", "repo//./"]},
+    {"call": "forge.vet_gh", "args": ["gh", "repo"], "program": "missing"},
+    {"call": "forge.vet_gh", "args": ["gh", "repo"], "program": "denied"},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "options": {"vet_root": "repo"}, "program": "missing"},
+    {"call": "forge.vet_gh", "args": ["repo/tool", "repo"], "before": [{"write": "repo/tool", "text": "#!/bin/sh\n", "mode": "755"}]},
+    {"call": "forge.vet_gh", "args": ["link", "repo"], "before": [{"link": "link", "to": "repo/tool"}]},
+    {"call": "forge.vet_gh", "args": ["./link", "repo"]},
+    {"call": "forge.vet_gh", "args": ["$root/link", "repo"]},
+    {"call": "forge.vet_gh", "args": ["repo", "repo"]},
+    {"call": "forge.vet_gh", "args": ["./repo", "repo"]},
+    {"call": "forge.vet_gh", "args": ["./none", "repo"]},
+    {"call": "forge.vet_gh", "args": ["linked/tool", "repo"], "before": [["git", "repo", "worktree", "add", "-q", "-b", "other", "../linked"], {"write": "linked/tool", "text": "", "mode": "755"}]},
+    {"call": "forge.vet_gh", "args": ["./linked/tool", "repo"], "git": [{"exit": 1, "out": "worktree $root/linked\n"}]},
+    {"call": "forge.vet_gh", "args": ["./linked/tool", "repo"], "git": [{"exit": 0, "out": "worktree /none\r\nworktree $root/linked x\n"}]},
+    {"call": "forge.vet_gh", "args": ["./linked/tool", "repo"], "git": [{"out": " worktree $root/linked\nworktree\n"}]},
+    {"call": "forge.vet_gh", "args": ["./linked/tool", "repo"], "git": [{"exit": 128, "err": "fatal: not a git repository\n"}]},
+    {"call": "forge.vet_gh", "args": ["./linked/tool", "repo"], "git": [{"out_hex": "776f726b7472656520ff0a"}]},
+    {"call": "forge.vet_gh", "args": ["./linked/tool", "repo"], "git": [{"err_hex": "ff"}]},
+    {"call": "forge.vet_gh", "args": ["./linked/tool", "none"]},
+    {"call": "forge.vet_gh", "args": ["/usr/bin/env", "repo"]},
+    {"before": [{"write": "tools/gh", "text": "#!/bin/sh\n", "mode": "755"}, {"link": "tools-link", "to": "tools"}], "call": "forge.vet_gh", "args": ["$root/tools/gh", "$root/tools-link"]},
+    {"call": "forge.vet_gh", "args": ["$root/tools/gh", "repo"], "git": [{"out": "worktree $root/tools\nworktree $root/tools-link\n"}]},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "options": {"vet_root": "repo", "gh": "/bin/true"}},
+    {"call": "forge.query_pull_requests", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "options": {"vet_root": "repo", "gh": "/bin/false"}},
+    {"call": "forge.vet_gh", "args": ["gh", "re\u0000po"]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "options": {"vet_root": "repo"}, "gh": [{"out": "[]"}]}
+  ]
+}

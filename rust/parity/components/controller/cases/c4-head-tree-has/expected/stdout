@@ -1,0 +1,42 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = d5c345058080e6aa21dbdba4e776157d3aad38a0
+== head_tree_has ["repo", "README.md"]
+#json true
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-tree", "-z", "HEAD", "--", "README.md"] stdin=null
+== head_tree_has ["repo", "absent"]
+#json false
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-tree", "-z", "HEAD", "--", "absent"] stdin=null
+== head_tree_has ["repo", "dir"]
+#json true
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-tree", "-z", "HEAD", "--", "dir"] stdin=null
+== head_tree_has ["unborn", "README.md"]
+#json false
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "unborn", "ls-tree", "-z", "HEAD", "--", "README.md"] stdin=null
+   git ["-C", "unborn", "rev-parse", "--verify", "-q", "HEAD"] stdin=null
+   git ["-C", "unborn", "symbolic-ref", "-q", "HEAD"] stdin=null
+== head_tree_has ["nowhere", "README.md"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot list README.md at HEAD (exit 128): <stderr of git ls-tree>","evidence":{"argv":["git","-C","nowhere","ls-tree","-z","HEAD","--","README.md"],"exit_code":128,"stderr":"<stderr of git ls-tree>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "ls-tree", "-z", "HEAD", "--", "README.md"] stdin=null
+   git ["-C", "nowhere", "rev-parse", "--verify", "-q", "HEAD"] stdin=null
+   git ["-C", "nowhere", "symbolic-ref", "-q", "HEAD"] stdin=null
+== head_tree_has ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot list x at HEAD (exit 128): fatal: a","evidence":{"argv":["git","-C","repo","ls-tree","-z","HEAD","--","x"],"exit_code":128,"stderr":"fatal: a"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-tree", "-z", "HEAD", "--", "x"] stdin=null
+   git ["-C", "repo", "rev-parse", "--verify", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+== head_tree_has ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot list x at HEAD (exit 128): fatal: a","evidence":{"argv":["git","-C","repo","ls-tree","-z","HEAD","--","x"],"exit_code":128,"stderr":"fatal: a"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-tree", "-z", "HEAD", "--", "x"] stdin=null
+   git ["-C", "repo", "rev-parse", "--verify", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+== head_tree_has ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot list x at HEAD (exit 1): fatal: a","evidence":{"argv":["git","-C","repo","ls-tree","-z","HEAD","--","x"],"exit_code":1,"stderr":"fatal: a"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "ls-tree", "-z", "HEAD", "--", "x"] stdin=null

@@ -1,0 +1,15 @@
+{
+  "record": true,
+  "calls": [
+    ["release_notes.paragraph_problem", "one\ntwo\n\nFixes: é\nmore: x\n\nthree"],
+    ["release_notes.paragraph_problem", "\n \n"],
+    ["release_notes.block_problem", "demo", "x"],
+    ["release_notes.block_problem", "demo", "x "],
+    ["release_notes.paragraph_problem", {"repeat": "x", "times": 65537}],
+    {"call": ["release_notes.paragraph_problem", "one\n\ntwo"], "replies": [{"out": " \n"}, {"out": "x"}]},
+    {"call": ["release_notes.paragraph_problem", "one"], "replies": [{"out_hex": "ff"}]},
+    {"call": ["release_notes.paragraph_problem", "one"], "replies": [{"out": "  \n", "err": "warning"}]},
+    {"call": ["release_notes.paragraph_problem", "one\n\ntwo"], "replies": [{"exit": 1, "err": " bad \n", "out": "a: b"}]},
+    {"call": ["release_notes.paragraph_problem", "one"], "git": "missing"}
+  ]
+}

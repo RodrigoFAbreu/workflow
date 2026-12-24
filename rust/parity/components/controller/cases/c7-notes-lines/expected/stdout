@@ -1,0 +1,64 @@
+== ["release_notes.notes_problem", "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."]
+   {"ok": null}
+== ["release_notes.notes_problem", ""]
+   {"ok": {"rule": "the notes hold no non-blank line", "line": null, "excerpt": "", "remedy": "write the notes", "describe": "'': the notes hold no non-blank line; write the notes"}}
+== ["release_notes.notes_problem", "\n"]
+   {"ok": {"rule": "the notes hold no non-blank line", "line": null, "excerpt": "\n", "remedy": "write the notes", "describe": "'\\n': the notes hold no non-blank line; write the notes"}}
+== ["release_notes.notes_problem", "  \n \n"]
+   {"ok": {"rule": "the notes hold no non-blank line", "line": null, "excerpt": "  \n \n", "remedy": "write the notes", "describe": "'  \\n \\n': the notes hold no non-blank line; write the notes"}}
+== ["release_notes.notes_problem", " \n\u001c"]
+   {"ok": {"rule": "the notes hold no non-blank line", "line": null, "excerpt": " \n\u001c", "remedy": "write the notes", "describe": "'\\xa0\\n\\x1c': the notes hold no non-blank line; write the notes"}}
+== ["release_notes.notes_problem", "​"]
+   {"ok": null}
+== ["release_notes.notes_problem", {"repeat": "x", "times": 72}]
+   {"ok": null}
+== ["release_notes.notes_problem", {"repeat": "x", "times": 73}]
+   {"ok": {"rule": "the line holds 73 bytes of UTF-8, over the limit of 72", "line": 1, "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "remedy": "wrap the section at 72 columns or remove the text", "describe": "line 1 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx': the line holds 73 bytes of UTF-8, over the limit of 72; wrap the section at 72 columns or remove the text"}}
+== ["release_notes.notes_problem", {"join": ["ok\n", {"repeat": "x", "times": 73}]}]
+   {"ok": {"rule": "the line holds 73 bytes of UTF-8, over the limit of 72", "line": 2, "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "remedy": "wrap the section at 72 columns or remove the text", "describe": "line 2 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx': the line holds 73 bytes of UTF-8, over the limit of 72; wrap the section at 72 columns or remove the text"}}
+== ["release_notes.notes_problem", {"join": ["é", {"repeat": "x", "times": 71}]}]
+   {"ok": {"rule": "the line holds 73 bytes of UTF-8, over the limit of 72", "line": 1, "excerpt": "éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "remedy": "wrap the section at 72 columns or remove the text", "describe": "line 1 'éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx': the line holds 73 bytes of UTF-8, over the limit of 72; wrap the section at 72 columns or remove the text"}}
+== ["release_notes.notes_problem", {"join": ["é", {"repeat": "x", "times": 70}]}]
+   {"ok": null}
+== ["release_notes.notes_problem", {"join": [{"repeat": "😀", "times": 18}]}]
+   {"ok": null}
+== ["release_notes.notes_problem", {"join": [{"repeat": "😀", "times": 19}]}]
+   {"ok": {"rule": "the line holds 76 bytes of UTF-8, over the limit of 72", "line": 1, "excerpt": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀", "remedy": "wrap the section at 72 columns or remove the text", "describe": "line 1 '😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀': the line holds 76 bytes of UTF-8, over the limit of 72; wrap the section at 72 columns or remove the text"}}
+== ["release_notes.notes_problem", "a line \nnext"]
+   {"ok": {"rule": "the line ends in a space", "line": 1, "excerpt": "a line ", "remedy": "remove the trailing space", "describe": "line 1 'a line ': the line ends in a space; remove the trailing space"}}
+== ["release_notes.notes_problem", "a "]
+   {"ok": null}
+== ["release_notes.notes_problem", " a"]
+   {"ok": null}
+== ["release_notes.notes_problem", "a\tb"]
+   {"ok": {"rule": "the line holds a tab", "line": 1, "excerpt": "a\tb", "remedy": "replace the tab with spaces", "describe": "line 1 'a\\tb': the line holds a tab; replace the tab with spaces"}}
+== ["release_notes.notes_problem", "one\r\ntwo"]
+   {"ok": {"rule": "the line holds a carriage return (CRLF line endings)", "line": 1, "excerpt": "one\r", "remedy": "use LF line endings", "describe": "line 1 'one\\r': the line holds a carriage return (CRLF line endings); use LF line endings"}}
+== ["release_notes.notes_problem", "a\rb"]
+   {"ok": {"rule": "the line holds a carriage return (CRLF line endings)", "line": 1, "excerpt": "a\rb", "remedy": "use LF line endings", "describe": "line 1 'a\\rb': the line holds a carriage return (CRLF line endings); use LF line endings"}}
+== ["release_notes.notes_problem", "see <!-- workflow-controller: x -->"]
+   {"ok": {"rule": "the notes contain the Controller marker text '<!-- workflow-controller:'", "line": 1, "excerpt": "see <!-- workflow-controller: x -->", "remedy": "remove the text", "describe": "line 1 'see <!-- workflow-controller: x -->': the notes contain the Controller marker text '<!-- workflow-controller:'; remove the text"}}
+== ["release_notes.notes_problem", "<!-- workflow-controller:\t"]
+   {"ok": {"rule": "the notes contain the Controller marker text '<!-- workflow-controller:'", "line": 1, "excerpt": "<!-- workflow-controller:\t", "remedy": "remove the text", "describe": "line 1 '<!-- workflow-controller:\\t': the notes contain the Controller marker text '<!-- workflow-controller:'; remove the text"}}
+== ["release_notes.notes_problem", "<!--  workflow-controller:"]
+   {"ok": null}
+== ["release_notes.notes_problem", "<!-- Workflow-controller:"]
+   {"ok": null}
+== ["release_notes.notes_problem", "a\t\r "]
+   {"ok": {"rule": "the line holds a tab", "line": 1, "excerpt": "a\t\r ", "remedy": "replace the tab with spaces", "describe": "line 1 'a\\t\\r ': the line holds a tab; replace the tab with spaces"}}
+== ["release_notes.notes_problem", "a\r "]
+   {"ok": {"rule": "the line holds a carriage return (CRLF line endings)", "line": 1, "excerpt": "a\r ", "remedy": "use LF line endings", "describe": "line 1 'a\\r ': the line holds a carriage return (CRLF line endings); use LF line endings"}}
+== ["release_notes.notes_problem", "x\n \ny"]
+   {"ok": {"rule": "the line ends in a space", "line": 2, "excerpt": " ", "remedy": "remove the trailing space", "describe": "line 2 ' ': the line ends in a space; remove the trailing space"}}
+== ["release_notes.notes_problem", {"join": [{"repeat": "x", "times": 73}, "\t"]}]
+   {"ok": {"rule": "the line holds a tab", "line": 1, "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "remedy": "replace the tab with spaces", "describe": "line 1 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx': the line holds a tab; replace the tab with spaces"}}
+== ["release_notes.notes_problem", {"join": [{"repeat": "x", "times": 73}, " "]}]
+   {"ok": {"rule": "the line holds 74 bytes of UTF-8, over the limit of 72", "line": 1, "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "remedy": "wrap the section at 72 columns or remove the text", "describe": "line 1 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx': the line holds 74 bytes of UTF-8, over the limit of 72; wrap the section at 72 columns or remove the text"}}
+== ["release_notes.notes_problem", "ok\nit's \n\"q\"\t"]
+   {"ok": {"rule": "the line ends in a space", "line": 2, "excerpt": "it's ", "remedy": "remove the trailing space", "describe": "line 2 \"it's \": the line ends in a space; remove the trailing space"}}
+== ["release_notes.notes_problem", {"join": [{"repeat": "é", "times": 45}, "\t"]}]
+   {"ok": {"rule": "the line holds a tab", "line": 1, "excerpt": "éééééééééééééééééééééééééééééééééééééééé", "remedy": "replace the tab with spaces", "describe": "line 1 'éééééééééééééééééééééééééééééééééééééééé': the line holds a tab; replace the tab with spaces"}}
+== ["release_notes.notes_problem", "a b "]
+   {"ok": {"rule": "the line ends in a space", "line": 1, "excerpt": "a b ", "remedy": "remove the trailing space", "describe": "line 1 'a\\u2028b ': the line ends in a space; remove the trailing space"}}
+== ["release_notes.notes_problem", "\ta"]
+   {"ok": {"rule": "the line holds a tab", "line": 1, "excerpt": "\ta", "remedy": "replace the tab with spaces", "describe": "line 1 '\\ta': the line holds a tab; replace the tab with spaces"}}

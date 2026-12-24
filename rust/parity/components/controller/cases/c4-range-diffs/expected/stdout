@@ -1,0 +1,77 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = cd0c186b497f9dc5c9688daf5163e3946aae7efc
+two = aa4eaf33654c12cae278dc903eec634551d8d62f
+== diff_raw ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "cd0c186b497f9dc5c9688daf5163e3946aae7efc"]
+#json [["000000","100644","A","a.txt"],["000000","120000","A","lnk"],["000000","100755","A","run.sh"],["000000","100644","A","with space é.txt"]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "--"] stdin=null
+== diff_raw ["repo", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "aa4eaf33654c12cae278dc903eec634551d8d62f"]
+#json [["100644","100644","M","a.txt"],["000000","100644","A","moved.txt"],["100755","100644","M","run.sh"],["000000","100644","A","tmp.txt"],["100644","000000","D","with space é.txt"]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "aa4eaf33654c12cae278dc903eec634551d8d62f", "--"] stdin=null
+== diff_raw ["repo", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "cd0c186b497f9dc5c9688daf5163e3946aae7efc"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "--"] stdin=null
+== diff_raw ["repo", "HEAD", "cd0c186b497f9dc5c9688daf5163e3946aae7efc"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to diff 'HEAD': not a full commit id","evidence":{"commit":"HEAD"}}
+== diff_raw ["repo", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "it's"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to diff \"it's\": not a full commit id","evidence":{"commit":"it's"}}
+== diff_raw ["repo", "0000000000000000000000000000000000000000", "cd0c186b497f9dc5c9688daf5163e3946aae7efc"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c failed (exit 128): <stderr of git diff-tree>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","-c","core.commitGraph=false","diff-tree","-r","-z","--raw","--no-renames","--no-textconv","--no-ext-diff","--ignore-submodules=none","0000000000000000000000000000000000000000","cd0c186b497f9dc5c9688daf5163e3946aae7efc","--"],"exit_code":128,"stderr":"<stderr of git diff-tree>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "0000000000000000000000000000000000000000", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "--"] stdin=null
+== diff_raw ["repo", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "cd0c186b497f9dc5c9688daf5163e3946aae7efc\n"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to diff 'cd0c186b497f9dc5c9688daf5163e3946aae7efc\\n': not a full commit id","evidence":{"commit":"cd0c186b497f9dc5c9688daf5163e3946aae7efc\n"}}
+== diff_name_status ["repo", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "aa4eaf33654c12cae278dc903eec634551d8d62f"]
+#json [["M","a.txt"],["A","moved.txt"],["M","run.sh"],["A","tmp.txt"],["D","with space é.txt"]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff", "--name-status", "-z", "--no-renames", "--no-ext-diff", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "aa4eaf33654c12cae278dc903eec634551d8d62f", "--"] stdin=null
+== diff_name_status ["repo", "aa4eaf33654c12cae278dc903eec634551d8d62f", null]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff", "--name-status", "-z", "--no-renames", "--no-ext-diff", "aa4eaf33654c12cae278dc903eec634551d8d62f", "--"] stdin=null
+== diff_name_status ["repo", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "HEAD"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to diff 'HEAD': not a full commit id","evidence":{"commit":"HEAD"}}
+== diff_name_status ["repo", "HEAD", null]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to diff 'HEAD': not a full commit id","evidence":{"commit":"HEAD"}}
+== diff_name_status ["repo", "0000000000000000000000000000000000000000", "cd0c186b497f9dc5c9688daf5163e3946aae7efc"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c failed (exit 128): <stderr of git diff>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","-c","core.commitGraph=false","diff","--name-status","-z","--no-renames","--no-ext-diff","0000000000000000000000000000000000000000","cd0c186b497f9dc5c9688daf5163e3946aae7efc","--"],"exit_code":128,"stderr":"<stderr of git diff>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff", "--name-status", "-z", "--no-renames", "--no-ext-diff", "0000000000000000000000000000000000000000", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "--"] stdin=null
+== diff_name_status ["repo", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", null]
+#json [["M","a.txt"],["A","late.txt"],["A","moved.txt"],["M","run.sh"],["A","tmp.txt"],["D","with space é.txt"]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff", "--name-status", "-z", "--no-renames", "--no-ext-diff", "cd0c186b497f9dc5c9688daf5163e3946aae7efc", "--"] stdin=null
+== diff_name_status ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git diff returned an unexpected record: 'M\\x00a\\x00A\\x00'","evidence":{"stdout":"M\u0000a\u0000A\u0000"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff", "--name-status", "-z", "--no-renames", "--no-ext-diff", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000", "--"] stdin=null
+== diff_name_status ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"]
+#json [["M",""]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff", "--name-status", "-z", "--no-renames", "--no-ext-diff", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000", "--"] stdin=null
+== diff_raw ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"]
+#json [["1","2","R","a"]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000", "--"] stdin=null
+== diff_raw ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git diff-tree returned an unexpected record: ':1 2 3 4'","evidence":{"stdout":":1 2 3 4\u0000a\u0000"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000", "--"] stdin=null
+== diff_raw ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git diff-tree returned an unexpected record: '1 2 3 4 M'","evidence":{"stdout":"1 2 3 4 M\u0000a\u0000"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000", "--"] stdin=null
+== diff_raw ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git diff-tree returned an unexpected record: ':1 2 3 4 M'","evidence":{"stdout":":1 2 3 4 M\u0000"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000", "--"] stdin=null
+== diff_raw ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git diff-tree returned an unexpected record: ':1'","evidence":{"stdout":":1 2 3 4 M\u0000a\u0000:1\u0000"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000", "--"] stdin=null
+== diff_raw ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"]
+#json [[":1","2","M","a"]]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000", "--"] stdin=null

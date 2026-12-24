@@ -1,0 +1,30 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "checkpoint_claims.constants", "args": []},
+    {"call": "checkpoint_claims.claim_path", "args": ["/c//common/.", "wi-1"]},
+    {"call": "checkpoint_claims.claim_path", "args": ["common", "../../escape"]},
+    {"call": "checkpoint_claims.claim_path", "args": ["/", "a/b/c"]},
+    {"call": "checkpoint_claims.claim_path", "args": ["", "/abs/path"]},
+    {"call": "checkpoint_claims.claim_path", "args": ["//x", "ünï-çode"]},
+    {"call": "checkpoint_claims.claim_path", "args": ["x", ""]},
+    {"call": "checkpoint_claims.witness_path", "args": ["/c//common/.", "wi-1"]},
+    {"call": "checkpoint_claims.witness_path", "args": ["common", "../../escape"]},
+    {"call": "checkpoint_claims.witness_path", "args": ["/", "a/b/c"]},
+    {"call": "checkpoint_claims.witness_path", "args": ["", "/abs/path"]},
+    {"call": "checkpoint_claims.witness_path", "args": ["//x", "ünï-çode"]},
+    {"call": "checkpoint_claims.witness_path", "args": ["x", ""]},
+    {"call": "checkpoint_claims.request_projection_sha256", "args": [{"requested_at": "2026-01-01T00:00:00Z", "reason": "r", "resolved_at_plan_revision": 2, "reconciliation_outcome": "same_content", "resolved_review_content_id": "abc"}]},
+    {"call": "checkpoint_claims.request_projection_sha256", "args": [{"requested_at": "x"}]},
+    {"call": "checkpoint_claims.request_projection_sha256", "args": [{"reason": "naïve — ünï\n \u0001\"", "resolved_at_plan_revision": 1}]},
+    {"call": "checkpoint_claims.request_projection_sha256", "args": [{"requested_at": "2026-01-01T00:00:00Z", "reason": "r", "resolved_at_plan_revision": 2, "reconciliation_outcome": null, "resolved_review_content_id": null}]},
+    {"call": "checkpoint_claims.request_projection_sha256", "args": [{}]},
+    {"call": "checkpoint_claims.request_projection_sha256", "args": [{"b": [true, null, {"z": 1, "a": {"__float__": "1e+22"}}], "a": 1000000000000000000000000000000, "😀": 1, "￿": 2}]},
+    {"call": "checkpoint_claims.resolution_projection_sha256", "args": [{"requested_at": "2026-01-01T00:00:00Z", "reason": "r", "resolved_at_plan_revision": 2, "reconciliation_outcome": "same_content", "resolved_review_content_id": "abc"}]},
+    {"call": "checkpoint_claims.resolution_projection_sha256", "args": [{"requested_at": "x"}]},
+    {"call": "checkpoint_claims.resolution_projection_sha256", "args": [{"reason": "naïve — ünï\n \u0001\"", "resolved_at_plan_revision": 1}]},
+    {"call": "checkpoint_claims.resolution_projection_sha256", "args": [{"requested_at": "2026-01-01T00:00:00Z", "reason": "r", "resolved_at_plan_revision": 2, "reconciliation_outcome": null, "resolved_review_content_id": null}]},
+    {"call": "checkpoint_claims.resolution_projection_sha256", "args": [{}]},
+    {"call": "checkpoint_claims.resolution_projection_sha256", "args": [{"b": [true, null, {"z": 1, "a": {"__float__": "1e+22"}}], "a": 1000000000000000000000000000000, "😀": 1, "￿": 2}]}
+  ]
+}

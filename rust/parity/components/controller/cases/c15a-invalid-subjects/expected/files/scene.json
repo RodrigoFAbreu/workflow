@@ -1,0 +1,14 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a"},
+  {"land": "wip it's \"b\"", "as": "b"},
+  {"land": "perf: c", "as": "c"},
+  {"land": "fix: d", "as": "d"}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"]},
+  {"call": "publish", "args": ["$root/repo", "$d", "$d", "$d"]},
+  {"call": "classify", "args": ["$root/repo", "$e", "$e"], "before": [{"land": "chore: e", "as": "e", "edit": [[["release", "bump_overrides"], {"$b": "major"}]]}]},
+  {"call": "classify", "args": ["$root/repo", "$f", "$f"], "before": [{"land": "chore: f", "as": "f", "edit": [[["release", "bump_overrides"], {"$b": "none", "$c": "minor"}]]}]},
+  {"call": "classify", "args": ["$root/repo", "$g", "$g"], "before": [{"land": "chore: g", "as": "g", "edit": [[["release", "bump_overrides"], {"$b": "none", "$c": "none", "$d": "none"}]]}]},
+  {"call": "classify", "args": ["$root/repo", "$h", "$h"], "before": [{"tag": "v0.1.0", "at": "$a"}, {"release": "v0.1.0", "at": "$a"}, {"land": "chore: h", "as": "h", "edit": [[["release", "bump_overrides"], {"$b": "none"}]]}]}]
+}

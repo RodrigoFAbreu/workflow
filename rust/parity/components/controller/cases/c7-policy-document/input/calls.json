@@ -1,0 +1,8 @@
+{
+  "calls": [
+    ["repo_policy.document", {"policy": "legacy", "edit": []}],
+    ["repo_policy.document", {"join": ["\r\n\t ", {"policy": "legacy", "edit": []}, "\r\n"]}],
+    ["repo_policy.parse_policy", {"join": ["\r\n\t ", {"policy": "legacy", "edit": []}, "\r\n"]}],
+    ["repo_policy.document", {"policy": "legacy", "replace": [["owner/name", "owner\\/n\\u0061me"]]}]
+  ]
+}

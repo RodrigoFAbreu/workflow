@@ -1,0 +1,12 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a", "edit": [[["release", "publication", "notes"], "pkg {tag}\n\n{release_notes}\n"]]},
+  {"land": "feat: b", "as": "b", "edit": [[["release", "publication", "notes"], "{release_notes} {version} {commit}  \u001f \n"]]}],
+ "calls": [
+  {"call": "render_notes", "args": ["$root/repo", "$a", "1.0.0", "$a", ""]},
+  {"call": "render_notes", "args": ["$root/repo", "$a", "1.0.0", "$a", "Text {tag}.\n\n"]},
+  {"call": "render_notes", "args": ["$root/repo", "$a", "1.0.0", "$a", "x"]},
+  {"call": "render_notes", "args": ["$root/repo", "$b", "1.0.0", "$a", ""]},
+  {"call": "render_notes", "args": ["$root/repo", "$b", "1.0.0", "$a", "Text {tag}.\n\n"]},
+  {"call": "render_notes", "args": ["$root/repo", "$b", "1.0.0", "$a", "x"]}]
+}

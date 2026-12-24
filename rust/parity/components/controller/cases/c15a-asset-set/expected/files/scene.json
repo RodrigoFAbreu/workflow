@@ -1,0 +1,22 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a", "edit": [[["release", "artifacts", "paths"], ["dist/pkg-{version}.txt", "other/{version}/b.txt"]]]},
+  {"mkdir": "none"},
+  {"write": "good/pkg-1.0.0.txt", "text": "pkg 1.0.0 built from $a\nnonce seed\n"},
+  {"write": "good/b.txt", "text": "b\n"},
+  {"write": "good/SHA256SUMS", "text": ""},
+  {"write": "bad/SHA256SUMS", "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  pkg-1.0.0.txt\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  ghost\n"},
+  {"write": "bad/pkg-1.0.0.txt", "text": "pkg 9 built from nothing\n"},
+  {"write": "bad/extra", "text": "?"},
+  {"write": "torn/SHA256SUMS", "text": "nonsense\n"},
+  {"write": "torn/b.txt", "text": "b\n"},
+  {"write": "raw/SHA256SUMS", "hex": "ff"}],
+ "calls": [
+  {"call": "asset_set_problems", "args": ["$root/repo", "$a", "$root/none", [], "1.0.0", "$a"]},
+  {"call": "asset_set_problems", "args": ["$root/repo", "$a", "$root/good", ["pkg-1.0.0.txt", "b.txt"], "1.0.0", "$a"], "on": [{"at": ["tool", "$root/good/b.txt"], "exit": 0}]},
+  {"call": "asset_set_problems", "args": ["$root/repo", "$a", "$root/good", ["SHA256SUMS", "b.txt", "pkg-1.0.0.txt"], "1.0.0", "$a"], "on": [{"at": ["tool", "$root/good/b.txt"], "exit": 0}]},
+  {"call": "asset_set_problems", "args": ["$root/repo", "$a", "$root/bad", ["pkg-1.0.0.txt", "SHA256SUMS", "extra"], "1.0.0", "$a"]},
+  {"call": "asset_set_problems", "args": ["$root/repo", "$a", "$root/torn", ["b.txt", "SHA256SUMS"], "1.0.0", "$a"]},
+  {"call": "asset_set_problems", "args": ["$root/repo", "$a", "$root/raw", ["SHA256SUMS"], "1.0.0", "$a"]},
+  {"call": "asset_set_problems", "args": ["$root/repo", "$a", "$root/none", ["SHA256SUMS"], "1.0.0", "$a"]}]
+}

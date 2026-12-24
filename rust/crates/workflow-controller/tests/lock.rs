@@ -312,3 +312,54 @@ fn a_probe_in_a_child_pid_namespace_never_says_free() {
     drop(held);
     assert_eq!(ask("lock.probe_lifecycle_lock"), "#str\nunknown");
 }
+
+/// A lock outlives the process that took it while a child of that process has the descriptor. In a
+/// pid namespace, where not every holder can be seen, that is unknown and never free.
+#[test]
+fn a_probe_in_a_child_pid_namespace_is_unknown_after_the_taker_dies() {
+    let _alone = alone();
+    let namespace = ["-Urpf", "--mount-proc"];
+    let mut available = Command::new("unshare");
+    available.args(namespace).arg("true").stderr(Stdio::null());
+    let available = available.status();
+    if !available.is_ok_and(|status| status.success()) {
+        eprintln!("SKIP: unprivileged user and pid namespaces are unavailable here");
+        return;
+    }
+    let repo = Scratch::repo();
+    let git_dir = resolve_git_dir(&repo.0).unwrap();
+    // `flock` takes the lock and hands it to `sleep`. The shell is the namespace's first process, so
+    // its end ends `sleep` too.
+    let script = r#"
+        flock "$1" sleep 60 & taker=$!
+        tries=0
+        while flock -n "$1" true; do
+            tries=$((tries + 1)); [ "$tries" -lt 500 ] || exit 3; sleep 0.02
+        done
+        ask() { printf '%s' "$1" | "$SHIM"; echo; }
+        ask "$PROBE"
+        kill -9 "$taker"; wait "$taker" 2>/dev/null
+        ask "$PROBE"; ask "$ACQUIRE"
+    "#;
+    let request = |op: &str| serde_json::json!({"op": op, "args": [repo.0]}).to_string();
+    let done = Command::new("unshare")
+        .args(namespace)
+        .args(["sh", "-c", script, "sh"])
+        .arg(&git_dir)
+        .env("SHIM", SHIM)
+        .env("PROBE", request("lock.probe_lifecycle_lock"))
+        .env("ACQUIRE", request("lock.acquire"))
+        .env("GIT_CONFIG_COUNT", "1")
+        .env("GIT_CONFIG_KEY_0", "safe.directory")
+        .env("GIT_CONFIG_VALUE_0", "*")
+        .output()
+        .unwrap();
+    let answers = String::from_utf8(done.stdout).unwrap();
+    let refused = answers.strip_prefix("#str\nheld\n#str\nunknown\n");
+    assert!(
+        refused.is_some_and(|text| text.contains("LifecycleWorkerActiveError")),
+        "{answers}{}",
+        String::from_utf8_lossy(&done.stderr)
+    );
+    drop(acquire_lifecycle_lock(&repo.0).unwrap());
+}

@@ -1,0 +1,35 @@
+{
+  "setup": [
+    {"link": "repo/lnk", "to": "a.txt"},
+    {"write": "repo/run.sh", "text": "#!/bin/sh\n", "mode": "755"},
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n", "with space é.txt": "s\n"}},
+    ["git", "repo", "mv", "with space é.txt", "moved.txt"],
+    ["git", "repo", "update-index", "--chmod=-x", "run.sh"],
+    ["git", "repo", "commit", "-q", "-m", "moved"],
+    ["git", "repo", "checkout", "-q", "-f"],
+    {"commit": "repo", "as": "two", "files": {"a.txt": "changed\n", "tmp.txt": "t\n"}}
+  ],
+  "calls": [
+    {"call": "diff_raw", "args": ["repo", "$base", "$one"]},
+    {"call": "diff_raw", "args": ["repo", "$one", "$two"]},
+    {"call": "diff_raw", "args": ["repo", "$one", "$one"]},
+    {"call": "diff_raw", "args": ["repo", "HEAD", "$one"]},
+    {"call": "diff_raw", "args": ["repo", "$one", "it's"]},
+    {"call": "diff_raw", "args": ["repo", "0000000000000000000000000000000000000000", "$one"]},
+    {"call": "diff_raw", "args": ["repo", "$one", "$one\n"]},
+    {"call": "diff_name_status", "args": ["repo", "$one", "$two"]},
+    {"call": "diff_name_status", "args": ["repo", "$two", null]},
+    {"call": "diff_name_status", "args": ["repo", "$one", "HEAD"]},
+    {"call": "diff_name_status", "args": ["repo", "HEAD", null]},
+    {"call": "diff_name_status", "args": ["repo", "0000000000000000000000000000000000000000", "$one"]},
+    {"before": [{"write": "repo/late.txt", "text": "l\n"}, ["git", "repo", "add", "-N", "late.txt"], {"write": "repo/a.txt", "text": "again\n"}], "call": "diff_name_status", "args": ["repo", "$one", null]},
+    {"call": "diff_name_status", "args": ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"], "replies": [{"out": "M\u0000a\u0000A\u0000"}]},
+    {"call": "diff_name_status", "args": ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"], "replies": [{"out": "M\u0000\u0000"}]},
+    {"call": "diff_raw", "args": ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"], "replies": [{"out": ":1 2 3 4 R100\u0000a\u0000"}]},
+    {"call": "diff_raw", "args": ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"], "replies": [{"out": ":1 2 3 4\u0000a\u0000"}]},
+    {"call": "diff_raw", "args": ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"], "replies": [{"out": "1 2 3 4 M\u0000a\u0000"}]},
+    {"call": "diff_raw", "args": ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"], "replies": [{"out": ":1 2 3 4 M\u0000"}]},
+    {"call": "diff_raw", "args": ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"], "replies": [{"out": ":1 2 3 4 M\u0000a\u0000:1\u0000"}]},
+    {"call": "diff_raw", "args": ["repo", "0000000000000000000000000000000000000000", "0000000000000000000000000000000000000000"], "replies": [{"out": "::1 2 3 4 M\u0000a"}]}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "calls": [
+    ["repo_policy.parse_policy", {"policy": "legacy", "edit": []}],
+    ["repo_policy.parse_policy", {"policy": "conventional", "edit": []}],
+    ["repo_policy.parse_policy", {"policy": "conventional", "edit": [[["milestone_branches", "pull_request", "release_notes"], {"path": "docs/{work_item_id}/{work_item_id}.md", "heading": " Release notes "}], [["milestone_branches", "pull_request", "auto_merge"], true], [["milestone_branches", "pull_request", "release_workflow"], "ci.yml"], [["release", "bump_overrides"], {"0123456789abcdef0123456789abcdef01234567": "major", "76543210fedcba9876543210fedcba9876543210": "none"}], [["release", "publication", "notes"], "name {tag}\n\n{release_notes}"]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["release", "abandoned_tags"]], [["release", "build", "env"]]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["release", "abandoned_tags"], []], [["release", "enabled"], false], [["release", "verify", "env"], {}]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["milestone_branches", "enabled"], false], [["milestone_branches", "pull_request", "ready_requires_green_checks"], false]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "merge"], [["milestone_branches", "pull_request", "auto_merge"], false]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"], [["milestone_branches", "pull_request", "auto_merge"], true]]}],
+    ["repo_policy.parse_policy", {"policy": "legacy", "edit": [[["release", "build", "env"], {"Z": "{version}", "A_1": "x", "_": "é"}]]}],
+    ["repo_policy.parse_policy", {"policy": "conventional", "edit": [[["release", "bump_overrides"], {}], [["release", "change_types"], {"z": "none", "a": "minor"}]]}],
+    ["repo_policy.parse_policy", {"policy": "conventional", "edit": [[["milestone_branches", "pull_request", "merge_method"], "merge"], [["release", "enabled"], false]]}],
+    ["repo_policy.parse_policy", {"policy": "conventional", "edit": [[["milestone_branches", "pull_request", "merge_method"]], [["milestone_branches", "enabled"], false]]}],
+    ["repo_policy.parse_policy", {"policy": "conventional", "edit": [[["milestone_branches", "pull_request", "auto_merge"], true], [["release", "enabled"], false]]}]
+  ]
+}

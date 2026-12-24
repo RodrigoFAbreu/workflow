@@ -1,0 +1,41 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = a5079f153d869346c902d9c514b4a314eb746f99
+== filter_disabling_config ["repo"]
+#json ["-c","filter.loc.process=","-c","filter.loc.clean=","-c","filter.loc.smudge=","-c","filter.loc.required=false"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["linked"]
+#json ["-c","filter.loc.process=","-c","filter.loc.clean=","-c","filter.loc.smudge=","-c","filter.loc.required=false"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "linked", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["repo"]
+#json ["-c","filter.loc.process=","-c","filter.loc.clean=","-c","filter.loc.smudge=","-c","filter.loc.required=false"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["linked"]
+#json ["-c","filter.loc.process=","-c","filter.loc.clean=","-c","filter.loc.smudge=","-c","filter.loc.required=false"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "linked", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["repo"]
+#json ["-c","filter.loc.process=","-c","filter.loc.clean=","-c","filter.loc.smudge=","-c","filter.loc.required=false","-c","filter.plant.process=","-c","filter.plant.clean=","-c","filter.plant.smudge=","-c","filter.plant.required=false"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["linked"]
+#json ["-c","filter.loc.process=","-c","filter.loc.clean=","-c","filter.loc.smudge=","-c","filter.loc.required=false"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "linked", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== status_counts ["repo"]
+   {"config": ["-c", "filter.plant.process=", "-c", "filter.plant.clean=", "-c", "filter.plant.smudge=", "-c", "filter.plant.required=false"]}
+#json [0,0]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "filter.plant.process=", "-c", "filter.plant.clean=", "-c", "filter.plant.smudge=", "-c", "filter.plant.required=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+== status_counts ["repo"]
+#json [0,1]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+   +repo: status '?? filter-ran'
+   +repo: file b'filter-ran' - e3b0c44298fc1c14
+== filter_disabling_config ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 128): <stderr of git config>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","config","--includes","--name-only","--list","-z"],"exit_code":128,"stderr":"<stderr of git config>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null

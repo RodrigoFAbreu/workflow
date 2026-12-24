@@ -1,0 +1,108 @@
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": "d0a1929695b1682a8b17600854d5d83766c3661a184e37392939acafc75be082", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job.", "problem": null}], "unattributable": [], "damaged": [false]}}
+== ["release_notes.parse_message", {"join": ["docs: x\n\nThe marker `", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "` is quoted.\n"]}]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes end -->` is quoted.': the start marker's --> does not end its line"], "damaged": []}}
+== ["release_notes.parse_message", "docs: x\n"]
+   {"ok": {"blocks": [], "unattributable": [], "damaged": []}}
+== ["release_notes.parse_message", ""]
+   {"ok": {"blocks": [], "unattributable": [], "damaged": []}}
+== ["release_notes.parse_message", {"hex": "646f63733a20780aff0a"}]
+   {"ok": {"blocks": [], "unattributable": [], "damaged": []}}
+== ["release_notes.parse_message", "x\n\n <!-- workflow-controller: release-notes end -->\n"]
+   {"ok": {"blocks": [], "unattributable": [], "damaged": []}}
+== ["release_notes.parse_message", "x\n\n<!-- workflow-controller: release-notes end -->"]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes end -->' on line 3 ends no block"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job.", "digest": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker's sha256= token 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF' is not 64 lowercase hexadecimal digits"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job.", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker's sha256= token 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is not 64 lowercase hexadecimal digits"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job.", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job.", "problem": null}], "unattributable": [], "damaged": [false]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "a/b", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes work_item=a/b sha256=d0a1929695b1682a8b17600854d5d83766c3661a184e37392939acafc75be082 -->': the start marker's work_item= token 'a/b' is not a work-item id"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "..", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."}, "\n"]}]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes work_item=.. sha256=d0a1929695b1682a8b17600854d5d83766c3661a184e37392939acafc75be082 -->': the start marker's work_item= token '..' is not a work-item id"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "A", "notes": "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job.", "digest": "x"}, "\n"]}]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes work_item=A sha256=x -->': the start marker's work_item= token 'A' is not a work-item id"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "demo", "notes": ""}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the block's notes are empty"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "  \n"}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the block's notes are empty"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "One."}, "\n\n", {"block": "demo", "notes": "Two."}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the message holds more than one block for the work item"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "demo", "notes": "One."}, "\n\n", {"block": "b", "notes": "B."}, "\n\n", {"block": "demo", "notes": "Two."}, "\n\n", {"block": "demo", "notes": "3"}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the message holds more than one block for the work item"}, {"work_item_id": "b", "digest": "be651d5a8e97690fbb1fafd9b89ea7bb5458b27b1d24a449c67ca762317ac1df", "notes": "B.", "problem": null}], "unattributable": [], "damaged": [true, false]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", {"block": "b-item", "notes": "B."}, "\n\n", {"block": "a-item", "notes": "A."}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "b-item", "digest": "be651d5a8e97690fbb1fafd9b89ea7bb5458b27b1d24a449c67ca762317ac1df", "notes": "B.", "problem": null}, {"work_item_id": "a-item", "digest": "e53657178cb6855ac4b2029197a64b0ce6af712b69433254ae18be74d224f991", "notes": "A.", "problem": null}], "unattributable": [], "damaged": [false, false]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\nx\n", {"block": "other", "notes": "O."}, "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker has no end marker"}, {"work_item_id": "other", "digest": "4b606dbed3625d5d2ce1d1a92564c5587722498877aa8f590018d25d8e6f3183", "notes": "O.", "problem": null}], "unattributable": [], "damaged": [true, false]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->': the start marker '<!-- workflow-controller: release-notes sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->' is not well formed"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes-ish -->", "\n"]}]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes-ish -->': the start marker '<!-- workflow-controller: release-notes-ish -->' is not well formed"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item= work_item=demo -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker '<!-- workflow-controller: release-notes work_item= work_item=demo -->' is not well formed"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=Bad work_item=demo -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes work_item=Bad work_item=demo -->': the start marker '<!-- workflow-controller: release-notes work_item=Bad work_item=demo -->' is not well formed"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo x sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker '<!-- workflow-controller: release-notes work_item=demo x sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->' is not well formed"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa work_item=demo -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker '<!-- workflow-controller: release-notes sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa work_item=demo -->' is not well formed"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --> \nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker's --> does not end its line"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\r\nx\r\n<!-- workflow-controller: release-notes end -->\r\n", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker's --> does not end its line"}], "unattributable": ["'<!-- workflow-controller: release-notes end -->': the start marker's --> does not end its line"], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker '<!-- workflow-controller: release-notes work_item=demo sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-->' is not well formed"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --> -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker's --> does not end its line"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo sha256= -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker '<!-- workflow-controller: release-notes work_item=demo sha256= -->' is not well formed"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo\n\nsha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker has no closing -->"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker has no closing -->"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo\nsha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa x", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker has no closing -->"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", "<!-- workflow-controller: release-notes"]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes': the start marker has no closing -->"], "damaged": []}}
+== ["release_notes.parse_message", "<!-- workflow-controller: release-notes it's -->"]
+   {"ok": {"blocks": [], "unattributable": ["\"<!-- workflow-controller: release-notes it's -->\": the start marker \"<!-- workflow-controller: release-notes it's -->\" is not well formed"], "damaged": []}}
+== ["release_notes.parse_message", "<!-- workflow-controller: release-notes end --> \n"]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes end -->': the start marker's --> does not end its line"], "damaged": []}}
+== ["release_notes.parse_message", "<!-- workflow-controller: release-notes end -->\n<!-- workflow-controller: release-notes end -->"]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes end -->' on line 1 ends no block", "'<!-- workflow-controller: release-notes end -->' on line 2 ends no block"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo \u001f sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\t-->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "notes": "x", "problem": null}], "unattributable": [], "damaged": [false]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-noteswork_item=demo -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-noteswork_item=demo -->': the start marker '<!-- workflow-controller: release-noteswork_item=demo -->' is not well formed"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes xwork_item=demo -->\nx\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [], "unattributable": ["'<!-- workflow-controller: release-notes xwork_item=demo -->': the start marker '<!-- workflow-controller: release-notes xwork_item=demo -->' is not well formed"], "damaged": []}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the block's notes are empty"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": null, "notes": null, "problem": "the start marker has no end marker"}], "unattributable": [], "damaged": [true]}}
+== ["release_notes.parse_message", {"join": ["docs: notes\n\n", "<!-- workflow-controller: release-notes work_item=demo sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -->\n\nx y\n\n<!-- workflow-controller: release-notes end -->", "\n"]}]
+   {"ok": {"blocks": [{"work_item_id": "demo", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "notes": "\nx y\n", "problem": null}], "unattributable": [], "damaged": [false]}}
+== ["release_notes.parse_message", {"hex": "3c212d2d20776f726b666c6f772d636f6e74726f6c6c65723a2072656c656173652d6e6f7465730aff"}]
+   {"raised": "NotUtf8Error: the message holds a marker line and is not valid UTF-8 ('utf-8' codec can't decode byte 0xff in position 40: invalid start byte)"}
+== ["release_notes.parse_message", {"hex": "3c212d2d20776f726b666c6f772d636f6e74726f6c6c65723a2072656c656173652d6e6f7465730ac3"}]
+   {"raised": "NotUtf8Error: the message holds a marker line and is not valid UTF-8 ('utf-8' codec can't decode byte 0xc3 in position 40: unexpected end of data)"}
+== ["release_notes.parse_message", {"hex": "3c212d2d20776f726b666c6f772d636f6e74726f6c6c65723a2072656c656173652d6e6f7465730ae28828"}]
+   {"raised": "NotUtf8Error: the message holds a marker line and is not valid UTF-8 ('utf-8' codec can't decode bytes in position 40-41: invalid continuation byte)"}
+== ["release_notes.parse_message", {"hex": "3c212d2d20776f726b666c6f772d636f6e74726f6c6c65723a2072656c656173652d6e6f7465730aeda080"}]
+   {"raised": "NotUtf8Error: the message holds a marker line and is not valid UTF-8 ('utf-8' codec can't decode byte 0xed in position 40: invalid continuation byte)"}
+== ["release_notes.has_marker_line", "<!-- workflow-controller: release-notes end -->"]
+   {"ok": true}
+== ["release_notes.has_marker_line", "x\n<!-- workflow-controller: release-notes"]
+   {"ok": true}
+== ["release_notes.has_marker_line", " <!-- workflow-controller: release-notes"]
+   {"ok": false}
+== ["release_notes.has_marker_line", "x\r<!-- workflow-controller: release-notes"]
+   {"ok": false}
+== ["release_notes.has_marker_line", "<!-- workflow-controller: release-note"]
+   {"ok": false}
+== ["release_notes.has_marker_line", ""]
+   {"ok": false}
+== ["release_notes.has_marker_line", {"hex": "ff0a3c212d2d20776f726b666c6f772d636f6e74726f6c6c65723a2072656c656173652d6e6f746573"}]
+   {"ok": true}

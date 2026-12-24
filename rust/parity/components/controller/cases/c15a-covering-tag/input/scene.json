@@ -1,0 +1,22 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a"},
+  {"land": "feat: b", "as": "b"},
+  {"land": "feat: c", "as": "c"},
+  {"land": "feat: d", "as": "d"},
+  {"tag": "v0.10.0", "at": "$c"},
+  {"tag": "v0.9.0", "at": "$d"},
+  {"tag": "v0.1.0", "at": "$b"},
+  {"tag": "v00.0.1", "at": "$c"},
+  ["git", "repo", "checkout", "-q", "-b", "side", "$a"],
+  {"land": "feat: s", "as": "s", "push": false},
+  {"tag": "v0.0.5", "at": "$s"},
+  ["git", "repo", "checkout", "-q", "main"]],
+ "calls": [
+  {"call": "covering_tag", "args": ["$root/repo", "$a", "$a"]},
+  {"call": "covering_tag", "args": ["$root/repo", "$a", "$b"]},
+  {"call": "covering_tag", "args": ["$root/repo", "$a", "$c"]},
+  {"call": "covering_tag", "args": ["$root/repo", "$a", "$d"]},
+  {"call": "covering_tag", "args": ["$root/repo", "$a", "nothing"]},
+  {"call": "covering_tag", "args": ["$root/repo", "$a", "$a"], "on": [{"at": ["git", "ls-remote"], "exit": 128, "err": "no route\n"}]}]
+}

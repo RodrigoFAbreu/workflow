@@ -1,0 +1,50 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = 56abdff93570007101c99585172d4e83aea7d198
+raw = a8ce703a4f246a0b516a57919c4b2d18833e7ec3
+== tracked_change_digests ["repo"]
+#json {"moved.txt":{"entry":"R  moved.txt","comparable":false,"source":"move-�.txt"},"raw-�.txt":{"entry":"M  raw-�.txt","comparable":false}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal)moved.txt", ":(literal)raw-�.txt"] stdin=null
+theirs = 0f02878fb52f8c60b3af37c7d6c8844e1b31e569
+ours = 5b886f5eae75d71109a5829b0bc5df6455b41853
+== tracked_change_digests ["repo"]
+#json {"m.txt":{"entry":"UU m.txt","comparable":false}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal)m.txt"] stdin=null
+== tracked_change_digests ["repo"]
+#json {"a.txt":{"entry":"M  a.txt","comparable":false}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal)a.txt"] stdin=null
+== tracked_change_digests ["repo"]
+#json {"a.txt":{"entry":"D  a.txt","comparable":true,"staged":null,"digest":"87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7","executable":false}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal)a.txt"] stdin=null
+== tracked_change_digests ["repo"]
+#json {"a.txt":{"entry":"DD a.txt","comparable":false},"b":{"entry":"DU b","comparable":false},"c":{"entry":"UD c","comparable":false},"d":{"entry":"AU d","comparable":false},"e":{"entry":"UA e","comparable":false},"f":{"entry":"AA f","comparable":false},"g":{"entry":"UU g","comparable":false}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal)a.txt", ":(literal)b", ":(literal)c", ":(literal)d", ":(literal)e", ":(literal)f", ":(literal)g"] stdin=null
+== tracked_change_digests ["repo"]
+#json {"m.txt/below":{"entry":" D m.txt/below","comparable":false},".git":{"entry":" M .git","comparable":false},"none":{"entry":" D none","comparable":true,"staged":"100644 0000000000000000000000000000000000000000","digest":"deleted","executable":"deleted"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal)m.txt/below", ":(literal).git", ":(literal)none"] stdin=null
+== tracked_change_digests ["repo"]
+#json {"a.txt":{"entry":"MM a.txt","comparable":false}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal)a.txt"] stdin=null
+== tracked_change_digests ["repo"]
+#json {"a.txt":{"entry":" M a.txt","comparable":true,"staged":"100755 0000000000000000000000000000000000000000","source":"first","digest":"87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7","executable":false}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal)a.txt"] stdin=null
+== tracked_change_digests ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-files failed (exit 128): fatal: x","evidence":{"argv":["git","-C","repo","ls-files","--stage","-z","--",":(literal)a.txt"],"exit_code":128,"stderr":"fatal: x"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "ls-files", "--stage", "-z", "--", ":(literal)a.txt"] stdin=null

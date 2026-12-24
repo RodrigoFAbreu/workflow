@@ -1,0 +1,71 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+== create_annotated_tag ["repo", "v1", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "Release 1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v1^{commit}"] stdin=null
+   git ["-C", "repo", "tag", "-a", "--no-sign", "--cleanup=verbatim", "-m", "Release 1\n", "--", "v1", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"] stdin=null
+   +repo: ref refs/tags/v1 e3fd40db87b7509e180486415ab41db59b682a3f
+== tag_message ["repo", "v1"]
+#bytes Release 1
+
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "-t", "refs/tags/v1"] stdin=null
+   git ["-C", "repo", "cat-file", "tag", "refs/tags/v1"] stdin=null
+== create_annotated_tag ["repo", "v1", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "again"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to create tag v1: it already exists at 4a4e43ab05a2d6712ee75f46a592e617fa85e497","evidence":{"tag":"v1","local_commit":"4a4e43ab05a2d6712ee75f46a592e617fa85e497","reason":"exists"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v1^{commit}"] stdin=null
+== create_annotated_tag ["repo", "v2", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "# Heading\n\n  kept  \n\n\n"]
+   {"tagger": ["github-actions[bot]", "1+bot@example.invalid"]}
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v2^{commit}"] stdin=null
+   git ["-C", "repo", "-c", "user.name=github-actions[bot]", "-c", "user.email=1+bot@example.invalid", "tag", "-a", "--no-sign", "--cleanup=verbatim", "-m", "# Heading\n\n  kept  \n\n\n", "--", "v2", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"] stdin=null
+   +repo: ref refs/tags/v2 2e162374abcc466fdf80ef86d55e5747e33db415
+== tag_message ["repo", "v2"]
+#bytes b'# Heading\n\n  kept  \n\n\n'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "-t", "refs/tags/v2"] stdin=null
+   git ["-C", "repo", "cat-file", "tag", "refs/tags/v2"] stdin=null
+== create_annotated_tag ["repo", "v3", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", ""]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v3^{commit}"] stdin=null
+   git ["-C", "repo", "tag", "-a", "--no-sign", "--cleanup=verbatim", "-m", "\n", "--", "v3", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"] stdin=null
+   +repo: ref refs/tags/v3 1c53fdcb0cf64e711438555fb3f182da0f4cee68
+== tag_message ["repo", "v3"]
+#bytes b'\n'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "cat-file", "-t", "refs/tags/v3"] stdin=null
+   git ["-C", "repo", "cat-file", "tag", "refs/tags/v3"] stdin=null
+== create_annotated_tag ["repo", "bad..name", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "m"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git tag failed (exit 128): <stderr of git tag>","evidence":{"argv":["git","-C","repo","tag","-a","--no-sign","--cleanup=verbatim","-m","m\n","--","bad..name","f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"],"exit_code":128,"stderr":"<stderr of git tag>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/bad..name^{commit}"] stdin=null
+   git ["-C", "repo", "tag", "-a", "--no-sign", "--cleanup=verbatim", "-m", "m\n", "--", "bad..name", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"] stdin=null
+== create_annotated_tag ["repo", "v4", "nope", "m"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git tag failed (exit 128): <stderr of git tag>","evidence":{"argv":["git","-C","repo","tag","-a","--no-sign","--cleanup=verbatim","-m","m\n","--","v4","nope"],"exit_code":128,"stderr":"<stderr of git tag>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v4^{commit}"] stdin=null
+   git ["-C", "repo", "tag", "-a", "--no-sign", "--cleanup=verbatim", "-m", "m\n", "--", "v4", "nope"] stdin=null
+== create_annotated_tag ["repo", "v4", "nope", "m"]
+   {"tagger": ["a", "b"]}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c failed (exit 128): <stderr of git tag>","evidence":{"argv":["git","-C","repo","-c","user.name=a","-c","user.email=b","tag","-a","--no-sign","--cleanup=verbatim","-m","m\n","--","v4","nope"],"exit_code":128,"stderr":"<stderr of git tag>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v4^{commit}"] stdin=null
+   git ["-C", "repo", "-c", "user.name=a", "-c", "user.email=b", "tag", "-a", "--no-sign", "--cleanup=verbatim", "-m", "m\n", "--", "v4", "nope"] stdin=null
+== create_annotated_tag ["repo", "light", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "m"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"refusing to create tag light: it already exists at 4a4e43ab05a2d6712ee75f46a592e617fa85e497","evidence":{"tag":"light","local_commit":"4a4e43ab05a2d6712ee75f46a592e617fa85e497","reason":"exists"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/light^{commit}"] stdin=null
+== create_annotated_tag ["repo", "v5", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "m"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git tag failed (exit 128): <stderr of git tag>","evidence":{"argv":["git","-C","repo","tag","-a","--no-sign","--cleanup=verbatim","-m","m\n","--","v5","f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"],"exit_code":128,"stderr":"<stderr of git tag>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v5^{commit}"] stdin=null
+   git ["-C", "repo", "tag", "-a", "--no-sign", "--cleanup=verbatim", "-m", "m\n", "--", "v5", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"] stdin=null
+   +repo: ref refs/tags/v5 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== create_annotated_tag ["repo", "v6", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "nul \u0000 inside"]
+#exception ValueError: embedded null byte
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v6^{commit}"] stdin=null

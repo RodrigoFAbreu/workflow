@@ -1,0 +1,47 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = 2e27d7db225019a18da26958a0e92ded6535074f
+== status_counts ["repo"]
+#json [0,0]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+== status_counts ["repo"]
+#json [3,2]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+== status_counts ["nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git status failed (exit 128): <stderr of git status>","evidence":{"argv":["git","-C","nowhere","-c","core.fsmonitor=false","status","--porcelain=v1","-z","--untracked-files=all","--no-renames"],"exit_code":128,"stderr":"<stderr of git status>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+== status_counts ["repo"]
+   {"config": ["-c", "bad"]}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git -c failed (exit 128): <stderr of git status>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","-c","bad","status","--porcelain=v1","-z","--untracked-files=all","--no-renames"],"exit_code":128,"stderr":"<stderr of git status>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "bad", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+== status_counts ["repo"]
+#json [2,1]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+== status_counts ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git status returned an unexpected record: 'M  '","evidence":{"stdout":"M  \u0000"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+== status_counts ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git status returned an unexpected record: 'MMxa'","evidence":{"stdout":"MMxa\u0000"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+== status_counts ["repo"]
+#json [1,0]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+attributes = 44ff2a9147c356a53df51b67454bcee64e6da665
+== status_counts ["repo"]
+   {"config": ["-c", "filter.plant.process=", "-c", "filter.plant.clean=", "-c", "filter.plant.smudge=", "-c", "filter.plant.required=false"]}
+#json [0,0]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "-c", "filter.plant.process=", "-c", "filter.plant.clean=", "-c", "filter.plant.smudge=", "-c", "filter.plant.required=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+== status_counts ["repo"]
+#json [0,0]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+   +repo: status '!! filter-ran'
+   +repo: file b'filter-ran' - e3b0c44298fc1c14
