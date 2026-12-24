@@ -10,10 +10,9 @@ use std::path::Path;
 
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::conv::{py_int_from_str, refuse_nul_path};
+use workflow_core::pyfmt::gzip::{GzipError, GzipFile};
 use workflow_core::pyfmt::os::{errno_error, oserror_text, str_units};
 use workflow_core::pyfmt::{py_repr_bytes, py_repr_code_points, py_strip};
-
-use crate::gzip::{GzipError, GzipFile};
 
 const BLOCK: usize = 512;
 /// `_EXTHEADER_READ_CHUNK`
@@ -57,15 +56,10 @@ pub(crate) enum TarFault {
 
 impl From<GzipError> for TarFault {
     fn from(error: GzipError) -> Self {
+        let text = error.message();
         match error {
-            GzipError::BadFile(text) => TarFault::Os(text),
-            GzipError::Eof => TarFault::Unreadable(
-                "Compressed file ended before the end-of-stream marker was reached".to_owned(),
-            ),
-            GzipError::Zlib(text) => {
-                TarFault::Unreadable(format!("Error -3 while decompressing data: {text}"))
-            }
-            GzipError::Os(error) => TarFault::Os(oserror_text(&error, None, None)),
+            GzipError::BadFile(_) | GzipError::Os(_) => TarFault::Os(text),
+            GzipError::Eof | GzipError::Zlib(_) => TarFault::Unreadable(text),
         }
     }
 }
@@ -285,7 +279,7 @@ enum Extension {
 }
 
 pub(crate) struct TarFile {
-    file: GzipFile,
+    file: GzipFile<File>,
     /// Where the next header starts.
     offset: i128,
     global: Headers,

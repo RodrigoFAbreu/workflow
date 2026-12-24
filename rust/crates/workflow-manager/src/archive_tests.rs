@@ -1,11 +1,10 @@
-//! `inflate`, `gzip` and `tar` against CPython 3.14. Python makes the files, from fixed seeds, and
+//! `tar` against CPython 3.14. Python makes the files, from fixed seeds, and
 //! says what it reads from them; damaged ones must fail at the same place with the same words.
 
 use std::fs::{self, File};
 
 use serde_json::{json, Value};
 
-use crate::gzip::{GzipError, GzipFile};
 use crate::package::mkdtemp;
 use crate::release::sha256;
 use crate::tar::{TarFault, TarFile};
@@ -14,46 +13,7 @@ use crate::tar::{TarFault, TarFile};
 mod python;
 
 /// `CASES` holds seeds. `answer(random)` returns the file and what Python reads from it.
-const COMMON: &str = r#"
-import base64, gzip, hashlib, io, random, struct, tarfile, zlib
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
-
-def member(random, data, damage=True):
-    """One gzip member; now and then with optional header fields, or a wrong trailer."""
-    level, strategy = random.randint(0, 9), random.choice([0, 0, 0, 1, 2, 3, 4])
-    packer = zlib.compressobj(level, zlib.DEFLATED, -15, random.randint(1, 9), strategy)
-    body = b""
-    for start in range(0, len(data) or 1, step := random.choice([1 << 30, 70000, 5000])):
-        body += packer.compress(data[start:start + step])
-        if random.random() < .3:
-            body += packer.flush(random.choice([zlib.Z_SYNC_FLUSH, zlib.Z_FULL_FLUSH, zlib.Z_PARTIAL_FLUSH]))
-    body += packer.flush()
-    flags = random.choice([0, 0, 0, 2, 4, 8, 16, 31])
-    header = b"\x1f\x8b\x08" + bytes([flags]) + b"\0\0\0\0\2\xff"
-    header += (b"\3\0abc" if flags & 4 else b"") + (b"name\0" if flags & 8 else b"")
-    header += (b"note\0" if flags & 16 else b"") + (b"hc" if flags & 2 else b"")
-    crc, size = zlib.crc32(data), len(data)
-    if damage and random.random() < .1:
-        crc, size = random.choice([(crc ^ 1, size), (crc, size + 1), (0, size)])
-    return header + body + struct.pack("<II", crc, size)
-
-def mutate(random, data, most=3):
-    data = bytearray(data)
-    for _ in range(random.randint(1, most)):
-        at = random.randrange(len(data) + 1)
-        what = random.randrange(7)
-        if what == 0:
-            del data[at:]
-        elif what == 1:
-            del data[at:at + random.choice([1, 2, 512])]
-        elif what == 2:
-            data[at:at] = random.choice([b"\0", b"\xff", bytes(512), random.randbytes(3)])
-        elif at < len(data):
-            data[at] = random.choice([data[at] ^ 1 << random.randrange(8), random.randrange(256), 0, 32, 255])
-    return bytes(data)
-"#;
+const COMMON: &str = include_str!("../../workflow-pyvalue/tests/python/gzip_files.py");
 
 fn compare(script: &str, seeds: usize, answer: impl Fn(File, &Value) -> Value) {
     if !python::available() {
@@ -80,68 +40,6 @@ fn compare(script: &str, seeds: usize, answer: impl Fn(File, &Value) -> Value) {
 
 fn unbase64(text: &str) -> Vec<u8> {
     workflow_core::pyfmt::conv::py_b64decode(&json!(text)).unwrap()
-}
-
-/// What each read of a sequence gives, and the failure that ends it.
-const READS: &str = r#"
-def answer(random):
-    kinds = [lambda n: random.randbytes(n), lambda n: bytes(n), lambda n: bytes(random.choices(b"abcd", k=n)),
-             lambda n: (random.randbytes(300) * (n // 300 + 1))[:n],
-             lambda n: (b"The quick brown fox %d\n" % random.randrange(99) * (n // 20 + 1))[:n]]
-    sizes = [0, 1, 700, 40000, 131071, 131072, 131073, 262144, 300000]
-    file = b"".join(member(random, random.choice(kinds)(random.choice(sizes))) + bytes(random.choice([0, 0, 3]))
-                    for _ in range(random.choice([1, 1, 1, 2, 3])))
-    if random.random() < .6:
-        file = mutate(random, file)
-    asked, found = [], []
-    opened = gzip.GzipFile(fileobj=io.BytesIO(file))
-    for _ in range(40):
-        seek = random.random() < .2
-        number = random.choice([1, 512, 1024, 100000, 131072, 131073, 270000, 1 << 20])
-        asked.append([seek, number])
-        try:
-            if seek:
-                opened.seek(number)
-                found.append(opened.tell())
-            else:
-                data = opened.read(number)
-                found.append([len(data), sha(data), opened.tell()])
-        except (zlib.error, EOFError, OSError) as exc:
-            found.append(str(exc))
-            break
-    return file, asked, found
-"#;
-
-#[test]
-fn a_gzip_file_reads_as_in_python() {
-    compare(READS, 100, |file, asked| {
-        let mut file = GzipFile::new(file);
-        let mut found = Vec::new();
-        for step in asked.as_array().unwrap() {
-            let number = step[1].as_u64().unwrap();
-            let result = if step[0] == json!(true) {
-                file.seek(number as i64).map(|()| json!(file.tell()))
-            } else {
-                let data = file.read(number as usize);
-                data.map(|data| json!([data.len(), sha256(&data), file.tell()]))
-            };
-            match result {
-                Ok(value) => found.push(value),
-                Err(error) => {
-                    found.push(json!(gzip_text(error)));
-                    break;
-                }
-            }
-        }
-        Value::Array(found)
-    });
-}
-
-fn gzip_text(error: GzipError) -> String {
-    match error.into() {
-        TarFault::Unreadable(text) | TarFault::Os(text) => text,
-        TarFault::Python(error) => panic!("{error:?}"),
-    }
 }
 
 /// Members with every kind of header, damaged below the compression and in it, read as
