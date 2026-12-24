@@ -47,7 +47,7 @@ trunk = 9706838d368deabc1e4fbba7779a966a31ae6337
    git ["-C", "repo", "rev-parse", "-q", "--verify", "MERGE_HEAD"] stdin=null
    git ["-C", "repo", "merge", "--abort"] stdin=null
 == merge_trunk ["repo", "origin", "main"]
-#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"merging origin/main failed","evidence":{"argv":["git","-C","repo","merge","--no-ff","--no-edit","refs/remotes/origin/main"],"exit_code":128,"stderr":"<stderr of git merge>","conflicts":[],"aborted":false}}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"merging origin/main failed","evidence":{"argv":["git","-C","repo","merge","--no-ff","--no-edit","refs/remotes/origin/main"],"exit_code":128,"stderr":"error: in the way","conflicts":[],"aborted":false}}
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
    git ["-C", "repo", "merge", "--no-ff", "--no-edit", "refs/remotes/origin/main"] stdin=null

@@ -8,7 +8,7 @@
     {"before": [["git", "repo", "config", "hook.x.event", "post-merge"]], "call": "config_probe", "args": ["repo", ["--get-regexp", "^hook\\."]]},
     {"call": "config_probe", "args": ["repo", ["--get-regexp", "["]]},
     {"call": "config_probe", "args": ["repo", ["--bad-option"]]},
-    {"call": "checkout_branch_at", "args": ["repo", "work", "$base"]},
+    {"before": [["git", "repo", "config", "--unset", "hook.x.event"]], "call": "checkout_branch_at", "args": ["repo", "work", "$base"]},
     {"call": "checkout_branch_at", "args": ["repo", "work", "$one"]},
     {"call": "checkout_branch_at", "args": ["repo", "work", "nope"]},
     {"call": "switch", "args": ["repo", "main"]}

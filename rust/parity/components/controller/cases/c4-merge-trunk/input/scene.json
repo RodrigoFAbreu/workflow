@@ -18,7 +18,7 @@
     {"call": "merge_trunk", "args": ["repo", "origin", "main"]},
     {"call": "merge_trunk", "args": ["repo", "origin", "absent"]},
     {"before": [["git", "repo", "switch", "-q", "conflict"], {"write": "repo/kept.txt", "text": "untracked\n"}], "call": "merge_trunk", "args": ["repo", "origin", "main"]},
-    {"before": [["git", "repo", "switch", "-q", "in-the-way"], {"write": "repo/trunk.txt", "text": "untracked\n"}], "call": "merge_trunk", "args": ["repo", "origin", "main"]},
+    {"before": [["git", "repo", "switch", "-q", "in-the-way"], {"write": "repo/trunk.txt", "text": "untracked\n"}], "call": "merge_trunk", "args": ["repo", "origin", "main"], "replies": [null, {"exit": 128, "err": "error: in the way\n"}]},
     {"before": [{"remove": "repo/trunk.txt"}, ["git", "repo", "switch", "-q", "conflict"]], "call": "merge_trunk", "args": ["repo", "origin", "main"], "replies": [null, null, null, null, {"exit": 128, "err": "fatal: no\n"}]}
   ]
 }

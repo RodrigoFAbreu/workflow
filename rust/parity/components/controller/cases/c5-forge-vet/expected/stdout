@@ -83,12 +83,12 @@ base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
 #json null
    env unchanged
    git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
-== forge.vet_gh ["/usr/bin/env", "/bin"]
-#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '/usr/bin/env' is inside the repository or a worktree","evidence":{"argv":["/usr/bin/env","pr","list"]}}
+== forge.vet_gh ["$root/tools/gh", "$root/tools-link"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/tools/gh' is inside the repository or a worktree","evidence":{"argv":["<ROOT>/tools/gh","pr","list"]}}
    env unchanged
-   git ["-C", "/bin", "worktree", "list", "--porcelain"] stdin=b''
-== forge.vet_gh ["/usr/bin/env", "repo"]
-#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '/usr/bin/env' is inside the repository or a worktree","evidence":{"argv":["/usr/bin/env","pr","list"]}}
+   git ["-C", "<ROOT>/tools-link", "worktree", "list", "--porcelain"] stdin=b''
+== forge.vet_gh ["$root/tools/gh", "repo"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"the resolved gh '<ROOT>/tools/gh' is inside the repository or a worktree","evidence":{"argv":["<ROOT>/tools/gh","pr","list"]}}
    env unchanged
    git ["-C", "repo", "worktree", "list", "--porcelain"] stdin=b''
 == forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
