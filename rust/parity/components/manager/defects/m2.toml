@@ -1,0 +1,20 @@
+# Differences between the Manager's package.py and its port (rust/parity/README.md, "Defect register").
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["m2-manifest-lone-surrogate"]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["m2-manifest-deep"]
+
+[[defect]]
+id = "DIV-ARCHIVE-LIMITS"
+kind = "divergence"
+description = "A package is refused as unreadable when its headers and names hold more than 16 MiB, counting 512 bytes for each member and 32 for each number of a sparse map, when more than 300 extended headers stand in a row, or when a sparse map goes back to an earlier part of the archive more than 100 times (D-007). Python has no such limits: it keeps every header in memory, and it stops at about 330 extended headers with a RecursionError. A package that the Manager builds needs about 200 KiB, one extended header for a member, and no sparse map."
+link = ""
+cases = [
+  "m2-limit-long-link",
+  "m2-limit-chain",
+  "m2-limit-steps-back",
+]

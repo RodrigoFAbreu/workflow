@@ -7,14 +7,19 @@
 #![deny(clippy::undocumented_unsafe_blocks)]
 
 pub mod advice;
+#[cfg(test)]
+mod archive_tests;
 pub mod cli;
 pub mod compatibility;
 pub mod coverage;
+mod gzip;
+mod inflate;
 pub mod install;
 pub mod installation;
 pub mod package;
 mod parity_compatibility;
 pub mod parity_ops;
+mod parity_package;
 mod parity_release;
 mod parity_report;
 mod parity_retention_policy;
@@ -29,3 +34,4 @@ pub mod retention_prune;
 pub mod retention_run;
 pub mod retention_unattended;
 pub mod source;
+mod tar;

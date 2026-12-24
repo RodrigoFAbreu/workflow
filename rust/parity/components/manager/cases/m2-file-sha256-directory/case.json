@@ -1,0 +1,15 @@
+{
+  "id": "m2-file-sha256-directory",
+  "kind": "function",
+  "function": {
+    "python": "package_wrappers.file_sha256",
+    "rust_op": "package.file_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "d"
+  ],
+  "cwd_tree": true
+}

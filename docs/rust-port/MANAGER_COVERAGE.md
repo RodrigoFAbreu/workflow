@@ -10,10 +10,10 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 32 | 235 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 34 | 257 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 1 | 4 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 146 | 643 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 224 | 1341 | open: its slice has not landed, or left it for later |
+| `not-ported` | 222 | 1319 | open: its slice has not landed, or left it for later |
 | Total | 403 | 2223 | 37 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -255,8 +255,8 @@ in its own setting, so it needs its own verdict.
 | `test_release_source.py` | `TestPackageCommand` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_release_source.py` | `TestPinChecks` | 9 | 0 | `not-ported` | not yet mirrored |
 | `test_release_source.py` | `TestPins` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestRoundTrip` | 3 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestSafeExtraction` | 19 | 0 | `not-ported` | not yet mirrored |
+| `test_release_source.py` | `TestRoundTrip` | 3 | 0 | `mirrored` | what the class says about extraction: the files, modes and version of the release, no staging directory, a carried manifest of another version, an existing destination. The archive is written by the case generator, since building a package is not ported. The m2-extract, m2-version-other and m2-dest-* cases `rust/parity/components/manager/tools/gen_m2_cases.py`, `rust/crates/workflow-manager/src/package.rs` |
+| `test_release_source.py` | `TestSafeExtraction` | 19 | 0 | `mirrored` | every crafted archive of the class: links, devices, unsafe and outside paths, a wrong top directory, duplicates, extra and missing members, digests, modes, a malformed or missing manifest, an empty and a corrupt archive; the size limit is reached with a claimed size instead of a patched constant. The m2-member-*, m2-manifest-*, m2-files-*, m2-contents-*, m2-mode-*, m2-directories-differ, m2-top-other, m2-tar-zeros, m2-gzip-test-suite and m2-extract cases, which also record what is left on disk `rust/parity/components/manager/tools/gen_m2_cases.py`, `rust/crates/workflow-manager/src/package.rs` |
 | `test_release_source.py` | `TestSha256Sums` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_release_source.py` | `TestSnapshots` | 9 | 0 | `not-ported` | not yet mirrored |
 | `test_release_source.py` | `TestSourceSelection` | 7 | 0 | `not-ported` | not yet mirrored |
