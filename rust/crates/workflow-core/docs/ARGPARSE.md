@@ -87,6 +87,29 @@ match p.parse_args(&argv, &FormatEnv::from_process()) {
   pipes), the description through `textwrap.fill`, the `options` section, the invocation
   column (`max_help_position` 24), help lines through `textwrap.wrap`, Unicode `strip()`.
 
+## Commands with their help (the second `workflow` CLI shape)
+
+- `.epilog(text)` and `.raw_description()` (`RawDescriptionHelpFormatter`: the description and
+  the epilog as written; without it both are wrapped); `set_description` and `set_epilog` for a
+  parser `add_parser` made.
+- `set_subparsers_metavar(name)` after `add_subparsers`: it stands for the choices in the usage,
+  the help and the `required` and `invalid choice` errors. `set_summary(text)` on a child is
+  `add_parser(help=)`: the parent's help lists the child with it. A child without it is not
+  listed. A child has its parent's help action, raise mode and colour, and may have subparsers
+  of its own.
+- `Arg::version(function)`: a flag that, at the moment it is read, calls the function, prints
+  its text and a newline as they are and exits with status 0, with nothing in the namespace (a
+  custom action that calls `print`, not `action="version"`, which wraps its text). An error
+  earlier on the command line wins; anything after it is not read.
+- `usage_error(message, env)` is `parser.error(message)` for a caller's own check.
+  `ParseError::with_hint` appends a program's own line to either kind of error, as an overridden
+  `error()` does.
+- `parse_args_os(argv, env)` takes `OsString`s ([`os_args`]): `os_args::decode` gives a value's
+  bytes back, and the usage errors show a byte that is not UTF-8 as `\udcXX`, as Python's
+  stderr does. Two differences, only in the text of an error: the texts `\U0010ff80` to
+  `\U0010ffff` typed as text are shown as `\udc80` to `\udcff`, and a real character U+10FF80 to
+  U+10FFFF is shown as its four bytes.
+
 ## Raise mode contract (`raise_on_error`, the protocol's `_Parser`)
 
 Every error ends the parse with `ParseError::Raised(message)`, where `message` is `str(exc)`
@@ -116,14 +139,12 @@ with `message` as in the table; `-h` gives `Exit { status: 0, stdout: help, stde
 
 ## Unsupported (refused by the builder with a panic)
 
-Positionals other than the one subparsers action or one `nargs='?'` store; usage or help of a
-parser with subparsers
-(so subparsers need a raising parser without a help action, and a subparser cannot have one);
-subparser keyword arguments (aliases, help, title, `prog`); choices and defaults other than
+More than one positional (the subparsers action counts as one); subparser keyword arguments
+other than `help` (aliases, title, `prog`); choices and defaults other than
 strings on a plain string store; `set_defaults`; the actions `store_const`, `store_false`,
-`append`, `append_const`, `count`, `extend`, `version`, `BooleanOptionalAction`; `nargs`
+`append`, `append_const`, `count`, `extend`, the stdlib's `version`, `BooleanOptionalAction`; `nargs`
 `'*'`, `'+'`, `REMAINDER` and `'?'` on an optional; explicit `dest=`;
-`%` in help (its expansion) and `%(prog)` in the description; `usage=`, `epilog=`,
+`%` in help (its expansion) and `%(prog)` in the description or epilog; `usage=`,
 `parents=`, other formatter classes, `prefix_chars`, `fromfile_prefix_chars`,
 `argument_default`, `conflict_handler='resolve'` (a conflicting option string panics),
 arguments added after `add_subparsers` (they panic), `exit_on_error=False`, `parse_intermixed_args`, `deprecated=`, argument groups with titles.
