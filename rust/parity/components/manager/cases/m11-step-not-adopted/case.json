@@ -1,0 +1,15 @@
+{
+  "id": "m11-step-not-adopted",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.step_for",
+    "rust_op": "retention_policy.step_for",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "not-adopted",
+    "/a b"
+  ]
+}

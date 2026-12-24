@@ -1,0 +1,44 @@
+{
+  "id": "m11-serialize-odd",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.serialize_record",
+    "rust_op": "retention_policy.serialize_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b": [
+        1,
+        {
+          "__float__": "1.0"
+        },
+        true,
+        null,
+        0,
+        {
+          "__float__": "-0.0"
+        },
+        10000000000000000000000000000000000000000,
+        {
+          "__float__": "1e+16"
+        },
+        {
+          "__float__": "nan"
+        },
+        {
+          "__float__": "-inf"
+        }
+      ],
+      "a": {
+        "￿": 1,
+        "😀": 2,
+        "Z": {},
+        "": []
+      },
+      "é ": "\"\\/\u0000\u001f\b\f\n\r\t€"
+    }
+  ]
+}

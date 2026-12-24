@@ -1,0 +1,15 @@
+{
+  "id": "m11-holds-short-digest",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.holds",
+    "rust_op": "retention_policy.holds",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "Adopt the retention policy 5fa01cefcc02.",
+    "5fa01cefcc02"
+  ]
+}

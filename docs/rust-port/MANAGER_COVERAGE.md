@@ -10,10 +10,10 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 3 | 14 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 11 | 77 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 0 | 0 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 146 | 643 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 254 | 1566 | open: its slice has not landed, or left it for later |
+| `not-ported` | 246 | 1503 | open: its slice has not landed, or left it for later |
 | Total | 403 | 2223 | 37 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -312,16 +312,16 @@ in its own setting, so it needs its own verdict.
 | `test_retention_cleanup.py` | `TestPreview` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_cleanup.py` | `TestRealRules` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_cleanup.py` | `TestSelect` | 15 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_policy.py` | `TestAdopt` | 18 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_policy.py` | `TestAgeKey` | 3 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_policy.py` | `TestBlockLastLine` | 4 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_policy.py` | `TestAdopt` | 18 | 0 | `not-ported` | apply is ported (the m11-adopt-* and m11-apply-* cases); the command, its preview and its exit codes are not yet |
+| `test_retention_policy.py` | `TestAgeKey` | 3 | 0 | `mirrored` | the age key's limits, digest and description: the m11-errors-age-only-*, m11-errors-thresholds-*, m11-digest-* and m11-describe-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |
+| `test_retention_policy.py` | `TestBlockLastLine` | 4 | 0 | `mirrored` | the adopted block with and without unattended authority, and which adoption gives it: the m11-block-adopted-* and m11-load-adopted-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |
 | `test_retention_policy.py` | `TestDocs` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_policy.py` | `TestFollowUps` | 6 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_policy.py` | `TestFollowUps` | 6 | 0 | `not-ported` | the record's time and the folder's fsync are ported; the command, its help and the page's wording are not yet |
 | `test_retention_policy.py` | `TestNothingElse` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_policy.py` | `TestReport` | 9 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_policy.py` | `TestSchema` | 24 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_policy.py` | `TestStates` | 13 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_policy.py` | `TestStepFor` | 3 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_policy.py` | `TestSchema` | 24 | 0 | `mirrored` | the schema, the limits, links and other files in the way, and a load that never fails: the m11-errors-*, m11-shown-* and m11-load-* cases, and the Rust tests for special files `rust/parity/components/manager/tools/gen_m11_cases.py`, `rust/crates/workflow-manager/src/retention_policy.rs` |
+| `test_retention_policy.py` | `TestStates` | 13 | 0 | `mirrored` | every state with its mode, and the tampered and misshapen records: the m11-load-*, m11-record-* and m11-timestamp-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |
+| `test_retention_policy.py` | `TestStepFor` | 3 | 0 | `mirrored` | the step and the block of every state: the m11-step-* and m11-block-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |
 | `test_retention_run.py` | `TestAgeOnlyConfirmedRun` | 1 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_run.py` | `TestDocsSayExitCodes` | 3 | 0 | `exempt-candidate` | checks the wording of the documentation and of Python source text about one exit-code rule; the rule has behaviour tests of its own |
 | `test_retention_run.py` | `TestEndToEnd` | 1 | 0 | `not-ported` | not yet mirrored |
@@ -347,13 +347,13 @@ in its own setting, so it needs its own verdict.
 | `test_retention_status.py` | `TestRealScript` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_status.py` | `TestRendering` | 8 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_unattended.py` | `TestCleanupPreview` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_unattended.py` | `TestDescribe` | 1 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_unattended.py` | `TestDigest` | 2 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_unattended.py` | `TestDescribe` | 1 | 0 | `mirrored` | the settings line: the m11-describe-unattended-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |
+| `test_retention_unattended.py` | `TestDigest` | 2 | 0 | `mirrored` | the digest with and without the unattended key: the m11-digest-* and m11-canonical-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |
 | `test_retention_unattended.py` | `TestFailSafe` | 3 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_unattended.py` | `TestKey` | 13 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_unattended.py` | `TestKey` | 13 | 0 | `mirrored` | the unattended object's keys, types, limits and cross rules: the m11-errors-unattended-* and m11-load-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |
 | `test_retention_unattended.py` | `TestPage` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_unattended.py` | `TestSentences` | 15 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_unattended.py` | `TestText` | 14 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_unattended.py` | `TestSentences` | 15 | 0 | `not-ported` | both sentences and their refusals are ported (the m11-holds-* and m11-adopt-keyed-* cases); the command is not yet |
+| `test_retention_unattended.py` | `TestText` | 14 | 0 | `not-ported` | unattended_lines is ported (the m11-lines-* cases); the status, adoption and cleanup output that prints it is not yet |
 | `test_retention_unattended_prune.py` | `TestApplyFailures` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_unattended_prune.py` | `TestArgv` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_unattended_prune.py` | `TestAuditFailures` | 5 | 0 | `not-ported` | not yet mirrored |

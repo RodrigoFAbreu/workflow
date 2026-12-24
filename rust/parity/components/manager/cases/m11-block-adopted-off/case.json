@@ -1,0 +1,30 @@
+{
+  "id": "m11-block-adopted-off",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.block",
+    "rust_op": "retention_policy.block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "state": "adopted",
+      "mode": "off",
+      "policy": {
+        "schema_version": 1,
+        "mode": "off",
+        "thresholds": {
+          "finished_items": 10,
+          "finished_folder_mib": 500,
+          "archives": 20,
+          "prunable_archives": 5
+        }
+      },
+      "digest": "5fa01cefcc02203bca455416b220cca79da62c2b281d36bed3c30b4731574fa7",
+      "adopted_at": "2026-11-18T10:00:00Z"
+    },
+    "/t"
+  ]
+}

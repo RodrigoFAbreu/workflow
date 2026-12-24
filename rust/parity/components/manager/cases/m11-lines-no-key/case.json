@@ -1,0 +1,27 @@
+{
+  "id": "m11-lines-no-key",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.unattended_lines",
+    "rust_op": "retention_policy.unattended_lines",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "state": "not-adopted",
+      "policy": {
+        "schema_version": 1,
+        "mode": "both",
+        "thresholds": {
+          "finished_items": 10,
+          "finished_folder_mib": 500,
+          "archives": 20,
+          "prunable_archives": 5
+        }
+      }
+    },
+    "/t"
+  ]
+}

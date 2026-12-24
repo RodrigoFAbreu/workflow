@@ -1,0 +1,14 @@
+{
+  "id": "m11-timestamp-fraction",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy._is_timestamp",
+    "rust_op": "retention_policy.is_timestamp",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "2026-11-18T10:00:00.0Z"
+  ]
+}

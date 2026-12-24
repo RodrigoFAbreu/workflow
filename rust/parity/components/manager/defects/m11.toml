@@ -1,0 +1,20 @@
+# Differences between the Manager's retention_policy.py and its port
+# (rust/parity/README.md, "Defect register").
+
+[[defect]]
+id = "DIV-POLICY-DEEP-PROBLEM"
+kind = "divergence"
+description = "A policy file or an adoption record that nests deeper than 1,000 levels is always refused with Python's RecursionError text (D-011). Python names a repeated key or a lone surrogate in it instead. For a record the state is then invalid, not record-invalid; mode off is in force either way."
+link = ""
+cases = [
+  "m11-load-record-late-duplicate",
+]
+
+[[defect]]
+id = "DIV-POLICY-SURROGATE-KEY"
+kind = "divergence"
+description = "An object with both a lone surrogate in a key and a repeated key is refused for the surrogate (D-006), where Python names the repeated key. The state and the mode are the same."
+link = ""
+cases = [
+  "m11-load-policy-surrogate-key-duplicate",
+]

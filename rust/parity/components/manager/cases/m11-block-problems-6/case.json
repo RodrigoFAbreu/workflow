@@ -1,0 +1,25 @@
+{
+  "id": "m11-block-problems-6",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.block",
+    "rust_op": "retention_policy.block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "state": "invalid",
+      "problems": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    "/t"
+  ]
+}

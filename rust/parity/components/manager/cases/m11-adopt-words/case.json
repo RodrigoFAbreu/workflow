@@ -1,0 +1,26 @@
+{
+  "id": "m11-adopt-words",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.adopt",
+    "rust_op": "retention_policy.adopt",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    "Yes:   ADOPT\n the  Retention policy 5FA01CEFCC02. é😀"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "utc-now",
+      "where": "stdout:$.adopted_at"
+    },
+    {
+      "name": "utc-now",
+      "where": "file:target/.workflow-manager/retention-adoption.json:$.adopted_at"
+    }
+  ]
+}
