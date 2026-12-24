@@ -5,6 +5,7 @@
 //! `tests/frozen/mod.rs`), never the repository's installed `scripts/`.
 
 mod frozen;
+mod program;
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
@@ -293,9 +294,9 @@ fn argv_environment_and_flags_match_python() {
 fn fake_git_dir() -> PathBuf {
     let dir = SystemTempRoot.make_dir("wf-core-fakegit-").unwrap();
     let script = dir.join("git");
-    std::fs::write(
+    program::write_program(
         &script,
-        "#!/bin/sh\nfor last; do :; done\ncase \"$last\" in\n\
+        &"#!/bin/sh\nfor last; do :; done\ncase \"$last\" in\n\
          badboth) printf '\\377'; printf '\\376' >&2; exit 1;;\n\
          goodout_baderr_rc3) printf 'ok'; printf '\\376' >&2; exit 3;;\n\
          crlf) printf 'a\\r\\nb\\rc\\r\\n';;\n\
@@ -305,9 +306,7 @@ fn fake_git_dir() -> PathBuf {
          *) exec /usr/bin/env PATH='@PATH@' git \"$@\";;\n\
          esac\nexit 0\n"
             .replace("@PATH@", &std::env::var("PATH").unwrap()),
-    )
-    .unwrap();
-    std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
+    );
     dir
 }
 
