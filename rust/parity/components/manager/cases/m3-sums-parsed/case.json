@@ -1,0 +1,15 @@
+{
+  "id": "m3-sums-parsed",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.parse_sums_text",
+    "rust_op": "source.parse_sums_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  workflow-1.2.3.tar.gz\ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc  é\n",
+    "NAME"
+  ]
+}

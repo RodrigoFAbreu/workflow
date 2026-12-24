@@ -1,0 +1,16 @@
+{
+  "id": "m3-location-default",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.location",
+    "rust_op": "source.location",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "https://github.com/RodrigoFAbreu/workflow/releases/download/v{version}/",
+    "1.2.3",
+    "SHA256SUMS"
+  ]
+}

@@ -1,0 +1,24 @@
+# Differences between the Manager's source.py and its port (rust/parity/README.md, "Defect register").
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = [
+  "m3-listing-lone-surrogate",
+  "m3-inspect-lone-surrogate",
+  "m3-local-lone-surrogate",
+]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = [
+  "m3-listing-deep",
+  "m3-inspect-deep",
+  "m3-local-deep",
+]
+
+[[defect]]
+id = "DIV-SNAPSHOT-LEFT"
+kind = "divergence"
+description = "When a local release directory has a manifest whose record lacks a field that only the last check reads, such as sha256, Python raises a KeyError and leaves its private copy in the temporary directory. The port raises the same error and removes the copy, as both do after every other failure (D-009)."
+link = ""
+cases = ["m3-local-no-digest"]

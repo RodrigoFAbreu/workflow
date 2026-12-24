@@ -1,0 +1,98 @@
+{
+  "id": "m3-version-cached_manifest",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.run",
+    "rust_op": "source.run",
+    "rust_shim": [
+      "sh",
+      "-c",
+      "umask 022; TMPDIR=\"$PWD/tmp\" exec \"$0\"",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "start": "chmod -R go-w .",
+      "listing": "export LC_ALL=C; { find . -mindepth 1 -printf '%m %y %P %l\\n'; find . -type f ! -name SOURCE -exec sha256sum {} +; cat cache/*/SOURCE; } 2>/dev/null | sed -E \"s/(workflow-release-|\\.90\\.[12]\\.0\\.)[a-z0-9_]{8}/\\1RANDOM/g; s|$PWD|CWD|g\" | sort",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "source",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "cached_manifest",
+        "version": "../escaped"
+      },
+      {
+        "call": "cached_manifest",
+        "version": "2.12"
+      },
+      {
+        "call": "cached_manifest",
+        "version": "v90.1.0"
+      },
+      {
+        "call": "cached_manifest",
+        "version": ""
+      },
+      {
+        "call": "cached_manifest",
+        "version": "a/b"
+      },
+      {
+        "call": "cached_manifest",
+        "version": "90.1.0/../90.1.0"
+      },
+      {
+        "call": "cached_manifest",
+        "version": "90.1.0\n"
+      },
+      {
+        "call": "cached_manifest",
+        "version": "090.1.0"
+      },
+      {
+        "call": "cached_manifest",
+        "version": "٩.1.0"
+      },
+      {
+        "call": "cached_manifest",
+        "version": null
+      },
+      {
+        "call": "cached_manifest",
+        "version": 123
+      },
+      {
+        "call": "cached_manifest",
+        "version": true
+      },
+      {
+        "call": "cached_manifest",
+        "version": {
+          "__float__": "1.5"
+        }
+      },
+      {
+        "call": "cached_manifest",
+        "version": [
+          "1.2.3"
+        ]
+      },
+      {
+        "call": "cached_manifest",
+        "version": {
+          "a": 1
+        }
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

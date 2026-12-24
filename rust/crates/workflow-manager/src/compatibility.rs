@@ -126,7 +126,7 @@ pub fn le(a: &Value, b: &Value) -> Result<bool, WorkflowError> {
 pub fn recorded_release(installation: Option<&Installation>) -> Option<String> {
     let name = &installation?.workflow_version;
     match name {
-        Value::Str(text) if source::is_strict_version(name) => Some(text.clone()),
+        Value::Str(text) if source::is_strict_version(text) => Some(text.clone()),
         _ => None,
     }
 }
@@ -1524,12 +1524,12 @@ const TEMP_FIXED: [&str; 3] = ["/tmp", "/var/tmp", "/usr/tmp"];
 /// `versions` are the releases the resolver will open under the cache.
 pub fn plan_destinations(
     release_cache: Option<&OsStr>,
-    environ: &Environ<'_>,
+    environ: Environ,
     target: &Path,
     versions: &[String],
 ) -> Result<Destinations, PlanError> {
     let protected = protected_set(target)?;
-    let root = os::py_realpath(&source::cache_root(release_cache, environ)?)?;
+    let root = os::py_realpath(&source::cache_root(release_cache.map(Path::new), environ)?)?;
     let shown = os::path_text(&root);
     if let Some(hit) = inside(&root, &protected) {
         let hit = os::path_text(hit);

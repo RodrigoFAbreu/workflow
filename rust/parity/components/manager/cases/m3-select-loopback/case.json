@@ -1,0 +1,17 @@
+{
+  "id": "m3-select-loopback",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.select",
+    "rust_op": "source.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    {
+      "WORKFLOW_MANAGER_RELEASE_SOURCE": "http://127.0.0.1:1/{version}"
+    }
+  ]
+}

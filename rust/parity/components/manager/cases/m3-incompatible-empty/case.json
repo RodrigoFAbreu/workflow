@@ -1,0 +1,16 @@
+{
+  "id": "m3-incompatible-empty",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.incompatible",
+    "rust_op": "source.incompatible",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "1.2.3",
+    "9.0.0",
+    ""
+  ]
+}

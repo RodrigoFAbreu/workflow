@@ -1,0 +1,16 @@
+{
+  "id": "m3-location-root",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.location",
+    "rust_op": "source.location",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "/",
+    "1.2.3",
+    "a"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "m3-select-file",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.select",
+    "rust_op": "source.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "file:///x/{version}",
+    {}
+  ]
+}

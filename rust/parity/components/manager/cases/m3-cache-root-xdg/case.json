@@ -1,0 +1,18 @@
+{
+  "id": "m3-cache-root-xdg",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.cache_root",
+    "rust_op": "source.cache_root",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "",
+    {
+      "WORKFLOW_MANAGER_RELEASE_CACHE": "",
+      "XDG_CACHE_HOME": "x"
+    }
+  ]
+}

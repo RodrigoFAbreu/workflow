@@ -1,0 +1,87 @@
+{
+  "id": "m3-read",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.run",
+    "rust_op": "source.run",
+    "rust_shim": [
+      "sh",
+      "-c",
+      "umask 022; TMPDIR=\"$PWD/tmp\" exec \"$0\"",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "start": "chmod -R go-w .",
+      "listing": "export LC_ALL=C; { find . -mindepth 1 -printf '%m %y %P %l\\n'; find . -type f ! -name SOURCE -exec sha256sum {} +; cat cache/*/SOURCE; } 2>/dev/null | sed -E \"s/(workflow-release-|\\.90\\.[12]\\.0\\.)[a-z0-9_]{8}/\\1RANDOM/g; s|$PWD|CWD|g\" | sort",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "source",
+      "pins": "pins.json",
+      "discover": false
+    },
+    [
+      {
+        "call": "read",
+        "version": "90.1.0",
+        "name": "workflow-90.1.0.manifest.json",
+        "cap": 4529
+      },
+      {
+        "call": "read",
+        "version": "90.1.0",
+        "name": "workflow-90.1.0.manifest.json",
+        "cap": 4528
+      },
+      {
+        "call": "read",
+        "version": "90.1.0",
+        "name": "workflow-90.1.0.manifest.json",
+        "cap": 0
+      },
+      {
+        "call": "read",
+        "version": "90.1.0",
+        "name": "workflow-90.1.0.manifest.json",
+        "cap": 4529,
+        "seconds": 0
+      },
+      {
+        "call": "read",
+        "version": "90.1.0",
+        "name": "workflow-90.1.0.manifest.json",
+        "cap": 0,
+        "seconds": 0
+      },
+      {
+        "call": "read",
+        "version": "90.1.0",
+        "name": "none",
+        "cap": 1
+      },
+      {
+        "call": "read",
+        "version": "..",
+        "name": "none",
+        "cap": 1
+      },
+      {
+        "call": "sh",
+        "command": ": > source/90.1.0/empty"
+      },
+      {
+        "call": "read",
+        "version": "90.1.0",
+        "name": "empty",
+        "cap": 0,
+        "seconds": 0
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}
