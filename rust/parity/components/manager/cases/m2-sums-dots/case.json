@@ -1,0 +1,18 @@
+{
+  "id": "m2-sums-dots",
+  "kind": "function",
+  "function": {
+    "python": "package_wrappers.sha256sums_text",
+    "rust_op": "package.sha256sums_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "d/..",
+      "d/."
+    ]
+  ],
+  "cwd_tree": true
+}

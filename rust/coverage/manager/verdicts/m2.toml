@@ -1,0 +1,11 @@
+# package.py, without building a package.
+
+["test_release_source.py::TestSafeExtraction"]
+verdict = "mirrored"
+reason = "every crafted archive of the class: links, devices, unsafe and outside paths, a wrong top directory, duplicates, extra and missing members, digests, modes, a malformed or missing manifest, an empty and a corrupt archive; the size limit is reached with a claimed size instead of a patched constant. The m2-member-*, m2-manifest-*, m2-files-*, m2-contents-*, m2-mode-*, m2-directories-differ, m2-top-other, m2-tar-zeros, m2-gzip-test-suite and m2-extract cases, which also record what is left on disk"
+evidence = ["rust/parity/components/manager/tools/gen_m2_cases.py", "rust/crates/workflow-manager/src/package.rs"]
+
+["test_release_source.py::TestRoundTrip"]
+verdict = "mirrored"
+reason = "what the class says about extraction: the files, modes and version of the release, no staging directory, a carried manifest of another version, an existing destination. The archive is written by the case generator, since building a package is not ported. The m2-extract, m2-version-other and m2-dest-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m2_cases.py", "rust/crates/workflow-manager/src/package.rs"]

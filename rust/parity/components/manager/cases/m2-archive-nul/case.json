@@ -1,0 +1,16 @@
+{
+  "id": "m2-archive-nul",
+  "kind": "function",
+  "function": {
+    "python": "package_wrappers.extract",
+    "rust_op": "package.extract",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "a\u0000",
+    "dest"
+  ],
+  "cwd_tree": true
+}

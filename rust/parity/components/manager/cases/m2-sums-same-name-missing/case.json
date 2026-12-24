@@ -1,0 +1,18 @@
+{
+  "id": "m2-sums-same-name-missing",
+  "kind": "function",
+  "function": {
+    "python": "package_wrappers.sha256sums_text",
+    "rust_op": "package.sha256sums_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "x/none",
+      "none"
+    ]
+  ],
+  "cwd_tree": true
+}

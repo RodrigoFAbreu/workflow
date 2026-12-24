@@ -1,0 +1,16 @@
+{
+  "id": "m2-member-mode-base-256",
+  "kind": "function",
+  "function": {
+    "python": "package_wrappers.extract",
+    "rust_op": "package.extract",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "p.tar.gz",
+    "dest"
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "m2-name-too-long",
+  "kind": "function",
+  "function": {
+    "python": "package_wrappers.extract",
+    "rust_op": "package.extract",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "p.tar.gz",
+    "dest"
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:is not a readable package"
+    },
+    {
+      "name": "staging-name",
+      "where": "stdout:re:is not a readable package"
+    }
+  ]
+}
