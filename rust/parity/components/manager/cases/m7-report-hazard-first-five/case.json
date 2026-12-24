@@ -1,0 +1,113 @@
+{
+ "id": "m7-report-hazard-first-five",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.report",
+  "rust_op": "compatibility.report",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "d/0",
+      "d/1",
+      "d/2",
+      "d/3",
+      "d/4",
+      "d/5",
+      "d/6",
+      "d/7",
+      "scripts/0",
+      "scripts/1",
+      "scripts/2",
+      "scripts/3",
+      "scripts/4"
+     ]
+    }
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "t/.workflow-manager/installation.json",
+    {
+     "schema_version": 1,
+     "workflow_version": "2.12.0",
+     "profile": "runtime",
+     "upstream": {
+      "name": "x"
+     },
+     "installed_at": "2000-01-01T00:00:00Z",
+     "managed": {}
+    }
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/WORKFLOW_STATE.json",
+    {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "p": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      },
+      "r": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      }
+     }
+    }
+   ],
+   [
+    "write",
+    "t/docs/ACTIVE_MILESTONE.md",
+    "milestone\n"
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/WORKFLOW_CONFIG.json",
+    {
+     "default_workflow_version": "2.2"
+    }
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/registry/p-artifacts.json",
+    {
+     "plan_stage": {},
+     "implementation_stage": {
+      "protected_prefixes": [
+       "d/"
+      ]
+     }
+    }
+   ],
+   [
+    "repo",
+    "t"
+   ]
+  ]
+ }
+}

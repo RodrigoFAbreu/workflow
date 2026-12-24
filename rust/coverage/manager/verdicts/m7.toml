@@ -1,0 +1,77 @@
+# The report of compatibility.py. Classes that drive a command or coverage.py stay open for the
+# slices that port them.
+
+["test_compatibility.py::TestReader"]
+verdict = "mirrored"
+reason = "managed, unmanaged and corrupt records, the items and configuration read, active and legacy, the gate policy, and that reading writes nothing: the m6-read-* and m7-report-* and m7-damaged-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/parity/components/manager/tools/gen_m7_cases.py"]
+
+["test_compatibility.py::TestIncompleteInspection"]
+verdict = "mirrored"
+reason = "every kind of damaged state, item, declaration and configuration and each skipped Git read, with the finding, headline and exit code it gives: the m7-damaged-*, m7-report-filter and m7-edges-problems cases; the filter selections themselves are the m6-read-filter-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py", "rust/parity/components/manager/tools/gen_m6_cases.py"]
+
+["test_compatibility.py::TestTrailers"]
+verdict = "mirrored"
+reason = "both trailer searches, an unborn HEAD and the report's trailer-shaped wording: the m6-read-trailer-*, m7-report-every-signal and m7-report-no-head cases"
+evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/parity/components/manager/tools/gen_m7_cases.py"]
+
+["test_compatibility.py::TestTables"]
+verdict = "mirrored"
+reason = "the three tables for every built-in release, the gate modes and the coverage titles: the m7-tables case. The comparisons with the Workflow package stay tests of the Python"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py", "rust/crates/workflow-manager/src/compatibility/releases.rs"]
+
+["test_compatibility.py::TestHazardV240001"]
+verdict = "mirrored"
+reason = "protected paths by stage, phase and item type, removals, the fallback rule and the old-target warning: the m7-report-hazard* and m7-edges-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py", "rust/crates/workflow-manager/src/compatibility/report.rs"]
+
+["test_compatibility.py::TestUnclassifiedPaths"]
+verdict = "mirrored"
+reason = "unclassified paths per stage and the installation record's exclusion: the m7-report-hazard* and m7-edges-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py"]
+
+["test_compatibility.py::TestLegacy"]
+verdict = "mirrored"
+reason = "the legacy finding and every refusal and offer of retirement: the m7-report-legacy and m7-edges-* cases. The comparison with the Workflow's writer stays a test of the Python"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py"]
+
+["test_compatibility.py::TestGatesChange"]
+verdict = "mirrored"
+reason = "crossing 2.8.0 with and without a policy, outside the range, and a gate change from a manifest block: the m7-report-gates-* and m7-blocks-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py"]
+
+["test_compatibility.py::TestDowngrade"]
+verdict = "mirrored"
+reason = "the crossed boundaries, each signal present and absent, the witnesses, plan inputs, trailers and suffixed checkpoint ids: the m7-report-every-signal*, m7-edges-* and m7-published-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py"]
+
+["test_compatibility.py::TestRetiredDefault"]
+verdict = "mirrored"
+reason = "the retired \"2.1\" default before, at and after 2.10.0: the m7-report-default-21-* and m7-edges-target-* cases, and m6-constants for the next step's text"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py", "rust/parity/components/manager/tools/gen_m6_cases.py"]
+
+["test_compatibility.py::TestMiscFindings"]
+verdict = "mirrored"
+reason = "dirty tree, worktrees, new-work-only notes, the refusals, the unverified-release note, headlines and exit codes: the m7-report-*, m7-damaged-* and m7-edges-* cases, and m6-recorded-release-*"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py", "rust/parity/components/manager/tools/gen_m6_cases.py"]
+
+["test_compatibility.py::TestReportText"]
+verdict = "mirrored"
+reason = "every m7 report case compares the whole text and every recovery command: updated time, withheld and downgrade steps and quoted targets among them"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py"]
+
+["test_release_metadata.py::TestTheDeclarativeDetectors"]
+verdict = "mirrored"
+reason = "each detector kind with a match and a near miss: the m7-blocks-* and m7-anywhere-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py"]
+
+["test_release_metadata.py::TestTheResolver"]
+verdict = "mirrored"
+reason = "built-in data over a block, missing blocks and items, the range's direction and the catalog finding, and that none withholds a write: the m7-blocks-*, m7-releases-ranges and m7-data-withheld-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py"]
+
+["test_release_metadata.py::TestTheListedReleasesOfTheMetadata"]
+verdict = "mirrored"
+reason = "newest listed and read, and the latest of an explicit run with its note for each reason to drop a release: the m7-releases-latest case"
+evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py"]

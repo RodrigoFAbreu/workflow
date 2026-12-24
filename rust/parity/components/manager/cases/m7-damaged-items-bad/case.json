@@ -1,0 +1,184 @@
+{
+ "id": "m7-damaged-items-bad",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.report",
+  "rust_op": "compatibility.report",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "refusal": {
+      "kind": "drift",
+      "message": "drift:\n  modified: a"
+     }
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "refusal": {
+      "kind": "collision",
+      "message": "in the way",
+      "details": [
+       "x"
+      ]
+     }
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "refusal": {
+      "kind": "collision",
+      "message": "in the way",
+      "details": [
+       "a directory is in the way"
+      ]
+     }
+    }
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "t/.workflow-manager/installation.json",
+    {
+     "schema_version": 1,
+     "workflow_version": "2.12.0",
+     "profile": "runtime",
+     "upstream": {
+      "name": "x"
+     },
+     "installed_at": "2000-01-01T00:00:00Z",
+     "managed": {}
+    }
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/WORKFLOW_STATE.json",
+    {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "a": 3,
+      "b": {
+       "phase": 1
+      },
+      "c": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "3",
+       "work_item_type": "process"
+      },
+      "d": {
+       "phase": "ODD",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      },
+      "e": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": 2,
+       "parent_work_item_id": []
+      },
+      "F/..": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      },
+      "g\nh": {
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      },
+      "i:j": {
+       "phase": "LEGACY_READY",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process"
+      }
+     }
+    }
+   ],
+   [
+    "write",
+    "t/docs/ACTIVE_MILESTONE.md",
+    "milestone\n"
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/WORKFLOW_CONFIG.json",
+    {
+     "default_workflow_version": "2.2"
+    }
+   ],
+   [
+    "repo",
+    "t"
+   ]
+  ]
+ }
+}

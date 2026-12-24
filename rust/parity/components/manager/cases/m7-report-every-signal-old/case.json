@@ -1,0 +1,360 @@
+{
+ "id": "m7-report-every-signal-old",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.report",
+  "rust_op": "compatibility.report",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.4.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.5.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.5.1",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.6.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.7.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.8.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.9.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.9.1",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.9.2",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.10.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.11.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "read": "t",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.4.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ]
+    }
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "t/.workflow-manager/installation.json",
+    {
+     "schema_version": 1,
+     "workflow_version": "2.5.0",
+     "profile": "runtime",
+     "upstream": {
+      "name": "x"
+     },
+     "installed_at": "2000-01-01T00:00:00Z",
+     "managed": {}
+    }
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/WORKFLOW_STATE.json",
+    {
+     "schema_version": 1,
+     "active_work_item_id": "a",
+     "work_items": {
+      "a": {
+       "phase": "AMENDING_PLAN",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process",
+       "feedback_layout": "scoped",
+       "checkpoints": {
+        "CP1": {
+         "status": "NEEDS_REVALIDATION"
+        },
+        "CP2B": {}
+       },
+       "plan_review_binding": {
+        "x": 1
+       },
+       "gate_evidence": [
+        1
+       ],
+       "reopenings": [
+        {
+         "basis": "POLICY_SATISFIED"
+        }
+       ]
+      },
+      "b": {
+       "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+       "governing_workflow_version": "2.2",
+       "work_item_type": "process",
+       "implementation_review_stages": [
+        {
+         "verdict_sha256": "s"
+        }
+       ],
+       "plan_approval": {
+        "status": "SUPERSEDED"
+       },
+       "amendment_history": [
+        {
+         "n": 1
+        }
+       ],
+       "resolved_review_content_id": "r",
+       "consumed_plan_review_content_ids": [
+        "c"
+       ],
+       "acceptance_satisfaction": {
+        "run_ref": "u",
+        "reviewer_model": "m"
+       },
+       "gate_policy_adoption": true,
+       "gate_policy_floor": 0
+      },
+      "c": {
+       "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+       "governing_workflow_version": "2.1",
+       "work_item_type": "product"
+      },
+      "done": {
+       "phase": "MILESTONE_COMPLETE",
+       "governing_workflow_version": "1",
+       "work_item_type": null
+      }
+     }
+    }
+   ],
+   [
+    "write",
+    "t/docs/ACTIVE_MILESTONE.md",
+    "milestone\n"
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/WORKFLOW_CONFIG.json",
+    {
+     "default_workflow_version": "2.2"
+    }
+   ],
+   [
+    "mkdir",
+    "t/.ai-review/a/plan-inputs"
+   ],
+   [
+    "json",
+    "t/docs/ai-workflow/registry/a-registry.json",
+    {
+     "checkpoints": [
+      {
+       "id": "CP3C"
+      },
+      {
+       "id": "CP4"
+      }
+     ]
+    }
+   ],
+   [
+    "repo",
+    "t",
+    "one"
+   ],
+   [
+    "write",
+    "t/.git/ai-workflow/checkpoint-claims/a.amendment.json",
+    "{}"
+   ],
+   [
+    "git",
+    "t",
+    "commit",
+    "-q",
+    "--allow-empty",
+    "-m",
+    "x\n\nWorkflow-Activation: 2.2"
+   ],
+   [
+    "git",
+    "t",
+    "commit",
+    "-q",
+    "--allow-empty",
+    "-m",
+    "y\n\nWorkflow-Legacy-Retirement: done"
+   ],
+   [
+    "repo",
+    "t"
+   ]
+  ]
+ }
+}

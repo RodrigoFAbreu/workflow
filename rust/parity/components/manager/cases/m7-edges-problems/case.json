@@ -1,0 +1,218 @@
+{
+ "id": "m7-edges-problems",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.report",
+  "rust_op": "compatibility.report",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.12.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "holds_data": false,
+     "problems": [
+      "the repository is not managed (no installation record)",
+      "docs/ai-workflow/WORKFLOW_STATE.json has schema_version 9",
+      "docs/ai-workflow/WORKFLOW_STATE.json cannot be read",
+      "docs/ACTIVE_MILESTONE.md and docs/ai-workflow/registry/x.json.json.bak",
+      "docs/ai-workflow/registry/.json docs/ai-workflow/requirements/a b.json",
+      "not a Git repository",
+      "`git status` failed",
+      "partial-clone detection failed",
+      "this is a partial clone",
+      "a configured Git x",
+      "the amendment witnesses cannot be listed",
+      "schema_version alone",
+      "something else",
+      ""
+     ],
+     "installation_error": "the record is bad",
+     "items": [
+      {
+       "id": "\u00e9\u00e9\u00e9",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "missing_templates": []
+    },
+    "inputs": {
+     "target_version": "2.4.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "refusal": null
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.12.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "holds_data": true,
+     "problems": [
+      "the repository is not managed (no installation record)",
+      "docs/ai-workflow/WORKFLOW_STATE.json has schema_version 9",
+      "docs/ai-workflow/WORKFLOW_STATE.json cannot be read",
+      "docs/ACTIVE_MILESTONE.md and docs/ai-workflow/registry/x.json.json.bak",
+      "docs/ai-workflow/registry/.json docs/ai-workflow/requirements/a b.json",
+      "not a Git repository",
+      "`git status` failed",
+      "partial-clone detection failed",
+      "this is a partial clone",
+      "a configured Git x",
+      "the amendment witnesses cannot be listed",
+      "schema_version alone",
+      "something else",
+      ""
+     ],
+     "installation_error": "the record is bad",
+     "items": [
+      {
+       "id": "\u00e9\u00e9\u00e9",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "missing_templates": []
+    },
+    "inputs": {
+     "target_version": "2.4.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "refusal": null
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.12.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "holds_data": true,
+     "problems": [
+      "the repository is not managed (no installation record)",
+      "docs/ai-workflow/WORKFLOW_STATE.json has schema_version 9",
+      "docs/ai-workflow/WORKFLOW_STATE.json cannot be read",
+      "docs/ACTIVE_MILESTONE.md and docs/ai-workflow/registry/x.json.json.bak",
+      "docs/ai-workflow/registry/.json docs/ai-workflow/requirements/a b.json",
+      "not a Git repository",
+      "`git status` failed",
+      "partial-clone detection failed",
+      "this is a partial clone",
+      "a configured Git x",
+      "the amendment witnesses cannot be listed",
+      "schema_version alone",
+      "something else",
+      ""
+     ],
+     "installation_error": "the record is bad",
+     "items": [
+      {
+       "id": "\u00e9\u00e9\u00e9",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "missing_templates": [
+      "docs/ACTIVE_MILESTONE.md"
+     ]
+    },
+    "inputs": {
+     "target_version": "2.4.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ],
+     "refusal": null
+    }
+   }
+  ]
+ ]
+}

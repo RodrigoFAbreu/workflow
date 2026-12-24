@@ -1,0 +1,2845 @@
+{
+ "id": "m7-blocks-partial",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.report",
+  "rust_op": "compatibility.report",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.12.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.6.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.6.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.0.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.0.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.1.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.1.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.6.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.6.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.9.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.5.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.5.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "2.3.1",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "3.0.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.4.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.7.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "2.8.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "4.0.0",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "3.0.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.3.1",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "state": {
+      "schema_version": 1,
+      "work_items": {},
+      "k": 1,
+      "a": [
+       {
+        "k": true
+       },
+       {
+        "k": null
+       },
+       {
+        "k": "1"
+       },
+       {
+        "k": {
+         "__float__": "1.5"
+        }
+       }
+      ]
+     },
+     "items": [
+      {
+       "id": "a",
+       "phase": "PLANNING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": 1
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "b",
+       "phase": "ODD",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": true
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "c",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": null
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "d",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "f": false
+       },
+       "declarations": null,
+       "registry_ids": []
+      },
+      {
+       "id": "e",
+       "phase": "IMPLEMENTING",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {},
+       "declarations": null,
+       "registry_ids": []
+      }
+     ],
+     "holds_data": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "3.6.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "metadata": {
+      "versions": [
+       "3.0.0",
+       "3.1.0",
+       "3.2.0",
+       "3.3.0",
+       "3.4.0",
+       "3.5.0",
+       "3.6.0"
+      ],
+      "blocks": {
+       "3.0.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "P\nsecond",
+         "undetectable": "",
+         "signals": [
+          {
+           "name": "key",
+           "label": "label of key",
+           "detect": {
+            "kind": "state-key",
+            "key": "k"
+           }
+          },
+          {
+           "name": "value",
+           "label": "label of value",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": 1
+           }
+          },
+          {
+           "name": "true",
+           "label": "label of true",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": true
+           }
+          },
+          {
+           "name": "null",
+           "label": "label of null",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": null
+           }
+          },
+          {
+           "name": "text",
+           "label": "label of text",
+           "detect": {
+            "kind": "state-value",
+            "key": "k",
+            "value": "1"
+           }
+          },
+          {
+           "name": "governing",
+           "label": "label of governing",
+           "detect": {
+            "kind": "item-governing",
+            "value": "2.2"
+           }
+          },
+          {
+           "name": "phase",
+           "label": "label of phase",
+           "detect": {
+            "kind": "item-phase",
+            "phases": [
+             "PLANNING",
+             "ODD"
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "label": "label of field",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": 1
+           }
+          },
+          {
+           "name": "field-null",
+           "label": "label of field-null",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": null
+           }
+          },
+          {
+           "name": "field-bool",
+           "label": "label of field-bool",
+           "detect": {
+            "kind": "item-field",
+            "key": "f",
+            "value": false
+           }
+          }
+         ]
+        },
+        "new_work_only": [
+         "one",
+         "two"
+        ],
+        "gate_default_change": "\u00e9lan changes",
+        "conformance": {
+         "suites": {},
+         "portability_exceptions": []
+        },
+        "unknown_key": {
+         "x": 1
+        }
+       },
+       "3.1.0": null,
+       "3.2.0": {
+        "schema_version": 1
+       },
+       "3.3.0": {
+        "schema_version": 1,
+        "new_work_only": []
+       },
+       "3.4.0": {
+        "schema_version": 1,
+        "downgrade_boundary": {
+         "posture": "only a posture",
+         "undetectable": "a hazard"
+        },
+        "gate_default_change": ""
+       },
+       "3.5.0": {
+        "schema_version": 1,
+        "gate_default_change": "gates again"
+       }
+      },
+      "unreadable": {
+       "3.6.0": "timed out"
+      },
+      "catalog_incomplete": "the listing may be truncated",
+      "listing": "truncated"
+     },
+     "latest_note": "note"
+    }
+   }
+  ]
+ ]
+}

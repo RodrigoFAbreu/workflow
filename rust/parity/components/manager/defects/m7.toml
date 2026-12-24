@@ -1,0 +1,14 @@
+# Differences between the Manager's report (compatibility.py) and its port
+# (rust/parity/README.md, "Defect register").
+
+[[defect]]
+id = "DIV-REPORT-RECURSION"
+kind = "divergence"
+description = "A downgrade report searches the state for keys and values by recursion. Python runs out of its recursion limit on a state nested just under 1,000 levels and raises RecursionError; the port, which reads documents up to 1,000 levels (D-011), prints the report. No Workflow writes such a state."
+link = ""
+cases = ["m7-deep-state-999"]
+
+# The findings of a target that holds Workflow data fail closed on the refusal.
+[[extend]]
+id = "DIV-NESTING"
+cases = ["m7-data-computed-fails"]

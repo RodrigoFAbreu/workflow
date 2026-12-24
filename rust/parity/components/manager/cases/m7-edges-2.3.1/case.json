@@ -1,0 +1,734 @@
+{
+ "id": "m7-edges-2.3.1",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.report",
+  "rust_op": "compatibility.report",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.3.1",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "items": [
+      {
+       "id": "a",
+       "phase": "AMENDING_PLAN",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "feedback_layout": "scoped"
+       },
+       "declarations": null,
+       "registry_ids": [
+        "CP2B",
+        "CP3"
+       ]
+      },
+      {
+       "id": "b",
+       "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "amendment_history": [
+         1
+        ]
+       },
+       "declarations": {
+        "plan_stage": {
+         "protected_paths": [
+          "docs/ai-workflow/REVIEW_PROTOCOL.md"
+         ],
+         "excluded_prefixes": [
+          "scripts/"
+         ],
+         "excluded_paths": {
+          "CLAUDE.md": "r"
+         }
+        },
+        "implementation_stage": {
+         "protected_prefixes": [
+          "scripts/"
+         ],
+         "excluded_paths": [
+          ".gitignore"
+         ],
+         "excluded_prefixes": [
+          ".claude/"
+         ]
+        }
+       },
+       "registry_ids": [
+        "CP1A"
+       ]
+      },
+      {
+       "id": "c",
+       "phase": "LEGACY_READY",
+       "governing": "1",
+       "work_item_type": null,
+       "parent": null,
+       "entry": {},
+       "declarations": {
+        "plan_stage": {},
+        "implementation_stage": null
+       },
+       "registry_ids": []
+      }
+     ],
+     "state": {
+      "schema_version": 1,
+      "work_items": {
+       "a": {
+        "phase": "AMENDING_PLAN",
+        "governing_workflow_version": "2.2",
+        "work_item_type": "process",
+        "feedback_layout": "scoped",
+        "checkpoints": {
+         "CP1": {
+          "status": "NEEDS_REVALIDATION"
+         },
+         "CP2B": {}
+        },
+        "plan_review_binding": {
+         "x": 1
+        },
+        "gate_evidence": [
+         1
+        ],
+        "reopenings": [
+         {
+          "basis": "POLICY_SATISFIED"
+         }
+        ]
+       },
+       "b": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": "2.2",
+        "work_item_type": "process",
+        "implementation_review_stages": [
+         {
+          "verdict_sha256": "s"
+         }
+        ],
+        "plan_approval": {
+         "status": "SUPERSEDED"
+        },
+        "amendment_history": [
+         {
+          "n": 1
+         }
+        ],
+        "resolved_review_content_id": "r",
+        "consumed_plan_review_content_ids": [
+         "c"
+        ],
+        "acceptance_satisfaction": {
+         "run_ref": "u",
+         "reviewer_model": "m"
+        },
+        "gate_policy_adoption": true,
+        "gate_policy_floor": 0
+       },
+       "": {
+        "": {
+         "reopenings": 1
+        }
+       }
+      },
+      "gate_evidence": [],
+      "run_ref": "",
+      "gate_policy_floor": {},
+      "gate_policy_adoption": null
+     },
+     "plan_inputs_dirs": [
+      ".ai-review/a/plan-inputs"
+     ],
+     "amendment_witnesses": [
+      "a.amendment.json"
+     ],
+     "retirement_trailer": true,
+     "activation_trailer": true,
+     "config_default": "2.2",
+     "worktree_count": 2,
+     "dirty": true
+    },
+    "inputs": {
+     "target_version": "2.3.1",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.3.1",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "items": [
+      {
+       "id": "a",
+       "phase": "AMENDING_PLAN",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "feedback_layout": "scoped"
+       },
+       "declarations": null,
+       "registry_ids": [
+        "CP2B",
+        "CP3"
+       ]
+      },
+      {
+       "id": "b",
+       "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "amendment_history": [
+         1
+        ]
+       },
+       "declarations": {
+        "plan_stage": {
+         "protected_paths": [
+          "docs/ai-workflow/REVIEW_PROTOCOL.md"
+         ],
+         "excluded_prefixes": [
+          "scripts/"
+         ],
+         "excluded_paths": {
+          "CLAUDE.md": "r"
+         }
+        },
+        "implementation_stage": {
+         "protected_prefixes": [
+          "scripts/"
+         ],
+         "excluded_paths": [
+          ".gitignore"
+         ],
+         "excluded_prefixes": [
+          ".claude/"
+         ]
+        }
+       },
+       "registry_ids": [
+        "CP1A"
+       ]
+      },
+      {
+       "id": "c",
+       "phase": "LEGACY_READY",
+       "governing": "1",
+       "work_item_type": null,
+       "parent": null,
+       "entry": {},
+       "declarations": {
+        "plan_stage": {},
+        "implementation_stage": null
+       },
+       "registry_ids": []
+      }
+     ],
+     "state": {
+      "schema_version": 1,
+      "work_items": {
+       "a": {
+        "phase": "AMENDING_PLAN",
+        "governing_workflow_version": "2.2",
+        "work_item_type": "process",
+        "feedback_layout": "scoped",
+        "checkpoints": {
+         "CP1": {
+          "status": "NEEDS_REVALIDATION"
+         },
+         "CP2B": {}
+        },
+        "plan_review_binding": {
+         "x": 1
+        },
+        "gate_evidence": [
+         1
+        ],
+        "reopenings": [
+         {
+          "basis": "POLICY_SATISFIED"
+         }
+        ]
+       },
+       "b": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": "2.2",
+        "work_item_type": "process",
+        "implementation_review_stages": [
+         {
+          "verdict_sha256": "s"
+         }
+        ],
+        "plan_approval": {
+         "status": "SUPERSEDED"
+        },
+        "amendment_history": [
+         {
+          "n": 1
+         }
+        ],
+        "resolved_review_content_id": "r",
+        "consumed_plan_review_content_ids": [
+         "c"
+        ],
+        "acceptance_satisfaction": {
+         "run_ref": "u",
+         "reviewer_model": "m"
+        },
+        "gate_policy_adoption": true,
+        "gate_policy_floor": 0
+       },
+       "": {
+        "": {
+         "reopenings": 1
+        }
+       }
+      },
+      "gate_evidence": [],
+      "run_ref": "",
+      "gate_policy_floor": {},
+      "gate_policy_adoption": null
+     },
+     "plan_inputs_dirs": [
+      ".ai-review/a/plan-inputs"
+     ],
+     "amendment_witnesses": [
+      "a.amendment.json"
+     ],
+     "retirement_trailer": true,
+     "activation_trailer": true,
+     "config_default": "2.2",
+     "worktree_count": 2,
+     "dirty": true
+    },
+    "inputs": {
+     "target_version": "2.4.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.3.1",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "items": [
+      {
+       "id": "a",
+       "phase": "AMENDING_PLAN",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "feedback_layout": "scoped"
+       },
+       "declarations": null,
+       "registry_ids": [
+        "CP2B",
+        "CP3"
+       ]
+      },
+      {
+       "id": "b",
+       "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "amendment_history": [
+         1
+        ]
+       },
+       "declarations": {
+        "plan_stage": {
+         "protected_paths": [
+          "docs/ai-workflow/REVIEW_PROTOCOL.md"
+         ],
+         "excluded_prefixes": [
+          "scripts/"
+         ],
+         "excluded_paths": {
+          "CLAUDE.md": "r"
+         }
+        },
+        "implementation_stage": {
+         "protected_prefixes": [
+          "scripts/"
+         ],
+         "excluded_paths": [
+          ".gitignore"
+         ],
+         "excluded_prefixes": [
+          ".claude/"
+         ]
+        }
+       },
+       "registry_ids": [
+        "CP1A"
+       ]
+      },
+      {
+       "id": "c",
+       "phase": "LEGACY_READY",
+       "governing": "1",
+       "work_item_type": null,
+       "parent": null,
+       "entry": {},
+       "declarations": {
+        "plan_stage": {},
+        "implementation_stage": null
+       },
+       "registry_ids": []
+      }
+     ],
+     "state": {
+      "schema_version": 1,
+      "work_items": {
+       "a": {
+        "phase": "AMENDING_PLAN",
+        "governing_workflow_version": "2.2",
+        "work_item_type": "process",
+        "feedback_layout": "scoped",
+        "checkpoints": {
+         "CP1": {
+          "status": "NEEDS_REVALIDATION"
+         },
+         "CP2B": {}
+        },
+        "plan_review_binding": {
+         "x": 1
+        },
+        "gate_evidence": [
+         1
+        ],
+        "reopenings": [
+         {
+          "basis": "POLICY_SATISFIED"
+         }
+        ]
+       },
+       "b": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": "2.2",
+        "work_item_type": "process",
+        "implementation_review_stages": [
+         {
+          "verdict_sha256": "s"
+         }
+        ],
+        "plan_approval": {
+         "status": "SUPERSEDED"
+        },
+        "amendment_history": [
+         {
+          "n": 1
+         }
+        ],
+        "resolved_review_content_id": "r",
+        "consumed_plan_review_content_ids": [
+         "c"
+        ],
+        "acceptance_satisfaction": {
+         "run_ref": "u",
+         "reviewer_model": "m"
+        },
+        "gate_policy_adoption": true,
+        "gate_policy_floor": 0
+       },
+       "": {
+        "": {
+         "reopenings": 1
+        }
+       }
+      },
+      "gate_evidence": [],
+      "run_ref": "",
+      "gate_policy_floor": {},
+      "gate_policy_adoption": null
+     },
+     "plan_inputs_dirs": [
+      ".ai-review/a/plan-inputs"
+     ],
+     "amendment_witnesses": [
+      "a.amendment.json"
+     ],
+     "retirement_trailer": true,
+     "activation_trailer": true,
+     "config_default": "2.2",
+     "worktree_count": 2,
+     "dirty": true
+    },
+    "inputs": {
+     "target_version": "2.5.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ]
+    }
+   },
+   {
+    "facts": {
+     "target": "/r",
+     "managed": true,
+     "installation": {
+      "schema_version": 1,
+      "workflow_version": "2.3.1",
+      "profile": "runtime",
+      "upstream": {
+       "name": "x"
+      },
+      "installed_at": "2000-01-01T00:00:00Z",
+      "managed": {}
+     },
+     "options": true,
+     "items": [
+      {
+       "id": "a",
+       "phase": "AMENDING_PLAN",
+       "governing": "2.2",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "feedback_layout": "scoped"
+       },
+       "declarations": null,
+       "registry_ids": [
+        "CP2B",
+        "CP3"
+       ]
+      },
+      {
+       "id": "b",
+       "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+       "governing": "2.1",
+       "work_item_type": "process",
+       "parent": null,
+       "entry": {
+        "amendment_history": [
+         1
+        ]
+       },
+       "declarations": {
+        "plan_stage": {
+         "protected_paths": [
+          "docs/ai-workflow/REVIEW_PROTOCOL.md"
+         ],
+         "excluded_prefixes": [
+          "scripts/"
+         ],
+         "excluded_paths": {
+          "CLAUDE.md": "r"
+         }
+        },
+        "implementation_stage": {
+         "protected_prefixes": [
+          "scripts/"
+         ],
+         "excluded_paths": [
+          ".gitignore"
+         ],
+         "excluded_prefixes": [
+          ".claude/"
+         ]
+        }
+       },
+       "registry_ids": [
+        "CP1A"
+       ]
+      },
+      {
+       "id": "c",
+       "phase": "LEGACY_READY",
+       "governing": "1",
+       "work_item_type": null,
+       "parent": null,
+       "entry": {},
+       "declarations": {
+        "plan_stage": {},
+        "implementation_stage": null
+       },
+       "registry_ids": []
+      }
+     ],
+     "state": {
+      "schema_version": 1,
+      "work_items": {
+       "a": {
+        "phase": "AMENDING_PLAN",
+        "governing_workflow_version": "2.2",
+        "work_item_type": "process",
+        "feedback_layout": "scoped",
+        "checkpoints": {
+         "CP1": {
+          "status": "NEEDS_REVALIDATION"
+         },
+         "CP2B": {}
+        },
+        "plan_review_binding": {
+         "x": 1
+        },
+        "gate_evidence": [
+         1
+        ],
+        "reopenings": [
+         {
+          "basis": "POLICY_SATISFIED"
+         }
+        ]
+       },
+       "b": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "governing_workflow_version": "2.2",
+        "work_item_type": "process",
+        "implementation_review_stages": [
+         {
+          "verdict_sha256": "s"
+         }
+        ],
+        "plan_approval": {
+         "status": "SUPERSEDED"
+        },
+        "amendment_history": [
+         {
+          "n": 1
+         }
+        ],
+        "resolved_review_content_id": "r",
+        "consumed_plan_review_content_ids": [
+         "c"
+        ],
+        "acceptance_satisfaction": {
+         "run_ref": "u",
+         "reviewer_model": "m"
+        },
+        "gate_policy_adoption": true,
+        "gate_policy_floor": 0
+       },
+       "": {
+        "": {
+         "reopenings": 1
+        }
+       }
+      },
+      "gate_evidence": [],
+      "run_ref": "",
+      "gate_policy_floor": {},
+      "gate_policy_adoption": null
+     },
+     "plan_inputs_dirs": [
+      ".ai-review/a/plan-inputs"
+     ],
+     "amendment_witnesses": [
+      "a.amendment.json"
+     ],
+     "retirement_trailer": true,
+     "activation_trailer": true,
+     "config_default": "2.2",
+     "worktree_count": 2,
+     "dirty": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "writes": [
+      "scripts/workflow_state.py",
+      "scripts/workflow_fingerprint.py",
+      ".claude/commands/plan.md",
+      "docs/ai-workflow/REVIEW_PROTOCOL.md",
+      ".workflow-manager/installation.json",
+      "CLAUDE.md",
+      ".gitignore"
+     ]
+    }
+   }
+  ]
+ ]
+}

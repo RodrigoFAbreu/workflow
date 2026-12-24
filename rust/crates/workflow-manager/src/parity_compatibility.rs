@@ -382,7 +382,7 @@ fn work_in_flight(flight: &facts::WorkInFlight) -> Value {
 }
 
 /// `b:` text is latin-1 for the bytes of a path.
-fn bytes_path(text: &str) -> PathBuf {
+pub(crate) fn bytes_path(text: &str) -> PathBuf {
     match text.strip_prefix("b:") {
         Some(bytes) => OsString::from_vec(bytes.chars().map(|c| c as u8).collect()).into(),
         None => text.into(),
@@ -477,19 +477,19 @@ fn shown(command: Option<Command>) -> Outcome {
     }))
 }
 
-fn str(text: &str) -> Value {
+pub(crate) fn str(text: &str) -> Value {
     Value::Str(text.to_owned())
 }
 
-fn optional(text: Option<&str>) -> Value {
+pub(crate) fn optional(text: Option<&str>) -> Value {
     text.map_or(Value::None, str)
 }
 
-fn list(items: &[&str]) -> Value {
+pub(crate) fn list(items: &[&str]) -> Value {
     Value::List(items.iter().map(|item| str(item)).collect())
 }
 
-fn owned_list(items: &[String]) -> Value {
+pub(crate) fn owned_list(items: &[String]) -> Value {
     Value::List(items.iter().map(|item| str(item)).collect())
 }
 
@@ -501,7 +501,7 @@ fn paths(roots: &[PathBuf]) -> Outcome {
     Outcome::Value(path_list(roots))
 }
 
-fn dict<const N: usize>(items: [(&str, Value); N]) -> Value {
+pub(crate) fn dict<const N: usize>(items: [(&str, Value); N]) -> Value {
     let owned = items
         .into_iter()
         .map(|(key, value)| (key.to_owned(), value));
