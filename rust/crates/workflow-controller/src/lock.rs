@@ -582,8 +582,26 @@ mod tests {
 
     /// `test_probe_never_takes_the_lock`: the probe runs all the time and no acquire ever fails.
     /// Neither side starts a process, so the two really interleave.
+    ///
+    /// It runs in a process of its own: a child that another test starts holds a copy of every descriptor
+    /// until its `exec`, and so could hold the lock.
     #[test]
     fn the_probe_never_takes_the_lock() {
+        const ALONE: &str = "WORKFLOW_CONTROLLER_TEST_ALONE";
+        if std::env::var_os(ALONE).is_none() {
+            let name = "lock::tests::the_probe_never_takes_the_lock";
+            let mut alone = std::process::Command::new(std::env::current_exe().unwrap());
+            alone.args(["--exact", name, "--nocapture"]).env(ALONE, "1");
+            let done = alone.output().unwrap();
+            let output = String::from_utf8_lossy(&done.stdout);
+            assert!(
+                done.status.success(),
+                "{output}{}",
+                String::from_utf8_lossy(&done.stderr)
+            );
+            assert!(output.contains("1 passed"), "{output}");
+            return;
+        }
         let dir = Scratch::new("c2-probe");
         let stop = AtomicBool::new(false);
         let (acquires, answers) = std::thread::scope(|scope| {
