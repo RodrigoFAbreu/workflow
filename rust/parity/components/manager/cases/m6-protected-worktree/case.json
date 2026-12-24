@@ -1,0 +1,45 @@
+{
+  "id": "m6-protected-worktree",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.protected_set",
+    "rust_op": "compatibility.protected_set",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "linked"
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "write",
+        "t/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "t"
+      ],
+      [
+        "git",
+        "t",
+        "worktree",
+        "add",
+        "-q",
+        "{W}/linked",
+        "-b",
+        "side"
+      ]
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

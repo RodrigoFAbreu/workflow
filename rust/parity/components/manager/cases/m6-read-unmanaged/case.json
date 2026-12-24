@@ -1,0 +1,29 @@
+{
+  "id": "m6-read-unmanaged",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.read_repository",
+    "rust_op": "compatibility.read_repository",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t"
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "write",
+        "t/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "t"
+      ]
+    ]
+  }
+}

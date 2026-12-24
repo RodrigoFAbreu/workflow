@@ -1,0 +1,18 @@
+{
+  "id": "m6-git-command-parent",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.git_command",
+    "rust_op": "compatibility.git_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "a/../b",
+    [
+      "status"
+    ],
+    true
+  ]
+}

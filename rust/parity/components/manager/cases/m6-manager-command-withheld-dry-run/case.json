@@ -1,0 +1,21 @@
+{
+  "id": "m6-manager-command-withheld-dry-run",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.manager_command",
+    "rust_op": "compatibility.manager_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "update",
+      "--dry-run"
+    ],
+    null,
+    true,
+    "t",
+    []
+  ]
+}

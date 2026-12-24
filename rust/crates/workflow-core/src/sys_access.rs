@@ -6,7 +6,8 @@
 //! included. Rust's standard library has no binding, and the crate has no `libc` dependency,
 //! so this module declares the C symbols itself (the standard library already links the C
 //! library). It is the crate's only `unsafe` code: the crate root denies `unsafe_code`, and
-//! this module alone allows it.
+//! this module alone allows it. The Manager asks the same call whether a temporary directory can
+//! be written (`os.access(path, os.W_OK | os.X_OK)`).
 //!
 //! This is plain `access(2)`, which checks the **real** user and group ids: Python's
 //! `os.access(path, mode)` with `effective_ids=False` (the default). It is not
@@ -26,6 +27,8 @@ use crate::errors::WorkflowError;
 /// rather than passing a mode that may mean something else there.
 #[cfg(target_os = "linux")]
 const X_OK: c_int = 1;
+#[cfg(target_os = "linux")]
+const W_OK: c_int = 2;
 
 /// `AT_FDCWD` and `AT_SYMLINK_FOLLOW` on Linux; any other target fails to compile.
 #[cfg(target_os = "linux")]
@@ -48,12 +51,21 @@ extern "C" {
 /// Python's `ValueError("access: embedded null character in path")` before any system call, and
 /// a truncated path never reaches the kernel.
 pub fn executable(path: &Path) -> Result<bool, WorkflowError> {
+    allowed(path, X_OK)
+}
+
+/// `os.access(path, os.W_OK | os.X_OK)`: for a directory, whether entries can be made in it.
+pub fn writable_and_searchable(path: &Path) -> Result<bool, WorkflowError> {
+    allowed(path, W_OK | X_OK)
+}
+
+fn allowed(path: &Path, mode: c_int) -> Result<bool, WorkflowError> {
     let c_path = CString::new(path.as_os_str().as_bytes()).map_err(|_| {
         WorkflowError::builtin("ValueError", "access: embedded null character in path")
     })?;
     // SAFETY: `c_path` is a valid NUL-terminated string that outlives the call; `access`
     // only reads it and keeps no reference, and the mode is a plain integer.
-    let status = unsafe { access(c_path.as_ptr(), X_OK) };
+    let status = unsafe { access(c_path.as_ptr(), mode) };
     Ok(status == 0)
 }
 
@@ -108,6 +120,25 @@ mod tests {
         let err = executable(Path::new("a\0b")).unwrap_err();
         assert_eq!(err.class(), "ValueError");
         assert_eq!(err.message(), "access: embedded null character in path");
+    }
+
+    #[test]
+    fn a_directory_needs_both_bits_to_be_writable() {
+        let dir = crate::testdir::TestDir::new("sys-writable");
+        let root = std::fs::metadata("/proc/self").map(|m| std::os::unix::fs::MetadataExt::uid(&m));
+        for (mode, both) in [
+            (0o700, true),
+            (0o500, false),
+            (0o200, false),
+            (0o600, false),
+        ] {
+            std::fs::set_permissions(&*dir, std::fs::Permissions::from_mode(mode)).unwrap();
+            // Root may write and search every directory.
+            let expected = both || root.as_ref().is_ok_and(|uid| *uid == 0);
+            assert_eq!(writable_and_searchable(&dir).unwrap(), expected, "{mode:o}");
+        }
+        std::fs::set_permissions(&*dir, std::fs::Permissions::from_mode(0o700)).unwrap();
+        assert!(!writable_and_searchable(&dir.join("missing")).unwrap());
     }
 
     #[test]

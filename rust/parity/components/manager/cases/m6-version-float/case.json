@@ -1,0 +1,17 @@
+{
+  "id": "m6-version-float",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.versions",
+    "rust_op": "compatibility.versions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "__float__": "1.5"
+    },
+    "1"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "m6-plan-tmpdir-not-writable",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.plan_destinations",
+    "rust_op": "compatibility.plan_destinations",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "{W}/cache",
+    {
+      "TMPDIR": "{W}/tmp",
+      "TEMP": "{W}"
+    },
+    "t",
+    []
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "mkdir",
+        "tmp"
+      ],
+      [
+        "write",
+        "t/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "t"
+      ],
+      [
+        "chmod",
+        "tmp",
+        "500"
+      ]
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

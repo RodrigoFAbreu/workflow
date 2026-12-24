@@ -1,0 +1,55 @@
+{
+  "id": "m6-plan-worktree-common-directory",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.plan_destinations",
+    "rust_op": "compatibility.plan_destinations",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "{W}/t/.git/cache",
+    {
+      "HOME": "{W}/home",
+      "TMPDIR": "{W}/tmp"
+    },
+    "linked",
+    []
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "mkdir",
+        "tmp"
+      ],
+      [
+        "write",
+        "t/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "t"
+      ],
+      [
+        "git",
+        "t",
+        "worktree",
+        "add",
+        "-q",
+        "{W}/linked",
+        "-b",
+        "side"
+      ]
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

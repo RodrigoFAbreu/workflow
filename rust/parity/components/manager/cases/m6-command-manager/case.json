@@ -1,0 +1,19 @@
+{
+  "id": "m6-command-manager",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.command",
+    "rust_op": "compatibility.command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "manager",
+    [
+      "workflow-manager",
+      "doctor"
+    ],
+    ""
+  ]
+}

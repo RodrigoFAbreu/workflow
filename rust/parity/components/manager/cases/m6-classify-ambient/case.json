@@ -1,0 +1,22 @@
+{
+  "id": "m6-classify-ambient",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.classify",
+    "rust_op": "compatibility.classify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".workflow-manager/installation.json",
+      ".workflow-manager"
+    ],
+    {
+      "protected_prefixes": [
+        ""
+      ]
+    }
+  ]
+}

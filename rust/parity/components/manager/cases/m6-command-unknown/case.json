@@ -1,0 +1,18 @@
+{
+  "id": "m6-command-unknown",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.command",
+    "rust_op": "compatibility.command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "shell",
+    [
+      "x"
+    ],
+    ""
+  ]
+}

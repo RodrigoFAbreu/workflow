@@ -1,0 +1,55 @@
+{
+  "id": "m6-run-env-delegated",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.run_git",
+    "rust_op": "compatibility.run_git",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "t",
+        [
+          "rev-parse",
+          "--git-dir"
+        ],
+        null,
+        false
+      ]
+    ]
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "write",
+        "t/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "t"
+      ],
+      [
+        "env",
+        "GIT_CONFIG_PARAMETERS",
+        "'core.x=1'"
+      ],
+      [
+        "standin",
+        [],
+        true
+      ]
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:git.log:re:."
+    }
+  ]
+}

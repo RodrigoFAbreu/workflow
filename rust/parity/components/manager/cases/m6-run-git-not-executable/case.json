@@ -1,0 +1,39 @@
+{
+  "id": "m6-run-git-not-executable",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.run_git",
+    "rust_op": "compatibility.run_git",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "t",
+        [
+          "say"
+        ],
+        null,
+        false
+      ]
+    ]
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "write",
+        "bin/git",
+        "x"
+      ],
+      [
+        "env",
+        "PATH",
+        "{W}/bin"
+      ]
+    ]
+  }
+}

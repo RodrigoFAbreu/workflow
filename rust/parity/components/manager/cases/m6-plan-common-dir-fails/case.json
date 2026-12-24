@@ -1,0 +1,57 @@
+{
+  "id": "m6-plan-common-dir-fails",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.plan_destinations",
+    "rust_op": "compatibility.plan_destinations",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "{W}/cache",
+    {
+      "HOME": "{W}/home",
+      "TMPDIR": "{W}/tmp"
+    },
+    "t",
+    []
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "mkdir",
+        "tmp"
+      ],
+      [
+        "write",
+        "t/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "t"
+      ],
+      [
+        "standin",
+        [
+          {
+            "when": [
+              "--absolute-git-dir"
+            ],
+            "stdout": "{W}/t/.git\n"
+          },
+          {
+            "when": [
+              "--git-common-dir"
+            ],
+            "exit": 128
+          }
+        ],
+        false
+      ]
+    ]
+  }
+}

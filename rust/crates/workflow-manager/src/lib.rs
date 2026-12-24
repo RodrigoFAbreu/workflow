@@ -13,6 +13,7 @@ pub mod coverage;
 pub mod install;
 pub mod installation;
 pub mod package;
+mod parity_compatibility;
 pub mod parity_ops;
 mod parity_release;
 mod parity_retention_policy;

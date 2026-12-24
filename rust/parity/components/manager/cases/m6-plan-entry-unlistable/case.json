@@ -1,0 +1,57 @@
+{
+  "id": "m6-plan-entry-unlistable",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.plan_destinations",
+    "rust_op": "compatibility.plan_destinations",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "{W}/cache",
+    {
+      "HOME": "{W}/home",
+      "TMPDIR": "{W}/tmp"
+    },
+    "t",
+    [
+      "1.0.0"
+    ]
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "mkdir",
+        "tmp"
+      ],
+      [
+        "write",
+        "t/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "t"
+      ],
+      [
+        "symlink",
+        "a",
+        "cache/1.0.0/sub/l"
+      ],
+      [
+        "chmod",
+        "cache/1.0.0/sub",
+        "000"
+      ]
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

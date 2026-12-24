@@ -1,0 +1,152 @@
+{
+  "id": "m6-env-drop-parameters",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.git_env",
+    "rust_op": "compatibility.git_env",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    true
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "env",
+        "PATH",
+        "/nowhere"
+      ],
+      [
+        "env",
+        "GIT_DIR",
+        "/elsewhere"
+      ],
+      [
+        "env",
+        "GIT_WORK_TREE",
+        "/elsewhere"
+      ],
+      [
+        "env",
+        "GIT_INDEX_FILE",
+        "/elsewhere"
+      ],
+      [
+        "env",
+        "GIT_COMMON_DIR",
+        "/elsewhere"
+      ],
+      [
+        "env",
+        "GIT_OBJECT_DIRECTORY",
+        "/elsewhere"
+      ],
+      [
+        "env",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "/elsewhere"
+      ],
+      [
+        "env",
+        "GIT_NAMESPACE",
+        "/elsewhere"
+      ],
+      [
+        "env",
+        "GIT_PREFIX",
+        "/elsewhere"
+      ],
+      [
+        "env",
+        "GIT_CONFIG_PARAMETERS",
+        "'core.x=1'"
+      ],
+      [
+        "env",
+        "GIT_CONFIG_COUNT",
+        "1"
+      ],
+      [
+        "env",
+        "GIT_CONFIG_KEY_0",
+        "a.b"
+      ],
+      [
+        "env",
+        "GIT_CONFIG_VALUE_0",
+        "c"
+      ],
+      [
+        "env",
+        "GIT_TERMINAL_PROMPT",
+        "1"
+      ],
+      [
+        "env",
+        "GIT_OPTIONAL_LOCKS",
+        "1"
+      ],
+      [
+        "env",
+        "GIT_NO_LAZY_FETCH",
+        "0"
+      ],
+      [
+        "env",
+        "GIT_GLOB_PATHSPECS",
+        "1"
+      ],
+      [
+        "env",
+        "GIT_EXEC_PATH",
+        "/kept"
+      ],
+      [
+        "env",
+        "GIT_SSH",
+        "kept"
+      ],
+      [
+        "env",
+        "XDG_CONFIG_HOME",
+        "kept"
+      ],
+      [
+        "env",
+        "LC_CTYPE",
+        "kept"
+      ],
+      [
+        "env",
+        "EMPTY",
+        ""
+      ],
+      [
+        "env",
+        "WITH_EQUALS",
+        "a=b=c"
+      ],
+      [
+        "env",
+        "NOT_UTF8",
+        "b:\u00ff\u00fe"
+      ],
+      [
+        "env",
+        "git_dir",
+        "kept"
+      ]
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

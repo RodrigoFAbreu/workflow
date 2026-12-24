@@ -1,0 +1,56 @@
+{
+  "id": "m6-run-path-relative",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.run_git",
+    "rust_op": "compatibility.run_git",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "t",
+        [
+          "say"
+        ],
+        null,
+        false
+      ]
+    ]
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "standin",
+        [
+          {
+            "when": [
+              "say"
+            ],
+            "stdout": "a\r\nb\rc\n\n",
+            "stderr": "warn\n"
+          }
+        ],
+        false
+      ],
+      [
+        "write",
+        "first/git",
+        "not a program"
+      ],
+      [
+        "mkdir",
+        "second/git"
+      ],
+      [
+        "env",
+        "PATH",
+        "bin"
+      ]
+    ]
+  }
+}

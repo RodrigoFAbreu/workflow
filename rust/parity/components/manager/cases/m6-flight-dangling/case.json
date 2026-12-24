@@ -1,0 +1,27 @@
+{
+  "id": "m6-flight-dangling",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.read_work_items",
+    "rust_op": "compatibility.read_work_items",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t",
+    "t",
+    []
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "symlink",
+        "none",
+        "t/docs/ai-workflow/WORKFLOW_STATE.json"
+      ]
+    ]
+  }
+}

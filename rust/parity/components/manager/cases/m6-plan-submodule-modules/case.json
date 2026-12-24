@@ -1,0 +1,65 @@
+{
+  "id": "m6-plan-submodule-modules",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.plan_destinations",
+    "rust_op": "compatibility.plan_destinations",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "{W}/t/.git/modules/sub/c",
+    {
+      "HOME": "{W}/home",
+      "TMPDIR": "{W}/tmp"
+    },
+    "t/sub",
+    []
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "mkdir",
+        "tmp"
+      ],
+      [
+        "write",
+        "o/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "o"
+      ],
+      [
+        "write",
+        "t/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "t"
+      ],
+      [
+        "git",
+        "t",
+        "-c",
+        "protocol.file.allow=always",
+        "submodule",
+        "add",
+        "-q",
+        "{W}/o",
+        "sub"
+      ]
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

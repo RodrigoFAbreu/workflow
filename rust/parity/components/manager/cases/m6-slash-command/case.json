@@ -1,0 +1,17 @@
+{
+  "id": "m6-slash-command",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.slash_command",
+    "rust_op": "compatibility.slash_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "implement",
+    [
+      "id with space"
+    ]
+  ]
+}

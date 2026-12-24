@@ -1,0 +1,28 @@
+{
+  "id": "m6-cache-root-option",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.cache_root",
+    "rust_op": "compatibility.cache_root",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "given/",
+    {
+      "WORKFLOW_MANAGER_RELEASE_CACHE": "named"
+    }
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "env",
+        "HOME",
+        "/h/me//"
+      ]
+    ]
+  }
+}

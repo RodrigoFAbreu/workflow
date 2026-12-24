@@ -1,0 +1,10 @@
+# Differences between the Manager's compatibility.py facts and their port
+# (rust/parity/README.md, "Defect register").
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["m6-read-state-deep"]
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["m6-read-state-lone-surrogate"]
