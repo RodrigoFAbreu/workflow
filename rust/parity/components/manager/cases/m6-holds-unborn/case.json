@@ -1,0 +1,30 @@
+{
+  "id": "m6-holds-unborn",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.holds_data",
+    "rust_op": "compatibility.holds_data",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t"
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "write",
+        "t/.workflow-manager/installation.json",
+        "{"
+      ],
+      [
+        "repo",
+        "t",
+        "empty"
+      ]
+    ]
+  }
+}

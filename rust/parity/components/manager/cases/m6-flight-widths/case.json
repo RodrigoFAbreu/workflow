@@ -1,0 +1,47 @@
+{
+  "id": "m6-flight-widths",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.read_work_items",
+    "rust_op": "compatibility.read_work_items",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t",
+    "t",
+    []
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "json",
+        "t/docs/ai-workflow/WORKFLOW_STATE.json",
+        {
+          "schema_version": 1,
+          "active_work_item_id": "c",
+          "work_items": {
+            "zz-long-identifier": {
+              "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+              "governing_workflow_version": "1",
+              "work_item_type": "milestone-x"
+            },
+            "b": {
+              "phase": "LEGACY_READY",
+              "governing_workflow_version": "1",
+              "work_item_type": null
+            },
+            "c": {
+              "phase": "NEW_PHASE",
+              "governing_workflow_version": "2.1",
+              "work_item_type": ""
+            }
+          }
+        }
+      ]
+    ]
+  }
+}

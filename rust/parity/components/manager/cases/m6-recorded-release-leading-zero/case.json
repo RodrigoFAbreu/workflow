@@ -1,0 +1,14 @@
+{
+  "id": "m6-recorded-release-leading-zero",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.recorded_release",
+    "rust_op": "compatibility.recorded_release",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "01.2.3"
+  ]
+}

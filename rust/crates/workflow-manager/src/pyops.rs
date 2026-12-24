@@ -147,3 +147,12 @@ pub(crate) fn dict_of(value: &Value) -> Result<Vec<(String, Value)>, WorkflowErr
         _ => unreachable!("dict_from_pairs makes a dict"),
     }
 }
+
+/// `shlex.quote(text)`
+pub(crate) fn shell_quoted(text: &str) -> String {
+    let safe = |b: u8| b.is_ascii_alphanumeric() || b"%+,-./:=@_".contains(&b);
+    if !text.is_empty() && text.bytes().all(safe) {
+        return text.to_owned();
+    }
+    format!("'{}'", text.replace('\'', "'\"'\"'"))
+}

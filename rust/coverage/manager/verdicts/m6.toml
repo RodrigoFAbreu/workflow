@@ -1,0 +1,37 @@
+# The repository facts and destinations of compatibility.py. Classes that also drive the report or a
+# command stay open for the slices that port them.
+
+["test_compatibility.py::TestClassifiersMatchTheWorkflow"]
+verdict = "function-covered"
+reason = "the two path classifiers, the stage reader and the artifacts path: the m6-classify-* and m6-artifacts-path-* cases. The comparison with the Workflow's own classifiers stays a test of the Python"
+evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/crates/workflow-manager/src/compatibility.rs"]
+
+["test_compatibility.py::TestRendering"]
+verdict = "mirrored"
+reason = "quoting, the place of the release version, the refused family and version keys: the m6-render-*, m6-manager-command-*, m6-command-* and m6-version-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/crates/workflow-manager/src/compatibility.rs"]
+
+["test_compatibility.py::TestPartialClone"]
+verdict = "mirrored"
+reason = "an ordinary repository, each partial-clone marker, a failed detection and the skipped reads: the m6-read-git-calls, m6-read-partial-*, m6-detect-partial-* and m6-read-git-fails-partial* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/crates/workflow-manager/src/compatibility.rs"]
+
+["test_compatibility.py::TestRunGit"]
+verdict = "mirrored"
+reason = "the flags and environment, the exit status and its failures, the two trailer searches and how a printed Git path is taken: the m6-run-*, m6-argv-*, m6-env-*, m6-read-git-calls, m6-read-trailer-* and m6-plan-common-dir-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/crates/workflow-manager/src/compatibility.rs"]
+
+["test_compatibility.py::TestGitEnv"]
+verdict = "mirrored"
+reason = "selectors, config parameters, appended config pairs and a bad count: the m6-env-* and m6-run-env-and-argv cases"
+evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/crates/workflow-manager/src/compatibility.rs"]
+
+["test_compatibility.py::TestWorktreesAndWitnesses"]
+verdict = "mirrored"
+reason = "the worktree count and the amendment witnesses, from the main and a linked worktree: the m6-read-worktrees, m6-read-linked-worktree and m6-read-witnesses* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/crates/workflow-manager/src/compatibility.rs"]
+
+["test_read_only.py::TestPlanDestinations"]
+verdict = "mirrored"
+reason = "every refused and accepted destination, and that nothing is created: the m6-plan-*, m6-protected-* and m6-cache-root-* cases, each of which also records any change to its repositories"
+evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/crates/workflow-manager/src/compatibility.rs"]

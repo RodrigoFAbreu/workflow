@@ -1,0 +1,28 @@
+{
+  "id": "m6-render-quoted",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.render_command",
+    "rust_op": "compatibility.render_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "a b",
+      "it's",
+      "a\nb",
+      "$x",
+      "`",
+      "~",
+      "#",
+      "*",
+      "\\",
+      "\"",
+      "\u00e9",
+      "a\tb",
+      "&|;<>()"
+    ]
+  ]
+}

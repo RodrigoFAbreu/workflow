@@ -1,0 +1,42 @@
+{
+  "id": "m6-flight-linked",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.read_work_items",
+    "rust_op": "compatibility.read_work_items",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t",
+    "t",
+    []
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "json",
+        "real.json",
+        {
+          "schema_version": 1,
+          "active_work_item_id": null,
+          "work_items": {
+            "a": {
+              "phase": "IMPLEMENTING",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            }
+          }
+        }
+      ],
+      [
+        "symlink",
+        "{W}/real.json",
+        "t/docs/ai-workflow/WORKFLOW_STATE.json"
+      ]
+    ]
+  }
+}

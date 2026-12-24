@@ -1,0 +1,14 @@
+{
+  "id": "m6-git-init-plain",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.git_init_command",
+    "rust_op": "compatibility.git_init_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t"
+  ]
+}

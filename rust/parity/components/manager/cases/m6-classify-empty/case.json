@@ -1,0 +1,29 @@
+{
+  "id": "m6-classify-empty",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.classify",
+    "rust_op": "compatibility.classify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "p",
+      "p/q",
+      "e",
+      "both",
+      "pp/a",
+      "pp/e",
+      "ex/a",
+      "ex/in/a",
+      "ex",
+      "scripts/x",
+      "other",
+      "",
+      ".workflow-manager/installation.json"
+    ],
+    {}
+  ]
+}

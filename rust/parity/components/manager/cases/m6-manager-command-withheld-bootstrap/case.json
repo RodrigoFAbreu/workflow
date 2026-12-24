@@ -1,0 +1,22 @@
+{
+  "id": "m6-manager-command-withheld-bootstrap",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.manager_command",
+    "rust_op": "compatibility.manager_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "bootstrap",
+      "--profile",
+      "full"
+    ],
+    null,
+    true,
+    "t",
+    []
+  ]
+}

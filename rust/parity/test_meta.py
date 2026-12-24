@@ -27,6 +27,7 @@ ALLOW = [
     ("c2-root-home", rb"/tmp/parity-[^/]+/side-[^/]+/home/"),
     ("c2-root-no-repo", rb"/tmp/parity-[^/]+/side-[^/]+/home/workflow-controller"),
     ("c2-settings-target", rb"/tmp/parity-[^/]+/side-[^/]+/home/s\.json"),
+    ("m6-plan-cache-from-home", rb"/tmp/parity-[^/]+/side-[^/]+/cwd/w/home/\.cache/workflow-manager"),
     # ~root, from the password database
     ("c2-root-named-user", rb"/root/no-such-c2"),
 ]

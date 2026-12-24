@@ -1,0 +1,97 @@
+{
+  "id": "m6-flight-thirteen",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.read_work_items",
+    "rust_op": "compatibility.read_work_items",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t",
+    "t",
+    []
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "json",
+        "t/docs/ai-workflow/WORKFLOW_STATE.json",
+        {
+          "schema_version": 1,
+          "active_work_item_id": "i11",
+          "work_items": {
+            "i00": {
+              "phase": "",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i01": {
+              "phase": "X",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i02": {
+              "phase": "XX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i03": {
+              "phase": "XXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i04": {
+              "phase": "XXXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i05": {
+              "phase": "XXXXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i06": {
+              "phase": "XXXXXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i07": {
+              "phase": "XXXXXXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i08": {
+              "phase": "XXXXXXXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i09": {
+              "phase": "XXXXXXXXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i10": {
+              "phase": "XXXXXXXXXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i11": {
+              "phase": "XXXXXXXXXXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            },
+            "i12": {
+              "phase": "XXXXXXXXXXXX",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            }
+          }
+        }
+      ]
+    ]
+  }
+}

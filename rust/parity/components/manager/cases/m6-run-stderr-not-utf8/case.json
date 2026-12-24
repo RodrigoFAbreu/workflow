@@ -1,0 +1,50 @@
+{
+  "id": "m6-run-stderr-not-utf8",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.run_git",
+    "rust_op": "compatibility.run_git",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "t",
+        [
+          "say"
+        ],
+        null,
+        false
+      ],
+      [
+        "t",
+        [
+          "say"
+        ],
+        null,
+        true
+      ]
+    ]
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "standin",
+        [
+          {
+            "when": [
+              "say"
+            ],
+            "stderr": "a\u00ff",
+            "exit": 128
+          }
+        ],
+        false
+      ]
+    ]
+  }
+}

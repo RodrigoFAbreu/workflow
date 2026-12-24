@@ -1,0 +1,48 @@
+{
+  "id": "m6-run-repo-not-utf8",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.run_git",
+    "rust_op": "compatibility.run_git",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "b:r\u00ff",
+        [
+          "say"
+        ],
+        null,
+        false
+      ]
+    ]
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "standin",
+        [
+          {
+            "when": [
+              "say"
+            ],
+            "stdout": "a\r\nb\rc\n\n",
+            "stderr": "warn\n"
+          }
+        ],
+        true
+      ]
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:git.log:re:."
+    }
+  ]
+}

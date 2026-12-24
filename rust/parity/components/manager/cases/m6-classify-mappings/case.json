@@ -1,0 +1,28 @@
+{
+  "id": "m6-classify-mappings",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.classify",
+    "rust_op": "compatibility.classify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "p",
+      "r",
+      "ex/a"
+    ],
+    {
+      "protected_paths": {
+        "p": "why",
+        "r": 3
+      },
+      "excluded_prefixes": {
+        "ex/": "why"
+      },
+      "excluded_paths": "r"
+    }
+  ]
+}

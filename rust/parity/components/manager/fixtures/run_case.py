@@ -99,10 +99,15 @@ def cache(version, cwd):
     put(cwd / "cache" / f"{version}.lock", b"", 0o644)
 
 
+#: Newer versions of Git tidy a repository in the background after a commit. The files of that work
+#: come and go while a case copies or lists the repository.
+GIT = ("git", "-c", "maintenance.auto=false", "-c", "gc.auto=0")
+
+
 def commit(target):
     for args in (["init", "-q", "--template=", "-b", "main"], ["add", "-A", "-f"],
                  ["commit", "-q", "--allow-empty", "-m", "state"]):
-        subprocess.run(["git", "-C", str(target), *args], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([*GIT, "-C", str(target), *args], check=True, stdout=subprocess.DEVNULL)
 
 
 def make_target(args, target):

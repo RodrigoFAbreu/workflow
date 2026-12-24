@@ -25,6 +25,7 @@ use workflow_pyvalue::value::{
     Value,
 };
 
+use crate::pyops::shell_quoted;
 use crate::pyops::{text, truthy, type_error};
 use crate::retention::{shown, PROGRAM};
 
@@ -808,15 +809,6 @@ pub enum ApplyError {
     Refusal(Refusal),
     /// Any other Python exception.
     Python(WorkflowError),
-}
-
-/// `shlex.quote(text)`
-pub(crate) fn shell_quoted(text: &str) -> String {
-    let safe = |b: u8| b.is_ascii_alphanumeric() || b"%+,-./:=@_".contains(&b);
-    if !text.is_empty() && text.bytes().all(safe) {
-        return text.to_owned();
-    }
-    format!("'{}'", text.replace('\'', "'\"'\"'"))
 }
 
 pub fn adopt_command(target: &Path) -> String {

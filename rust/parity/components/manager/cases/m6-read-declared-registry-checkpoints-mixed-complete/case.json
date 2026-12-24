@@ -1,0 +1,74 @@
+{
+  "id": "m6-read-declared-registry-checkpoints-mixed-complete",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.read_repository",
+    "rust_op": "compatibility.read_repository",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t"
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "json",
+        "t/.workflow-manager/installation.json",
+        {
+          "schema_version": 1,
+          "workflow_version": "7.0.1",
+          "profile": "runtime",
+          "upstream": {
+            "name": "x"
+          },
+          "installed_at": "2000-01-01T00:00:00Z",
+          "managed": {
+            "b": "2",
+            "a": "1"
+          }
+        }
+      ],
+      [
+        "json",
+        "t/docs/ai-workflow/WORKFLOW_STATE.json",
+        {
+          "schema_version": 1,
+          "active_work_item_id": null,
+          "work_items": {
+            "a": {
+              "phase": "MILESTONE_COMPLETE",
+              "governing_workflow_version": "2.2",
+              "work_item_type": "process"
+            }
+          }
+        }
+      ],
+      [
+        "json",
+        "t/docs/ai-workflow/WORKFLOW_CONFIG.json",
+        {
+          "default_workflow_version": "2.2"
+        }
+      ],
+      [
+        "write",
+        "t/docs/ACTIVE_MILESTONE.md",
+        "milestone\n"
+      ],
+      [
+        "write",
+        "t/docs/ai-workflow/registry/a-registry.json",
+        "{\"checkpoints\": [{}, \"c\"]}"
+      ],
+      [
+        "repo",
+        "t",
+        "state"
+      ]
+    ]
+  }
+}

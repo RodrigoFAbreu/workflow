@@ -1,0 +1,25 @@
+{
+  "id": "m6-git-path-none",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.git_path",
+    "rust_op": "compatibility.git_path",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t",
+    "--git-common-dir"
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "mkdir",
+        "t"
+      ]
+    ]
+  }
+}

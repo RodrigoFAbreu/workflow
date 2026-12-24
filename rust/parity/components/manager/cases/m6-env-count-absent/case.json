@@ -1,0 +1,46 @@
+{
+  "id": "m6-env-count-absent",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.git_env",
+    "rust_op": "compatibility.git_env",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "core.a",
+        "1"
+      ],
+      [
+        "k=v",
+        "x\ny"
+      ]
+    ],
+    false
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "env",
+        "PATH",
+        "/nowhere"
+      ],
+      [
+        "env",
+        "GIT_CONFIG_COUNT",
+        null
+      ]
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

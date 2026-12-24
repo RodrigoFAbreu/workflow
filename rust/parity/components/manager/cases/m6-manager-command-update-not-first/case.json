@@ -1,0 +1,21 @@
+{
+  "id": "m6-manager-command-update-not-first",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.manager_command",
+    "rust_op": "compatibility.manager_command",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "doctor",
+      "update"
+    ],
+    null,
+    true,
+    "t",
+    []
+  ]
+}

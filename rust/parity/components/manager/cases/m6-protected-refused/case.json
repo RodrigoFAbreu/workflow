@@ -1,0 +1,24 @@
+{
+  "id": "m6-protected-refused",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.protected_set",
+    "rust_op": "compatibility.protected_set",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "t"
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "mkdir",
+        "t/.git"
+      ]
+    ]
+  }
+}

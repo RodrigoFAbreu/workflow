@@ -10,10 +10,10 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 11 | 77 | Rust tests or parity cases cover the class's scenarios (cited) |
-| `function-covered` | 0 | 0 | every ported function the class uses has a parity case (cited) |
+| `mirrored` | 17 | 113 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `function-covered` | 1 | 4 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 146 | 643 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 246 | 1503 | open: its slice has not landed, or left it for later |
+| `not-ported` | 239 | 1463 | open: its slice has not landed, or left it for later |
 | Total | 403 | 2223 | 37 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -40,24 +40,24 @@ in its own setting, so it needs its own verdict.
 | `test_bootstrap_e2e.py` | `TestBootstrappedRepositorySatisfiesTheFrozenSuite` | 0 | 7 | `not-ported` | not yet mirrored |
 | `test_bootstrap_e2e.py` | `TestCliDrivesTheSameOperations` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap_e2e.py` | `TestUpdatePreservesLiveWorkItemState` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestClassifiersMatchTheWorkflow` | 4 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestClassifiersMatchTheWorkflow` | 4 | 0 | `function-covered` | the two path classifiers, the stage reader and the artifacts path: the m6-classify-* and m6-artifacts-path-* cases. The comparison with the Workflow's own classifiers stays a test of the Python `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
 | `test_compatibility.py` | `TestDowngrade` | 8 | 0 | `not-ported` | not yet mirrored |
 | `test_compatibility.py` | `TestGatesChange` | 3 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestGitEnv` | 5 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestGitEnv` | 5 | 0 | `mirrored` | selectors, config parameters, appended config pairs and a bad count: the m6-env-* and m6-run-env-and-argv cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
 | `test_compatibility.py` | `TestHazardV240001` | 16 | 0 | `not-ported` | not yet mirrored |
 | `test_compatibility.py` | `TestIncompleteInspection` | 23 | 0 | `not-ported` | not yet mirrored |
 | `test_compatibility.py` | `TestLegacy` | 8 | 0 | `not-ported` | not yet mirrored |
 | `test_compatibility.py` | `TestMiscFindings` | 12 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestPartialClone` | 5 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestPartialClone` | 5 | 0 | `mirrored` | an ordinary repository, each partial-clone marker, a failed detection and the skipped reads: the m6-read-git-calls, m6-read-partial-*, m6-detect-partial-* and m6-read-git-fails-partial* cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
 | `test_compatibility.py` | `TestReader` | 6 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestRendering` | 4 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestRendering` | 4 | 0 | `mirrored` | quoting, the place of the release version, the refused family and version keys: the m6-render-*, m6-manager-command-*, m6-command-* and m6-version-* cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
 | `test_compatibility.py` | `TestReportText` | 8 | 0 | `not-ported` | not yet mirrored |
 | `test_compatibility.py` | `TestRetiredDefault` | 6 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestRunGit` | 6 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestRunGit` | 6 | 0 | `mirrored` | the flags and environment, the exit status and its failures, the two trailer searches and how a printed Git path is taken: the m6-run-*, m6-argv-*, m6-env-*, m6-read-git-calls, m6-read-trailer-* and m6-plan-common-dir-* cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
 | `test_compatibility.py` | `TestTables` | 7 | 0 | `not-ported` | not yet mirrored |
 | `test_compatibility.py` | `TestTrailers` | 6 | 0 | `not-ported` | not yet mirrored |
 | `test_compatibility.py` | `TestUnclassifiedPaths` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_compatibility.py` | `TestWorktreesAndWitnesses` | 3 | 0 | `not-ported` | not yet mirrored |
+| `test_compatibility.py` | `TestWorktreesAndWitnesses` | 3 | 0 | `mirrored` | the worktree count and the amendment witnesses, from the main and a linked worktree: the m6-read-worktrees, m6-read-linked-worktree and m6-read-witnesses* cases `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
 | `test_conformance_suite.py` | `TestAuthoredReleaseCiTemplateSuiteNames` | 1 | 0 | `exempt-candidate` | compares published Workflow releases with the suite counts recorded in tests/support.py |
 | `test_conformance_suite.py` | `TestBootstrappedTarget` | 0 | 5 | `not-ported` | not yet mirrored |
 | `test_conformance_suite.py` | `TestConformanceFixture` | 0 | 4 | `exempt-candidate` | runs a published Workflow release's own suites in a repository that fixture.py assembles, without the Manager's install code |
@@ -235,7 +235,7 @@ in its own setting, so it needs its own verdict.
 | `test_read_only.py` | `TestAncestorRepositoryIsolation` | 10 | 0 | `not-ported` | not yet mirrored |
 | `test_read_only.py` | `TestCommandsDoNotWriteTheTarget` | 17 | 0 | `not-ported` | not yet mirrored |
 | `test_read_only.py` | `TestContainmentFailsClosed` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_read_only.py` | `TestPlanDestinations` | 13 | 0 | `not-ported` | not yet mirrored |
+| `test_read_only.py` | `TestPlanDestinations` | 13 | 0 | `mirrored` | every refused and accepted destination, and that nothing is created: the m6-plan-*, m6-protected-* and m6-cache-root-* cases, each of which also records any change to its repositories `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
 | `test_read_only.py` | `TestResolverIsReadOnly` | 2 | 0 | `not-ported` | not yet mirrored |
 | `test_read_only.py` | `TestTheAuditHookSeesWhatItExcludes` | 1 | 0 | `exempt-candidate` | tests tests/audit_hook.py, the Python audit hook the read-only tests observe writes with |
 | `test_release_metadata.py` | `TestCrossedVersionCoverage` | 7 | 0 | `not-ported` | not yet mirrored |

@@ -1,0 +1,17 @@
+{
+  "id": "m6-argv-not-utf8",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.git_argv",
+    "rust_op": "compatibility.git_argv",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "b:r\u00ff",
+    [
+      "rev-parse"
+    ]
+  ]
+}

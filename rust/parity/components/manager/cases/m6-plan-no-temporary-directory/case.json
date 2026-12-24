@@ -1,0 +1,60 @@
+{
+  "id": "m6-plan-no-temporary-directory",
+  "kind": "function",
+  "function": {
+    "python": "compatibility_wrappers.plan_destinations",
+    "rust_op": "compatibility.plan_destinations",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/m6_world.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "/nowhere",
+    {
+      "HOME": "/nowhere"
+    },
+    ".",
+    []
+  ],
+  "kwargs": {
+    "world": [
+      [
+        "mkdir",
+        "tmp"
+      ],
+      [
+        "write",
+        "t/README.md",
+        "readme\n"
+      ],
+      [
+        "repo",
+        "t"
+      ],
+      [
+        "standin",
+        [
+          {
+            "when": [
+              "--absolute-git-dir"
+            ],
+            "stdout": "/tmp\n"
+          },
+          {
+            "when": [
+              "--git-common-dir"
+            ],
+            "stdout": "/var/tmp\n"
+          }
+        ],
+        false
+      ],
+      [
+        "cwd",
+        "t"
+      ]
+    ]
+  }
+}
