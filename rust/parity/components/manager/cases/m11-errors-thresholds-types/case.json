@@ -1,0 +1,28 @@
+{
+  "id": "m11-errors-thresholds-types",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.policy_errors",
+    "rust_op": "retention_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "mode": "both",
+      "thresholds": {
+        "archives": true,
+        "finished_items": {
+          "__float__": "10.0"
+        },
+        "prunable_archives": "10",
+        "finished_folder_mib": null,
+        "finished_max_age_days": [
+          10
+        ]
+      }
+    }
+  ]
+}

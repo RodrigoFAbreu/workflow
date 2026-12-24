@@ -1,0 +1,18 @@
+{
+  "id": "m11-describe-age",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.describe",
+    "rust_op": "retention_policy.describe",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "thresholds": {
+        "finished_max_age_days": 30
+      }
+    }
+  ]
+}

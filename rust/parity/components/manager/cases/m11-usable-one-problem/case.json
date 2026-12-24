@@ -1,0 +1,15 @@
+{
+  "id": "m11-usable-one-problem",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.usable_policy",
+    "rust_op": "retention_policy.usable_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "target"
+  ],
+  "cwd_tree": true
+}

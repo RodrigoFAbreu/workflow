@@ -1,0 +1,30 @@
+{
+  "id": "m11-apply-digest-of-another",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.apply",
+    "rust_op": "retention_policy.apply",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    {
+      "state": "not-adopted",
+      "policy": {
+        "schema_version": 1,
+        "mode": "both",
+        "thresholds": {
+          "finished_items": 10,
+          "finished_folder_mib": 500,
+          "archives": 20,
+          "prunable_archives": 5
+        }
+      },
+      "digest": "7cbdbd7510a57511bee89d637cfd806c04269f6ec20761f1dba6c95b11cf835b"
+    },
+    "Adopt the retention policy 7cbdbd7510a5."
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "m11-adopt-quoted-target",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.adopt",
+    "rust_op": "retention_policy.adopt",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "it's a target",
+    ""
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "m11-describe-order",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.describe",
+    "rust_op": "retention_policy.describe",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "thresholds": {
+        "finished_max_age_days": 30,
+        "prunable_archives": 5,
+        "archives": 20,
+        "finished_folder_mib": 500,
+        "finished_items": 10
+      }
+    }
+  ]
+}

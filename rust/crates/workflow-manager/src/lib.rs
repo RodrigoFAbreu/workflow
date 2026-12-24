@@ -15,6 +15,7 @@ pub mod installation;
 pub mod package;
 pub mod parity_ops;
 mod parity_release;
+mod parity_retention_policy;
 mod pyops;
 pub mod release;
 pub mod retention;

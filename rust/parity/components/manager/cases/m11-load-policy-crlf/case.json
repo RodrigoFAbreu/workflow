@@ -1,0 +1,15 @@
+{
+  "id": "m11-load-policy-crlf",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.load",
+    "rust_op": "retention_policy.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "target"
+  ],
+  "cwd_tree": true
+}

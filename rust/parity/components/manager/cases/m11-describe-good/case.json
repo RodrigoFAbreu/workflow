@@ -1,0 +1,23 @@
+{
+  "id": "m11-describe-good",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.describe",
+    "rust_op": "retention_policy.describe",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "mode": "both",
+      "thresholds": {
+        "finished_items": 10,
+        "finished_folder_mib": 500,
+        "archives": 20,
+        "prunable_archives": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "m11-adopt-record-unreadable",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.adopt",
+    "rust_op": "retention_policy.adopt",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    "Adopt the retention policy 5fa01cefcc02."
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "target/.workflow-manager/retention-adoption.json": "0o000"
+  },
+  "normalize": [
+    {
+      "name": "utc-now",
+      "where": "stdout:$.adopted_at"
+    },
+    {
+      "name": "utc-now",
+      "where": "file:target/.workflow-manager/retention-adoption.json:$.adopted_at"
+    }
+  ]
+}

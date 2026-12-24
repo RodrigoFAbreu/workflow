@@ -1,0 +1,29 @@
+{
+  "id": "m11-record-says-unicode-spaces",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.check_record",
+    "rust_op": "retention_policy.check_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "sha256": "5fa01cefcc02203bca455416b220cca79da62c2b281d36bed3c30b4731574fa7",
+      "adopted_at": "2026-11-18T10:00:00Z",
+      "confirmation": "adopt the retention　policy 5fa01cefcc02.",
+      "policy": {
+        "schema_version": 1,
+        "mode": "both",
+        "thresholds": {
+          "finished_items": 10,
+          "finished_folder_mib": 500,
+          "archives": 20,
+          "prunable_archives": 5
+        }
+      }
+    }
+  ]
+}

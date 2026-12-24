@@ -1,0 +1,30 @@
+{
+  "id": "m11-record-policy-invalid",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.check_record",
+    "rust_op": "retention_policy.check_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "sha256": "x",
+      "adopted_at": "2026-11-18T10:00:00Z",
+      "confirmation": "x",
+      "policy": {
+        "schema_version": 1,
+        "mode": "x",
+        "thresholds": {
+          "finished_items": 10,
+          "finished_folder_mib": 500,
+          "archives": 20,
+          "prunable_archives": 5
+        },
+        "extra": 1
+      }
+    }
+  ]
+}

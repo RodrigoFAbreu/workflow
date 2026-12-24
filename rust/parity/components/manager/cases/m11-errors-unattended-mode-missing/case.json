@@ -1,0 +1,29 @@
+{
+  "id": "m11-errors-unattended-mode-missing",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.policy_errors",
+    "rust_op": "retention_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "thresholds": {
+        "finished_items": 10,
+        "finished_folder_mib": 500,
+        "archives": 20,
+        "prunable_archives": 5
+      },
+      "unattended": {
+        "cleanup": true,
+        "prune": true,
+        "keep_recent": 5,
+        "ttl_days": 30,
+        "prune_max_per_run": 3
+      }
+    }
+  ]
+}
