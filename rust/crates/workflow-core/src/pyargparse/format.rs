@@ -236,7 +236,7 @@ impl<'a> Formatter<'a> {
             .collect::<Vec<_>>()
             .join(", ");
         match action.kind {
-            Kind::Help | Kind::StoreTrue => names,
+            Kind::Help | Kind::StoreTrue | Kind::Version => names,
             Kind::Store => format!(
                 "{names} {}{}{}",
                 t.label,
@@ -248,6 +248,9 @@ impl<'a> Formatter<'a> {
 
     fn subparser_metavar(&self) -> Option<String> {
         self.parser.subparsers.as_ref().map(|sub| {
+            if let Some(metavar) = &sub.metavar {
+                return metavar.clone();
+            }
             let names: Vec<_> = sub.parsers.iter().map(|(name, _)| name.as_str()).collect();
             format!("{{{}}}", names.join(","))
         })
@@ -299,7 +302,9 @@ impl<'a> Formatter<'a> {
                     t.summary_short_option
                 };
                 let mut part = match action.kind {
-                    Kind::Help | Kind::StoreTrue => format!("{colour}{option_string}{}", t.reset),
+                    Kind::Help | Kind::StoreTrue | Kind::Version => {
+                        format!("{colour}{option_string}{}", t.reset)
+                    }
                     Kind::Store => format!(
                         "{colour}{option_string} {}{}{}",
                         t.summary_label,
@@ -425,8 +430,17 @@ impl<'a> Formatter<'a> {
         finish(&lines.join("\n"))
     }
 
-    /// `_format_text` at indent 0 (the description).
+    /// The subcommands that have a `help=` line, in the order they were added.
+    fn summaries(&self) -> impl Iterator<Item = (&str, &str)> {
+        let parsers = self.parser.subparsers.iter().flat_map(|s| s.parsers.iter());
+        parsers.filter_map(|(name, p)| Some((name.as_str(), p.summary.as_deref()?)))
+    }
+
+    /// `_format_text` at indent 0 (the description and the epilog).
     fn text(&self, text: &str) -> String {
+        if self.parser.raw_description {
+            return format!("{text}\n\n");
+        }
         let text_width = self.width.max(11);
         format!(
             "{}\n\n",
@@ -434,14 +448,19 @@ impl<'a> Formatter<'a> {
         )
     }
 
-    /// `_format_action` at `current_indent`.
-    fn action(&self, action: &Action, current_indent: i64, action_max_length: i64) -> String {
+    /// `_format_action` at `current_indent`, of the invocation and `help`.
+    fn action(
+        &self,
+        invocation: String,
+        help: Option<&str>,
+        current_indent: i64,
+        action_max_length: i64,
+    ) -> String {
         let help_position = (action_max_length + 2).min(self.max_help_position);
         let help_width = (self.width - help_position).max(11);
         let action_width = help_position - current_indent - 2;
-        let invocation = self.invocation(action);
         let plain = self.decolor(&invocation);
-        let help = action.help.as_deref().filter(|h| !h.is_empty());
+        let help = help.filter(|h| !h.is_empty());
         let mut indent_first = 0;
         let header = if help.is_none() {
             format!("{}{invocation}\n", spaces(current_indent))
@@ -494,6 +513,10 @@ impl<'a> Formatter<'a> {
                     .iter()
                     .map(|name| len(name) + section_indent),
             )
+            .chain(
+                self.summaries()
+                    .map(|(name, _)| len(name) + 2 * section_indent),
+            )
             .max()
             .unwrap_or(0);
         let mut help = self.usage();
@@ -507,14 +530,26 @@ impl<'a> Formatter<'a> {
                 .actions
                 .iter()
                 .filter(|a| a.is_positional() == positional)
-                .map(|a| self.action(a, section_indent, action_max_length))
+                .map(|a| {
+                    let invocation = self.invocation(a);
+                    let help = a.help.as_deref();
+                    self.action(invocation, help, section_indent, action_max_length)
+                })
                 .collect();
             if let Some(name) = subparser_metavar.as_ref().filter(|_| positional) {
                 items.push_str(&format!("  {}{name}{}\n", t.action, t.reset));
+                for (name, help) in self.summaries() {
+                    let invocation = format!("{}{name}{}", t.action, t.reset);
+                    let indent = 2 * section_indent;
+                    items.push_str(&self.action(invocation, Some(help), indent, action_max_length));
+                }
             }
             if !items.is_empty() {
                 help.push_str(&format!("\n{}{heading}:{}\n{items}\n", t.heading, t.reset));
             }
+        }
+        if let Some(epilog) = &self.parser.epilog {
+            help.push_str(&self.text(epilog));
         }
         finish(help)
     }

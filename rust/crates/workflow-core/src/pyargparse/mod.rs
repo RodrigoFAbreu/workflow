@@ -12,10 +12,21 @@
 //! `rust/codegen/gen_pyargparse_probes.py`, is the gate (`tests/pyargparse_probes.rs`).
 
 mod format;
+pub mod os_args;
 pub mod textwrap;
 
 use crate::pyfmt::conv::{py_int_from_str, PyInt};
 use crate::pyfmt::{is_decimal, py_repr_str};
+
+/// The text of an [`Arg::version`] action, made when the option is used.
+#[derive(Clone)]
+struct VersionText(std::sync::Arc<dyn Fn() -> String + Send + Sync>);
+
+impl std::fmt::Debug for VersionText {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("VersionText")
+    }
+}
 
 type StringValidator = fn(&str) -> Result<(), &'static str>;
 
@@ -63,6 +74,8 @@ enum Kind {
     StoreTrue,
     /// `_HelpAction` (`-h`/`--help`, added by `add_help=True`).
     Help,
+    /// An action that prints a version and exits (`nargs=0`, `dest=SUPPRESS`).
+    Version,
 }
 
 /// A store action's `nargs`.
@@ -94,6 +107,7 @@ pub struct Arg {
     choices: Option<Vec<String>>,
     default: Option<String>,
     help: Option<String>,
+    version: Option<VersionText>,
 }
 
 impl Arg {
@@ -113,6 +127,7 @@ impl Arg {
             choices: None,
             default: None,
             help: None,
+            version: None,
         }
     }
 
@@ -151,6 +166,15 @@ impl Arg {
     /// `action="store_true"`: `nargs=0`, `default=False`, `True` when given.
     pub fn store_true(mut self) -> Self {
         self.kind = Kind::StoreTrue;
+        self
+    }
+
+    /// An action without a value that prints what `text` gives, and a newline, on stdout and
+    /// exits with status 0, at the moment the option is read. `text` is called only then. It
+    /// adds nothing to the namespace.
+    pub fn version(mut self, text: impl Fn() -> String + Send + Sync + 'static) -> Self {
+        self.kind = Kind::Version;
+        self.version = Some(VersionText(std::sync::Arc::new(text)));
         self
     }
 
@@ -233,6 +257,7 @@ struct Action {
     default: Option<String>,
     help: Option<String>,
     group: Option<usize>,
+    version: Option<VersionText>,
 }
 
 impl Action {
@@ -264,6 +289,7 @@ pub struct GroupId(usize);
 struct Subparsers {
     dest: String,
     required: bool,
+    metavar: Option<String>,
     parsers: Vec<(String, ArgumentParser)>,
 }
 
@@ -272,6 +298,11 @@ struct Subparsers {
 pub struct ArgumentParser {
     prog: String,
     description: Option<String>,
+    epilog: Option<String>,
+    /// `formatter_class=RawDescriptionHelpFormatter`: the description and epilog as written.
+    raw_description: bool,
+    /// `add_parser(help=)`: the line that lists this subcommand in its parent's help.
+    summary: Option<String>,
     allow_abbrev: bool,
     raise_errors: bool,
     usage_error_prefix: Option<&'static str>,
@@ -297,6 +328,25 @@ pub enum ParseError {
         stdout: String,
         stderr: String,
     },
+}
+
+impl ParseError {
+    /// An overridden `error(message)` that appends a line: after the usage and the message of an
+    /// error (status 2), `hint` of the message is written too. Help, a version and a raised
+    /// message stay as they are. It serves a parse's errors and [`ArgumentParser::usage_error`]
+    /// alike.
+    pub fn with_hint(mut self, hint: impl FnOnce(&str) -> String) -> Self {
+        if let ParseError::Exit {
+            status: 2, stderr, ..
+        } = &mut self
+        {
+            if let Some((_, message)) = stderr.split_once(": error: ") {
+                let line = hint(message.strip_suffix('\n').unwrap_or(message));
+                stderr.push_str(&line);
+            }
+        }
+        self
+    }
 }
 
 /// The environment the help formatter reads: `COLUMNS` (stdout is not a terminal, so an absent
@@ -461,6 +511,13 @@ fn looks_negative(s: &str) -> bool {
     }
 }
 
+impl Subparsers {
+    /// `_get_action_name` of the subparsers action.
+    fn name(&self) -> String {
+        self.metavar.clone().unwrap_or_else(|| self.dest.clone())
+    }
+}
+
 impl ArgumentParser {
     /// `ArgumentParser(prog=prog)`: `add_help=True` (the `-h`/`--help` action first),
     /// `allow_abbrev=True`, errors printed with the usage and exit status 2.
@@ -468,6 +525,9 @@ impl ArgumentParser {
         let mut p = ArgumentParser {
             prog: prog.into(),
             description: None,
+            epilog: None,
+            raw_description: false,
+            summary: None,
             allow_abbrev: true,
             raise_errors: false,
             usage_error_prefix: None,
@@ -502,6 +562,7 @@ impl ArgumentParser {
                     default: None,
                     help: Some("show this help message and exit".into()),
                     group: None,
+                    version: None,
                 },
             );
         } else if !on && has {
@@ -552,18 +613,62 @@ impl ArgumentParser {
     /// the default is `false`, the plain text. The theme is `_colorize`'s default `Argparse`
     /// section.
     pub fn colorize(mut self, on: bool) -> Self {
-        self.colorize = on;
-        if let Some(sub) = self.subparsers.as_mut() {
-            for (_, child) in &mut sub.parsers {
-                child.colorize = on;
-            }
-        }
+        self.set_colorize(on);
         self
+    }
+
+    fn set_colorize(&mut self, on: bool) {
+        self.colorize = on;
+        for (_, child) in self.subparsers.iter_mut().flat_map(|s| &mut s.parsers) {
+            child.set_colorize(on);
+        }
     }
 
     /// `prog`.
     pub fn prog(&self) -> &str {
         &self.prog
+    }
+
+    /// `epilog=` (no `%(prog)` in it).
+    pub fn epilog(mut self, text: impl Into<String>) -> Self {
+        self.set_epilog(text);
+        self
+    }
+
+    /// `formatter_class=argparse.RawDescriptionHelpFormatter`.
+    pub fn raw_description(mut self) -> Self {
+        self.raw_description = true;
+        self
+    }
+
+    /// `description=` of a parser [`ArgumentParser::add_parser`] made.
+    pub fn set_description(&mut self, text: impl Into<String>) -> &mut Self {
+        self.description = Some(text.into());
+        self
+    }
+
+    /// `epilog=` of a parser [`ArgumentParser::add_parser`] made.
+    pub fn set_epilog(&mut self, text: impl Into<String>) -> &mut Self {
+        self.epilog = Some(text.into());
+        self
+    }
+
+    /// `add_parser(help=)`: the parent's help lists the subcommand with this line (no `%` in it).
+    pub fn set_summary(&mut self, text: impl Into<String>) -> &mut Self {
+        let text = text.into();
+        assert!(!text.contains('%'), "%-expansion of help is unsupported");
+        self.summary = Some(text);
+        self
+    }
+
+    /// `add_subparsers(metavar=)`, after [`ArgumentParser::add_subparsers`].
+    pub fn set_subparsers_metavar(&mut self, metavar: impl Into<String>) -> &mut Self {
+        let sub = self
+            .subparsers
+            .as_mut()
+            .expect("add_subparsers comes first");
+        sub.metavar = Some(metavar.into());
+        self
     }
 
     fn assert_new_option(&self, s: &str) {
@@ -597,14 +702,14 @@ impl ArgumentParser {
             );
             assert!(arg.metavar.is_none(), "metavar given twice");
         }
-        if arg.kind == Kind::StoreTrue {
+        if matches!(arg.kind, Kind::StoreTrue | Kind::Version) {
             assert!(
                 arg.nargs == Nargs::One
                     && arg.metavar.is_none()
                     && arg.metavars.is_none()
                     && arg.ty == ValueType::Str
                     && !arg.required,
-                "store_true takes no nargs, metavar, type or required"
+                "a flag takes no nargs, metavar, type or required"
             );
         }
         if let Some(dest) = arg.positional {
@@ -640,6 +745,7 @@ impl ArgumentParser {
                 default: arg.default,
                 help: arg.help,
                 group: None,
+                version: None,
             });
             return;
         }
@@ -678,6 +784,7 @@ impl ArgumentParser {
             default: arg.default,
             help: arg.help,
             group,
+            version: arg.version,
         });
     }
 
@@ -726,6 +833,7 @@ impl ArgumentParser {
         self.subparsers = Some(Subparsers {
             dest: dest.into(),
             required,
+            metavar: None,
             parsers: Vec::new(),
         });
         self
@@ -785,7 +893,7 @@ impl ArgumentParser {
     ) -> Result<(Namespace, Vec<String>), ParseError> {
         let mut ns = Namespace::default();
         for action in &self.actions {
-            if action.kind != Kind::Help {
+            if !matches!(action.kind, Kind::Help | Kind::Version) {
                 ns.set(&action.dest, action.initial());
             }
         }
@@ -801,6 +909,34 @@ impl ArgumentParser {
             Err(Fail::Arg(e)) => Err(self.error(&e.text(), env)),
             Err(Fail::Done(d)) => Err(d),
         }
+    }
+
+    /// `parse_args` of the process's arguments, which need not be UTF-8: each is read through
+    /// [`os_args::encode`], so a value is read back with [`os_args::decode`], and an error shows
+    /// a byte that is not UTF-8 as its surrogate's escape, as Python's stderr does.
+    pub fn parse_args_os(
+        &self,
+        argv: &[std::ffi::OsString],
+        env: &FormatEnv,
+    ) -> Result<Namespace, ParseError> {
+        let argv: Vec<String> = argv.iter().map(|a| os_args::encode(a)).collect();
+        self.parse_args(&argv, env).map_err(|error| match error {
+            ParseError::Raised(message) => ParseError::Raised(os_args::escaped(&message)),
+            ParseError::Exit {
+                status,
+                stdout,
+                stderr,
+            } => ParseError::Exit {
+                status,
+                stdout,
+                stderr: os_args::escaped(&stderr),
+            },
+        })
+    }
+
+    /// `parser.error(message)`, for a check a caller makes after the parse.
+    pub fn usage_error(&self, message: &str, env: &FormatEnv) -> ParseError {
+        self.error(message, env)
     }
 
     /// `error(message)`: raised, or the usage and the message on stderr with status 2.
@@ -1095,7 +1231,7 @@ impl ArgumentParser {
             let value = match self.actions[i].kind {
                 Kind::Store => self.get_values(i, values)?,
                 Kind::StoreTrue => Some(ArgValue::Bool(true)),
-                Kind::Help => None,
+                Kind::Help | Kind::Version => None,
             };
             if !self.actions[i].is_positional() || !values.is_empty() {
                 seen_non_default[i] = true;
@@ -1111,12 +1247,16 @@ impl ArgumentParser {
             }
             match self.actions[i].kind {
                 Kind::Store | Kind::StoreTrue => ns.set(&self.actions[i].dest, value),
-                Kind::Help => {
+                Kind::Help | Kind::Version => {
+                    let stdout = match &self.actions[i].version {
+                        Some(version) => format!("{}\n", (version.0)()),
+                        None => self.format_help(env),
+                    };
                     return Err(Fail::Done(ParseError::Exit {
                         status: 0,
-                        stdout: self.format_help(env),
+                        stdout,
                         stderr: String::new(),
-                    }))
+                    }));
                 }
             }
             Ok(())
@@ -1281,7 +1421,7 @@ impl ArgumentParser {
                 let choices: Vec<String> =
                     sub.parsers.iter().map(|(n, _)| py_repr_str(n)).collect();
                 return Err(ArgumentError {
-                    name: Some(sub.dest.clone()),
+                    name: Some(sub.name()),
                     message: format!(
                         "invalid choice: {} (choose from {})",
                         py_repr_str(name),
@@ -1353,7 +1493,7 @@ impl ArgumentParser {
         }
         if let Some(sub) = &self.subparsers {
             if !sub_seen && sub.required {
-                required.push(sub.dest.clone());
+                required.push(sub.name());
             }
         }
         if !required.is_empty() {

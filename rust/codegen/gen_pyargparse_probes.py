@@ -95,6 +95,19 @@ def state_parser():
     raise AssertionError("the state CLI never called parse_args")
 
 
+class PrintVersion(argparse.Action):
+    """An action that prints a version as it is and exits (`action="version"` would wrap it)."""
+
+    def __init__(self, option_strings, dest=argparse.SUPPRESS, default=argparse.SUPPRESS,
+                 version="", help=None):
+        super().__init__(option_strings, dest=dest, default=default, nargs=0, help=help)
+        self.version = version
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        print(self.version)
+        parser.exit()
+
+
 # ---------------------------------------------------------------------------
 # Spec by introspection
 # ---------------------------------------------------------------------------
@@ -112,10 +125,11 @@ def _type_name(t):
 def spec_of(p, *, sub=False):
     """The JSON spec of parser `p`, asserting every attribute outside the supported set."""
     assert type(p) in (argparse.ArgumentParser, wp._Parser), type(p)
-    assert p.formatter_class is argparse.HelpFormatter
+    assert p.formatter_class in (argparse.HelpFormatter, argparse.RawDescriptionHelpFormatter)
     assert p.prefix_chars == "-" and p.fromfile_prefix_chars is None
     assert p.argument_default is None and p.conflict_handler == "error"
-    assert p.usage is None and p.epilog is None
+    assert p.usage is None
+    assert p.epilog is None or "%(prog)" not in p.epilog
     assert p.exit_on_error is True and p.suggest_on_error is False and p.color is True
     assert p._defaults == {}
     assert [g.title for g in p._action_groups] == ["positional arguments", "options"]
@@ -136,8 +150,9 @@ def spec_of(p, *, sub=False):
         if isinstance(a, argparse._SubParsersAction):
             assert subparsers is None and a is p._actions[-1]
             assert a in p._positionals._group_actions
-            assert a.option_strings == [] and a.metavar is None and a.help is None
-            assert a._choices_actions == [] and a._deprecated == set()
+            assert a.option_strings == [] and a.help is None and a._deprecated == set()
+            summaries = {c.dest: c.help for c in a._choices_actions}
+            assert all(c.metavar == c.dest and "%" not in c.help for c in a._choices_actions)
             assert a._parser_class is type(p)
             parsers = []
             seen = set()
@@ -145,10 +160,20 @@ def spec_of(p, *, sub=False):
                 assert id(child) not in seen  # no aliases
                 seen.add(id(child))
                 parsers.append([name, spec_of(child, sub=True)])
+                if name in summaries:
+                    parsers[-1][1]["summary"] = summaries[name]
             subparsers = {"dest": a.dest, "required": a.required, "parsers": parsers}
+            if a.metavar is not None:
+                subparsers["metavar"] = a.metavar
             continue
         assert a.help is None or "%" not in a.help
         member = [i for i, g in enumerate(groups) if a in g._group_actions]
+        if type(a) is PrintVersion:
+            assert a.option_strings and not member and not a.required
+            arguments.append({"option_strings": a.option_strings, "kind": "version", "nargs": None,
+                              "version": a.version, "type": "str", "required": False, "metavar": None,
+                              "choices": None, "default": None, "help": a.help, "group": None})
+            continue
         if type(a) is argparse._StoreTrueAction:
             assert a.option_strings and a.metavar is None and a.choices is None and not a.required
             assert a.nargs == 0 and a.const is True and a.default is False and a.type is None
@@ -164,7 +189,7 @@ def spec_of(p, *, sub=False):
             assert type(a.metavar) is not tuple or a.nargs == len(a.metavar)
             kind, nargs = "store", a.nargs
         if not a.option_strings:
-            assert a in p._positionals._group_actions and not member and a.nargs == "?"
+            assert a in p._positionals._group_actions and not member and a.nargs in (None, "?")
             assert a.metavar is None and not any(not b.option_strings for b in arguments_seen)
             arguments_seen.append(a)
         else:
@@ -181,9 +206,13 @@ def spec_of(p, *, sub=False):
                          "dest": a.dest, "metavar": list(a.metavar) if type(a.metavar) is tuple
                          else a.metavar})
         arguments.append(spec)
-    if subparsers is not None:
-        assert not p.add_help and type(p) is wp._Parser, "a parser with subparsers must raise"
+    extra = {}
+    if p.epilog is not None:
+        extra["epilog"] = p.epilog
+    if p.formatter_class is argparse.RawDescriptionHelpFormatter:
+        extra["raw"] = True
     return {
+        **extra,
         "prog": p.prog, "mode": "raise" if type(p) is wp._Parser else "exit",
         "description": p.description, "add_help": p.add_help, "allow_abbrev": p.allow_abbrev,
         "groups": [{"required": g.required} for g in groups], "arguments": arguments,
@@ -277,6 +306,32 @@ def synthetic():
     p = argparse.ArgumentParser(prog="pos-help-and-a-long-program-name")
     p.add_argument("target", nargs="?", help="the target")
     out["syn_pos_help"] = p
+    # Subcommands with help lines under a metavar, a description and an epilog kept as written,
+    # an epilog that is wrapped, an action that prints a version, and required positionals.
+    p = argparse.ArgumentParser(prog="tool", description="A tool.\n\n    tool one <x>\n    tool two\n\n\n\n" + TEXT_MIX,
+                                epilog="Options go first. " + TEXT_LONG_WORDS,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--root", type=pathlib.Path, help="a root " + TEXT_MIX)
+    p.add_argument("--version", action=PrintVersion, version="tool 1.0 " + TEXT_MIX, help="print the version")
+    p.add_argument("--quiet", action="store_true", help="say less")
+    sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
+    q = sub.add_parser("list", help="list things", description="List them. " + TEXT_MIX, epilog="Options go first.")
+    q = sub.add_parser("a-very-long-subcommand-name-indeed", help=TEXT_MIX)
+    q.add_argument("target", type=pathlib.Path, help="the target")
+    q.add_argument("--confirm", metavar="TEXT", help=TEXT_LONG_WORDS)
+    q = sub.add_parser("pack", help="pack and unpack", description="Pack.", epilog=TEXT_MIX)
+    inner = q.add_subparsers(dest="action", required=True, metavar="ACTION")
+    r = inner.add_parser("build", help="build it", description="Build.")
+    r.add_argument("folder", help="the folder")
+    r.add_argument("--out", required=True, help="where")
+    inner.add_parser("check", help="check it")
+    sub.add_parser("hidden")
+    out["syn_commands"] = p
+    p = argparse.ArgumentParser(prog="bare")
+    sub = p.add_subparsers(dest="what")
+    sub.add_parser("x", help="the x")
+    sub.add_parser("y")
+    out["syn_choices"] = p
     return out
 
 
@@ -434,6 +489,10 @@ SYN_POOLS = {
                "-h", "--help", "-", "", "-1", "--stage=plan", "--rebind=", "--one=a", "-sx"],
     "syn_pos": ["here", "there", "x y", "--", "-x", "-1", "", "nowhere"],
     "syn_pos_help": ["t", "u", "--", "-h", "--h", "-x", "--help"],
+    "syn_commands": ["list", "pack", "build", "check", "hidden", "a-very-long-subcommand-name-indeed", "t",
+                     "--root", "--ro", "r", "--version", "--vers", "--version=1", "--quiet", "--q", "-h", "--help",
+                     "--confirm", "--out", "o", "--", "", "-x", "--root=r", "bogus"],
+    "syn_choices": ["x", "y", "z", "-h", "--", "-x"],
 }
 
 
@@ -465,6 +524,15 @@ SYN_HAND = {
     "syn_pos": [[], ["here"], ["there"], ["x y"], ["nowhere"], ["--"], ["--", "there"], ["here", "x"],
                 ["-x"], ["--", "-x"], ["-1"], [""]],
     "syn_pos_help": [[], ["t"], ["-h"], ["t", "u"], ["--", "-h"], ["--x"]],
+    "syn_commands": [[], ["--version"], ["--version", "list"], ["list", "--version"], ["list", "--quiet"],
+                     ["list", "--root", "x"], ["list", "-h"], ["pack"], ["pack", "-h"], ["pack", "build"],
+                     ["pack", "build", "-h"], ["pack", "build", "f", "--out", "o"], ["pack", "bogus"],
+                     ["pack", "check", "-h"], ["hidden"], ["hidden", "-h"], ["bogus"], ["--root", "r"],
+                     ["a-very-long-subcommand-name-indeed", "-h"], ["a-very-long-subcommand-name-indeed"],
+                     ["a-very-long-subcommand-name-indeed", "t", "u"], ["--version=1"], ["--root", "--version"],
+                     ["--version", "--bogus"], ["--bogus", "--version"], ["--version", "bogus"],
+                     ["bogus", "--version"], ["--quiet=1", "--version"], ["--version", "--quiet=1"]],
+    "syn_choices": [[], ["x"], ["y"], ["z"], ["-h"]],
 }
 
 
@@ -542,6 +610,13 @@ def probes(parsers):
             add("syn_fg", "args", ["-h"], str(width), prog)
             add("syn_fg", "args", ["--bogus"], str(width), prog)
     parsers["syn_fg"].prog = "workflow_fingerprint.py"  # `run` leaves the last prog set
+    for width in [*range(1, 100, 3), *range(100, 201, 10), 40, 80, 200]:
+        for argv in (["-h"], ["list", "-h"], ["a-very-long-subcommand-name-indeed", "-h"], ["pack", "-h"],
+                     ["pack", "build", "-h"], ["pack", "check", "-h"], ["--bogus"], []):
+            add("syn_commands", "args", argv, str(width))
+        add("syn_choices", "args", ["-h"], str(width))
+    for argv in SYN_HAND["syn_commands"]:
+        add("syn_commands", "args", argv, colour=True)
     for width in range(1, 121, 7):
         add("syn_noabbrev", "args", ["--bogus"], str(width))
         add("syn_exit", "args", [], str(width))

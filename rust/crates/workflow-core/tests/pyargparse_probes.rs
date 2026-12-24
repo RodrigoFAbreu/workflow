@@ -44,11 +44,17 @@ fn add_arguments(p: &mut ArgumentParser, spec: &Value) {
             .iter()
             .map(s)
             .collect();
-        let mut arg = if strings.is_empty() {
+        let mut arg = if strings.is_empty() && a["nargs"].is_null() {
+            Arg::positional(s(&a["dest"]))
+        } else if strings.is_empty() {
             Arg::optional_positional(s(&a["dest"]))
         } else {
             Arg::new(strings)
         };
+        if a["kind"] == "version" {
+            let text = s(&a["version"]).to_string();
+            arg = arg.version(move || text.clone());
+        }
         if a["kind"] == "store_true" {
             arg = arg.store_true();
         }
@@ -87,13 +93,26 @@ fn add_arguments(p: &mut ArgumentParser, spec: &Value) {
     }
     if let Some(sub) = spec["subparsers"].as_object() {
         p.add_subparsers(s(&sub["dest"]), sub["required"].as_bool().unwrap());
+        if let Some(metavar) = sub.get("metavar") {
+            p.set_subparsers_metavar(s(metavar));
+        }
         for pair in sub["parsers"].as_array().unwrap() {
+            // A child has its parent's mode and help action, as `add_parser` gives it.
             let child_spec = &pair[1];
-            assert_eq!(child_spec["mode"], "raise");
-            assert_eq!(child_spec["add_help"], false);
+            assert_eq!(child_spec["mode"], spec["mode"]);
+            assert_eq!(child_spec["add_help"], spec["add_help"]);
             assert_eq!(child_spec["allow_abbrev"], true);
-            assert!(child_spec["description"].is_null());
+            assert!(child_spec.get("raw").is_none());
             let child = p.add_parser(s(&pair[0]));
+            if let Some(text) = child_spec["description"].as_str() {
+                child.set_description(text);
+            }
+            if let Some(text) = child_spec["epilog"].as_str() {
+                child.set_epilog(text);
+            }
+            if let Some(text) = child_spec["summary"].as_str() {
+                child.set_summary(text);
+            }
             add_arguments(child, child_spec);
         }
     }
@@ -108,6 +127,12 @@ fn build(spec: &Value, prog: &str) -> ArgumentParser {
     }
     if let Some(d) = spec["description"].as_str() {
         p = p.description(d);
+    }
+    if let Some(e) = spec["epilog"].as_str() {
+        p = p.epilog(e);
+    }
+    if spec["raw"] == true {
+        p = p.raw_description();
     }
     add_arguments(&mut p, spec);
     p
