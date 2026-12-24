@@ -1,0 +1,20 @@
+{
+  "id": "m11-errors-thresholds-list",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.policy_errors",
+    "rust_op": "retention_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "mode": "both",
+      "thresholds": [
+        1
+      ]
+    }
+  ]
+}

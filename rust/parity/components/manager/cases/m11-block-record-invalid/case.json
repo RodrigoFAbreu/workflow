@@ -1,0 +1,21 @@
+{
+  "id": "m11-block-record-invalid",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.block",
+    "rust_op": "retention_policy.block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "state": "record-invalid",
+      "problems": [
+        "a problem",
+        "p2"
+      ]
+    },
+    "/t"
+  ]
+}

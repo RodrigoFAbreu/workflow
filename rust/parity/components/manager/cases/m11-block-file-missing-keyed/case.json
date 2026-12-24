@@ -1,0 +1,40 @@
+{
+  "id": "m11-block-file-missing-keyed",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.block",
+    "rust_op": "retention_policy.block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "state": "file-missing",
+      "problems": [
+        "a problem",
+        "p2"
+      ],
+      "policy": {
+        "schema_version": 1,
+        "mode": "both",
+        "thresholds": {
+          "finished_items": 10,
+          "finished_folder_mib": 500,
+          "archives": 20,
+          "prunable_archives": 5
+        },
+        "unattended": {
+          "cleanup": true,
+          "prune": true,
+          "keep_recent": 5,
+          "ttl_days": 30,
+          "prune_max_per_run": 3
+        }
+      },
+      "digest": "d8d58f97679c99af03f0cd13b604084c9b8d3e7a020c663bf01001c0d2bc0966",
+      "adopted_at": "2026-11-18T10:00:00Z"
+    },
+    "/a b"
+  ]
+}

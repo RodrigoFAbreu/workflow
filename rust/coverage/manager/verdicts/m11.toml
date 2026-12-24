@@ -1,0 +1,57 @@
+# retention_policy.py.
+
+["test_retention_policy.py::TestSchema"]
+verdict = "mirrored"
+reason = "the schema, the limits, links and other files in the way, and a load that never fails: the m11-errors-*, m11-shown-* and m11-load-* cases, and the Rust tests for special files"
+evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py", "rust/crates/workflow-manager/src/retention_policy.rs"]
+
+["test_retention_policy.py::TestStates"]
+verdict = "mirrored"
+reason = "every state with its mode, and the tampered and misshapen records: the m11-load-*, m11-record-* and m11-timestamp-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py"]
+
+["test_retention_policy.py::TestStepFor"]
+verdict = "mirrored"
+reason = "the step and the block of every state: the m11-step-* and m11-block-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py"]
+
+["test_retention_policy.py::TestAgeKey"]
+verdict = "mirrored"
+reason = "the age key's limits, digest and description: the m11-errors-age-only-*, m11-errors-thresholds-*, m11-digest-* and m11-describe-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py"]
+
+["test_retention_policy.py::TestBlockLastLine"]
+verdict = "mirrored"
+reason = "the adopted block with and without unattended authority, and which adoption gives it: the m11-block-adopted-* and m11-load-adopted-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py"]
+
+["test_retention_unattended.py::TestKey"]
+verdict = "mirrored"
+reason = "the unattended object's keys, types, limits and cross rules: the m11-errors-unattended-* and m11-load-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py"]
+
+["test_retention_unattended.py::TestDigest"]
+verdict = "mirrored"
+reason = "the digest with and without the unattended key: the m11-digest-* and m11-canonical-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py"]
+
+["test_retention_unattended.py::TestDescribe"]
+verdict = "mirrored"
+reason = "the settings line: the m11-describe-unattended-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py"]
+
+["test_retention_policy.py::TestAdopt"]
+verdict = "not-ported"
+reason = "apply is ported (the m11-adopt-* and m11-apply-* cases); the command, its preview and its exit codes are not yet"
+
+["test_retention_policy.py::TestFollowUps"]
+verdict = "not-ported"
+reason = "the record's time and the folder's fsync are ported; the command, its help and the page's wording are not yet"
+
+["test_retention_unattended.py::TestSentences"]
+verdict = "not-ported"
+reason = "both sentences and their refusals are ported (the m11-holds-* and m11-adopt-keyed-* cases); the command is not yet"
+
+["test_retention_unattended.py::TestText"]
+verdict = "not-ported"
+reason = "unattended_lines is ported (the m11-lines-* cases); the status, adoption and cleanup output that prints it is not yet"

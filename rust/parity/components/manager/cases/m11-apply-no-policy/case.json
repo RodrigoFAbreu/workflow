@@ -1,0 +1,19 @@
+{
+  "id": "m11-apply-no-policy",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.apply",
+    "rust_op": "retention_policy.apply",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "target",
+    {
+      "state": "absent"
+    },
+    "Adopt the retention policy 5fa01cefcc02."
+  ],
+  "cwd_tree": true
+}

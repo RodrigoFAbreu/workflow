@@ -1,0 +1,29 @@
+{
+  "id": "m11-record-all",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.check_record",
+    "rust_op": "retention_policy.check_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "schema_version": 1,
+        "mode": "both",
+        "thresholds": {
+          "finished_items": 10,
+          "finished_folder_mib": 500,
+          "archives": 20,
+          "prunable_archives": 5
+        }
+      },
+      "confirmation": "Adopt the unattended retention policy 5fa01cefcc02.",
+      "adopted_at": 1,
+      "sha256": 1,
+      "schema_version": 0
+    }
+  ]
+}

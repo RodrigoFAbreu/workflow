@@ -1,0 +1,14 @@
+{
+  "id": "m11-timestamp-century",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy._is_timestamp",
+    "rust_op": "retention_policy.is_timestamp",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "1900-02-29T00:00:00Z"
+  ]
+}

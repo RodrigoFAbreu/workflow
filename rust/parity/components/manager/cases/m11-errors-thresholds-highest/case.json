@@ -1,0 +1,24 @@
+{
+  "id": "m11-errors-thresholds-highest",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.retention_policy.policy_errors",
+    "rust_op": "retention_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "mode": "both",
+      "thresholds": {
+        "finished_items": 100000,
+        "finished_folder_mib": 1048576,
+        "finished_max_age_days": 3650,
+        "archives": 100000,
+        "prunable_archives": 100000
+      }
+    }
+  ]
+}

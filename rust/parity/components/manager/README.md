@@ -9,7 +9,8 @@ this file holds only what differs.
 1. Rust: one operation in the slice's own `OPS`, such as `parity_release.rs`; `parity_ops.rs` in
    `rust/crates/workflow-manager/src/` lists the slices.
 2. Python: name `workflow_manager.<module>.<function>` in the case. When an argument or the
-   result is not plain JSON, add a wrapper to `adapters/manager_wrappers.py`.
+   result is not plain JSON, add a wrapper to `adapters/manager_wrappers.py`, or to a module of
+   the slice's own, such as `adapters/retention_policy_wrappers.py`.
 3. Case: `cases/<slice>-<name>/case.json`; copy `m0-echo-values`. Then run
    `python3 rust/parity/parity.py record <case>` and `both <case>`. The m1-* cases are written by
    `tools/gen_m1_cases.py`; add one there and run it.

@@ -1,0 +1,17 @@
+{
+  "id": "m11-lines-no-policy",
+  "kind": "function",
+  "function": {
+    "python": "retention_policy_wrappers.unattended_lines",
+    "rust_op": "retention_policy.unattended_lines",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "state": "invalid"
+    },
+    "/t"
+  ]
+}
