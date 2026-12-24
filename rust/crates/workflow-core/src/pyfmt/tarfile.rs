@@ -19,12 +19,12 @@
 //! round-trips bytes, so every operation on a name is a byte operation).
 
 use std::fs;
-use std::io::{self, BufReader, Read};
+use std::io::{self, BufReader, Cursor, Read};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{symlink, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
-use super::gzip::{GzFail, GzFile};
+use super::gzip::{GzipError, GzipFile};
 use super::os::{
     oserror, oserror_class, py_realpath_allow_missing, read_bytes, str_units, strerror,
 };
@@ -47,7 +47,7 @@ fn unsupported(what: &str) -> WorkflowError {
 /// The archive as a file object: the plain file, or `GzipFile` over it.
 enum File<'a> {
     Plain { data: &'a [u8], pos: usize },
-    Gz(GzFile<'a>),
+    Gz(Box<GzipFile<Cursor<&'a [u8]>>>),
     Stream(StreamFile<'a>),
 }
 
@@ -65,7 +65,7 @@ impl Read for StreamFile<'_> {
 }
 
 enum FileFail {
-    Gzip(GzFail),
+    Gzip(GzipError),
     Io(io::Error),
     BackwardSeek,
 }
@@ -100,7 +100,10 @@ impl File<'_> {
                 *pos = usize::try_from(target).unwrap_or(usize::MAX);
                 Ok(())
             }
-            File::Gz(g) => g.seek(target).map_err(FileFail::Gzip),
+            File::Gz(g) => {
+                let target = i64::try_from(target).unwrap_or(i64::MAX);
+                g.seek(target).map_err(FileFail::Gzip)
+            }
             File::Stream(s) => {
                 let left = target
                     .checked_sub(s.pos as u64)
@@ -124,13 +127,9 @@ impl File<'_> {
 /// The exception a failed stream read raises outside `TarFile.next()`'s own `try`.
 fn raw(f: &FileFail) -> WorkflowError {
     match f {
-        FileFail::Gzip(GzFail::BadGzipFile(m)) => WorkflowError::stdlib("BadGzipFile", m.clone()),
-        FileFail::Gzip(GzFail::Eof) => WorkflowError::builtin(
-            "EOFError",
-            "Compressed file ended before the end-of-stream marker was reached",
-        ),
-        FileFail::Gzip(z @ GzFail::Zlib(_)) => WorkflowError::stdlib("error", z.message()),
-        FileFail::Io(error) => oserror(error, None, None),
+        FileFail::Gzip(GzipError::Os(error)) | FileFail::Io(error) => oserror(error, None, None),
+        FileFail::Gzip(e @ GzipError::Eof) => WorkflowError::builtin(e.class(), e.message()),
+        FileFail::Gzip(e) => WorkflowError::stdlib(e.class(), e.message()),
         FileFail::BackwardSeek => {
             WorkflowError::stdlib("StreamError", "seeking backwards is not allowed")
         }
@@ -140,7 +139,9 @@ fn raw(f: &FileFail) -> WorkflowError {
 /// The same inside `TarFile.next()`: a `zlib.error` becomes a `ReadError`.
 fn in_next(f: &FileFail) -> WorkflowError {
     match f {
-        FileFail::Gzip(z @ GzFail::Zlib(_)) => read_error(format!("zlib error: {}", z.message())),
+        FileFail::Gzip(z @ GzipError::Zlib(_)) => {
+            read_error(format!("zlib error: {}", z.message()))
+        }
         other => raw(other),
     }
 }
@@ -676,7 +677,8 @@ fn lzma_probe(raw: &[u8]) -> Lzma {
 fn open_archive(raw_bytes: &[u8]) -> Result<TarFile<'_>, WorkflowError> {
     let mut lines = Vec::new();
     // gzip
-    match taropen(File::Gz(GzFile::new(raw_bytes))) {
+    let gz = GzipFile::new(Cursor::new(raw_bytes));
+    match taropen(File::Gz(Box::new(gz))) {
         Ok(tf) => return Ok(tf),
         Err(TarOpen::Failed(m)) => lines.push(method_line("gz", &m)),
         Err(TarOpen::Raise(e)) => {
@@ -1219,7 +1221,7 @@ mod tests {
             out.extend_from_slice(&(!(c.len() as u16)).to_le_bytes());
             out.extend_from_slice(c);
         }
-        out.extend_from_slice(&crate::pyfmt::gzip::crc32(raw).to_le_bytes());
+        out.extend_from_slice(&crate::pyfmt::gzip::crc32(raw, 0).to_le_bytes());
         out.extend_from_slice(&(raw.len() as u32).to_le_bytes());
         out
     }

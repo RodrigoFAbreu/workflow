@@ -8,6 +8,7 @@ pub mod datetime;
 pub mod digest;
 pub mod dumps;
 pub mod gzip;
+mod inflate;
 pub mod ops;
 pub mod os;
 mod path;

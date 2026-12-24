@@ -12,8 +12,6 @@ mod archive_tests;
 pub mod cli;
 pub mod compatibility;
 pub mod coverage;
-mod gzip;
-mod inflate;
 pub mod install;
 pub mod installation;
 pub mod package;
