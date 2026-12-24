@@ -1,0 +1,57 @@
+# source.py, without its transfers from a URL.
+
+["test_release_source.py::TestPins"]
+verdict = "mirrored"
+reason = "the compiled pins are Python's published_releases.json, entry by entry (m3-pins-published); shapes, order and every malformed pin file (m3-pins-*); the record of a pin (m3-pinned-resolve). The package-data test has no counterpart, since the file is compiled in"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/crates/workflow-manager/src/main.rs"]
+
+["test_release_source.py::TestSourceSelection"]
+verdict = "mirrored"
+reason = "precedence, the default, accepted and refused templates, the cache directory: the m3-select-*, m3-location-*, m3-urls and m3-cache-root-* cases. That the errors end a command as install.py's do belongs to the commands"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/crates/workflow-manager/src/source_tests.rs"]
+
+["test_release_source.py::TestPinChecks"]
+verdict = "mirrored"
+reason = "every package that disagrees with its pin, an unusable cache, unpinned and malformed versions, and what is left on disk: the m3-fetch-pinned-*, m3-root-* and m3-version-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py"]
+
+["test_release_source.py::TestLocking"]
+verdict = "mirrored"
+reason = "a held lock is waited for (m3-lock-*), and resolves at the same time fetch once (source_tests.rs)"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/crates/workflow-manager/src/source_tests.rs"]
+
+["test_release_source.py::TestCache"]
+verdict = "not-ported"
+reason = "the m3-pinned-* and m3-discard-* cases cover entries, hits, misses and broken entries; the stopped server and the command that names an undeletable entry wait for the transfers and cli.py"
+
+["test_release_source.py::TestSnapshots"]
+verdict = "not-ported"
+reason = "the m3-snapshot-* and m3-pinned-* cases cover all but the boundary between resolve and an installation, which waits for install.py"
+
+["test_release_source.py::TestLocalRelease"]
+verdict = "not-ported"
+reason = "the m3-local-* cases cover all but the installation of a local release, which waits for install.py"
+
+["test_release_source.py::TestFetch"]
+verdict = "not-ported"
+reason = "a directory is covered by the m3-copy and m3-read cases; transfers from a URL are not ported yet"
+
+["test_discovery.py::TestGithubListingParser"]
+verdict = "mirrored"
+reason = "the recorded response, candidates, the page size, malformed listings and derived pins: the m3-listing-* and m3-sums-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py"]
+
+["test_discovery.py::TestTheSumsFile"]
+verdict = "mirrored"
+reason = "a repeated name is refused and gives no pin: the m3-sums-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py"]
+
+["test_discovery.py::TestTheCacheIsBoundToItsSource"]
+verdict = "mirrored"
+reason = "an entry under another source, tampered entries, a repeated name in the stored sums, and SOURCE: the m3-other-source-*, m3-record-* and m3-discovered-* cases, which call the cache where the class runs bootstrap; a manifest replaced after the check (source_tests.rs)"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/crates/workflow-manager/src/source_tests.rs"]
+
+["test_discovery.py::TestChooser"]
+verdict = "mirrored"
+reason = "order, laziness, the floor and pinned-only: the m3-choose* and m3-web-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py"]

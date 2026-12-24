@@ -10,10 +10,10 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 34 | 257 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 42 | 295 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 1 | 4 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 146 | 643 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 222 | 1319 | open: its slice has not landed, or left it for later |
+| `not-ported` | 214 | 1281 | open: its slice has not landed, or left it for later |
 | Total | 403 | 2223 | 37 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -67,10 +67,10 @@ in its own setting, so it needs its own verdict.
 | `test_discovery.py` | `TestAProxyConnectReplyIsBounded` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestAnExpiredReadLeavesNothingBehind` | 14 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestArchiveAvailability` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_discovery.py` | `TestChooser` | 3 | 0 | `not-ported` | not yet mirrored |
+| `test_discovery.py` | `TestChooser` | 3 | 0 | `mirrored` | order, laziness, the floor and pinned-only: the m3-choose* and m3-web-* cases `rust/parity/components/manager/tools/gen_m3_cases.py` |
 | `test_discovery.py` | `TestDiscoveryOverADirectory` | 7 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestEveryRefusalFailsClosed` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_discovery.py` | `TestGithubListingParser` | 5 | 0 | `not-ported` | not yet mirrored |
+| `test_discovery.py` | `TestGithubListingParser` | 5 | 0 | `mirrored` | the recorded response, candidates, the page size, malformed listings and derived pins: the m3-listing-* and m3-sums-* cases `rust/parity/components/manager/tools/gen_m3_cases.py` |
 | `test_discovery.py` | `TestLatestAvailableOnAnExplicitRun` | 7 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestOffline` | 6 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestOnlyAStrictVersionBuildsAPath` | 5 | 0 | `not-ported` | not yet mirrored |
@@ -78,10 +78,10 @@ in its own setting, so it needs its own verdict.
 | `test_discovery.py` | `TestTemplateMirror` | 1 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestTestsStayHermetic` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestTheBoundedPieces` | 14 | 0 | `not-ported` | not yet mirrored |
-| `test_discovery.py` | `TestTheCacheIsBoundToItsSource` | 5 | 0 | `not-ported` | not yet mirrored |
+| `test_discovery.py` | `TestTheCacheIsBoundToItsSource` | 5 | 0 | `mirrored` | an entry under another source, tampered entries, a repeated name in the stored sums, and SOURCE: the m3-other-source-*, m3-record-* and m3-discovered-* cases, which call the cache where the class runs bootstrap; a manifest replaced after the check (source_tests.rs) `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/crates/workflow-manager/src/source_tests.rs` |
 | `test_discovery.py` | `TestTheDescriptorProbe` | 7 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestTheFloor` | 11 | 0 | `not-ported` | not yet mirrored |
-| `test_discovery.py` | `TestTheSumsFile` | 2 | 0 | `not-ported` | not yet mirrored |
+| `test_discovery.py` | `TestTheSumsFile` | 2 | 0 | `mirrored` | a repeated name is refused and gives no pin: the m3-sums-* cases `rust/parity/components/manager/tools/gen_m3_cases.py` |
 | `test_disposable_repo_fixtures.py` | `TestDriveToImplementing` | 4 | 0 | `exempt-candidate` | tests workflow_manager/fixture.py, which only tests import; the port plan does not port it |
 | `test_disposable_repo_fixtures.py` | `TestDriveToSelfReviewingImplementation` | 2 | 0 | `exempt-candidate` | tests workflow_manager/fixture.py, which only tests import; the port plan does not port it |
 | `test_docs.py` | `CommandRuleTest` | 4 | 0 | `exempt-candidate` | tests tools/check_docs.py and runs it over the documentation; something must still run it if the Python tests go |
@@ -247,19 +247,19 @@ in its own setting, so it needs its own verdict.
 | `test_release_metadata.py` | `TestTheLatestFilterKeepsTheDefault` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_release_metadata.py` | `TestTheListedReleasesOfTheMetadata` | 4 | 0 | `mirrored` | newest listed and read, and the latest of an explicit run with its note for each reason to drop a release: the m7-releases-latest case `rust/parity/components/manager/tools/gen_m7_cases.py` |
 | `test_release_metadata.py` | `TestTheResolver` | 8 | 0 | `mirrored` | built-in data over a block, missing blocks and items, the range's direction and the catalog finding, and that none withholds a write: the m7-blocks-*, m7-releases-ranges and m7-data-withheld-* cases `rust/parity/components/manager/tools/gen_m7_cases.py` |
-| `test_release_source.py` | `TestCache` | 9 | 0 | `not-ported` | not yet mirrored |
+| `test_release_source.py` | `TestCache` | 9 | 0 | `not-ported` | the m3-pinned-* and m3-discard-* cases cover entries, hits, misses and broken entries; the stopped server and the command that names an undeletable entry wait for the transfers and cli.py |
 | `test_release_source.py` | `TestDeterministicBuild` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestFetch` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestLocalRelease` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestLocking` | 2 | 0 | `not-ported` | not yet mirrored |
+| `test_release_source.py` | `TestFetch` | 10 | 0 | `not-ported` | a directory is covered by the m3-copy and m3-read cases; transfers from a URL are not ported yet |
+| `test_release_source.py` | `TestLocalRelease` | 10 | 0 | `not-ported` | the m3-local-* cases cover all but the installation of a local release, which waits for install.py |
+| `test_release_source.py` | `TestLocking` | 2 | 0 | `mirrored` | a held lock is waited for (m3-lock-*), and resolves at the same time fetch once (source_tests.rs) `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/crates/workflow-manager/src/source_tests.rs` |
 | `test_release_source.py` | `TestPackageCommand` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestPinChecks` | 9 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestPins` | 5 | 0 | `not-ported` | not yet mirrored |
+| `test_release_source.py` | `TestPinChecks` | 9 | 0 | `mirrored` | every package that disagrees with its pin, an unusable cache, unpinned and malformed versions, and what is left on disk: the m3-fetch-pinned-*, m3-root-* and m3-version-* cases `rust/parity/components/manager/tools/gen_m3_cases.py` |
+| `test_release_source.py` | `TestPins` | 5 | 0 | `mirrored` | the compiled pins are Python's published_releases.json, entry by entry (m3-pins-published); shapes, order and every malformed pin file (m3-pins-*); the record of a pin (m3-pinned-resolve). The package-data test has no counterpart, since the file is compiled in `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/crates/workflow-manager/src/main.rs` |
 | `test_release_source.py` | `TestRoundTrip` | 3 | 0 | `mirrored` | what the class says about extraction: the files, modes and version of the release, no staging directory, a carried manifest of another version, an existing destination. The archive is written by the case generator, since building a package is not ported. The m2-extract, m2-version-other and m2-dest-* cases `rust/parity/components/manager/tools/gen_m2_cases.py`, `rust/crates/workflow-manager/src/package.rs` |
 | `test_release_source.py` | `TestSafeExtraction` | 19 | 0 | `mirrored` | every crafted archive of the class: links, devices, unsafe and outside paths, a wrong top directory, duplicates, extra and missing members, digests, modes, a malformed or missing manifest, an empty and a corrupt archive; the size limit is reached with a claimed size instead of a patched constant. The m2-member-*, m2-manifest-*, m2-files-*, m2-contents-*, m2-mode-*, m2-directories-differ, m2-top-other, m2-tar-zeros, m2-gzip-test-suite and m2-extract cases, which also record what is left on disk `rust/parity/components/manager/tools/gen_m2_cases.py`, `rust/crates/workflow-manager/src/package.rs` |
 | `test_release_source.py` | `TestSha256Sums` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestSnapshots` | 9 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestSourceSelection` | 7 | 0 | `not-ported` | not yet mirrored |
+| `test_release_source.py` | `TestSnapshots` | 9 | 0 | `not-ported` | the m3-snapshot-* and m3-pinned-* cases cover all but the boundary between resolve and an installation, which waits for install.py |
+| `test_release_source.py` | `TestSourceSelection` | 7 | 0 | `mirrored` | precedence, the default, accepted and refused templates, the cache directory: the m3-select-*, m3-location-*, m3-urls and m3-cache-root-* cases. That the errors end a command as install.py's do belongs to the commands `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/crates/workflow-manager/src/source_tests.rs` |
 | `test_release_versioning.py` | `TestAssertFullPlanRefusesTheStopgap` | 2 | 0 | `exempt-candidate` | tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks |
 | `test_release_versioning.py` | `TestAssertNotSuperseded` | 4 | 0 | `exempt-candidate` | tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks |
 | `test_release_versioning.py` | `TestCheckTitleCli` | 3 | 0 | `exempt-candidate` | tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks |

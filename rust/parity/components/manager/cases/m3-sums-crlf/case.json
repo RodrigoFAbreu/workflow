@@ -1,0 +1,15 @@
+{
+  "id": "m3-sums-crlf",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.derive_pin",
+    "rust_op": "source.derive_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "1.2.3",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  workflow-1.2.3.tar.gz\r\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb  workflow-1.2.3.manifest.json\r\n"
+  ]
+}

@@ -41,7 +41,8 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         Ok(Outcome::Value(optional(found.as_deref())))
     }),
     ("compatibility.is_strict_version", |args| {
-        let strict = source::is_strict_version(args.required(0, "value")?);
+        let value = args.required(0, "value")?;
+        let strict = matches!(value, Value::Str(text) if source::is_strict_version(text));
         Ok(Outcome::Value(Value::Bool(strict)))
     }),
     ("compatibility.command", |args| {
@@ -203,7 +204,7 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         }))
     }),
     ("compatibility.cache_root", |args| {
-        let option = optional_text(args, 0)?.map(OsStr::new);
+        let option = optional_text(args, 0)?.map(Path::new);
         let environ = environment(args.required(1, "environ")?)?;
         let lookup = |name: &str| environ.iter().find(|(k, _)| k == name).map(|e| e.1.clone());
         let root = source::cache_root(option, &lookup);

@@ -1,0 +1,40 @@
+{
+  "id": "m3-fetch-pinned-sums-extra",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.run",
+    "rust_op": "source.run",
+    "rust_shim": [
+      "sh",
+      "-c",
+      "umask 022; TMPDIR=\"$PWD/tmp\" exec \"$0\"",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "start": "chmod -R go-w .",
+      "listing": "export LC_ALL=C; { find . -mindepth 1 -printf '%m %y %P %l\\n'; find . -type f ! -name SOURCE -exec sha256sum {} +; cat cache/*/SOURCE; } 2>/dev/null | sed -E \"s/(workflow-release-|\\.90\\.[12]\\.0\\.)[a-z0-9_]{8}/\\1RANDOM/g; s|$PWD|CWD|g\" | sort",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "source",
+      "pins": "pins.json",
+      "discover": false
+    },
+    [
+      {
+        "call": "sh",
+        "command": "echo 0000000000000000000000000000000000000000000000000000000000000000'  other' >> source/90.1.0/SHA256SUMS"
+      },
+      {
+        "call": "resolve",
+        "version": "90.1.0"
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

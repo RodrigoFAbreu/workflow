@@ -1,0 +1,17 @@
+{
+  "id": "m3-not-a-version-float-option",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.not_a_version",
+    "rust_op": "source.not_a_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "__float__": "1.5"
+    },
+    "option"
+  ]
+}

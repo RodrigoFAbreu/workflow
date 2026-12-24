@@ -1,0 +1,15 @@
+{
+  "id": "m3-pins-sha256-0",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.load_pins",
+    "rust_op": "source.load_pins",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "pins.json"
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "m3-pinned-only-unset",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.pinned_only",
+    "rust_op": "source.pinned_only",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    false,
+    {}
+  ]
+}

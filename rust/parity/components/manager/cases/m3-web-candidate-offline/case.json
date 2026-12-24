@@ -1,0 +1,56 @@
+{
+  "id": "m3-web-candidate-offline",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.run",
+    "rust_op": "source.run",
+    "rust_shim": [
+      "sh",
+      "-c",
+      "umask 022; TMPDIR=\"$PWD/tmp\" exec \"$0\"",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "start": "chmod -R go-w .",
+      "listing": "export LC_ALL=C; { find . -mindepth 1 -printf '%m %y %P %l\\n'; find . -type f ! -name SOURCE -exec sha256sum {} +; cat cache/*/SOURCE; } 2>/dev/null | sed -E \"s/(workflow-release-|\\.90\\.[12]\\.0\\.)[a-z0-9_]{8}/\\1RANDOM/g; s|$PWD|CWD|g\" | sort",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "https://github.com/RodrigoFAbreu/workflow/releases/download/v{version}/",
+      "pins": "pins.json",
+      "discover": true,
+      "web": {
+        "https://github.com/RodrigoFAbreu/workflow/releases/download/v1.0.0/SHA256SUMS": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  workflow-1.0.0.tar.gz\n76d4fbbedb595f6e0e65c09f048276bb83646bd56fd3e541598840efe69703ba  workflow-1.0.0.manifest.json\n",
+        "https://github.com/RodrigoFAbreu/workflow/releases/download/v1.0.0/workflow-1.0.0.tar.gz": "",
+        "https://github.com/RodrigoFAbreu/workflow/releases/download/v1.0.0/workflow-1.0.0.manifest.json": "{\"workflow_version\": \"1.0.0\"}",
+        "https://github.com/RodrigoFAbreu/workflow/releases/download/v1.9.0/SHA256SUMS": null,
+        "https://github.com/RodrigoFAbreu/workflow/releases/download/v1.9.0/workflow-1.9.0.tar.gz": "",
+        "https://github.com/RodrigoFAbreu/workflow/releases/download/v1.9.0/workflow-1.9.0.manifest.json": "{\"workflow_version\": \"1.9.0\"}",
+        "https://github.com/RodrigoFAbreu/workflow/releases/download/v2.0.0/SHA256SUMS": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  workflow-2.0.0.tar.gz\n7085362e1017934e457b3501eb209b25833f817b5d474d610656798a5f7c3d9b  workflow-2.0.0.manifest.json\n",
+        "https://github.com/RodrigoFAbreu/workflow/releases/download/v2.0.0/workflow-2.0.0.tar.gz": "",
+        "https://github.com/RodrigoFAbreu/workflow/releases/download/v2.0.0/workflow-2.0.0.manifest.json": "{\"workflow_version\": \"2.0.0\"}",
+        "https://api.github.com/repos/parity/synthetic/releases?per_page=100": "[{\"tag_name\": \"v1.0.0\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.0.tar.gz\"}, {\"name\": \"workflow-1.0.0.manifest.json\"}]}, {\"tag_name\": \"v1.9.0\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.9.0.tar.gz\"}, {\"name\": \"workflow-1.9.0.manifest.json\"}]}, {\"tag_name\": \"v1.1.0\", \"immutable\": true, \"assets\": []}, {\"tag_name\": \"v1.2.0\", \"immutable\": false, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.2.0.tar.gz\"}, {\"name\": \"workflow-1.2.0.manifest.json\"}]}, {\"tag_name\": \"v2.0.0\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-2.0.0.tar.gz\"}, {\"name\": \"workflow-2.0.0.manifest.json\"}]}]"
+      }
+    },
+    [
+      {
+        "call": "listing"
+      },
+      {
+        "call": "asked"
+      },
+      {
+        "call": "choose"
+      },
+      {
+        "call": "asked"
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

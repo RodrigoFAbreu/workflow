@@ -1,0 +1,22 @@
+{
+  "id": "m3-log-once",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.log_once",
+    "rust_op": "source.log_once",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "a",
+      "b",
+      "a",
+      null,
+      "a",
+      "a",
+      "é"
+    ]
+  ]
+}

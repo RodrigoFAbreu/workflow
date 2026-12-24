@@ -1,0 +1,15 @@
+{
+  "id": "m3-sums-space-in-name",
+  "kind": "function",
+  "function": {
+    "python": "source_wrappers.derive_pin",
+    "rust_op": "source.derive_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "1.2.3",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  a b"
+  ]
+}
