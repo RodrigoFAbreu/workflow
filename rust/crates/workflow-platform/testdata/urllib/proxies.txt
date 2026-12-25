@@ -1,0 +1,1594 @@
+env http_proxy=p.example
+url http://a.example/
+want proxy http p.example 80 -
+
+env https_proxy=p.example
+url https://a.example/
+want proxy http p.example 443 -
+
+env http_proxy=p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example
+url http://a.example/
+want proxy http p.example 80 -
+
+env https_proxy=http://p.example
+url https://a.example/
+want proxy http p.example 443 -
+
+env http_proxy=http://p.example/
+url http://a.example/
+want proxy http p.example 80 -
+
+env https_proxy=http://p.example/
+url https://a.example/
+want proxy http p.example 443 -
+
+env http_proxy=http://p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=http://p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128/x?y
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=http://p.example:3128/x?y
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=HTTP://p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=HTTP://p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=https://p.example
+url http://a.example/
+want proxy https p.example 443 -
+
+env https_proxy=https://p.example
+url https://a.example/
+want proxy http p.example 443 -
+
+env http_proxy=https://p.example:3128
+url http://a.example/
+want proxy https p.example 3128 -
+
+env https_proxy=https://p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http:p.example
+url http://a.example/
+want error
+
+env https_proxy=http:p.example
+url https://a.example/
+want error
+
+env http_proxy=http:/p.example
+url http://a.example/
+want error
+
+env https_proxy=http:/p.example
+url https://a.example/
+want error
+
+env http_proxy=//p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=//p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://
+url http://a.example/
+want error
+
+env https_proxy=http://
+url https://a.example/
+want error
+
+env http_proxy=http://:3128
+url http://a.example/
+want error
+
+env https_proxy=http://:3128
+url https://a.example/
+want error
+
+env http_proxy=http://p.example:
+url http://a.example/
+want proxy http p.example 80 -
+
+env https_proxy=http://p.example:
+url https://a.example/
+want proxy http p.example 443 -
+
+env http_proxy=http://p.example:x
+url http://a.example/
+want error
+
+env https_proxy=http://p.example:x
+url https://a.example/
+want error
+
+env http_proxy=http://p.example:99999
+url http://a.example/
+want proxy http p.example 99999 -
+
+env https_proxy=http://p.example:99999
+url https://a.example/
+want proxy http p.example 99999 -
+
+env http_proxy=127.0.0.1:3128
+url http://a.example/
+want proxy http 127.0.0.1 3128 -
+
+env https_proxy=127.0.0.1:3128
+url https://a.example/
+want proxy http 127.0.0.1 3128 -
+
+env http_proxy=http://[::1]:3128
+url http://a.example/
+want proxy http ::1 3128 -
+
+env https_proxy=http://[::1]:3128
+url https://a.example/
+want proxy http ::1 3128 -
+
+env http_proxy=http://[::1]
+url http://a.example/
+want proxy http ::1 80 -
+
+env https_proxy=http://[::1]
+url https://a.example/
+want proxy http ::1 443 -
+
+env http_proxy=[::1]:3128
+url http://a.example/
+want proxy http ::1 3128 -
+
+env https_proxy=[::1]:3128
+url https://a.example/
+want proxy http ::1 3128 -
+
+env http_proxy=http://u:s@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 dTpz
+
+env https_proxy=http://u:s@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 dTpz
+
+env http_proxy=u:s@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 dTpz
+
+env https_proxy=u:s@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 dTpz
+
+env http_proxy=http://u@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=http://u@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://u:@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=http://u:@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://:s@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=http://:s@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=http://@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://u:s:t@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 dTpzOnQ=
+
+env https_proxy=http://u:s:t@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 dTpzOnQ=
+
+env http_proxy=http://u:s@t@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 dTpzQHQ=
+
+env https_proxy=http://u:s@t@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 dTpzQHQ=
+
+env http_proxy=http://u%40x:s%2F%3a%25@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 dUB4OnMvOiU=
+
+env https_proxy=http://u%40x:s%2F%3a%25@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 dUB4OnMvOiU=
+
+env http_proxy=http://u:s/t@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 dTpzL3Q=
+
+env https_proxy=http://u:s/t@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 dTpzL3Q=
+
+env http_proxy=http://u:s/t@p.example:3128/x
+url http://a.example/
+want proxy http p.example 3128 dTpzL3Q=
+
+env https_proxy=http://u:s/t@p.example:3128/x
+url https://a.example/
+want proxy http p.example 3128 dTpzL3Q=
+
+env http_proxy=http://u:%C3%A9@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 dTrDqQ==
+
+env https_proxy=http://u:%C3%A9@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 dTrDqQ==
+
+env http_proxy=http://u:%zz@p.example:3128
+url http://a.example/
+want proxy http p.example 3128 dToleno=
+
+env https_proxy=http://u:%zz@p.example:3128
+url https://a.example/
+want proxy http p.example 3128 dToleno=
+
+env http_proxy=http://p%2eexample:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=http://p%2eexample:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example%3a3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=http://p.example%3a3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128#f
+url http://a.example/
+want error
+
+env https_proxy=http://p.example:3128#f
+url https://a.example/
+want error
+
+env http_proxy=socks5://p.example:1080
+url http://a.example/
+want error
+
+env https_proxy=socks5://p.example:1080
+url https://a.example/
+want proxy http p.example 1080 -
+
+env http_proxy=ftp://p.example:21
+url http://a.example/
+want error
+
+env https_proxy=ftp://p.example:21
+url https://a.example/
+want proxy http p.example 21 -
+
+env http_proxy= http://p.example:3128
+url http://a.example/
+want error
+
+env https_proxy= http://p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example
+url http://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example
+url http://A.Example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example
+url http://sub.a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.a.example
+url http://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.a.example
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.a.example
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.a.example
+url http://A.Example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.a.example
+url http://sub.a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.a.example
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=example
+url http://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=example
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=example
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=example
+url http://A.Example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=example
+url http://sub.a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=example
+url http://xa.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.example
+url http://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.example
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.example
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.example
+url http://A.Example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.example
+url http://sub.a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.example
+url http://xa.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=ample
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=ample
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=ample
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=ample
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=ample
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=ample
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=A.EXAMPLE
+url http://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=A.EXAMPLE
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=A.EXAMPLE
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=A.EXAMPLE
+url http://A.Example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=A.EXAMPLE
+url http://sub.a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=A.EXAMPLE
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example,a.example
+url http://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example,a.example
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example,a.example
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example,a.example
+url http://A.Example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example,a.example
+url http://sub.a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=b.example,a.example
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= b.example , a.example 
+url http://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= b.example , a.example 
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= b.example , a.example 
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= b.example , a.example 
+url http://A.Example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= b.example , a.example 
+url http://sub.a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= b.example , a.example 
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*
+url http://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*
+url http://A.Example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*
+url http://sub.a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*
+url http://xa.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= *
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= *
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= *
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= *
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= *
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy= *
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*,b
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*,b
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*,b
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*,b
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*,b
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*,b
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*.example
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*.example
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*.example
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*.example
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*.example
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=*.example
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:80
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:80
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:80
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:80
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:80
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:80
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:8080
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:8080
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:8080
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:8080
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:8080
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example:8080
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=x.a.example
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=x.a.example
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=x.a.example
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=x.a.example
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=x.a.example
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=x.a.example
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=..example
+url http://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=..example
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=..example
+url http://a.example:8080/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=..example
+url http://A.Example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=..example
+url http://sub.a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=..example
+url http://xa.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=,,
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=,,
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=,,
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=,,
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=,,
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=,,
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=.
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example.
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example.
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example.
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example.
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example.
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=a.example.
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=0.0.0.0/0
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=0.0.0.0/0
+url https://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=0.0.0.0/0
+url http://a.example:8080/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=0.0.0.0/0
+url http://A.Example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=0.0.0.0/0
+url http://sub.a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env https_proxy=http://p.example:3128
+env no_proxy=0.0.0.0/0
+url http://xa.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=127.0.0.1
+url http://127.0.0.1/
+want direct
+
+env http_proxy=http://p.example:3128
+env no_proxy=127.0.0.1
+url http://[::1]/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=127.0.0.1
+url http://[::1]:80/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=127.0.0.1
+url http://localhost/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=127.0.0.0/8
+url http://127.0.0.1/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=127.0.0.0/8
+url http://[::1]/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=127.0.0.0/8
+url http://[::1]:80/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=127.0.0.0/8
+url http://localhost/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=::1
+url http://127.0.0.1/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=::1
+url http://[::1]/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=::1
+url http://[::1]:80/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=::1
+url http://localhost/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=[::1]
+url http://127.0.0.1/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=[::1]
+url http://[::1]/
+want direct
+
+env http_proxy=http://p.example:3128
+env no_proxy=[::1]
+url http://[::1]:80/
+want direct
+
+env http_proxy=http://p.example:3128
+env no_proxy=[::1]
+url http://localhost/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=localhost
+url http://127.0.0.1/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=localhost
+url http://[::1]/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=localhost
+url http://[::1]:80/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=localhost
+url http://localhost/
+want direct
+
+env http_proxy=http://p.example:3128
+env no_proxy=1
+url http://127.0.0.1/
+want direct
+
+env http_proxy=http://p.example:3128
+env no_proxy=1
+url http://[::1]/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=1
+url http://[::1]:80/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=1
+url http://localhost/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+url https://a.example/
+want direct
+
+env http_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env HTTP_PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env Http_Proxy=http://p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env Http_Proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env Http_Proxy=http://p.example:3128
+url https://a.example/
+want direct
+
+env Http_Proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env http_PROXY=http://p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env http_PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env http_PROXY=http://p.example:3128
+url https://a.example/
+want direct
+
+env http_PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env https_proxy=http://p.example:3128
+url http://a.example/
+want direct
+
+env https_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env https_proxy=http://p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env https_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want proxy http p.example 3128 -
+
+env HTTPS_PROXY=http://p.example:3128
+url http://a.example/
+want direct
+
+env HTTPS_PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env HTTPS_PROXY=http://p.example:3128
+url https://a.example/
+want proxy http p.example 3128 -
+
+env HTTPS_PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want proxy http p.example 3128 -
+
+env ALL_PROXY=http://p.example:3128
+url http://a.example/
+want direct
+
+env ALL_PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env ALL_PROXY=http://p.example:3128
+url https://a.example/
+want direct
+
+env ALL_PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env all_proxy=http://p.example:3128
+url http://a.example/
+want direct
+
+env all_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env all_proxy=http://p.example:3128
+url https://a.example/
+want direct
+
+env all_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env ftp_proxy=http://p.example:3128
+url http://a.example/
+want direct
+
+env ftp_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env ftp_proxy=http://p.example:3128
+url https://a.example/
+want direct
+
+env ftp_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env xhttp_proxy=http://p.example:3128
+url http://a.example/
+want direct
+
+env xhttp_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env xhttp_proxy=http://p.example:3128
+url https://a.example/
+want direct
+
+env xhttp_proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env httpproxy=http://p.example:3128
+url http://a.example/
+want direct
+
+env httpproxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env httpproxy=http://p.example:3128
+url https://a.example/
+want direct
+
+env httpproxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env _proxy=http://p.example:3128
+url http://a.example/
+want direct
+
+env _proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env _proxy=http://p.example:3128
+url https://a.example/
+want direct
+
+env _proxy=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env PROXY=http://p.example:3128
+url http://a.example/
+want direct
+
+env PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env PROXY=http://p.example:3128
+url https://a.example/
+want direct
+
+env PROXY=http://p.example:3128
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env http_proxy=http://q.example:3129
+url http://a.example/
+want proxy http q.example 3129 -
+
+env HTTP_PROXY=http://p.example:3128
+env http_proxy=http://q.example:3129
+url https://a.example/
+want direct
+
+env http_proxy=http://q.example:3129
+env HTTP_PROXY=http://p.example:3128
+url http://a.example/
+want proxy http q.example 3129 -
+
+env http_proxy=http://q.example:3129
+env HTTP_PROXY=http://p.example:3128
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env http_proxy=
+url http://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env http_proxy=
+url https://a.example/
+want direct
+
+env http_proxy=
+env HTTP_PROXY=http://p.example:3128
+url http://a.example/
+want direct
+
+env http_proxy=
+env HTTP_PROXY=http://p.example:3128
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env Http_Proxy=http://q.example:3129
+url http://a.example/
+want proxy http q.example 3129 -
+
+env HTTP_PROXY=http://p.example:3128
+env Http_Proxy=http://q.example:3129
+url https://a.example/
+want direct
+
+env Http_Proxy=http://q.example:3129
+env HTTP_PROXY=http://p.example:3128
+url http://a.example/
+want proxy http p.example 3128 -
+
+env Http_Proxy=http://q.example:3129
+env HTTP_PROXY=http://p.example:3128
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env Http_Proxy=
+url http://a.example/
+want proxy http p.example 3128 -
+
+env HTTP_PROXY=http://p.example:3128
+env Http_Proxy=
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env http_proxy=http://q.example:3129
+env REQUEST_METHOD=
+url http://a.example/
+want proxy http q.example 3129 -
+
+env HTTP_PROXY=http://p.example:3128
+env http_proxy=http://q.example:3129
+env REQUEST_METHOD=
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env NO_PROXY=a.example
+url http://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env NO_PROXY=a.example
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env NO_PROXY=a.example
+env no_proxy=b.example
+url http://a.example/
+want proxy http p.example 3128 -
+
+env HTTP_PROXY=http://p.example:3128
+env NO_PROXY=a.example
+env no_proxy=b.example
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env NO_PROXY=a.example
+env no_proxy=
+url http://a.example/
+want proxy http p.example 3128 -
+
+env HTTP_PROXY=http://p.example:3128
+env NO_PROXY=a.example
+env no_proxy=
+url https://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env NO_PROXY=a.example
+env REQUEST_METHOD=GET
+url http://a.example/
+want direct
+
+env HTTP_PROXY=http://p.example:3128
+env NO_PROXY=a.example
+env REQUEST_METHOD=GET
+url https://a.example/
+want direct
+
+env http_proxy=http:/bad
+env no_proxy=a.example
+url http://a.example/
+want error
+
+env http_proxy=http:/bad
+env no_proxy=a.example
+url https://a.example/
+want direct
+
+env http_proxy=http:/bad
+env no_proxy=*
+url http://a.example/
+want error
+
+env http_proxy=http:/bad
+env no_proxy=*
+url https://a.example/
+want direct
+
+env http_proxy=socks5://p.example
+env no_proxy=a.example
+url http://a.example/
+want direct
+
+env http_proxy=socks5://p.example
+env no_proxy=a.example
+url https://a.example/
+want direct
+
+url http://a.example/
+want direct
+
+url https://a.example/
+want direct
+

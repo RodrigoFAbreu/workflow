@@ -44,7 +44,14 @@ class AffectedCratesTest(unittest.TestCase):
 
     def test_pyast_pulls_in_core_and_its_dependents(self):
         # workflow-core depends on workflow-pyast (the pyast parity ops, D-017).
-        self.assertEqual(self.run_for("rust/crates/workflow-pyast/src/lexer.rs")["crates"], ALL)
+        self.assertEqual(self.run_for("rust/crates/workflow-pyast/src/lexer.rs")["crates"],
+                         [name for name in ALL if name != "workflow-platform"])
+
+    def test_platform_is_apart_from_the_workflow(self):
+        # Its HTTPS dependencies must never reach the `workflow` binary or workflow-core.
+        self.assertEqual(DEPS["workflow-platform"], set())
+        for name in ("workflow", "workflow-core", "workflow-pyast"):
+            self.assertNotIn("workflow-platform", DEPS[name])
 
     def test_the_trailer_corpus_secret_stays_out_of_the_pull_request_workflows(self):
         # The corpus runs only in trailer-corpus.yml (after a merge, environment-gated):

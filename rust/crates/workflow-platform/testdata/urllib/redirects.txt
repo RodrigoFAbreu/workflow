@@ -1,0 +1,2590 @@
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example/n\x0D\x0A
+want follow https b.example 443 /n https://b.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example\x0D\x0A
+want follow https b.example 443 / https://b.example/
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example?x=1\x0D\x0A
+want follow https b.example 443 /?x=1 https://b.example/?x=1
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example#f\x0D\x0A
+want follow https b.example 443 / https://b.example/#f
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://A.Example:443/n\x0D\x0A
+want follow https A.Example 443 /n https://A.Example:443/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://a.example:8443/n\x0D\x0A
+want follow https a.example 8443 /n https://a.example:8443/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example:/n\x0D\x0A
+want follow https b.example 443 /n https://b.example:/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://a.example/n\x0D\x0A
+want follow http a.example 80 /n http://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://localhost/n\x0D\x0A
+want follow http localhost 80 /n http://localhost/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://LOCALHOST:81/n\x0D\x0A
+want follow http LOCALHOST 81 /n http://LOCALHOST:81/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://127.0.0.1/n\x0D\x0A
+want follow http 127.0.0.1 80 /n http://127.0.0.1/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://127.9.9.9:8/n\x0D\x0A
+want follow http 127.9.9.9 8 /n http://127.9.9.9:8/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://127.1/n\x0D\x0A
+want follow http 127.1 80 /n http://127.1/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::1]/n\x0D\x0A
+want follow http ::1 80 /n http://[::1]/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::1]:8080/n\x0D\x0A
+want follow http ::1 8080 /n http://[::1]:8080/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::2]/n\x0D\x0A
+want follow http ::2 80 /n http://[::2]/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::ffff:127.0.0.1]/n\x0D\x0A
+want follow http ::ffff:127.0.0.1 80 /n http://[::ffff:127.0.0.1]/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::ffff:8.8.8.8]/n\x0D\x0A
+want follow http ::ffff:8.8.8.8 80 /n http://[::ffff:8.8.8.8]/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://localhost.evil.example/n\x0D\x0A
+want follow http localhost.evil.example 80 /n http://localhost.evil.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: HTTPS://b.example/n\x0D\x0A
+want follow https b.example 443 /n https://b.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: //b.example/n\x0D\x0A
+want follow https b.example 443 /n https://b.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: //b.example\x0D\x0A
+want follow https b.example 443 / https://b.example/
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ./n\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ../n\x0D\x0A
+want follow https a.example 443 /x/n https://a.example/x/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ../../n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ../../../../n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ..\x0D\x0A
+want follow https a.example 443 /x/ https://a.example/x/
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: .\x0D\x0A
+want follow https a.example 443 /x/y/ https://a.example/x/y/
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ../\x0D\x0A
+want follow https a.example 443 /x/ https://a.example/x/
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ./\x0D\x0A
+want follow https a.example 443 /x/y/ https://a.example/x/y/
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n/\x0D\x0A
+want follow https a.example 443 /x/y/n/ https://a.example/x/y/n/
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a//b\x0D\x0A
+want follow https a.example 443 /x/y/a/b https://a.example/x/y/a/b
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a/./b/../c\x0D\x0A
+want follow https a.example 443 /x/y/a/c https://a.example/x/y/a/c
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /a//b\x0D\x0A
+want follow https a.example 443 /a//b https://a.example/a//b
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /a/../b\x0D\x0A
+want follow https a.example 443 /b https://a.example/b
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /..\x0D\x0A
+want follow https a.example 443 / https://a.example/
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /.\x0D\x0A
+want follow https a.example 443 / https://a.example/
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ?p=2\x0D\x0A
+want follow https a.example 443 /x/y/z?p=2 https://a.example/x/y/z?p=2
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ?\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: #f\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1#f
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: #\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: \x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n?\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n?#\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n#\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n;p\x0D\x0A
+want follow https a.example 443 /x/y/n;p https://a.example/x/y/n;p
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n;\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n;;\x0D\x0A
+want follow https a.example 443 /x/y/n;; https://a.example/x/y/n;;
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /a;p/b;\x0D\x0A
+want follow https a.example 443 /a;p/b https://a.example/a;p/b
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ;\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ;p\x0D\x0A
+want follow https a.example 443 /x/y/;p https://a.example/x/y/;p
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a b\x0D\x0A
+want follow https a.example 443 /x/y/a%20b https://a.example/x/y/a%20b
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a%20b\x0D\x0A
+want follow https a.example 443 /x/y/a%20b https://a.example/x/y/a%20b
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a\x09b\x0D\x0A
+want follow https a.example 443 /x/y/ab https://a.example/x/y/ab
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location:   /lead\x0D\x0A
+want follow https a.example 443 /lead https://a.example/lead
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /x"<>`{}|^y\x0D\x0A
+want follow https a.example 443 /x"<>`{}|^y https://a.example/x"<>`{}|^y
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /%zz\x0D\x0A
+want follow https a.example 443 /%zz https://a.example/%zz
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /\xE9\x0D\x0A
+want follow https a.example 443 /%E9 https://a.example/%E9
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /\xC3\xA9?\xC3\xA9#\xC3\xA9\x0D\x0A
+want follow https a.example 443 /%C3%A9?%C3%A9 https://a.example/%C3%A9?%C3%A9#%C3%A9
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /\x01\x7F\x0D\x0A
+want follow https a.example 443 /%01%7F https://a.example/%01%7F
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https:/n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https:n\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https:///n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https:\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http:/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http:n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://:80/n\x0D\x0A
+want follow https  80 /n https://:80/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ftp://b.example/n\x0D\x0A
+want follow-ftp
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: file:///etc/passwd\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: javascript:alert(1)\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: data:,x\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a:b\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: 1:b\x0D\x0A
+want follow https a.example 443 /x/y/1:b https://a.example/x/y/1:b
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n:\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: :n\x0D\x0A
+want follow https a.example 443 /x/y/:n https://a.example/x/y/:n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /n:80\x0D\x0A
+want follow https a.example 443 /n:80 https://a.example/n:80
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example:x/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example:80:80/n\x0D\x0A
+want follow https b.example:80 80 /n https://b.example:80:80/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example:99999/n\x0D\x0A
+want follow https b.example 99999 /n https://b.example:99999/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://[::1/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://::1]/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://[b.example]/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://[127.0.0.1]/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://x[::1]/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://[::1]x/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://u:p@b.example/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://u@b.example/n\x0D\x0A
+want follow https u@b.example 443 /n https://u@b.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.ex%61mple/n\x0D\x0A
+want follow https b.example 443 /n https://b.ex%61mple/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b\xE9.example/n\x0D\x0A
+want follow https b\xEF\xBF\xBD.example 443 /n https://b%E9.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example\x5C@c.example/n\x0D\x0A
+want follow https b.example\x5C@c.example 443 /n https://b.example\x5C@c.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b example/n\x0D\x0A
+want refuse target
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example/n?u=https://c.example/;x#/y\x0D\x0A
+want follow https b.example 443 /n?u=https://c.example/;x https://b.example/n?u=https://c.example/;x#/y
+
+rules urllib
+method GET
+base http://localhost/x
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /n http://localhost/n
+
+rules urllib
+method GET
+base http://localhost
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /n http://localhost/n
+
+rules urllib
+method GET
+base http://localhost
+status 302
+headers Location: \x0D\x0A
+want follow http localhost 80 / http://localhost
+
+rules urllib
+method GET
+base http://localhost?q
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /n http://localhost/n
+
+rules urllib
+method GET
+base http://localhost?q
+status 302
+headers Location: #f\x0D\x0A
+want follow http localhost 80 /?q http://localhost?q#f
+
+rules urllib
+method GET
+base http://localhost/a/
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /a/n http://localhost/a/n
+
+rules urllib
+method GET
+base http://localhost/a/
+status 302
+headers Location: ..\x0D\x0A
+want follow http localhost 80 / http://localhost/
+
+rules urllib
+method GET
+base http://localhost/a//b
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /a/n http://localhost/a/n
+
+rules urllib
+method GET
+base http://localhost/a#f
+status 302
+headers Location: \x0D\x0A
+want follow http localhost 80 /a http://localhost/a#f
+
+rules urllib
+method GET
+base http://localhost/a#f
+status 302
+headers Location: ?r\x0D\x0A
+want follow http localhost 80 /a?r http://localhost/a?r
+
+rules urllib
+method GET
+base http://localhost/a/b;p?q#f
+status 302
+headers Location: #g\x0D\x0A
+want follow http localhost 80 /a/b;p?q http://localhost/a/b;p?q#g
+
+rules urllib
+method GET
+base http://localhost/a
+status 302
+headers Location: https://b.example/n\x0D\x0A
+want follow https b.example 443 /n https://b.example/n
+
+rules urllib
+method GET
+base http://localhost/a
+status 302
+headers Location: http://b.example/n\x0D\x0A
+want follow http b.example 80 /n http://b.example/n
+
+rules urllib
+method GET
+base http://localhost/a
+status 302
+headers Location: http:n\x0D\x0A
+want follow http localhost 80 /n http://localhost/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: http://b.example/n\x0D\x0A
+want follow http b.example 80 /n http://b.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://b.example/n\x0D\x0A
+want follow http b.example 80 /n http://b.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: http://b.example/n\x0D\x0A
+want follow http b.example 80 /n http://b.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: http://b.example/n\x0D\x0A
+want follow http b.example 80 /n http://b.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: http://b.example/n\x0D\x0A
+want follow http b.example 80 /n http://b.example/n
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: http://b.example/n\x0D\x0A
+want follow http b.example 80 /n http://b.example/n
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://b.example/n\x0D\x0A
+want follow http b.example 80 /n http://b.example/n
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: http://b.example/n\x0D\x0A
+want follow http b.example 80 /n http://b.example/n
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: /n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers 
+want respond
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers URI: /u\x0D\x0A
+want follow https a.example 443 /u https://a.example/u
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers URI: /u\x0D\x0ALocation: /l\x0D\x0A
+want follow https a.example 443 /l https://a.example/l
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /1\x0D\x0ALocation: /2\x0D\x0A
+want follow https a.example 443 /1 https://a.example/1
+
+rules urllib
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers LOCATION: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example/n\x0D\x0A
+want follow https b.example 443 /n https://b.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example\x0D\x0A
+want follow https b.example 443 / https://b.example/
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example?x=1\x0D\x0A
+want follow https b.example 443 /?x=1 https://b.example/?x=1
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example#f\x0D\x0A
+want follow https b.example 443 / https://b.example/#f
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://A.Example:443/n\x0D\x0A
+want follow https A.Example 443 /n https://A.Example:443/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://a.example:8443/n\x0D\x0A
+want follow https a.example 8443 /n https://a.example:8443/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example:/n\x0D\x0A
+want follow https b.example 443 /n https://b.example:/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://a.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://localhost/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://LOCALHOST:81/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://127.0.0.1/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://127.9.9.9:8/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://127.1/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::1]/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::1]:8080/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::2]/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::ffff:127.0.0.1]/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://[::ffff:8.8.8.8]/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://localhost.evil.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: HTTPS://b.example/n\x0D\x0A
+want follow https b.example 443 /n https://b.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: //b.example/n\x0D\x0A
+want follow https b.example 443 /n https://b.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: //b.example\x0D\x0A
+want follow https b.example 443 / https://b.example/
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ./n\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ../n\x0D\x0A
+want follow https a.example 443 /x/n https://a.example/x/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ../../n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ../../../../n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ..\x0D\x0A
+want follow https a.example 443 /x/ https://a.example/x/
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: .\x0D\x0A
+want follow https a.example 443 /x/y/ https://a.example/x/y/
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ../\x0D\x0A
+want follow https a.example 443 /x/ https://a.example/x/
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ./\x0D\x0A
+want follow https a.example 443 /x/y/ https://a.example/x/y/
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n/\x0D\x0A
+want follow https a.example 443 /x/y/n/ https://a.example/x/y/n/
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a//b\x0D\x0A
+want follow https a.example 443 /x/y/a/b https://a.example/x/y/a/b
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a/./b/../c\x0D\x0A
+want follow https a.example 443 /x/y/a/c https://a.example/x/y/a/c
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /a//b\x0D\x0A
+want follow https a.example 443 /a//b https://a.example/a//b
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /a/../b\x0D\x0A
+want follow https a.example 443 /b https://a.example/b
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /..\x0D\x0A
+want follow https a.example 443 / https://a.example/
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /.\x0D\x0A
+want follow https a.example 443 / https://a.example/
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ?p=2\x0D\x0A
+want follow https a.example 443 /x/y/z?p=2 https://a.example/x/y/z?p=2
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ?\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: #f\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1#f
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: #\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: \x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n?\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n?#\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n#\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n;p\x0D\x0A
+want follow https a.example 443 /x/y/n;p https://a.example/x/y/n;p
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n;\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n;;\x0D\x0A
+want follow https a.example 443 /x/y/n;; https://a.example/x/y/n;;
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /a;p/b;\x0D\x0A
+want follow https a.example 443 /a;p/b https://a.example/a;p/b
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ;\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ;p\x0D\x0A
+want follow https a.example 443 /x/y/;p https://a.example/x/y/;p
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a b\x0D\x0A
+want follow https a.example 443 /x/y/a%20b https://a.example/x/y/a%20b
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a%20b\x0D\x0A
+want follow https a.example 443 /x/y/a%20b https://a.example/x/y/a%20b
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a\x09b\x0D\x0A
+want follow https a.example 443 /x/y/ab https://a.example/x/y/ab
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location:   /lead\x0D\x0A
+want follow https a.example 443 /lead https://a.example/lead
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /x"<>`{}|^y\x0D\x0A
+want follow https a.example 443 /x"<>`{}|^y https://a.example/x"<>`{}|^y
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /%zz\x0D\x0A
+want follow https a.example 443 /%zz https://a.example/%zz
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /\xE9\x0D\x0A
+want follow https a.example 443 /%E9 https://a.example/%E9
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /\xC3\xA9?\xC3\xA9#\xC3\xA9\x0D\x0A
+want follow https a.example 443 /%C3%A9?%C3%A9 https://a.example/%C3%A9?%C3%A9#%C3%A9
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /\x01\x7F\x0D\x0A
+want follow https a.example 443 /%01%7F https://a.example/%01%7F
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https:/n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https:n\x0D\x0A
+want follow https a.example 443 /x/y/n https://a.example/x/y/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https:///n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https:\x0D\x0A
+want follow https a.example 443 /x/y/z?q=1 https://a.example/x/y/z?q=1
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http:/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http:n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://:80/n\x0D\x0A
+want follow https  80 /n https://:80/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: ftp://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: file:///etc/passwd\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: javascript:alert(1)\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: data:,x\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: a:b\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: 1:b\x0D\x0A
+want follow https a.example 443 /x/y/1:b https://a.example/x/y/1:b
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: n:\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: :n\x0D\x0A
+want follow https a.example 443 /x/y/:n https://a.example/x/y/:n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /n:80\x0D\x0A
+want follow https a.example 443 /n:80 https://a.example/n:80
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example:x/n\x0D\x0A
+want refuse target
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example:80:80/n\x0D\x0A
+want follow https b.example:80 80 /n https://b.example:80:80/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example:99999/n\x0D\x0A
+want follow https b.example 99999 /n https://b.example:99999/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://[::1/n\x0D\x0A
+want refuse target
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://::1]/n\x0D\x0A
+want refuse target
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://[b.example]/n\x0D\x0A
+want refuse target
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://[127.0.0.1]/n\x0D\x0A
+want refuse target
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://x[::1]/n\x0D\x0A
+want refuse target
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://[::1]x/n\x0D\x0A
+want refuse target
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://u:p@b.example/n\x0D\x0A
+want refuse target
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://u@b.example/n\x0D\x0A
+want follow https u@b.example 443 /n https://u@b.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.ex%61mple/n\x0D\x0A
+want follow https b.example 443 /n https://b.ex%61mple/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b\xE9.example/n\x0D\x0A
+want follow https b\xEF\xBF\xBD.example 443 /n https://b%E9.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example\x5C@c.example/n\x0D\x0A
+want follow https b.example\x5C@c.example 443 /n https://b.example\x5C@c.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b example/n\x0D\x0A
+want refuse target
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: https://b.example/n?u=https://c.example/;x#/y\x0D\x0A
+want follow https b.example 443 /n?u=https://c.example/;x https://b.example/n?u=https://c.example/;x#/y
+
+rules manager
+method GET
+base http://localhost/x
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /n http://localhost/n
+
+rules manager
+method GET
+base http://localhost
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /n http://localhost/n
+
+rules manager
+method GET
+base http://localhost
+status 302
+headers Location: \x0D\x0A
+want follow http localhost 80 / http://localhost
+
+rules manager
+method GET
+base http://localhost?q
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /n http://localhost/n
+
+rules manager
+method GET
+base http://localhost?q
+status 302
+headers Location: #f\x0D\x0A
+want follow http localhost 80 /?q http://localhost?q#f
+
+rules manager
+method GET
+base http://localhost/a/
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /a/n http://localhost/a/n
+
+rules manager
+method GET
+base http://localhost/a/
+status 302
+headers Location: ..\x0D\x0A
+want follow http localhost 80 / http://localhost/
+
+rules manager
+method GET
+base http://localhost/a//b
+status 302
+headers Location: n\x0D\x0A
+want follow http localhost 80 /a/n http://localhost/a/n
+
+rules manager
+method GET
+base http://localhost/a#f
+status 302
+headers Location: \x0D\x0A
+want follow http localhost 80 /a http://localhost/a#f
+
+rules manager
+method GET
+base http://localhost/a#f
+status 302
+headers Location: ?r\x0D\x0A
+want follow http localhost 80 /a?r http://localhost/a?r
+
+rules manager
+method GET
+base http://localhost/a/b;p?q#f
+status 302
+headers Location: #g\x0D\x0A
+want follow http localhost 80 /a/b;p?q http://localhost/a/b;p?q#g
+
+rules manager
+method GET
+base http://localhost/a
+status 302
+headers Location: https://b.example/n\x0D\x0A
+want follow https b.example 443 /n https://b.example/n
+
+rules manager
+method GET
+base http://localhost/a
+status 302
+headers Location: http://b.example/n\x0D\x0A
+want refuse plain-http
+
+rules manager
+method GET
+base http://localhost/a
+status 302
+headers Location: http:n\x0D\x0A
+want follow http localhost 80 /n http://localhost/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 300
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 301
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 303
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 304
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 305
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 306
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: http://b.example/n\x0D\x0A
+want refuse drops-https
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 308
+headers Location: file:///n\x0D\x0A
+want refuse scheme
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 399
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 200
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: /n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: http://b.example/n\x0D\x0A
+want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 401
+headers Location: file:///n\x0D\x0A
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers 
+want respond
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers URI: /u\x0D\x0A
+want follow https a.example 443 /u https://a.example/u
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers URI: /u\x0D\x0ALocation: /l\x0D\x0A
+want follow https a.example 443 /l https://a.example/l
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers Location: /1\x0D\x0ALocation: /2\x0D\x0A
+want follow https a.example 443 /1 https://a.example/1
+
+rules manager
+method GET
+base https://a.example/x/y/z?q=1
+status 302
+headers LOCATION: /n\x0D\x0A
+want follow https a.example 443 /n https://a.example/n
+
