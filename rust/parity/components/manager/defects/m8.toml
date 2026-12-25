@@ -1,0 +1,19 @@
+# Differences between the Manager's `advice` and `coverage` and their port
+# (rust/parity/README.md, "Defect register").
+
+[[defect]]
+id = "DIV-M8-VERSION-TIES"
+kind = "divergence"
+description = "The crossed versions are gathered into a set and then sorted by version number. Two spellings of one number (a release directory whose manifest says 2.13.00 beside a listed 2.13.0) tie, and Python leaves them in the order of its set, which changes with the hash seed. The port sorts ties by the text. No published release is spelled that way (D-009)."
+link = ""
+cases = ["m8-coverage-version-tie"]
+
+# A manifest outside the port's JSON domain is not recorded as unreadable, which would differ
+# from Python without saying so: the gathering fails with the refusal.
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["m8-coverage-manifest-surrogate"]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["m8-coverage-manifest-deep"]

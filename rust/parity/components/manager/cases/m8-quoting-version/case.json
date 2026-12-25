@@ -1,0 +1,1041 @@
+{
+ "id": "m8-quoting-version",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.run",
+  "rust_op": "advice.run",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": ""
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": ""
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": " "
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": " "
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "-"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "-"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "-x"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "-x"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "--"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "--"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "it's"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "it's"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "''"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "''"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\""
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\""
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\\"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\\"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\nb"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\nb"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\tb"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\tb"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\rb"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\rb"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\u00e9"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\u00e9"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\uff21"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\uff21"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\ud83d\ude00"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\ud83d\ude00"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "$(x)"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "$(x)"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "`x`"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "`x`"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "${y}"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "${y}"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a;b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a;b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a&b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a&b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a|b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a|b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a>b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a>b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "<"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "<"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "*"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "*"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "?"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "?"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "[x]"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "[x]"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "{a,b}"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "{a,b}"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "~"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "~"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "#c"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "#c"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "!"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "!"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "^"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "^"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a=b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a=b"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "%+,-./:=@_"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "%+,-./:=@_"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\u007f"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\u007f"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\u001bb"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "a\u001bb"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\u00a0"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "\u00a0"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": []
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "1.2.3"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "TargetNotFoundError"
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "1.2.3"
+     }
+    }
+   }
+  ]
+ ]
+}

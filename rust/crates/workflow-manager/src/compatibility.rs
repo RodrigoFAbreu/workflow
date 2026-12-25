@@ -258,7 +258,12 @@ fn owned(words: &[&str]) -> Vec<String> {
 
 /// `git -C target ...`; an inspection command never fetches a promised object.
 pub fn git_command(target: &Path, args: &[String], inspection: bool) -> Command {
-    let target = os::path_text(target);
+    git_command_text(&os::path_text(target), args, inspection)
+}
+
+/// [`git_command`] on a repository given as text, which is printed as it is.
+pub(crate) fn git_command_text(target: &str, args: &[String], inspection: bool) -> Command {
+    let target = target.to_owned();
     let mut argv = if inspection {
         let mut argv = owned(&["env", "GIT_NO_LAZY_FETCH=1", "git", "-C"]);
         argv.extend([target, "--no-optional-locks".to_owned()]);
@@ -272,12 +277,15 @@ pub fn git_command(target: &Path, args: &[String], inspection: bool) -> Command 
 
 /// `git init X`.
 pub fn git_init_command(target: &Path) -> Command {
-    let path = os::path_text(target);
+    git_init_command_text(&os::path_text(target))
+}
+
+pub(crate) fn git_init_command_text(path: &str) -> Command {
     let mut argv = owned(&["git", "init"]);
     if path.starts_with('-') {
         argv.push("--".to_owned());
     }
-    argv.push(path);
+    argv.push(path.to_owned());
     Command::new(Family::Git, argv)
 }
 

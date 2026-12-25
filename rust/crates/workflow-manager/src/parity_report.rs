@@ -1,17 +1,12 @@
 //! The parity shim's operations for the report of `compatibility`.
-//!
-//! `advice` is not ported, so the step texts come from the published Manager's own, asked of
-//! the helper that the case's world starts (`fixtures/m7_advice.py`, named by `M7_ADVICE`).
 
-use std::cell::RefCell;
-use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
-use std::process::{Child, ChildStdin, ChildStdout, Command as Process, Stdio};
 use std::rc::Rc;
 
 use workflow_core::errors::WorkflowError;
-use workflow_pyvalue::value::{dumps_with, loads, DumpOptions, Value};
+use workflow_pyvalue::value::Value;
 
+use crate::advice::not_a_directory_tail;
 use crate::compatibility::{self as facts, *};
 use crate::installation::Installation;
 use crate::parity_compatibility::{bytes_path, dict, list, optional, owned_list, str};
@@ -21,9 +16,8 @@ use crate::release::{parse_manager_block, STATE_TEMPLATES};
 pub(crate) const OPS: &[(&str, Op)] = &[
     ("compatibility.tables", |_| Ok(Outcome::Value(tables()))),
     ("compatibility.report", |args| {
-        let advice = Helper::default();
         let calls = items(args.required(0, "calls")?)?;
-        let results = calls.iter().map(|call| report(call, &advice));
+        let results = calls.iter().map(report);
         Ok(Outcome::Value(Value::List(
             results.collect::<Result<_, _>>()?,
         )))
@@ -67,63 +61,6 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         ])))
     }),
 ];
-
-/// The published `advice` in a process of its own, started at the first question.
-#[derive(Default)]
-struct Helper(RefCell<Option<(Child, ChildStdin, BufReader<ChildStdout>)>>);
-
-impl Helper {
-    fn ask(&self, function: &str, args: Vec<Value>) -> Value {
-        let mut held = self.0.borrow_mut();
-        let (_, stdin, stdout) = held.get_or_insert_with(|| {
-            let argv = std::env::var("M7_ADVICE").expect("M7_ADVICE names the helper");
-            let argv = loads(&argv).expect("M7_ADVICE is a JSON list");
-            let argv = words(&argv).expect("M7_ADVICE is a list of strings");
-            let mut child = Process::new(&argv[0])
-                .args(&argv[1..])
-                .stdin(Stdio::piped())
-                .stdout(Stdio::piped())
-                .spawn()
-                .expect("the advice helper starts");
-            let stdin = child.stdin.take().expect("a pipe");
-            let stdout = BufReader::new(child.stdout.take().expect("a pipe"));
-            (child, stdin, stdout)
-        });
-        let question = Value::List(vec![str(function), Value::List(args)]);
-        let mut line = dumps_with(&question, &DumpOptions::default()).expect("JSON");
-        line.push('\n');
-        stdin.write_all(line.as_bytes()).expect("the helper reads");
-        let mut answer = String::new();
-        stdout.read_line(&mut answer).expect("the helper answers");
-        loads(&answer).expect("the helper answers in JSON")
-    }
-
-    fn said(&self, function: &str, args: Vec<Value>) -> String {
-        match self.ask(function, args) {
-            Value::Str(text) => text,
-            other => panic!("the advice helper said {other:?}"),
-        }
-    }
-}
-
-impl Advice for Helper {
-    fn page(&self, page: Page) -> String {
-        let name = match page {
-            Page::UpdateManager => "update-manager",
-            Page::Data => "data",
-            Page::CheckBeforeUpdate => "check-before-update",
-        };
-        self.said("page", vec![str(name)])
-    }
-
-    fn data_step(&self, repo: &str, files: &[DataFile]) -> String {
-        self.said("data_step", vec![str(repo), data(files)])
-    }
-
-    fn coverage_step(&self, title: &str) -> String {
-        self.said("coverage_step", vec![str(title)])
-    }
-}
 
 type Checked<T> = Result<T, BadRequest>;
 
@@ -288,7 +225,7 @@ fn repository(spec: &Value) -> Checked<Result<RepositoryFacts, WorkflowError>> {
     Ok(Ok(found))
 }
 
-fn refusal(spec: &Value, advice: &Helper) -> Checked<Option<Refusal>> {
+fn refusal(spec: &Value) -> Checked<Option<Refusal>> {
     if matches!(spec, Value::None) {
         return Ok(None);
     }
@@ -296,11 +233,10 @@ fn refusal(spec: &Value, advice: &Helper) -> Checked<Option<Refusal>> {
     Ok(match text(of(spec, "kind"))? {
         "drift" => Some(Refusal::Drift(message)),
         "collision" => {
-            let details = of(spec, "details").clone();
-            let answer = advice.ask("not_a_directory", vec![details]);
+            let details = list_of(spec, "details")?;
             Some(Refusal::Collision {
                 message,
-                not_a_directory: some_flag(&answer).ok_or_else(|| bad("a boolean"))?,
+                not_a_directory: not_a_directory_tail(details.iter().map(String::as_str)),
             })
         }
         "install" => Some(Refusal::Install(message)),
@@ -308,12 +244,12 @@ fn refusal(spec: &Value, advice: &Helper) -> Checked<Option<Refusal>> {
     })
 }
 
-fn report(call: &Value, advice: &Helper) -> Checked<Value> {
+fn report(call: &Value) -> Checked<Value> {
     let inputs = of(call, "inputs");
     let writes = list_of(inputs, "writes")?;
     let paths = update_paths(&writes, &list_of(inputs, "removals")?);
     let pinned = list_of(inputs, "pinned")?;
-    let refused = refusal(of(inputs, "refusal"), advice)?;
+    let refused = refusal(of(inputs, "refusal"))?;
     let metadata = metadata(of(inputs, "metadata"))?;
     let target = some_text(of(inputs, "target_version"));
     let latest = some_text(of(inputs, "latest_version"));
@@ -336,7 +272,6 @@ fn report(call: &Value, advice: &Helper) -> Checked<Value> {
             metadata: metadata.as_ref(),
             latest_note: &note,
         },
-        advice,
     );
     Ok(match built {
         Ok(built) => whole(&built),

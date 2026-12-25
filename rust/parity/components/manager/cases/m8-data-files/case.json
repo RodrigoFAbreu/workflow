@@ -1,0 +1,133 @@
+{
+ "id": "m8-data-files",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.run",
+  "rust_op": "advice.run",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "fn": "data_step",
+    "repo": "/r",
+    "files": []
+   },
+   {
+    "fn": "data_step",
+    "repo": "/r",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "missing",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "/r",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "missing",
+      null
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ],
+     [
+      "docs/ACTIVE_MILESTONE.md",
+      "malformed",
+      "docs/ACTIVE_MILESTONE.md.bak.2"
+     ],
+     [
+      "a b",
+      "malformed",
+      null
+     ],
+     [
+      "c",
+      "malformed",
+      ""
+     ],
+     [
+      "d",
+      "other",
+      "d.bak"
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "/r",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "missing",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "/r",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "/r",
+    "files": [
+     [
+      "docs/ACTIVE_MILESTONE.md",
+      "malformed",
+      "docs/ACTIVE_MILESTONE.md.bak.2"
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "/r",
+    "files": [
+     [
+      "a b",
+      "malformed",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "/r",
+    "files": [
+     [
+      "c",
+      "malformed",
+      ""
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "/r",
+    "files": [
+     [
+      "d",
+      "other",
+      "d.bak"
+     ]
+    ]
+   }
+  ]
+ ]
+}

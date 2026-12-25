@@ -1,8 +1,7 @@
 //! The findings, their next steps, the recovery steps, the report and its text.
 //!
-//! Two modules the Python calls here are ported later, so their answers are arguments: the
-//! paths of the update plan and why it was refused (`install`), and the step texts
-//! ([`Advice`], `advice`).
+//! `install` is ported later, so its answers are arguments: the paths of the update plan and
+//! why it was refused.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -21,6 +20,7 @@ use super::{
     GATE_POLICY_PATH, NOT_MANAGED_PROBLEM, PROTECTED, RELEASE_COVERAGE_TITLES,
     RETIRED_DEFAULT_FROM, RETIRED_DEFAULT_NEXT_STEP, STATE_PATH, UNCLASSIFIED,
 };
+use crate::advice::{coverage_step, data_page, data_step, page, update_manager_page};
 use crate::pyops::truthy;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -83,24 +83,6 @@ pub struct DataFile {
     pub backup: Option<String>,
 }
 
-/// A documentation page a step points at.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Page {
-    UpdateManager,
-    Data,
-    CheckBeforeUpdate,
-}
-
-/// The texts of `advice.py` that the report prints.
-pub trait Advice {
-    /// The URL of a page.
-    fn page(&self, page: Page) -> String;
-    /// The step for Workflow data that is missing, unreadable or malformed in `repo`.
-    fn data_step(&self, repo: &str, files: &[DataFile]) -> String;
-    /// The step for a finding with one of [`RELEASE_COVERAGE_TITLES`].
-    fn coverage_step(&self, title: &str) -> String;
-}
-
 /// Why `update` would be refused.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Refusal {
@@ -146,7 +128,7 @@ pub fn writes_withheld<S: AsRef<str>>(
 /// itself an incomplete-inspection finding.
 pub fn data_findings(target: &Path) -> Vec<Finding> {
     let found = read_repository(target)
-        .and_then(|facts| build_findings(&facts, &FindingInputs::default(), None));
+        .and_then(|facts| build_findings(&facts, &FindingInputs::default(), false));
     found.unwrap_or_else(|error| {
         let detail = format!("the findings could not be computed ({})", error.message());
         vec![Finding::new(
@@ -468,17 +450,17 @@ pub fn update_paths(writes: &[String], removals: &[String]) -> Vec<String> {
     paths.into_iter().cloned().collect()
 }
 
-/// The report's findings. With `advice` each carries the next step the operator can take.
+/// The report's findings. With `steps` each carries the next step the operator can take.
 pub fn build_findings(
     facts: &RepositoryFacts,
     inputs: &FindingInputs<'_>,
-    advice: Option<&dyn Advice>,
+    steps: bool,
 ) -> Result<Vec<Finding>, WorkflowError> {
     let findings = base_findings(facts, inputs)?;
-    match advice {
-        Some(advice) => with_steps(facts, findings, inputs, advice),
-        None => Ok(findings),
+    if steps {
+        return with_steps(facts, findings, inputs);
     }
+    Ok(findings)
 }
 
 /// An error that `except ValueError: pass` catches.
@@ -745,7 +727,6 @@ const GIT_REASONS: [&str; 6] = [
 struct Steps<'a> {
     facts: &'a RepositoryFacts,
     inputs: &'a FindingInputs<'a>,
-    advice: &'a dyn Advice,
     /// The repository as the commands name it.
     repo: String,
     by_path: BTreeMap<String, DataFile>,
@@ -767,7 +748,7 @@ impl Steps<'_> {
     }
 
     fn data_step(&self, files: &[DataFile]) -> String {
-        self.advice.data_step(&self.repo, files)
+        data_step(&self.repo, files)
     }
 
     fn data_step_for(&self, path: &str) -> String {
@@ -781,7 +762,7 @@ impl Steps<'_> {
             return None;
         }
         if line.contains("schema_version") && line.contains(STATE_PATH) {
-            let page = self.advice.page(Page::UpdateManager);
+            let page = update_manager_page();
             return Some(format!("upgrade the Manager: {page}"));
         }
         let mut named = data_paths(line).into_iter();
@@ -876,7 +857,7 @@ impl Steps<'_> {
                 } else {
                     ", or run the update before the item starts implementing"
                 };
-                let page = self.advice.page(Page::CheckBeforeUpdate);
+                let page = page("update.md", Some("check-before-you-update"));
                 finding.detail = finding.detail.replace(
                     "Finish or park the item first, or update before it starts.",
                     &format!(
@@ -902,7 +883,7 @@ impl Steps<'_> {
                 );
             }
             _ if incomplete && RELEASE_COVERAGE_TITLES.contains(&finding.title.as_str()) => {
-                let step = self.advice.coverage_step(&finding.title);
+                let step = coverage_step(&finding.title)?;
                 finding.detail += &format!("\nWhat to do: {step}");
             }
             "not-verified" => {
@@ -918,7 +899,7 @@ impl Steps<'_> {
         finding.commands.clear();
         finding.detail = if self.withheld {
             let step = self.data_step(&self.files);
-            let again = rerun_phrase(true, true, &self.advice.page(Page::Data), "");
+            let again = rerun_phrase(true, true, &data_page(), "");
             format!("{message}\n{step}\n{again}")
         } else if not_a_directory {
             format!(
@@ -951,7 +932,6 @@ fn with_steps(
     facts: &RepositoryFacts,
     findings: Vec<Finding>,
     inputs: &FindingInputs<'_>,
-    advice: &dyn Advice,
 ) -> Result<Vec<Finding>, WorkflowError> {
     let (missing, holds) = (&facts.missing_templates, facts.holds_data);
     let files = if holds {
@@ -962,7 +942,6 @@ fn with_steps(
     let steps = Steps {
         facts,
         inputs,
-        advice,
         repo: repository(facts, inputs.target_arg),
         by_path: files.iter().map(|f| (f.path.clone(), f.clone())).collect(),
         withheld: writes_withheld(&findings, missing, holds),
@@ -1003,7 +982,6 @@ pub fn recovery_steps(
     target_arg: Option<&str>,
     release_version: Option<&str>,
     downgrade: bool,
-    advice: &dyn Advice,
 ) -> Vec<RecoveryStep> {
     let repo = os::py_normalize(Path::new(&repository(facts, target_arg)));
     let shown = os::path_text(&repo);
@@ -1039,7 +1017,7 @@ pub fn recovery_steps(
             Vec::new(),
         );
     } else if withheld {
-        let page = advice.page(Page::Data);
+        let page = data_page();
         step(
             &format!(
                 "No command that writes the repository is offered: the Workflow data problem \
@@ -1280,7 +1258,6 @@ fn source_text(source: &Value) -> String {
 pub fn build_report(
     facts: &RepositoryFacts,
     inputs: &ReportInputs<'_>,
-    advice: &dyn Advice,
 ) -> Result<Report, WorkflowError> {
     let installation = facts.installation.as_ref();
     let installed = recorded_release(installation);
@@ -1303,7 +1280,7 @@ pub fn build_report(
             latest: inputs.latest_version,
             metadata: inputs.metadata,
         },
-        Some(advice),
+        true,
     )?;
     let ends = installed.as_deref().zip(target);
     let unknown = ReleaseMetadata::default();
@@ -1317,14 +1294,7 @@ pub fn build_report(
         Some((installed, target)) => older(target, installed)?,
         None => false,
     };
-    let recovery = recovery_steps(
-        facts,
-        &findings,
-        inputs.target_arg,
-        explicit,
-        downgrade,
-        advice,
-    );
+    let recovery = recovery_steps(facts, &findings, inputs.target_arg, explicit, downgrade);
     let record = |value: fn(&crate::installation::Installation) -> &Value| {
         installation.map_or(Value::None, |i| value(i).clone())
     };

@@ -1,0 +1,153 @@
+{
+ "id": "m8-step-fetch-none-directory",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.run",
+  "rust_op": "advice.run",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "fn": "step",
+    "error": {
+     "class": "ReleaseUnavailableError",
+     "kind": "fetch-directory",
+     "version": null,
+     "source": null
+    },
+    "context": {
+     "installed_recorded": true,
+     "installed_version": "2.11.0",
+     "release_dir_version": "2.12.0",
+     "cache_dir": "/c a",
+     "args": {
+      "command": "bootstrap",
+      "target": "/r/it's here",
+      "release_version": "2.12.0",
+      "release_source": "my mirror",
+      "release_cache": "-c d",
+      "release_dir": "./d r//",
+      "profile": "runtime"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "ReleaseUnavailableError",
+     "kind": "fetch-directory",
+     "version": null,
+     "source": null
+    },
+    "context": {
+     "installed_recorded": true,
+     "installed_version": "2.11.0",
+     "release_dir_version": "2.12.0",
+     "cache_dir": "/c a",
+     "args": {
+      "command": "bootstrap",
+      "target": "/r/it's here",
+      "release_version": "2.12.0",
+      "release_source": "my mirror",
+      "release_cache": "-c d",
+      "release_dir": "./d r//",
+      "profile": "runtime"
+     },
+     "holds_data": true,
+     "missing_templates": [
+      "docs/ai-workflow/WORKFLOW_STATE.json"
+     ],
+     "data_files": [
+      [
+       "docs/ai-workflow/WORKFLOW_STATE.json",
+       "missing",
+       null
+      ],
+      [
+       "docs/ai-workflow/WORKFLOW_CONFIG.json",
+       "malformed",
+       "docs/ai-workflow/WORKFLOW_CONFIG.json.bak"
+      ],
+      [
+       "docs/ACTIVE_MILESTONE.md",
+       "unreadable",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "ReleaseUnavailableError",
+     "kind": "fetch-directory",
+     "version": null,
+     "source": null
+    },
+    "context": {
+     "installed_recorded": true,
+     "installed_version": "2.11.0",
+     "release_dir_version": "2.12.0",
+     "cache_dir": "/c a",
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "2.12.0",
+      "release_source": "my mirror",
+      "release_cache": "-c d",
+      "release_dir": "./d r//",
+      "profile": "runtime"
+     }
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "ReleaseUnavailableError",
+     "kind": "fetch-directory",
+     "version": null,
+     "source": null
+    },
+    "context": {
+     "installed_recorded": true,
+     "installed_version": "2.11.0",
+     "release_dir_version": "2.12.0",
+     "cache_dir": "/c a",
+     "args": {
+      "command": "update",
+      "target": "/r/it's here",
+      "release_version": "2.12.0",
+      "release_source": "my mirror",
+      "release_cache": "-c d",
+      "release_dir": "./d r//",
+      "profile": "runtime"
+     },
+     "holds_data": true,
+     "missing_templates": [
+      "docs/ai-workflow/WORKFLOW_STATE.json"
+     ],
+     "data_files": [
+      [
+       "docs/ai-workflow/WORKFLOW_STATE.json",
+       "missing",
+       null
+      ],
+      [
+       "docs/ai-workflow/WORKFLOW_CONFIG.json",
+       "malformed",
+       "docs/ai-workflow/WORKFLOW_CONFIG.json.bak"
+      ],
+      [
+       "docs/ACTIVE_MILESTONE.md",
+       "unreadable",
+       null
+      ]
+     ]
+    }
+   }
+  ]
+ ]
+}

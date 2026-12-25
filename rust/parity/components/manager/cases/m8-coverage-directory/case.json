@@ -1,0 +1,360 @@
+{
+ "id": "m8-coverage-directory",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.gather",
+  "rust_op": "coverage.gather",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m8_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "installed": "2.12.0",
+    "target": "t",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.3.1",
+    "target": "t",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.13.0",
+    "target": "u",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.14.0",
+    "target": "u",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.16.0",
+    "target": "u",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "3.0.0",
+    "target": "old",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.15.0",
+    "target": "w",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.3.1",
+    "target": "old",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.12.0",
+    "target": "old",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.13.0",
+    "target": "v",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "4.0.0",
+    "target": "v",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "pins.json",
+    {
+     "schema_version": 1,
+     "repository": "parity/synthetic",
+     "releases": {}
+    }
+   ],
+   [
+    "package",
+    "source",
+    "2.13.0",
+    {
+     "schema_version": 1,
+     "downgrade_boundary": {
+      "posture": "p",
+      "signals": [
+       {
+        "name": "n",
+        "label": "l",
+        "detect": {
+         "kind": "state-key",
+         "key": "k"
+        }
+       }
+      ]
+     },
+     "new_work_only": [
+      "one"
+     ],
+     "gate_default_change": "g",
+     "conformance": {
+      "suites": {},
+      "portability_exceptions": []
+     }
+    }
+   ],
+   [
+    "package",
+    "source",
+    "2.14.0",
+    {
+     "schema_version": 1
+    }
+   ],
+   [
+    "package",
+    "source",
+    "2.15.0",
+    null
+   ],
+   [
+    "package",
+    "source",
+    "2.16.0",
+    {
+     "schema_version": 1,
+     "new_work_only": []
+    }
+   ],
+   [
+    "package",
+    "source",
+    "3.0.0",
+    {
+     "schema_version": 1,
+     "downgrade_boundary": {
+      "posture": "p",
+      "signals": [
+       {
+        "name": "n",
+        "label": "l",
+        "detect": {
+         "kind": "state-key",
+         "key": "k"
+        }
+       }
+      ]
+     },
+     "new_work_only": [
+      "one"
+     ],
+     "gate_default_change": "g",
+     "conformance": {
+      "suites": {},
+      "portability_exceptions": []
+     }
+    }
+   ],
+   [
+    "json",
+    "t/manifest.json",
+    {
+     "workflow_version": "3.0.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ],
+   [
+    "json",
+    "u/manifest.json",
+    {
+     "workflow_version": "2.14.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ],
+   [
+    "json",
+    "old/manifest.json",
+    {
+     "workflow_version": "2.12.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ],
+   [
+    "json",
+    "v/manifest.json",
+    {
+     "workflow_version": "2.13.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ],
+   [
+    "json",
+    "w/manifest.json",
+    {
+     "workflow_version": "2.3.1",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ]
+  ]
+ }
+}

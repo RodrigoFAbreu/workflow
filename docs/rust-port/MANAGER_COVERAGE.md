@@ -11,9 +11,9 @@ in its own setting, so it needs its own verdict.
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
 | `mirrored` | 42 | 295 | Rust tests or parity cases cover the class's scenarios (cited) |
-| `function-covered` | 1 | 4 | every ported function the class uses has a parity case (cited) |
+| `function-covered` | 4 | 30 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 146 | 643 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 214 | 1281 | open: its slice has not landed, or left it for later |
+| `not-ported` | 211 | 1255 | open: its slice has not landed, or left it for later |
 | Total | 403 | 2223 | 37 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -115,9 +115,9 @@ in its own setting, so it needs its own verdict.
 | `test_manager_version.py` | `Sha256SumsTest` | 3 | 0 | `exempt-candidate` | tests the SHA256SUMS that tools/release/package.py writes for the Manager's own assets; the product's writer has its own class, TestSha256Sums |
 | `test_manager_version.py` | `VersionFlagTest` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_manager_version.py` | `VersionOutputCheckTest` | 8 | 0 | `exempt-candidate` | tests the smoke check that tools/release/package.py runs on a built wheel's --version and releases output |
-| `test_operator_ux.py` | `TestAdviceCp2Units` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_operator_ux.py` | `TestAdviceCp3Units` | 7 | 0 | `not-ported` | not yet mirrored |
-| `test_operator_ux.py` | `TestAdviceUnits` | 9 | 0 | `not-ported` | not yet mirrored |
+| `test_operator_ux.py` | `TestAdviceCp2Units` | 10 | 0 | `function-covered` | the options carried and the note for a release directory left out, the data step, which errors ask for the data facts and a newer record schema: the m8-step-*, m8-installed-values, m8-problem-step and m8-data-files cases; the command builders and the data files are the m7-* cases `rust/parity/components/manager/tools/gen_m8_cases.py`, `rust/parity/components/manager/tools/gen_m7_cases.py` |
+| `test_operator_ux.py` | `TestAdviceCp3Units` | 7 | 0 | `function-covered` | every kind of release and containment error with and without its step, the operator's own command with its options and a leading-hyphen target: the m8-step-* and m8-quoting-* cases. That each kind has a default is a property of the Python classes `rust/parity/components/manager/tools/gen_m8_cases.py` |
+| `test_operator_ux.py` | `TestAdviceUnits` | 9 | 0 | `function-covered` | pages and anchors, an error with no step and the order of misplaced options: the m8-usage-and-pages and m8-step-no-step* cases; the text the findings are filtered by is in the m7-tables case. That each page and anchor exists stays a test of the Python documents, and the walk up a class hierarchy has no port: the errors are a closed enum `rust/parity/components/manager/tools/gen_m8_cases.py`, `rust/crates/workflow-manager/src/advice.rs` |
 | `test_operator_ux.py` | `TestContainmentRows` | 8 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux.py` | `TestHelpText` | 6 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux.py` | `TestManifestSweep` | 3 | 0 | `not-ported` | not yet mirrored |

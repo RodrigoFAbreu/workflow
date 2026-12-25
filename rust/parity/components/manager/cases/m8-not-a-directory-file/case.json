@@ -1,0 +1,35 @@
+{
+ "id": "m8-not-a-directory-file",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.run",
+  "rust_op": "advice.run",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "fn": "not_a_directory",
+    "details": [
+     "it is a file, not a directory"
+    ]
+   },
+   {
+    "fn": "not_a_directory",
+    "details": [
+     "x",
+     "it is a file, not a directory"
+    ]
+   },
+   {
+    "fn": "not_a_directory",
+    "details": [
+     "it is a file, not a directory",
+     "x"
+    ]
+   }
+  ]
+ ]
+}

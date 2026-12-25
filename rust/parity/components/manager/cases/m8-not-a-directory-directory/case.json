@@ -1,0 +1,35 @@
+{
+ "id": "m8-not-a-directory-directory",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.run",
+  "rust_op": "advice.run",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "fn": "not_a_directory",
+    "details": [
+     "a directory is in the way"
+    ]
+   },
+   {
+    "fn": "not_a_directory",
+    "details": [
+     "x",
+     "a directory is in the way"
+    ]
+   },
+   {
+    "fn": "not_a_directory",
+    "details": [
+     "a directory is in the way",
+     "x"
+    ]
+   }
+  ]
+ ]
+}

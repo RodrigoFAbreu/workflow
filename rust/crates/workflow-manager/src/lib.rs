@@ -15,6 +15,7 @@ pub mod coverage;
 pub mod install;
 pub mod installation;
 pub mod package;
+mod parity_advice;
 mod parity_compatibility;
 pub mod parity_ops;
 mod parity_package;

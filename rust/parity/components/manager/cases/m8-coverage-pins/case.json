@@ -1,0 +1,136 @@
+{
+ "id": "m8-coverage-pins",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.gather",
+  "rust_op": "coverage.gather",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m8_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "installed": "2.12.0",
+    "target": "t",
+    "source": "source",
+    "cache": "cache",
+    "pins": "more.json",
+    "discover": true
+   },
+   {
+    "installed": "2.12.0",
+    "target": "t",
+    "source": "source",
+    "cache": "cache",
+    "pins": "more.json",
+    "discover": false
+   },
+   {
+    "installed": "2.12.0",
+    "target": "t",
+    "source": "none",
+    "cache": "cache",
+    "pins": "more.json",
+    "discover": true
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "pins.json",
+    {
+     "schema_version": 1,
+     "repository": "parity/synthetic",
+     "releases": {}
+    }
+   ],
+   [
+    "json",
+    "more.json",
+    {
+     "schema_version": 1,
+     "repository": "parity/synthetic",
+     "releases": {
+      "2.13.0": {
+       "archive": "workflow-2.13.0.tar.gz",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+       "manifest_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "2.14.0": {
+       "archive": "workflow-2.14.0.tar.gz",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+       "manifest_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      }
+     }
+    }
+   ],
+   [
+    "json",
+    "t/manifest.json",
+    {
+     "workflow_version": "3.0.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ],
+   [
+    "package",
+    "source",
+    "2.13.0",
+    {
+     "schema_version": 1,
+     "downgrade_boundary": {
+      "posture": "p",
+      "signals": [
+       {
+        "name": "n",
+        "label": "l",
+        "detect": {
+         "kind": "state-key",
+         "key": "k"
+        }
+       }
+      ]
+     },
+     "new_work_only": [
+      "one"
+     ],
+     "gate_default_change": "g",
+     "conformance": {
+      "suites": {},
+      "portability_exceptions": []
+     }
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,480 @@
+{
+ "id": "m8-usage-and-pages",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.run",
+  "rust_op": "advice.run",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "fn": "global",
+    "unrecognized": [],
+    "command": null
+   },
+   {
+    "fn": "global",
+    "unrecognized": [],
+    "command": ""
+   },
+   {
+    "fn": "global",
+    "unrecognized": [],
+    "command": "releases"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [],
+    "command": "package"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [],
+    "command": "update"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [],
+    "command": "x y"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "x"
+    ],
+    "command": null
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "x"
+    ],
+    "command": ""
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "x"
+    ],
+    "command": "releases"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "x"
+    ],
+    "command": "package"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "x"
+    ],
+    "command": "update"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "x"
+    ],
+    "command": "x y"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir",
+     "d"
+    ],
+    "command": null
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir",
+     "d"
+    ],
+    "command": ""
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir",
+     "d"
+    ],
+    "command": "releases"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir",
+     "d"
+    ],
+    "command": "package"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir",
+     "d"
+    ],
+    "command": "update"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir",
+     "d"
+    ],
+    "command": "x y"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir=a=b",
+     "--release-version=1"
+    ],
+    "command": null
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir=a=b",
+     "--release-version=1"
+    ],
+    "command": ""
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir=a=b",
+     "--release-version=1"
+    ],
+    "command": "releases"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir=a=b",
+     "--release-version=1"
+    ],
+    "command": "package"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir=a=b",
+     "--release-version=1"
+    ],
+    "command": "update"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dir=a=b",
+     "--release-version=1"
+    ],
+    "command": "x y"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dirx"
+    ],
+    "command": null
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dirx"
+    ],
+    "command": ""
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dirx"
+    ],
+    "command": "releases"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dirx"
+    ],
+    "command": "package"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dirx"
+    ],
+    "command": "update"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-dirx"
+    ],
+    "command": "x y"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--pinned-only",
+     "--manager-root"
+    ],
+    "command": null
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--pinned-only",
+     "--manager-root"
+    ],
+    "command": ""
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--pinned-only",
+     "--manager-root"
+    ],
+    "command": "releases"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--pinned-only",
+     "--manager-root"
+    ],
+    "command": "package"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--pinned-only",
+     "--manager-root"
+    ],
+    "command": "update"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--pinned-only",
+     "--manager-root"
+    ],
+    "command": "x y"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "-release-dir"
+    ],
+    "command": null
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "-release-dir"
+    ],
+    "command": ""
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "-release-dir"
+    ],
+    "command": "releases"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "-release-dir"
+    ],
+    "command": "package"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "-release-dir"
+    ],
+    "command": "update"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "-release-dir"
+    ],
+    "command": "x y"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "=--release-dir"
+    ],
+    "command": null
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "=--release-dir"
+    ],
+    "command": ""
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "=--release-dir"
+    ],
+    "command": "releases"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "=--release-dir"
+    ],
+    "command": "package"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "=--release-dir"
+    ],
+    "command": "update"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "=--release-dir"
+    ],
+    "command": "x y"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-cache",
+     "--release-source",
+     "--release-cache=",
+     "--release-dir",
+     "--release-version"
+    ],
+    "command": null
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-cache",
+     "--release-source",
+     "--release-cache=",
+     "--release-dir",
+     "--release-version"
+    ],
+    "command": ""
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-cache",
+     "--release-source",
+     "--release-cache=",
+     "--release-dir",
+     "--release-version"
+    ],
+    "command": "releases"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-cache",
+     "--release-source",
+     "--release-cache=",
+     "--release-dir",
+     "--release-version"
+    ],
+    "command": "package"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-cache",
+     "--release-source",
+     "--release-cache=",
+     "--release-dir",
+     "--release-version"
+    ],
+    "command": "update"
+   },
+   {
+    "fn": "global",
+    "unrecognized": [
+     "--release-cache",
+     "--release-source",
+     "--release-cache=",
+     "--release-dir",
+     "--release-version"
+    ],
+    "command": "x y"
+   },
+   {
+    "fn": "command_step"
+   },
+   {
+    "fn": "page",
+    "name": "update.md",
+    "anchor": null
+   },
+   {
+    "fn": "page",
+    "name": "update.md",
+    "anchor": ""
+   },
+   {
+    "fn": "page",
+    "name": "update.md",
+    "anchor": "x"
+   },
+   {
+    "fn": "page",
+    "name": "",
+    "anchor": null
+   },
+   {
+    "fn": "page",
+    "name": "",
+    "anchor": ""
+   },
+   {
+    "fn": "page",
+    "name": "",
+    "anchor": "x"
+   },
+   {
+    "fn": "coverage_step",
+    "title": "a release carries no compatibility data"
+   },
+   {
+    "fn": "coverage_step",
+    "title": "a release's compatibility data could not be read"
+   },
+   {
+    "fn": "coverage_step",
+    "title": "the releases in the range could not be enumerated"
+   },
+   {
+    "fn": "coverage_step",
+    "title": ""
+   },
+   {
+    "fn": "coverage_step",
+    "title": "it's"
+   },
+   {
+    "fn": "coverage_step",
+    "title": "a \"b\"\n"
+   }
+  ]
+ ]
+}

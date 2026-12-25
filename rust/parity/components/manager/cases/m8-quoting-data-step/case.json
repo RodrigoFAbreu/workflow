@@ -1,0 +1,643 @@
+{
+ "id": "m8-quoting-data-step",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.run",
+  "rust_op": "advice.run",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "fn": "data_step",
+    "repo": "",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": " ",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "-",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "-x",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "--",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a b",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "it's",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "''",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "\"",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "\\",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a\nb",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a\tb",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a\rb",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "\u00e9",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "\uff21",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "\ud83d\ude00",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "$(x)",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "`x`",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "${y}",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a;b",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a&b",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a|b",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a>b",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "<",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "*",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "?",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "[x]",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "{a,b}",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "~",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "#c",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "!",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "^",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a=b",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "%+,-./:=@_",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a\u007f",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "a\u001bb",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "\u00a0",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "1.2.3",
+    "files": [
+     [
+      "docs/ai-workflow/WORKFLOW_STATE.json",
+      "malformed",
+      "docs/ai-workflow/WORKFLOW_STATE.json.bak"
+     ],
+     [
+      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+      "unreadable",
+      null
+     ]
+    ]
+   },
+   {
+    "fn": "data_step",
+    "repo": "",
+    "files": []
+   },
+   {
+    "fn": "data_step",
+    "repo": "./a b/",
+    "files": []
+   },
+   {
+    "fn": "data_step",
+    "repo": "-r",
+    "files": []
+   },
+   {
+    "fn": "data_step",
+    "repo": "it's",
+    "files": []
+   }
+  ]
+ ]
+}

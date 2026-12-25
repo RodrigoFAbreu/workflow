@@ -338,7 +338,7 @@ fn optional_block(parsed: Option<ManagerBlock>) -> Value {
     parsed.map_or(Value::None, |b| block(&b))
 }
 
-fn block(b: &ManagerBlock) -> Value {
+pub(crate) fn block(b: &ManagerBlock) -> Value {
     let signal = |s: &release::SignalSpec| {
         let detect = dataclass([
             ("kind", str(s.detect.kind)),
