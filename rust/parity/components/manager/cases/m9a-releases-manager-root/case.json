@@ -1,0 +1,48 @@
+{
+  "id": "m9a-releases-manager-root",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--unpack",
+      "90.1.0",
+      "--step",
+      "[\"mkdir\", \"root/distribution/workflow\"]",
+      "--step",
+      "[\"move\", \"release\", \"root/distribution/workflow/90.3.0\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "{ORACLE}",
+      "--manager-root",
+      "root",
+      "releases"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--unpack",
+      "90.1.0",
+      "--step",
+      "[\"mkdir\", \"root/distribution/workflow\"]",
+      "--step",
+      "[\"move\", \"release\", \"root/distribution/workflow/90.3.0\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "--manager-version",
+      "1.23.3",
+      "--manager-root",
+      "root",
+      "releases"
+    ]
+  },
+  "cwd_tree": true
+}

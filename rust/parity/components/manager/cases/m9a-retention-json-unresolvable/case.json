@@ -1,0 +1,70 @@
+{
+  "id": "m9a-retention-json-unresolvable",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"release\", \"91.0.0\"]",
+      "--step",
+      "[\"install\", \"{ORACLE}\", \"91.0.0\"]",
+      "--step",
+      "[\"write\", \"target/report.json\", \"{\\\"schema_version\\\": 1, \\\"kind\\\": \\\"retention-report\\\", \\\"complete\\\": true, \\\"read_errors\\\": [], \\\"repository\\\": \\\"o/r\\\", \\\"archive_dir\\\": \\\"/a\\\", \\\"ttl_days\\\": 30, \\\"keep_recent\\\": 3, \\\"finished\\\": [{\\\"work_item_id\\\": \\\"a\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}, {\\\"work_item_id\\\": \\\"b\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}, {\\\"work_item_id\\\": \\\"c\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}, {\\\"work_item_id\\\": \\\"d\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}, {\\\"work_item_id\\\": \\\"e\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}], \\\"kept_recent\\\": [], \\\"not_finished\\\": [], \\\"totals\\\": {\\\"finished\\\": 5, \\\"finished_folder_bytes\\\": 35, \\\"archives\\\": 0, \\\"prunable\\\": 0}, \\\"removing\\\": [], \\\"generated_at\\\": \\\"2026-10-27T00:00:00Z\\\"}\"]",
+      "--step",
+      "[\"policy\", \"{ORACLE}\", \"notify\", {\"finished_items\": 2}]",
+      "--step",
+      "[\"remove\", \"source/91.0.0\"]",
+      "--discard",
+      "source",
+      "--discard",
+      "cache",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "doctor",
+      "target",
+      "--retention",
+      "--json"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"release\", \"91.0.0\"]",
+      "--step",
+      "[\"install\", \"{ORACLE}\", \"91.0.0\"]",
+      "--step",
+      "[\"write\", \"target/report.json\", \"{\\\"schema_version\\\": 1, \\\"kind\\\": \\\"retention-report\\\", \\\"complete\\\": true, \\\"read_errors\\\": [], \\\"repository\\\": \\\"o/r\\\", \\\"archive_dir\\\": \\\"/a\\\", \\\"ttl_days\\\": 30, \\\"keep_recent\\\": 3, \\\"finished\\\": [{\\\"work_item_id\\\": \\\"a\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}, {\\\"work_item_id\\\": \\\"b\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}, {\\\"work_item_id\\\": \\\"c\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}, {\\\"work_item_id\\\": \\\"d\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}, {\\\"work_item_id\\\": \\\"e\\\", \\\"review_folder\\\": {\\\"present\\\": true, \\\"tracked_files\\\": 0, \\\"bytes\\\": 7}, \\\"archive\\\": {\\\"present\\\": false, \\\"readable\\\": true}, \\\"last_transition\\\": \\\"2026-01-01T00:00:00Z\\\"}], \\\"kept_recent\\\": [], \\\"not_finished\\\": [], \\\"totals\\\": {\\\"finished\\\": 5, \\\"finished_folder_bytes\\\": 35, \\\"archives\\\": 0, \\\"prunable\\\": 0}, \\\"removing\\\": [], \\\"generated_at\\\": \\\"2026-10-27T00:00:00Z\\\"}\"]",
+      "--step",
+      "[\"policy\", \"{ORACLE}\", \"notify\", {\"finished_items\": 2}]",
+      "--step",
+      "[\"remove\", \"source/91.0.0\"]",
+      "--discard",
+      "source",
+      "--discard",
+      "cache",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "doctor",
+      "target",
+      "--retention",
+      "--json"
+    ]
+  },
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:/cwd"
+    }
+  ]
+}

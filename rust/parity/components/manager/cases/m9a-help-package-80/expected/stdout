@@ -1,0 +1,21 @@
+usage: workflow-manager package [-h] ACTION ...
+
+`package build DIR --out OUT` writes a release directory's package, its
+manifest asset and SHA256SUMS to OUT. `package verify ARCHIVE [--sha256 H]`
+checks an archive against its manifest, and against H when given, in a
+temporary directory. Neither touches a repository. Exit 0 when it finishes, 1
+when the directory or archive is not a valid release. Exit codes: 0 succeeded;
+1 a problem was found, or no usable release; 2 the command line did not parse,
+or the command refused to run. The table per command is at
+https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/exit-
+codes.md.
+
+positional arguments:
+  ACTION
+    build     build a package from a release directory
+    verify    check a package archive
+
+options:
+  -h, --help  show this help message and exit
+
+Global options go before the command.

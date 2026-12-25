@@ -15,7 +15,7 @@ use crate::url::is_loopback;
 
 const OK: &str = "HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhello";
 
-fn plain() -> UrlTransport {
+fn plain() -> UrlTransport<'static> {
     UrlTransport::new([])
 }
 
@@ -368,7 +368,7 @@ fn an_expired_read_ends_in_time_and_hangs_up() {
             while begun.elapsed() < Duration::from_secs(30) {
                 let gone = match stream.read(&mut [0; 4096]) {
                     Ok(count) => count == 0,
-                    // A read with a time limit can also be interrupted.
+                    // A child of another test that ends interrupts a read with a timeout.
                     Err(e) => {
                         !matches!(e.kind(), IoErrorKind::WouldBlock | IoErrorKind::Interrupted)
                     }

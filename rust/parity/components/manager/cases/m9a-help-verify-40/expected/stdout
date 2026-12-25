@@ -1,0 +1,32 @@
+usage: workflow-manager verify
+       [-h] target
+
+Compare a managed repository's
+installed files with its release and
+list every difference. Writes nothing.
+Exit 0: matches; 1: problems found or
+no usable release; 2: the repository
+is not managed or its record is
+unreadable. For a retention policy
+adopted with mode notify or both it
+also runs the retention report and
+prints a retention alert when a
+threshold is reached; that never
+changes the exit code. Exit codes: 0
+succeeded; 1 a problem was found, or
+no usable release; 2 the command line
+did not parse, or the command refused
+to run. The table per command is at ht
+tps://github.com/RodrigoFAbreu/workflo
+w-manager/blob/main/docs/exit-
+codes.md.
+
+positional arguments:
+  target      the managed repository
+              to check
+
+options:
+  -h, --help  show this help message
+              and exit
+
+Global options go before the command.

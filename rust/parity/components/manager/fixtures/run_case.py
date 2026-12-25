@@ -12,6 +12,11 @@ directory it makes:
     target/    --target STATE of targets/, as one commit of a new Git repository
     home/ tmp/ HOME and TMPDIR
 
+--step runs one of `m9a_steps.py`'s changes after all of that, in the order given; --env
+NAME=VALUE adds to the command's environment; --discard PATH deletes it after the command, to keep
+a recording small; --full-stdout and --full-stderr give the command a stream that takes nothing.
+An argument of COMMAND or --env that starts with `b:` holds `\\xNN` escapes of bytes.
+
 A file of the case's own `input/` wins over the same file of a state, and --remove PATH deletes
 one: the target has drifted from its commit then. --committed puts that into the commit, and
 --no-git makes no repository.
@@ -25,6 +30,7 @@ target/.git, which the harness does not look at. MODES lists every mode but 644 
 file and 755 for a directory: the harness compares only the executable bit.
 """
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -182,10 +188,24 @@ def run(args):
     if args.unpack:
         unpack(args.unpack, cwd / "release")
     make_target(args, cwd / "target")
+    if args.step:
+        import m9a_steps  # beside this file
+
+        for step in args.step:
+            m9a_steps.apply(step, commit)
+    command, assignments = args.command, args.env
+    if any(argument.startswith("b:") for argument in [*command, *assignments]):
+        import m9a_steps
+
+        command = [m9a_steps.decoded(argument) for argument in command]
+        assignments = [m9a_steps.decoded(assignment) for assignment in assignments]
+    env.update(assignment.split("=", 1) for assignment in assignments)
 
     watched = [cwd / "source", cwd / "release", cwd / "target/.git", *(cwd / "cache" / v for v in args.cache)]
     before = [digests(root) for root in watched]
-    status = subprocess.run(args.command, env=env).returncode
+    with open("/dev/full", "wb") as full:
+        streams = {"stdout": full if args.full_stdout else None, "stderr": full if args.full_stderr else None}
+        status = subprocess.run(command, env=env, **streams).returncode
     changed = []
     for root, was in zip(watched, before):
         now = digests(root)
@@ -193,6 +213,8 @@ def run(args):
                     if was.get(path) != now.get(path)]
         if now == was and root.name != ".git":
             shutil.rmtree(root, ignore_errors=True)
+    for path in args.discard:
+        shutil.rmtree(cwd / path, ignore_errors=True)
     report(cwd, "MODES", list(odd_modes(cwd)))
     report(cwd, "CHANGED", changed)
     return status if status >= 0 else 128 - status
@@ -208,6 +230,11 @@ def main(argv=None):
     parser.add_argument("--remove", action="append", default=[], metavar="PATH")
     parser.add_argument("--committed", action="store_true")
     parser.add_argument("--no-git", action="store_true")
+    parser.add_argument("--step", action="append", default=[], metavar="JSON")
+    parser.add_argument("--env", action="append", default=[], metavar="NAME=VALUE")
+    parser.add_argument("--discard", action="append", default=[], metavar="PATH")
+    parser.add_argument("--full-stdout", action="store_true")
+    parser.add_argument("--full-stderr", action="store_true")
     parser.add_argument("command", nargs="+")
     args = parser.parse_args(argv)
     try:

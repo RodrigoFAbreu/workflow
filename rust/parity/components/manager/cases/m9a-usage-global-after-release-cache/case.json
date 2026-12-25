@@ -1,0 +1,30 @@
+{
+  "id": "m9a-usage-global-after-release-cache",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "releases",
+      "--release-cache",
+      "cache"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "releases",
+      "--release-cache",
+      "cache"
+    ]
+  },
+  "cwd_tree": true
+}

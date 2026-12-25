@@ -1,0 +1,44 @@
+{
+  "id": "m9a-full-stderr-status-manager-root",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--full-stderr",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "{ORACLE}",
+      "--manager-root",
+      "nowhere",
+      "status",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--full-stderr",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "--manager-version",
+      "1.23.3",
+      "--manager-root",
+      "nowhere",
+      "status",
+      "target"
+    ]
+  },
+  "cwd_tree": true
+}

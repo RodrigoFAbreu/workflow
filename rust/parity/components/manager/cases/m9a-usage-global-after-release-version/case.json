@@ -1,0 +1,32 @@
+{
+  "id": "m9a-usage-global-after-release-version",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "target",
+      "--release-version",
+      "90.1.0"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "target",
+      "--release-version",
+      "90.1.0"
+    ]
+  },
+  "cwd_tree": true
+}

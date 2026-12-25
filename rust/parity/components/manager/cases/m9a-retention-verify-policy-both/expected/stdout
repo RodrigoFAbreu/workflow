@@ -1,0 +1,5 @@
+target: installation matches workflow 91.0.0
+retention alert: 2 of 2 thresholds reached (mode both, policy 4d55ac8e2884)
+  finished items: 5, limit 2: reached
+  finished older than 30 days: 5 items: reached
+  next: in the repository, run `python3 -I scripts/workflow_retention.py archive a --apply` (run it without `--apply` first for a dry run); in the repository, run `python3 -I scripts/workflow_retention.py archive e --apply` (run it without `--apply` first for a dry run)

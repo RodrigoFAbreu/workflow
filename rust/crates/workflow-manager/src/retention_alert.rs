@@ -53,7 +53,9 @@ pub enum Failure {
 
 impl From<WorkflowError> for Failure {
     fn from(error: WorkflowError) -> Self {
-        if error.is_domain_refusal() {
+        if error.is_a("KeyboardInterrupt") {
+            Failure::Interrupted
+        } else if error.is_domain_refusal() {
             Failure::Refused(error)
         } else {
             Failure::Exception(error.class())

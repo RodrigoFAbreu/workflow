@@ -1,0 +1,78 @@
+{
+ "schema_version": 1,
+ "workflow_version": null,
+ "profile": "full",
+ "upstream": {
+  "repository": "parity-synthetic",
+  "tag": "workflow-v90.1.0",
+  "commit": "0000000000000000000000000000000000000000"
+ },
+ "provenance": {
+  "origin": "authored",
+  "base_release": "2.12.0"
+ },
+ "source": {
+  "kind": "package",
+  "repository": "RodrigoFAbreu/workflow",
+  "archive": "workflow-90.1.0.tar.gz",
+  "sha256": "e10c26cd444ee280f33bd88acc84c05972d3532b9438086cf00995d65f4702af",
+  "trust": "discovered",
+  "from": "dir:/tmp/parity-0uzf0v1j/side-m57mdcu2/cwd/source"
+ },
+ "installed_at": "2000-01-01T00:00:00Z",
+ "updated_at": "2000-01-01T00:00:00Z",
+ "managed": {
+  ".claude/commands/parity-old.md": {
+   "sha256": "de65b89dc1d8edc9505cd82871d1c5ce34028b661f007fd2478d7c0cfc977540",
+   "executable": false
+  },
+  ".claude/commands/parity-plan.md": {
+   "sha256": "7757186389e8ee9ed726589811bd305c78637bcad3043edb3f3ad86d8c926d88",
+   "executable": false
+  },
+  ".github/workflows/workflow-conformance.yml": {
+   "sha256": "70f5e3c7392b19bd6af2acb650485ad826b8bb396cde227323da8eb325e3214b",
+   "executable": false
+  },
+  "docs/ai-workflow/PARITY_LEDGER.md": {
+   "sha256": "b62aa0c5885ecee82eafa1d63a62b8871033caed154f85a57b589230a746e5f9",
+   "executable": false
+  },
+  "docs/ai-workflow/parity.schema.json": {
+   "sha256": "1d809db887d21409986f15af482c4f998c707e0c8452cc0896d68dd3ef290174",
+   "executable": false
+  },
+  "scripts/parity-tool.sh": {
+   "sha256": "f9ceb4e2a39b88fdcd6eee8c991d08688858b4578153b6c270cff40acd2dfde7",
+   "executable": true
+  },
+  "scripts/parity_state.py": {
+   "sha256": "93f7a1a4c5f3bbf8f86af3c518f4b7692f75ce9d77b42122b2c113c9a1b5f76d",
+   "executable": false
+  }
+ },
+ "generated": {
+  "docs/ACTIVE_MILESTONE.md": {
+   "sha256": "6a6328741f8f83d202ddfe528c2eef97aa119d77f90c7126e61cd094a968f1fe",
+   "source": "template"
+  },
+  "docs/ai-workflow/WORKFLOW_CONFIG.json": {
+   "sha256": "9dd817295e552879ce34262c96f1d463e62088a63bbd885ee794b0197a25ba05",
+   "source": "template"
+  },
+  "docs/ai-workflow/WORKFLOW_STATE.json": {
+   "sha256": "96067f314db85bc732594120938b5fa67a95c95afd9d7659f5d5b5edca549303",
+   "source": "template"
+  }
+ },
+ "merged": {
+  ".gitignore": {
+   "fragment_sha256": "3a75c70c78d399496388c2ff881ead3a30751ad645056147c1bb42e8160b0b2e",
+   "action": "appended"
+  },
+  "CLAUDE.md": {
+   "managed_section_sha256": "a93b23efc787f6722adad84d435817c26644a6c5ecaf1a88ef094acbf5b6c463",
+   "action": "prepended"
+  }
+ }
+}

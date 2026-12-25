@@ -1,0 +1,5 @@
+workflow 90.1.0 (full profile) — 1 problem(s):
+  not-executable: scripts/parity-tool.sh
+  source: package workflow-90.1.0.tar.gz from RodrigoFAbreu/workflow (sha256 e10c26cd444ee280f33bd88acc84c05972d3532b9438086cf00995d65f4702af) (discovered from dir:/tmp/parity-x_viqxm3/side-a5vzb89q/cwd/source; no pin, verified by its SHA256SUMS)
+  work in flight: none
+next: to put the release's files back run `workflow-manager --release-version 90.1.0 update target` (add --force if a line says "modified: PATH" for a release file: that replaces your edit, so keep a copy first); `workflow-manager --release-version 90.1.0 update --dry-run target` previews it; `workflow-manager doctor target` reports what an update would meet

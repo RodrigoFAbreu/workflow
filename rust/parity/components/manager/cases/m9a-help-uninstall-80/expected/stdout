@@ -1,0 +1,17 @@
+usage: workflow-manager uninstall [-h] target
+
+Remove the files the installation record lists and the record itself.
+Repository-local state (WORKFLOW_STATE.json, ACTIVE_MILESTONE.md and the like)
+is kept. Exit 0: removed; 2: the repository is not managed or its record is
+unreadable. Exit codes: 0 succeeded; 1 a problem was found, or no usable
+release; 2 the command line did not parse, or the command refused to run. The
+table per command is at https://github.com/RodrigoFAbreu/workflow-
+manager/blob/main/docs/exit-codes.md.
+
+positional arguments:
+  target      the managed repository to uninstall
+
+options:
+  -h, --help  show this help message and exit
+
+Global options go before the command.

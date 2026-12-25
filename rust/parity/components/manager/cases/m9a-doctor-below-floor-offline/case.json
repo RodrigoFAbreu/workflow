@@ -1,0 +1,56 @@
+{
+  "id": "m9a-doctor-below-floor-offline",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--cache",
+      "90.2.0",
+      "--target",
+      "installed-90.1.0",
+      "--step",
+      "[\"record\", {\"workflow_version\": \"92.0.0\"}]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "{ORACLE}",
+      "doctor",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--cache",
+      "90.2.0",
+      "--target",
+      "installed-90.1.0",
+      "--step",
+      "[\"record\", {\"workflow_version\": \"92.0.0\"}]",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "--manager-version",
+      "1.23.3",
+      "doctor",
+      "target"
+    ]
+  },
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:target/.workflow-manager/installation.json:$.source.from"
+    }
+  ]
+}

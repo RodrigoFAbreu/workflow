@@ -1,0 +1,40 @@
+{
+  "id": "m9a-releases-manager-root-missing",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--step",
+      "[\"mkdir\", \"source\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "{ORACLE}",
+      "--manager-root",
+      "nowhere",
+      "releases"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--step",
+      "[\"mkdir\", \"source\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "--manager-version",
+      "1.23.3",
+      "--manager-root",
+      "nowhere",
+      "releases"
+    ]
+  },
+  "cwd_tree": true
+}

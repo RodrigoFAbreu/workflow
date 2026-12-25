@@ -1,0 +1,25 @@
+Repository          target
+Installed release   91.0.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-91.0.0.tar.gz (discovered from dir:/the/source; no pin))
+Latest available    91.0.0
+Target of this check 91.0.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: a release carries no compatibility data
+      Workflow 91.0.0 was published after this Manager and its `manager` block lacks gate_default_change; its downgrade guarantees and notes are not assessed.
+      What to do: read the release notes at https://github.com/RodrigoFAbreu/workflow/releases, then decide; `update` itself is not refused. A newer Manager may carry the data (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager)
+
+Fixes that apply only to new work
+  none
+
+Recovery
+  1. Before the update: make sure the tree is clean, or the edits are committed, and update on a branch.
+       git -C target status --short
+  2. An update that stopped half way is re-run with the same command; it needs no --force.
+       workflow-manager update target
+  3. To undo an update that has not been committed: this is an undo only if the tree was clean before the update; it discards ALL uncommitted changes, not only the update's. Review untracked leftovers with the preview; a committed update is undone by reverting its commit. Not `update --release-version <older>`: that is the unsupported downgrade.
+       git -C target restore --source=HEAD --staged --worktree -- .
+       git -C target clean -n -d

@@ -9,9 +9,13 @@ use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::os::path_text;
 use workflow_pyvalue::value::Value;
 
+use workflow_platform::process::Interrupts;
+
 use crate::compatibility::{self as facts, Command, PlanError, StageDeclarations};
 use crate::parity_ops::{Args, BadRequest, Op, Outcome};
 use crate::source;
+
+const UNINTERRUPTED: &str = "nothing interrupts the shim";
 
 pub(crate) const OPS: &[(&str, Op)] = &[
     ("compatibility.constants", |_| {
@@ -139,7 +143,9 @@ pub(crate) const OPS: &[(&str, Op)] = &[
                 Value::Str(text) => Some(text.as_str()),
                 _ => None,
             };
-            let result = facts::run_git(&bytes_path(repo), &rest, stdin, *raw);
+            let repo = bytes_path(repo);
+            let result = facts::run_git(&repo, &rest, stdin, *raw, &Interrupts::never())
+                .expect(UNINTERRUPTED);
             let code = result.returncode.map(|code| Value::int(i64::from(code)));
             results.push(dict([
                 ("returncode", code.unwrap_or(Value::None)),
@@ -149,20 +155,26 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         Ok(Outcome::Value(Value::List(results)))
     }),
     ("compatibility.git_path", |args| {
-        let found = facts::git_path(&path(args, 0)?, text(args, 1, "flag")?);
+        let flag = text(args, 1, "flag")?;
+        let found =
+            facts::git_path(&path(args, 0)?, flag, &Interrupts::never()).expect(UNINTERRUPTED);
         Ok(Outcome::Value(optional(
             found.as_deref().map(path_text).as_deref(),
         )))
     }),
     ("compatibility.detect_partial_clone", |args| {
-        let partial = facts::detect_partial_clone(&path(args, 0)?);
+        let partial = facts::detect_partial_clone(&path(args, 0)?, &Interrupts::never())
+            .expect(UNINTERRUPTED);
         Ok(Outcome::Value(partial.map_or(Value::None, Value::Bool)))
     }),
     ("compatibility.holds_data", |args| {
         let target = path(args, 0)?;
-        let head = facts::head_held_templates(&target).map_or(Value::None, Value::Bool);
+        let never = Interrupts::never();
+        let head = facts::head_held_templates(&target, &never)
+            .expect(UNINTERRUPTED)
+            .map_or(Value::None, Value::Bool);
         Ok(Outcome::Value(Value::List(vec![
-            Value::Bool(facts::holds_data(&target)),
+            Value::Bool(facts::holds_data(&target, &never).expect(UNINTERRUPTED)),
             head,
             list(&facts::missing_templates(&target)),
         ])))
@@ -182,11 +194,11 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         })
     }),
     ("compatibility.read_repository", |args| {
-        let found = facts::read_repository(&path(args, 0)?);
+        let found = facts::read_repository(&path(args, 0)?, &Interrupts::never());
         Ok(found.map_or_else(exception, |found| Outcome::Value(repository(&found))))
     }),
     ("compatibility.protected_set", |args| {
-        let found = facts::protected_set(&path(args, 0)?);
+        let found = facts::protected_set(&path(args, 0)?, &Interrupts::never());
         Ok(found.map_or_else(plan_failure, |roots| paths(&roots)))
     }),
     ("compatibility.plan_destinations", |args| {
@@ -194,7 +206,13 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         let environ = environment(args.required(1, "environ")?)?;
         let (target, versions) = (path(args, 2)?, words(args, 3)?);
         let lookup = |name: &str| environ.iter().find(|(k, _)| k == name).map(|e| e.1.clone());
-        let found = facts::plan_destinations(cache.as_deref(), &lookup, &target, &versions);
+        let found = facts::plan_destinations(
+            cache.as_deref(),
+            &lookup,
+            &target,
+            &versions,
+            &Interrupts::never(),
+        );
         Ok(found.map_or_else(plan_failure, |found| {
             Outcome::Value(dict([
                 ("snapshot_parent", str(&path_text(&found.snapshot_parent))),

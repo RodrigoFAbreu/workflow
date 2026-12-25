@@ -1,0 +1,54 @@
+{
+  "id": "m9a-status-edited",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--step",
+      "[\"append\", \"target/scripts/parity_state.py\", \"# mine\\n\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--step",
+      "[\"append\", \"target/scripts/parity_state.py\", \"# mine\\n\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "target"
+    ]
+  },
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stderr:re:/cwd"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:/cwd"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "file:target/.workflow-manager/installation.json:$.source.from"
+    }
+  ]
+}

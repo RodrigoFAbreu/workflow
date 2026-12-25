@@ -1,0 +1,10 @@
+usage: workflow-manager releases [-h]
+
+List the Workflow releases this Manager pins and whether each is in the release cache, then the published releases it has no pin for (unless --pinned-only). Reads the pin file, the cache and the
+source's listing; writes nothing. Exit 0 when it lists. Exit codes: 0 succeeded; 1 a problem was found, or no usable release; 2 the command line did not parse, or the command refused to run. The
+table per command is at https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/exit-codes.md.
+
+options:
+  -h, --help  show this help message and exit
+
+Global options go before the command.

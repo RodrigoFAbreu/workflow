@@ -1,0 +1,32 @@
+{
+  "id": "m9a-help-status-40",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=40",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=40",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "--help"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,52 @@
+{
+  "id": "m9a-parse-double-dash",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "--",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "--",
+      "target"
+    ]
+  },
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stderr:re:/cwd"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:/cwd"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "file:target/.workflow-manager/installation.json:$.source.from"
+    }
+  ]
+}

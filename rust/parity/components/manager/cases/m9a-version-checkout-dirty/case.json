@@ -1,0 +1,33 @@
+{
+  "id": "m9a-version-checkout-dirty",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--step",
+      "[\"checkout\", \"checkout\", \"dirty\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--checkout",
+      "checkout",
+      "{ORACLE}",
+      "--version"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--step",
+      "[\"checkout\", \"checkout\", \"dirty\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "--version"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-VERSION-CHECKOUT"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "m9a-releases-source-missing",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "{ORACLE}",
+      "releases"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "--manager-version",
+      "1.23.3",
+      "releases"
+    ]
+  },
+  "cwd_tree": true
+}

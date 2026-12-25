@@ -1,0 +1,64 @@
+usage: workflow-manager adopt-retention-policy
+       [-h] [--confirm TEXT] target
+
+Read .workflow-manager/retention-
+policy.json and print its digest,
+mode, thresholds and the sentence that
+adopts it; writes nothing. With
+--confirm holding that sentence it
+writes .workflow-manager/retention-
+adoption.json, where a file with the
+unattended key is adopted only by
+'Adopt the unattended retention policy
+DIGEST12.' and any other file only by
+'Adopt the retention policy
+DIGEST12.'; which you then commit. The
+mode in force stays off unless the
+file is adopted unchanged. This
+release reads the policy and, for
+notify and both, evaluates its
+thresholds in verify and doctor;
+adopting archives, removes, prunes and
+sends nothing, and only retention-
+cleanup cleans up (for cleanup and
+both), with --confirm, or with
+--unattended when the file carries the
+unattended key and is adopted with the
+unattended sentence (which prunes too
+only when the file's unattended.prune
+is true). Only the repository's owner
+runs it with --confirm; an agent must
+not. Exit 0: previewed or adopted; 2:
+refused, nothing written (not managed,
+no valid file, the sentence does not
+match, .workflow-manager is a link,
+the record path is not a regular
+file). Exit codes: 0 succeeded; 1 a
+problem was found, or no usable
+release; 2 the command line did not
+parse, or the command refused to run.
+The table per command is at https://gi
+thub.com/RodrigoFAbreu/workflow-
+manager/blob/main/docs/exit-codes.md.
+
+positional arguments:
+  target          the managed
+                  repository whose
+                  policy to adopt
+
+options:
+  -h, --help      show this help
+                  message and exit
+  --confirm TEXT  adopt the file: text
+                  containing 'Adopt
+                  the retention policy
+                  DIGEST12.' (or, for
+                  a file with the
+                  unattended key,
+                  'Adopt the
+                  unattended retention
+                  policy DIGEST12.')
+                  for the digest the
+                  preview prints
+
+Global options go before the command.

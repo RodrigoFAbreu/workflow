@@ -1,0 +1,44 @@
+{
+  "id": "m9a-status-record-folder",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--step",
+      "[\"remove\", \"target/.workflow-manager/installation.json\"]",
+      "--step",
+      "[\"mkdir\", \"target/.workflow-manager/installation.json\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--step",
+      "[\"remove\", \"target/.workflow-manager/installation.json\"]",
+      "--step",
+      "[\"mkdir\", \"target/.workflow-manager/installation.json\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "target"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,56 @@
+{
+  "id": "m9a-doctor-floor-needs-newer",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "updated-90.2.0",
+      "--step",
+      "[\"release\", \"91.1.0\", {\"needs\": \"9.0.0\"}]",
+      "--discard",
+      "source",
+      "--discard",
+      "cache",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "{ORACLE}",
+      "doctor",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "updated-90.2.0",
+      "--step",
+      "[\"release\", \"91.1.0\", {\"needs\": \"9.0.0\"}]",
+      "--discard",
+      "source",
+      "--discard",
+      "cache",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "--manager-version",
+      "1.23.3",
+      "doctor",
+      "target"
+    ]
+  },
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:target/.workflow-manager/installation.json:$.source.from"
+    }
+  ]
+}

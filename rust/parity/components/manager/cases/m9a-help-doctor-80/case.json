@@ -1,0 +1,32 @@
+{
+  "id": "m9a-help-doctor-80",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=80",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "doctor",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=80",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "doctor",
+      "--help"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "m9a-full-stderr-usage",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--full-stderr",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--full-stderr",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status"
+    ]
+  },
+  "cwd_tree": true
+}

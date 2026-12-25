@@ -1,0 +1,175 @@
+"""The `--step` setups of `run_case.py`: changes made to a case's working directory before the command.
+
+A step is a JSON list. A path is relative to the working directory; one that starts with `b:` holds
+`\\xNN` escapes of bytes.
+
+    ["release", VERSION, {...}]     a synthetic release with the retention scripts in source/
+    ["unpack", VERSION, FOLDER]     that release's directory, for --release-dir
+    ["install", ORACLE, VERSION]    the published Manager bootstraps target/ from source/, committed
+    ["policy", ORACLE, MODE, {...}] an adopted retention policy with these thresholds, committed
+    ["write", PATH, TEXT]  ["append", PATH, TEXT]  ["remove", PATH]  ["mkdir", PATH]
+    ["link", PATH, TO]     ["move", FROM, TO]      ["chmod", PATH, "MODE"]
+    ["record", {FIELD: VALUE}]      the installation record with these fields
+    ["manifest", PATH, {...}]       a JSON file with these fields changed
+    ["checkout", NAME, KIND]        a Git checkout of the Manager: tagged, dirty or untagged
+    ["commit"]
+"""
+import codecs
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+import generate
+
+HERE = Path(__file__).resolve().parent
+ADAPTER = HERE.parent / "adapters/manager_cli.py"
+RECORD = "target/.workflow-manager/installation.json"
+MOMENT = "2000-01-01T00:00:00Z"
+
+#: The retention script of a release: it says in runs.log that it ran and prints report.json.
+SCRIPT = """import sys
+from pathlib import Path
+
+root = Path(sys.argv[sys.argv.index("--repo-root") + 1])
+with open(root.parent / "runs.log", "a") as log:
+    log.write("the release's script ran: %s\\n" % sys.argv[1])
+sys.stdout.write((root / "report.json").read_text("utf-8"))
+"""
+
+
+def decoded(text):
+    if not text.startswith("b:"):
+        return text
+    return os.fsdecode(codecs.escape_decode(text[2:])[0])
+
+
+def release(version, options):
+    like = "90.1.0"
+    files = dict(generate.FILES[like])
+    files["scripts/workflow_retention.py"] = (generate.DIST, False, SCRIPT)
+    files["scripts/workflow_forge.py"] = (generate.DIST, False, "# the forge\n")
+    generate.FILES[version], generate.TEMPLATES[version] = files, generate.TEMPLATES[like]
+    generate.BLOCKS[version] = generate.BLOCKS[like]
+    built = generate.tree(version)
+    manifest = json.loads(built["manifest.json"][0])
+    manifest["manager"]["min_manager_version"] = options.get("needs", "1.13.0")
+    built["manifest.json"] = ((json.dumps(manifest, indent=1) + "\n").encode(), False)
+    names = {f"workflow-{version}.tar.gz": generate.archive(version, built),
+             f"workflow-{version}.manifest.json": built["manifest.json"][0]}
+    sums = "".join(f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(names.items()))
+    for name, data in {**names, "SHA256SUMS": sums.encode()}.items():
+        write(Path("source") / version / name, data)
+
+
+def unpack(version, folder):
+    with tarfile.open(Path("source") / version / f"workflow-{version}.tar.gz") as tar:
+        for member in tar:
+            if member.isfile():
+                write(Path(folder) / member.name.partition("/")[2], tar.extractfile(member).read())
+                (Path(folder) / member.name.partition("/")[2]).chmod(member.mode)
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    path.chmod(0o644)
+
+
+def record(changes):
+    path = Path(RECORD)
+    found = json.loads(path.read_text("utf-8"))
+    found.update(changes)
+    write(path, (json.dumps(found, indent=2) + "\n").encode())
+
+
+def oracle_run(oracle, arguments, temporary):
+    env = {**os.environ, "HOME": temporary, "TMPDIR": temporary}
+    subprocess.run([sys.executable, "-s", "-S", "-B", *arguments], check=True, env=env,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def install(oracle, version, commit):
+    with tempfile.TemporaryDirectory() as temporary:
+        oracle_run(oracle, [str(ADAPTER), oracle, "--release-source", "source", "--release-cache",
+                            temporary + "/cache", "--release-version", version, "bootstrap", "target"], temporary)
+    found = json.loads(Path(RECORD).read_text("utf-8"))
+    record({"installed_at": MOMENT, "updated_at": MOMENT, "source": {**found["source"], "from": "dir:/the/source"}})
+    commit(Path("target"))
+
+
+ADOPT = """import sys
+sys.path.insert(0, sys.argv[1])
+from pathlib import Path
+from workflow_manager import retention_policy as policy
+
+target = Path("target")
+state = policy.usable_policy(target)
+policy.apply(target, state, policy.sentence(state.digest))
+"""
+
+
+def policy(oracle, mode, thresholds, commit):
+    found = {"schema_version": 1, "mode": mode, "thresholds": thresholds}
+    write(Path("target/.workflow-manager/retention-policy.json"), (json.dumps(found) + "\n").encode())
+    with tempfile.TemporaryDirectory() as temporary:
+        oracle_run(oracle, ["-c", ADOPT, oracle], temporary)
+    adopted = Path("target/.workflow-manager/retention-adoption.json")
+    text = json.loads(adopted.read_text("utf-8"))
+    text["adopted_at"] = MOMENT
+    write(adopted, (json.dumps(text, indent=2) + "\n").encode())
+    commit(Path("target"))
+
+
+def checkout(name, kind, commit):
+    folder = Path(name)
+    write(folder / "tracked", b"a file\n")
+    commit(folder)
+    if kind != "untagged":
+        subprocess.run(["git", "-C", name, "tag", "v1.2.3"], check=True)
+    if kind == "dirty":
+        write(folder / "tracked", b"changed\n")
+
+
+def apply(text, commit):
+    kind, *args = json.loads(text)
+    if kind == "release":
+        release(args[0], args[1] if len(args) > 1 else {})
+    elif kind == "unpack":
+        unpack(args[0], args[1])
+    elif kind == "install":
+        install(args[0], args[1], commit)
+    elif kind == "policy":
+        policy(args[0], args[1], args[2], commit)
+    elif kind == "manifest":
+        manifest = json.loads(Path(args[0]).read_bytes())
+        write(Path(args[0]), json.dumps(manifest | args[1], indent=1).encode())
+    elif kind == "record":
+        record(args[0])
+    elif kind == "checkout":
+        checkout(args[0], args[1], commit)
+    elif kind == "commit":
+        commit(Path("target"))
+    else:
+        path = Path(decoded(args[0]))
+        if kind == "write":
+            write(path, args[1].encode())
+        elif kind == "append":
+            write(path, path.read_bytes() + args[1].encode())
+        elif kind == "remove":
+            shutil.rmtree(path) if path.is_dir() and not path.is_symlink() else path.unlink()
+        elif kind == "mkdir":
+            path.mkdir(parents=True)
+        elif kind == "link":
+            os.symlink(decoded(args[1]), path)
+        elif kind == "move":
+            path.rename(decoded(args[1]))
+        elif kind == "chmod":
+            path.chmod(int(args[1], 8))
+        else:
+            raise ValueError(f"no step {kind!r}")

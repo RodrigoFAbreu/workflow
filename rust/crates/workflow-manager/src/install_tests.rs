@@ -100,35 +100,47 @@ impl Scratch {
     }
 }
 
-/// The first look for a Ctrl-C stops `operation` with nothing changed, and there is no second.
-fn looks_once<T: fmt::Debug>(scratch: &Scratch, operation: impl Fn(&Interrupts) -> Result<T>) {
+/// Every look for a Ctrl-C, its Git calls' included, stops `operation` with nothing changed.
+/// Gives the number of looks.
+fn looks_only_before<T: fmt::Debug>(
+    scratch: &Scratch,
+    operation: impl Fn(&Interrupts) -> Result<T>,
+) -> u32 {
     let before = scratch.files();
-    let stopped = operation(&Interrupts::at_checks(&[1]));
-    assert!(
-        matches!(stopped, Err(InstallError::Interrupted)),
-        "{stopped:?}"
-    );
-    assert_eq!(scratch.files(), before);
-    operation(&Interrupts::at_checks(&[2])).unwrap();
-    assert_ne!(scratch.files(), before);
+    for press in 1.. {
+        match operation(&Interrupts::at_checks(&[press])) {
+            Err(InstallError::Interrupted) => assert_eq!(scratch.files(), before),
+            done => {
+                done.unwrap();
+                assert!(press > 1);
+                assert_ne!(scratch.files(), before);
+                return press - 1;
+            }
+        }
+    }
+    unreachable!("an operation makes a finite number of looks")
 }
 
 #[test]
-fn an_operation_looks_for_a_ctrl_c_once_before_it_changes_anything() {
+fn an_operation_looks_for_a_ctrl_c_only_before_it_changes_anything() {
     let scratch = Scratch::new();
-    looks_once(&scratch, |i| scratch.bootstrap(i));
-    looks_once(&scratch, |i| scratch.update(i));
-    looks_once(&scratch, |i| uninstall(&scratch.target(), i));
+    looks_only_before(&scratch, |i| scratch.bootstrap(i));
+    looks_only_before(&scratch, |i| scratch.update(i));
+    looks_only_before(&scratch, |i| uninstall(&scratch.target(), i));
 }
 
 #[test]
 fn a_refusal_comes_before_a_ctrl_c() {
+    // The last look of each operation is its own, the one before its first write.
+    let other = Scratch::new();
+    let bootstrap = looks_only_before(&other, |i| other.bootstrap(i));
+    let update = looks_only_before(&other, |i| other.update(i));
+
     let scratch = Scratch::new();
     let own = scratch.target().join("scripts/one");
     fs::create_dir(own.parent().unwrap()).unwrap();
     fs::write(&own, "own").unwrap();
-    let pressed = || Interrupts::at_checks(&[1]);
-    let refused = scratch.bootstrap(&pressed());
+    let refused = scratch.bootstrap(&Interrupts::at_checks(&[bootstrap]));
     assert!(
         matches!(refused, Err(InstallError::Collision { .. })),
         "{refused:?}"
@@ -137,7 +149,7 @@ fn a_refusal_comes_before_a_ctrl_c() {
     fs::remove_file(&own).unwrap();
     scratch.bootstrap(&Interrupts::never()).unwrap();
     fs::write(&own, "own").unwrap();
-    let refused = scratch.update(&pressed());
+    let refused = scratch.update(&Interrupts::at_checks(&[update]));
     assert!(
         matches!(refused, Err(InstallError::Drift { .. })),
         "{refused:?}"

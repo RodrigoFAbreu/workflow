@@ -1,0 +1,37 @@
+{
+  "kind": "retention_alert",
+  "schema_version": 1,
+  "repo": "/tmp/parity-asqct308/side-kwbri57m/cwd/target",
+  "policy": {
+    "state": "adopted",
+    "mode": "notify",
+    "digest": "bbe67b7634e8e090fa2aec92c6e18505cae43b9d11460f4976a072cf9605491e"
+  },
+  "evaluation": "evaluated",
+  "not_evaluated": null,
+  "report_complete": true,
+  "alerts": [
+    {
+      "rule": "finished_items",
+      "threshold": 99,
+      "threshold_unit": "items",
+      "current_value": 5,
+      "value_unit": "items",
+      "lower_bound": false,
+      "unknown_age": null,
+      "reached": false,
+      "state": "clear",
+      "alert_key": "retention:/tmp/parity-asqct308/side-kwbri57m/cwd/target:finished_items:clear",
+      "next": null
+    }
+  ],
+  "snapshot": {
+    "finished": 5,
+    "with_review_folder": 5,
+    "archived_and_removed": [],
+    "finished_folder_bytes": 35,
+    "archive_store": 0,
+    "prunable_archives": 0,
+    "interrupted_removals": []
+  }
+}

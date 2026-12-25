@@ -1,0 +1,39 @@
+usage: workflow-manager bootstrap
+       [-h] [--profile {runtime,full}]
+       [--force]
+       target
+
+Install a Workflow release into a Git
+repository that is not yet managed:
+the release's files, blank state
+templates where none exist, the merged
+CLAUDE.md and .gitignore entries, and
+the installation record. Writes the
+repository. Exit 0: installed; 2:
+refused (not a repository, already
+managed, files in the way). Exit
+codes: 0 succeeded; 1 a problem was
+found, or no usable release; 2 the
+command line did not parse, or the
+command refused to run. The table per
+command is at https://github.com/Rodri
+goFAbreu/workflow-
+manager/blob/main/docs/exit-codes.md.
+
+positional arguments:
+  target          the Git repository
+                  to install into
+
+options:
+  -h, --help      show this help
+                  message and exit
+  --profile {runtime,full}
+                  which files to
+                  install (default:
+                  full)
+  --force         overwrite files the
+                  repository already
+                  keeps at release
+                  paths
+
+Global options go before the command.

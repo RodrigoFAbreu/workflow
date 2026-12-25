@@ -58,6 +58,8 @@ fn a_source_that_is_not_utf_8_is_refused() {
     let odd = OsStr::from_bytes(b"a\xff");
     let selected = ReleaseSource::select(None, &|_| Some(odd.to_owned()), &NoWeb);
     refused(selected.map(|source| source.value));
+    let selected = ReleaseSource::select(Some(odd), &|_| None, &NoWeb);
+    refused(selected.map(|source| source.value));
     let mut source = ReleaseSource::new("a", &NoWeb).unwrap();
     source.directory = Some(odd.into());
     refused(source.identity("a/b"));

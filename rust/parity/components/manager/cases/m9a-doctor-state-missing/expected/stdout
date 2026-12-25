@@ -1,0 +1,26 @@
+Repository          target
+Installed release   90.1.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.1.0.tar.gz (discovered from dir:/tmp/parity-duhrr_sv/side-v7c8vkfq/cwd/source; no pin))
+Latest available    90.2.0  [pinned]  (this Manager pins 90.1.0 ... 90.2.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: the inspection could not be completed
+      docs/ai-workflow/WORKFLOW_STATE.json is missing from a managed repository
+        What to do: Workflow data is missing or damaged (docs/ai-workflow/WORKFLOW_STATE.json): see where a good copy of docs/ai-workflow/WORKFLOW_STATE.json is with `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager log --oneline --no-show-signature -- docs/ai-workflow/WORKFLOW_STATE.json` and `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager show --no-textconv HEAD:docs/ai-workflow/WORKFLOW_STATE.json`; this Manager prints no command that writes it, and an update is not a repair for it, so decide which copy is good and put it back yourself (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand)
+      This report is not a clean bill of health.
+  [warning] gates-change: gates become automatic by default (90.2.0)
+      Synthetic: a new default gate.. With no GATE_POLICY.json the gates are satisfied by their evidence, for existing work items as well as new ones.
+      To keep human gates, commit docs/ai-workflow/GATE_POLICY.json with {"schema_version": 1, "human_approval": true} before the update; decide the policy first.
+  [warning] dirty-tree: the working tree has uncommitted changes
+      Commit or set aside your edits first, so the update is the only diff.
+
+Fixes that apply only to new work
+  90.2.0: Synthetic: only new items get titles.
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).

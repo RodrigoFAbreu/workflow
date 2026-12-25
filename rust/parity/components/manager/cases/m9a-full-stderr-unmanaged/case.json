@@ -1,0 +1,34 @@
+{
+  "id": "m9a-full-stderr-unmanaged",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--full-stderr",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "verify",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--full-stderr",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "verify",
+      "target"
+    ]
+  },
+  "cwd_tree": true
+}

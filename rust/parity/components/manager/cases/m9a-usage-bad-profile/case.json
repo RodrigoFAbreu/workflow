@@ -1,0 +1,32 @@
+{
+  "id": "m9a-usage-bad-profile",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "bootstrap",
+      "target",
+      "--profile",
+      "everything"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "bootstrap",
+      "target",
+      "--profile",
+      "everything"
+    ]
+  },
+  "cwd_tree": true
+}

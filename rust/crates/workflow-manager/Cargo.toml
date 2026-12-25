@@ -16,6 +16,11 @@ path = "src/main.rs"
 name = "workflow-manager-parity-shim"
 path = "src/bin/workflow-manager-parity-shim.rs"
 
+# The command line with pins and a version of the caller's, for the parity cases.
+[[bin]]
+name = "workflow-manager-parity-cli"
+path = "src/bin/workflow-manager-parity-cli.rs"
+
 # It is its own launcher, so it has a main of its own.
 [[test]]
 name = "retention"

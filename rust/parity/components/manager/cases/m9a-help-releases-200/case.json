@@ -1,0 +1,32 @@
+{
+  "id": "m9a-help-releases-200",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=200",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "releases",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=200",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "releases",
+      "--help"
+    ]
+  },
+  "cwd_tree": true
+}

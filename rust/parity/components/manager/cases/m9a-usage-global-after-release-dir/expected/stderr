@@ -1,0 +1,8 @@
+usage: workflow-manager [-h] [--manager-root MANAGER_ROOT] [--version]
+                        [--release-version RELEASE_VERSION]
+                        [--release-source RELEASE_SOURCE]
+                        [--release-cache RELEASE_CACHE] [--pinned-only]
+                        [--release-dir RELEASE_DIR]
+                        COMMAND ...
+workflow-manager: error: unrecognized arguments: --release-dir release
+next: global options go before the command, as in the pattern `workflow-manager [--release-dir DIR] status TARGET`; see https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/exit-codes.md#global-options
