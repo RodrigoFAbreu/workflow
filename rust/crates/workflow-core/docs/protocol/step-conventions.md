@@ -182,11 +182,15 @@ section 6). The rule: **this changes only what happens after a failed or interru
 successful path stays byte-identical to Python.**
 
 - **Restore on a failed commit.** `Txn::publish_for_commit` remembers the state file's bytes and
-  its index entry before the write the step commits. When the step then fails (an error or a
-  panic) before its commit lands, the runner puts both back under the state lock (and only while
-  the file is still what the step published), and the envelope says `"state_changed": false`. A
-  commit has landed when `HEAD` moved: `Txn::commit` records `HEAD` before it runs git, and a
-  git that exits non-zero after it moved `HEAD` counts as committed (no restore; the envelope
+  its index entries (every stage, the modes, the skip-worktree and assume-unchanged marks, an
+  intent to add) before the write the step commits; entries it cannot read in full refuse the step
+  before that write. When the step then fails (an error or a panic) before its commit lands, the
+  runner puts both back under the state lock (and only while the file is still what the step
+  published, and the entries what it staged; the index first), and the envelope says
+  `"state_changed": false`. Git needs two calls to put back an intent to add: a stop between them
+  leaves the path out of the index and the published write in the file. A commit has landed when
+  `HEAD` moved: `Txn::commit` records `HEAD` before it runs git, and a git that exits non-zero
+  after it moved `HEAD` counts as committed (no restore; the envelope
   reports the commit). A write that is not committed by design (A2a:
   the BLOCK pin `gate satisfy` records) uses `Txn::publish` and is never restored; a failure after
   the commit restores nothing.

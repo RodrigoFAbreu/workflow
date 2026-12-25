@@ -2,9 +2,9 @@ use std::ffi::OsStr;
 use std::fs::File;
 use std::io::{self, Read};
 use std::os::unix::process::ExitStatusExt;
-use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
-use std::thread::{self, JoinHandle};
+use std::process::{Child, ChildStderr, ChildStdin, ChildStdout, Command, Stdio};
 
+use crate::git::{start_thread, PipeThread};
 use crate::pyfmt::py_strip;
 
 pub(super) struct SystemZstd;
@@ -31,18 +31,18 @@ impl SystemZstd {
 
 pub(super) struct Process {
     child: Child,
-    stderr_reader: Option<JoinHandle<io::Result<Vec<u8>>>>,
+    stderr_reader: Option<PipeThread<ChildStderr, io::Result<Vec<u8>>>>,
 }
 
 impl Process {
     fn spawn(command: &mut Command) -> io::Result<Self> {
-        let mut child = command.stderr(Stdio::piped()).spawn()?;
-        let mut stderr = child.stderr.take().expect("piped stderr");
-        let stderr_reader = thread::spawn(move || {
+        let stderr_reader = PipeThread::new(&start_thread, |mut stderr: ChildStderr| {
             let mut output = Vec::new();
             stderr.read_to_end(&mut output)?;
             Ok(output)
-        });
+        })?;
+        let mut child = command.stderr(Stdio::piped()).spawn()?;
+        stderr_reader.send(child.stderr.take().expect("piped stderr"));
         Ok(Self {
             child,
             stderr_reader: Some(stderr_reader),
@@ -75,7 +75,7 @@ impl Process {
         let output = self
             .stderr_reader
             .take()
-            .and_then(|thread| thread.join().ok())
+            .and_then(|thread| thread.join())
             .and_then(Result::ok);
         stderr_text(output.as_deref())
     }
@@ -106,6 +106,7 @@ pub(crate) fn stderr_text(bytes: Option<&[u8]>) -> String {
 mod tests {
     use super::*;
     use std::sync::mpsc;
+    use std::thread;
     use std::time::Duration;
 
     #[test]

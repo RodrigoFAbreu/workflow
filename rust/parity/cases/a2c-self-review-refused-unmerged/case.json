@@ -1,0 +1,65 @@
+{
+  "id": "a2c-self-review-refused-unmerged",
+  "kind": "cli",
+  "description": "the commit refused while the state file had an open merge: Rust restores the three stages",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "printf '0 0000000000000000000000000000000000000000\\tdocs/ai-workflow/WORKFLOW_STATE.json\\n100644 %s 1\\tdocs/ai-workflow/WORKFLOW_STATE.json\\n100644 %s 2\\tdocs/ai-workflow/WORKFLOW_STATE.json\\n100644 %s 3\\tdocs/ai-workflow/WORKFLOW_STATE.json\\n' \"$(printf 'side 1\\n' | git hash-object -w --stdin)\" \"$(printf 'side 2\\n' | git hash-object -w --stdin)\" \"$(printf 'side 3\\n' | git hash-object -w --stdin)\" | git update-index --index-info; mkdir -p .git/hooks && printf '#!/bin/sh\\necho \"pre-commit: refused\" >&2\\nexit 1\\n' > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit; \"$@\" > .git/x-out 2> .git/x-err; s=$?; sed \"s#$PWD#<CWD>#g\" .git/x-out; sed \"s#$PWD#<CWD>#g\" .git/x-err >&2; { git rev-parse HEAD; git for-each-ref; git symbolic-ref -q HEAD || echo detached; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage -v; echo intents: $(git diff-files --name-only --diff-filter=A); git commit -q -m plain > /dev/null 2>&1; echo \"plain commit: $?\"; } > .a2a-git 2>&1; exit $s",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "impl",
+      "enter-self-review",
+      "--work-item",
+      "w1",
+      "--attribution",
+      "Claude-Session: abc"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "printf '0 0000000000000000000000000000000000000000\\tdocs/ai-workflow/WORKFLOW_STATE.json\\n100644 %s 1\\tdocs/ai-workflow/WORKFLOW_STATE.json\\n100644 %s 2\\tdocs/ai-workflow/WORKFLOW_STATE.json\\n100644 %s 3\\tdocs/ai-workflow/WORKFLOW_STATE.json\\n' \"$(printf 'side 1\\n' | git hash-object -w --stdin)\" \"$(printf 'side 2\\n' | git hash-object -w --stdin)\" \"$(printf 'side 3\\n' | git hash-object -w --stdin)\" | git update-index --index-info; mkdir -p .git/hooks && printf '#!/bin/sh\\necho \"pre-commit: refused\" >&2\\nexit 1\\n' > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit; \"$@\" > .git/x-out 2> .git/x-err; s=$?; sed \"s#$PWD#<CWD>#g\" .git/x-out; sed \"s#$PWD#<CWD>#g\" .git/x-err >&2; { git rev-parse HEAD; git for-each-ref; git symbolic-ref -q HEAD || echo detached; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage -v; echo intents: $(git diff-files --name-only --diff-filter=A); git commit -q -m plain > /dev/null 2>&1; echo \"plain commit: $?\"; } > .a2a-git 2>&1; exit $s",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "impl",
+      "enter-self-review",
+      "--work-item",
+      "w1",
+      "--attribution",
+      "Claude-Session: abc"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  },\n  \"active_work_item_id\": \"w1\"\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a",
+          ".gitignore": ".ai-review/\n",
+          "docs/ai-workflow/registry/w1-registry.json": "{\"checkpoints\": [{\"id\": \"CP1\"}]}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "message": "checkpoint state\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"CP1\": {\n          \"status\": \"COMPLETE\",\n          \"start_commit\": \"HEAD\"\n        }\n      },\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  },\n  \"active_work_item_id\": \"w1\"\n}\n"
+        }
+      }
+    ]
+  },
+  "defect": "DIV-OQ2-RESTORE-ON-FAILED-COMMIT"
+}

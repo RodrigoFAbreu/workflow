@@ -383,6 +383,7 @@ fn mark_stale(ctx: &mut Ctx<'_>) -> S<Done> {
         let state =
             txn.publish_for_commit(|state| mark_technical_approval_stale(state, id, &ctx.now))?;
         stage_state_for_commit(seams.git, root, &Scope::WorkItem(id.clone()))?;
+        txn.note_staged();
         let staged = !git(ctx, &["git", "diff", "--cached", "--name-only"])?.is_empty();
         let commit = if staged {
             let mut argv = commit_argv(
