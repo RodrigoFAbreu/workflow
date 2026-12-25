@@ -24,10 +24,21 @@ use workflow_core::pyfmt::py_repr_str;
 /// The environment of a child process.
 pub type Environment = BTreeMap<OsString, OsString>;
 
+/// `=a=b` is the name `=a` for `std` and an empty name for `os.environ`.
+fn as_in_python((name, value): (OsString, OsString)) -> (OsString, OsString) {
+    match name.as_bytes().strip_prefix(b"=") {
+        Some(rest) => {
+            let value = [rest, b"=", value.as_bytes()].concat();
+            (OsString::new(), OsString::from_vec(value))
+        }
+        None => (name, value),
+    }
+}
+
 /// `dict(os.environ)`: of a name set twice, the first value.
 pub fn environ() -> Environment {
     let mut found = Environment::new();
-    for (name, value) in std::env::vars_os() {
+    for (name, value) in std::env::vars_os().map(as_in_python) {
         found.entry(name).or_insert(value);
     }
     found
@@ -268,5 +279,20 @@ fn expired(call: &Call) -> GitError {
     GitError::Timeout {
         cmd: call.argv.iter().map(|arg| shown(arg)).collect(),
         timeout: call.timeout,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_name_that_begins_with_an_equals_sign_is_empty() {
+        let made = |name: &str, value: &str| {
+            let (name, value) = as_in_python((name.into(), value.into()));
+            [name, value].map(|text| text.into_string().unwrap())
+        };
+        assert_eq!(made("=a", "b"), ["", "a=b"]);
+        assert_eq!(made("a", "=b"), ["a", "=b"]);
     }
 }

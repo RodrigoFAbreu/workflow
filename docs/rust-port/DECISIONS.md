@@ -179,12 +179,20 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Not `unsafe` today: slice G2's CLI entry calls `std::env::remove_var` once, before any thread, child process or in-process helper starts, to apply `prepare-ai-review.sh`'s process-wide unset of the Git pathspec variables to every child, including the in-process fingerprint and generator helpers (pinned by `g2-plan-success-pathspec-env`). The call is safe on edition 2021. Edition 2024 makes it `unsafe`, so an edition move must either route it through this audited module or pass the unset to every spawned Git explicitly.
 - Decided by: both lanes (2026-12-05); the owner informed.
 - Amendment (both lanes, 2026-12-19; the owner informed, FYI in the next owner batch): the module now holds two audited calls, `access(2)` and `linkat(2)`. CPython 3.14's `os.link(src, dst)` defaults to `follow_symlinks=True`, which on Linux is `linkat(AT_FDCWD, src, AT_FDCWD, dst, AT_SYMLINK_FOLLOW)`, so a symlink source links its target; `std::fs::hard_link` links the symlink itself (#373). `sys_access::link_follow` declares `linkat` with `extern "C"`; `AT_FDCWD` (-100) and `AT_SYMLINK_FOLLOW` (0x400) are Linux-only constants, so another target fails to compile, and no `libc` dependency is added. `state_io::link` stays safe code: it builds both `CString`s first, so a NUL in either path raises Python's `ValueError` (`link: embedded null character in src`/`dst`) before any call, and it maps the `io::Error`, read straight after the call, to the same `OSError` as before. Tests: a symlink source gives a regular file with the target's inode, a regular source is unchanged, a dangling source is `FileNotFoundError` errno 2 naming both paths, and a NUL in either path is the `ValueError`; the parity case `a2b2-to-symlinked-journal-takeover` records the takeover claim as a regular file on both sides. The module is still the only one that allows `unsafe_code`.
-- Amendment (both lanes, 2026-12-23): the module also holds the system calls of process control (K1 of the Controller plan and D-034), used only by `workflow-platform`. No crate is added.
+- Amendment (both lanes, 2026-12-23): the module also holds the system calls of process control (K1 of the Controller plan and D-034), used by `workflow_platform::process` and by the Controller's worker and anchor. No crate is added.
   - Signals: `sigaction` (read and set the action of SIGINT; the default action of SIGINT, SIGTERM, SIGPIPE and SIGXFSZ), `kill` (SIGINT to the process itself) and `killpg`. `signal_group` refuses a group id of 1 or less and our own group before the call.
   - Waiting: `pipe2`, `poll`, and `waitid` with `WNOWAIT`, which looks at a child without reaping it.
   - Sessions and programs: `setsid`, `getpgid`, `getsid` and `execv`. `execv` is there because `std`'s `exec` runs a file without a valid header through `sh`, where Python's Popen reports `ENOEXEC`.
   - The SIGINT handler sets an atomic flag, writes a byte to each of two pipes and restores errno (`write`, `__errno_location`), and does nothing else.
   - The layouts and constants hold for 64-bit Linux on x86_64 and aarch64 with glibc or musl; every other target fails to compile.
+  - Added for the Controller's worker and anchor (slice C13):
+    - the SIGUSR1 handler of the anchor, which only writes a byte to a pipe and keeps errno;
+    - `fcntl(F_GETFD)` and `dup2`, with which the anchor gives up the worker's stdin: only a descriptor that was inherited, so that no object of the program owns its number, is replaced;
+    - `kill` and `waitpid(WNOHANG)` for one process id; an id below 1 is refused before the call;
+    - `fcntl` with `F_SETFD` and `F_DUPFD`, with which the launcher (D-034) keeps descriptors from the program that it becomes, or gives it one;
+    - `prctl`, only to ask whether the process is a child subreaper and to change that.
+  - Added for the Controller's live display (slice C22): `localtime_r`, because the time zone rules are the C library's and Python shows local times with it; `fcntl(F_GETPIPE_SZ)` and `ioctl(FIONREAD)`, which tell how full a pipe is, so that a slow reader never blocks the Controller.
+  - Added for both programs: `getuid` and `geteuid`, which cannot fail and which `std` does not have.
 
 ## D-021: step 6 to the Manager lane, AGREED (joint)
 
@@ -327,6 +335,9 @@ merge instead of before it.
 - Outcome of the first part: 37 classes are exempt (`exempt` in `rust/coverage/verdicts.toml`, each with its reason). The other 9, the live-repository classes of the two demo suites, are `function-covered`: they run ported functions on this repository's own commits.
 - Outcome of the second part: 23 more classes are exempt. Ten are `mirrored`, with the evidence named in `verdicts.toml`. The other 15 stayed `needs-verdict`, until Rust tests or parity cases close their gaps.
 - Outcome of the third part: one of those 15, `CheckpointAnchorsEarlyProduct` in `workflow_acceptance_matrix_test.py`, is exempt too. Its two own tests only skip, and the scenarios it inherits are counted at `CheckpointAnchorsEarlyProcess`. That makes 61 exempt classes and leaves 14 without a verdict.
+- The Manager and the Controller have ledgers of their own. On 2026-12-24 the owner exempted eight of their classes:
+  - Controller: `IsolationGuardTest` (`test_notify.py`), `BuildDirTest` (`test_review.py`), `CapturesTest` (`test_review_mode.py`), `ReapingResetTest` (`test_worker.py`). They check the Python tests' own helpers and stored captures.
+  - Manager: `InstalledMetadataTest`, `CheckoutAtTagTest`, `DevelopmentBuildTest` (`test_manager_version.py`), `TestDocs` (`test_retention_status.py`). The version of a development build no longer names its commit.
 - An exemption can be reversed.
 - Cutover requirement: the exemption covers the Rust port, not the wording these classes check. The Python tests may be deleted only when something else makes these checks on the command and document texts:
   - All of the 24 text classes of the first part and the 14 of the second part, listed below.
@@ -351,7 +362,6 @@ merge instead of before it.
 
 ## D-034: Ctrl-C in the Manager and the Controller, AGREED (joint; the owner accepted differences A to C on 2026-12-23)
 
-- Numbering: D-033 is reserved for the test classes that need no Rust version.
 - Question: Python turns Ctrl-C into an exception that can appear between any two instructions, and commands clean up on it. What does Rust do?
 - Outcome: `main` installs a SIGINT handler, with `SA_RESTART`, and only when SIGINT has its default action. The handler records the signal; the code looks at it at named points: in every wait, before each external call and before each step, never between an action and its record. `workflow` installs nothing, and SIGTERM is left alone.
   - Only the main thread takes a Ctrl-C. A waker thread serves the waits without a descriptor, such as an HTTPS request.
@@ -359,6 +369,7 @@ merge instead of before it.
   - Children of the terminal's group get up to 0.25 s to end by themselves and are then killed. Others have a session of their own, which is ended as a whole.
   - A handled Ctrl-C exits 130. An unhandled one returns to `main`, which restores the default action and sends SIGINT to itself.
 - A new session: no code of ours runs between fork and exec, so a hidden launcher mode of the same binary calls `setsid` and then becomes the program. It reports a failed start with its errno over a pipe that it opens through `/proc`, so starting a program in its own session needs `/proc`.
+  - A second launcher mode starts the Controller's worker and its anchor, which may outlive the Controller and hold its lifecycle lock (`Command::hand_over`). A lock works only while it is the same open file, and only `std` may prepare a child, so the lock travels in the standard input, one of the streams that `std` duplicates itself. The launcher moves it to a free number of 3 or higher, opens the real input, a pipe, through `/proc`, and keeps every other descriptor from the program, as Python's Popen does. Nothing in the parent loses its close-on-exec flag, so a child of another thread never gets the lock.
 - Differences from Python, on purpose:
   - A. Rust reacts only at the named points, so an action and its record stay together. `bootstrap` and `update` have no check between the first write and the installation record.
   - B. A second Ctrl-C ends the grace period of a program that is being stopped, never the kill or the reap.

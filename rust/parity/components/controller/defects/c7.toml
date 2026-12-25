@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-POLICY-SURROGATES"
+kind = "divergence"
+description = "D-006: a Rust text holds no lone surrogate. A repository policy that has one is refused as no valid JSON, where Python accepts it in a free text."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c7-policy-json-surrogate"]
+
+[[defect]]
+id = "DIV-CONTROLLER-POLICY-NESTING"
+kind = "divergence"
+description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. A deeper repository policy is refused as no valid JSON, where Python refuses it for its shape or ends with a RecursionError."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c7-policy-json-nesting"]

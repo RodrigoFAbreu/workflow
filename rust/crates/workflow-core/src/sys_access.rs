@@ -1,8 +1,12 @@
-//! The port's audited system calls (decision D-020), in two groups:
+//! The port's audited system calls (decision D-020), in four groups:
 //! - files: `access(2)` for `os.access(path, os.F_OK | os.X_OK)` and `linkat(2)` for
 //!   `os.link(src, dst)`;
-//! - processes, for `workflow_platform::process` only: the SIGINT handler, pipes, `poll`,
-//!   sessions, group signals, a look at a child without reaping it, and `execv`.
+//! - processes, for `workflow_platform::process` and the Controller's worker and anchor only:
+//!   the SIGINT and SIGUSR1 handlers, pipes, `poll`, sessions, signals to a group or to one
+//!   process, a look at a child without reaping it, reaping one child, the child subreaper,
+//!   `execv`, giving up an inherited descriptor, and choosing which ones the next program gets;
+//! - the user ids, for the Manager and the Controller;
+//! - the Controller's live display: `localtime_r` for local times, and how full a pipe is.
 //!
 //! `shutil.which` (inside `workflow_forge.resolve_gh`) asks the kernel whether a candidate is
 //! executable. Only `access(2)` answers that exactly: root's rules, ACLs and `noexec` mounts
@@ -20,10 +24,10 @@
 //! `linkat(AT_FDCWD, src, AT_FDCWD, dst, AT_SYMLINK_FOLLOW)`: a symlink source links its
 //! target. `std::fs::hard_link` links the symlink itself, so `link_follow` makes the call.
 
-use std::ffi::{c_char, c_int, c_ulong, c_void, CStr, CString};
+use std::ffi::{c_char, c_int, c_long, c_uint, c_ulong, c_void, CStr, CString};
 use std::io;
 use std::marker::PhantomData;
-use std::os::fd::{AsFd, AsRawFd, FromRawFd, IntoRawFd, OwnedFd};
+use std::os::fd::{AsFd, AsRawFd, FromRawFd, IntoRawFd, OwnedFd, RawFd};
 use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
@@ -54,10 +58,17 @@ const AT_FDCWD: c_int = -100;
 const AT_SYMLINK_FOLLOW: c_int = 0x400;
 
 const SIGINT: c_int = 2;
+const SIGUSR1: c_int = 10;
 const SIG_DFL: usize = 0;
 const SA_RESTART: c_int = 0x1000_0000;
 const O_NONBLOCK: c_int = 0o4000;
 const O_CLOEXEC: c_int = 0o2_000_000;
+const F_DUPFD: c_int = 0;
+const F_GETFD: c_int = 1;
+const F_SETFD: c_int = 2;
+const F_GETPIPE_SZ: c_int = 1032;
+const FIONREAD: c_ulong = 0x541B;
+const FD_CLOEXEC: c_int = 1;
 const POLLIN: i16 = 1;
 const POLLOUT: i16 = 4;
 const P_PID: c_int = 1;
@@ -66,6 +77,8 @@ const WEXITED: c_int = 4;
 const WNOWAIT: c_int = 0x0100_0000;
 const ESRCH: i32 = 3;
 const ECHILD: i32 = 10;
+const PR_SET_CHILD_SUBREAPER: c_int = 36;
+const PR_GET_CHILD_SUBREAPER: c_int = 37;
 
 /// The C library's `struct sigaction`, not the kernel's.
 #[repr(C)]
@@ -87,6 +100,23 @@ struct SigInfo {
     rest: [c_int; 27],
 }
 
+/// `struct tm`.
+#[repr(C)]
+struct Tm {
+    sec: c_int,
+    min: c_int,
+    hour: c_int,
+    mday: c_int,
+    mon: c_int,
+    year: c_int,
+    wday: c_int,
+    yday: c_int,
+    isdst: c_int,
+    gmtoff: c_long,
+    zone: *const c_char,
+}
+
+const _: () = assert!(size_of::<Tm>() == 56);
 const _: () = assert!(size_of::<SigAction>() == 152 && size_of::<SigInfo>() == 128);
 
 extern "C" {
@@ -96,12 +126,20 @@ extern "C" {
     fn pipe2(fds: *mut c_int, flags: c_int) -> c_int;
     #[link_name = "poll"]
     fn c_poll(fds: *mut PollFd<'_>, count: c_ulong, timeout: c_int) -> c_int;
+    fn fcntl(fd: c_int, command: c_int, ...) -> c_int;
+    fn ioctl(fd: c_int, request: c_ulong, ...) -> c_int;
+    fn localtime_r(time: *const i64, result: *mut Tm) -> *mut Tm;
+    fn dup2(from: c_int, to: c_int) -> c_int;
     fn setsid() -> c_int;
     fn getpgid(pid: c_int) -> c_int;
     fn getsid(pid: c_int) -> c_int;
+    fn getuid() -> c_uint;
+    fn geteuid() -> c_uint;
     fn kill(pid: c_int, signal: c_int) -> c_int;
     fn killpg(pgid: c_int, signal: c_int) -> c_int;
     fn waitid(kind: c_int, id: c_int, info: *mut SigInfo, options: c_int) -> c_int;
+    fn waitpid(pid: c_int, status: *mut c_int, options: c_int) -> c_int;
+    fn prctl(option: c_int, ...) -> c_int;
     fn execv(program: *const c_char, args: *const *const c_char) -> c_int;
     fn access(path: *const c_char, mode: c_int) -> c_int;
     fn linkat(
@@ -174,21 +212,27 @@ pub fn interrupt_flag() -> &'static AtomicBool {
     &INTERRUPTED
 }
 
-/// Runs between any two instructions of any thread: only atomics and `write(2)` are allowed.
-extern "C" fn on_sigint(_signal: c_int) {
+/// Write a byte to each pipe. For signal handlers, which run between any two instructions of any
+/// thread: only atomics and `write(2)` are allowed.
+fn wake(pipes: &[AtomicI32]) {
     // SAFETY: the C library gives a valid pointer to this thread's errno.
     let errno = unsafe { __errno_location() };
     // SAFETY: `errno` is valid for this thread, and nothing else uses it during the handler.
     let saved = unsafe { errno.read() };
-    INTERRUPTED.store(true, Ordering::SeqCst);
-    for pipe in &INTERRUPT_PIPES {
+    for pipe in pipes {
         let fd = pipe.load(Ordering::SeqCst);
-        // SAFETY: the byte is static, and `catch_sigint` gave up the ownership of `fd`, so it
-        // stays open. The pipe does not block; a full one already wakes its reader.
+        // SAFETY: the byte is static, and the function that installed the handler gave up the
+        // ownership of `fd`, so it stays open. The pipe does not block; a full one already wakes
+        // its reader.
         unsafe { write(fd, b"!".as_ptr().cast(), 1) };
     }
     // SAFETY: as for the read above.
     unsafe { errno.write(saved) };
+}
+
+extern "C" fn on_sigint(_signal: c_int) {
+    INTERRUPTED.store(true, Ordering::SeqCst);
+    wake(&INTERRUPT_PIPES);
 }
 
 /// Install the SIGINT handler, which sets [`interrupt_flag`] and then writes a byte to each
@@ -221,11 +265,67 @@ pub fn catch_sigint(pipes: [OwnedFd; 2]) -> io::Result<bool> {
     Ok(true)
 }
 
+static USR1_PIPE: [AtomicI32; 1] = [AtomicI32::new(-1)];
+
+extern "C" fn on_sigusr1(_signal: c_int) {
+    wake(&USR1_PIPE);
+}
+
+/// Install a SIGUSR1 handler that writes a byte to `pipe`, which must be non-blocking and stays
+/// open until the process ends.
+pub fn catch_sigusr1(pipe: OwnedFd) -> io::Result<()> {
+    USR1_PIPE[0].store(pipe.into_raw_fd(), Ordering::SeqCst);
+    let action = SigAction {
+        handler: on_sigusr1 as extern "C" fn(c_int) as usize,
+        mask: [0; 16],
+        flags: SA_RESTART,
+        restorer: 0,
+    };
+    // SAFETY: as for the SIGINT handler: the layout, the lifetime, the handler's signature, and
+    // a handler that does only what it may.
+    checked(unsafe { sigaction(SIGUSR1, &action, std::ptr::null_mut()) }).map(drop)
+}
+
+/// Make the number `fd`, a descriptor inherited from the program that started this one, stand
+/// for the open file of `file` instead. That closes what it stood for, and the number itself
+/// stays in use. A descriptor with `FD_CLOEXEC` was not inherited and is refused with
+/// [`io::ErrorKind::InvalidInput`].
+pub fn replace_inherited(fd: RawFd, file: &impl AsFd) -> io::Result<()> {
+    // SAFETY: plain integers; the call only reads the descriptor's flags.
+    let flags = checked(unsafe { fcntl(fd, F_GETFD) })?;
+    if flags & FD_CLOEXEC != 0 {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            format!("the descriptor {fd} was not inherited"),
+        ));
+    }
+    // SAFETY: `std` opens every descriptor with FD_CLOEXEC, so no object of this process owns
+    // `fd`. The standard streams are only borrowed, and stay open under their numbers. `file` is
+    // borrowed, so it is open.
+    checked(unsafe { dup2(file.as_fd().as_raw_fd(), fd) }).map(drop)
+}
+
+/// Keep the descriptor `fd` from the program that this process becomes.
+pub fn close_on_exec(fd: RawFd) -> io::Result<()> {
+    // SAFETY: plain integers; the call changes only what an `exec` does with the descriptor.
+    checked(unsafe { fcntl(fd, F_SETFD, FD_CLOEXEC) }).map(drop)
+}
+
+/// Duplicate `file` to a free number of 3 or higher that the program which this process becomes
+/// gets too, and return the number. It stays open until this process ends. A program that another
+/// thread starts would also get it, so this is only for a process that is about to `exec`.
+pub fn duplicate_for_exec(file: &impl AsFd) -> io::Result<RawFd> {
+    const FIRST: c_int = 3;
+    // SAFETY: `file` is borrowed, so it is open; the rest are plain integers.
+    checked(unsafe { fcntl(file.as_fd().as_raw_fd(), F_DUPFD, FIRST) })
+}
+
 /// The signals this module sends or resets. Their numbers are the same on both architectures.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Signal {
     Interrupt = 2,
     Kill = 9,
+    User1 = 10,
     Pipe = 13,
     Terminate = 15,
     FileSize = 25,
@@ -298,6 +398,11 @@ impl<'fd> PollFd<'fd> {
     pub fn is_ready(&self) -> bool {
         self.found != 0
     }
+
+    /// Whether the last [`poll`] found room for a write, not only a failure (`POLLOUT`).
+    pub fn has_room(&self) -> bool {
+        self.found & POLLOUT != 0
+    }
 }
 
 /// `poll(2)`, once. A signal ends it with [`io::ErrorKind::Interrupted`], SA_RESTART or not.
@@ -327,6 +432,18 @@ pub fn group_of(pid: i32) -> io::Result<i32> {
 pub fn session_of(pid: i32) -> io::Result<i32> {
     // SAFETY: a plain integer; the call only reads kernel state.
     checked(unsafe { getsid(pid) })
+}
+
+/// `os.getuid()`, which cannot fail.
+pub fn user_id() -> u32 {
+    // SAFETY: takes no argument and touches no memory.
+    unsafe { getuid() }
+}
+
+/// `os.geteuid()`, which cannot fail.
+pub fn effective_user_id() -> u32 {
+    // SAFETY: takes no argument and touches no memory.
+    unsafe { geteuid() }
 }
 
 /// Whether a signal may go to the group `pgid`. Group 1 stands for every process of the user,
@@ -386,6 +503,51 @@ pub fn has_exited(pid: i32) -> io::Result<bool> {
     }
 }
 
+/// The id of one process. 0 and the negative ids stand for groups or for every process.
+fn one_process(pid: i32) -> io::Result<c_int> {
+    if pid < 1 {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            format!("{pid} is not the id of one process"),
+        ));
+    }
+    Ok(pid)
+}
+
+/// Send `signal` to the process `pid` (`os.kill`). An id below 1 is refused with
+/// [`io::ErrorKind::InvalidInput`].
+pub fn signal_process(pid: i32, signal: Signal) -> io::Result<()> {
+    let pid = one_process(pid)?;
+    // SAFETY: plain integers; the check above keeps the signal to one process.
+    checked(unsafe { kill(pid, signal as c_int) }).map(drop)
+}
+
+/// Reap the child `pid` if it has ended (`os.waitpid(pid, os.WNOHANG)`): whether it was reaped.
+/// Its exit status is lost. An id below 1 is refused with [`io::ErrorKind::InvalidInput`].
+pub fn reap(pid: i32) -> io::Result<bool> {
+    let pid = one_process(pid)?;
+    // SAFETY: a null status is allowed and nothing is written; the check above keeps the call to
+    // one child, and WNOHANG makes it return at once.
+    checked(unsafe { waitpid(pid, std::ptr::null_mut(), WNOHANG) }).map(|reaped| reaped == pid)
+}
+
+/// Whether this process is a child subreaper: the parent of descendants that lose theirs.
+pub fn child_subreaper() -> io::Result<bool> {
+    let mut value: c_int = 0;
+    let none: c_ulong = 0;
+    // SAFETY: this option writes one `int` to its second argument, which is writable and outlives
+    // the call; the others are the zeros that the option asks for.
+    checked(unsafe { prctl(PR_GET_CHILD_SUBREAPER, &raw mut value, none, none, none) })?;
+    Ok(value != 0)
+}
+
+/// Make this process a child subreaper, or an ordinary process again.
+pub fn set_child_subreaper(on: bool) -> io::Result<()> {
+    let (on, none) = (c_ulong::from(on), 0 as c_ulong);
+    // SAFETY: plain integers of the width that the call reads; it touches no memory of ours.
+    checked(unsafe { prctl(PR_SET_CHILD_SUBREAPER, on, none, none, none) }).map(drop)
+}
+
 /// Replace this process by `program`, a path, with this process's environment. It returns only
 /// when that failed. `std`'s `exec` would run a file without a valid header through `sh`.
 pub fn execute(program: &CStr, args: &[CString]) -> io::Error {
@@ -395,6 +557,71 @@ pub fn execute(program: &CStr, args: &[CString]) -> io::Error {
     // and the list of pointers ends with a null one.
     unsafe { execv(program.as_ptr(), pointers.as_ptr()) };
     io::Error::last_os_error()
+}
+
+/// The size of a pipe and how many bytes in it are not read yet.
+pub fn pipe_fill(pipe: &impl AsFd) -> io::Result<(usize, usize)> {
+    let fd = pipe.as_fd().as_raw_fd();
+    // SAFETY: the borrow keeps the descriptor open; the command takes no argument.
+    let size = checked(unsafe { fcntl(fd, F_GETPIPE_SZ) })?;
+    let mut unread: c_int = 0;
+    // SAFETY: the borrow keeps the descriptor open; FIONREAD writes one `int`.
+    checked(unsafe { ioctl(fd, FIONREAD, &raw mut unread) })?;
+    let count = |n: c_int| usize::try_from(n).unwrap_or(0);
+    Ok((count(size), count(unread)))
+}
+
+/// A time on the local calendar, with the abbreviation of its zone.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct LocalTime {
+    pub year: i64,
+    pub month: i32,
+    pub day: i32,
+    pub hour: i32,
+    pub minute: i32,
+    pub second: i32,
+    pub zone: String,
+}
+
+/// `time.localtime(epoch)`: `TZ` or `/etc/localtime`, as the C library reads them at its first
+/// use. `None` when the year does not fit.
+pub fn local_time(epoch: i64) -> Option<LocalTime> {
+    let mut tm = Tm {
+        sec: 0,
+        min: 0,
+        hour: 0,
+        mday: 0,
+        mon: 0,
+        year: 0,
+        wday: 0,
+        yday: 0,
+        isdst: 0,
+        gmtoff: 0,
+        zone: std::ptr::null(),
+    };
+    // SAFETY: `time_t` is an `i64` on these targets, `Tm` has the layout of `struct tm`, and
+    // both pointers are valid for the call.
+    if unsafe { localtime_r(&epoch, &mut tm) }.is_null() {
+        return None;
+    }
+    let zone = if tm.zone.is_null() {
+        String::new()
+    } else {
+        // SAFETY: the C library points to a NUL-terminated name that it keeps as long as the
+        // zone does not change; nothing here calls `tzset`, and the name is copied at once.
+        unsafe { CStr::from_ptr(tm.zone) }
+            .to_string_lossy()
+            .into_owned()
+    };
+    Some(LocalTime {
+        year: i64::from(tm.year) + 1900,
+        month: tm.mon + 1,
+        day: tm.mday,
+        hour: tm.hour,
+        minute: tm.min,
+        second: tm.sec,
+        zone,
+    })
 }
 
 #[cfg(test)]
@@ -505,6 +732,74 @@ mod tests {
     }
 
     #[test]
+    fn only_an_inherited_descriptor_is_replaced() {
+        let null = std::fs::File::open("/dev/null").unwrap();
+        let own = std::fs::File::open("/dev/zero").unwrap();
+        let refused = replace_inherited(own.as_raw_fd(), &null).unwrap_err();
+        assert_eq!(refused.kind(), io::ErrorKind::InvalidInput);
+        let closed = replace_inherited(i32::MAX, &null).unwrap_err();
+        assert_eq!(closed.raw_os_error(), Some(9));
+    }
+
+    #[test]
+    fn a_descriptor_is_kept_for_the_next_program_or_from_it() {
+        let null = std::fs::File::open("/dev/null").unwrap();
+        // SAFETY: a plain integer; the call only reads the descriptor's flags.
+        let flags = |fd| checked(unsafe { fcntl(fd, F_GETFD) });
+        let copy = duplicate_for_exec(&null).unwrap();
+        assert!(copy >= 3);
+        assert_eq!(flags(copy).unwrap(), 0);
+        assert_eq!(flags(null.as_raw_fd()).unwrap(), FD_CLOEXEC);
+        close_on_exec(copy).unwrap();
+        assert_eq!(flags(copy).unwrap(), FD_CLOEXEC);
+        // SAFETY: the copy is open and nothing else owns it.
+        drop(unsafe { OwnedFd::from_raw_fd(copy) });
+        assert_eq!(close_on_exec(i32::MAX).unwrap_err().raw_os_error(), Some(9));
+    }
+
+    #[test]
+    fn ids_that_are_no_single_process_are_refused() {
+        for pid in [0, -1, i32::MIN] {
+            let kill = signal_process(pid, Signal::Kill).unwrap_err();
+            assert_eq!(kill.kind(), io::ErrorKind::InvalidInput, "{pid}");
+            assert_eq!(kill.raw_os_error(), None, "{pid}");
+            let reap = reap(pid).unwrap_err();
+            assert_eq!(reap.kind(), io::ErrorKind::InvalidInput, "{pid}");
+            assert_eq!(reap.raw_os_error(), None, "{pid}");
+        }
+        // Over the kernel's largest id.
+        let missing = signal_process(i32::MAX, Signal::Kill).unwrap_err();
+        assert_eq!(missing.raw_os_error(), Some(ESRCH));
+        assert_eq!(reap(i32::MAX).unwrap_err().raw_os_error(), Some(ECHILD));
+    }
+
+    #[test]
+    fn one_child_is_signalled_and_reaped() {
+        // It ends by itself when this test does.
+        let mut child = std::process::Command::new("cat")
+            .stdin(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        let pid = child.id() as i32;
+        assert!(!reap(pid).unwrap());
+        signal_process(pid, Signal::Kill).unwrap();
+        while !reap(pid).unwrap() {
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        assert_eq!(reap(pid).unwrap_err().raw_os_error(), Some(ECHILD));
+        assert_eq!(child.wait().unwrap_err().raw_os_error(), Some(ECHILD));
+    }
+
+    #[test]
+    fn the_child_subreaper_is_set_and_given_up() {
+        let before = child_subreaper().unwrap();
+        for on in [true, false, before] {
+            set_child_subreaper(on).unwrap();
+            assert_eq!(child_subreaper().unwrap(), on);
+        }
+    }
+
+    #[test]
     fn a_look_at_a_child_does_not_reap_it() {
         let mut child = std::process::Command::new("sh")
             .args(["-c", "read line; exit 3"])
@@ -519,5 +814,33 @@ mod tests {
         }
         assert_eq!(child.wait().unwrap().code(), Some(3));
         assert!(has_exited(pid).unwrap());
+    }
+
+    #[test]
+    fn a_pipe_tells_its_size_and_what_is_unread() {
+        let (read, write) = pipe().unwrap();
+        let (size, unread) = pipe_fill(&write).unwrap();
+        assert!(size >= 4096);
+        assert_eq!(unread, 0);
+        let mut file = std::fs::File::from(write);
+        io::Write::write_all(&mut file, b"hello").unwrap();
+        assert_eq!(pipe_fill(&file).unwrap(), (size, 5));
+        let mut fds = [PollFd::writable(&file)];
+        poll(&mut fds, Some(Duration::ZERO)).unwrap();
+        assert!(fds[0].has_room());
+        drop(read);
+        let plain = std::fs::File::open("/dev/null").unwrap();
+        assert!(pipe_fill(&plain).is_err());
+    }
+
+    #[test]
+    fn a_local_time_is_a_calendar_date() {
+        // Every zone is within a day of UTC.
+        let at = local_time(1_790_386_810).unwrap();
+        assert_eq!((at.year, at.month), (2026, 9));
+        assert!((25..=27).contains(&at.day));
+        assert_eq!(at.second, 10);
+        assert!(!at.zone.is_empty());
+        assert_eq!(local_time(i64::MAX), None);
     }
 }

@@ -1,0 +1,6 @@
+[[defect]]
+id = "DIV-CONTROLLER-GIT-CHILD"
+kind = "divergence"
+description = "How git, gh and a policy's commands are started. Python closes every other file descriptor in the child, and after a timeout it closes its own ends of the pipes at once. The port starts them with the standard library and without unsafe code (D-020): a descriptor that the Controller inherited without close-on-exec reaches the child, and after a timeout the pipes stay open until the child's own children close them. In a C locale without LC_ALL, Python also sets LC_CTYPE=C.UTF-8 for itself and so for its children; the port does not. An entry of the environment that is `=a`, without a second equals sign, is dropped by the port; Python has it as an empty name."
+link = "docs/rust-port/DECISIONS.md"
+cases = []

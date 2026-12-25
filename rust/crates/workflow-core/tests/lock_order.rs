@@ -65,6 +65,11 @@ const SITES: &[(&str, &str, Site)] = &[
     ("state_io", "flock_nonblocking", Outside("the flock wrapper; its callers are the sites")),
     ("state_io", "link", Outside("the link wrapper; its callers are the sites")),
     ("sys_access", "link_follow", Outside("the system call behind the link wrapper")),
+    // `fcntl` with a command that locks nothing
+    ("sys_access", "replace_inherited", Outside("asks for the flags of a descriptor")),
+    ("sys_access", "close_on_exec", Outside("sets the flags of a descriptor")),
+    ("sys_access", "duplicate_for_exec", Outside("duplicates a descriptor")),
+    ("sys_access", "pipe_fill", Outside("asks for the size of a pipe")),
     ("state_io", "new", Outside("the registry of held primitives, not a lock")),
     // locks that never wait and that no other lock is taken under
     ("plan_guard", "lock_guard_inode", Outside("the holder's lock of an inode no other process can name yet")),
