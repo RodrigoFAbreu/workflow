@@ -179,6 +179,12 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Not `unsafe` today: slice G2's CLI entry calls `std::env::remove_var` once, before any thread, child process or in-process helper starts, to apply `prepare-ai-review.sh`'s process-wide unset of the Git pathspec variables to every child, including the in-process fingerprint and generator helpers (pinned by `g2-plan-success-pathspec-env`). The call is safe on edition 2021. Edition 2024 makes it `unsafe`, so an edition move must either route it through this audited module or pass the unset to every spawned Git explicitly.
 - Decided by: both lanes (2026-12-05); the owner informed.
 - Amendment (both lanes, 2026-12-19; the owner informed, FYI in the next owner batch): the module now holds two audited calls, `access(2)` and `linkat(2)`. CPython 3.14's `os.link(src, dst)` defaults to `follow_symlinks=True`, which on Linux is `linkat(AT_FDCWD, src, AT_FDCWD, dst, AT_SYMLINK_FOLLOW)`, so a symlink source links its target; `std::fs::hard_link` links the symlink itself (#373). `sys_access::link_follow` declares `linkat` with `extern "C"`; `AT_FDCWD` (-100) and `AT_SYMLINK_FOLLOW` (0x400) are Linux-only constants, so another target fails to compile, and no `libc` dependency is added. `state_io::link` stays safe code: it builds both `CString`s first, so a NUL in either path raises Python's `ValueError` (`link: embedded null character in src`/`dst`) before any call, and it maps the `io::Error`, read straight after the call, to the same `OSError` as before. Tests: a symlink source gives a regular file with the target's inode, a regular source is unchanged, a dangling source is `FileNotFoundError` errno 2 naming both paths, and a NUL in either path is the `ValueError`; the parity case `a2b2-to-symlinked-journal-takeover` records the takeover claim as a regular file on both sides. The module is still the only one that allows `unsafe_code`.
+- Amendment (both lanes, 2026-12-23): the module also holds the system calls of process control (K1 of the Controller plan and D-034), used only by `workflow-platform`. No crate is added.
+  - Signals: `sigaction` (read and set the action of SIGINT; the default action of SIGINT, SIGTERM, SIGPIPE and SIGXFSZ), `kill` (SIGINT to the process itself) and `killpg`. `signal_group` refuses a group id of 1 or less and our own group before the call.
+  - Waiting: `pipe2`, `poll`, and `waitid` with `WNOWAIT`, which looks at a child without reaping it.
+  - Sessions and programs: `setsid`, `getpgid`, `getsid` and `execv`. `execv` is there because `std`'s `exec` runs a file without a valid header through `sh`, where Python's Popen reports `ENOEXEC`.
+  - The SIGINT handler sets an atomic flag, writes a byte to each of two pipes and restores errno (`write`, `__errno_location`), and does nothing else.
+  - The layouts and constants hold for 64-bit Linux on x86_64 and aarch64 with glibc or musl; every other target fails to compile.
 
 ## D-021: step 6 to the Manager lane, AGREED (joint)
 
@@ -308,7 +314,8 @@ merge instead of before it.
 ## D-032: technical choices for the Controller port, AGREED (joint)
 
 - Process control: a small audited `unsafe` module of our own, in a crate that the `workflow` binary does not use. No code of ours runs between fork and exec, and a signal handler only sets a flag or writes to a pipe. This adds a second module to D-020's rule that only `sys_access.rs` may allow `unsafe`; every other module still denies it.
-- Interrupts: open. How the Rust Controller matches Python's clean-up on Ctrl-C, including a second one during the clean-up, is settled before that module is written.
+  - Changed by D-034: the system calls are in `sys_access.rs` after all, so D-020's rule stands, and `workflow-platform` depends on `workflow-core`.
+- Interrupts: open. How the Rust Controller matches Python's clean-up on Ctrl-C, including a second one during the clean-up, is settled before that module is written. Settled in D-034.
 - Target scripts: they run with the `python3` found on `PATH`, with a clear refusal when it is missing or too old. This is a registered divergence, and it also holds for the Manager's retention script.
 - TOML: Python's `tomllib` is ported into the Controller crate. No dependency is added.
 - Floats: the Controller gets a separate JSON reader and value type with Python's exact float text. The Workflow's readers keep refusing floats, and D-008 does not change.
@@ -341,3 +348,20 @@ merge instead of before it.
   - `FindingTaxonomyCircuitBreakerTest`: `test_resolve_or_reject_rule_is_unaffected_by_tag_or_its_absence`.
   - `TestNeverPersistedPhaseVocabulary`: `test_the_document_marks_every_one_of_them_and_no_other`.
   - `TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract` tests the checker that `TestRevertingTheAuthoringInstructionsFailsConformance` uses, on made-up text. It stays for as long as that checker does.
+
+## D-034: Ctrl-C in the Manager and the Controller, AGREED (joint; the owner accepted differences A to C on 2026-12-23)
+
+- Numbering: D-033 is reserved for the test classes that need no Rust version.
+- Question: Python turns Ctrl-C into an exception that can appear between any two instructions, and commands clean up on it. What does Rust do?
+- Outcome: `main` installs a SIGINT handler, with `SA_RESTART`, and only when SIGINT has its default action. The handler records the signal; the code looks at it at named points: in every wait, before each external call and before each step, never between an action and its record. `workflow` installs nothing, and SIGTERM is left alone.
+  - Only the main thread takes a Ctrl-C. A waker thread serves the waits without a descriptor, such as an HTTPS request.
+  - A child that ended first counts, and the next check sees the Ctrl-C. When a child of the terminal's process group failed, the Ctrl-C is the reason given.
+  - Children of the terminal's group get up to 0.25 s to end by themselves and are then killed. Others have a session of their own, which is ended as a whole.
+  - A handled Ctrl-C exits 130. An unhandled one returns to `main`, which restores the default action and sends SIGINT to itself.
+- A new session: no code of ours runs between fork and exec, so a hidden launcher mode of the same binary calls `setsid` and then becomes the program. It reports a failed start with its errno over a pipe that it opens through `/proc`, so starting a program in its own session needs `/proc`.
+- Differences from Python, on purpose:
+  - A. Rust reacts only at the named points, so an action and its record stay together. `bootstrap` and `update` have no check between the first write and the installation record.
+  - B. A second Ctrl-C ends the grace period of a program that is being stopped, never the kill or the reap.
+  - C. An unhandled Ctrl-C prints no traceback. The exit status is the same.
+- Code: `workflow_platform::process`, over `sys_access.rs` (D-020).
+- Decided by: both lanes (2026-12-23).

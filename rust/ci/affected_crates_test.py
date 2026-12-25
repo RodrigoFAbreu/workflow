@@ -41,16 +41,16 @@ class AffectedCratesTest(unittest.TestCase):
     def test_core_pulls_in_its_dependents(self):
         self.assertEqual(self.run_for("rust/crates/workflow-core/src/lib.rs")["crates"],
                          ["workflow", "workflow-controller", "workflow-core", "workflow-manager",
-                          "workflow-pyvalue"])
+                          "workflow-platform", "workflow-pyvalue"])
 
     def test_pyast_pulls_in_core_and_its_dependents(self):
         # workflow-core depends on workflow-pyast (the pyast parity ops, D-017).
-        self.assertEqual(self.run_for("rust/crates/workflow-pyast/src/lexer.rs")["crates"],
-                         [name for name in ALL if name != "workflow-platform"])
+        self.assertEqual(self.run_for("rust/crates/workflow-pyast/src/lexer.rs")["crates"], ALL)
 
     def test_platform_is_apart_from_the_workflow(self):
         # Its HTTPS dependencies must never reach the `workflow` binary or workflow-core.
-        self.assertEqual(DEPS["workflow-platform"], set())
+        # It uses workflow-core's audited system calls (D-020).
+        self.assertEqual(DEPS["workflow-platform"], {"workflow-core"})
         for name in ("workflow", "workflow-core", "workflow-pyast"):
             self.assertNotIn("workflow-platform", DEPS[name])
         self.assertEqual(self.run_for("rust/crates/workflow-platform/src/lib.rs")["crates"],
