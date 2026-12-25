@@ -1,0 +1,979 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 69ac8b92d9507054b19718f716d02c31080c2b59
+work = 5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084
+accepted = a5f5402309998475bfe07370b86455f34d6944a4
+==== BRANCH_PLANNED, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"complete_binding","work_item_id":"m1","branch":"milestone/m1","binding_state":"BRANCH_PLANNED","gate":null,"detail":"the interrupted bind of m1 completes","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the planned m1 binding cannot be completed: milestone/m1 exists neither locally nor on origin, and the bind cannot re-run: the working tree's docs/ai-workflow/WORKFLOW_STATE.json has no entry for m1. Exit: if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"]}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "remote", "get-url", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the planned m1 binding cannot be completed: milestone/m1 exists neither locally nor on origin, and the bind cannot re-run: the working tree's docs/ai-workflow/WORKFLOW_STATE.json has no entry for m1. Exit: if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"]}}
+==== BRANCH_PLANNED, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"complete_binding","work_item_id":"m1","branch":"milestone/m1","binding_state":"BRANCH_PLANNED","gate":null,"detail":"the interrupted bind of m1 completes","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the planned m1 binding cannot be completed: milestone/m1 exists neither locally nor on origin, and the bind cannot re-run: the working tree's docs/ai-workflow/WORKFLOW_STATE.json has no entry for m1. Exit: if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"]}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "remote", "get-url", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the planned m1 binding cannot be completed: milestone/m1 exists neither locally nor on origin, and the bind cannot re-run: the working tree's docs/ai-workflow/WORKFLOW_STATE.json has no entry for m1. Exit: if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"]}}
+==== BRANCH_PLANNED, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"complete_binding","work_item_id":"m1","branch":"milestone/m1","binding_state":"BRANCH_PLANNED","gate":null,"detail":"the interrupted bind of m1 completes","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the planned m1 binding cannot be completed: milestone/m1 exists neither locally nor on origin, and the bind cannot re-run: the working tree's docs/ai-workflow/WORKFLOW_STATE.json has no entry for m1. Exit: if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"]}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "remote", "get-url", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "82f90a34f46bf53ca61fdaf311185430b66d6c42", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the planned m1 binding cannot be completed: milestone/m1 exists neither locally nor on origin, and the bind cannot re-run: the working tree's docs/ai-workflow/WORKFLOW_STATE.json has no entry for m1. Exit: if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["if the plan was discarded, `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"]}}
+==== BRANCH_BOUND, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"BRANCH_BOUND","gate":null,"detail":"m1 is bound to milestone/m1 (binding state BRANCH_BOUND), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 exists neither locally nor on origin; its last observed tip is a5f5402309998475bfe07370b86455f34d6944a4 Exit: restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`)"],"last_tip":"a5f5402309998475bfe07370b86455f34d6944a4"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 exists neither locally nor on origin; its last observed tip is a5f5402309998475bfe07370b86455f34d6944a4 Exit: restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`)"],"last_tip":"a5f5402309998475bfe07370b86455f34d6944a4"}}
+==== BRANCH_BOUND, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"BRANCH_BOUND","gate":null,"detail":"m1 is bound to milestone/m1 (binding state BRANCH_BOUND), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 exists neither locally nor on origin; its last observed tip is a5f5402309998475bfe07370b86455f34d6944a4 Exit: restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`)"],"last_tip":"a5f5402309998475bfe07370b86455f34d6944a4"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 exists neither locally nor on origin; its last observed tip is a5f5402309998475bfe07370b86455f34d6944a4 Exit: restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`)"],"last_tip":"a5f5402309998475bfe07370b86455f34d6944a4"}}
+==== BRANCH_BOUND, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"BRANCH_BOUND","gate":null,"detail":"m1 is bound to milestone/m1 (binding state BRANCH_BOUND), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 exists neither locally nor on origin; its last observed tip is a5f5402309998475bfe07370b86455f34d6944a4 Exit: restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`)"],"last_tip":"a5f5402309998475bfe07370b86455f34d6944a4"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 exists neither locally nor on origin; its last observed tip is a5f5402309998475bfe07370b86455f34d6944a4 Exit: restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`)"],"last_tip":"a5f5402309998475bfe07370b86455f34d6944a4"}}
+==== PR_PLANNED, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"PR_PLANNED","gate":null,"detail":"m1 is bound to milestone/m1 (binding state PR_PLANNED), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_PLANNED), and its pull request #1 is open, so the trunk cannot start a milestone. Exit: switch to it (`git switch milestone/m1`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["switch to it (`git switch milestone/m1`)"],"state":"PR_PLANNED"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/m1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_PLANNED), and its pull request #1 is open, so the trunk cannot start a milestone. Exit: switch to it (`git switch milestone/m1`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["switch to it (`git switch milestone/m1`)"],"state":"PR_PLANNED"}}
+==== PR_PLANNED, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"PR_PLANNED","gate":null,"detail":"m1 is bound to milestone/m1 (binding state PR_PLANNED), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone. Its pull request was closed without merge. Exit: reopen pull request #1 on GitHub; or `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["reopen pull request #1 on GitHub","`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"PR_CLOSED_UNMERGED"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/m1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": null, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_PLANNED", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "pr_closed_unmerged", "pr": 1, "side": "trunk", "state": "PR_CLOSED_UNMERGED"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_CLOSED_UNMERGED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone. Its pull request was closed without merge. Exit: reopen pull request #1 on GitHub; or `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["reopen pull request #1 on GitHub","`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"PR_CLOSED_UNMERGED"}}
+==== PR_PLANNED, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"PR_PLANNED","gate":null,"detail":"m1 is bound to milestone/m1 (binding state PR_PLANNED), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":["merged","closed"]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--head", "milestone/m1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "69ac8b92d9507054b19718f716d02c31080c2b59..a5f5402309998475bfe07370b86455f34d6944a4"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e7121af9bbf20e0b60dc070a43a2abe7dd13406e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "69ac8b92d9507054b19718f716d02c31080c2b59...82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": null, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_PLANNED", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "merged", "head": "a5f5402309998475bfe07370b86455f34d6944a4", "pr": 1, "state": "MERGED"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:04Z", "binding_generation": 1, "event": "closed", "side": "trunk", "state": "CLOSED"}
+   +milestones/m1.json: {"accepted_head": "a5f5402309998475bfe07370b86455f34d6944a4", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "CLOSED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:03Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+==== PR_OPEN, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"PR_OPEN","gate":null,"detail":"m1 is bound to milestone/m1 (binding state PR_OPEN), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_OPEN), and its pull request #1 is open, so the trunk cannot start a milestone. Exit: switch to it (`git switch milestone/m1`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["switch to it (`git switch milestone/m1`)"],"state":"PR_OPEN"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_OPEN), and its pull request #1 is open, so the trunk cannot start a milestone. Exit: switch to it (`git switch milestone/m1`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["switch to it (`git switch milestone/m1`)"],"state":"PR_OPEN"}}
+==== PR_OPEN, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"PR_OPEN","gate":null,"detail":"m1 is bound to milestone/m1 (binding state PR_OPEN), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone. Its pull request was closed without merge. Exit: reopen pull request #1 on GitHub; or `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["reopen pull request #1 on GitHub","`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"PR_CLOSED_UNMERGED"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_OPEN", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "pr_closed_unmerged", "pr": 1, "side": "trunk", "state": "PR_CLOSED_UNMERGED"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_CLOSED_UNMERGED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone. Its pull request was closed without merge. Exit: reopen pull request #1 on GitHub; or `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["reopen pull request #1 on GitHub","`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"PR_CLOSED_UNMERGED"}}
+==== PR_OPEN, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"PR_OPEN","gate":null,"detail":"m1 is bound to milestone/m1 (binding state PR_OPEN), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":["merged","closed"]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "69ac8b92d9507054b19718f716d02c31080c2b59..a5f5402309998475bfe07370b86455f34d6944a4"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e7121af9bbf20e0b60dc070a43a2abe7dd13406e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "69ac8b92d9507054b19718f716d02c31080c2b59...82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_OPEN", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "merged", "head": "a5f5402309998475bfe07370b86455f34d6944a4", "pr": 1, "state": "MERGED"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:04Z", "binding_generation": 1, "event": "closed", "side": "trunk", "state": "CLOSED"}
+   +milestones/m1.json: {"accepted_head": "a5f5402309998475bfe07370b86455f34d6944a4", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "CLOSED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:03Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+==== READY, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"READY","gate":null,"detail":"m1 is bound to milestone/m1 (binding state READY), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state READY), and its pull request #1 is open, so the trunk cannot start a milestone. Exit: switch to it (`git switch milestone/m1`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["switch to it (`git switch milestone/m1`)"],"state":"READY"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state READY), and its pull request #1 is open, so the trunk cannot start a milestone. Exit: switch to it (`git switch milestone/m1`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["switch to it (`git switch milestone/m1`)"],"state":"READY"}}
+==== READY, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"READY","gate":null,"detail":"m1 is bound to milestone/m1 (binding state READY), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone. Its pull request was closed without merge. Exit: reopen pull request #1 on GitHub; or `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["reopen pull request #1 on GitHub","`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"PR_CLOSED_UNMERGED"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   -milestones/m1.json: {"accepted_head": "a5f5402309998475bfe07370b86455f34d6944a4", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "READY", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "pr_closed_unmerged", "pr": 1, "side": "trunk", "state": "PR_CLOSED_UNMERGED"}
+   +milestones/m1.json: {"accepted_head": "a5f5402309998475bfe07370b86455f34d6944a4", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_CLOSED_UNMERGED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone. Its pull request was closed without merge. Exit: reopen pull request #1 on GitHub; or `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["reopen pull request #1 on GitHub","`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"PR_CLOSED_UNMERGED"}}
+==== READY, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"READY","gate":null,"detail":"m1 is bound to milestone/m1 (binding state READY), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":["merged","closed"]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "69ac8b92d9507054b19718f716d02c31080c2b59..a5f5402309998475bfe07370b86455f34d6944a4"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e7121af9bbf20e0b60dc070a43a2abe7dd13406e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "69ac8b92d9507054b19718f716d02c31080c2b59...82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+   -milestones/m1.json: {"accepted_head": "a5f5402309998475bfe07370b86455f34d6944a4", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "READY", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "merged", "head": "a5f5402309998475bfe07370b86455f34d6944a4", "pr": 1, "state": "MERGED"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:04Z", "binding_generation": 1, "event": "closed", "side": "trunk", "state": "CLOSED"}
+   +milestones/m1.json: {"accepted_head": "a5f5402309998475bfe07370b86455f34d6944a4", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "CLOSED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:03Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+==== MERGED, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"close_out","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED","gate":null,"detail":"the merged binding closes out from the trunk","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the merged head a5f5402309998475bfe07370b86455f34d6944a4 of milestone/m1 is not on origin/main Exit: fetch origin/main once the merge is visible.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["fetch origin/main once the merge is visible"]}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the merged head a5f5402309998475bfe07370b86455f34d6944a4 of milestone/m1 is not on origin/main Exit: fetch origin/main once the merge is visible.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["fetch origin/main once the merge is visible"]}}
+==== MERGED, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"close_out","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED","gate":null,"detail":"the merged binding closes out from the trunk","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the merged head a5f5402309998475bfe07370b86455f34d6944a4 of milestone/m1 is not on origin/main Exit: fetch origin/main once the merge is visible.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["fetch origin/main once the merge is visible"]}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the merged head a5f5402309998475bfe07370b86455f34d6944a4 of milestone/m1 is not on origin/main Exit: fetch origin/main once the merge is visible.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["fetch origin/main once the merge is visible"]}}
+==== MERGED, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"close_out","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED","gate":null,"detail":"the merged binding closes out from the trunk","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":["closed"]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "69ac8b92d9507054b19718f716d02c31080c2b59...82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "MERGED", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "closed", "side": "trunk", "state": "CLOSED"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "CLOSED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+==== MERGED_SQUASHED, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"close_out","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED_SQUASHED","gate":null,"detail":"the squash-merged binding closes out from the trunk","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the squash commit a5f5402309998475bfe07370b86455f34d6944a4 of milestone/m1 is not on origin/main Exit: fetch origin/main once the merge is visible.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["fetch origin/main once the merge is visible"]}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the squash commit a5f5402309998475bfe07370b86455f34d6944a4 of milestone/m1 is not on origin/main Exit: fetch origin/main once the merge is visible.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["fetch origin/main once the merge is visible"]}}
+==== MERGED_SQUASHED, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"close_out","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED_SQUASHED","gate":null,"detail":"the squash-merged binding closes out from the trunk","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the squash commit a5f5402309998475bfe07370b86455f34d6944a4 of milestone/m1 is not on origin/main Exit: fetch origin/main once the merge is visible.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["fetch origin/main once the merge is visible"]}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the squash commit a5f5402309998475bfe07370b86455f34d6944a4 of milestone/m1 is not on origin/main Exit: fetch origin/main once the merge is visible.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["fetch origin/main once the merge is visible"]}}
+==== MERGED_SQUASHED, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"close_out","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED_SQUASHED","gate":null,"detail":"the squash-merged binding closes out from the trunk","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":["closed"]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "82f90a34f46bf53ca61fdaf311185430b66d6c42", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "69ac8b92d9507054b19718f716d02c31080c2b59...82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merge_commit": "82f90a34f46bf53ca61fdaf311185430b66d6c42", "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "MERGED_SQUASHED", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "closed", "side": "trunk", "state": "CLOSED"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merge_commit": "82f90a34f46bf53ca61fdaf311185430b66d6c42", "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "CLOSED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+==== PR_CLOSED_UNMERGED, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"PR_CLOSED_UNMERGED","gate":null,"detail":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), and its pull request #1 is open, so the trunk cannot start a milestone. Exit: switch to it (`git switch milestone/m1`), where the reopened pull request is taken up again.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["switch to it (`git switch milestone/m1`), where the reopened pull request is taken up again"],"state":"PR_CLOSED_UNMERGED"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), and its pull request #1 is open, so the trunk cannot start a milestone. Exit: switch to it (`git switch milestone/m1`), where the reopened pull request is taken up again.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["switch to it (`git switch milestone/m1`), where the reopened pull request is taken up again"],"state":"PR_CLOSED_UNMERGED"}}
+==== PR_CLOSED_UNMERGED, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"PR_CLOSED_UNMERGED","gate":null,"detail":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone. Its pull request was closed without merge. Exit: reopen pull request #1 on GitHub; or `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["reopen pull request #1 on GitHub","`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"PR_CLOSED_UNMERGED"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone. Its pull request was closed without merge. Exit: reopen pull request #1 on GitHub; or `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["reopen pull request #1 on GitHub","`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"PR_CLOSED_UNMERGED"}}
+==== PR_CLOSED_UNMERGED, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"PR_CLOSED_UNMERGED","gate":null,"detail":"m1 is bound to milestone/m1 (binding state PR_CLOSED_UNMERGED), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":["merged","closed"]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "69ac8b92d9507054b19718f716d02c31080c2b59..a5f5402309998475bfe07370b86455f34d6944a4"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e7121af9bbf20e0b60dc070a43a2abe7dd13406e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "a5f5402309998475bfe07370b86455f34d6944a4"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a5f5402309998475bfe07370b86455f34d6944a4", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "69ac8b92d9507054b19718f716d02c31080c2b59...82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": null, "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_CLOSED_UNMERGED", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "merged", "head": "a5f5402309998475bfe07370b86455f34d6944a4", "pr": 1, "state": "MERGED"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:04Z", "binding_generation": 1, "event": "closed", "side": "trunk", "state": "CLOSED"}
+   +milestones/m1.json: {"accepted_head": "a5f5402309998475bfe07370b86455f34d6944a4", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "CLOSED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:03Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+==== MERGED_BEFORE_ACCEPTANCE, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED_BEFORE_ACCEPTANCE","gate":null,"detail":"m1 is bound to milestone/m1 (binding state MERGED_BEFORE_ACCEPTANCE), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state MERGED_BEFORE_ACCEPTANCE), so the trunk cannot start a milestone. It was merged before acceptance. Exit: `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"MERGED_BEFORE_ACCEPTANCE"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state MERGED_BEFORE_ACCEPTANCE), so the trunk cannot start a milestone. It was merged before acceptance. Exit: `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"MERGED_BEFORE_ACCEPTANCE"}}
+==== MERGED_BEFORE_ACCEPTANCE, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED_BEFORE_ACCEPTANCE","gate":null,"detail":"m1 is bound to milestone/m1 (binding state MERGED_BEFORE_ACCEPTANCE), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state MERGED_BEFORE_ACCEPTANCE), so the trunk cannot start a milestone. It was merged before acceptance. Exit: `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"MERGED_BEFORE_ACCEPTANCE"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "69ac8b92d9507054b19718f716d02c31080c2b59", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"m1 is bound to milestone/m1 (binding state MERGED_BEFORE_ACCEPTANCE), so the trunk cannot start a milestone. It was merged before acceptance. Exit: `workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`; or `workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`.","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["`workflow-controller --work-item m1 milestone-binding --new-pr <ROOT>/repo`","`workflow-controller --work-item m1 milestone-binding --abandon <ROOT>/repo`"],"state":"MERGED_BEFORE_ACCEPTANCE"}}
+==== MERGED_BEFORE_ACCEPTANCE, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"refuse","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED_BEFORE_ACCEPTANCE","gate":null,"detail":"m1 is bound to milestone/m1 (binding state MERGED_BEFORE_ACCEPTANCE), so the trunk cannot start a milestone, unless its pull request has been merged (as of SCENE)","as_of":"SCENE","base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 exists neither locally nor on origin; its last observed tip is a5f5402309998475bfe07370b86455f34d6944a4 Exit: restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`)"],"last_tip":"a5f5402309998475bfe07370b86455f34d6944a4"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "82f90a34f46bf53ca61fdaf311185430b66d6c42", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "82f90a34f46bf53ca61fdaf311185430b66d6c42", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "de2d125c8be9efcc0758c4369083d8b845b7269d"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 exists neither locally nor on origin; its last observed tip is a5f5402309998475bfe07370b86455f34d6944a4 Exit: restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["restore it there by hand (`git branch milestone/m1 a5f5402309998475bfe07370b86455f34d6944a4`)"],"last_tip":"a5f5402309998475bfe07370b86455f34d6944a4"}}
+==== MERGED_REWRITTEN, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"gate","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED_REWRITTEN","gate":"merge_method_rewrote_history","detail":"the merge rewrote the reviewed history","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"merge_method_rewrote_history","work_item_id":"m1","branch":"milestone/m1","message":"pull request #1 was merged, but its head a5f5402309998475bfe07370b86455f34d6944a4 is not on origin/main (merge commit a5f5402309998475bfe07370b86455f34d6944a4): a squash or rebase merge rewrote the reviewed history, and the Workflow provenance on main is unreachable. The Controller cannot undo this and does not switch; switch to the trunk by hand. Disable squash and rebase merging in the repository's settings","exits":["git switch main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merge_commit": "a5f5402309998475bfe07370b86455f34d6944a4", "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "MERGED_REWRITTEN", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merge_commit": "a5f5402309998475bfe07370b86455f34d6944a4", "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "rewrite_gate_shown": true, "schema_version": 1, "state": "MERGED_REWRITTEN", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+==== MERGED_REWRITTEN, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"gate","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED_REWRITTEN","gate":"merge_method_rewrote_history","detail":"the merge rewrote the reviewed history","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"merge_method_rewrote_history","work_item_id":"m1","branch":"milestone/m1","message":"pull request #1 was merged, but its head a5f5402309998475bfe07370b86455f34d6944a4 is not on origin/main (merge commit a5f5402309998475bfe07370b86455f34d6944a4): a squash or rebase merge rewrote the reviewed history, and the Workflow provenance on main is unreachable. The Controller cannot undo this and does not switch; switch to the trunk by hand. Disable squash and rebase merging in the repository's settings","exits":["git switch main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merge_commit": "a5f5402309998475bfe07370b86455f34d6944a4", "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "MERGED_REWRITTEN", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merge_commit": "a5f5402309998475bfe07370b86455f34d6944a4", "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "rewrite_gate_shown": true, "schema_version": 1, "state": "MERGED_REWRITTEN", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+==== MERGED_REWRITTEN, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"gate","work_item_id":"m1","branch":"milestone/m1","binding_state":"MERGED_REWRITTEN","gate":"merge_method_rewrote_history","detail":"the merge rewrote the reviewed history","as_of":null,"base":null}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"merge_method_rewrote_history","work_item_id":"m1","branch":"milestone/m1","message":"pull request #1 was merged, but its head a5f5402309998475bfe07370b86455f34d6944a4 is not on origin/main (merge commit 82f90a34f46bf53ca61fdaf311185430b66d6c42): a squash or rebase merge rewrote the reviewed history, and the Workflow provenance on main is unreachable. The Controller cannot undo this and does not switch; switch to the trunk by hand. Disable squash and rebase merging in the repository's settings","exits":["git switch main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merge_commit": "82f90a34f46bf53ca61fdaf311185430b66d6c42", "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "MERGED_REWRITTEN", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "a5f5402309998475bfe07370b86455f34d6944a4", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "a5f5402309998475bfe07370b86455f34d6944a4"}, "merge_commit": "82f90a34f46bf53ca61fdaf311185430b66d6c42", "merged_head": "a5f5402309998475bfe07370b86455f34d6944a4", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "a5f5402309998475bfe07370b86455f34d6944a4", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "rewrite_gate_shown": true, "schema_version": 1, "state": "MERGED_REWRITTEN", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+==== CLOSED, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"proceed","work_item_id":null,"branch":"main","binding_state":null,"gate":null,"detail":"main equals origin/main (as of the last fetch of origin/main)","as_of":null,"base":"69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+==== CLOSED, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"proceed","work_item_id":null,"branch":"main","binding_state":null,"gate":null,"detail":"main equals origin/main (as of the last fetch of origin/main)","as_of":null,"base":"69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+==== CLOSED, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"proceed","work_item_id":null,"branch":"main","binding_state":null,"gate":null,"detail":"main equals origin/main (as of the last fetch of origin/main)","as_of":null,"base":"69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "69ac8b92d9507054b19718f716d02c31080c2b59...82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+==== ABANDONED, open
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"proceed","work_item_id":null,"branch":"main","binding_state":null,"gate":null,"detail":"main equals origin/main (as of the last fetch of origin/main)","as_of":null,"base":"69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+==== ABANDONED, closed
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"proceed","work_item_id":null,"branch":"main","binding_state":null,"gate":null,"detail":"main equals origin/main (as of the last fetch of origin/main)","as_of":null,"base":"69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"trunk_start","base":"69ac8b92d9507054b19718f716d02c31080c2b59","stop":false}},"events":[]}
+==== ABANDONED, merged
+merge = 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== predict ["$root/repo", "$root/runtime", null]
+#json {"action":"proceed","work_item_id":null,"branch":"main","binding_state":null,"gate":null,"detail":"main equals origin/main (as of the last fetch of origin/main)","as_of":null,"base":"69ac8b92d9507054b19718f716d02c31080c2b59"}
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "e850edebf964c0dd647fe9d1f352b32799c7f645"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "69ac8b92d9507054b19718f716d02c31080c2b59...82f90a34f46bf53ca61fdaf311185430b66d6c42"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 82f90a34f46bf53ca61fdaf311185430b66d6c42
+== repository_preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"fast_forward_trunk","work_item_id":null,"branch":"main","message":"main is 3 commit(s) behind origin/main; fast-forward it (`git merge --ff-only origin/main`) before a milestone starts","exits":["git merge --ff-only origin/main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}

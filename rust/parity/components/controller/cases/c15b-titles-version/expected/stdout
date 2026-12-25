@@ -1,0 +1,13 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 731bf0369357e39ff976c10417d9cca2a95bdc20
+work = e25d5c4bbd7427d3b65251232058028a2820816e
+== title_problem ["$root/repo", "$root/runtime", "m1", "feat: x"]
+#json null
+== title_problem ["$root/repo", "$root/runtime", "m1", "anything: x"]
+#json null
+== title_problem ["$root/repo", "$root/runtime", "m1", "docs!: x"]
+#json null
+== title_problem ["$root/repo", "$root/runtime", "m1", "x"]
+#str 'x' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description
+== title_problem ["$root/repo", "$root/runtime", "m1", ""]
+#str '' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description

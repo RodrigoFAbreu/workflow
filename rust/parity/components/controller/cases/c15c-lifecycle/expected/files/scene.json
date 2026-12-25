@@ -1,0 +1,89 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}],
+ "variants": {
+  "merged": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"accept": "m1", "as": "accepted"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pass"]]}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m2": {"phase": "PLANNING", "plan_path": "plans/m2.md", "base_commit": "$policy"}}, "active": "m2"}, {"write": "repo/plans/m2.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "merged from the trunk": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"accept": "m1", "as": "accepted"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pass"]]}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]}],
+  "a trunk that moved": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"origin": "main", "as": "later", "files": {"later": "x\n"}}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"accept": "m1", "as": "accepted"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pass"]]}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "fetch", "-q", "origin"], ["git", "repo", "merge", "-q", "--no-edit", "origin/main"]]}],
+  "the trunk caught up with a planned pull request": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"change": "m1", "more": {"state": "PR_PLANNED", "last_observation": {"tip": "$approval", "remote_branch": "$approval", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}, ["git", "repo", "push", "-q", "origin", "milestone/m1:main"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]}],
+  "abandoned and planned again": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "again", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "binding_entries", "args": ["$root/repo", "$root/runtime", null]}],
+  "a reopened pull request, the item gone": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "OPEN"}, {"items": {"m1": null}}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "checkout", "-q", "--", "."]]}],
+  "a reopened pull request, merged": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"accept": "m1", "as": "accepted"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "OPEN"}, {"merge": 1, "as": "merge"}]}],
+  "a reopened pull request with another head": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "OPEN", "headRefName": "other"}]}],
+  "a pull request of its own, closed before it was recorded": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"change": "m1", "more": {"state": "PR_PLANNED", "last_observation": {"tip": "$approval", "remote_branch": "$approval", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}, {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, {"edit": 1, "state": "CLOSED"}]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "merged early, then accepted": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"commit": "repo", "as": "next", "files": {"next": "x\n"}, "message": "Next\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"accept": "m1", "as": "accepted"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 2, "checks": [["ci", "pass"]]}]}],
+  "a head that is only on the forge": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"origin": "milestone/m1", "as": "forge", "files": {"docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"m1\": {\"phase\": \"MILESTONE_COMPLETE\"}}}"}}, {"merge": 1, "as": "merge"}, ["git", "origin.git", "update-ref", "refs/pull/1/head", "$forge"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"]]}],
+  "the approval reached the trunk before the bind ended": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"bind": "m1", "switch": false, "more": {"state": "BRANCH_PLANNED"}}, {"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}, ["git", "repo", "push", "-q", "origin", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "milestone/m1"]]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"commit": "repo", "as": "next", "files": {"next": "x\n"}, "message": "Next\n"}]}]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"], [["milestone_branches", "pull_request", "ready_requires_green_checks"], false]]},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"},
+  {"accept": "m1", "as": "accepted"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}},
+  {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}],
+ "variants": {
+  "later commits": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"commit": "repo", "as": "more", "files": {"more.txt": "more\n"}, "message": "Change more\n"}]}],
+  "the trunk moved on": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"origin": "main", "as": "later", "files": {"later.txt": "later\n"}}]}],
+  "checks do not count": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "checks": null}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}]}
+}

@@ -1,6 +1,6 @@
 """The quick part of the recording programs of `release_wrappers.py`, which one case starts hundreds
 of times. It writes the call down. When no rule fits, it runs the real Git itself; anything else is
-left to `release_wrappers.answer`. It imports only what Python has loaded anyway.
+left to `answer` of the wrapper's module. It imports only what Python has loaded anyway.
 """
 import marshal
 import os
@@ -43,6 +43,16 @@ def real_git(real, argv):
     return b"<stderr of git %s>\n" % subcommand(argv).encode() if status and err else err, status
 
 
+def marks(folder):
+    """What tells one state of the files below `folder` from another."""
+    found = []
+    for place, _, files in os.walk(folder or ""):
+        for name in files:
+            stat = os.stat(os.path.join(place, name))
+            found.append((os.path.join(place, name), stat.st_ino, stat.st_size, stat.st_mtime_ns))
+    return sorted(found)
+
+
 def record(control, program, argv):
     with open(control, "rb") as handle:
         plan = marshal.load(handle)
@@ -53,9 +63,12 @@ def record(control, program, argv):
     entry = {"program": program, "argv": argv, "cwd": os.getcwd(),
              "stdin": "null" if os.path.samestat(os.fstat(0), os.stat(os.devnull)) else "other",
              "env": {name: value for name, value in os.environ.items() if base.get(name) != value},
-             "gone": sorted(base.keys() - os.environ.keys())}
+             "gone": sorted(base.keys() - os.environ.keys()), "marks": marks(plan["watch"])}
     with open(plan["log"], "a", encoding="ascii") as handle:
         handle.write(marshal.dumps(entry).hex() + "\n")
+    if plan["stop"] == ["before", len(earlier) + 1]:
+        os.kill(os.getppid(), signal.SIGKILL)
+        return 1
     rule = {}
     for found in plan["on"]:
         count = 1 + sum(fits(found, old["program"], old["argv"]) for old in earlier)
@@ -65,13 +78,11 @@ def record(control, program, argv):
     if program == "git" and not rule:
         err, status = real_git(plan["real"], argv)
     else:
-        import release_wrappers
-
-        out, err, status = release_wrappers.answer(plan, rule, program, argv, earlier)
+        out, err, status = __import__(plan["module"]).answer(plan, rule, program, argv, earlier)
         sys.stdout.buffer.write(out)
         sys.stdout.buffer.flush()
     sys.stderr.buffer.write(err)
     sys.stderr.buffer.flush()
-    if plan["stop"] == len(earlier) + 1:
+    if plan["stop"] == ["after", len(earlier) + 1]:
         os.kill(os.getppid(), signal.SIGKILL)
     return status

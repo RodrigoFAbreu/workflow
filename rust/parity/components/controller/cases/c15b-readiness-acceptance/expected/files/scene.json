@@ -1,0 +1,26 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "variants": {
+  "without the trailer": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"accept": "m1", "as": "accepted", "trailer": false}, {"edit": 1, "checks": [["a", "pass"]]}]}],
+  "another work item's": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {"m1": {"phase": "MILESTONE_COMPLETE"}}}, {"commit": "repo", "as": "odd", "files": {"odd.txt": "odd\n"}, "message": "Accept\n\nWorkflow-Work-Item: m2\n"}]},
+   {"call": "find_acceptance_commit", "args": ["$root/repo", "$root/runtime", "m1", "$policy", "$odd"]},
+   {"call": "find_acceptance_commit", "args": ["$root/repo", "$root/runtime", "m1", "$odd", "$odd"]},
+   {"call": "find_acceptance_commit", "args": ["$root/repo", "$root/runtime", "m1", "$policy", "$work"]}],
+  "taken back and accepted again": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"accept": "m1", "as": "accepted"}, {"items": {"m1": {"phase": "IMPLEMENTING"}}}, {"commit": "repo", "as": "back", "files": {"back.txt": "back\n"}, "message": "Change back\n"}, {"accept": "m1", "as": "again"}]},
+   {"call": "find_acceptance_commit", "args": ["$root/repo", "$root/runtime", "m1", "$policy", "$again"]},
+   {"call": "find_acceptance_commit", "args": ["$root/repo", "$root/runtime", "m1", "$accepted", "$again"]},
+   {"call": "find_acceptance_commit", "args": ["$root/repo", "$root/runtime", "m1", "$policy", "$back"]}],
+  "nowhere": [
+   {"call": "readiness", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"accept": "m1", "as": "accepted"}, {"change": "m1", "more": {"pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "branch_point": "$accepted"}}]}],
+  "approvals": [
+   {"call": "approval_commits", "args": ["$root/repo", "$root/runtime", "m1", "$policy", "$odd"], "before": [{"commit": "repo", "as": "ok", "files": {"ok.txt": "ok\n"}, "message": "Approve\n\nWorkflow-Plan-Approval: ab\nWorkflow-Work-Item: m1\n"}, {"commit": "repo", "as": "odd", "files": {"odd.txt": "odd\n"}, "message": "Approve\n\nWorkflow-Plan-Approval: ab\nWorkflow-Work-Item: m2\n"}]}]}
+}

@@ -96,11 +96,12 @@ class Scene:
             return {self.fill(key): self.fill(item) for key, item in value.items()}
         return value
 
-    def git(self, folder, *args, check=True):
+    def git(self, folder, *args, check=True, more=None):
         # The mark lets a filter of a case tell these calls from the ones it is there to see.
         env = {**os.environ, "GIT_OPTIONAL_LOCKS": "0", "SCENE_ITSELF": "1"}
         # One minute per stored commit, so that equal trees still give different commits.
         env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = f"{946684800 + 60 * len(self.names)} +0000"
+        env.update(more or {})
         done = subprocess.run([self.real, "-C", str(self.root / folder), *args], env=env,
                               stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
         if check and done.returncode:

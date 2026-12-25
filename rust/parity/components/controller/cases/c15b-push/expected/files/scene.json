@@ -1,0 +1,25 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "variants": {
+  "refused": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["git", "push"], "exit": 1, "err": "it broke\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "its answer lost": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["git", "push"], "exit": 1, "err": "it broke\n", "late": true}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "not on the remote": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["git", "push"], "exit": 0}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "another commit on the remote": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["git", "ls-remote"], "nth": 2, "do": [["git", "origin.git", "update-ref", "refs/heads/milestone/m1", "$policy"]]}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "already there": [
+   {"call": "ensure_pushed", "args": ["$root/repo", "$root/runtime", "m1", "$work"]},
+   {"call": "ensure_pushed", "args": ["$root/repo", "$root/runtime", "m1", "$work"]}],
+  "no remote": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [["git", "repo", "remote", "remove", "origin"]]}]}
+}

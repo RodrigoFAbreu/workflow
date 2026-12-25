@@ -17,6 +17,7 @@ pub mod handoff;
 pub mod harness;
 pub mod identity;
 pub mod lock;
+pub mod milestone_branch;
 pub mod parity_ops;
 pub mod pr_report;
 pub mod protocol_schema;

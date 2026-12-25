@@ -1,0 +1,17 @@
+{
+ "setup": [],
+ "calls": [
+  {"call": "release_text", "args": [{"state": "NONE"}], "quiet": true},
+  {"call": "release_text", "args": [{"state": "SKIPPED", "reason": "r"}], "quiet": true},
+  {"call": "release_text", "args": [{"state": "SUPERSEDED", "tag": "v2", "url": "u"}], "quiet": true},
+  {"call": "release_text", "args": [{"state": "ALREADY_RELEASED", "version": "1", "tag": "v1", "url": "u"}], "quiet": true},
+  {"call": "release_text", "args": [{"state": "NO_CHANGE", "version": "1", "detail": "d"}], "quiet": true},
+  {"call": "release_text", "args": [{"state": "NO_CHANGE", "tag": "", "url": "u"}], "quiet": true},
+  {"call": "release_text", "args": [{"state": "ALREADY_RELEASED", "tag": 123, "url": "u"}], "quiet": true},
+  {"call": "release_text", "args": [{"state": "ALREADY_RELEASED", "tag": 0, "url": "u"}], "quiet": true},
+  {"call": "stops_after_close", "args": [{}], "quiet": true},
+  {"call": "stops_after_close", "args": [{"release": null}], "quiet": true},
+  {"call": "stops_after_close", "args": [{"release": {"state": "SKIPPED"}}], "quiet": true},
+  {"call": "stops_after_close", "args": [{"release": {"state": "NONE"}}], "quiet": true},
+  {"call": "stops_after_close", "args": [{"release": {}}], "quiet": true}]
+}

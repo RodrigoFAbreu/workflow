@@ -1,0 +1,229 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"},
+  {"commit": "repo", "as": "work", "files": {}, "message": "Work\n"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}},
+  {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$work"}, "last_observation": {"tip": "$work", "remote_branch": "$work", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}],
+ "variants": {
+  "BRANCH_BOUND, open, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": null}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "BRANCH_BOUND, closed, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": null}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "BRANCH_BOUND, merged, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": null}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_PLANNED, open, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "PR_PLANNED", "pr": null}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_PLANNED, closed, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "PR_PLANNED", "pr": null}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_PLANNED, merged, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "PR_PLANNED", "pr": null}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_OPEN, open, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "PR_OPEN"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_OPEN, closed, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "PR_OPEN"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_OPEN, merged, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "PR_OPEN"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "READY, open, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "READY", "accepted_head": "$work"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "READY, closed, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "READY", "accepted_head": "$work"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "READY, merged, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "READY", "accepted_head": "$work"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_CLOSED_UNMERGED, open, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "PR_CLOSED_UNMERGED"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_CLOSED_UNMERGED, closed, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "PR_CLOSED_UNMERGED"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_CLOSED_UNMERGED, merged, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "PR_CLOSED_UNMERGED"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "MERGED_BEFORE_ACCEPTANCE, open, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "MERGED_BEFORE_ACCEPTANCE", "merged_head": "$work"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "MERGED_BEFORE_ACCEPTANCE, closed, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "MERGED_BEFORE_ACCEPTANCE", "merged_head": "$work"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "MERGED_BEFORE_ACCEPTANCE, merged, from branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "MERGED_BEFORE_ACCEPTANCE", "merged_head": "$work"}}], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "BRANCH_BOUND, open, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": null}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "BRANCH_BOUND, closed, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": null}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "BRANCH_BOUND, merged, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": null}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_PLANNED, open, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "PR_PLANNED", "pr": null}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_PLANNED, closed, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "PR_PLANNED", "pr": null}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_PLANNED, merged, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "PR_PLANNED", "pr": null}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_OPEN, open, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "PR_OPEN"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_OPEN, closed, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "PR_OPEN"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_OPEN, merged, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "PR_OPEN"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "READY, open, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "READY", "accepted_head": "$work"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "READY, closed, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "READY", "accepted_head": "$work"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "READY, merged, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "READY", "accepted_head": "$work"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_CLOSED_UNMERGED, open, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "PR_CLOSED_UNMERGED"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_CLOSED_UNMERGED, closed, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "PR_CLOSED_UNMERGED"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_CLOSED_UNMERGED, merged, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "PR_CLOSED_UNMERGED"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "MERGED_BEFORE_ACCEPTANCE, open, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "MERGED_BEFORE_ACCEPTANCE", "merged_head": "$work"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "MERGED_BEFORE_ACCEPTANCE, closed, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "MERGED_BEFORE_ACCEPTANCE", "merged_head": "$work"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "MERGED_BEFORE_ACCEPTANCE, merged, from trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "MERGED_BEFORE_ACCEPTANCE", "merged_head": "$work"}}, ["git", "repo", "switch", "-q", "main"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "BRANCH_BOUND, open, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": null}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "BRANCH_BOUND, closed, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": null}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "BRANCH_BOUND, merged, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": null}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_PLANNED, open, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "PR_PLANNED", "pr": null}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_PLANNED, closed, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "PR_PLANNED", "pr": null}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_PLANNED, merged, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "PR_PLANNED", "pr": null}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_OPEN, open, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "PR_OPEN"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_OPEN, closed, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "PR_OPEN"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_OPEN, merged, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "PR_OPEN"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "READY, open, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "READY", "accepted_head": "$work"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "READY, closed, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "READY", "accepted_head": "$work"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "READY, merged, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "READY", "accepted_head": "$work"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_CLOSED_UNMERGED, open, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "PR_CLOSED_UNMERGED"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_CLOSED_UNMERGED, closed, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "PR_CLOSED_UNMERGED"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "PR_CLOSED_UNMERGED, merged, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "PR_CLOSED_UNMERGED"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "MERGED_BEFORE_ACCEPTANCE, open, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "MERGED_BEFORE_ACCEPTANCE", "merged_head": "$work"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "MERGED_BEFORE_ACCEPTANCE, closed, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, {"change": "m1", "more": {"state": "MERGED_BEFORE_ACCEPTANCE", "merged_head": "$work"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}],
+  "MERGED_BEFORE_ACCEPTANCE, merged, from the trunk, the branch gone": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, {"change": "m1", "more": {"state": "MERGED_BEFORE_ACCEPTANCE", "merged_head": "$work"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]], "quiet": true},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "quiet": true}]
+ }
+}

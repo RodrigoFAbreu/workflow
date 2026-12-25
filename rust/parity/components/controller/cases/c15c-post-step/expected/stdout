@@ -1,0 +1,87 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 69ac8b92d9507054b19718f716d02c31080c2b59
+work = 5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084
+==== kept
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "$work"]
+#json null
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084"] stdin=null
+more = da2366b7c96a85e8fb2143a108004a3752d9e34c
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "$work"]
+#json null
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084", "da2366b7c96a85e8fb2143a108004a3752d9e34c"] stdin=null
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "$policy"]
+#json null
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "69ac8b92d9507054b19718f716d02c31080c2b59", "da2366b7c96a85e8fb2143a108004a3752d9e34c"] stdin=null
+==== left
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "$work"]
+#refusal {"class":"BranchInvariantViolatedError","code":"BRANCH_INVARIANT_VIOLATED","message":"the worker left HEAD on main, not on the bound branch milestone/m1","evidence":{"work_item_id":"m1","branch":"milestone/m1","pre_step_tip":"5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","head_branch":"main","head":"69ac8b92d9507054b19718f716d02c31080c2b59"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "$work"]
+#refusal {"class":"BranchInvariantViolatedError","code":"BRANCH_INVARIANT_VIOLATED","message":"the worker left HEAD on a detached commit, not on the bound branch milestone/m1","evidence":{"work_item_id":"m1","branch":"milestone/m1","pre_step_tip":"5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","head_branch":null,"head":"69ac8b92d9507054b19718f716d02c31080c2b59"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "$work"]
+#refusal {"class":"BranchInvariantViolatedError","code":"BRANCH_INVARIANT_VIOLATED","message":"the worker left HEAD on topic, not on the bound branch milestone/m1","evidence":{"work_item_id":"m1","branch":"milestone/m1","pre_step_tip":"5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","head_branch":"topic","head":"69ac8b92d9507054b19718f716d02c31080c2b59"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "main"}, "$work"]
+#refusal {"class":"BranchInvariantViolatedError","code":"BRANCH_INVARIANT_VIOLATED","message":"the worker left HEAD on topic, not on the bound branch main","evidence":{"work_item_id":"m1","branch":"main","pre_step_tip":"5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","head_branch":"topic","head":"69ac8b92d9507054b19718f716d02c31080c2b59"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+==== rewritten
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "$work"]
+#refusal {"class":"BranchInvariantViolatedError","code":"BRANCH_INVARIANT_VIOLATED","message":"the worker rewrote milestone/m1: its tip 6491852930bc54855d9bf2b8db903ff001db7f6f does not descend from the pre-step tip 5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","evidence":{"work_item_id":"m1","branch":"milestone/m1","pre_step_tip":"5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","head_branch":"milestone/m1","head":"6491852930bc54855d9bf2b8db903ff001db7f6f"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084", "6491852930bc54855d9bf2b8db903ff001db7f6f"] stdin=null
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "$work"]
+#refusal {"class":"BranchInvariantViolatedError","code":"BRANCH_INVARIANT_VIOLATED","message":"the worker rewrote milestone/m1: its tip 69ac8b92d9507054b19718f716d02c31080c2b59 does not descend from the pre-step tip 5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","evidence":{"work_item_id":"m1","branch":"milestone/m1","pre_step_tip":"5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","head_branch":"milestone/m1","head":"69ac8b92d9507054b19718f716d02c31080c2b59"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084", "69ac8b92d9507054b19718f716d02c31080c2b59"] stdin=null
+==== no commit
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "$work"]
+#refusal {"class":"BranchInvariantViolatedError","code":"BRANCH_INVARIANT_VIOLATED","message":"the worker left HEAD on new, not on the bound branch milestone/m1","evidence":{"work_item_id":"m1","branch":"milestone/m1","pre_step_tip":"5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","head_branch":"new","head":null}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "new"}, "$work"]
+#refusal {"class":"BranchInvariantViolatedError","code":"BRANCH_INVARIANT_VIOLATED","message":"the worker rewrote new: its tip None does not descend from the pre-step tip 5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","evidence":{"work_item_id":"m1","branch":"new","pre_step_tip":"5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","head_branch":"new","head":null}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+==== odd tips
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "0000000000000000000000000000000000000000"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot decide whether 0000000000000000000000000000000000000000 is an ancestor of 5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","evidence":{"argv":["git","-C","<ROOT>/repo","merge-base","--is-ancestor","0000000000000000000000000000000000000000","5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084"],"exit_code":128,"stderr":"<stderr of git merge-base>"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "0000000000000000000000000000000000000000", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084"] stdin=null
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, "nothing"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot decide whether nothing is an ancestor of 5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","evidence":{"argv":["git","-C","<ROOT>/repo","merge-base","--is-ancestor","nothing","5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084"],"exit_code":128,"stderr":"<stderr of git merge-base>"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "nothing", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084"] stdin=null
+== verify_post_step ["$root/repo", "$root/runtime", {"work_item_id": "m1", "branch": "milestone/m1"}, ""]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot decide whether  is an ancestor of 5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084","evidence":{"argv":["git","-C","<ROOT>/repo","merge-base","--is-ancestor","","5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084"],"exit_code":128,"stderr":"<stderr of git merge-base>"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "", "5cd7d4a4f7104a6227d00b4b0a809aec0cfc5084"] stdin=null

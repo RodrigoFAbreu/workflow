@@ -1,0 +1,59 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 69ac8b92d9507054b19718f716d02c31080c2b59
+work = eed5fb1e53cca74caa51dd2e9b8f0cc99a06287c
+accepted = e51859e2daff8ee93ac6eb3ed2eb8141cf3af434
+squash = 982ecf1768753f0961fe58b34eb0b500b68fd991
+== stopped after process 5: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 982ecf1768753f0961fe58b34eb0b500b68fd991
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"proceed":{"work_item_override":null,"binding":null,"action":"closed_out","base":"982ecf1768753f0961fe58b34eb0b500b68fd991","stop":false}},"events":["closed"]}
+   -repo: HEAD refs/heads/milestone/m1
+   -repo: ref refs/heads/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: HEAD refs/heads/main
+   +repo: ref refs/heads/main 982ecf1768753f0961fe58b34eb0b500b68fd991
+   -milestones/m1.json: {"accepted_head": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434"}, "merged_head": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "is_draft": false, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "/elsewhere/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "https://github.com/owner/name.git", "worktree_root": "/elsewhere"}, "schema_version": 1, "state": "MERGED", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "closed", "side": "branch", "state": "CLOSED"}
+   +milestones/m1.json: {"accepted_head": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434"}, "merged_head": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "is_draft": false, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "/elsewhere/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "https://github.com/owner/name.git", "worktree_root": "/elsewhere"}, "schema_version": 1, "state": "CLOSED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"gate":{"code":"switch_to_trunk","work_item_id":"m1","branch":"milestone/m1","message":"the milestone/m1 binding of m1 is CLOSED; switch to the trunk (`git switch main`)","exits":["git switch main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+== stopped after process 11: git ["-C", "<ROOT>/repo", "switch", "--no-guess", "main"] stdin=null
+   -repo: HEAD refs/heads/milestone/m1
+   +repo: HEAD refs/heads/main
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 982ecf1768753f0961fe58b34eb0b500b68fd991
+   -repo: index '100644 bdd9c401e6850a347bcc9572992b175191096a00 0\tdocs/ai-workflow/WORKFLOW_STATE.json'
+   -repo: index '100644 034435f2949afa5d69577e96fd7ba5a1b8b262b5 0\tplans/m1.md'
+   -repo: file b'docs/ai-workflow/WORKFLOW_STATE.json' - 30a06ffed847529b
+   -repo: file b'plans/m1.md' - 5629f18eeed671ed
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"gate":{"code":"bound_item_missing","work_item_id":"m1","branch":"milestone/m1","message":"milestone/m1 is bound to m1, but the working tree's docs/ai-workflow/WORKFLOW_STATE.json has no entry for it; no worker is launched. Exits: restore the plan files (`git restore` them, or `git stash pop` if they were stashed), after which the step proceeds","exits":["restore the plan files (`git restore` them, or `git stash pop` if they were stashed), after which the step proceeds"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"gate":{"code":"bound_item_missing","work_item_id":"m1","branch":"milestone/m1","message":"milestone/m1 is bound to m1, but the working tree's docs/ai-workflow/WORKFLOW_STATE.json has no entry for it; no worker is launched. Exits: restore the plan files (`git restore` them, or `git stash pop` if they were stashed), after which the step proceeds","exits":["restore the plan files (`git restore` them, or `git stash pop` if they were stashed), after which the step proceeds"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+== stopped after process 14: git ["-C", "<ROOT>/repo", "merge", "--ff-only", "--no-edit", "refs/remotes/origin/main"] stdin=null
+   -repo: HEAD refs/heads/milestone/m1
+   -repo: ref refs/heads/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: HEAD refs/heads/main
+   +repo: ref refs/heads/main 982ecf1768753f0961fe58b34eb0b500b68fd991
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 982ecf1768753f0961fe58b34eb0b500b68fd991
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"gate":{"code":"unmerged_commits","work_item_id":"m1","branch":"milestone/m1","message":"milestone/m1 has commits that were never merged: 982ecf1768753f0961fe58b34eb0b500b68fd991. They are never left behind silently. Exits: move them off milestone/m1 (for example `git branch <new-branch> milestone/m1`, then `git reset --keep e51859e2daff8ee93ac6eb3ed2eb8141cf3af434` on milestone/m1)","exits":["move them off milestone/m1 (for example `git branch <new-branch> milestone/m1`, then `git reset --keep e51859e2daff8ee93ac6eb3ed2eb8141cf3af434` on milestone/m1)"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"gate":{"code":"unmerged_commits","work_item_id":"m1","branch":"milestone/m1","message":"milestone/m1 has commits that were never merged: 982ecf1768753f0961fe58b34eb0b500b68fd991. They are never left behind silently. Exits: move them off milestone/m1 (for example `git branch <new-branch> milestone/m1`, then `git reset --keep e51859e2daff8ee93ac6eb3ed2eb8141cf3af434` on milestone/m1)","exits":["move them off milestone/m1 (for example `git branch <new-branch> milestone/m1`, then `git reset --keep e51859e2daff8ee93ac6eb3ed2eb8141cf3af434` on milestone/m1)"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+== stopped before process 19: git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   -repo: HEAD refs/heads/milestone/m1
+   -repo: ref refs/heads/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: HEAD refs/heads/main
+   +repo: ref refs/heads/main 982ecf1768753f0961fe58b34eb0b500b68fd991
+   -repo: ref refs/remotes/origin/main 69ac8b92d9507054b19718f716d02c31080c2b59
+   +repo: ref refs/remotes/origin/main 982ecf1768753f0961fe58b34eb0b500b68fd991
+   -milestones/m1.json: {"accepted_head": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434"}, "merged_head": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "is_draft": false, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "/elsewhere/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "https://github.com/owner/name.git", "worktree_root": "/elsewhere"}, "schema_version": 1, "state": "MERGED", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "event": "closed", "side": "branch", "state": "CLOSED"}
+   +milestones/m1.json: {"accepted_head": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "69ac8b92d9507054b19718f716d02c31080c2b59", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "remote_trunk": "69ac8b92d9507054b19718f716d02c31080c2b59", "tip": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434"}, "merged_head": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "policy": "b1ac8c46f5a5f09a", "pr": {"head_oid": "e51859e2daff8ee93ac6eb3ed2eb8141cf3af434", "is_draft": false, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "/elsewhere/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "https://github.com/owner/name.git", "worktree_root": "/elsewhere"}, "schema_version": 1, "state": "CLOSED", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:01Z", "work_item_id": "m1", "workflow_base_commit": "69ac8b92d9507054b19718f716d02c31080c2b59"}
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"gate":{"code":"switch_to_trunk","work_item_id":"m1","branch":"milestone/m1","message":"the milestone/m1 binding of m1 is CLOSED; switch to the trunk (`git switch main`)","exits":["git switch main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"gate":{"code":"switch_to_trunk","work_item_id":"m1","branch":"milestone/m1","message":"the milestone/m1 binding of m1 is CLOSED; switch to the trunk (`git switch main`)","exits":["git switch main"],"merge_method":"merge","waitable":false,"class":"blocker"}},"events":[]}
+== stopped after process 25: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   the state before process 19

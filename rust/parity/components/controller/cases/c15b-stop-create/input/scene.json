@@ -1,0 +1,12 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"]]},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "stops": {
+  "call": {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+  "then": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}]}
+}

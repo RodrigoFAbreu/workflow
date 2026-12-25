@@ -1,0 +1,41 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"change": "m1", "more": {"state": "PR_PLANNED", "last_observation": {"tip": "$work", "remote_branch": "$work", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}],
+ "variants": {
+  "none, created": [
+   {"call": "discover", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "one open, the closed ones superseded": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work", "state": "CLOSED"}}, {"pr": {"headRefOid": "$work", "state": "CLOSED"}}, {"pr": {"headRefOid": "$work"}}, {"change": "m1", "more": {"superseded_prs": [3, 2]}}]},
+   {"call": "excluded_prs", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "two open": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work"}}, {"pr": {"headRefOid": "$work"}}]}],
+  "two merged": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work", "state": "MERGED"}}, {"pr": {"headRefOid": "$work", "state": "MERGED"}}, {"pr": {"headRefOid": "$work"}}]}],
+  "merged and closed": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work", "state": "CLOSED"}}, {"pr": {}}, {"merge": 2, "as": "merge"}]}],
+  "the last closed": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work", "state": "CLOSED"}}, {"pr": {"headRefOid": "$work", "state": "CLOSED"}}, {"pr": {"headRefOid": "$work", "state": "CLOSED"}}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "an excluded one is open": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work"}}, {"pr": {"headRefOid": "$work"}}, {"change": "m1", "more": {"superseded_prs": [3, 2]}}]},
+   {"call": "discover", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "excluded by abandoned bindings": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"record": "m1.abandoned-2.json", "json": {"schema_version": 1, "state": "ABANDONED", "work_item_id": "m1", "branch": "b", "trunk": "main", "pr": {"number": 2}, "superseded_prs": [1, 3]}}, {"record": "m1.abandoned-10.json", "json": {"schema_version": 1, "state": "ABANDONED", "work_item_id": "m1", "branch": "b", "trunk": "main", "pr": null}}, {"pr": {"headRefOid": "$work", "state": "CLOSED"}}, {"pr": {"headRefOid": "$work"}}, {"change": "m1", "more": {"superseded_prs": [3, 2]}}]},
+   {"call": "excluded_prs", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "state": "OPEN"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 2, "state": "CLOSED"}, {"edit": 1, "state": "CLOSED"}]}],
+  "others with that head": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work", "isCrossRepository": true}}, {"pr": {"headRefOid": "$work", "baseRefName": "other"}}, {"pr": {"headRefOid": "$work", "url": "https://github.com/other/name/pull/3"}}, {"pr": {"headRefOid": "$work", "url": "https://github.com/owner/name/pull/3"}}]}],
+  "the same repository in capitals": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work", "url": "https://github.com/Owner/NAME/pull/1/"}}]}],
+  "a full page": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work"}}], "on": [{"at": ["gh", "list"], "out": "[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]"}]}],
+  "the list fails": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [], "on": [{"at": ["gh", "list"], "exit": 1, "err": "it broke\n"}]}]}
+}

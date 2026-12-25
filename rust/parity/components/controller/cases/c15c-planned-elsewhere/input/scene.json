@@ -1,0 +1,31 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1", "switch": false, "more": {"state": "BRANCH_PLANNED"}},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}],
+ "variants": {
+  "another common directory": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"repository": {"common_dir": "/elsewhere/.git", "worktree_root": "$root/repo", "remote": "origin", "remote_url": "../origin.git", "forge_repository": "owner/name"}}}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"discard": true}]}],
+  "another URL": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "remote", "set-url", "origin", "../origin.git/"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"discard": true}]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "no remote": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "remote", "remove", "origin"]]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}],
+  "no recorded URL": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"repository": {"common_dir": "$root/repo/.git", "worktree_root": "$root/repo", "remote": "origin", "remote_url": null, "forge_repository": "owner/name"}}}]}],
+  "another repository of GitHub": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "config", "protocol.https.allow", "never"], ["git", "repo", "remote", "set-url", "origin", "https://github.com/other/name.git"]], "on": [{"at": ["git", "ls-remote"], "exit": 128, "err": "fatal: no route\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"discard": true}], "on": [{"at": ["git", "ls-remote"], "exit": 128, "err": "fatal: no route\n"}]}],
+  "the same repository of GitHub, in other letters": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "config", "protocol.https.allow", "never"], ["git", "repo", "remote", "set-url", "origin", "git@github.com:Owner/NAME.git"]], "on": [{"at": ["git", "ls-remote"], "exit": 0, "out": ""}]}],
+  "another repository, everything at once": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "config", "protocol.https.allow", "never"], {"change": "m1", "more": {"repository": {"common_dir": "/x", "worktree_root": "$root/repo", "remote": "origin", "remote_url": "../origin.git", "forge_repository": "Own/er"}}}, ["git", "repo", "remote", "set-url", "origin", "https://github.com/other/name"]], "on": [{"at": ["git", "ls-remote"], "exit": 128, "err": "fatal: no route\n"}]}],
+  "on its branch": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "milestone/m1"], {"change": "m1", "more": {"repository": {"common_dir": "/x", "worktree_root": "$root/repo", "remote": "origin", "remote_url": "../origin.git", "forge_repository": "owner/name"}}}]}]
+ }
+}

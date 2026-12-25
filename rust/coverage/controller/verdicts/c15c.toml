@@ -1,0 +1,325 @@
+# Later verdicts: where a comment here says that a class is open or has none, a later file may have it.
+#
+# Slice C15c: the rest of the milestone-branch lifecycle, `controller/milestone_branch.py`: the
+# preflight, the trunk side, the bind, the adoption, `milestone-binding`, the wait and the views. The
+# `c15c-*` parity cases run whole preflights with a real Git, a bare remote and a model of `gh`. They
+# compare each process in order, the records, events, refs and pull requests, and what follows a
+# stop. Where a reason says "covered by parity cases only", there is no Rust copy of the class.
+#
+# Left without a verdict: test_pr_report.py::DispatchTest and ::VendoredAgreementTest: a later file has them.
+
+["test_milestone_branch.py::InactiveTest"]
+verdict = "mirrored"
+reason = "no policy, a policy that is switched off, and what neither writes; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-inactive",
+]
+
+["test_milestone_branch.py::BindTest"]
+verdict = "mirrored"
+reason = "the bind with its uncommitted plan, each precondition, each collision and a remediation child; the order of its writes is a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-bind",
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]
+
+["test_milestone_branch.py::TrunkStartTest"]
+verdict = "mirrored"
+reason = "a trunk that is equal, behind, ahead, diverged, unrelated, dirty and detached; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-trunk",
+]
+
+["test_milestone_branch.py::CrashTest"]
+verdict = "mirrored"
+reason = "a bind stopped around every change, a moved trunk with a new policy, and another repository; the cases stop the real processes"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-stop-bind",
+    "rust/parity/components/controller/cases/c15c-stop-rebind",
+    "rust/parity/components/controller/cases/c15c-stop-planned",
+    "rust/parity/components/controller/cases/c15c-planned",
+    "rust/parity/components/controller/cases/c15c-planned-elsewhere",
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]
+
+["test_milestone_branch.py::PlannedExitsTest"]
+verdict = "mirrored"
+reason = "every exit of a planned bind and the steps after it; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-planned",
+    "rust/parity/components/controller/cases/c15c-lifecycle",
+]
+
+["test_milestone_branch.py::LaterPreflightTest"]
+verdict = "mirrored"
+reason = "changed history, a remote that moved, the policy snapshot, the selected work item and terminal records; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-later",
+    "rust/parity/components/controller/cases/c15c-matrix-branch",
+    "rust/parity/components/controller/cases/c15c-prless",
+    "rust/parity/components/controller/cases/c15b-observe",
+    "rust/parity/components/controller/cases/c15b-push",
+]
+
+["test_milestone_branch.py::TrunkBlockTest"]
+verdict = "mirrored"
+reason = "every state that blocks the trunk with its exits, and a branch that went away; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-trunk-block",
+    "rust/parity/components/controller/cases/c15c-matrix-trunk",
+    "rust/parity/components/controller/cases/c15c-matrix-gone",
+]
+
+["test_milestone_branch.py::DiscardedPlanTest"]
+verdict = "mirrored"
+reason = "a plan that was discarded or stashed, the abandonment from both sides, and the bind after it with its stops; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-trunk-block",
+    "rust/parity/components/controller/cases/c15c-abandon-bound",
+    "rust/parity/components/controller/cases/c15c-bind-again",
+    "rust/parity/components/controller/cases/c15c-stop-bind-again",
+    "rust/parity/components/controller/cases/c15c-planned",
+]
+
+["test_milestone_branch.py::AdoptTest"]
+verdict = "mirrored"
+reason = "the adoption, each problem that refuses it, and the policy at the branch point; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-adopt",
+    "rust/parity/components/controller/cases/c15c-adopt-policy",
+    "rust/parity/components/controller/cases/c15c-stop-adopt",
+]
+
+["test_milestone_branch.py::AcknowledgeTest"]
+verdict = "mirrored"
+reason = "each disposition in each state, each check that refuses, and another worktree; the order of the writes is a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-acknowledge",
+    "rust/parity/components/controller/cases/c15c-stop-abandon",
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]
+
+["test_pull_request_lifecycle.py::MatrixShapeTest"]
+verdict = "mirrored"
+reason = "it checks that the Python matrix has a row for each state from each side; the scenes of the cases hold each state from the branch, the trunk and with the branch gone"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-matrix-branch",
+    "rust/parity/components/controller/cases/c15c-matrix-trunk",
+    "rust/parity/components/controller/cases/c15c-matrix-gone",
+    "rust/parity/components/controller/cases/c15c-trunk-planned",
+]
+
+["test_pull_request_lifecycle.py::OutcomeMatrixTest"]
+verdict = "mirrored"
+reason = "each state from each side with its pull request open, closed and merged, before and after the acceptance; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-matrix-branch",
+    "rust/parity/components/controller/cases/c15c-matrix-trunk",
+    "rust/parity/components/controller/cases/c15c-matrix-gone",
+    "rust/parity/components/controller/cases/c15c-matrix-early",
+    "rust/parity/components/controller/cases/c15c-trunk-planned",
+    "rust/parity/components/controller/cases/c15c-prless",
+    "rust/parity/components/controller/cases/c15b-discover",
+]
+
+["test_pull_request_lifecycle.py::CreationTest"]
+verdict = "mirrored"
+reason = "the draft after the first commit, its stops, several pull requests, a changed identity and a new generation; the refusal of a second pull request by the Python test's own fake is not repeated"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-create",
+    "rust/parity/components/controller/cases/c15b-stop-create",
+    "rust/parity/components/controller/cases/c15b-discover",
+    "rust/parity/components/controller/cases/c15b-identity",
+    "rust/parity/components/controller/cases/c15c-lifecycle",
+    "rust/parity/components/controller/cases/c15c-acknowledge",
+    "rust/parity/components/controller/cases/c15c-stop-bind-again",
+]
+
+["test_pull_request_lifecycle.py::ReadinessTest"]
+verdict = "mirrored"
+reason = "each condition of readiness and of the merge gate; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-readiness",
+    "rust/parity/components/controller/cases/c15b-readiness-acceptance",
+    "rust/parity/components/controller/cases/c15b-merge-gates",
+    "rust/parity/components/controller/cases/c15c-lifecycle",
+]
+
+["test_pull_request_lifecycle.py::CloseOutTest"]
+verdict = "mirrored"
+reason = "the close-out from the branch, a merge before the acceptance, a rewritten history, a dirty tree and commits that were not merged; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-close-out",
+    "rust/parity/components/controller/cases/c15b-merge-early",
+    "rust/parity/components/controller/cases/c15b-merge-handling",
+    "rust/parity/components/controller/cases/c15c-stop-close-out",
+    "rust/parity/components/controller/cases/c15c-lifecycle",
+]
+
+["test_pull_request_lifecycle.py::CloseOutFromTrunkTest"]
+verdict = "mirrored"
+reason = "the same from the trunk, a pull request that is open or closed, and another worktree; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-trunk-close",
+    "rust/parity/components/controller/cases/c15c-stop-trunk-close",
+    "rust/parity/components/controller/cases/c15c-acknowledge",
+]
+
+["test_pull_request_lifecycle.py::PrLessCloseOutTest"]
+verdict = "mirrored"
+reason = "the close-out without a pull request from both sides, with the branch gone, and without an acceptance commit; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-prless",
+    "rust/parity/components/controller/cases/c15c-stop-prless",
+    "rust/parity/components/controller/cases/c15c-trunk-planned",
+    "rust/parity/components/controller/cases/c15b-lifecycle-prless",
+]
+
+["test_pull_request_lifecycle.py::RefusalExitTest"]
+verdict = "mirrored"
+reason = "a pull request that is open again, both dispositions and the steps after them, and that they change no ref; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-acknowledge",
+    "rust/parity/components/controller/cases/c15c-lifecycle",
+    "rust/parity/components/controller/cases/c15c-matrix-trunk",
+]
+
+["test_pull_request_lifecycle.py::SquashTitleTest"]
+verdict = "mirrored"
+reason = "the declared title, its synchronisation and the body of the pull request; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-titles",
+    "rust/parity/components/controller/cases/c15b-titles-text",
+    "rust/parity/components/controller/cases/c15b-sync-title",
+    "rust/parity/components/controller/cases/c15b-lifecycle-squash",
+]
+
+["test_pull_request_lifecycle.py::SquashReadinessTest"]
+verdict = "mirrored"
+reason = "an invalid title, a title of a person, an edit that ends the step, and the words of the squash gates"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-readiness-title",
+    "rust/parity/components/controller/cases/c15b-readiness-squash",
+    "rust/parity/components/controller/cases/c15b-titles-version",
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]
+
+["test_pull_request_lifecycle.py::SquashReleaseNotesTest"]
+verdict = "mirrored"
+reason = "the notes at the acceptance commit from the recorded policy, and each text that refuses; the rules themselves are cases of release_notes"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-notes",
+    "rust/parity/components/controller/cases/c15c-notes-snapshot",
+    "rust/parity/components/controller/cases/c15c-notes-later",
+    "rust/crates/workflow-controller/tests/release_notes.rs",
+]
+
+["test_pull_request_lifecycle.py::SquashCloseOutTest"]
+verdict = "mirrored"
+reason = "the close-out of a squash from both sides, one that is not verified, the comparison with merge-tree, a conflict that was resolved on the forge, and the predictions"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-close-out-squash",
+    "rust/parity/components/controller/cases/c15b-squash-verified",
+    "rust/parity/components/controller/cases/c15b-squash-diverged",
+    "rust/parity/components/controller/cases/c15c-trunk-squash",
+    "rust/parity/components/controller/cases/c15c-lifecycle-squash",
+    "rust/parity/components/controller/cases/c15c-predict",
+]
+
+["test_pull_request_lifecycle.py::MergeModeUnchangedTest"]
+verdict = "mirrored"
+reason = "the title, the body and the gates of the merge method; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-create",
+    "rust/parity/components/controller/cases/c15b-lifecycle-merge",
+]
+
+["test_pull_request_lifecycle.py::MergeModeSquashTest"]
+verdict = "mirrored"
+reason = "a squash and a rebase under the merge method; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-merge-handling",
+    "rust/parity/components/controller/cases/c15c-trunk-close",
+    "rust/parity/components/controller/cases/c15c-trunk-squash",
+]
+
+["test_pull_request_lifecycle.py::AutoMergeTest"]
+verdict = "mirrored"
+reason = "the Controller's merge, each condition that sends nothing, lost answers, lagging reads, refusals, its stops and its predictions; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-lifecycle-auto",
+    "rust/parity/components/controller/cases/c15b-merge-gates",
+    "rust/parity/components/controller/cases/c15b-merge-refused",
+    "rust/parity/components/controller/cases/c15b-merge-unknown",
+    "rust/parity/components/controller/cases/c15b-readiness-auto",
+    "rust/parity/components/controller/cases/c15b-stop-merge",
+    "rust/parity/components/controller/cases/c15b-stop-merge-lag",
+    "rust/parity/components/controller/cases/c15b-stop-merge-refused",
+    "rust/parity/components/controller/cases/c15c-acknowledge",
+    "rust/parity/components/controller/cases/c15c-predict",
+]
+
+["test_pull_request_lifecycle.py::ReleaseWaitTest"]
+verdict = "mirrored"
+reason = "each finding of the release wait from both sides, its stops and its predictions; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-release-wait",
+    "rust/parity/components/controller/cases/c15b-release-none",
+    "rust/parity/components/controller/cases/c15b-release-refused",
+    "rust/parity/components/controller/cases/c15b-release-workflow",
+    "rust/parity/components/controller/cases/c15b-release-switched-off",
+    "rust/parity/components/controller/cases/c15b-stop-release",
+    "rust/parity/components/controller/cases/c15b-stop-release-failed",
+    "rust/parity/components/controller/cases/c15c-trunk-release",
+    "rust/parity/components/controller/cases/c15c-stop-trunk-release",
+]
+
+["test_pull_request_lifecycle.py::SupersededReleaseTest"]
+verdict = "mirrored"
+reason = "later commits of the trunk that publish the release, or still can; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-release-later",
+]
+
+["test_pull_request_lifecycle.py::ReleaseWaitSkippedTest"]
+verdict = "mirrored"
+reason = "a merge commit and a rebase skip the wait; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-release-none",
+    "rust/parity/components/controller/cases/c15c-trunk-release",
+    "rust/parity/components/controller/cases/c15c-trunk-squash",
+]
+
+["test_pull_request_lifecycle.py::ReleaseWaitUnchangedTest"]
+verdict = "mirrored"
+reason = "a binding without the automatic merge does not wait; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-lifecycle-squash",
+    "rust/parity/components/controller/cases/c15c-lifecycle-squash",
+]
+
+["test_pull_request_lifecycle.py::WaitingPreflightTest"]
+verdict = "mirrored"
+reason = "the wait with one budget, one notice for each gate, and a Ctrl-C while it sleeps or looks again"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-wait",
+    "rust/parity/components/controller/cases/c15b-readiness-auto",
+    "rust/crates/workflow-controller/tests/milestone_wait.rs",
+]
+
+["test_pull_request_lifecycle.py::ReadinessNotWaitableTest"]
+verdict = "mirrored"
+reason = "without the automatic merge no gate of readiness is waited for; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-readiness",
+    "rust/parity/components/controller/cases/c15b-readiness-auto",
+    "rust/parity/components/controller/cases/c15c-wait",
+]
+
+["test_pull_request_lifecycle.py::AutoMergeUnchangedTest"]
+verdict = "mirrored"
+reason = "a binding without the automatic merge leaves the merge to a person; covered by parity cases only"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-lifecycle-squash",
+    "rust/parity/components/controller/cases/c15c-predict",
+]

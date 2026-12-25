@@ -1,0 +1,73 @@
+{
+ "setup": [
+  {"land": "No policy", "as": "none", "raw": null}],
+ "variants": {
+  "no policy": [
+   {"call": "probe", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "observation", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "binding_entries", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "binding_lines", "args": ["$root/repo", "$root/runtime", null]}],
+  "no policy, detached": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "--detach"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "no policy, but a record": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Policy", "as": "policy"}, {"bind": "m1", "switch": false}, {"land": "No policy", "as": "none2", "raw": null}]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "probe", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "observation", "args": ["$root/repo", "$root/runtime", null]}],
+  "switched off": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "enabled"], false]]}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "observation", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "probe", "args": ["$root/repo", "$root/runtime", null]}],
+  "switched off, detached": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "enabled"], false]]}, ["git", "repo", "switch", "-q", "--detach"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "switched off, with a closed binding": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Policy", "as": "policy"}, {"bind": "m1", "switch": false, "more": {"state": "CLOSED"}}, {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "enabled"], false]]}]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]}],
+  "switched off, with an open binding": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Policy", "as": "policy"}, {"bind": "m1"}, {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "enabled"], false]], "push": false}]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "inadmissible": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Broken", "as": "broken", "raw": "{\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "observation", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "probe", "args": ["$root/repo", "$root/runtime", null]}],
+  "an unborn branch": [
+   {"call": "probe", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "symbolic-ref", "HEAD", "refs/heads/new"]]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "observation", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"record": "m1.json", "text": "{\n"}]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "binding_lines", "args": ["$root/repo", "$root/runtime", null]}],
+  "an unborn milestone branch": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Policy", "as": "policy", "edit": []}, {"bind": "m1", "switch": false}, ["git", "repo", "symbolic-ref", "HEAD", "refs/heads/milestone/m1"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "observation", "args": ["$root/repo", "$root/runtime", null]}],
+  "an unborn milestone branch, planned": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Policy", "as": "policy", "edit": []}, {"bind": "m1", "switch": false, "more": {"state": "BRANCH_PLANNED"}}, ["git", "repo", "symbolic-ref", "HEAD", "refs/heads/milestone/m1"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "not a repository": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "config", "core.repositoryformatversion", "99"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "probe", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "observation", "args": ["$root/repo", "$root/runtime", null]}],
+  "without git": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "without": "git"},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "without": "git"},
+   {"call": "observation", "args": ["$root/repo", "$root/runtime", null], "without": "git"}]
+ }
+}

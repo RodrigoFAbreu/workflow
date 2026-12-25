@@ -46,6 +46,8 @@ CALL is {"call": NAME, "args": [...], "options": {...}} and optionally:
 With "stops": {"call": CALL, "then": [CALL, ...]} in place of "calls", CALL runs once for each
 process that it starts, each time in a new copy of the scene, and the side is killed after that
 process. Then the calls of "then" run. Two stops that leave the same state are resumed once.
+
+"variants": {NAME: [CALL, ...]} runs each list of calls in its own new copy of the scene.
 """
 import copy
 import dataclasses
@@ -60,6 +62,7 @@ import signal
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import gitops_wrappers as gitops
@@ -175,6 +178,14 @@ def sums(files):
 class Scene(gitops.Scene):
     """The repositories, the releases, and the policy of the next commit."""
 
+    #: The wrapper with this scene, and its operation. `branch_wrappers.py` has another scene.
+    MODULE, OP = "release_wrappers", "release_txn.call"
+    #: A folder of the scene: `stops` then stops a side before the first process after each change in
+    #: it, and after each process that can change something, instead of after every process.
+    WATCH = None
+    #: The rules of every call, after its own ones.
+    RULES = []
+
     def __init__(self, root, real, names):
         super().__init__(root, real, names)
         self.policy = copy.deepcopy(POLICY)
@@ -262,7 +273,7 @@ class Scene(gitops.Scene):
 
     def copy(self, root):
         shutil.copytree(self.root, root, symlinks=True)
-        other = Scene(root, self.real, {**self.names, "root": str(root)})
+        other = type(self)(root, self.real, {**self.names, "root": str(root)})
         other.policy, other.other = copy.deepcopy(self.policy), copy.deepcopy(self.other)
         return other
 
@@ -371,7 +382,7 @@ def answer(plan, rule, program, argv, earlier):
     def scene():
         os.environ.clear()
         os.environ.update(plan["env"])
-        return Scene(plan["root"], plan["real"], plan["names"])
+        return sys.modules[plan["module"]].Scene(plan["root"], plan["real"], plan["names"])
 
     for action in rule.get("do", []):
         try:
@@ -391,7 +402,7 @@ def answer(plan, rule, program, argv, earlier):
             out, status = ran.stdout, ran.returncode
             err = b"<stderr of git %s>\n" % release_recorder.subcommand(argv).encode() if status else b""
         elif program == "gh":
-            out, err, status = run_gh(scene(), argv)
+            out, err, status = sys.modules[plan["module"]].run_gh(scene(), argv)
         elif program == "tool":
             out, err, status = run_tool(argv, plan["builds"] + sum(old["argv"][:1] == ["build"] for old in earlier))
     if answered:
@@ -402,15 +413,20 @@ def answer(plan, rule, program, argv, earlier):
 # --------------------------------------------------------------------- one call
 
 def install(scene, without, cache):
-    folder = scene.root / "bin"
+    folder, written = scene.root / "bin", scene.root / "bin.new"
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir()
+    written.mkdir()
     for program in PROGRAMS:
         if program != without:
-            target = folder / program
-            target.write_text(SHIM.format(python=sys.executable, real=scene.real, folder=str(Path(__file__).resolve().parent),
-                                          cache=cache, control=str(scene.root / "control"), program=program), "utf-8")
-            target.chmod(0o755)
+            (written / program).write_text(SHIM.format(
+                python=sys.executable, real=scene.real, folder=str(Path(__file__).resolve().parent),
+                cache=cache, control=str(scene.root / "control"), program=program), "utf-8")
+    # Several scenes run at once, each in a thread. A child that another thread starts holds what this
+    # process has open for writing until its `exec`, and a program that is open for writing cannot be
+    # started ("Text file busy"). So another process writes the programs that are started.
+    subprocess.run(["install", "-m", "755", "-t", folder, *sorted(written.iterdir())], check=True)
+    shutil.rmtree(written)
 
 
 def start(scene, spec, command, stop=None):
@@ -429,8 +445,9 @@ def start(scene, spec, command, stop=None):
     scene.builds = getattr(scene, "builds", 0) + 1
     (scene.root / "control").write_bytes(marshal.dumps({
         "real": scene.real, "root": str(scene.root), "log": str(log), "env": env, "names": scene.names,
-        "on": scene.fill(spec.get("on", [])), "stop": stop, "builds": 100 * scene.builds}))
-    request = {"op": "release_txn.call", "args": [spec["call"], *scene.fill(spec.get("args", []))],
+        "on": scene.fill(spec.get("on", [])) + scene.RULES, "stop": stop, "builds": 100 * scene.builds,
+        "module": scene.MODULE, "watch": scene.WATCH and str(scene.root / scene.WATCH)}))
+    request = {"op": scene.OP, "args": [spec["call"], *scene.fill(spec.get("args", []))],
                "kwargs": scene.fill(spec.get("options", {}))}
     done = subprocess.run(command, input=json.dumps(request).encode("utf-8"), cwd=scene.root, env=env,
                           capture_output=True, timeout=90)
@@ -478,21 +495,36 @@ def perform(scene, spec, command, out):
 
 
 def masked(text, root):
-    text = text.replace(str(root), "<ROOT>")
-    return re.sub(r"release-(assets|publish)-\w{8}", r"release-\1-XXXXXXXX", text)
+    key = hashlib.sha256(str(Path(root) / "repo/.git").encode("utf-8")).hexdigest()  # of the bindings
+    text = text.replace(str(root), "<ROOT>").replace(key, "<KEY>")
+    return re.sub(r"(release-assets|release-publish|trailer-parse)-\w{8}", r"\1-XXXXXXXX", text)
 
 
 def stopped(scene, spec, command, stop):
-    """The copy of the scene after a stop at one process: what was left, or None when nothing was
-    stopped, because there are fewer processes."""
-    place = scene.copy(Path(os.environ["HOME"]).resolve() / f"stop-{stop}" / "scene")
+    """The copy of the scene after a stop at one process: what was left, or None and the answer of
+    the side when nothing was stopped, because there were fewer processes."""
+    place = scene.copy(Path(os.environ["HOME"]).resolve() / "-".join(["stop", *map(str, stop)]) / "scene")
     done, entries = start(place, spec, command, stop)
     if done.returncode == 0:
-        return place, None, [], []
+        return place, None, [masked(done.stdout.decode("utf-8", "replace"), place.root)], []
     last = processes(entries[-1:], place.root)[-1].strip()
     state = [masked(line, place.root) for line in place.state()]
     return place, last, [line for line in state if not line.startswith("tmp: ")], \
         [line for line in state if line.startswith("tmp: ")]
+
+
+def stopping_points(scene, entries):
+    """Where a call with these processes is stopped: [WHEN, NUMBER] of each."""
+    if not scene.WATCH:
+        return [["after", number] for number in range(1, len(entries) + 1)]
+    points, last = [], None
+    for number, entry in enumerate(entries, start=1):
+        if number > 1 and entry["marks"] != last:
+            points.append(["before", number])
+        last = entry["marks"]
+        if scene.changes(entry):
+            points.append(["after", number])
+    return points
 
 
 def stop_everywhere(scene, stops, command, out):
@@ -500,20 +532,21 @@ def stop_everywhere(scene, stops, command, out):
 
     before = scene.state()
     _, entries = start(scene.copy(Path(os.environ["HOME"]).resolve() / "whole" / "scene"), stops["call"], command)
+    points = stopping_points(scene, entries)
     with ThreadPoolExecutor(4) as pool:
-        found = list(pool.map(lambda stop: stopped(scene, stops["call"], command, stop), range(1, len(entries) + 1)))
+        found = list(pool.map(lambda stop: stopped(scene, stops["call"], command, stop), points))
     seen = {}
     before = [masked(line, scene.root) for line in before]
-    for number, (place, last, state, left) in enumerate(found, start=1):
+    for (when, number), (place, last, state, left) in zip(points, found):
         if last is None:
-            raise SystemExit(f"process {number} was not reached again")
-        out.append(f"== stopped after process {number}: {masked(last, place.root)}")
+            raise SystemExit(f"process {number} was not reached again: {state[0][:2000]}")
+        out.append(f"== stopped {when} process {number}: {masked(last, place.root)}")
         out += [f"   left {line}" for line in left]
         key = "\n".join(state)
         if key in seen:
-            out.append(f"   the state after process {seen[key]}")
+            out.append(f"   the state {seen[key]}")
             continue
-        seen[key] = number
+        seen[key] = f"{when} process {number}"
         out += ["   " + line for line in list(difflib.unified_diff(before, state, n=0, lineterm=""))[2:]
                 if not line.startswith("@@")]
         resumed = []
@@ -522,13 +555,28 @@ def stop_everywhere(scene, stops, command, out):
         out += [masked(line, place.root) for line in resumed]
 
 
-def main(argv):
+def vary(scene, variants, command, out):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(number, calls):
+        place = scene.copy(Path(os.environ["HOME"]).resolve() / f"variant-{number}" / "scene")
+        lines = []
+        for spec in calls:
+            perform(place, spec, command, lines)
+        return [masked(line, place.root) for line in lines]
+
+    with ThreadPoolExecutor(4) as pool:
+        for name, lines in zip(variants, pool.map(one, range(len(variants)), variants.values())):
+            out += [f"==== {name}", *lines]
+
+
+def main(argv, kind=Scene):
     if len(argv) < 3 or argv[1] != "--":
         raise SystemExit(__doc__)
     spec = json.loads(Path(argv[0]).read_text("utf-8"))
     root = Path(os.environ["HOME"]).resolve() / "scene"
     (root / "tmp").mkdir(parents=True)
-    scene = Scene(root, shutil.which("git"), {"root": str(root)})
+    scene = kind(root, shutil.which("git"), {"root": str(root)})
     scene.start()
     scene.git("repo", "config", "user.name", "Nobody")
     scene.git("repo", "config", "user.email", "nobody@example.invalid")
@@ -536,6 +584,7 @@ def main(argv):
     act_all(scene, spec.get("setup", []), out)
     if "stops" in spec:
         stop_everywhere(scene, spec["stops"], argv[2:], out)
+    vary(scene, spec.get("variants", {}), argv[2:], out)
     for call_spec in spec.get("calls", []):
         perform(scene, call_spec, argv[2:], out)
     text = masked("\n".join(out) + "\n", root)
@@ -544,11 +593,20 @@ def main(argv):
     return 0
 
 
-if __name__ == "__main__":
+def run_as_script(run, *args):
     try:
-        sys.exit(main(sys.argv[1:]))
+        sys.exit(run(*args))
     except SystemExit as stop:
         if isinstance(stop.code, str):
             sys.stderr.write(f"SETUP-FAILED: {stop.code}\n")
             sys.exit(gitops.FAILED)
         raise
+    except Exception:
+        # A broken scene is no result, also when it breaks in the same way on both sides.
+        traceback.print_exc()
+        sys.stderr.write("SETUP-FAILED\n")
+        sys.exit(gitops.FAILED)
+
+
+if __name__ == "__main__":
+    run_as_script(main, sys.argv[1:])

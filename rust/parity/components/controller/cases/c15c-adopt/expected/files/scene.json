@@ -1,0 +1,77 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  ["git", "repo", "switch", "-q", "-c", "milestone/m1"],
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"},
+  {"commit": "repo", "as": "work", "files": {}, "message": "Work\n"}],
+ "variants": {
+  "adopted, then its steps": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "its plan is not committed": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "reset", "-q", "--soft", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "the remote is behind": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "origin", "milestone/m1"], {"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]}],
+  "it has a pull request": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "it has a merged pull request": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, {"merge": 1, "as": "merge"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "it has a closed pull request": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, {"edit": 1, "state": "CLOSED"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "it is on the trunk": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "origin", "milestone/m1:main"]]}],
+  "the trunk moved": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"origin": "main", "as": "later", "files": {"later": "x\n"}}]}],
+  "accepted": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}, {"accept": "m1", "as": "accepted"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "a child is active": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"c1": {"phase": "IMPLEMENTING", "parent_work_item_id": "m1"}}, "active": "c1"}]}],
+  "another item is requested": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", "m2"]},
+   {"call": "binding_lines", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "after an abandoned binding": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"record": "m1/record.abandoned-1.json", "json": {"state": "ABANDONED"}}]},
+   {"call": "binding_entries", "args": ["$root/repo", "$root/runtime", null]}],
+  "no entry": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": null}}]}],
+  "no state file": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"remove": "repo/docs/ai-workflow/WORKFLOW_STATE.json"}]}],
+  "a child": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"parent_work_item_id": "m0"}}}]}],
+  "no base": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"base_commit": null}}}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"base_commit": "$work"}}}]}],
+  "complete without an acceptance": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"accept": "m1", "as": "accepted", "trailer": false}]}],
+  "approved elsewhere": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n"}]}],
+  "the remote branch is ahead": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "origin", "milestone/m1"], {"origin": "milestone/m1", "as": "remote", "files": {"r": "x\n"}}]}],
+  "unrelated": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "checkout", "-q", "--orphan", "o"], ["git", "repo", "commit", "-q", "-m", "All"], ["git", "repo", "branch", "-D", "milestone/m1"], ["git", "repo", "branch", "-m", "o", "milestone/m1"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "everything at once": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "origin", "milestone/m1"], {"origin": "milestone/m1", "as": "remote", "files": {"r": "x\n"}}, {"items": {"m1": {"phase": "MILESTONE_COMPLETE", "parent_work_item_id": "m0", "base_commit": "x", "plan_approval": {}}}}]}],
+  "no remote trunk": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "origin.git", "update-ref", "-d", "refs/heads/main"]]}],
+  "the remote does not answer": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "remote", "set-url", "origin", "../missing.git"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "a record of another item on the trunk": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"bind": "m2", "switch": false, "more": {"state": "PR_OPEN"}}]},
+   {"call": "binding_lines", "args": ["$root/repo", "$root/runtime", null]}],
+  "its record names another branch": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"bind": "m1", "switch": false, "more": {"branch": "other/m1", "state": "CLOSED"}}]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}]
+ }
+}

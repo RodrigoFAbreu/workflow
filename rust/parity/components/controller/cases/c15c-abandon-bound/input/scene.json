@@ -1,0 +1,41 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}],
+ "variants": {
+  "the plan is there": [
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}],
+  "the plan is there, from the trunk": [
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"], "before": [["git", "repo", "switch", "-q", "main"]]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}],
+  "discarded": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"discard": true}]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"]]}],
+  "discarded, on the remote": [
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"], "before": [{"discard": true}, ["git", "repo", "push", "-q", "origin", "milestone/m1"]]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}],
+  "discarded, with a superseded pull request": [
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"], "before": [{"discard": true}, {"change": "m1", "more": {"state": "BRANCH_BOUND", "superseded_prs": [7]}}]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}],
+  "discarded, with a pull request": [
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"], "before": [{"discard": true}, {"change": "m1", "more": {"state": "BRANCH_BOUND", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$policy"}}}]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}],
+  "discarded, after a commit was seen": [
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"], "before": [{"discard": true}, {"change": "m1", "more": {"state": "BRANCH_BOUND", "last_observation": {"tip": "$base", "remote_branch": null, "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}],
+  "no remote trunk": [
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"], "before": [{"discard": true}, ["git", "origin.git", "update-ref", "-d", "refs/heads/main"]]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}],
+  "the branch is gone": [
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"], "before": [{"discard": true}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-D", "milestone/m1"]]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}],
+  "the plan is committed on the trunk": [
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"], "before": [["git", "repo", "switch", "-q", "main"], {"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}, ["git", "repo", "push", "-q", "origin", "main"]]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]}]
+ }
+}

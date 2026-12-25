@@ -1,0 +1,31 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "variants": {
+  "no remote trunk": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [["git", "origin.git", "update-ref", "-d", "refs/heads/main"]]}],
+  "rewritten": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [["git", "repo", "commit", "-q", "--amend", "-m", "Another text"]]}],
+  "rewritten before the first look": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [["git", "repo", "switch", "-q", "--orphan", "x"], {"commit": "repo", "as": "lone", "files": {"lone.txt": "lone\n"}, "message": "Change lone\n"}, ["git", "repo", "branch", "-f", "milestone/m1", "$lone"], ["git", "repo", "switch", "-q", "milestone/m1"]]}],
+  "the remote branch has more": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"origin": "milestone/m1", "as": "server"}]}],
+  "the trunk moved on": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"origin": "main", "as": "later", "files": {"later.txt": "later\n"}}, {"origin": "main", "as": "later2", "files": {"later.txt": "later2\n"}}, {"commit": "repo", "as": "more", "files": {"more.txt": "more\n"}, "message": "Change more\n"}]},
+   {"call": "observe_branch", "args": ["$root/repo", "$root/runtime", "m1", false]},
+   {"call": "observe_branch", "args": ["$root/repo", "$root/runtime", "m1", true]}],
+  "the gate of a notification stays": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"change": "m1", "more": {"last_observation": {"gate": {"code": "x", "streak": 3}, "tip": "$work"}}}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "no work item": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {"m1": null}}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"accept": "m1", "as": "accepted"}, {"items": {"m1": null}}]}],
+  "no state file": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"remove": "repo/docs/ai-workflow/WORKFLOW_STATE.json"}]}]}
+}

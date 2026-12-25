@@ -1,0 +1,12 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}],
+ "stops": {
+  "call": {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+  "then": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}]
+ }
+}

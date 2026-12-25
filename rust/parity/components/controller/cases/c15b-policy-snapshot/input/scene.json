@@ -1,0 +1,6 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"], [["milestone_branches", "pull_request", "auto_merge"], true], [["release", "enabled"], true], [["milestone_branches", "pull_request", "release_notes"], {"path": "notes/{work_item_id}.md", "heading": "Release notes"}]]}],
+ "calls": [
+  {"call": "policy_snapshot", "args": ["$root/repo", "$root/runtime", "m1", "$policy"]}]
+}

@@ -1,0 +1,94 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 69ac8b92d9507054b19718f716d02c31080c2b59
+==== no JSON
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+==== empty
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json cannot be read: Expecting value: line 1 column 1 (char 0)","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json cannot be read: Expecting value: line 1 column 1 (char 0)","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json cannot be read: Expecting value: line 1 column 1 (char 0)","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+==== a list
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+==== null
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#json null
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#json {"m1":null}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition (no record) -> PR_PLANNED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":null,"to_state":"PR_PLANNED"}}
+==== another version
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+==== an unknown state
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+==== a branch as a number
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+==== another work item
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record for m1 names m2","evidence":{"work_item_id":"m1","branch":null,"exits":[]}}
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record for m1 names m2","evidence":{"work_item_id":"m1","branch":null,"exits":[]}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record for m1 names m2","evidence":{"work_item_id":"m1","branch":null,"exits":[]}}
+==== not UTF-8
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json cannot be read: 'utf-8' codec can't decode byte 0xff in position 1: invalid start byte","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+==== null and a new one
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_BOUND", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record for m1 was created concurrently","evidence":{"work_item_id":"m1","branch":null,"exits":[]}}
+==== a folder
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/runtime/repositories/key/milestones/m1.json cannot be read: [Errno 21] Is a directory: '<ROOT>/runtime/repositories/key/milestones/m1.json'","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/runtime/repositories/key/milestones/m1.json"}}
+==== no folder
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#json {}
+== abandoned_records ["$root/repo", "$root/runtime", "m1"]
+#json []
+== retire_abandoned ["$root/repo", "$root/runtime", "m1"]
+#json null
+==== lists
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#json {"m1":{"binding_generation":1,"branch":"b","schema_version":1,"state":"BRANCH_BOUND","trunk":"main","work_item_id":"m1"},"m10":{"binding_generation":1,"branch":"b","schema_version":1,"state":"BRANCH_BOUND","trunk":"main","work_item_id":"m10"},"m2":{"binding_generation":1,"branch":"b","schema_version":1,"state":"BRANCH_BOUND","trunk":"main","work_item_id":"m2"}}
+== abandoned_records ["$root/repo", "$root/runtime", "m1"]
+#json [[1,{"binding_generation":1,"branch":"b","n":"1","schema_version":1,"state":"ABANDONED","trunk":"main","work_item_id":"m1"}],[2,{"binding_generation":1,"branch":"b","n":"2","schema_version":1,"state":"ABANDONED","trunk":"main","work_item_id":"m1"}],[10,{"binding_generation":1,"branch":"b","n":"10","schema_version":1,"state":"ABANDONED","trunk":"main","work_item_id":"m1"}]]
+== retire_abandoned ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing to retire the BRANCH_BOUND binding of m1","evidence":{"work_item_id":"m1","branch":null,"exits":[]}}
+== retire_abandoned ["$root/repo", "$root/runtime", "m1"]
+#json null
+   +milestones/m1.abandoned-11.json: {"binding_generation": 1, "branch": "b", "new": 1, "schema_version": 1, "state": "ABANDONED", "trunk": "main", "work_item_id": "m1"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "new": 1, "schema_version": 1, "state": "ABANDONED", "trunk": "main", "work_item_id": "m1"}
+== retire_abandoned ["$root/repo", "$root/runtime", "m1"]
+#json null
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "n": "2", "schema_version": 1, "state": "ABANDONED", "trunk": "main", "work_item_id": "m1"}
+== live_records ["$root/repo", "$root/runtime", "m1"]
+#json {"m10":{"binding_generation":1,"branch":"b","schema_version":1,"state":"BRANCH_BOUND","trunk":"main","work_item_id":"m10"},"m2":{"binding_generation":1,"branch":"b","schema_version":1,"state":"BRANCH_BOUND","trunk":"main","work_item_id":"m2"}}
+==== a damaged policy
+work = eed5fb1e53cca74caa51dd2e9b8f0cc99a06287c
+== discover_on_branch ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the policy snapshot of the m1 binding is damaged","evidence":{"work_item_id":"m1","branch":null,"exits":[]}}

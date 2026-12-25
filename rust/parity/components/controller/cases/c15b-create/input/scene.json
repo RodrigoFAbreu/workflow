@@ -1,0 +1,34 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"]]},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "variants": {
+  "refused": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["gh", "create"], "exit": 1, "err": "it broke\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "its answer lost": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["gh", "create"], "exit": 1, "err": "it broke\n", "late": true}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "no URL": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["gh", "create"], "late": true, "out": "done\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "another base": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["gh", "view"], "nth": 1, "do": [{"edit": 1, "shown": {"baseRefName": "other"}}]}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "closed at once": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["gh", "view"], "nth": 1, "do": [{"edit": 1, "state": "CLOSED"}]}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "a title that is none": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"commit": "repo", "as": "retitle", "files": {"plans/m1.md": "# Plan\n\nPull request title: `no type`\n\nThe plan.\n"}, "message": "Change retitle\n"}]}],
+  "no title": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"commit": "repo", "as": "retitle", "files": {"plans/m1.md": "# Plan\n\n\nThe plan.\n"}, "message": "Change retitle\n"}]}],
+  "no plan": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"remove": "repo/plans/m1.md"}, {"commit": "repo", "as": "retitle", "files": {"retitle.txt": "retitle\n"}, "message": "Change retitle\n"}]}],
+  "the trunk got the branch": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [["git", "repo", "push", "-q", "origin", "milestone/m1"], {"change": "m1", "more": {"state": "PR_PLANNED", "last_observation": {"tip": "$work", "remote_branch": "$work", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}, ["git", "repo", "push", "-q", "origin", "HEAD:main"]]}],
+  "the trunk got the accepted branch": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"change": "m1", "more": {"state": "PR_PLANNED", "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}, ["git", "repo", "push", "-q", "origin", "HEAD:main"]]}]}
+}

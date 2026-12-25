@@ -6,6 +6,7 @@ mod decision;
 mod forge;
 mod gitops;
 mod identity;
+mod milestone_branch;
 mod policy;
 mod release_txn;
 mod rounds;
@@ -32,6 +33,7 @@ const GROUPS: &[&[(&str, Op)]] = &[
     gitops::OPS,
     forge::OPS,
     identity::OPS,
+    milestone_branch::OPS,
     policy::OPS,
     release_txn::OPS,
     schema::OPS,

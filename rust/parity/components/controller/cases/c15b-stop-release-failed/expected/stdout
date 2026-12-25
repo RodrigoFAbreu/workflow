@@ -1,0 +1,23 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 6528616df2bf1bb0a0c626aa9393e9ad9ec697b9
+work = 5b21a9f2fb739fa6b086095705c6fcf5298beb7c
+accepted = c0063229aa314bb197ee4eaa188461a171f5623b
+squash = 9f6c674d4b0cab4e0c84780fdd45115a074fa815
+== stopped after process 6: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"gate":{"code":"release_failed","work_item_id":"m1","branch":"milestone/m1","message":"pull request #1 was squash-merged as 9f6c674d4b0cab4e0c84780fdd45115a074fa815, but its release did not publish: the main.yml run(s) for 9f6c674d4b0cab4e0c84780fdd45115a074fa815 did not succeed: run 100 attempt 1 (completed, failure) https://github.com/owner/name/actions/runs/100. The Controller builds, tags and publishes nothing, and does not close out; the next step classifies the commit again, so a re-run, a hand publication or a later trunk run that publishes the release settles this gate","exits":["re-run the failed jobs of https://github.com/owner/name/actions/runs/100 on GitHub (the release transaction resumes safely)","publish by hand with `tools/release.py` (`docs/guide/ci-and-releases.md`, \"Checking a release by hand\"); the next step classifies the commit again and settles"],"merge_method":"squash","waitable":false,"class":"blocker"}},"events":["release_failed"]}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:01Z", "binding_generation": 1, "detail": "the main.yml run(s) for 9f6c674d4b0cab4e0c84780fdd45115a074fa815 did not succeed: run 100 attempt 1 (completed, failure) https://github.com/owner/name/actions/runs/100", "event": "release_failed", "merge_commit": "9f6c674d4b0cab4e0c84780fdd45115a074fa815", "state": "MERGED_SQUASHED"}
+== step ["$root/repo", "$root/runtime", "m1"]
+#json {"outcome":{"gate":{"code":"release_failed","work_item_id":"m1","branch":"milestone/m1","message":"pull request #1 was squash-merged as 9f6c674d4b0cab4e0c84780fdd45115a074fa815, but its release did not publish: the main.yml run(s) for 9f6c674d4b0cab4e0c84780fdd45115a074fa815 did not succeed: run 100 attempt 1 (completed, failure) https://github.com/owner/name/actions/runs/100. The Controller builds, tags and publishes nothing, and does not close out; the next step classifies the commit again, so a re-run, a hand publication or a later trunk run that publishes the release settles this gate","exits":["re-run the failed jobs of https://github.com/owner/name/actions/runs/100 on GitHub (the release transaction resumes safely)","publish by hand with `tools/release.py` (`docs/guide/ci-and-releases.md`, \"Checking a release by hand\"); the next step classifies the commit again and settles"],"merge_method":"squash","waitable":false,"class":"blocker"}},"events":[]}
+== stopped after process 11: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   the state after process 6
+== stopped after process 16: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   the state after process 6
+== stopped after process 21: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   the state after process 6
+== stopped after process 24: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   the state after process 6
+== stopped after process 26: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   the state after process 6
+== stopped after process 29: git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   the state after process 6
