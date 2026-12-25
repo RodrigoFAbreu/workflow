@@ -1,0 +1,30 @@
+{
+ "id": "m10a-script-folder-missing",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.fetch",
+  "rust_op": "retention.fetch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "t",
+    "script": "none/scripts/workflow_retention.py"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ]
+  ]
+ }
+}

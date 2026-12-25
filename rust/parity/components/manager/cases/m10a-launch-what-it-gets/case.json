@@ -1,0 +1,73 @@
+{
+ "id": "m10a-launch-what-it-gets",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.launch",
+  "rust_op": "retention.launch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "root": "t",
+    "script": "{W}/s/scripts/workflow_retention.py",
+    "args": []
+   },
+   {
+    "root": "t",
+    "script": "{W}/s/./scripts/workflow_retention.py",
+    "args": [
+     "archive",
+     "a b",
+     "",
+     "--apply",
+     "-c",
+     "\u00e9"
+    ]
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ],
+   [
+    "write",
+    "s/scripts/workflow_retention.py",
+    "import json, os, sys\nhide = lambda text: text.replace(\"{W}\", \"<w>\")\nprint(json.dumps({\n    \"argv\": [hide(a) for a in sys.argv], \"cwd\": hide(os.getcwd()), \"input\": sys.stdin.read(),\n    \"null\": os.path.samestat(os.fstat(0), os.stat(\"/dev/null\")),\n    \"flags\": [sys.flags.isolated, sys.flags.dont_write_bytecode],\n    \"leads\": [os.getpgrp() == os.getpid(), os.getsid(0) == os.getpid()],\n    \"env\": {name: os.environ.get(name) for name in (\"KEEP\", \"EMPTY\", \"GIT_DIR\", \"PYTHONPATH\", \"GONE\")},\n    \"beside\": os.path.dirname(os.path.abspath(__file__)) in sys.path}))\n"
+   ],
+   [
+    "write",
+    "s/scripts/json.py",
+    "raise SystemExit(9)\n"
+   ],
+   [
+    "env",
+    "KEEP",
+    "b:\u00e9 x"
+   ],
+   [
+    "env",
+    "EMPTY",
+    ""
+   ],
+   [
+    "env",
+    "GIT_DIR",
+    "/x"
+   ],
+   [
+    "env",
+    "PYTHONPATH",
+    "/y"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "m10a-notes-not-utf-8",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.notes",
+  "rust_op": "retention.notes",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  "b:/n\u00e9"
+ ],
+ "kwargs": {
+  "world": []
+ }
+}

@@ -1,0 +1,29 @@
+# Differences between the Manager's retention.py and its port (rust/parity/README.md, "Defect register").
+
+# Of a report too: the whole report is refused, also when Python would ignore the field that holds the text.
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["m10a-report-lone-surrogate"]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["m10a-report-deep"]
+
+[[defect]]
+id = "DIV-RETENTION-PYTHON"
+kind = "divergence"
+description = "The retention script runs with the python3 on the PATH that the script itself gets, where Python uses the interpreter that runs the Manager (D-032). One that is missing, does not start, does not tell its version or is older than 3.11, which the Manager's own package requires, gives no report, with that as the cause."
+link = ""
+cases = [
+  "m10a-python-missing",
+  "m10a-python-not-executable",
+  "m10a-python-old",
+  "m10a-python-silent",
+]
+
+[[defect]]
+id = "DIV-MANAGER-GIT-CHILD"
+kind = "divergence"
+description = "How Git is started and stopped. Python closes every other file descriptor in the child. The port starts Git with the standard library and without unsafe code (D-020), so a descriptor that the Manager inherited without close-on-exec reaches Git. The port does not look at which locales are installed (D-009): when LANG or LC_CTYPE names one that is not, Python gives Git and the retention script LC_CTYPE=C.UTF-8, as both do for the C locale, and the port does not; where C.UTF-8 itself is missing, only the port gives it. When Git runs too long, Python closes its own ends of the pipes at once; the port reads for up to two more seconds while a child of Git holds them. The call has failed either way."
+link = "docs/rust-port/DECISIONS.md"
+cases = []

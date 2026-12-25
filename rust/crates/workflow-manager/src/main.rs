@@ -7,6 +7,7 @@
 use std::path::Path;
 
 use workflow_manager::source::{Pins, SourceError, PUBLISHED_RELEASES};
+use workflow_platform::process::start_launcher_if_asked;
 
 /// The trust root: the pins compiled into this binary, and nothing else. No option, variable or
 /// file adds to them.
@@ -15,6 +16,7 @@ fn published_pins() -> Result<Pins, SourceError> {
 }
 
 fn main() -> Result<(), String> {
+    start_launcher_if_asked();
     let pins = published_pins().and_then(|pins| pins.versions());
     println!(
         "{} ({} pinned releases)",

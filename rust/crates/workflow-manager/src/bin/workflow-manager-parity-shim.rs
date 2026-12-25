@@ -9,8 +9,10 @@ use std::io::{Read, Write};
 use std::process::ExitCode;
 
 use workflow_manager::parity_ops::respond;
+use workflow_platform::process::start_launcher_if_asked;
 
 fn main() -> ExitCode {
+    start_launcher_if_asked();
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {

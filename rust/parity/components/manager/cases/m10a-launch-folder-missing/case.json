@@ -1,0 +1,47 @@
+{
+ "id": "m10a-launch-folder-missing",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.launch",
+  "rust_op": "retention.launch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "root": "t",
+    "script": "none/scripts/workflow_retention.py"
+   },
+   {
+    "root": "t",
+    "script": "none/./x/../y.py"
+   },
+   {
+    "root": "t",
+    "script": "file/x.py"
+   },
+   {
+    "root": "t",
+    "script": "none//it's/x.py"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ],
+   [
+    "write",
+    "file",
+    ""
+   ]
+  ]
+ }
+}

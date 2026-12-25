@@ -9,14 +9,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::{OsStr, OsString};
 use std::fmt;
 use std::fs;
-use std::io::{Read, Write};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
-use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::{Path, PathBuf};
-use std::process::{Command as Process, Stdio};
 use std::rc::Rc;
-use std::sync::mpsc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::conv::{py_int_from_str, PyInt};
@@ -25,11 +21,12 @@ use workflow_core::pyfmt::{
     decode_text_mode, is_decimal, posixpath, py_repr_str, py_strip, splitlines,
 };
 use workflow_core::sys_access::writable_and_searchable;
+use workflow_platform::process::{Command as Process, Input, Interrupts};
 use workflow_pyvalue::value::Value;
 
 use crate::child_env::child_env;
 use crate::installation::{self, Installation, InstallationError};
-use crate::pyops::shell_quoted;
+use crate::pyops::{returncode, shell_quoted};
 use crate::release::{self, Natural, ReleaseError, STATE_TEMPLATES};
 use crate::source::{self, Environ};
 
@@ -353,27 +350,12 @@ pub fn git_argv(repo: &Path, args: &[&str]) -> Vec<OsString> {
 
 pub type Environment = BTreeMap<OsString, OsString>;
 
-/// CPython sets `LC_CTYPE` in its own environment when it starts in the C or POSIX locale, so
-/// the published Manager's Git receives it. (A locale that is named but not installed is not
-/// detected here.)
-fn coerce_c_locale(env: &mut Environment) {
-    let set = |key: &str| env.get(OsStr::new(key)).filter(|value| !value.is_empty());
-    if set("LC_ALL").is_some() || set("PYTHONCOERCECLOCALE").is_some_and(|v| v == "0") {
-        return;
-    }
-    let ctype = set("LC_CTYPE").or_else(|| set("LANG"));
-    if ctype.is_none_or(|name| name == "C" || name == "POSIX") {
-        env.insert("LC_CTYPE".into(), "C.UTF-8".into());
-    }
-}
-
 /// The hermetic environment made from `inherited`.
 fn hermetic(
     mut env: Environment,
     extra_config: &[(String, String)],
     drop_config_parameters: bool,
 ) -> Environment {
-    coerce_c_locale(&mut env);
     for name in REPOSITORY_SELECTORS {
         env.remove(OsStr::new(name));
     }
@@ -415,78 +397,22 @@ pub fn git_env(
     hermetic(child_env(target), extra_config, drop_config_parameters)
 }
 
-/// `subprocess.Popen`'s search of the child's `PATH`: the first entry that starts wins.
-fn spawn(argv: &[OsString], env: &Environment, piped: bool) -> Option<std::process::Child> {
-    let path = env.get(OsStr::new("PATH"));
-    let path = path.map_or(b"/bin:/usr/bin".as_slice(), |p| p.as_bytes());
-    path.split(|b| *b == b':').find_map(|directory| {
-        let directory = if directory.is_empty() {
-            b".".as_slice()
-        } else {
-            directory
-        };
-        let program = [directory, b"/", argv[0].as_bytes()].concat();
-        let mut command = Process::new(OsString::from_vec(program));
-        command.arg0(&argv[0]).args(&argv[1..]);
-        command.env_clear().envs(env);
-        command.stdout(Stdio::piped()).stderr(Stdio::piped());
-        if piped {
-            command.stdin(Stdio::piped());
-        }
-        command.spawn().ok()
-    })
-}
-
-/// `subprocess.run(..., capture_output=True, timeout=...)`: exit status (or minus the signal),
-/// standard output and standard error. `None` when the program did not run or ran too long.
+/// `subprocess.run(..., capture_output=True, timeout=...)`: `Popen.returncode`, standard output
+/// and standard error. `None` when the program did not run or ran too long.
 fn communicate(
     argv: &[OsString],
     env: &Environment,
     input: Option<Vec<u8>>,
     timeout: Duration,
 ) -> Option<(i32, Vec<u8>, Vec<u8>)> {
-    let deadline = Instant::now() + timeout;
-    let mut child = spawn(argv, env, input.is_some())?;
-    if let (Some(input), Some(mut stdin)) = (input, child.stdin.take()) {
-        // A child that exits early closes the pipe, which Python ignores too.
-        std::thread::spawn(move || stdin.write_all(&input));
-    }
-    let (send, receive) = mpsc::channel();
-    let pipes: [Box<dyn Read + Send>; 2] = [
-        Box::new(child.stdout.take()?),
-        Box::new(child.stderr.take()?),
-    ];
-    for (index, mut pipe) in pipes.into_iter().enumerate() {
-        let send = send.clone();
-        std::thread::spawn(move || {
-            let mut bytes = Vec::new();
-            let _ = pipe.read_to_end(&mut bytes);
-            let _ = send.send((index, bytes));
-        });
-    }
-    let mut outputs = [Vec::new(), Vec::new()];
-    let mut status = None;
-    let finished = (0..2).all(|_| {
-        let left = deadline.saturating_duration_since(Instant::now());
-        let received = receive.recv_timeout(left);
-        received.map(|(i, bytes)| outputs[i] = bytes).is_ok()
-    });
-    while finished && status.is_none() && Instant::now() < deadline {
-        status = child.try_wait().ok()?;
-        if status.is_none() {
-            std::thread::sleep(Duration::from_millis(1));
-        }
-    }
-    let Some(status) = status else {
-        let _ = child.kill();
-        let _ = child.wait();
-        return None;
-    };
-    let code = status
-        .code()
-        .unwrap_or_else(|| -status.signal().unwrap_or(1));
-    let [stdout, stderr] = outputs;
-    Some((code, stdout, stderr))
+    let done = Process::new(&argv[0])
+        .args(&argv[1..])
+        .env(env)
+        .input(input.map_or(Input::Inherit, Input::Bytes))
+        .timeout(timeout)
+        .run(&Interrupts::never())
+        .ok()?;
+    (!done.timed_out).then(|| (returncode(done.status), done.stdout, done.stderr))
 }
 
 /// The one Git entry point of the read-only paths. `raw` is for `-z` output that carries
@@ -1626,37 +1552,12 @@ fn surrogate_text(bytes: &[u8]) -> String {
 
 #[cfg(test)]
 mod tests {
+    use std::time::Instant;
+
     use super::*;
 
     fn environment(pairs: &[(&str, &str)]) -> Environment {
         pairs.iter().map(|(k, v)| (k.into(), v.into())).collect()
-    }
-
-    #[test]
-    fn the_c_locale_is_coerced_as_python_does_at_startup() {
-        let coerced: [&[(&str, &str)]; 5] = [
-            &[],
-            &[("LANG", "C")],
-            &[("LANG", "POSIX"), ("LC_ALL", "")],
-            &[("LANG", "en_US.UTF-8"), ("LC_CTYPE", "C")],
-            &[("PYTHONCOERCECLOCALE", "warn")],
-        ];
-        for given in coerced {
-            let mut env = environment(given);
-            coerce_c_locale(&mut env);
-            assert_eq!(env[OsStr::new("LC_CTYPE")], "C.UTF-8", "{given:?}");
-        }
-        let kept: [&[(&str, &str)]; 4] = [
-            &[("LC_ALL", "C")],
-            &[("LANG", "C.UTF-8")],
-            &[("LANG", "C"), ("PYTHONCOERCECLOCALE", "0")],
-            &[("LC_CTYPE", "C.UTF-8"), ("LANG", "C")],
-        ];
-        for given in kept {
-            let mut env = environment(given);
-            coerce_c_locale(&mut env);
-            assert_eq!(env, environment(given));
-        }
     }
 
     #[test]

@@ -1,0 +1,62 @@
+{
+ "id": "m10a-ended-by-a-signal",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.fetch",
+  "rust_op": "retention.fetch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "t",
+    "script": "{W}/s0/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s1/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s2/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s3/scripts/workflow_retention.py"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ],
+   [
+    "write",
+    "s0/scripts/workflow_retention.py",
+    "import os, sys\nsys.stderr.write('last\\n')\nsys.stderr.flush()\nos.kill(os.getpid(), 9)\n"
+   ],
+   [
+    "write",
+    "s1/scripts/workflow_retention.py",
+    "import os, sys\nsys.stderr.write('last\\n')\nsys.stderr.flush()\nos.kill(os.getpid(), 15)\n"
+   ],
+   [
+    "write",
+    "s2/scripts/workflow_retention.py",
+    "import os, sys\nsys.stderr.write('last\\n')\nsys.stderr.flush()\nos.kill(os.getpid(), 6)\n"
+   ],
+   [
+    "write",
+    "s3/scripts/workflow_retention.py",
+    "raise SystemExit(256 + 7)\n"
+   ]
+  ]
+ }
+}

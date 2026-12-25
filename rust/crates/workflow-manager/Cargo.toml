@@ -16,6 +16,11 @@ path = "src/main.rs"
 name = "workflow-manager-parity-shim"
 path = "src/bin/workflow-manager-parity-shim.rs"
 
+# It is its own launcher, so it has a main of its own.
+[[test]]
+name = "retention"
+harness = false
+
 [dependencies]
 workflow-core = { path = "../workflow-core" }
 workflow-platform = { path = "../workflow-platform" }

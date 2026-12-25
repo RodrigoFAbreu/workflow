@@ -1,6 +1,9 @@
 //! What Python's operators do with a JSON value of an unexpected type. The Manager reads its
 //! documents without checking them first, so these exceptions are part of its behaviour.
 
+use std::os::unix::process::ExitStatusExt;
+use std::process::ExitStatus;
+
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::py_repr_str;
 use workflow_pyvalue::pynum::Num;
@@ -155,4 +158,10 @@ pub(crate) fn shell_quoted(text: &str) -> String {
         return text.to_owned();
     }
     format!("'{}'", text.replace('\'', "'\"'\"'"))
+}
+
+/// `Popen.returncode`: the exit status, or minus the signal that ended the program.
+pub(crate) fn returncode(status: ExitStatus) -> i32 {
+    let signal = || -status.signal().unwrap_or(1);
+    status.code().unwrap_or_else(signal)
 }

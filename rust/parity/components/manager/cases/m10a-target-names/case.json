@@ -1,0 +1,61 @@
+{
+ "id": "m10a-target-names",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.fetch",
+  "rust_op": "retention.fetch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "t",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "{W}/t",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t/../t/.",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "alias",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "a b",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ],
+   [
+    "symlink",
+    "t",
+    "alias"
+   ],
+   [
+    "write",
+    "a b/scripts/workflow_retention.py",
+    ""
+   ],
+   [
+    "write",
+    "s/scripts/workflow_retention.py",
+    "import json, sys\nsys.stdout.write(json.dumps({'schema_version': 1, 'kind': 'retention-report', 'complete': True, 'read_errors': [], 'repository': 'o/r', 'archive_dir': '/a', 'ttl_days': 30, 'keep_recent': 3, 'finished': [], 'kept_recent': [], 'not_finished': [], 'totals': {'finished': 0, 'finished_folder_bytes': 0, 'archives': 0, 'prunable': 0}, 'removing': []} | {'argv': [a.replace('{W}', '<w>') for a in sys.argv]}))\n"
+   ]
+  ]
+ }
+}

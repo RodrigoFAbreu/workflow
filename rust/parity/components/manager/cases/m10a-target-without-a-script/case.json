@@ -1,0 +1,91 @@
+{
+ "id": "m10a-target-without-a-script",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.fetch",
+  "rust_op": "retention.fetch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "t",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t/",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "./t/../t",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "it's",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "d",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "e",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "f",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "absent",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "b:n\u00e9",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": "",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   },
+   {
+    "target": ".",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "s/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": true, \"read_errors\": [], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [], \"kept_recent\": [], \"not_finished\": [], \"totals\": {\"finished\": 0, \"finished_folder_bytes\": 0, \"archives\": 0, \"prunable\": 0}, \"removing\": []}')\nsys.exit(0)\n"
+   ],
+   [
+    "mkdir",
+    "t"
+   ],
+   [
+    "mkdir",
+    "it's"
+   ],
+   [
+    "mkdir",
+    "d/scripts/workflow_retention.py"
+   ],
+   [
+    "mkdir",
+    "e/scripts"
+   ],
+   [
+    "write",
+    "f/scripts",
+    ""
+   ]
+  ]
+ }
+}

@@ -183,7 +183,7 @@ impl Command {
                 .map_err(|e| self.blame(e).into())
             }
             Place::OwnSession(_) => {
-                let report = Report::new()?;
+                let report = Report::new().map_err(of_the_launcher)?;
                 let child = self
                     .start(report.command(&self.program))
                     .map_err(|e| self.blame(e))?;
@@ -210,10 +210,6 @@ impl Command {
     /// descriptor of this process. Without a program there is no process left.
     pub fn hand_over(&self, streams: Streams<'_>) -> Result<std::process::Child, StartError> {
         self.refuse_bad_strings()?;
-        let of_the_launcher = |error| StartError {
-            part: StartPart::Launcher,
-            error,
-        };
         let report = Report::new().map_err(of_the_launcher)?;
         let pipe = streams.lock.and(Some(streams.input));
         let slot = streams.lock.unwrap_or(streams.input);
@@ -311,6 +307,14 @@ impl Command {
             StartPart::Directory
         };
         StartError { part, error }
+    }
+}
+
+/// The program was not started.
+fn of_the_launcher(error: io::Error) -> StartError {
+    StartError {
+        part: StartPart::Launcher,
+        error,
     }
 }
 

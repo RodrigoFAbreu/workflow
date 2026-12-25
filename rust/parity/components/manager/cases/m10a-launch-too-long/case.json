@@ -1,0 +1,76 @@
+{
+ "id": "m10a-launch-too-long",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.launch",
+  "rust_op": "retention.launch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "root": "t",
+    "script": "{W}/s0/scripts/workflow_retention.py",
+    "timeout": 1
+   },
+   {
+    "root": "t",
+    "script": "{W}/s1/scripts/workflow_retention.py",
+    "timeout": 1
+   },
+   {
+    "root": "t",
+    "script": "{W}/s2/scripts/workflow_retention.py",
+    "timeout": 1
+   },
+   {
+    "root": "t",
+    "script": "{W}/s3/scripts/workflow_retention.py",
+    "timeout": 1
+   },
+   {
+    "root": "t",
+    "script": "{W}/s4/scripts/workflow_retention.py",
+    "timeout": 1
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ],
+   [
+    "write",
+    "s0/scripts/workflow_retention.py",
+    "import time; time.sleep(60)"
+   ],
+   [
+    "write",
+    "s1/scripts/workflow_retention.py",
+    "import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(60)"
+   ],
+   [
+    "write",
+    "s2/scripts/workflow_retention.py",
+    "import subprocess, sys\nsubprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\n"
+   ],
+   [
+    "write",
+    "s3/scripts/workflow_retention.py",
+    "import subprocess, sys\nsubprocess.Popen([sys.executable, '-c', 'import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(60)'])\n"
+   ],
+   [
+    "write",
+    "s4/scripts/workflow_retention.py",
+    "import subprocess, sys\nsubprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\nimport time; time.sleep(60)"
+   ]
+  ]
+ }
+}
