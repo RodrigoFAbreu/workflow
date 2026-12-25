@@ -1,5 +1,5 @@
 {
-  "commit": "4480f79a48ff7bc662dc15c9329add2f086102da",
+  "commit": "fea77c8999e609c20032ca51ac98b66f1f2a3dc3",
   "modules": {
     "test_bootstrap.py": {
       "TestBootstrapDoesNotClobberTheRepositorysOwnFiles": [10, 0],
@@ -10,6 +10,7 @@
       "TestInterruptedOperationsAreRerunnable": [3, 0],
       "TestManagerRootAlias": [4, 0],
       "TestNoRuntimeDependencyOnTheUpstreamRepository": [2, 0],
+      "TestNothingOutsideTheRepositoryIsTouched": [18, 0],
       "TestPreExistingRepositoryContentIsRespected": [5, 0],
       "TestRecognition": [5, 0],
       "TestReleaseContentIsCheckedBeforeItIsInstalled": [4, 0],
@@ -26,6 +27,11 @@
       "TestBootstrappedRepositorySatisfiesTheFrozenSuite": [0, 7],
       "TestCliDrivesTheSameOperations": [3, 0],
       "TestUpdatePreservesLiveWorkItemState": [5, 0]
+    },
+    "test_child_env.py": {
+      "TestEveryChild": [4, 0],
+      "TestNoChildIsForgotten": [1, 0],
+      "TestThePath": [4, 0]
     },
     "test_compatibility.py": {
       "TestClassifiersMatchTheWorkflow": [4, 0],
@@ -80,6 +86,7 @@
       "TestDriveToSelfReviewingImplementation": [2, 0]
     },
     "test_docs.py": {
+      "BacklogPageTest": [4, 0],
       "CommandRuleTest": [4, 0],
       "LinkRuleTest": [17, 0],
       "LiveRepositoryTest": [3, 0],
@@ -131,7 +138,7 @@
       "TestProblemLines": [7, 0],
       "TestProgramName": [2, 0],
       "TestRecordRows": [6, 0],
-      "TestRefusals": [9, 0],
+      "TestRefusals": [11, 0],
       "TestReleaseRows": [18, 0],
       "TestSuccessNext": [3, 0],
       "TestTargetRows": [9, 0],
@@ -157,7 +164,7 @@
     },
     "test_operator_ux_report.py": {
       "TestCollisionAndDriftFindings": [2, 0],
-      "TestReportSteps": [13, 0],
+      "TestReportSteps": [14, 0],
       "TestStatusBlock": [16, 0],
       "TestStatusContainment": [10, 0],
       "TestWorkflowDataInTheReport": [11, 0]
@@ -360,7 +367,7 @@
     "test_retention_run.py": {
       "TestAgeOnlyConfirmedRun": [1, 0],
       "TestDocsSayExitCodes": [3, 0],
-      "TestEndToEnd": [1, 0],
+      "TestEndToEnd": [2, 0],
       "TestNeverPrune": [3, 0],
       "TestNoRemovalWithoutVerification": [2, 0],
       "TestOrder": [3, 0],
@@ -380,6 +387,7 @@
       "TestNextStep": [4, 0],
       "TestNoWrites": [1, 0],
       "TestNotAvailable": [8, 0],
+      "TestOnlyTheReleasesCopyRuns": [12, 0],
       "TestOperatorWording": [8, 0],
       "TestPruneLine": [4, 0],
       "TestRealScript": [3, 0],
@@ -415,7 +423,8 @@
       "TestPruneJson": [5, 0],
       "TestPruneStops": [8, 0],
       "TestPure": [2, 0],
-      "TestRunHelpers": [2, 0]
+      "TestRunHelpers": [2, 0],
+      "TestTheCopyOutlivesATimedOutScript": [3, 0]
     },
     "test_retention_unattended_run.py": {
       "TestArgumentRefusals": [4, 0],

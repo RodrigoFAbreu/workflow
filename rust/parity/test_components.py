@@ -7,6 +7,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -32,6 +33,7 @@ from test_changed import git
 from test_fingerprint import example_fingerprint
 
 HERE = Path(__file__).resolve().parent
+WORKFLOW_JOBS = [f"parity ({i})" for i in "1234"]
 CRATES = {"workflow": ["workflow-core"], "workflow-core": ["workflow-pyast"], "workflow-pyast": [],
           "alpha-crate": ["workflow-core"], "beta-crate": []}
 #: Both sides print the same line but for the build id, which the component normalizes.
@@ -213,7 +215,7 @@ class IsolationTest(RepositoryTest):
     def test_adding_beta_touches_no_other_component(self):
         repo = self.repo
         before = repo.digests()
-        self.assertEqual(repo.jobs(), ["parity (1)", "parity (2)", "parity (alpha 1)"])
+        self.assertEqual(repo.jobs(), [*WORKFLOW_JOBS, "parity (alpha 1)"])
         repo.component("beta", ["beta-crate"], shards=2)
         repo.commit("add beta")
         after = repo.digests()
@@ -221,7 +223,7 @@ class IsolationTest(RepositoryTest):
         for name in before:
             self.assertEqual(repo.selected(repo.base, name), (False, []))
         self.assertEqual(repo.selected(repo.base, "beta"), (True, ["beta-1", "beta-2"]))
-        self.assertEqual(repo.jobs(), ["parity (1)", "parity (2)", "parity (alpha 1)", "parity (beta 1)", "parity (beta 2)"])
+        self.assertEqual(repo.jobs(), [*WORKFLOW_JOBS, "parity (alpha 1)", "parity (beta 1)", "parity (beta 2)"])
         # Deleting it again selects nothing either.
         base = repo.head()
         shutil.rmtree(repo.harness / "components/beta")
@@ -371,15 +373,14 @@ class EndToEndTest(RepositoryTest):
     def test_every_component_runs_full_live(self):
         verdict = self.pipeline("schedule")
         self.assertEqual(sorted(p.name for p in self.reports.glob("*.json")),
-                         ["both-1.json", "both-2.json", "both-alpha-1.json",
-                          "check-1.json", "check-2.json", "check-alpha-1.json"])
+                         [f"{command}-{shard}.json" for command in ("both", "check") for shard in (*"1234", "alpha-1")])
         both = self.report("both-alpha-1.json")
         self.assertEqual(both["component"], "alpha")
         self.assertEqual(both["live"], dict.fromkeys(("alpha-1", "alpha-2"), "forced-full"))
         self.assertEqual(both["summary"], {"PASS": 2})
         self.assertNotEqual(both["fingerprint"]["id"], self.report("both-1.json")["fingerprint"]["id"])
         self.assertEqual(self.report("both-1.json")["component"], "workflow")
-        self.assertEqual({self.shard_full(s) for s in ("1", "2", "alpha-1")}, {"full=true"})
+        self.assertEqual({self.shard_full(s) for s in (*"1234", "alpha-1")}, {"full=true"})
         self.assertEqual(verdict(), {"full": "true", "proof": "false"})
 
     def test_the_verdict_refuses_missing_repeated_and_unknown_reports(self):
@@ -418,7 +419,7 @@ class EndToEndTest(RepositoryTest):
                 repo.commit("alpha only")
                 verdict = self.pipeline("pull_request", "refs/pull/1/merge")
                 checked = {}
-                for shard in (1, 2):
+                for shard in components.workflow().indexes:
                     self.assertEqual(self.report(f"both-{shard}.json")["live"], {})
                     checked.update((cid, status) for cid, status, _ in self.report(f"check-{shard}.json")["cases"])
                 self.assertEqual(checked, dict.fromkeys(("wf-1", "wf-2", "wf-3", "wf-4"), "PASS"))
@@ -493,8 +494,8 @@ class DiscoveryTest(unittest.TestCase):
         found = components.discover(self.root)
         self.assertEqual(list(found), ["workflow"])
         workflow = found["workflow"]
-        self.assertEqual([workflow.job(i) for i in workflow.indexes], ["parity (1)", "parity (2)"])
-        self.assertEqual([workflow.artifact(i) for i in workflow.indexes], ["parity-report-1", "parity-report-2"])
+        self.assertEqual([workflow.job(i) for i in workflow.indexes], WORKFLOW_JOBS)
+        self.assertEqual([workflow.artifact(i) for i in workflow.indexes], [f"parity-report-{i}" for i in "1234"])
         self.assertEqual(workflow.rel, "rust/parity")
         self.assertEqual(components.workflow().cases, parity.CASES_DIR)
         self.assertEqual(components.workflow().costs, parity.SHARD_COSTS_FILE)
@@ -641,7 +642,7 @@ class ComponentAuditTest(unittest.TestCase):
                     self.assertEqual(self.ignored(jobs), expected)
 
     def test_extra_foreign_and_unreadable_shards(self):
-        for name, expected in (("parity (3)", (False, True)), ("parity (alpha 3)", (True, False)),
+        for name, expected in (("parity (5)", (False, True)), ("parity (alpha 3)", (True, False)),
                                ("parity (beta 1)", (True, True)), ("parity (${{ matrix.label }})", (False, False))):
             with self.subTest(name=name):
                 self.assertEqual(self.ignored(self.jobs() + [{"name": name, "conclusion": "failure"}]), expected)
@@ -675,7 +676,7 @@ class ComponentAuditTest(unittest.TestCase):
         for name, source in (("workflow", "42"), ("alpha", "50"), ("beta", None)):
             folder = root / name
             folder.mkdir()
-            found[name] = components.Component(name, folder, 2, ("a",))
+            found[name] = components.Component(name, folder, self.workflow.shards if name == "workflow" else 2, ("a",))
             recordings.write_manifest(folder / "recording-env.json", recordings.EMPTY if source is None else {
                 "source": {"run_id": source, "head_sha": "a" * 40, "event": "schedule", "ref": "refs/heads/main"},
                 "fingerprints": {fp["id"]: fp["fields"]},
@@ -699,9 +700,10 @@ class ComponentAuditTest(unittest.TestCase):
         source = {"run_id": "44", "head_sha": "a" * 40, "event": "schedule", "ref": "refs/heads/main"}
 
         def reports(name, historical=False):
+            shards = getattr(self, name).shards
             for command in ("both", "check"):
-                for i in (1, 2):
-                    data = {"command": command, "shard": f"{i}/2", "source": source, "fingerprint": example_fingerprint(),
+                for i in range(1, shards + 1):
+                    data = {"command": command, "shard": f"{i}/{shards}", "source": source, "fingerprint": example_fingerprint(),
                             "bytecode": False, "cases": [[f"c{i}", "PASS", 0]], "summary": {"PASS": 1}, "exit_code": 0,
                             "live": {f"c{i}": "forced-full"}}
                     if not historical:
@@ -718,7 +720,7 @@ class ComponentAuditTest(unittest.TestCase):
                   patch.object(self.actions, "download_reports", side_effect=download)):
                 return self.actions.reported_full(actions_fixtures.ActionsTest.run_data(44), jobs, component)
 
-        old = ["parity-report-1", "parity-report-2"]
+        old = [self.workflow.artifact(i) for i in self.workflow.indexes]
         new = old + ["parity-report-alpha-1", "parity-report-alpha-2"]
         self.assertTrue(full(self.workflow, reports("workflow", historical=True), artifacts=old))
         self.assertTrue(full(self.workflow, reports("workflow"), reports("alpha"), artifacts=new))
@@ -801,13 +803,20 @@ class WorkflowFileTest(unittest.TestCase):
             if name != components.WORKFLOW:
                 self.assertNotRegex(self.text, r"\b%s\b" % name)
         labels = [job["label"] for job in components.matrix({"workflow": components.workflow()})["include"]]
-        self.assertEqual(labels, ["1", "2"])
+        self.assertEqual(labels, [*"1234"])
 
     def test_every_marker_the_tools_read_is_a_step(self):
         for marker in (actions_runs.FORCE_MARKER, actions_runs.FULL_MARKER, actions_runs.FULL_SHARD_MARKER,
                        actions_runs.PROOF_MARKER, actions_runs.REQUIRE_STEP, actions_runs.COVERAGE_STEP,
                        "Validate recording stamps", "Parity shard"):
             self.assertEqual(self.text.count(f"- name: {marker}\n"), 1, marker)
+
+    def test_a_cached_build_is_never_newer_than_the_sources(self):
+        steps = re.split(r"^      - ", self.text, flags=re.MULTILINE)
+        restored = [i for i, step in enumerate(steps) if step.startswith("uses: actions/cache@") and "rust/target" in step]
+        self.assertEqual(len(restored), 2)
+        for i in restored:
+            self.assertIn("run: git ls-files -z -- :/ ':!parity' | xargs -0 touch\n", steps[i + 1])
 
     def test_no_expression_is_expanded_inside_a_script(self):
         lines, script = self.text.splitlines(), None

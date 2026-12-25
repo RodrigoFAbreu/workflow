@@ -27,6 +27,7 @@ use workflow_core::pyfmt::{
 use workflow_core::sys_access::writable_and_searchable;
 use workflow_pyvalue::value::Value;
 
+use crate::child_env::child_env;
 use crate::installation::{self, Installation, InstallationError};
 use crate::pyops::shell_quoted;
 use crate::release::{self, Natural, ReleaseError, STATE_TEMPLATES};
@@ -404,14 +405,14 @@ fn hermetic(
     env
 }
 
-/// The environment Git runs in: this process's without the variables that select another
-/// repository, plus the fixed settings and `extra_config`.
-pub fn git_env(extra_config: &[(String, String)], drop_config_parameters: bool) -> Environment {
-    hermetic(
-        std::env::vars_os().collect(),
-        extra_config,
-        drop_config_parameters,
-    )
+/// The environment Git runs in on `target`: [`child_env`] without the variables that select
+/// another repository, plus the fixed settings and `extra_config`.
+pub fn git_env(
+    target: &Path,
+    extra_config: &[(String, String)],
+    drop_config_parameters: bool,
+) -> Environment {
+    hermetic(child_env(target), extra_config, drop_config_parameters)
 }
 
 /// `subprocess.Popen`'s search of the child's `PATH`: the first entry that starts wins.
@@ -492,7 +493,7 @@ fn communicate(
 /// paths: bytes mapped one to one through latin-1, on standard input too. Text mode decodes
 /// strict UTF-8 with universal newlines, and a failure of either stream is a failed call.
 pub fn run_git(repo: &Path, args: &[&str], stdin: Option<&str>, raw: bool) -> GitResult {
-    let env = git_env(&[], false);
+    let env = git_env(repo, &[], false);
     let failed = GitResult {
         returncode: None,
         stdout: String::new(),

@@ -105,7 +105,8 @@ def require(condition, message):
 
 
 def workflow(harness=HERE):
-    return Component(WORKFLOW, Path(harness), 2, ("workflow-core", "workflow", "workflow-pyast"))
+    # Four, so that a full live run of one shard stays well inside its job's 120 minutes.
+    return Component(WORKFLOW, Path(harness), 4, ("workflow-core", "workflow", "workflow-pyast"))
 
 
 def load(name, harness=HERE):

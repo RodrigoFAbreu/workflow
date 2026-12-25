@@ -263,7 +263,7 @@ normalizer. At the proof run's head SHA, record the successful comparison with
 `python3 rust/parity/stamp_recordings.py --record-bytecode-proof --run-id "$RUN_ID"`.
 The tool fetches the proof reports and repeats the comparison. Commit the
 resulting file before enabling bytecode. To compare downloaded reports offline, collect the
-`bytecode/both-*.json` files from both shards in `WARMED` and point `CONTROL`
+`bytecode/both-*.json` files from all shards in `WARMED` and point `CONTROL`
 at the normal report directory. From a checkout of the tested corpus, run
 `python3 rust/parity/parity_ci.py compare CONTROL --warmed WARMED`.
 
@@ -829,7 +829,7 @@ A stray file in `components/`, an unknown key or a missing file is an error.
   still covers the whole corpus.
 - CI jobs are `parity (<name> <i>)` and reports
   `parity-report-<name>-<i>/both-<name>-<i>.json`. The Workflow keeps
-  `parity (1)`, `parity (2)` and `both-<i>.json`. The verdict requires every
+  `parity (1)` to `parity (4)` and `both-<i>.json`. The verdict requires every
   report of every component, and the main audit is judged per component.
 - `stamp_recordings.py` and `regenerate_shard_costs.py` take `--component <name>`
   (default `workflow`); `stamp_recordings.py --check` covers every component.

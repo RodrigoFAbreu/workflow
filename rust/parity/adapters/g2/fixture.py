@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Install the frozen scripts in a parity fixture and invoke the selected CLI."""
 
+import hashlib
 import os
 from pathlib import Path
+import resource
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
+import threading
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from oracle import SCRIPTS_ENV, frozen_scripts
@@ -18,6 +22,66 @@ def shim(folder, name, body):
     path = folder / name
     path.write_text("#!/bin/bash\n" + body)
     path.chmod(0o755)
+
+
+def member_list(archive):
+    """The members of a gzip archive with the hash of each file: no byte of it depends on gzip."""
+    with tarfile.open(archive, "r:gz") as tar:
+        lines = [f"{hashlib.sha256(tar.extractfile(m).read()).hexdigest() if m.isfile() else '-'} {m.name}\n"
+                 for m in tar]
+    archive.write_text("".join(sorted(lines, key=lambda line: line.split(" ", 1)[1])))
+
+
+def small_argument_list():
+    """A quarter of the stack is the limit for arguments and environment: 1 MiB here."""
+    hard = resource.getrlimit(resource.RLIMIT_STACK)[1]
+    resource.setrlimit(resource.RLIMIT_STACK, (4 << 20, hard))
+
+
+class Stdout:
+    """The stdout of the run: "full", "closed", "pipe:N" or "ignored-pipe:N".
+
+    The reader of a pipe takes N lines, passes them on and goes away, as `head -N` does; only then
+    is the file `gone` there. With "ignored-pipe" the caller of the run ignores SIGPIPE."""
+
+    def __init__(self, kind, gone):
+        self.gone, self.options, self.fds, self.thread = gone, {}, [], None
+        name, _, lines = kind.partition(":")
+        if name == "full":
+            self.fds = [os.open("/dev/full", os.O_WRONLY)]
+        elif name == "closed":
+            self.options["preexec_fn"] = lambda: os.close(1)
+        elif name in ("pipe", "ignored-pipe"):
+            reader, writer = os.pipe()
+            self.fds = [writer]
+            # Python itself ignores SIGPIPE, and a child inherits that unless it is restored.
+            self.options["restore_signals"] = name == "pipe"
+            self.thread = threading.Thread(target=self.read, args=(reader, int(lines)))
+            if lines == "0":
+                self.read(reader, 0)
+                self.thread = None
+            else:
+                self.thread.start()
+        elif name:
+            raise ValueError(kind)
+        if self.fds:
+            self.options["stdout"] = self.fds[0]
+
+    def read(self, reader, lines):
+        while lines:
+            byte = os.read(reader, 1)
+            if not byte:
+                break
+            os.write(1, byte)
+            lines -= byte == b"\n"
+        os.close(reader)
+        self.gone.touch()
+
+    def close(self):
+        for fd in self.fds:
+            os.close(fd)
+        if self.thread:
+            self.thread.join()
 
 
 def run(side, script, binary, args, *, trace=None, archive_mtime=None):
@@ -35,6 +99,13 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
         if archive_mtime is not None:
             env["TAR_OPTIONS"] = f"--mtime=@{archive_mtime} --sort=name --owner=0 --group=0 --numeric-owner"
         git_setup = ""
+        gone = tools / "reader-gone"
+        # Between two outputs of the run the reader must be gone, not only on its way.
+        wait = (f'for _ in {{1..6000}}; do [[ -e {str(gone)!r} ]] && break; sleep 0.01; done\n'
+                if "pipe:" in env.get("PARITY_G2_STDOUT", "") else "")
+        if at := env.get("PARITY_G2_WAIT"):
+            if at == "git":
+                git_setup += f'if [[ "$1 $2" == "diff --stat" ]]; then\n{wait}fi\n'
         if env.get("PARITY_G2_STABLE_ROOT"):
             git_setup += (
                 'if [[ "$*" == "rev-parse --show-toplevel" ]]; then\n'
@@ -43,9 +114,12 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
             )
         if fault := env.get("PARITY_G2_FAULT"):
             if fault == "stable-archive":
-                shim(tools, "tar", 'file="$4/current/CHANGED_FILES.txt"\nsed -i "s/^generated:.*/generated: 2000-01-01T00:00:00Z/" "$file"\n' + f'exec {shutil.which("tar")!r} --mtime=@946684800 --sort=name --owner=0 --group=0 --numeric-owner "$@"\n')
+                shim(tools, "tar", (wait if at == "tar" else "") + 'file="$4/current/CHANGED_FILES.txt"\nsed -i "s/^generated:.*/generated: 2000-01-01T00:00:00Z/" "$file"\n' + f'exec {shutil.which("tar")!r} --mtime=@946684800 --sort=name --owner=0 --group=0 --numeric-owner "$@"\n')
             elif fault == "archive":
                 shim(tools, "tar", 'echo "tar: fixture archive failure" >&2\nexit 2\n')
+            elif fault == "flat-archive":
+                # The flat layout does not read its archive again.
+                shim(tools, "tar", 'printf "new archive\\n" > "$2"\n')
             elif fault == "signal":
                 shim(tools, "tar", 'kill -TERM "$PPID"\nexit 143\n')
             elif fault == "finalize":
@@ -61,6 +135,7 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
         present = scripts.exists()
         exclude = current / ".git/info/exclude"
         special = current / "fifo"
+        many = current / "many"
         try:
             if side == "python":
                 env["PYTHONPATH"] = str(HERE)
@@ -117,8 +192,24 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
                 setup.write_text("PS4='+${BASHPID}:${LINENO}: '\nset -x\n")
                 env.update(BASH_ENV=str(setup), BASH_XTRACEFD=str(trace))
                 fd = (trace,)
-            code = subprocess.run(argv, executable=binary if side == "rust" else None,
-                                  cwd=cwd, env=env, pass_fds=fd).returncode
+            out = Stdout(env.get("PARITY_G2_STDOUT", ""), gone)
+            if env.get("PARITY_G2_MANY_UNTRACKED"):
+                # Bash names the file that it cannot start, so git needs a place that is always the same.
+                programs = current / ".git/parity-bin"
+                programs.mkdir()
+                (programs / "git").symlink_to(shutil.which("git"))
+                env["PATH"] = "/proc/self/cwd/.git/parity-bin:" + env["PATH"]
+                many.mkdir()
+                for number in range(6000):
+                    (many / f"{number:0200}").touch()
+                out.options["preexec_fn"] = small_argument_list
+            try:
+                code = subprocess.run(argv, executable=binary if side == "rust" else None,
+                                      cwd=cwd, env=env, pass_fds=fd, **out.options).returncode
+            finally:
+                out.close()
+            if archive := env.get("PARITY_G2_MEMBER_LIST"):
+                member_list(current / archive)
             if env.get("PARITY_G2_FAULT") == "signal":
                 observed = subprocess.run(["git", "status", "--short"], cwd=current,
                                           env=env, check=True, stdout=subprocess.PIPE).stdout
@@ -129,6 +220,8 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
         finally:
             if not present and scripts.is_symlink():
                 scripts.unlink()
+            if env.get("PARITY_G2_MANY_UNTRACKED"):
+                shutil.rmtree(many, ignore_errors=True)
             if env.get("PARITY_G2_SPECIAL"):
                 special.unlink()
                 special.write_text("was a regular file\n")

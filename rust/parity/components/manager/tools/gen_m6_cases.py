@@ -180,16 +180,16 @@ def hostile():
 def environments():
     quiet = [["env", "PATH", "/nowhere"]]
     pairs = [["core.a", "1"], ["k=v", "x\ny"]]
-    case("env-plain", "git_env", [], False, world=quiet, tmp=True)
-    case("env-hostile", "git_env", [], False, world=quiet + hostile(), tmp=True)
-    case("env-drop-parameters", "git_env", [], True, world=quiet + hostile(), tmp=True)
-    case("env-extra", "git_env", pairs, True, world=quiet + hostile(), tmp=True)
+    case("env-plain", "git_env", "t", [], False, world=quiet, tmp=True)
+    case("env-hostile", "git_env", "t", [], False, world=quiet + hostile(), tmp=True)
+    case("env-drop-parameters", "git_env", "t", [], True, world=quiet + hostile(), tmp=True)
+    case("env-extra", "git_env", "t", pairs, True, world=quiet + hostile(), tmp=True)
     for label, count in (("absent", None), ("spaced", " 2 "), ("signed", "+3"), ("underscore", "1_0"),
                          ("other-digits", "\u0663"), ("negative", "-5"), ("minus-zero", "-0"), ("text", "x"),
                          ("empty", ""), ("float", "1.0"), ("huge", "9" * 30), ("over-limit", "9" * 4301),
                          ("not-utf8", "b:1\u00ff")):
-        case(f"env-count-{label}", "git_env", pairs, False, world=quiet + [["env", "GIT_CONFIG_COUNT", count]], tmp=True)
-    case("env-no-extra-keeps-bad-count", "git_env", [], False, world=quiet + [["env", "GIT_CONFIG_COUNT", "x"]],
+        case(f"env-count-{label}", "git_env", "t", pairs, False, world=quiet + [["env", "GIT_CONFIG_COUNT", count]], tmp=True)
+    case("env-no-extra-keeps-bad-count", "git_env", "t", [], False, world=quiet + [["env", "GIT_CONFIG_COUNT", "x"]],
          tmp=True)
     for label, repo, args in (("plain", "t", ["status", "--porcelain"]), ("normalised", "a//b/./", []),
                               ("empty", "", ["log"]), ("not-utf8", "b:r\u00ff", ["rev-parse"])):
