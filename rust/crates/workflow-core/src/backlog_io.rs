@@ -16,6 +16,7 @@ use crate::pyfmt::os::{
     is_not_found, mkdir_parents_exist_ok, oserror, py_join, py_parent, read_bytes,
 };
 use crate::pyfmt::py_strip;
+use crate::pyfmt::shutil::rmtree;
 use crate::state_io::{make_temp, replace};
 use crate::temp::TempRoot;
 
@@ -163,10 +164,11 @@ pub(crate) fn file_snapshot(path: &Path, raw: Vec<u8>) -> Result<Snapshot> {
     })
 }
 
+/// `_clear(path)`: whatever is at `path` is removed; the first `OSError` ends it, unreported.
 pub(crate) fn clear(path: &Path) {
     if let Ok(meta) = fs::symlink_metadata(path) {
         if meta.is_dir() {
-            let _ = fs::remove_dir_all(path);
+            let _ = rmtree(path);
         } else {
             let _ = fs::remove_file(path);
         }

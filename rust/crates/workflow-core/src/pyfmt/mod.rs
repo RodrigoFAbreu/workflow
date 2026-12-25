@@ -14,6 +14,7 @@ pub mod os;
 mod path;
 pub mod posixpath;
 pub mod relit;
+pub(crate) mod rmtree;
 pub mod setorder;
 pub mod shutil;
 pub mod tarfile;

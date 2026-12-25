@@ -355,37 +355,12 @@ pub fn unlink_missing_ok(path: &Path) -> Result<(), WorkflowError> {
     }
 }
 
-/// `shutil.rmtree(path, ignore_errors=True)`: removes a real directory tree and
-/// never raises. A symbolic link, a regular file and an absent path are left
-/// alone (`rmtree` refuses them and `ignore_errors` swallows the refusal); inside
-/// the tree every failure is skipped and the removal carries on with the siblings.
+/// `shutil.rmtree(path, ignore_errors=True)` of a `Path` (`pyfmt::rmtree`): removes a real
+/// directory tree and never raises. A symbolic link, a regular file and an absent path are left
+/// alone (`rmtree` refuses them and `ignore_errors` swallows the refusal); inside the tree every
+/// failure is skipped and the removal carries on with the siblings.
 pub fn rmtree_ignore_errors(path: &Path) {
-    // pathlib first: `Path("l/")` is `l` (so a symlink `l` is left alone), `Path("d/.")` is `d`
-    // and `Path("")` is `.`.
-    let path = py_normalize(path);
-    match fs::symlink_metadata(&path) {
-        Ok(m) if m.is_dir() => remove_tree(&path),
-        _ => {}
-    }
-}
-
-fn remove_tree(dir: &Path) {
-    // CPython opens each directory before listing it; one that cannot be opened is reported to
-    // `onexc` and kept, even when it is empty (so a mode 000/100/200/300 directory survives).
-    let Ok(entries) = fs::read_dir(dir) else {
-        return;
-    };
-    for entry in entries.flatten() {
-        let p = entry.path();
-        match fs::symlink_metadata(&p) {
-            Ok(m) if m.is_dir() => remove_tree(&p),
-            Ok(_) => {
-                let _ = fs::remove_file(&p);
-            }
-            Err(_) => {}
-        }
-    }
-    let _ = fs::remove_dir(dir);
+    super::rmtree::rmtree_ignore_errors(path);
 }
 
 /// Why `Path.read_bytes()` failed: `open()` itself (the error carries the
