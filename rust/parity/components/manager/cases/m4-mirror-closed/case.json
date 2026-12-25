@@ -1,0 +1,49 @@
+{
+  "id": "m4-mirror-closed",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {
+        "a": {
+          "closed": true
+        }
+      },
+      "env": {}
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": ":",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "http://127.0.0.1:@a@/{version}",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "ensure",
+        "version": "90.1.0"
+      },
+      {
+        "call": "choose",
+        "local": [
+          "1.0.0"
+        ]
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

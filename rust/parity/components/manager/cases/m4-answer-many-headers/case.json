@@ -1,0 +1,62 @@
+{
+  "id": "m4-answer-many-headers",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {
+        "a": {
+          "routes": {
+            "/1.0.0/x": [
+              "HTTP/1.1 200 OK\r\nX-0: y\r\nX-1: y\r\nX-2: y\r\nX-3: y\r\nX-4: y\r\nX-5: y\r\nX-6: y\r\nX-7: y\r\nX-8: y\r\nX-9: y\r\nX-10: y\r\nX-11: y\r\nX-12: y\r\nX-13: y\r\nX-14: y\r\nX-15: y\r\nX-16: y\r\nX-17: y\r\nX-18: y\r\nX-19: y\r\nX-20: y\r\nX-21: y\r\nX-22: y\r\nX-23: y\r\nX-24: y\r\nX-25: y\r\nX-26: y\r\nX-27: y\r\nX-28: y\r\nX-29: y\r\nX-30: y\r\nX-31: y\r\nX-32: y\r\nX-33: y\r\nX-34: y\r\nX-35: y\r\nX-36: y\r\nX-37: y\r\nX-38: y\r\nX-39: y\r\nX-40: y\r\nX-41: y\r\nX-42: y\r\nX-43: y\r\nX-44: y\r\nX-45: y\r\nX-46: y\r\nX-47: y\r\nX-48: y\r\nX-49: y\r\nX-50: y\r\nX-51: y\r\nX-52: y\r\nX-53: y\r\nX-54: y\r\nX-55: y\r\nX-56: y\r\nX-57: y\r\nX-58: y\r\nX-59: y\r\nX-60: y\r\nX-61: y\r\nX-62: y\r\nX-63: y\r\nX-64: y\r\nX-65: y\r\nX-66: y\r\nX-67: y\r\nX-68: y\r\nX-69: y\r\nX-70: y\r\nX-71: y\r\nX-72: y\r\nX-73: y\r\nX-74: y\r\nX-75: y\r\nX-76: y\r\nX-77: y\r\nX-78: y\r\nX-79: y\r\nX-80: y\r\nX-81: y\r\nX-82: y\r\nX-83: y\r\nX-84: y\r\nX-85: y\r\nX-86: y\r\nX-87: y\r\nX-88: y\r\nX-89: y\r\nX-90: y\r\nX-91: y\r\nX-92: y\r\nX-93: y\r\nX-94: y\r\nX-95: y\r\nX-96: y\r\nX-97: y\r\nX-98: y\r\nX-99: y\r\nX-100: y\r\nContent-Length: 5\r\n\r\nhello"
+            ]
+          }
+        }
+      },
+      "env": {}
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": ":",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "http://127.0.0.1:@a@/{version}",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "read",
+        "version": "1.0.0",
+        "source": "http://127.0.0.1:@a@/{version}",
+        "name": "x",
+        "cap": 100
+      },
+      {
+        "call": "fetch",
+        "version": "1.0.0",
+        "name": "x",
+        "dest": "out",
+        "source": "http://127.0.0.1:@a@/{version}"
+      },
+      {
+        "call": "sh",
+        "command": "cat out 2>/dev/null; rm -f out"
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "defect": "DIV-HTTP-UNUSUAL"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "m4-mirror-sums-missing",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {
+        "a": {
+          "folder": "source",
+          "routes": {
+            "/90.1.0/SHA256SUMS": [
+              "HTTP/1.1 500 Internal Server Error\r\nContent-Length: 5\r\n\r\nhello"
+            ]
+          }
+        }
+      },
+      "env": {}
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": "export LC_ALL=C; { find . -mindepth 1 -printf '%m %y %P %l\\n'; find . -type f ! -name SOURCE -exec sha256sum {} +; cat cache/*/SOURCE; } 2>/dev/null | sed -E \"s/(workflow-release-|\\.90\\.[12]\\.0\\.)[a-z0-9_]{8}/\\1RANDOM/g; s|$PWD|CWD|g\" | sort",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "http://127.0.0.1:@a@/{version}",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "ensure",
+        "version": "90.1.0"
+      },
+      {
+        "call": "inspect",
+        "version": "90.1.0"
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

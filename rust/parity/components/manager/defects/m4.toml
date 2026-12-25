@@ -1,0 +1,113 @@
+# Differences between the Manager's transfers from a URL and their port (rust/parity/README.md, "Defect register").
+
+[[defect]]
+id = "DIV-HTTP-USER-AGENT"
+kind = "divergence"
+description = "The port names itself in User-Agent, where Python sends Python-urllib and its version (D-009). No server that the Manager knows chooses its answer by it."
+link = ""
+cases = ["m4-answer-good"]
+
+[[defect]]
+id = "DIV-HTTP-REASON"
+kind = "divergence"
+description = "An HTTP error shows the standard words for its status. Python shows the words that the server sent, which the HTTPS client does not give; the status, the class and the kind are the same (D-009)."
+link = ""
+cases = [
+  "m4-answer-status-own-words",
+  "m4-answer-status-unknown",
+]
+
+[[defect]]
+id = "DIV-HTTP-MALFORMED"
+kind = "divergence"
+description = "An answer that is not valid HTTP/1.1 (D-007): a status line, a header, a Content-Length or a Transfer-Encoding out of shape, or headers or chunks cut short. Both refuse a broken status line and broken chunks with an exception that the Manager does not catch, with other words. Python also reads on after a malformed Content-Length or cut headers, where the port fails, and takes these as they are, where the port fails too: a folded header line, a space before the colon, a control character in a value, two different values of Content-Length, and headers above 64 KB. Only the port takes an answer after an empty line (D-009)."
+link = ""
+cases = [
+  "m4-answer-chunked-short-later",
+  "m4-answer-chunked-without-end",
+  "m4-answer-chunked-malformed",
+  "m4-answer-length-malformed",
+  "m4-answer-not-http",
+  "m4-answer-cut-in-headers",
+  "m4-answer-header-folded",
+  "m4-answer-header-space-before-colon",
+  "m4-answer-header-control",
+  "m4-answer-length-twice",
+  "m4-answer-headers-over-64k",
+  "m4-answer-blank-line-first",
+]
+
+[[defect]]
+id = "DIV-HTTP-UNUSUAL"
+kind = "divergence"
+description = "Answers that are read by the standard, and by Python in its own way (D-007, D-009): a status 103 before the answer is skipped, where Python takes it for the answer and fails; chunks in an HTTP/1.0 answer are taken as they came and those after a status 204 are not read, where Python decodes both; and more than 100 headers are accepted, where Python raises an exception. What is taken for a file still has to agree with its digest."
+link = ""
+cases = [
+  "m4-answer-chunked-http-1.0",
+  "m4-answer-chunked-no-content",
+  "m4-answer-early-hints",
+  "m4-answer-many-headers",
+]
+
+[[defect]]
+id = "DIV-HTTP-REDIRECT-BODY"
+kind = "divergence"
+description = "The port follows a redirect without its body. Python reads the body first, and fails when it is malformed, shorter than its Content-Length or cut by a reset (D-009)."
+link = ""
+cases = [
+  "m4-redirect-with-reset-body",
+  "m4-redirect-with-short-body",
+]
+
+[[defect]]
+id = "DIV-HTTP-PROXY-TUNNEL"
+kind = "divergence"
+description = "For an http URL, the port asks an HTTP proxy for a tunnel with CONNECT. Python sends it the request with the whole URL. The same server is asked for the same path, and only this machine can be asked over http (D-009)."
+link = ""
+cases = [
+  "m4-proxy-http",
+  "m4-proxy-http-redirect-to-other-host",
+]
+
+[[defect]]
+id = "DIV-HTTP-FAILURE-TEXT"
+kind = "divergence"
+description = "The words for a certificate that is refused, for a proxy that refuses, fails or is not usable, for a name that is not found, and for a TLS handshake that takes too long are those of the HTTPS client, not of OpenSSL and urllib. The class, kind, version and source of the error are the same. A name lookup has the limits of the connection, where Python waits for it without one (D-009)."
+link = ""
+cases = [
+  "m4-tls-expired",
+  "m4-tls-wrong-name",
+  "m4-tls-unknown-authority",
+  "m4-tls-no-switch-expired",
+  "m4-tls-no-switch-wrong-name",
+  "m4-proxy-wrong-name",
+  "m4-proxy-refuses",
+  "m4-proxy-closes",
+  "m4-proxy-bad-gateway",
+  "m4-proxy-socks",
+  "m4-proxy-malformed",
+]
+
+[[defect]]
+id = "DIV-HTTP-TLS"
+kind = "divergence"
+description = "The port does not reach some servers that Python reaches, because its TLS library or its check of certificates takes less. Two kinds are limits of rustls: servers that offer only cipher suites with CBC (ECDHE with AES and SHA-256 or SHA-384), and servers with a P-521 key that speak only TLS 1.2. The others are rare certificates; the page about the HTTPS client names them (rust/crates/workflow-platform/docs/HTTPS.md). A server certificate that the user put in the certificate store is trusted by itself, whatever else the server sends. The error says that the server offers nothing that the program supports, or what is wrong with the certificate (D-009)."
+link = ""
+cases = ["m4-tls-old-ciphers"]
+
+[[defect]]
+id = "DIV-HTTP-URL"
+kind = "divergence"
+description = "The characters \", <, > and ` in the path of a URL are sent as their percent escapes, where Python sends them as they are, and the refusal of a redirect to an ftp URL without a path shows it as the server sent it, where Python adds a slash (D-009)."
+link = ""
+cases = [
+  "m4-redirect-to-ftp-root",
+  "m4-url-quotes",
+]
+
+[[defect]]
+id = "DIV-FILE-PROXY"
+kind = "divergence"
+description = "A file URL is always read from the disk. Python sends it to the proxy that the variable file_proxy names, and fails with a TypeError for a URL without a host (D-009)."
+link = ""
+cases = ["m4-proxy-for-files"]

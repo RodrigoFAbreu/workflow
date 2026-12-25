@@ -1,0 +1,57 @@
+{
+  "id": "m4-file-address",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {},
+      "env": {}
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": ":",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "http://127.0.0.1:@a@/{version}",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "sh",
+        "command": "mkdir -p 'f:/1.0.0/d' 'f/a b:/1.0.0'; printf hello | tee f:/1.0.0/x > 'f/a b:/1.0.0/x'; printf s > f:/1.0.0/s; chmod 0 f:/1.0.0/s"
+      },
+      {
+        "call": "read",
+        "version": "1.0.0",
+        "source": "file://::1/{version}",
+        "name": "x",
+        "cap": 100
+      },
+      {
+        "call": "fetch",
+        "version": "1.0.0",
+        "name": "x",
+        "dest": "out",
+        "source": "file://::1/{version}"
+      },
+      {
+        "call": "sh",
+        "command": "cat out 2>/dev/null; rm -f out"
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

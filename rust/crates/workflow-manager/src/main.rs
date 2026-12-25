@@ -30,7 +30,8 @@ mod tests {
     use std::path::PathBuf;
     use std::process::Command;
 
-    use workflow_manager::source::{pinned_only, NotPorted, ReleaseCache, ReleaseSource};
+    use workflow_manager::source::{pinned_only, ReleaseCache, ReleaseSource};
+    use workflow_manager::transport::UrlTransport;
     use workflow_pyvalue::value::{dumps, Value};
 
     use super::*;
@@ -47,7 +48,8 @@ mod tests {
     /// The `source` record of the fixture 90.1.0, taken from a directory.
     fn record(pins: &Pins, cache: &str) -> String {
         let source = fixture("releases");
-        let source = ReleaseSource::new(source.to_str().unwrap(), &NotPorted).unwrap();
+        let web = UrlTransport::new(std::env::vars_os());
+        let source = ReleaseSource::new(source.to_str().unwrap(), &web).unwrap();
         let mut cache = ReleaseCache::new(Path::new(cache), Some(source), pins);
         cache.discover = !pinned_only(false, &|name| std::env::var_os(name));
         let version = Value::Str("90.1.0".to_owned());

@@ -1,0 +1,102 @@
+{
+  "id": "m4-proxy-closes",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {
+        "p": {
+          "proxy": {
+            "release.invalid:443": "a",
+            "127.0.0.1:@a@": "b",
+            "refuses.invalid:443": [
+              "HTTP/1.1 407 Proxy Authentication Required\r\n\r\n"
+            ],
+            "resets.invalid:443": [
+              {
+                "reset": true
+              }
+            ],
+            "closes.invalid:443": [
+              {
+                "cut": true
+              }
+            ],
+            "away.invalid:443": "c"
+          }
+        },
+        "a": {
+          "tls": "server",
+          "routes": {
+            "/1.0.0/x": [
+              "HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhello"
+            ]
+          }
+        },
+        "b": {
+          "routes": {
+            "/1.0.0/x": [
+              "HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhello"
+            ]
+          }
+        },
+        "c": {
+          "tls": "server",
+          "routes": {
+            "/1.0.0/x": [
+              "HTTP/1.1 302 Found\r\nLocation: http://evil.invalid/y\r\nContent-Length: 0\r\n\r\n"
+            ]
+          }
+        }
+      },
+      "env": {
+        "SSL_CERT_FILE": "@tls@/ca.pem",
+        "https_proxy": "http://user:pass@127.0.0.1:@p@",
+        "http_proxy": "http://127.0.0.1:@p@"
+      }
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": ":",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "http://127.0.0.1:@a@/{version}",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "read",
+        "version": "1.0.0",
+        "source": "https://closes.invalid/{version}",
+        "name": "x",
+        "cap": 100
+      },
+      {
+        "call": "fetch",
+        "version": "1.0.0",
+        "name": "x",
+        "dest": "out",
+        "source": "https://closes.invalid/{version}"
+      },
+      {
+        "call": "sh",
+        "command": "cat out 2>/dev/null; rm -f out"
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "defect": "DIV-HTTP-FAILURE-TEXT"
+}

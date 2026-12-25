@@ -1,6 +1,9 @@
 //! What `source.py` needs of `urllib.parse.urlsplit` and `ipaddress`.
 
+use std::ffi::OsString;
 use std::net::{Ipv4Addr, Ipv6Addr};
+use std::os::unix::ffi::OsStringExt;
+use std::path::PathBuf;
 
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::{py_lower, py_repr_str};
@@ -9,10 +12,12 @@ use workflow_core::pyfmt::{py_lower, py_repr_str};
 const HIDDEN_DELIMITERS: &str = "\u{2047}\u{2048}\u{2049}\u{2100}\u{2101}\u{2105}\u{2106}\u{2a74}\
      \u{fe13}\u{fe16}\u{fe55}\u{fe56}\u{fe5f}\u{fe6b}\u{ff03}\u{ff0f}\u{ff1a}\u{ff1f}\u{ff20}";
 
-/// The parts of `urlsplit(url)` that decide whether a URL may be used.
+/// The parts of `urlsplit(url)` that decide whether a URL may be used, and which file it is.
 pub(crate) struct UrlParts {
     pub(crate) scheme: String,
     pub(crate) hostname: Option<String>,
+    pub(crate) netloc: String,
+    pub(crate) path: String,
 }
 
 pub(crate) fn urlsplit(url: &str) -> Result<UrlParts, WorkflowError> {
@@ -28,10 +33,11 @@ pub(crate) fn urlsplit(url: &str) -> Result<UrlParts, WorkflowError> {
         }
         _ => (String::new(), url.as_str()),
     };
-    let netloc = rest
-        .strip_prefix("//")
-        .and_then(|rest| rest.split(['/', '?', '#']).next())
-        .unwrap_or_default();
+    let rest = rest.split(['?', '#']).next().unwrap_or_default();
+    let (netloc, path) = match rest.strip_prefix("//") {
+        Some(rest) => rest.split_at(before(rest, '/').len()),
+        None => ("", rest),
+    };
     check_brackets(netloc)?;
     if netloc.contains(|c| HIDDEN_DELIMITERS.contains(c)) {
         return Err(value_error(format!(
@@ -41,6 +47,8 @@ pub(crate) fn urlsplit(url: &str) -> Result<UrlParts, WorkflowError> {
     Ok(UrlParts {
         scheme,
         hostname: hostname(netloc),
+        netloc: netloc.to_owned(),
+        path: path.to_owned(),
     })
 }
 
@@ -145,4 +153,21 @@ pub(crate) fn quote(text: &str) -> String {
         b => format!("%{b:02X}"),
     };
     text.bytes().map(byte).collect()
+}
+
+/// `unquote(text, errors="surrogateescape")` as the bytes of a path: an escape that is not one
+/// stays as it is.
+pub(crate) fn unquoted_path(text: &str) -> PathBuf {
+    let mut bytes = Vec::with_capacity(text.len());
+    let mut rest = text.as_bytes();
+    let digit = |b: u8| char::from(b).to_digit(16);
+    while let [first, tail @ ..] = rest {
+        let escaped = match tail {
+            [high, low, ..] if *first == b'%' => digit(*high).zip(digit(*low)),
+            _ => None,
+        };
+        bytes.push(escaped.map_or(*first, |(high, low)| (high * 16 + low) as u8));
+        rest = if escaped.is_some() { &tail[2..] } else { tail };
+    }
+    OsString::from_vec(bytes).into()
 }

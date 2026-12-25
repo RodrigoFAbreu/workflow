@@ -86,4 +86,8 @@ product changes them. The slice that ports the pins adds that to the shim.
   `http://` to this machine, and an empty one, which would mean GitHub.
 - `network_guard.py`, on the Python side, ends the process at the first use of another host's name
   or address. The harness records no such run.
-- `test_component.py` tests both, and that every command case goes through them.
+- `fixtures/web.py` gives the m4-* cases servers on ports of this machine, the same for both sides, and
+  stops them with the case. GitHub is one of them: `https_proxy` and `SSL_CERT_FILE`, which every
+  user has, lead `api.github.com` to a proxy of the case and name the test authority. The keys in
+  `fixtures/tls` belong to no real host; `fixtures/gen_tls.sh` wrote them.
+- `test_component.py` tests the first two, and that every command case goes through them.

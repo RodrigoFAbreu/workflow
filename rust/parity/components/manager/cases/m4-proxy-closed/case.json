@@ -1,0 +1,50 @@
+{
+  "id": "m4-proxy-closed",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {
+        "p": {
+          "closed": true
+        }
+      },
+      "env": {
+        "SSL_CERT_FILE": "@tls@/ca.pem",
+        "https_proxy": "http://user:pass@127.0.0.1:@p@",
+        "http_proxy": "http://127.0.0.1:@p@"
+      }
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": ":",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "http://127.0.0.1:@a@/{version}",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "read",
+        "version": "1.0.0",
+        "source": "https://release.invalid/{version}",
+        "name": "x",
+        "cap": 100
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

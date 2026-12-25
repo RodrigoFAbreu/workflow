@@ -601,8 +601,8 @@ def local():
 GROUPS = (values, pins, sources, parsers, entries, fetches, roots, snapshots, versions, choosing, local)
 
 
-def write(folder):
-    for name, (spec, files) in FOUND.items():
+def write(folder, found):
+    for name, (spec, files) in found.items():
         target = folder / name
         shutil.rmtree(target / "input", ignore_errors=True)
         target.mkdir(parents=True, exist_ok=True)
@@ -611,10 +611,10 @@ def write(folder):
             parity.store_tree(target / "input", files)
 
 
-def contents(folder):
-    """Every generated file below `folder`: a link's target, or the bytes."""
+def contents(folder, prefix):
+    """Every generated file of the cases below `folder`: a link's target, or the bytes."""
     found = {}
-    for name in sorted(path.name for path in folder.glob("m3-*")):
+    for name in sorted(path.name for path in folder.glob(f"{prefix}-*")):
         for path in [folder / name / "case.json", *(folder / name / "input").rglob("*")]:
             if path.is_symlink():
                 found[path.relative_to(folder)] = path.readlink()
@@ -623,20 +623,20 @@ def contents(folder):
     return found
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def main(prefix="m3", groups=GROUPS, cases=FOUND):
+    parser = argparse.ArgumentParser(description=f"Write the {prefix}-* cases.")
     parser.add_argument("--check", action="store_true")
     options = parser.parse_args()
-    for group in GROUPS:
+    for group in groups:
         group()
     if not options.check:
-        write(CASES)
+        write(CASES, cases)
         return 0
     with tempfile.TemporaryDirectory() as folder:
-        write(Path(folder))
-        ours, committed = contents(Path(folder)), contents(CASES)
+        write(Path(folder), cases)
+        ours, committed = contents(Path(folder), prefix), contents(CASES, prefix)
     different = sorted({str(path) for path in ours.keys() | committed.keys() if ours.get(path) != committed.get(path)})
-    print("\n".join(different) or f"{len(FOUND)} cases are as generated")
+    print("\n".join(different) or f"{len(cases)} cases are as generated")
     return 1 if different else 0
 
 

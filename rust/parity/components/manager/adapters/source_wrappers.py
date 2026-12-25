@@ -149,18 +149,23 @@ class _Web:
 
 
 def run(defaults, steps):
+    """`run_steps`, with the case's own answers instead of a network."""
+    from workflow_manager import source
+
+    web = _Web(defaults.get("web") or {})
+    source._http_read = web.read
+    return run_steps(defaults, steps, web)
+
+
+def run_steps(defaults, steps, web=None):
     """Calls in the working directory, one after the other. Each gives its outcome and the lines
     that changed in what the shell command `listing` prints; a snapshot is removed after that.
     The shell command `start` comes first, and `finally` empties the directory."""
     import tempfile
 
-    from workflow_manager import source
-
     # The shim gets the same from its command line.
     os.umask(0o022)
     os.environ["TMPDIR"], tempfile.tempdir = os.path.abspath("tmp"), None
-    web = _Web(defaults.get("web") or {})
-    source._http_read = web.read
     _shell(defaults["start"])
     results, before = [], _shell(defaults["listing"]).splitlines()
     for step in steps:

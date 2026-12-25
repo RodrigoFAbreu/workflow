@@ -22,7 +22,7 @@ evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/crates
 
 ["test_release_source.py::TestCache"]
 verdict = "not-ported"
-reason = "the m3-pinned-* and m3-discard-* cases cover entries, hits, misses and broken entries; the stopped server and the command that names an undeletable entry wait for the transfers and cli.py"
+reason = "the m3-pinned-* and m3-discard-* cases cover entries, hits, misses and broken entries, and m4-mirror-stopped the stopped server; the command that names an undeletable entry waits for cli.py"
 
 ["test_release_source.py::TestSnapshots"]
 verdict = "not-ported"
@@ -31,10 +31,6 @@ reason = "the m3-snapshot-* and m3-pinned-* cases cover all but the boundary bet
 ["test_release_source.py::TestLocalRelease"]
 verdict = "not-ported"
 reason = "the m3-local-* cases cover all but the installation of a local release, which waits for install.py"
-
-["test_release_source.py::TestFetch"]
-verdict = "not-ported"
-reason = "a directory is covered by the m3-copy and m3-read cases; transfers from a URL are not ported yet"
 
 ["test_discovery.py::TestGithubListingParser"]
 verdict = "mirrored"

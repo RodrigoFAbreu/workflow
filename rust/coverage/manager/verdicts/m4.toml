@@ -1,0 +1,25 @@
+# source.py's transfers from a URL.
+
+["test_release_source.py::TestFetch"]
+verdict = "mirrored"
+reason = "http, file URLs and a directory, the order of the assets, redirects and their limit, refused targets, a missing asset and the size limit: the m4-answer-*, m4-redirect-*, m4-file-* and m4-mirror* cases, and m3-copy and m3-read"
+evidence = ["rust/parity/components/manager/tools/gen_m4_cases.py", "rust/parity/components/manager/tools/gen_m3_cases.py"]
+
+["test_discovery.py::TestABodyReadKeepsToTheDeadline"]
+verdict = "mirrored"
+reason = "trickling headers and bodies end at the deadline (the m4-deadline-* cases, transport_tests.rs), a stream is read part by part (source_tests.rs)"
+evidence = ["rust/parity/components/manager/tools/gen_m4_cases.py", "rust/crates/workflow-manager/src/transport_tests.rs", "rust/crates/workflow-manager/src/source_tests.rs"]
+
+["test_discovery.py::TestAnExpiredReadLeavesNothingBehind"]
+verdict = "mirrored"
+reason = "each stalling server ends as an expired failure (the m4-deadline-* cases), in time and with the connection closed (transport_tests.rs); redirects, the size limit and a refused connection before the deadline: m4-redirect-*, m4-answer-* and m4-refused. The check for worker threads has no counterpart, since the client may use one"
+evidence = ["rust/parity/components/manager/tools/gen_m4_cases.py", "rust/crates/workflow-manager/src/transport_tests.rs"]
+
+["test_discovery.py::TestAProxyConnectReplyIsBounded"]
+verdict = "mirrored"
+reason = "a trickling reply to CONNECT ends at the deadline with the connection closed (m4-deadline-listing, transport_tests.rs), and a proxy that refuses is a fetch error (m4-proxy-*)"
+evidence = ["rust/parity/components/manager/tools/gen_m4_cases.py", "rust/crates/workflow-manager/src/transport_tests.rs"]
+
+["test_discovery.py::TestTheBoundedPieces"]
+verdict = "not-ported"
+reason = "it tests Python's own connection classes with fake sockets. The tests of workflow-platform cover the deadline in every phase and a lookup that hangs; that a second address is tried after a refusal has no test of its own"

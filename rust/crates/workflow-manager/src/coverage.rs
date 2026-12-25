@@ -26,10 +26,9 @@ fn cause(error: SourceError) -> Result<String, SourceError> {
         SourceError::Release(ReleaseError::Python(e)) => {
             (e.is_a("OSError") || e.is_a("ValueError")) && !e.is_domain_refusal()
         }
-        SourceError::NotPublished(_)
-        | SourceError::Floor(_)
-        | SourceError::Incompatible(_)
-        | SourceError::NotPorted(_) => false,
+        SourceError::NotPublished(_) | SourceError::Floor(_) | SourceError::Incompatible(_) => {
+            false
+        }
     };
     if unreadable {
         Ok(error.to_string())
