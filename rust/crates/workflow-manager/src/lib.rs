@@ -1,4 +1,4 @@
-//! The Rust port of the Workflow Manager (reference: v1.23.2).
+//! The Rust port of the Workflow Manager (reference: v1.23.3).
 //!
 //! One Rust module per Python module of `workflow_manager/`, with the same name.
 //! `parity_ops` is the parity harness's way in; `pyops` holds the Python operators they share.
@@ -9,6 +9,7 @@
 pub mod advice;
 #[cfg(test)]
 mod archive_tests;
+pub mod child_env;
 pub mod cli;
 pub mod compatibility;
 pub mod coverage;

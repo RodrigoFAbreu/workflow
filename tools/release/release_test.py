@@ -3497,11 +3497,11 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn("      parity_shards: ${{ steps.shards.outputs.matrix }}\n", self.job("changes"))
         self.assertIn('matrix="$(python3 rust/parity/components.py matrix)"\n',
                       _step_script(self.job("changes"), "List the shards of every parity component"))
-        # The Workflow's two shards come first; any other component's wait for them.
-        self.assertEqual(_parity_legs()[:2], [
-            {"component": "workflow", "shard": i, "shards": 2, "label": str(i), "id": str(i)}
-            for i in (1, 2)])
-        self.assertEqual(_matrix_values(job), ["1", "2"])
+        # The Workflow's four shards come first, two at a time; any other component's wait for them.
+        self.assertEqual(_parity_legs()[:4], [
+            {"component": "workflow", "shard": i, "shards": 4, "label": str(i), "id": str(i)}
+            for i in (1, 2, 3, 4)])
+        self.assertEqual(_matrix_values(job), ["1", "2"])  # those that run at once
         self.assertIn("    name: parity (${{ matrix.label }})\n", job)
         self.assertIn("          COMPONENT: ${{ matrix.component }}\n"
                       "          SHARD: ${{ matrix.shard }}\n"

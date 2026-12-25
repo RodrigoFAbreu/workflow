@@ -11,7 +11,7 @@
 #                 workflow, trailer-corpus.yml (docs/rust-port/GOLDENS.md).
 #   parity-shim   Builds once and uploads the binaries needed by the cases
 #                 of every component.
-#   parity        Duration-weighted LPT shards: `parity (1)` and `parity (2)`
+#   parity        Duration-weighted LPT shards: `parity (1)` to `parity (4)`
 #                 are the Workflow's, `parity (<name> <i>)` those of any
 #                 other component. Each checks its whole
 #                 slice against the recordings. PRs run live both for the cases
@@ -175,6 +175,10 @@ jobs:
           restore-keys: |
             rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-${{ hashFiles('rust/Cargo.lock') }}-
             rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-
+      # The cache can hold a build of another commit that ended after this checkout. Cargo compares
+      # times, so it would take that build for one of this commit and compile nothing.
+      - name: Make the sources newer than the cached build
+        run: git ls-files -z -- :/ ':!parity' | xargs -0 touch
       # Before `cargo test`: the table and cross-language tests read the frozen Python
       # through `rust/parity/oracle.py scripts-dir`, from this cache (RUNNER_TEMP).
       - name: Cache the parity oracle
@@ -259,6 +263,10 @@ jobs:
           restore-keys: |
             rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-${{ hashFiles('rust/Cargo.lock') }}-
             rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-
+      # The cache can hold a build of another commit that ended after this checkout. Cargo compares
+      # times, so it would take that build for one of this commit and compile nothing.
+      - name: Make the sources newer than the cached build
+        run: git ls-files -z -- :/ ':!parity' | xargs -0 touch
       # Every binary a case of any component runs as {RUST_TARGET}/<name>
       # (`components.py binaries`, which fails when a component does not declare
       # the crate that builds it), as a debug build in target/debug: the harness's
@@ -291,10 +299,10 @@ jobs:
     timeout-minutes: ${{ inputs.bytecode_proof && 240 || 120 }}
     # parity.py assigns a component's cases by estimated duration across its
     # shards. Every shard runs to its end and the verdict checks coverage. The
-    # Workflow's two shards fit CI's eight-runner cap (docs/RELEASING.md,
-    # "GitHub Actions layout"); each component.json sets its own shard count.
-    # At most two shards run at once, so a new component's wait for the Workflow's instead
-    # of raising that cap.
+    # Workflow's four keep a full live run of one inside the time limit; each
+    # component.json sets its own shard count. At most two shards run at once, which
+    # fits CI's eight-runner cap (docs/RELEASING.md, "GitHub Actions layout"); the
+    # others wait.
     strategy:
       fail-fast: false
       max-parallel: 2

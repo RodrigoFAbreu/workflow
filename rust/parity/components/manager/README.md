@@ -1,7 +1,7 @@
 # Parity component: the Workflow Manager
 
-Compares the Rust Manager with the published Manager v1.23.2, commit
-`4480f79a48ff7bc662dc15c9329add2f086102da`. The general rules are in `rust/parity/README.md`;
+Compares the Rust Manager with the published Manager v1.23.3, commit
+`fea77c8999e609c20032ca51ac98b66f1f2a3dc3`. The general rules are in `rust/parity/README.md`;
 this file holds only what differs.
 
 ## Adding a function

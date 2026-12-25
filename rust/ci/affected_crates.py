@@ -52,6 +52,9 @@ EXTERNAL_INPUTS: dict[str, tuple[str, ...]] = {
     # under the local-only `PARITY_PYTHON_TREE=repo`. A change here still runs them, to show that
     # an install changes nothing.
     "scripts/": ("workflow-core",),
+    # The command that reads the functional review the Controller writes
+    # (functional_review.rs checks the text against it).
+    "payload/.claude/commands/apply-functional-review.md": ("workflow-controller",),
 }
 
 

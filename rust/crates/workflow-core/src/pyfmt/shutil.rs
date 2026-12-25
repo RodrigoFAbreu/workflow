@@ -65,7 +65,8 @@ impl CopyFail {
     }
 }
 
-fn samefile(a: &Path, b: &Path) -> bool {
+/// `os.path.samefile(a, b)`, false where it raises.
+pub fn samefile(a: &Path, b: &Path) -> bool {
     match (fs::metadata(a), fs::metadata(b)) {
         (Ok(x), Ok(y)) => x.dev() == y.dev() && x.ino() == y.ino(),
         _ => false,

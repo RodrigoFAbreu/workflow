@@ -1,4 +1,5 @@
 """Actions audit tests with mocked API responses."""
+import components
 import copy
 import json
 import recordings
@@ -66,7 +67,7 @@ class ActionsTest(unittest.TestCase):
         ])
         jobs = [{"name": f"rust / parity ({shard})",
                  "steps": [{"name": FULL_SHARD_MARKER, "conclusion": "success"}]}
-                for shard in (1, 2)]
+                for shard in components.workflow().indexes]
         with (patch.object(self.actions, "api", side_effect=lambda path, **params: {
                 "workflow_runs": [run] if params["event"] == "push" else []}),
               patch.object(self.actions, "jobs", return_value=jobs),
@@ -87,7 +88,7 @@ class ActionsTest(unittest.TestCase):
              "steps": [step("Validate recording stamps", "success")]},
             *[{"name": f"caller / parity ({shard})", "conclusion": "success",
                "steps": [step(FULL_SHARD_MARKER, "success")]}
-              for shard in (1, 2)],
+              for shard in components.workflow().indexes],
             {"name": "caller / supply-chain", "conclusion": "failure", "steps": []},
             {"name": "caller / verdict", "conclusion": "failure", "steps": [
                 step("Require every job", "failure"),
@@ -107,7 +108,7 @@ class ActionsTest(unittest.TestCase):
         verdict with a step of the same name."""
         return [{"name": "tests / verdict", "conclusion": "failure",
                  "steps": [{"name": "Require every job", "conclusion": "failure"}]},
-                *[{"name": f"rust / parity ({shard})", "conclusion": "success", "steps": []} for shard in (1, 2)],
+                *[{"name": f"rust / parity ({shard})", "conclusion": "success", "steps": []} for shard in components.workflow().indexes],
                 {"name": "rust / verdict", "conclusion": require, "steps": [
                     {"name": "Require every job", "conclusion": require},
                     {"name": "Verify parity coverage and proof", "conclusion": coverage}]}]

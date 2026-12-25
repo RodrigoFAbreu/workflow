@@ -114,6 +114,10 @@ class AffectedCratesTest(unittest.TestCase):
         self.assertEqual(self.run_for("payload/scripts/workflow_gate_policy.py"),
                          {"crates": [], "all": False})
 
+    def test_the_command_the_controller_writes_for_selects_the_controller(self):
+        self.assertEqual(self.run_for("payload/.claude/commands/apply-functional-review.md"),
+                         {"crates": ["workflow-controller"], "all": False})
+
     def test_every_crate_that_reads_outside_rust_is_mapped(self):
         """A crate whose sources reach out of `rust/` (`../../..` from the crate directory) is
         named in EXTERNAL_INPUTS, and every crate named there exists."""

@@ -213,8 +213,8 @@ Publications are serialized by the release job's own group.
 
 One `CI` run starts at most eight jobs at once: `tests`' `checks`, `docs-tests`,
 `release-source-conformance` and `update-fixture` (the last two wait for
-`changes`), `freeze-guard`, and three jobs of `rust`: `rust / checks` and the two
-parity shards, which run side by side (`rust / supply-chain` waits for
+`changes`), `freeze-guard`, and three jobs of `rust`: `rust / checks` and two
+parity shards at a time, which run side by side (`rust / supply-chain` waits for
 `rust / checks`, the shards for `rust / parity-shim`); `verdict`, `aggregate`,
 the two `build-and-publish` jobs and `release-published` each wait for the
 previous one. The owner
@@ -222,12 +222,12 @@ decision of 2026-11-17 allowed six runners per repository; the parity shards
 (about 11,000 cases then, more than one runner can check within the 20-minute pull
 request budget) take it to eight when Python and Rust both change, as on every
 `main` push. The corpus has since outgrown two shards for the live `both`
-comparison (about 20,000 cases, 20 to 30 minutes a shard); rather than more
-shards, a pull request runs `both` only on the cases it can affect and `main`
-gets 120-minute shards (`rust/parity/README.md`, "Sharding"). A pull request that changes only `rust/` skips `tests` and runs at
+comparison: a pull request runs `both` only on the cases it can affect, `main`
+gets 120-minute shards (`rust/parity/README.md`, "Sharding"), and the Workflow's
+corpus (about 44,000 cases) has four of them. A pull request that changes only `rust/` skips `tests` and runs at
 most four. The parity shards are the only matrix. It runs at most two of them at
-once (`max-parallel: 2`), so the shards of a further parity component wait for the
-Workflow's two instead of adding a runner. The conformance suites'
+once (`max-parallel: 2`), so further shards, of the Workflow or of another parity
+component, wait instead of adding a runner. The conformance suites'
 shards, and the parity cases inside each parity shard (`--jobs`), are
 processes inside their job. `release_test.py` computes this from the `needs:`
 graph, counting each matrix leg that can run at once as a runner, and fails above eight.
