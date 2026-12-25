@@ -1,0 +1,54 @@
+{
+  "id": "m9a-status-archive-damaged",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--source",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--discard",
+      "cache",
+      "--step",
+      "[\"write\", \"source/90.1.0/workflow-90.1.0.tar.gz\", \"not it\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--source",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--discard",
+      "cache",
+      "--step",
+      "[\"write\", \"source/90.1.0/workflow-90.1.0.tar.gz\", \"not it\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "target"
+    ]
+  },
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:/cwd"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "file:target/.workflow-manager/installation.json:$.source.from"
+    }
+  ]
+}

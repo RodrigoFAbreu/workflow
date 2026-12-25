@@ -1,0 +1,28 @@
+{
+  "id": "m9a-usage-package-build-nothing",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "package",
+      "build"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "package",
+      "build"
+    ]
+  },
+  "cwd_tree": true
+}

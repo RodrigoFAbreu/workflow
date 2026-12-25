@@ -1,0 +1,10 @@
+no workflow_version recorded (full profile) — 1 problem(s):
+  version: the installation record has no workflow_version, release 91.0.0
+  source: package workflow-91.0.0.tar.gz from RodrigoFAbreu/workflow (sha256 61cf578549af5628d0e96f9d31372b4362aca140b74944e9363398b3723d46cf) (discovered from dir:/the/source; no pin, verified by its SHA256SUMS)
+  work in flight: none
+retention policy: adopted, mode notify (digest d5c6a90a7395, adopted 2000-01-01T00:00:00Z)
+  thresholds: finished items 2
+  this Manager release reads the policy and, for notify and both, evaluates its thresholds in verify and doctor; it sends nothing, and cleans up only when retention-cleanup runs with --confirm
+retention: not available: the installation record names no release
+  next: workflow-manager --release-version X.Y.Z update target (workflow-manager releases lists them)
+next: a release directory is needed (no workflow_version recorded): run the command again with --release-dir DIR; `workflow-manager --release-dir release doctor target` reports what an update would meet

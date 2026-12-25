@@ -6,6 +6,8 @@ use std::rc::Rc;
 use workflow_core::errors::WorkflowError;
 use workflow_pyvalue::value::Value;
 
+use workflow_platform::process::Interrupts;
+
 use crate::compatibility::{self as facts, *};
 use crate::install::InstallError;
 use crate::installation::Installation;
@@ -13,6 +15,8 @@ use crate::parity_advice::collisions;
 use crate::parity_compatibility::{bytes_path, dict, list, optional, owned_list, str};
 use crate::parity_ops::{BadRequest, Op, Outcome};
 use crate::release::{parse_manager_block, STATE_TEMPLATES};
+
+const UNINTERRUPTED: &str = "nothing interrupts the shim";
 
 pub(crate) const OPS: &[(&str, Op)] = &[
     ("compatibility.tables", |_| Ok(Outcome::Value(tables()))),
@@ -43,8 +47,9 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         let target = bytes_path(text(args.required(0, "target")?)?);
         let missing = words(args.required(1, "missing")?)?;
         let findings = findings(args.required(2, "findings")?)?;
-        let holds = facts::holds_data(&target);
-        let computed = data_findings(&target);
+        let never = Interrupts::never();
+        let holds = facts::holds_data(&target, &never).expect(UNINTERRUPTED);
+        let computed = data_findings(&target, &never).expect(UNINTERRUPTED);
         Ok(Outcome::Value(dict([
             ("files", data(&data_files(&target, &missing, &findings))),
             (
@@ -171,7 +176,7 @@ fn item(spec: &Value) -> Checked<WorkItemFacts> {
 /// The repository facts: read from a directory, or given field by field.
 fn repository(spec: &Value) -> Checked<Result<RepositoryFacts, WorkflowError>> {
     let mut found = if let Some(target) = some_text(of(spec, "read")) {
-        match read_repository(&bytes_path(&target)) {
+        match read_repository(&bytes_path(&target), &Interrupts::never()) {
             Ok(found) => found,
             Err(error) => return Ok(Err(error)),
         }
@@ -287,7 +292,8 @@ pub(crate) fn refused(target: &Path, error: &InstallError) -> Result<Value, Work
         refusal: Some(&refusal),
         ..ReportInputs::default()
     };
-    let report = build_report(&read_repository(target)?, &inputs)?;
+    let facts = read_repository(target, &Interrupts::never())?;
+    let report = build_report(&facts, &inputs)?;
     let blocked = report.findings.iter();
     let blocked = blocked.filter(|f| f.severity == Severity::Blocked);
     Ok(Value::List(blocked.map(finding).collect()))

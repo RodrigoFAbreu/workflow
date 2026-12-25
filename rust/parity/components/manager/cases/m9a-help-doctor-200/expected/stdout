@@ -1,0 +1,19 @@
+usage: workflow-manager doctor [-h] [--retention] [--json] target
+
+Read a repository and report what an update would do and which Workflow guarantees it would cross. Writes the release cache and a temporary snapshot outside the repository, never the repository.
+Exit 0: no blocked or warning finding (notes alone still exit 0); 1: a blocked or warning finding, an incomplete inspection included; 2: could not check. For a retention policy adopted with mode
+notify or both it also runs the retention report and prints a retention alert when a threshold is reached; that never changes the exit code. With --retention --json it prints only the alert as one
+JSON document and exits 0 whenever it is printed (2 for the refusals before it). Exit codes: 0 succeeded; 1 a problem was found, or no usable release; 2 the command line did not parse, or the
+command refused to run. The table per command is at https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/exit-codes.md.
+
+positional arguments:
+  target       the managed repository to inspect
+
+options:
+  -h, --help   show this help message and exit
+  --retention  also report the repository's finished work items and their archives, by running the installed release's scripts/workflow_retention.py report (read-only; one forge query per finished
+               item, so it can take a minute); not available when the repository's copy is changed or a link, or cannot be checked against the release; never changes an exit code
+  --json       with --retention: print only the retention alert, as one JSON document (docs/retention.md); skips the compatibility report, refuses --release-version, --release-dir and --manager-
+               root, and exits 0 whenever the document is printed
+
+Global options go before the command.

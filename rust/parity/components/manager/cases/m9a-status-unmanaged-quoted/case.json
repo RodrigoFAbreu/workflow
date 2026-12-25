@@ -1,0 +1,36 @@
+{
+  "id": "m9a-status-unmanaged-quoted",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"link\", \"it's \\\"here\\\"\", \"target\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "it's \"here\""
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"link\", \"it's \\\"here\\\"\", \"target\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "it's \"here\""
+    ]
+  },
+  "cwd_tree": true
+}

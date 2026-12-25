@@ -1,0 +1,26 @@
+{
+  "id": "m9a-usage-nonutf8-command",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "b:\\xff"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "b:\\xff"
+    ]
+  },
+  "cwd_tree": true
+}

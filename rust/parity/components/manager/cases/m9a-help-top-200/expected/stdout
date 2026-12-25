@@ -1,0 +1,68 @@
+usage: workflow-manager [-h] [--manager-root MANAGER_ROOT] [--version] [--release-version RELEASE_VERSION] [--release-source RELEASE_SOURCE] [--release-cache RELEASE_CACHE] [--pinned-only]
+                        [--release-dir RELEASE_DIR]
+                        COMMAND ...
+
+Command-line entry point.
+
+    workflow-manager status    <target> [--retention]
+    workflow-manager bootstrap <target> [--profile full|runtime] [--force]
+    workflow-manager update    <target> [--profile ...] [--force] [--dry-run]
+    workflow-manager doctor    <target> [--retention]
+    workflow-manager verify    <target>
+    workflow-manager adopt-retention-policy <target> [--confirm TEXT]
+    workflow-manager retention-cleanup <target> [--confirm TEXT]
+    workflow-manager uninstall <target>
+    workflow-manager releases
+    workflow-manager package build <release-dir> --out <dir>
+    workflow-manager package verify <archive> [--sha256 H]
+    workflow-manager --version
+
+Releases are published packages fetched through a verified cache
+(`--release-source`, `--release-cache`). The Manager's `published_releases.json`
+pins the releases it shipped with; a release published later is found by
+listing the source and verified by its own `SHA256SUMS` and manifest digest
+(`--pinned-only` turns that off). `--release-dir` installs an unpackaged
+release directory instead. `--release-version` picks the release.
+Without it, the two commands that *change* which release a repository is on
+-- `bootstrap` and `update` -- mean the newest published release, and the two
+that *report on* an installation -- `status` and `verify` -- mean the release
+the target says it has, so they never quietly grade a repository against
+something it was never installed from.
+
+`doctor` and `update --dry-run` read a repository and report what an update
+would do and which Workflow guarantees it would cross; they never write the
+repository (they write the release cache and one temporary snapshot, both
+outside it). `doctor` measures against the newest pinned release, or
+`--release-version`.
+
+positional arguments:
+  COMMAND
+    releases            list published releases
+    package             build or verify a Workflow release package
+    doctor              report what an update would meet in a repository
+    status              show a repository's installation and whether it is intact
+    verify              check that a repository matches its installed release
+    uninstall           remove the files the Manager installed
+    adopt-retention-policy
+                        adopt the repository's retention policy file
+    retention-cleanup   preview or run the cleanup an adopted retention policy allows
+    bootstrap           install the Workflow into a Git repository
+    update              move a managed repository to another release
+
+options:
+  -h, --help            show this help message and exit
+  --manager-root MANAGER_ROOT
+                        deprecated: a workflow-manager checkout holding distribution/workflow/<version>/
+  --version             print the Manager's own version and exit
+  --release-version RELEASE_VERSION
+                        the Workflow release to use; goes before the command (default: bootstrap and update use the newest usable published release, status and verify the release the target records)
+  --release-source RELEASE_SOURCE
+                        where packages come from: a URL template with {version}, or a directory of <version>/ (default: $WORKFLOW_MANAGER_RELEASE_SOURCE, else the published releases); goes before
+                        the command
+  --release-cache RELEASE_CACHE
+                        the release cache directory (default: $WORKFLOW_MANAGER_RELEASE_CACHE, else the user cache directory); goes before the command
+  --pinned-only         install only releases this Manager pins; never look for newer ones (also $WORKFLOW_MANAGER_PINNED_ONLY=1); goes before the command
+  --release-dir RELEASE_DIR
+                        install an unpackaged release directory instead of a package; goes before the command
+
+Global options go before the command. Exit codes: 0 succeeded; 1 a problem was found, or no usable release; 2 the command line did not parse, or the command refused to run. The table per command is at https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/exit-codes.md.

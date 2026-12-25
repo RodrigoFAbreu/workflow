@@ -1,0 +1,30 @@
+{
+  "id": "m9a-usage-json-on-status",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "target",
+      "--json"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "target",
+      "--json"
+    ]
+  },
+  "cwd_tree": true
+}

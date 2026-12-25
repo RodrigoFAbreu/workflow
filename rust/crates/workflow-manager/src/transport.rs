@@ -16,10 +16,12 @@ use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::conv::refuse_nul_path;
 use workflow_core::pyfmt::{os, py_repr_str, py_strip};
 use workflow_platform::https::{
-    Body, Client, Error, ErrorKind, Options, RedirectProblem, RedirectRefusal, RedirectRules,
+    self, Body, Client, Error, ErrorKind, Options, RedirectProblem, RedirectRefusal, RedirectRules,
     Request,
 };
+use workflow_platform::process::{self, Interrupted, Interrupts};
 
+use crate::compatibility::keyboard_interrupt;
 use crate::source::{
     check_url, copy_capped, expired, read_capped, unavailable, Deadline, ReleaseUnavailableError,
     Result, SourceError, Transport, FETCH_TIMEOUT_SECONDS, MAX_ASSET_BYTES, MAX_REDIRECTS,
@@ -27,18 +29,27 @@ use crate::source::{
 use crate::url::{unquoted_path, urlsplit};
 
 /// The transport of the product.
-pub struct UrlTransport {
+pub struct UrlTransport<'i> {
     client: Client,
+    /// Where a Ctrl-C ends a request.
+    interrupts: Option<&'i Interrupts>,
     /// The bound of one operation when there is no deadline.
     pub(crate) timeout: Duration,
 }
 
-impl UrlTransport {
+impl<'i> UrlTransport<'i> {
+    /// The same transport, whose requests a Ctrl-C ends.
+    pub fn interrupted_by(mut self, interrupts: &'i Interrupts) -> Self {
+        self.interrupts = Some(interrupts);
+        self
+    }
+
     /// `env` is where proxies and the certificate store are named, normally
     /// `std::env::vars_os()`. Nothing in it can turn the check of a certificate off.
     pub fn new(env: impl IntoIterator<Item = (OsString, OsString)>) -> Self {
         UrlTransport {
             client: Client::new(env),
+            interrupts: None,
             timeout: Duration::from_secs(FETCH_TIMEOUT_SECONDS),
         }
     }
@@ -65,12 +76,28 @@ impl UrlTransport {
         if let Some(deadline) = deadline {
             options = options.deadline(deadline.end());
         }
+        let switch = https::Interrupt::new();
+        let turn = switch.clone();
+        let waker = self
+            .interrupts
+            .map(|interrupts| interrupts.on_interrupt(move || turn.interrupt()));
+        let _waker = waker.transpose().map_err(|error| match error {
+            process::Error::Os(e) => os::oserror(&e, None, None),
+            // The one other failure is the Ctrl-C itself.
+            _ => keyboard_interrupt(Interrupted),
+        })?;
+        options = options.interrupt(switch.clone());
+        // A request that ended first counts; the next check sees the Ctrl-C.
+        let ended = |error| match switch.is_interrupted() {
+            true => keyboard_interrupt(Interrupted).into(),
+            false => error,
+        };
         let mut request = Request::get(url);
         if let Some(accept) = accept {
             request = request.header("Accept", accept);
         }
         let sent = self.client.send(&request, &options);
-        let response = sent.map_err(|error| failure(&error, url))?;
+        let response = sent.map_err(|error| ended(failure(&error, url)))?;
         if !response.is_success() {
             let reason = response.standard_reason().unwrap_or_default();
             return Err(http_error(response.status(), reason));
@@ -92,13 +119,13 @@ impl UrlTransport {
         };
         let taken = take(&mut stream);
         match stream.failed {
-            Some(error) => Err(error),
-            None => taken,
+            Some(error) => Err(ended(error)),
+            None => taken.map_err(ended),
         }
     }
 }
 
-impl Transport for UrlTransport {
+impl Transport for UrlTransport<'_> {
     fn read(
         &self,
         url: &str,

@@ -1,0 +1,30 @@
+{
+  "id": "m9a-usage-json-without-retention",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "doctor",
+      "target",
+      "--json"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "doctor",
+      "target",
+      "--json"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,46 @@
+usage: workflow-manager update
+       [-h] [--profile {runtime,full}]
+       [--force] [--dry-run]
+       target
+
+Move a managed repository to the
+newest published release, or to
+--release-version (which goes before
+the command). Writes the repository
+unless --dry-run. Exit 0: updated; 2:
+refused (not managed, files edited
+locally, paths in use). Exit codes: 0
+succeeded; 1 a problem was found, or
+no usable release; 2 the command line
+did not parse, or the command refused
+to run. The table per command is at ht
+tps://github.com/RodrigoFAbreu/workflo
+w-manager/blob/main/docs/exit-
+codes.md.
+
+positional arguments:
+  target          the managed
+                  repository to update
+
+options:
+  -h, --help      show this help
+                  message and exit
+  --profile {runtime,full}
+                  which files to
+                  install (default:
+                  the one the record
+                  names)
+  --force         overwrite managed
+                  files that were
+                  modified locally
+  --dry-run       print what the
+                  update would do and
+                  the compatibility
+                  report; writes the
+                  release cache and a
+                  temporary snapshot
+                  outside the
+                  repository, never
+                  the repository
+
+Global options go before the command.

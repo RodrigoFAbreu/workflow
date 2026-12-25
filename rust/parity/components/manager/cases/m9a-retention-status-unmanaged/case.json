@@ -1,0 +1,34 @@
+{
+  "id": "m9a-retention-status-unmanaged",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "target",
+      "--retention"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "target",
+      "--retention"
+    ]
+  },
+  "cwd_tree": true
+}

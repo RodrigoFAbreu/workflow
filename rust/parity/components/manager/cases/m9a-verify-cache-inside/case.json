@@ -1,0 +1,54 @@
+{
+  "id": "m9a-verify-cache-inside",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--source",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "--release-cache",
+      "target/cache",
+      "verify",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--source",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "--release-cache",
+      "target/cache",
+      "verify",
+      "target"
+    ]
+  },
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:target/cache/90.1.0/SOURCE:$.from"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stderr:re:/cwd"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "file:target/.workflow-manager/installation.json:$.source.from"
+    }
+  ]
+}

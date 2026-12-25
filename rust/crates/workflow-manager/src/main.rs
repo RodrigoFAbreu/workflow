@@ -1,11 +1,12 @@
-//! The `workflow-manager` binary (placeholder of the Rust port): prints its name and version, and
-//! how many published releases it can check.
+//! The `workflow-manager` binary: [`cli`] with the pins and the version compiled into it.
 
 #![deny(unsafe_code)]
 #![deny(clippy::undocumented_unsafe_blocks)]
 
 use std::path::Path;
+use std::process::ExitCode;
 
+use workflow_manager::cli;
 use workflow_manager::source::{Pins, SourceError, PUBLISHED_RELEASES};
 use workflow_platform::process::start_launcher_if_asked;
 
@@ -15,15 +16,18 @@ fn published_pins() -> Result<Pins, SourceError> {
     Pins::parse(PUBLISHED_RELEASES, Path::new("published_releases.json"))
 }
 
-fn main() -> Result<(), String> {
+fn main() -> ExitCode {
     start_launcher_if_asked();
-    let pins = published_pins().and_then(|pins| pins.versions());
-    println!(
-        "{} ({} pinned releases)",
-        workflow_core::version_line(env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION")),
-        pins.map_err(|e| e.to_string())?.len()
-    );
-    Ok(())
+    match published_pins() {
+        Ok(pins) => {
+            let argv = std::env::args_os().skip(1).collect();
+            cli::main_with(argv, &pins, option_env!("WORKFLOW_MANAGER_VERSION"))
+        }
+        Err(error) => {
+            eprintln!("error: {error}");
+            ExitCode::from(1)
+        }
+    }
 }
 
 #[cfg(test)]
@@ -139,8 +143,13 @@ mod tests {
         }
         found.retain(|(name, ..)| name != "main.rs");
         found.sort();
-        // The definition in `source.rs`, and the parity operation that compares it with Python.
-        let expected = [("parity_source.rs", 1, 1), ("source.rs", 1, 1)];
+        // The definition in `source.rs`, the parity operation that compares it with Python, and
+        // the help text, which names the file.
+        let expected = [
+            ("parity_source.rs", 1, 1),
+            ("parser.rs", 0, 1),
+            ("source.rs", 1, 1),
+        ];
         assert_eq!(found, expected.map(|(name, c, f)| (name.to_owned(), c, f)));
     }
 }

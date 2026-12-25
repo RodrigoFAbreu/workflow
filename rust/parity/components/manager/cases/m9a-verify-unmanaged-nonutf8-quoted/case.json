@@ -1,0 +1,36 @@
+{
+  "id": "m9a-verify-unmanaged-nonutf8-quoted",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"link\", \"b:it's \\\\xff\", \"target\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "verify",
+      "b:it's \\xff"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"link\", \"b:it's \\\\xff\", \"target\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "verify",
+      "b:it's \\xff"
+    ]
+  },
+  "cwd_tree": true
+}

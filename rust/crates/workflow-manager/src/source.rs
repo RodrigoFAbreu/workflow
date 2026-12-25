@@ -7,12 +7,13 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::{OsStr, OsString};
 use std::fmt;
-use std::fs::{self, File, OpenOptions};
+use std::fs::{self, File, OpenOptions, TryLockError};
 use std::io::{ErrorKind, Read, Write};
 use std::ops::Deref;
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::{FileTypeExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
@@ -23,8 +24,10 @@ use workflow_core::pyfmt::shutil;
 use workflow_core::pyfmt::{is_space, py_lower, py_repr_list, py_repr_str, py_strip, splitlines};
 use workflow_core::pyjson::{LoadsBytesError, LoadsError};
 use workflow_core::temp::{gettempdir, py_abspath};
+use workflow_platform::process::{Interrupted, Interrupts};
 use workflow_pyvalue::value::{dumps, loads, loads_bytes, Value};
 
+use crate::compatibility::keyboard_interrupt;
 use crate::package::{
     archive_name, extract_package, file_sha256, manifest_asset_name, mkdtemp, MANIFEST_NAME,
     SUMS_NAME,
@@ -282,18 +285,35 @@ pub fn incompatible(version: &str, needs: &str, manager: Option<&str>) -> Releas
 
 // ----------------------------------------------------------------------- log
 
-fn log(message: &str) {
-    // A standard error that is closed must not stop an installation.
-    let _ = writeln!(std::io::stderr(), "workflow-manager: {message}");
+static STDERR_LOST: AtomicBool = AtomicBool::new(false);
+
+/// `print(text, file=sys.stderr)`: a line that cannot be written raises, and Python then ends
+/// with status 120 whatever comes after it ([`stderr_lost`]).
+pub(crate) fn print_stderr(text: &str) -> std::result::Result<(), WorkflowError> {
+    let done = std::io::stderr().write_all(text.as_bytes());
+    done.map_err(|error| {
+        STDERR_LOST.store(true, Ordering::Relaxed);
+        os::oserror(&error, None, None)
+    })
+}
+
+/// Whether something that this process wrote to stderr was lost.
+pub(crate) fn stderr_lost() -> bool {
+    STDERR_LOST.load(Ordering::Relaxed)
+}
+
+fn log(message: &str) -> Result<()> {
+    Ok(print_stderr(&format!("workflow-manager: {message}\n"))?)
 }
 
 static LOGGED_ONCE: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
 
 /// [`log`], but an identical message prints once until [`reset_logged_once`].
-pub(crate) fn log_once(message: &str) {
+pub(crate) fn log_once(message: &str) -> Result<()> {
     let mut logged = LOGGED_ONCE.lock().unwrap_or_else(|e| e.into_inner());
-    if logged.insert(message.to_owned()) {
-        log(message);
+    match logged.insert(message.to_owned()) {
+        true => log(message),
+        false => Ok(()),
     }
 }
 
@@ -478,12 +498,12 @@ impl<'a> ReleaseSource<'a> {
 
     /// `--release-source`, else the environment, else the default.
     pub fn select(
-        option: Option<&str>,
+        option: Option<&OsStr>,
         environ: Environ,
         transport: &'a dyn Transport,
     ) -> Result<Self> {
         if let Some(option) = option.filter(|option| !option.is_empty()) {
-            return Self::new(option, transport);
+            return Self::new(utf8(Path::new(option))?, transport);
         }
         match environ(SOURCE_ENV).filter(|value| !value.is_empty()) {
             None => Self::new(DEFAULT_SOURCE, transport),
@@ -1077,6 +1097,18 @@ fn home(variable: Option<OsString>) -> std::result::Result<PathBuf, WorkflowErro
     }
 }
 
+/// Why a polled lock was not taken.
+enum LockFailure {
+    Interrupted,
+    Os(std::io::Error),
+}
+
+impl From<Interrupted> for LockFailure {
+    fn from(_: Interrupted) -> Self {
+        LockFailure::Interrupted
+    }
+}
+
 /// Why a pin binds a release.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Trust {
@@ -1105,6 +1137,9 @@ pub struct ReleaseCache<'a> {
     /// Called with the fetched release, still in private staging: an error leaves the cache as it
     /// was.
     pub admit: Option<Admit<'a>>,
+    /// Where a Ctrl-C is seen: before each external step and while waiting for a lock. It
+    /// then fails as Python's `KeyboardInterrupt`.
+    pub interrupts: Option<&'a Interrupts>,
     /// Test seam: called with the snapshot and the entry between the copy and its check, to stand
     /// in for a writer that ignores the lock.
     pub(crate) after_snapshot_copy: Option<Written<'a>>,
@@ -1119,8 +1154,14 @@ impl<'a> ReleaseCache<'a> {
             pins,
             discover: false,
             admit: None,
+            interrupts: None,
             after_snapshot_copy: None,
         }
+    }
+
+    fn check_interrupt(&self) -> Result<()> {
+        let checked = self.interrupts.map_or(Ok(()), Interrupts::check);
+        Ok(checked.map_err(keyboard_interrupt)?)
     }
 
     pub fn entry(&self, version: &str) -> PathBuf {
@@ -1218,7 +1259,7 @@ impl<'a> ReleaseCache<'a> {
 
     /// The derived pin of a discovered entry that this run's source wrote (a hit is still checked
     /// against it by `is_hit`).
-    fn local_pin(&self, version: &str) -> Option<Pin> {
+    pub(crate) fn local_pin(&self, version: &str) -> Option<Pin> {
         let entry = self.entry(version);
         if os::py_is_symlink(&entry)
             || !os::py_is_file(&os::py_join(&entry, Path::new(COMPLETE_NAME)))
@@ -1301,13 +1342,27 @@ impl<'a> ReleaseCache<'a> {
                 )
             })
         })?;
-        loop {
-            match file.lock() {
-                Ok(()) => return Ok(file),
-                Err(e) if e.kind() == ErrorKind::Interrupted => {}
-                Err(e) => return Err(os::oserror(&e, None, None).into()),
+        let Some(interrupts) = self.interrupts else {
+            loop {
+                match file.lock() {
+                    Ok(()) => return Ok(file),
+                    Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                    Err(e) => return Err(os::oserror(&e, None, None).into()),
+                }
             }
-        }
+        };
+        // A blocking `flock` restarts after the signal, so it is polled.
+        let attempt = || match file.try_lock() {
+            Ok(()) => Ok(Some(())),
+            Err(TryLockError::WouldBlock) => Ok(None),
+            Err(TryLockError::Error(e)) if e.kind() == ErrorKind::Interrupted => Ok(None),
+            Err(TryLockError::Error(e)) => Err(LockFailure::Os(e)),
+        };
+        interrupts.lock(attempt).map_err(|failure| match failure {
+            LockFailure::Interrupted => keyboard_interrupt(Interrupted).into(),
+            LockFailure::Os(e) => SourceError::from(os::oserror(&e, None, None)),
+        })?;
+        Ok(file)
     }
 
     /// Whether the entry is intact and is what `pin` names. `any_source` also accepts a discovered
@@ -1355,7 +1410,7 @@ impl<'a> ReleaseCache<'a> {
             return Ok(());
         }
         let shown = os::path_text(entry);
-        log(&format!("discarding cache entry {shown}: {why}"));
+        log(&format!("discarding cache entry {shown}: {why}"))?;
         let removed = if os::py_is_dir(entry) && !is_link {
             shutil::rmtree(entry)
         } else {
@@ -1393,12 +1448,16 @@ impl<'a> ReleaseCache<'a> {
             WorkflowError::builtin("AttributeError", message)
         })?;
         let sums_path = staging.join(SUMS_NAME);
+        self.check_interrupt()?;
         source.fetch(version, SUMS_NAME, &sums_path)?;
         let archive = staging.join(&pin.archive);
+        self.check_interrupt()?;
         source.fetch(version, &pin.archive, &archive)?;
         let manifest_name = manifest_asset_name(version);
         let manifest = staging.join(&manifest_name);
+        self.check_interrupt()?;
         source.fetch(version, &manifest_name, &manifest)?;
+        self.check_interrupt()?;
 
         let sums = parse_sums_text(&read_text_replace(&sums_path)?, SUMS_NAME)?;
         if trust == Trust::Discovered {
@@ -1494,6 +1553,7 @@ impl<'a> ReleaseCache<'a> {
         snapshot_parent: Option<&Path>,
         read_only: bool,
     ) -> Result<SnapshotRelease> {
+        self.check_interrupt()?;
         let (pin, trust) = self.trust(version)?;
         let _lock = self.lock(&pin.version, read_only)?;
         let mut pin = self.ensure_locked(pin, trust)?;
@@ -1508,7 +1568,7 @@ impl<'a> ReleaseCache<'a> {
                             "using release {}, discovered from {}: this Manager has no pin for it",
                             pin.version,
                             self.identity()?.unwrap_or_default()
-                        ));
+                        ))?;
                     }
                     return SnapshotRelease::new(snapshot, record);
                 }
@@ -1628,7 +1688,7 @@ impl<'c, 'a> Chooser<'c, 'a> {
         }
         log(&format!(
             "could not look for newer releases: {reason}; using {newest}"
-        ));
+        ))?;
         self.offline = Some(reason);
         Ok(())
     }
@@ -1646,13 +1706,14 @@ impl<'c, 'a> Chooser<'c, 'a> {
         let known = oldest_first(known)?;
         let mut all: BTreeSet<_> = known.iter().cloned().collect();
         if let Some(source) = self.cache.source.as_ref().filter(|_| self.cache.discover) {
+            self.cache.check_interrupt()?;
             match source.listing(&self.cache.pins.repository, &self.deadline) {
                 Ok(None) => {}
                 Ok(Some(listing)) => {
                     all.extend(listing.versions);
                     for (version, why) in listing.rejected {
                         self.note_skipped(&version, why);
-                        log(&format!("skipping release {version}: {why}"));
+                        log(&format!("skipping release {version}: {why}"))?;
                     }
                 }
                 Err(error @ (SourceError::Discovery(_) | SourceError::Unavailable(_))) => {
@@ -1685,6 +1746,7 @@ impl<'c, 'a> Chooser<'c, 'a> {
             else {
                 continue;
             };
+            self.cache.check_interrupt()?;
             match source.inspect(&version, Some(&self.deadline)) {
                 Ok(_) => return Ok(Some(version)),
                 Err(SourceError::Discovery(failure)) if failure.expired => {
@@ -1703,7 +1765,7 @@ impl<'c, 'a> Chooser<'c, 'a> {
                     self.note_skipped(&version, &reason);
                     log(&format!(
                         "could not use release {version}: {reason}; skipping it"
-                    ));
+                    ))?;
                 }
                 Err(error) => return Err(error),
             }
@@ -1811,7 +1873,7 @@ pub fn local_release(
     if pin.is_some() {
         log(&format!(
             "using a local copy of published release {name} from {shown}"
-        ));
+        ))?;
     }
     SnapshotRelease::new(snapshot, source)
 }

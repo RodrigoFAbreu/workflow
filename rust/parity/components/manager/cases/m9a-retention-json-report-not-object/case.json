@@ -1,0 +1,70 @@
+{
+  "id": "m9a-retention-json-report-not-object",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"release\", \"91.0.0\"]",
+      "--step",
+      "[\"install\", \"{ORACLE}\", \"91.0.0\"]",
+      "--step",
+      "[\"write\", \"target/report.json\", \"[1]\"]",
+      "--step",
+      "[\"policy\", \"{ORACLE}\", \"notify\", {\"finished_items\": 2}]",
+      "--discard",
+      "source",
+      "--discard",
+      "cache",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "doctor",
+      "target",
+      "--retention",
+      "--json"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"release\", \"91.0.0\"]",
+      "--step",
+      "[\"install\", \"{ORACLE}\", \"91.0.0\"]",
+      "--step",
+      "[\"write\", \"target/report.json\", \"[1]\"]",
+      "--step",
+      "[\"policy\", \"{ORACLE}\", \"notify\", {\"finished_items\": 2}]",
+      "--discard",
+      "source",
+      "--discard",
+      "cache",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "doctor",
+      "target",
+      "--retention",
+      "--json"
+    ]
+  },
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stderr:re:/cwd"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:/cwd"
+    }
+  ]
+}

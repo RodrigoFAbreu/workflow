@@ -1,0 +1,40 @@
+{
+  "id": "m9a-json-unmanaged-nonutf8-quoted",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"link\", \"b:it's \\\\xff\", \"target\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "doctor",
+      "b:it's \\xff",
+      "--retention",
+      "--json"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--step",
+      "[\"link\", \"b:it's \\\\xff\", \"target\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "doctor",
+      "b:it's \\xff",
+      "--retention",
+      "--json"
+    ]
+  },
+  "cwd_tree": true
+}

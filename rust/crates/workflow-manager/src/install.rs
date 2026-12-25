@@ -510,8 +510,9 @@ fn blocked_paths(target: &Path, mut paths: BTreeSet<String>) -> Vec<Drift> {
 
 /// The resolved folders of the repository's Git data: its own and, for a linked worktree, the
 /// common one. `None` when Git cannot answer.
-fn git_folders(root: &Path) -> Result<Option<[PathBuf; 2]>> {
-    let found = ["--absolute-git-dir", "--git-common-dir"].map(|option| git_path(root, option));
+fn git_folders(root: &Path, interrupts: &Interrupts) -> Result<Option<[PathBuf; 2]>> {
+    let found = |option| git_path(root, option, interrupts);
+    let found = [found("--absolute-git-dir")?, found("--git-common-dir")?];
     let [Some(own), Some(common)] = found else {
         return Ok(None);
     };
@@ -563,9 +564,10 @@ fn forbidden_paths(
     target: &Path,
     written: &BTreeSet<String>,
     unlinked: &BTreeSet<String>,
+    interrupts: &Interrupts,
 ) -> Result<Vec<Drift>> {
     let root = os::py_realpath(target)?;
-    let folders = git_folders(&root)?;
+    let folders = git_folders(&root, interrupts)?;
     if folders.is_none() && os::py_is_file(&below(target, ".git")) {
         return Ok(vec![Drift::new(".git", "occupied", UNKNOWN_GIT_DETAIL)]);
     }
@@ -829,7 +831,12 @@ pub fn bootstrap(
         collisions(target, &incoming, &BTreeSet::new())?
     };
     let written = written_paths(target, release, &incoming)?;
-    let mut refused = forbidden_paths(target, &written, &[RECORD_PATH.to_owned()].into())?;
+    let mut refused = forbidden_paths(
+        target,
+        &written,
+        &[RECORD_PATH.to_owned()].into(),
+        interrupts,
+    )?;
     refused.extend(blocked_paths(target, all_written(release, &incoming)?));
     let occupied = merge_refusals(occupied, refused);
     if !occupied.is_empty() {
@@ -969,6 +976,7 @@ pub fn plan_update(
     profile: Option<&str>,
     force: bool,
     now: Option<&str>,
+    interrupts: &Interrupts,
 ) -> Result<UpdatePlan> {
     let release = from.release;
     let target = &os::py_normalize(target);
@@ -1007,7 +1015,7 @@ pub fn plan_update(
     let mut unlinked = leaving.clone();
     unlinked.insert(RECORD_PATH.to_owned());
     let written = written_paths(target, release, &incoming)?;
-    let mut refused = forbidden_paths(target, &written, &unlinked)?;
+    let mut refused = forbidden_paths(target, &written, &unlinked, interrupts)?;
     let mut touched = all_written(release, &incoming)?;
     touched.extend(leaving.iter().cloned());
     refused.extend(blocked_paths(target, touched));
@@ -1147,7 +1155,7 @@ pub fn update(
     now: Option<&str>,
     interrupts: &Interrupts,
 ) -> Result<(Installation, Vec<String>)> {
-    let plan = plan_update(target, from, profile, force, now)?;
+    let plan = plan_update(target, from, profile, force, now, interrupts)?;
     let updated = apply_update(&plan, from.release, interrupts)?;
     Ok((updated, plan.changes))
 }
@@ -1228,7 +1236,7 @@ pub fn uninstall(target: &Path, interrupts: &Interrupts) -> Result<Vec<String>> 
     let target = &os::py_normalize(target);
     let installation = Installation::read(target)?;
     let managed = names(&installation.managed);
-    let refused = forbidden_paths(target, &BTreeSet::new(), &managed)?;
+    let refused = forbidden_paths(target, &BTreeSet::new(), &managed, interrupts)?;
     if !refused.is_empty() {
         let opening = "refusing to uninstall: the installation record names paths that the \
                        Manager must not remove";

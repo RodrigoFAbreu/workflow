@@ -21,7 +21,7 @@ use workflow_core::pyfmt::{
     decode_text_mode, is_decimal, posixpath, py_repr_str, py_strip, splitlines,
 };
 use workflow_core::sys_access::writable_and_searchable;
-use workflow_platform::process::{Command as Process, Input, Interrupts};
+use workflow_platform::process::{Command as Process, Error, Input, Interrupted, Interrupts};
 use workflow_pyvalue::value::Value;
 
 use crate::child_env::child_env;
@@ -397,6 +397,9 @@ pub fn git_env(
     hermetic(child_env(target), extra_config, drop_config_parameters)
 }
 
+/// A finished child's status, stdout and stderr.
+type Communicated = (i32, Vec<u8>, Vec<u8>);
+
 /// `subprocess.run(..., capture_output=True, timeout=...)`: `Popen.returncode`, standard output
 /// and standard error. `None` when the program did not run or ran too long.
 fn communicate(
@@ -404,21 +407,36 @@ fn communicate(
     env: &Environment,
     input: Option<Vec<u8>>,
     timeout: Duration,
-) -> Option<(i32, Vec<u8>, Vec<u8>)> {
+    interrupts: &Interrupts,
+) -> Result<Option<Communicated>, Interrupted> {
     let done = Process::new(&argv[0])
         .args(&argv[1..])
         .env(env)
         .input(input.map_or(Input::Inherit, Input::Bytes))
         .timeout(timeout)
-        .run(&Interrupts::never())
-        .ok()?;
-    (!done.timed_out).then(|| (returncode(done.status), done.stdout, done.stderr))
+        .run(interrupts);
+    let done = match done {
+        Err(Error::Interrupted) => return Err(Interrupted),
+        done => done.ok(),
+    };
+    Ok(done
+        .filter(|done| !done.timed_out)
+        .map(|done| (returncode(done.status), done.stdout, done.stderr)))
 }
 
 /// The one Git entry point of the read-only paths. `raw` is for `-z` output that carries
 /// paths: bytes mapped one to one through latin-1, on standard input too. Text mode decodes
 /// strict UTF-8 with universal newlines, and a failure of either stream is a failed call.
-pub fn run_git(repo: &Path, args: &[&str], stdin: Option<&str>, raw: bool) -> GitResult {
+///
+/// A Git that a Ctrl-C stopped, or that failed while one was pending, is [`Interrupted`], never
+/// a failed call.
+pub fn run_git(
+    repo: &Path,
+    args: &[&str],
+    stdin: Option<&str>,
+    raw: bool,
+    interrupts: &Interrupts,
+) -> Result<GitResult, Interrupted> {
     let env = git_env(repo, &[], false);
     let failed = GitResult {
         returncode: None,
@@ -428,33 +446,33 @@ pub fn run_git(repo: &Path, args: &[&str], stdin: Option<&str>, raw: bool) -> Gi
         Some(text) if raw => {
             let latin1: Result<Vec<u8>, _> = text.chars().map(u8::try_from).collect();
             let Ok(bytes) = latin1 else {
-                return failed;
+                return Ok(failed);
             };
             Some(bytes)
         }
         other => other.map(|text| text.as_bytes().to_vec()),
     };
     let timeout = Duration::from_secs(GIT_TIMEOUT_SECONDS);
-    let Some((code, stdout, stderr)) = communicate(&git_argv(repo, args), &env, input, timeout)
-    else {
-        return failed;
+    let argv = git_argv(repo, args);
+    let Some((code, stdout, stderr)) = communicate(&argv, &env, input, timeout, interrupts)? else {
+        return Ok(failed);
     };
     let stdout = if raw {
         stdout.into_iter().map(char::from).collect()
     } else {
         match (decode_text_mode(&stdout), decode_text_mode(&stderr)) {
             (Ok(stdout), Ok(_)) => stdout,
-            _ => return failed,
+            _ => return Ok(failed),
         }
     };
-    GitResult {
+    Ok(GitResult {
         returncode: Some(code),
         stdout,
-    }
+    })
 }
 
-fn git(repo: &Path, args: &[&str]) -> GitResult {
-    run_git(repo, args, None, false)
+fn git(repo: &Path, args: &[&str], interrupts: &Interrupts) -> Result<GitResult, Interrupted> {
+    run_git(repo, args, None, false, interrupts)
 }
 
 // ---------------------------------------------------------------------------
@@ -956,7 +974,10 @@ pub fn render_work_in_flight(
 
 /// Reads a repository, writing nothing. An unreadable part becomes a `problems` entry; an
 /// error is one Python does not catch.
-pub fn read_repository(target: &Path) -> Result<RepositoryFacts, WorkflowError> {
+pub fn read_repository(
+    target: &Path,
+    interrupts: &Interrupts,
+) -> Result<RepositoryFacts, WorkflowError> {
     let target = os::py_normalize(target);
     let mut facts = RepositoryFacts {
         target: target.clone(),
@@ -981,12 +1002,12 @@ pub fn read_repository(target: &Path) -> Result<RepositoryFacts, WorkflowError> 
         facts.problems.push(NOT_MANAGED_PROBLEM.to_owned());
     }
     facts.missing_templates = missing_templates(&target);
-    facts.holds_data = holds_data(&target);
+    facts.holds_data = holds_data(&target, interrupts).map_err(keyboard_interrupt)?;
     read_config(&target, &mut facts)?;
     facts.gate_policy_present = os::py_exists(&below(&target, GATE_POLICY_PATH));
     read_state(&target, &mut facts)?;
     read_plan_inputs(&target, &mut facts);
-    read_git(&target, &mut facts);
+    read_git(&target, &mut facts, interrupts).map_err(keyboard_interrupt)?;
     Ok(facts)
 }
 
@@ -1066,25 +1087,32 @@ fn read_plan_inputs(target: &Path, facts: &mut RepositoryFacts) {
 }
 
 /// The path `git rev-parse <flag>` prints, byte-exact, resolved against the target.
-pub(crate) fn git_path(target: &Path, flag: &str) -> Option<PathBuf> {
-    let result = run_git(target, &["rev-parse", flag], None, true);
+pub(crate) fn git_path(
+    target: &Path,
+    flag: &str,
+    interrupts: &Interrupts,
+) -> Result<Option<PathBuf>, Interrupted> {
+    let result = run_git(target, &["rev-parse", flag], None, true, interrupts)?;
     let printed = result.stdout.strip_suffix('\n').unwrap_or(&result.stdout);
     if !result.ok() || printed.is_empty() {
-        return None;
+        return Ok(None);
     }
     // Raw output: every character is one byte.
     let bytes: Vec<u8> = printed.chars().map(|c| c as u8).collect();
     let path = os::py_normalize(Path::new(&OsString::from_vec(bytes)));
     if path.is_absolute() {
-        return Some(path);
+        return Ok(Some(path));
     }
     let joined = os::py_join(target, &path).into_os_string().into_vec();
     let normal = OsString::from_vec(posixpath::normpath(&joined));
-    Some(os::py_normalize(Path::new(&normal)))
+    Ok(Some(os::py_normalize(Path::new(&normal))))
 }
 
 /// `Some(true)` for a partial clone, `None` when the detection itself failed.
-pub fn detect_partial_clone(target: &Path) -> Option<bool> {
+pub fn detect_partial_clone(
+    target: &Path,
+    interrupts: &Interrupts,
+) -> Result<Option<bool>, Interrupted> {
     let probes: [&[&str]; 2] = [
         &["config", "--get", "extensions.partialClone"],
         &[
@@ -1095,17 +1123,21 @@ pub fn detect_partial_clone(target: &Path) -> Option<bool> {
     ];
     let mut partial = false;
     for probe in probes {
-        let result = git(target, probe);
+        let result = git(target, probe, interrupts)?;
         if result.ok() && !py_strip(&result.stdout).is_empty() {
             partial = true;
         } else if !matches!(result.returncode, Some(0 | 1)) {
-            return None;
+            return Ok(None);
         }
     }
-    Some(partial)
+    Ok(Some(partial))
 }
 
-fn trailer_found(target: &Path, pattern: &str) -> Option<bool> {
+fn trailer_found(
+    target: &Path,
+    pattern: &str,
+    interrupts: &Interrupts,
+) -> Result<Option<bool>, Interrupted> {
     let grep = format!("--grep={pattern}");
     let args = [
         "log",
@@ -1116,22 +1148,25 @@ fn trailer_found(target: &Path, pattern: &str) -> Option<bool> {
         &grep,
         "HEAD",
     ];
-    let result = git(target, &args);
-    result.ok().then(|| !py_strip(&result.stdout).is_empty())
+    let result = git(target, &args, interrupts)?;
+    Ok(result.ok().then(|| !py_strip(&result.stdout).is_empty()))
 }
 
 pub const RETIREMENT_GREP: &str = "^Workflow-Legacy-Retirement:";
 pub const ACTIVATION_GREP: &str = r"^Workflow-Activation: 2\.2[[:space:]]*$";
 
 /// Whether a configured clean or process filter is selected by a tracked path, or could be.
-fn filter_selected_by_a_tracked_path(target: &Path) -> bool {
+fn filter_selected_by_a_tracked_path(
+    target: &Path,
+    interrupts: &Interrupts,
+) -> Result<bool, Interrupted> {
     let pattern = r"^filter\..*\.(clean|process)$";
     let args = ["config", "-z", "--get-regexp", pattern];
-    let configured = run_git(target, &args, None, true);
+    let configured = run_git(target, &args, None, true, interrupts)?;
     match configured.returncode {
-        Some(1) => return false,
+        Some(1) => return Ok(false),
         Some(0) => {}
-        _ => return true,
+        _ => return Ok(true),
     }
     let drivers: BTreeSet<&str> = configured
         .stdout
@@ -1143,25 +1178,25 @@ fn filter_selected_by_a_tracked_path(target: &Path) -> bool {
         })
         .collect();
     if drivers.is_empty() {
-        return true;
+        return Ok(true);
     }
     // Every tracked path of the work tree, not only those below the target.
     let args = ["--no-literal-pathspecs", "ls-files", "-z", "--", ":/"];
-    let listed = run_git(target, &args, None, true);
+    let listed = run_git(target, &args, None, true, interrupts)?;
     if !listed.ok() {
-        return true;
+        return Ok(true);
     }
     if listed.stdout.is_empty() {
-        return false;
+        return Ok(false);
     }
     let args = ["check-attr", "-z", "--stdin", "filter"];
-    let attributes = run_git(target, &args, Some(&listed.stdout), true);
+    let attributes = run_git(target, &args, Some(&listed.stdout), true, interrupts)?;
     if !attributes.ok() {
-        return true;
+        return Ok(true);
     }
     // `<path> NUL <attribute> NUL <value> NUL`, repeated: the values.
     let mut values = attributes.stdout.split('\0').skip(2).step_by(3);
-    values.any(|value| drivers.contains(value))
+    Ok(values.any(|value| drivers.contains(value)))
 }
 
 /// The names in `directory` that end in `.amendment.json`, in Python's order of `str`.
@@ -1187,23 +1222,28 @@ fn amendment_witnesses(directory: &Path) -> Vec<String> {
     names.into_iter().map(|(_, name)| name).collect()
 }
 
-fn read_git(target: &Path, facts: &mut RepositoryFacts) {
+fn read_git(
+    target: &Path,
+    facts: &mut RepositoryFacts,
+    interrupts: &Interrupts,
+) -> Result<(), Interrupted> {
+    let git = |target: &Path, args: &[&str]| git(target, args, interrupts);
     let mut problem = |text: &str| facts.problems.push(text.to_owned());
-    if !git(target, &["rev-parse", "--git-dir"]).ok() {
+    if !git(target, &["rev-parse", "--git-dir"])?.ok() {
         problem(
             "not a Git repository, or Git could not be run: the tree state, worktrees and \
              history trailers were not checked",
         );
-        return;
+        return Ok(());
     }
-    let worktrees = git(target, &["worktree", "list", "--porcelain"]);
+    let worktrees = git(target, &["worktree", "list", "--porcelain"])?;
     if worktrees.ok() {
         let lines = splitlines(&worktrees.stdout, false).into_iter();
         facts.worktree_count = Some(lines.filter(|l| l.starts_with("worktree ")).count());
     } else {
         problem("`git worktree list` failed: linked worktrees were not counted");
     }
-    match git_path(target, "--git-common-dir") {
+    match git_path(target, "--git-common-dir", interrupts)? {
         Some(common) => {
             let claims = below(&common, CLAIMS_RELDIR);
             facts.amendment_witnesses = Some(if is_dir(&claims) {
@@ -1216,11 +1256,11 @@ fn read_git(target: &Path, facts: &mut RepositoryFacts) {
             problem("`git rev-parse --git-common-dir` failed: amendment witnesses were not checked")
         }
     }
-    let Some(partial) = detect_partial_clone(target) else {
+    let Some(partial) = detect_partial_clone(target, interrupts)? else {
         problem(
             "partial-clone detection failed: the tree state and history trailers were not read",
         );
-        return;
+        return Ok(());
     };
     if partial {
         facts.partial_clone = true;
@@ -1228,10 +1268,10 @@ fn read_git(target: &Path, facts: &mut RepositoryFacts) {
             "this is a partial clone: the tree state and history trailers were not read, \
              because reading them could fetch objects",
         );
-        return;
+        return Ok(());
     }
     // `git status` would run a selected filter, which is arbitrary code.
-    if filter_selected_by_a_tracked_path(target) {
+    if filter_selected_by_a_tracked_path(target, interrupts)? {
         problem(
             "a configured Git clean/process filter is selected by a tracked path (or that could \
              not be ruled out): whether the tree is clean was not checked, because `git status` \
@@ -1246,65 +1286,71 @@ fn read_git(target: &Path, facts: &mut RepositoryFacts) {
             "--untracked-files=normal",
             "--ignore-submodules=dirty",
         ];
-        let status = git(target, &args);
+        let status = git(target, &args)?;
         if status.ok() {
             facts.dirty = Some(!py_strip(&status.stdout).is_empty());
         } else {
             problem("`git status` failed: whether the tree is clean is unknown");
         }
     }
-    let head = git(target, &["rev-parse", "--verify", "--quiet", "HEAD"]);
+    let head = git(target, &["rev-parse", "--verify", "--quiet", "HEAD"])?;
     if head.returncode == Some(1) {
         // no commits yet
         facts.retirement_trailer = Some(false);
         facts.activation_trailer = Some(false);
-        return;
+        return Ok(());
     }
-    facts.retirement_trailer = trailer_found(target, RETIREMENT_GREP);
-    facts.activation_trailer = trailer_found(target, ACTIVATION_GREP);
+    facts.retirement_trailer = trailer_found(target, RETIREMENT_GREP, interrupts)?;
+    facts.activation_trailer = trailer_found(target, ACTIVATION_GREP, interrupts)?;
     if facts.retirement_trailer.is_none() || facts.activation_trailer.is_none() {
         problem("`git log` failed: history trailers were not searched");
     }
+    Ok(())
 }
 
 /// Whether the target holds Workflow data.
-pub fn holds_data(target: &Path) -> bool {
+pub fn holds_data(target: &Path, interrupts: &Interrupts) -> Result<bool, Interrupted> {
     let target = os::py_normalize(target);
     if STATE_TEMPLATES
         .iter()
         .any(|relative| lexists(&below(&target, relative)))
     {
-        return true;
+        return Ok(true);
     }
     if !lexists(&below(&target, installation::INSTALLATION_DIR)) {
-        return false;
+        return Ok(false);
     }
-    Installation::read(&target).is_ok() || head_held_templates(&target) != Some(false)
+    Ok(Installation::read(&target).is_ok()
+        || head_held_templates(&target, interrupts)? != Some(false))
 }
 
 /// Whether `HEAD` holds a state template; `None` when Git could not establish it.
-pub fn head_held_templates(target: &Path) -> Option<bool> {
+pub fn head_held_templates(
+    target: &Path,
+    interrupts: &Interrupts,
+) -> Result<Option<bool>, Interrupted> {
+    let git = |target: &Path, args: &[&str]| git(target, args, interrupts);
     let head = git(
         target,
         &["rev-parse", "--verify", "--quiet", "HEAD^{commit}"],
-    );
+    )?;
     if head.ok() {
         let mut args = vec!["ls-tree", "-r", "--name-only", "HEAD", "--"];
         args.extend(STATE_TEMPLATES);
-        let listing = git(target, &args);
-        return listing.ok().then(|| !py_strip(&listing.stdout).is_empty());
+        let listing = git(target, &args)?;
+        return Ok(listing.ok().then(|| !py_strip(&listing.stdout).is_empty()));
     }
     if head.returncode != Some(1) {
-        return None;
+        return Ok(None);
     }
     // Exit 1 is "no such commit": only an unborn branch is an empty history.
-    let branch = git(target, &["symbolic-ref", "--quiet", "HEAD"]);
+    let branch = git(target, &["symbolic-ref", "--quiet", "HEAD"])?;
     if !branch.ok() || py_strip(&branch.stdout).is_empty() {
-        return None;
+        return Ok(None);
     }
     let name = py_strip(&branch.stdout);
-    let reference = git(target, &["show-ref", "--verify", "--quiet", name]);
-    (reference.returncode == Some(1)).then_some(false)
+    let reference = git(target, &["show-ref", "--verify", "--quiet", name])?;
+    Ok((reference.returncode == Some(1)).then_some(false))
 }
 
 /// The state templates absent from the working tree.
@@ -1366,6 +1412,12 @@ pub enum PlanError {
     Python(WorkflowError),
 }
 
+/// A Ctrl-C as Python's `KeyboardInterrupt`, which no `except Exception` and no narrower one
+/// of this crate takes.
+pub(crate) fn keyboard_interrupt(_: Interrupted) -> WorkflowError {
+    WorkflowError::stdlib("KeyboardInterrupt", "")
+}
+
 impl From<WorkflowError> for PlanError {
     fn from(error: WorkflowError) -> Self {
         PlanError::Python(error)
@@ -1396,15 +1448,19 @@ fn has_dot_git_above(target: &Path) -> Result<bool, WorkflowError> {
 
 /// The real paths of the work tree and of the actual and common Git directories. "Outside
 /// every repository" is accepted only when Git ran, found none and no `.git` is above.
-pub fn protected_set(target: &Path) -> Result<Vec<PathBuf>, PlanError> {
+pub fn protected_set(target: &Path, interrupts: &Interrupts) -> Result<Vec<PathBuf>, PlanError> {
     let target = os::py_normalize(target);
     let shown = os::path_text(&target);
     let mut roots = vec![os::py_realpath(&target)?];
     for flag in ["--absolute-git-dir", "--git-common-dir"] {
-        let Some(resolved) = git_path(&target, flag) else {
+        let found = git_path(&target, flag, interrupts).map_err(keyboard_interrupt)?;
+        let Some(resolved) = found else {
             if flag == "--git-common-dir"
                 || has_dot_git_above(&target)?
-                || git(&target, &["rev-parse", "--git-dir"]).returncode != Some(128)
+                || git(&target, &["rev-parse", "--git-dir"], interrupts)
+                    .map_err(keyboard_interrupt)?
+                    .returncode
+                    != Some(128)
             {
                 let message = format!(
                     "could not check containment: `git rev-parse {flag}` failed in {shown}"
@@ -1462,8 +1518,9 @@ pub fn plan_destinations(
     environ: Environ,
     target: &Path,
     versions: &[String],
+    interrupts: &Interrupts,
 ) -> Result<Destinations, PlanError> {
-    let protected = protected_set(target)?;
+    let protected = protected_set(target, interrupts)?;
     let root = os::py_realpath(&source::cache_root(release_cache.map(Path::new), environ)?)?;
     let shown = os::path_text(&root);
     if let Some(hit) = inside(&root, &protected) {
@@ -1565,8 +1622,9 @@ mod tests {
         let argv: Vec<OsString> = ["sh", "-c", "sleep 5"].map(Into::into).into();
         let env = environment(&[("PATH", "/nowhere:/bin")]);
         let started = Instant::now();
-        let run = communicate(&argv, &env, None, Duration::from_millis(100));
-        assert_eq!(run, None);
+        let never = Interrupts::never();
+        let run = communicate(&argv, &env, None, Duration::from_millis(100), &never);
+        assert_eq!(run, Ok(None));
         assert!(started.elapsed() < Duration::from_secs(4));
     }
 
@@ -1574,7 +1632,8 @@ mod tests {
     fn a_signal_is_a_negative_status() {
         let argv: Vec<OsString> = ["sh", "-c", "kill -9 $$"].map(Into::into).into();
         let env = environment(&[("PATH", "/bin")]);
-        let run = communicate(&argv, &env, None, Duration::from_secs(5));
+        let never = Interrupts::never();
+        let run = communicate(&argv, &env, None, Duration::from_secs(5), &never).unwrap();
         assert_eq!(run.map(|(code, ..)| code), Some(-9));
     }
 }

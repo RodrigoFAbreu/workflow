@@ -46,6 +46,7 @@ MEANING = {
     "mirrored": (True, "Rust tests or parity cases cover the class's scenarios (cited)"),
     "function-covered": (True, "every ported function the class uses has a parity case (cited)"),
     EXEMPT: (False, "it checks something the port does not replace; an exemption is the owner's decision"),
+    "exempt": (False, "the port does not replace what it checks; the owner exempted it (D-033)"),
     NOT_PORTED: (False, "open: its slice has not landed, or left it for later"),
 }
 

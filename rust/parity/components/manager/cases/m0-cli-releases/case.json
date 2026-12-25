@@ -1,7 +1,6 @@
 {
   "id": "m0-cli-releases",
   "kind": "cli",
-  "note": "No Rust side yet: the slice that ports the command sets argv.rust.",
   "argv": {
     "python": [
       "{PYTHON}",
@@ -21,7 +20,19 @@
       "{ORACLE}",
       "releases"
     ],
-    "rust": null
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--source",
+      "90.1.0",
+      "--source",
+      "90.2.0",
+      "--cache",
+      "90.1.0",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "releases"
+    ]
   },
   "normalize": [
     {

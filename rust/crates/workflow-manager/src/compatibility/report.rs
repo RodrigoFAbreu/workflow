@@ -9,6 +9,7 @@ use std::path::Path;
 
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::{os, splitlines};
+use workflow_platform::process::{Interrupted, Interrupts};
 use workflow_pyvalue::value::{dumps_with, DumpOptions, Value};
 
 use super::releases::{at_most, newest, older, shown};
@@ -155,10 +156,13 @@ pub fn writes_withheld<S: AsRef<str>>(
 
 /// The full findings for a target that holds Workflow data. A failure to compute them is
 /// itself an incomplete-inspection finding.
-pub fn data_findings(target: &Path) -> Vec<Finding> {
-    let found = read_repository(target)
+pub fn data_findings(target: &Path, interrupts: &Interrupts) -> Result<Vec<Finding>, Interrupted> {
+    let found = read_repository(target, interrupts)
         .and_then(|facts| build_findings(&facts, &FindingInputs::default(), false));
-    found.unwrap_or_else(|error| {
+    if found.as_ref().is_err_and(|e| e.is_a("KeyboardInterrupt")) {
+        return Err(Interrupted);
+    }
+    Ok(found.unwrap_or_else(|error| {
         let detail = format!("the findings could not be computed ({})", error.message());
         vec![Finding::new(
             Severity::Warning,
@@ -166,7 +170,7 @@ pub fn data_findings(target: &Path) -> Vec<Finding> {
             UNCOMPLETED_TITLE,
             detail,
         )]
-    })
+    }))
 }
 
 const DATA_PATHS: [&str; 3] = [

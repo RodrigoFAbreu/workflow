@@ -1,0 +1,30 @@
+{
+  "id": "m9a-usage-narrow",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=30",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=30",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status"
+    ]
+  },
+  "cwd_tree": true
+}

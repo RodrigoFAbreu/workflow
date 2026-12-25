@@ -1,0 +1,50 @@
+{
+  "kind": "retention_alert",
+  "schema_version": 1,
+  "repo": "/tmp/parity-n91ga56l/side-0sayf0i8/cwd/target",
+  "policy": {
+    "state": "adopted",
+    "mode": "both",
+    "digest": "4d55ac8e28842a1dbdf98123c03d2a13248fd2f9b1ca61cd3d96ffd3f37d3977"
+  },
+  "evaluation": "evaluated",
+  "not_evaluated": null,
+  "report_complete": true,
+  "alerts": [
+    {
+      "rule": "finished_items",
+      "threshold": 2,
+      "threshold_unit": "items",
+      "current_value": 5,
+      "value_unit": "items",
+      "lower_bound": false,
+      "unknown_age": null,
+      "reached": true,
+      "state": "reached",
+      "alert_key": "retention:/tmp/parity-n91ga56l/side-0sayf0i8/cwd/target:finished_items:reached:5",
+      "next": "in the repository, run `python3 -I scripts/workflow_retention.py archive a --apply` (run it without `--apply` first for a dry run)"
+    },
+    {
+      "rule": "finished_max_age_days",
+      "threshold": 30,
+      "threshold_unit": "days",
+      "current_value": 5,
+      "value_unit": "items",
+      "lower_bound": false,
+      "unknown_age": 0,
+      "reached": true,
+      "state": "reached",
+      "alert_key": "retention:/tmp/parity-n91ga56l/side-0sayf0i8/cwd/target:finished_max_age_days:reached:5",
+      "next": "in the repository, run `python3 -I scripts/workflow_retention.py archive e --apply` (run it without `--apply` first for a dry run)"
+    }
+  ],
+  "snapshot": {
+    "finished": 5,
+    "with_review_folder": 5,
+    "archived_and_removed": [],
+    "finished_folder_bytes": 35,
+    "archive_store": 0,
+    "prunable_archives": 0,
+    "interrupted_removals": []
+  }
+}

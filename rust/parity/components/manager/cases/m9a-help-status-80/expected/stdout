@@ -1,0 +1,24 @@
+usage: workflow-manager status [-h] [--retention] target
+
+Print the release a managed repository records, its source, and whether its
+files match that release. Writes nothing in the repository. Exit 0: intact, or
+not managed; 1: problems found or no usable release; 2: the record is
+unreadable. Exit codes: 0 succeeded; 1 a problem was found, or no usable
+release; 2 the command line did not parse, or the command refused to run. The
+table per command is at https://github.com/RodrigoFAbreu/workflow-
+manager/blob/main/docs/exit-codes.md.
+
+positional arguments:
+  target       the repository to look at
+
+options:
+  -h, --help   show this help message and exit
+  --retention  also report the repository's finished work items and their
+               archives, by running the installed release's
+               scripts/workflow_retention.py report (read-only; one forge
+               query per finished item, so it can take a minute); not
+               available when the repository's copy is changed or a link, or
+               cannot be checked against the release; never changes an exit
+               code
+
+Global options go before the command.

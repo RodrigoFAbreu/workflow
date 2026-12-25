@@ -1,0 +1,41 @@
+{
+  "id": "m9a-releases-nonutf8-source-variable",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--step",
+      "[\"link\", \"b:no\\\\xff\", \"home\"]",
+      "--env",
+      "b:WORKFLOW_MANAGER_RELEASE_SOURCE=no\\xff",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "{ORACLE}",
+      "releases"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--step",
+      "[\"link\", \"b:no\\\\xff\", \"home\"]",
+      "--env",
+      "b:WORKFLOW_MANAGER_RELEASE_SOURCE=no\\xff",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "--manager-version",
+      "1.23.3",
+      "releases"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-SOURCE-NOT-UTF-8"
+}

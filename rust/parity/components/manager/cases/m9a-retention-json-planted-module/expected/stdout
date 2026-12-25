@@ -1,0 +1,37 @@
+{
+  "kind": "retention_alert",
+  "schema_version": 1,
+  "repo": "/tmp/parity-7wmffegh/side-5u2dn890/cwd/target",
+  "policy": {
+    "state": "adopted",
+    "mode": "notify",
+    "digest": "d5c6a90a7395904a31b653e7efbcc3117d87248d4d6f7abace6bfde1b30daa82"
+  },
+  "evaluation": "evaluated",
+  "not_evaluated": null,
+  "report_complete": true,
+  "alerts": [
+    {
+      "rule": "finished_items",
+      "threshold": 2,
+      "threshold_unit": "items",
+      "current_value": 5,
+      "value_unit": "items",
+      "lower_bound": false,
+      "unknown_age": null,
+      "reached": true,
+      "state": "reached",
+      "alert_key": "retention:/tmp/parity-7wmffegh/side-5u2dn890/cwd/target:finished_items:reached:5",
+      "next": "in the repository, run `python3 -I scripts/workflow_retention.py archive a --apply` (run it without `--apply` first for a dry run)"
+    }
+  ],
+  "snapshot": {
+    "finished": 5,
+    "with_review_folder": 5,
+    "archived_and_removed": [],
+    "finished_folder_bytes": 35,
+    "archive_store": 0,
+    "prunable_archives": 0,
+    "interrupted_removals": []
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "m9a-version-no-checkout",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--step",
+      "[\"mkdir\", \"checkout\"]",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--checkout",
+      "checkout",
+      "{ORACLE}",
+      "--version"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--step",
+      "[\"mkdir\", \"checkout\"]",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "--version"
+    ]
+  },
+  "cwd_tree": true
+}

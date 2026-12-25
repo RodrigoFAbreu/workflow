@@ -1,0 +1,173 @@
+# The classes that waited for cli.py and are covered now that `status`, `verify`, `doctor`, `releases` and
+# `--version` run. A class that also runs bootstrap, update or uninstall stays open where it was.
+
+["test_retention_status.py::TestDefaultOff"]
+verdict = "mirrored"
+reason = "status and doctor without the option start no script, whatever it holds; the option is in the help of those two commands only"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-status-plain-good", "rust/parity/components/manager/cases/m9a-retention-status-plain-script-changed", "rust/parity/components/manager/cases/m9a-retention-doctor-plain-good", "rust/parity/components/manager/cases/m9a-retention-doctor-plain-script-changed", "rust/parity/components/manager/cases/m9a-help-status-80", "rust/parity/components/manager/cases/m9a-help-doctor-80", "rust/parity/components/manager/cases/m9a-help-verify-80"]
+
+["test_retention_status.py::TestNoWrites"]
+verdict = "mirrored"
+reason = "every case compares the whole tree after the command, with each cause and with a report that cannot be read"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-status-script-changed", "rust/parity/components/manager/cases/m9a-retention-doctor-unresolvable", "rust/parity/components/manager/cases/m9a-retention-json-report-not-object", "rust/parity/components/manager/cases/m9a-retention-verify-good"]
+
+["test_retention_status.py::TestRendering"]
+verdict = "function-covered"
+reason = "the section's lines are compared below the command and its place in status and doctor, the unmanaged note and the exit codes through the commands"
+evidence = ["rust/parity/components/manager/cases/m10b-views-section", "rust/parity/components/manager/cases/m9a-retention-status-unmanaged", "rust/parity/components/manager/cases/m9a-retention-status-forge-changed", "rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-doctor-good"]
+
+["test_retention_status.py::TestArchiveCoverage"]
+verdict = "function-covered"
+reason = "the coverage and store lines: compared below the command; what status and doctor print around them through the commands"
+evidence = ["rust/parity/components/manager/cases/m10b-views-section", "rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-doctor-good"]
+
+["test_retention_status.py::TestCapabilityEndToEnd"]
+verdict = "function-covered"
+reason = "the step by recorded release: compared below the command; what status and doctor print around them through the commands"
+evidence = ["rust/parity/components/manager/cases/m10b-views-next-step-by-release", "rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-doctor-good"]
+
+["test_retention_status.py::TestHardenedValidation"]
+verdict = "function-covered"
+reason = "the checks of the report and the echoed values: compared below the command; what status and doctor print around them through the commands"
+evidence = ["rust/parity/components/manager/cases/m10b-views-section", "rust/parity/components/manager/cases/m10a-schema-version", "rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-doctor-good"]
+
+["test_retention_status.py::TestIncomplete"]
+verdict = "function-covered"
+reason = "the incomplete header, the capped lists and the forge note: compared below the command; what status and doctor print around them through the commands"
+evidence = ["rust/parity/components/manager/cases/m10a-forge-not-queried", "rust/parity/components/manager/cases/m10b-views-section", "rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-doctor-good"]
+
+["test_retention_status.py::TestMalformedReports"]
+verdict = "function-covered"
+reason = "the refused fields and sizes: compared below the command; what status and doctor print around them through the commands"
+evidence = ["rust/parity/components/manager/cases/m10a-not-an-object", "rust/parity/components/manager/cases/m10b-sizes", "rust/parity/components/manager/cases/m10b-views-release-too-long", "rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-doctor-good"]
+
+["test_retention_status.py::TestNotAvailable"]
+verdict = "function-covered"
+reason = "every cause and step, and the end of the script's group (Rust tests of the launch): compared below the command; what status and doctor print around them through the commands"
+evidence = ["rust/parity/components/manager/cases/m10b-views-refusal", "rust/parity/components/manager/cases/m9a-retention-status-script-missing", "rust/parity/components/manager/cases/m9a-retention-status-script-link", "rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-doctor-good"]
+
+["test_retention_status.py::TestOperatorWording"]
+verdict = "function-covered"
+reason = "the forge steps, list limit, headers, reason and store noun: compared below the command; what status and doctor print around them through the commands"
+evidence = ["rust/parity/components/manager/cases/m10a-forge-not-queried", "rust/parity/components/manager/cases/m10b-views-section", "rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-doctor-good"]
+
+["test_retention_status.py::TestPruneLine"]
+verdict = "function-covered"
+reason = "the prunable line on each side of PRUNE_FROM: compared below the command; what status and doctor print around them through the commands"
+evidence = ["rust/parity/components/manager/cases/m10b-views-prune-line", "rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-doctor-good"]
+
+["test_retention_status.py::TestDocs"]
+verdict = "exempt"
+reason = "checks the Manager's documentation page, which the port does not replace; the causes the page lists are compared in cases"
+
+["test_retention_alert.py::TestGate"]
+verdict = "mirrored"
+reason = "notify and both start the script once; off, cleanup and no policy start nothing, through verify and doctor; the other states in the alert cases"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-both", "rust/parity/components/manager/cases/m9a-retention-verify-policy-off", "rust/parity/components/manager/cases/m9a-retention-verify-policy-cleanup", "rust/parity/components/manager/cases/m9a-retention-verify-policy-none", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-off", "rust/parity/components/manager/cases/m10b-alerts-notify"]
+
+["test_retention_alert.py::TestOutput"]
+verdict = "mirrored"
+reason = "the blocks are compared below the command; where verify and doctor print them, with and without problems and the option, through the commands"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-good", "rust/parity/components/manager/cases/m9a-retention-verify-policy-both", "rust/parity/components/manager/cases/m9a-retention-verify-policy-within", "rust/parity/components/manager/cases/m9a-retention-verify-forge-changed", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-both", "rust/parity/components/manager/cases/m9a-retention-doctor-section-both"]
+
+["test_retention_alert.py::TestExitCodes"]
+verdict = "mirrored"
+reason = "a reached threshold changes no exit code of verify or doctor"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-both", "rust/parity/components/manager/cases/m9a-retention-verify-policy-none", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-both", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-none"]
+
+["test_retention_alert.py::TestNothingElse"]
+verdict = "mirrored"
+reason = "one report call and an unchanged tree through verify and doctor"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-good", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-both"]
+
+["test_retention_alert.py::TestAgeStepEndToEnd"]
+verdict = "mirrored"
+reason = "verify prints the old item and writes nothing"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-both"]
+
+["test_retention_alert.py::TestUnavailable"]
+verdict = "function-covered"
+reason = "each cause and each raise behind a boundary is compared below the command; through the commands: a changed script, a release that cannot be checked and one script run for doctor with the option"
+evidence = ["rust/parity/components/manager/cases/m10b-alerts-notify", "rust/parity/components/manager/cases/m9a-retention-verify-script-changed", "rust/parity/components/manager/cases/m9a-retention-json-unresolvable", "rust/parity/components/manager/cases/m9a-retention-doctor-section-both"]
+
+["test_retention_alert.py::TestNextStep"]
+verdict = "function-covered"
+reason = "the steps by cause and release are compared below the command; doctor prints them through the command"
+evidence = ["rust/parity/components/manager/cases/m10b-evaluate-steps", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-both"]
+
+["test_retention_alert.py::TestFollowUps"]
+verdict = "function-covered"
+reason = "the archive wordings and the no-release cause are compared below the command; the script state of the command and doctor's refusal of a null record through it"
+evidence = ["rust/parity/components/manager/cases/m10b-evaluate-steps", "rust/parity/components/manager/cases/m9a-retention-verify-no-release", "rust/parity/components/manager/cases/m9a-retention-json-no-release"]
+
+["test_retention_alert.py::TestScriptState"]
+verdict = "function-covered"
+reason = "the script state and the release's own copy are compared below the command; through the commands: its own, changed, missing and linked"
+evidence = ["rust/parity/components/manager/cases/m10b-release-another-release", "rust/parity/components/manager/cases/m9a-retention-verify-good", "rust/parity/components/manager/cases/m9a-retention-verify-script-changed", "rust/parity/components/manager/cases/m9a-retention-verify-script-missing", "rust/parity/components/manager/cases/m9a-retention-verify-script-link"]
+
+["test_retention_alert_json.py::TestGoldens"]
+verdict = "function-covered"
+reason = "the documents are compared below the command; doctor --retention --json prints them through the command"
+evidence = ["rust/parity/components/manager/cases/m10b-alerts-notify", "rust/parity/components/manager/cases/m9a-retention-json-good", "rust/parity/components/manager/cases/m9a-retention-json-policy-none", "rust/parity/components/manager/cases/m9a-retention-json-script-changed"]
+
+["test_retention_alert_json.py::TestObservedChanges"]
+verdict = "function-covered"
+reason = "the documents are compared below the command; doctor --retention --json prints them through the command"
+evidence = ["rust/parity/components/manager/cases/m10b-alerts-notify", "rust/parity/components/manager/cases/m9a-retention-json-good", "rust/parity/components/manager/cases/m9a-retention-json-policy-none", "rust/parity/components/manager/cases/m9a-retention-json-script-changed"]
+
+["test_retention_alert_json.py::TestKeys"]
+verdict = "function-covered"
+reason = "the documents are compared below the command; doctor --retention --json prints them through the command"
+evidence = ["rust/parity/components/manager/cases/m10b-alerts-notify", "rust/parity/components/manager/cases/m9a-retention-json-good", "rust/parity/components/manager/cases/m9a-retention-json-policy-none", "rust/parity/components/manager/cases/m9a-retention-json-script-changed"]
+
+["test_retention_alert_json.py::TestNotAFalseAllClear"]
+verdict = "function-covered"
+reason = "the documents are compared below the command; doctor --retention --json prints them through the command"
+evidence = ["rust/parity/components/manager/cases/m10b-alerts-notify", "rust/parity/components/manager/cases/m9a-retention-json-good", "rust/parity/components/manager/cases/m9a-retention-json-policy-none", "rust/parity/components/manager/cases/m9a-retention-json-script-changed"]
+
+["test_retention_alert_json.py::TestSharedAssessment"]
+verdict = "function-covered"
+reason = "the documents are compared below the command; doctor --retention --json prints them through the command"
+evidence = ["rust/parity/components/manager/cases/m10b-alerts-notify", "rust/parity/components/manager/cases/m9a-retention-json-good", "rust/parity/components/manager/cases/m9a-retention-json-policy-none", "rust/parity/components/manager/cases/m9a-retention-json-script-changed"]
+
+["test_retention_alert_json.py::TestTextUnchanged"]
+verdict = "function-covered"
+reason = "the text is compared below the command and through verify and doctor"
+evidence = ["rust/parity/components/manager/cases/m10b-alerts-notify", "rust/parity/components/manager/cases/m9a-retention-verify-good", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-both"]
+
+["test_retention_alert_json.py::TestCommand"]
+verdict = "mirrored"
+reason = "every kind of document in key order, exit 0 where the text exits 1, each refusal before a document, the usage error without the option, an unchanged tree and no script before the gate"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-json-good", "rust/parity/components/manager/cases/m9a-retention-json-forge-changed", "rust/parity/components/manager/cases/m9a-retention-json-unmanaged", "rust/parity/components/manager/cases/m9a-retention-json-record-broken", "rust/parity/components/manager/cases/m9a-retention-json-refuses-release-version", "rust/parity/components/manager/cases/m9a-retention-json-refuses-release-dir", "rust/parity/components/manager/cases/m9a-retention-json-refuses-manager-root", "rust/parity/components/manager/cases/m9a-retention-json-policy-off", "rust/parity/components/manager/cases/m9a-usage-json-without-retention"]
+
+["test_manager_version.py::VersionFlagTest"]
+verdict = "mirrored"
+reason = "--version needs no command, wins over one and prints one line; no other command shows it"
+evidence = ["rust/parity/components/manager/cases/m9a-version", "rust/parity/components/manager/cases/m9a-version-before-a-command", "rust/parity/components/manager/cases/m9a-version-no-checkout"]
+
+["test_manager_version.py::InstalledMetadataTest"]
+verdict = "exempt"
+reason = "reads the Python distribution's metadata; the binary takes its version when it is built"
+
+["test_manager_version.py::CheckoutAtTagTest"]
+verdict = "exempt"
+reason = "describes the checkout the Python runs from; a binary has none (the DIV-VERSION-CHECKOUT difference)"
+
+["test_manager_version.py::DevelopmentBuildTest"]
+verdict = "exempt"
+reason = "describes the checkout the Python runs from; a binary has none (the DIV-VERSION-CHECKOUT difference)"
+
+["test_operator_ux.py::TestProgramName"]
+verdict = "mirrored"
+reason = "usage, errors and help name workflow-manager"
+evidence = ["rust/parity/components/manager/cases/m9a-help-top-80", "rust/parity/components/manager/cases/m9a-usage-nothing"]
+
+["test_operator_ux.py::TestHelpText"]
+verdict = "mirrored"
+reason = "the help of the program and of every command and action is compared at three widths"
+evidence = ["rust/parity/components/manager/cases/m9a-help-top-80", "rust/parity/components/manager/cases/m9a-help-doctor-80", "rust/parity/components/manager/cases/m9a-help-package-build-80", "rust/parity/components/manager/cases/m9a-help-package-verify-80"]
+
+["test_operator_ux.py::TestMisplacedGlobalOption"]
+verdict = "function-covered"
+reason = "the next line after a misplaced global option is compared, its order and when it is left out"
+evidence = ["rust/parity/components/manager/cases/m8-usage-and-pages", "rust/parity/components/manager/cases/m9a-usage-global-after-release-version"]

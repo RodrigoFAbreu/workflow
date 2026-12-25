@@ -56,6 +56,11 @@ Rust    "{RUST_TARGET}/workflow-manager", ARGUMENTS
 - Do not use the harness's `repo`: it makes the working directory itself the repository, and
   the Manager refuses a cache inside the repository.
 
+The `m9a-*` cases are written by `tools/gen_m9a_cases.py`, and `tools/m9a_temporary.json` lists
+which of their outputs hold the temporary directory. `fixtures/m9a_steps.py` holds the `--step`
+setups. Those that need other pins than the compiled ones run `workflow-manager-parity-cli`, which
+takes a pin file and a version and is never released.
+
 ## Synthetic releases and target states
 
 `fixtures/generate.py` writes both; its tests compare the committed files with a new run.

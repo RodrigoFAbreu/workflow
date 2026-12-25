@@ -1,0 +1,11 @@
+usage: workflow-manager package verify [-h] [--sha256 SHA256] archive
+
+Extract the archive into a temporary directory and check every file against
+its manifest.
+
+positional arguments:
+  archive          the package archive to check
+
+options:
+  -h, --help       show this help message and exit
+  --sha256 SHA256  also require the archive to have this digest

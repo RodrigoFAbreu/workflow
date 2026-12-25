@@ -1,0 +1,44 @@
+# Differences between the Manager's command line and its port (rust/parity/README.md, "Defect
+# register").
+
+[[defect]]
+id = "DIV-VERSION-CHECKOUT"
+kind = "divergence"
+description = "`--version` of a Manager without a release version describes the Git checkout it runs from: the release tag of a clean one, else `git describe`. A binary has no checkout of its own, so it prints `workflow-manager development build` and starts no Git (D-009)."
+link = ""
+cases = ["m9a-version-checkout-dirty", "m9a-version-checkout-tagged"]
+
+[[defect]]
+id = "DIV-C-LOCALE-RECORD"
+kind = "divergence"
+description = "An installation.json with text beyond ASCII, read under LC_ALL=C with PYTHONUTF8=0. Python decodes it as ASCII and refuses it, the port always reads UTF-8 (D-009)."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-INT-DIGITS-SETTING"
+kind = "divergence"
+description = "PYTHONINTMAXSTRDIGITS changes how many digits Python reads in a whole number. The port keeps Python's default of 4300 (D-009)."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-ENVIRONMENT-NO-NAME"
+kind = "divergence"
+description = "An environment entry that begins with an equals sign and has no second one, such as `=a`. Python reads it as an empty name with the value `a` and passes it on to the programs it starts, Rust's standard library leaves it out (D-009). No shell makes such an entry."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-SOURCE-NOT-UTF-8"
+kind = "divergence"
+description = "A release source whose name is not UTF-8, from `--release-source` or WORKFLOW_MANAGER_RELEASE_SOURCE. Python reads it and records its name with lone surrogates. The port can hold no such text in a record, so it refuses the name with status 2 before it opens anything (D-006, D-007)."
+link = ""
+cases = ["m9a-releases-nonutf8-source", "m9a-releases-nonutf8-source-variable"]
+
+[[defect]]
+id = "DIV-OUTPUT-UNBUFFERED"
+kind = "divergence"
+description = "PYTHONUNBUFFERED is not read. With it, Python stops at the first line that stdout or stderr does not take, and ends with status 1. The port does as Python does without it: the status is 120, and most commands go on after a lost line on stdout (D-009)."
+link = ""
+cases = []

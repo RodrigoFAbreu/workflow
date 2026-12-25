@@ -173,7 +173,7 @@ fn with_release(
     };
     let now = Some(now);
     let never = Interrupts::never();
-    let plan = || install::plan_update(target, from, profile, force, now);
+    let plan = || install::plan_update(target, from, profile, force, now, &never);
     Ok(match done {
         "bootstrap" => {
             let profile = profile.unwrap_or("full");

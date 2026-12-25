@@ -1,7 +1,6 @@
 {
   "id": "m0-cli-verify-drifted",
   "kind": "cli",
-  "note": "No Rust side yet: the slice that ports the command sets argv.rust.",
   "argv": {
     "python": [
       "{PYTHON}",
@@ -22,7 +21,20 @@
       "verify",
       "target"
     ],
-    "rust": null
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--remove",
+      "scripts/parity-tool.sh",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "verify",
+      "target"
+    ]
   },
   "normalize": [
     {

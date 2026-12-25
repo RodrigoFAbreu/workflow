@@ -1,7 +1,6 @@
 {
   "id": "m0-cli-version",
   "kind": "cli",
-  "note": "No Rust side yet: the slice that ports the command sets argv.rust.",
   "argv": {
     "python": [
       "{PYTHON}",
@@ -15,6 +14,16 @@
       "{ORACLE}",
       "--version"
     ],
-    "rust": null
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "--manager-version",
+      "1.23.3",
+      "--version"
+    ]
   }
 }

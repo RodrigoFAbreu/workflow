@@ -1,0 +1,52 @@
+{
+  "id": "m9a-full-stderr-releases",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--source",
+      "90.1.0",
+      "--source",
+      "90.2.0",
+      "--step",
+      "[\"write\", \"source/90.2.0/SHA256SUMS\", \"not sums\\n\"]",
+      "--full-stderr",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "{ORACLE}",
+      "releases"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--source",
+      "90.1.0",
+      "--source",
+      "90.2.0",
+      "--step",
+      "[\"write\", \"source/90.2.0/SHA256SUMS\", \"not sums\\n\"]",
+      "--full-stderr",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/m9a_no_pins.json",
+      "--manager-version",
+      "1.23.3",
+      "releases"
+    ]
+  },
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:/cwd"
+    }
+  ]
+}

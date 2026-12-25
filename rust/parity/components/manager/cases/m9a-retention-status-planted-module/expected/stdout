@@ -1,0 +1,10 @@
+workflow 91.0.0 (full profile) — clean
+  source: package workflow-91.0.0.tar.gz from RodrigoFAbreu/workflow (sha256 61cf578549af5628d0e96f9d31372b4362aca140b74944e9363398b3723d46cf) (discovered from dir:/the/source; no pin, verified by its SHA256SUMS)
+  work in flight: none
+retention (read-only; the Workflow script made one forge query per finished item):
+  repository o/r, archive directory /a, time to live 30 days
+  finished work items: 5 (review folders 35 B), kept as the most recent: 0
+  with an archive: 0 of 5; archive store: 0 archives, 0 prunable (older than 30 days)
+  interrupted removals: none
+  next: in the repository, run `python3 -I scripts/workflow_retention.py archive a --apply` (run it without `--apply` first for a dry run)
+next: `workflow-manager doctor target` reports what an update would meet

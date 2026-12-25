@@ -1,0 +1,5 @@
+target: 1 problem(s)
+  version: the installation record has no workflow_version, release 91.0.0
+retention alert: not evaluated: the installation record names no release
+  next: workflow-manager --release-version X.Y.Z update target (workflow-manager releases lists them)
+next: a release directory is needed (no workflow_version recorded): run the command again with --release-dir DIR

@@ -2,7 +2,7 @@
 
 use std::cell::RefCell;
 use std::collections::HashSet;
-use std::ffi::OsString;
+use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
@@ -68,7 +68,11 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         for message in messages {
             match message {
                 Value::None => source::reset_logged_once(),
-                message => source::log_once(string(message)?),
+                message => {
+                    if let Err(error) = source::log_once(string(message)?) {
+                        return Ok(failure(error));
+                    }
+                }
             }
         }
         Ok(Outcome::Value(Value::None))
@@ -77,7 +81,11 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         let option = optional(args.required(0, "option")?)?;
         let environ = args.required(1, "environ")?;
         let web = Web::default();
-        let selected = ReleaseSource::select(option, &|name| variable(environ, name), &web);
+        let selected = ReleaseSource::select(
+            option.map(OsStr::new),
+            &|name| variable(environ, name),
+            &web,
+        );
         Ok(outcome(selected.map(|source| {
             let directory = source.directory.as_deref().map(path_text);
             dict([

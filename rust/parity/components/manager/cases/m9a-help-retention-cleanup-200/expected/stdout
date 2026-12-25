@@ -1,0 +1,29 @@
+usage: workflow-manager retention-cleanup [-h] [--confirm TEXT] [--unattended] [--json] target
+
+For a retention policy adopted with mode cleanup or both, check that every precondition of a cleanup holds (both policy files are committed and unchanged, no tracked file is changed, the installed
+Workflow release is 2.25.5 or later and its scripts/workflow_retention.py is the release's own, the retention report is complete and no removal is interrupted) and print which finished work items it
+would archive and then remove, oldest first, at most 5 per run, with the plan's digest and the sentence that confirms it. Without --confirm that is a preview: it writes nothing and runs the
+retention report once (one forge query per finished item, so gh must be signed in). With --confirm holding the sentence 'Run the retention cleanup DIGEST12.' for the plan's digest, it runs the plan:
+per item, in order, the Workflow's own `archive ID --apply`, then its verification (the dry run of `remove`), then `remove ID --apply`, each as the target's own scripts/workflow_retention.py. The
+first failure stops the run and the report says what was done and what was not. Nothing is committed (the review folders are untracked). Prune is never run by the confirmed run; with --unattended it
+runs only when the adopted policy's unattended.prune is true (see --unattended). Exit 0: the preview was printed, there is nothing to do, or every item was archived and removed (and, with
+--unattended, pruned); 1: the run stopped after its first per-item call (archive, the verification or remove) or a prune --apply was attempted, even if its script could not be started (the closing
+'retention cleanup: stopped' line says where); 2: refused, or stopped before that first call (the policy changed or the run was interrupted while item 1's policy was read), nothing written (not
+managed, the policy is not adopted with that mode, a policy file is not committed, a tracked file is changed, the release is older than 2.25.5, the script is modified, the report is incomplete or
+unavailable, a removal was interrupted, the sentence does not name the current plan). Exit codes: 0 succeeded; 1 a problem was found, or no usable release; 2 the command line did not parse, or the
+command refused to run. The table per command is at https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/exit-codes.md.
+
+positional arguments:
+  target          the managed repository to clean up
+
+options:
+  -h, --help      show this help message and exit
+  --confirm TEXT  run the plan: text containing 'Run the retention cleanup DIGEST12.' for the plan digest the preview prints
+  --unattended    run the plan under the adopted unattended policy, without --confirm: the adopted file must carry the unattended key (cleanup true) and be adopted with the unattended sentence;
+                  every safeguard of the confirmed run applies, the policy's keep_recent newest finished items stay, and one audit line per action or refusal is appended to $XDG_STATE_HOME/workflow-
+                  manager/retention-audit.jsonl (default ~/.local/state). After the archive-and-remove phase, a policy with unattended.prune true also prunes: archives of finished items whose review
+                  folder is already gone, older than unattended.ttl_days, never one under an interrupted removal, at most unattended.prune_max_per_run per run, oldest first, only after the engine's
+                  own dry run lists exactly that set. Deleting an archive cannot be undone, and the archive store (~/.local/share/workflow-archive) is not backed up by the Manager
+  --json          with --unattended, print the result as one JSON document on stdout (progress goes to stderr; a refusal prints nothing on stdout)
+
+Global options go before the command.

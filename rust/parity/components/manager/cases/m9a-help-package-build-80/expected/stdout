@@ -1,0 +1,11 @@
+usage: workflow-manager package build [-h] --out OUT release_dir
+
+Build the package, its manifest asset and SHA256SUMS from a release directory
+(the one holding manifest.json) into --out.
+
+positional arguments:
+  release_dir  the release directory holding manifest.json
+
+options:
+  -h, --help   show this help message and exit
+  --out OUT    where to write the three files
