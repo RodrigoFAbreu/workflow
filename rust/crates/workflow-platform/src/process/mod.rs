@@ -6,6 +6,7 @@
 //!   a session of its own, and stop it on a timeout or a Ctrl-C. [`Command::hand_over`] starts
 //!   one that may outlive this process.
 //! - [`trusted_path`]: the `PATH` for a program that runs on a repository.
+//! - [`coerced_ctype`]: the `LC_CTYPE` that a Python program would give to its children.
 //! - [`start_launcher_if_asked`]: the first call of a `main` that uses [`Place::OwnSession`] or
 //!   [`Command::hand_over`].
 //! - [`end_unhandled`] and [`EXIT_INTERRUPTED`]: how an interrupted process ends.
@@ -42,7 +43,7 @@ use std::io;
 use std::time::{Duration, Instant};
 
 pub use command::{Accepts, Child, Command, Finished, Input, Place, Stop, Streams};
-pub use environment::trusted_path;
+pub use environment::{coerced_ctype, trusted_path};
 pub use interrupt::{end_unhandled, Interrupted, Interrupts, Waker, EXIT_INTERRUPTED};
 pub use launcher::{start_launcher_if_asked, LAUNCHER_ARGUMENT};
 pub use workflow_core::sys_access::{

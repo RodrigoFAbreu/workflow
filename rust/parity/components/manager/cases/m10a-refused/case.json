@@ -1,0 +1,107 @@
+{
+ "id": "m10a-refused",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.fetch",
+  "rust_op": "retention.fetch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "t",
+    "script": "{W}/s0/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s1/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s2/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s3/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s4/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s5/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s6/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s7/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s8/scripts/workflow_retention.py"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ],
+   [
+    "write",
+    "s0/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'error: repository_unknown: no origin\\nnext step: add an origin\\n')\nsys.exit(2)\n"
+   ],
+   [
+    "write",
+    "s1/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'next step: b\\nerror: a: c\\n')\nsys.exit(2)\n"
+   ],
+   [
+    "write",
+    "s2/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'x\\nerror: repository_unknown: no origin\\nnext step: add an origin\\nerror: z: y\\nnext step: w\\n')\nsys.exit(2)\n"
+   ],
+   [
+    "write",
+    "s3/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'error: repository_unknown: no origin\\r\\nnext step: add an origin\\r\\n')\nsys.exit(2)\n"
+   ],
+   [
+    "write",
+    "s4/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'error: repository_unknown: no origin\\x0bnext step: add an origin\\x0b')\nsys.exit(2)\n"
+   ],
+   [
+    "write",
+    "s5/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'error: repository_unknown: no origin\\xe2\\x80\\xa8next step: add an origin\\xe2\\x80\\xa8')\nsys.exit(2)\n"
+   ],
+   [
+    "write",
+    "s6/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'error: a: \\nnext step: \\n')\nsys.exit(2)\n"
+   ],
+   [
+    "write",
+    "s7/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'error: a: b: c\\nnext step:  d \\n')\nsys.exit(2)\n"
+   ],
+   [
+    "write",
+    "s8/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'error: a_1: \\xff\\x1b[31m\\nnext step: \\xc3')\nsys.exit(2)\n"
+   ]
+  ]
+ }
+}

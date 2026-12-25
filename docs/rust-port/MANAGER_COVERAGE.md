@@ -337,21 +337,21 @@ in its own setting, so it needs its own verdict.
 | `test_retention_run.py` | `TestReport` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_run.py` | `TestSentence` | 9 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_run.py` | `TestStop` | 21 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestArchiveCoverage` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestCapabilityEndToEnd` | 1 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestDefaultOff` | 2 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestDocs` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestHardenedValidation` | 13 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestIncomplete` | 7 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestMalformedReports` | 11 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestNextStep` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestNoWrites` | 1 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestNotAvailable` | 8 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_status.py` | `TestArchiveCoverage` | 4 | 0 | `not-ported` | rendering and the commands are not ported yet |
+| `test_retention_status.py` | `TestCapabilityEndToEnd` | 1 | 0 | `not-ported` | release_key is ported (the m10a-release-keys case); the next step and the command are not yet |
+| `test_retention_status.py` | `TestDefaultOff` | 2 | 0 | `not-ported` | the options of status and doctor: waits for cli.py |
+| `test_retention_status.py` | `TestDocs` | 10 | 0 | `not-ported` | the causes and steps of fetch are in the m10a-* cases; the page, and the causes that the commands build, are not ported yet |
+| `test_retention_status.py` | `TestHardenedValidation` | 13 | 0 | `not-ported` | _validate, _need and the values echoed are ported (the m10a-field-*, m10a-kind* and m10a-schema-version cases, and m11-shown-*); a report with a lone surrogate is a registered difference; what status and doctor print is not ported yet |
+| `test_retention_status.py` | `TestIncomplete` | 7 | 0 | `not-ported` | when failed queries give the forge note instead of the report is in the m10a-forge-not-queried case; rendering and the commands are not ported yet |
+| `test_retention_status.py` | `TestMalformedReports` | 11 | 0 | `not-ported` | every field missing, of another type or out of range and output that is not one object are in the m10a-field-* and m10a-not-an-object cases; _size, section and the commands are not ported yet |
+| `test_retention_status.py` | `TestNextStep` | 4 | 0 | `not-ported` | release_key is ported (the m10a-release-keys case); next_step is not yet |
+| `test_retention_status.py` | `TestNoWrites` | 1 | 0 | `not-ported` | the m10a-* cases show that fetch writes nothing; the commands are not ported yet |
+| `test_retention_status.py` | `TestNotAvailable` | 8 | 0 | `not-ported` | every cause and step is in the m10a-* cases, and the end of the whole group in Rust tests of the launch; what status and doctor print is not ported yet |
 | `test_retention_status.py` | `TestOnlyTheReleasesCopyRuns` | 12 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestOperatorWording` | 8 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestPruneLine` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestRealScript` | 3 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestRendering` | 8 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_status.py` | `TestOperatorWording` | 8 | 0 | `not-ported` | the steps of the forge note and a linked scripts folder are in the m10a-constants, m10a-forge-not-queried and m10a-target-with-a-link cases; rendering and the commands are not ported yet |
+| `test_retention_status.py` | `TestPruneLine` | 4 | 0 | `not-ported` | rendering and the commands are not ported yet |
+| `test_retention_status.py` | `TestRealScript` | 3 | 0 | `not-ported` | runs the commands with the real script: waits for cli.py |
+| `test_retention_status.py` | `TestRendering` | 8 | 0 | `not-ported` | the arguments, the folder and output on stderr are in the m10a-target-names, m10a-launch-what-it-gets and m10a-report-with-warnings cases; rendering and the commands are not ported yet |
 | `test_retention_unattended.py` | `TestCleanupPreview` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_unattended.py` | `TestDescribe` | 1 | 0 | `mirrored` | the settings line: the m11-describe-unattended-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |
 | `test_retention_unattended.py` | `TestDigest` | 2 | 0 | `mirrored` | the digest with and without the unattended key: the m11-digest-* and m11-canonical-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |

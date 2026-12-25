@@ -1,0 +1,98 @@
+{
+ "id": "m10a-other-status",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.fetch",
+  "rust_op": "retention.fetch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "t",
+    "script": "{W}/s0/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s1/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s2/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s3/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s4/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s5/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s6/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s7/scripts/workflow_retention.py"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ],
+   [
+    "write",
+    "s0/scripts/workflow_retention.py",
+    "import sys\nsys.exit(1)\n"
+   ],
+   [
+    "write",
+    "s1/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'boom')\nsys.exit(77)\n"
+   ],
+   [
+    "write",
+    "s2/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'\\n\\n  boom  \\nlater')\nsys.exit(3)\n"
+   ],
+   [
+    "write",
+    "s3/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'\\x1c\\x1d\\xc2\\x85\\xe3\\x80\\x80x\\xe3\\x80\\x80\\n')\nsys.exit(1)\n"
+   ],
+   [
+    "write",
+    "s4/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'\\xff\\xfe')\nsys.exit(1)\n"
+   ],
+   [
+    "write",
+    "s5/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'a\\rb')\nsys.exit(255)\n"
+   ],
+   [
+    "write",
+    "s6/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'\\x1b[31mred')\nsys.exit(1)\n"
+   ],
+   [
+    "write",
+    "s7/scripts/workflow_retention.py",
+    "import sys\nsys.stderr.buffer.write(b'error: repository_unknown: no origin\\nnext step: add an origin\\n')\nsys.exit(1)\n"
+   ]
+  ]
+ }
+}

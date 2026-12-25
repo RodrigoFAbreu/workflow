@@ -23,6 +23,7 @@ pub mod parity_ops;
 mod parity_package;
 mod parity_release;
 mod parity_report;
+mod parity_retention;
 mod parity_retention_policy;
 mod parity_source;
 mod parity_transport;

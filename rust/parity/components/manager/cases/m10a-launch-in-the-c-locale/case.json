@@ -1,0 +1,45 @@
+{
+ "id": "m10a-launch-in-the-c-locale",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.launch_from_a_new_manager",
+  "rust_op": "retention.launch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "root": "t",
+    "script": "{W}/s/scripts/workflow_retention.py"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ],
+   [
+    "write",
+    "s/scripts/workflow_retention.py",
+    "import json\npairs = dict(pair.split('=', 1) for pair in open('/proc/self/environ').read().split('\\0') if pair)\nprint(json.dumps({name: pairs.get(name) for name in ('LANG', 'LC_ALL', 'LC_CTYPE')}))\n"
+   ],
+   [
+    "env",
+    "LC_ALL",
+    null
+   ],
+   [
+    "env",
+    "LANG",
+    "C"
+   ]
+  ]
+ }
+}

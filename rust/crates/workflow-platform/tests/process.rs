@@ -53,6 +53,7 @@ const TESTS: &[(&str, fn())] = tests![
     a_conversation_that_does_not_end,
     group_ids_that_are_refused,
     programs_that_cannot_start,
+    a_session_without_a_free_descriptor,
     a_program_found_in_the_path,
     a_session_exists_when_spawn_returns,
     nothing_of_the_launcher_leaks,
@@ -408,6 +409,16 @@ fn act(name: &str, args: &[&str]) -> ExitCode {
             assert_eq!(get().unwrap().unwrap(), b"hi");
             get().map(|_| ())
         }
+        ("no-descriptor", []) => {
+            let open: Vec<File> = std::iter::from_fn(|| File::open("/dev/null").ok()).collect();
+            let started = Command::new("true").place(KILL).spawn(&interrupts);
+            drop(open);
+            match started {
+                Err(Error::Start(e)) => say(format!("{:?} {:?}", e.part, e.error.raw_os_error())),
+                other => say(format!("{:?}", other.map(|_| ()))),
+            }
+            Ok(())
+        }
         _ => panic!("{name} {args:?}"),
     };
     match outcome {
@@ -718,6 +729,11 @@ fn programs_that_cannot_start() {
             assert_eq!(failure(bad), (StartPart::Program, None));
         }
     }
+}
+
+fn a_session_without_a_free_descriptor() {
+    let done = run(&sh("ulimit -n 64; exec \"$0\" act no-descriptor").arg(exe()));
+    assert_eq!(text(&done.stdout), "Launcher Some(24)");
 }
 
 fn a_program_found_in_the_path() {

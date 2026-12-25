@@ -1,0 +1,170 @@
+{
+ "id": "m10a-field-order",
+ "kind": "function",
+ "function": {
+  "python": "retention_wrappers.fetch",
+  "rust_op": "retention.fetch",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m6_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "t",
+    "script": "{W}/s0/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s1/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s2/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s3/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s4/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s5/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s6/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s7/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s8/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s9/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s10/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s11/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s12/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s13/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s14/scripts/workflow_retention.py"
+   },
+   {
+    "target": "t",
+    "script": "{W}/s15/scripts/workflow_retention.py"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "write",
+    "t/scripts/workflow_retention.py",
+    "open(__file__ + '.ran', 'w').close()\n"
+   ],
+   [
+    "write",
+    "s0/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": null, \"read_errors\": [{\"path\": null, \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s1/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": null, \"error\": null}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s2/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": null}], \"repository\": null, \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s3/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": null, \"archive_dir\": null, \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s4/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": null, \"ttl_days\": null, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s5/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": null, \"keep_recent\": null, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s6/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": null, \"finished\": [{\"work_item_id\": null, \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s7/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": null, \"review_folder\": {\"present\": null, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s8/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": null, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": null}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s9/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": null}}], \"kept_recent\": [{\"work_item_id\": null}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s10/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": null}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": null}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s11/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": null, \"reason\": null}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s12/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": null, \"reason\": \"open_phase\"}], \"totals\": {\"finished\": null, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s13/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": null, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": null}, \"removing\": [\"r\"]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s14/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": null}, \"removing\": [null]}')\nsys.exit(0)\n"
+   ],
+   [
+    "write",
+    "s15/scripts/workflow_retention.py",
+    "import sys\nsys.stdout.buffer.write(b'{\"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": false, \"read_errors\": [{\"path\": \"/p\", \"error\": \"denied\"}], \"repository\": \"o/r\", \"archive_dir\": \"/a\", \"ttl_days\": 30, \"keep_recent\": 3, \"finished\": [{\"work_item_id\": \"f\", \"review_folder\": {\"present\": true, \"tracked_files\": 1, \"bytes\": 7}, \"archive\": {\"present\": false, \"readable\": true}}], \"kept_recent\": [{\"work_item_id\": \"k\"}], \"not_finished\": [{\"work_item_id\": \"n\", \"reason\": \"open_phase\"}], \"totals\": {\"finished\": 5, \"finished_folder_bytes\": 7, \"archives\": 0, \"prunable\": 0}, \"removing\": [\"\\\\n\"]}')\nsys.exit(0)\n"
+   ]
+  ]
+ }
+}
