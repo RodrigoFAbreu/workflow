@@ -1,0 +1,59 @@
+{
+ "id": "m5-target-not-utf8",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "b:caf\u00e9"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "b:caf\u00e9"
+   },
+   {
+    "do": "drift",
+    "target": "b:caf\u00e9",
+    "release": "r2"
+   },
+   {
+    "do": "uninstall",
+    "target": "b:caf\u00e9"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "mkdir",
+    "b:caf\u00e9/.git"
+   ],
+   [
+    "trees",
+    "b:caf\u00e9"
+   ]
+  ]
+ }
+}

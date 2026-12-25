@@ -1,6 +1,8 @@
 //! Port of `workflow_manager/installation.py`: the record a managed repository keeps.
 
 use std::collections::BTreeSet;
+use std::fs;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 
 use workflow_core::errors::WorkflowError;
@@ -185,6 +187,24 @@ impl Installation {
             source,
             schema_version: Value::int(SCHEMA_VERSION),
         })
+    }
+
+    /// Replaces the record by a rename, so that a reader sees the old record or the whole new
+    /// one. As in Python, a failure leaves the `.tmp` file, which the next write replaces.
+    pub fn write(&self, target: &Path) -> Result<PathBuf> {
+        let path = installation_path(target);
+        os::mkdir_parents_exist_ok(&os::py_parent(&path))?;
+        let mut tmp = path.clone().into_os_string();
+        tmp.push(".tmp");
+        let tmp = PathBuf::from(tmp);
+        os::unlink_missing_ok(&tmp)?;
+        let mut out = fs::File::create_new(&tmp).map_err(|e| os::oserror(&e, Some(&tmp), None))?;
+        let data = self.serialize()?;
+        out.write_all(&data)
+            .map_err(|e| os::oserror(&e, None, None))?;
+        drop(out);
+        fs::rename(&tmp, &path).map_err(|e| os::oserror(&e, Some(&tmp), Some(&path)))?;
+        Ok(path)
     }
 
     pub fn read(target: &Path) -> Result<Self> {

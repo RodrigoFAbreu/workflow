@@ -1,0 +1,101 @@
+{
+ "id": "m5-rerun-update",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "sh",
+    "script": "cp -a t t0; cp -a t t1; cp -a t t2; cp -a t t3; cp -a t t4; cp -a t t5; cp -a t t6; cp -a t whole"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "whole"
+   },
+   {
+    "do": "sh",
+    "script": "rm t1/.claude/commands/parity-old.md; rm t2/.claude/commands/parity-old.md; rm t3/.claude/commands/parity-old.md; rm t4/.claude/commands/parity-old.md; rm t5/.claude/commands/parity-old.md; rm t6/.claude/commands/parity-old.md; mkdir -p t2/$(dirname .claude/commands/parity-review.md); cp -p whole/.claude/commands/parity-review.md t2/.claude/commands/parity-review.md; mkdir -p t3/$(dirname .claude/commands/parity-review.md); cp -p whole/.claude/commands/parity-review.md t3/.claude/commands/parity-review.md; mkdir -p t4/$(dirname .claude/commands/parity-review.md); cp -p whole/.claude/commands/parity-review.md t4/.claude/commands/parity-review.md; mkdir -p t5/$(dirname .claude/commands/parity-review.md); cp -p whole/.claude/commands/parity-review.md t5/.claude/commands/parity-review.md; mkdir -p t6/$(dirname .claude/commands/parity-review.md); cp -p whole/.claude/commands/parity-review.md t6/.claude/commands/parity-review.md; mkdir -p t3/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t3/docs/ai-workflow/parity.schema.json; mkdir -p t4/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t4/docs/ai-workflow/parity.schema.json; mkdir -p t5/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t5/docs/ai-workflow/parity.schema.json; mkdir -p t6/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t6/docs/ai-workflow/parity.schema.json; mkdir -p t4/$(dirname scripts/parity_state.py); cp -p whole/scripts/parity_state.py t4/scripts/parity_state.py; mkdir -p t5/$(dirname scripts/parity_state.py); cp -p whole/scripts/parity_state.py t5/scripts/parity_state.py; mkdir -p t6/$(dirname scripts/parity_state.py); cp -p whole/scripts/parity_state.py t6/scripts/parity_state.py; mkdir -p t5/$(dirname .gitignore); cp -p whole/.gitignore t5/.gitignore; mkdir -p t6/$(dirname .gitignore); cp -p whole/.gitignore t6/.gitignore; mkdir -p t6/$(dirname CLAUDE.md); cp -p whole/CLAUDE.md t6/CLAUDE.md"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "t0"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "t1"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "t2"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "t3"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "t4"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "t5"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "t6"
+   },
+   {
+    "do": "sh",
+    "script": "diff -r whole t0 || true; diff -r whole t1 || true; diff -r whole t2 || true; diff -r whole t3 || true; diff -r whole t4 || true; diff -r whole t5 || true; diff -r whole t6 || true"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "target",
+    "t",
+    "installed-90.1.0"
+   ],
+   [
+    "trees",
+    "t0",
+    "t5"
+   ]
+  ]
+ }
+}

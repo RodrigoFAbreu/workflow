@@ -2,16 +2,20 @@
 //!
 //! It reads no file and asks no Git: what an error does not say arrives in a [`Context`].
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::{os, py_repr_str};
 use workflow_pyvalue::value::Value;
 
 use crate::compatibility::{
-    git_command_text, git_init_command_text, manager_command, render_command, rerun_phrase,
-    version_key, writes_withheld, ContainmentError, DataFile, Finding, Options, CATALOG_TITLE,
-    NO_DATA_TITLE, UNREADABLE_DATA_TITLE,
+    git_command, git_command_text, git_init_command_text, manager_command, render_command,
+    rerun_phrase, version_key, writes_withheld, ContainmentError, DataFile, Finding, Options,
+    CATALOG_TITLE, NO_DATA_TITLE, UNREADABLE_DATA_TITLE,
+};
+use crate::install::{
+    Drift, InstallError, DIRECTORY_DETAIL, FILE_DETAIL, GIT_DETAIL, OUTSIDE_DETAIL,
+    UNKNOWN_GIT_DETAIL,
 };
 use crate::installation::InstallationError;
 use crate::pyops::{shell_quoted, text, truthy};
@@ -129,16 +133,33 @@ pub enum Failure<'a> {
     NotManaged,
     UnknownProfile,
     Drift,
-    Collision {
-        /// [`not_a_directory_tail`] of the collisions.
-        not_a_directory: bool,
-    },
+    Collision(&'a [Drift]),
     Installation(&'a InstallationError),
     Source(&'a SourceError),
     Release(&'a ReleaseError),
     Containment(&'a ContainmentError),
     /// Any other Python exception.
     Python(&'a WorkflowError),
+    /// An error that has no step: `InstallError` itself, or a Ctrl-C.
+    NoStep,
+}
+
+impl<'a> From<&'a InstallError> for Failure<'a> {
+    fn from(error: &'a InstallError) -> Self {
+        match error {
+            InstallError::TargetNotFound(_) => Failure::TargetNotFound,
+            InstallError::NotAGitRepository(_) => Failure::NotAGitRepository,
+            InstallError::AlreadyManaged(_) => Failure::AlreadyManaged,
+            InstallError::NotManaged(_) => Failure::NotManaged,
+            InstallError::UnknownProfile(_) => Failure::UnknownProfile,
+            InstallError::Drift { .. } => Failure::Drift,
+            InstallError::Collision { collisions, .. } => Failure::Collision(collisions),
+            InstallError::Installation(error) => Failure::Installation(error),
+            InstallError::Release(error) => Failure::Release(error),
+            InstallError::Python(error) => Failure::Python(error),
+            InstallError::Install(_) | InstallError::Interrupted => Failure::NoStep,
+        }
+    }
 }
 
 /// The global options named among `unrecognized` arguments, in the parser's order.
@@ -406,15 +427,36 @@ fn bootstrap_step(context: &Context, lead: &str, tail: &str) -> String {
     noted(format!("{lead} `{command}`{tail}{}", caveat(context)), note)
 }
 
-/// Whether `--force` cannot help: a collision's `detail` says a directory or a file is in the
-/// way of one.
-pub fn not_a_directory_tail<'a>(details: impl IntoIterator<Item = &'a str>) -> bool {
-    details.into_iter().any(|detail| {
-        matches!(
-            detail,
-            "a directory is in the way" | "it is a file, not a directory"
-        )
-    })
+/// Whether a directory or a file is in the way of one, which `--force` cannot replace.
+pub fn not_a_directory_tail(collisions: &[Drift]) -> bool {
+    let details = [DIRECTORY_DETAIL, FILE_DETAIL];
+    collisions
+        .iter()
+        .any(|d| details.contains(&d.detail.as_str()))
+}
+
+/// Whether a path is refused because of where it leads.
+pub fn force_cannot_help(collisions: &[Drift]) -> bool {
+    let details = [OUTSIDE_DETAIL, GIT_DETAIL, UNKNOWN_GIT_DETAIL];
+    collisions
+        .iter()
+        .any(|d| details.contains(&d.detail.as_str()))
+}
+
+/// The step when [`force_cannot_help`].
+pub fn forbidden_step(collisions: &[Drift], repo: &str) -> String {
+    if collisions.iter().any(|d| d.detail == UNKNOWN_GIT_DETAIL) {
+        let words = owned(&["rev-parse", "--git-dir"]);
+        let check = git_command(Path::new(repo), &words, true).render();
+        return format!(
+            "nothing was changed, and --force cannot go past this. Make sure `{check}` works, \
+             then run the same command again"
+        );
+    }
+    "nothing was changed, and --force cannot go past this. Where a line names a link you made, \
+     put a file or folder in its place. Where it names a path you do not know, do not trust this \
+     repository's `.workflow-manager/installation.json`"
+        .to_owned()
 }
 
 // ------------------------------------------------------------------ rows
@@ -506,10 +548,13 @@ fn drift(context: &Context) -> String {
     noted(step, note)
 }
 
-fn collision(context: &Context, not_a_directory: bool) -> String {
+fn collision(context: &Context, collisions: &[Drift]) -> String {
+    if force_cannot_help(collisions) {
+        return forbidden_step(collisions, &context.target());
+    }
     let name = context.args.command.as_deref().unwrap_or("bootstrap");
     let held = || format!("{}; {}", context_data_step(context), not_again());
-    let (step, note) = if not_a_directory {
+    let (step, note) = if not_a_directory_tail(collisions) {
         let (plain, note) = on_target(context, &[name]);
         let step = plain.map_or_else(held, |plain| {
             format!(
@@ -1135,8 +1180,8 @@ pub fn needs_data(failure: Failure, args: &Args) -> bool {
         | Failure::NotManaged
         | Failure::UnknownProfile
         | Failure::Drift
-        | Failure::Collision { .. } => true,
-        Failure::TargetNotFound | Failure::Containment(_) => false,
+        | Failure::Collision(_) => true,
+        Failure::TargetNotFound | Failure::Containment(_) | Failure::NoStep => false,
         Failure::Installation(error) => match error {
             InstallationError::Corrupt(_) | InstallationError::UnsupportedSchema(_) => true,
             InstallationError::NotInstalled(_) => writing(),
@@ -1169,7 +1214,7 @@ pub fn next_step(failure: Failure, context: &Context) -> Option<String> {
         Failure::NotManaged => bootstrap_step(context, "to install the Workflow there run", ""),
         Failure::UnknownProfile => unknown_profile(context),
         Failure::Drift => drift(context),
-        Failure::Collision { not_a_directory } => collision(context, not_a_directory),
+        Failure::Collision(collisions) => collision(context, collisions),
         Failure::Installation(error) => match error {
             InstallationError::Corrupt(_) => record_unreadable(context),
             InstallationError::UnsupportedSchema(error) if error.newer() => {
@@ -1195,5 +1240,6 @@ pub fn next_step(failure: Failure, context: &Context) -> Option<String> {
         Failure::Release(error) => return release(error),
         Failure::Containment(error) => return containment(context, error),
         Failure::Python(error) => return python(error),
+        Failure::NoStep => return None,
     })
 }

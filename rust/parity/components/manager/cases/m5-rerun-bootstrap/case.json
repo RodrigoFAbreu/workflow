@@ -1,0 +1,118 @@
+{
+ "id": "m5-rerun-bootstrap",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "sh",
+    "script": "cp -a t t0; cp -a t t1; cp -a t t2; cp -a t t3; cp -a t t4; cp -a t t5; cp -a t t6; cp -a t t7; cp -a t t8; cp -a t t9; cp -a t t10; cp -a t t11; cp -a t t12; cp -a t whole"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "whole"
+   },
+   {
+    "do": "sh",
+    "script": "mkdir -p t1/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t1/.claude/commands/parity-old.md; mkdir -p t2/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t2/.claude/commands/parity-old.md; mkdir -p t3/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t3/.claude/commands/parity-old.md; mkdir -p t4/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t4/.claude/commands/parity-old.md; mkdir -p t5/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t5/.claude/commands/parity-old.md; mkdir -p t6/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t6/.claude/commands/parity-old.md; mkdir -p t7/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t7/.claude/commands/parity-old.md; mkdir -p t8/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t8/.claude/commands/parity-old.md; mkdir -p t9/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t9/.claude/commands/parity-old.md; mkdir -p t10/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t10/.claude/commands/parity-old.md; mkdir -p t11/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t11/.claude/commands/parity-old.md; mkdir -p t12/$(dirname .claude/commands/parity-old.md); cp -p whole/.claude/commands/parity-old.md t12/.claude/commands/parity-old.md; mkdir -p t2/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t2/.claude/commands/parity-plan.md; mkdir -p t3/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t3/.claude/commands/parity-plan.md; mkdir -p t4/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t4/.claude/commands/parity-plan.md; mkdir -p t5/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t5/.claude/commands/parity-plan.md; mkdir -p t6/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t6/.claude/commands/parity-plan.md; mkdir -p t7/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t7/.claude/commands/parity-plan.md; mkdir -p t8/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t8/.claude/commands/parity-plan.md; mkdir -p t9/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t9/.claude/commands/parity-plan.md; mkdir -p t10/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t10/.claude/commands/parity-plan.md; mkdir -p t11/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t11/.claude/commands/parity-plan.md; mkdir -p t12/$(dirname .claude/commands/parity-plan.md); cp -p whole/.claude/commands/parity-plan.md t12/.claude/commands/parity-plan.md; mkdir -p t3/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t3/.github/workflows/workflow-conformance.yml; mkdir -p t4/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t4/.github/workflows/workflow-conformance.yml; mkdir -p t5/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t5/.github/workflows/workflow-conformance.yml; mkdir -p t6/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t6/.github/workflows/workflow-conformance.yml; mkdir -p t7/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t7/.github/workflows/workflow-conformance.yml; mkdir -p t8/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t8/.github/workflows/workflow-conformance.yml; mkdir -p t9/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t9/.github/workflows/workflow-conformance.yml; mkdir -p t10/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t10/.github/workflows/workflow-conformance.yml; mkdir -p t11/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t11/.github/workflows/workflow-conformance.yml; mkdir -p t12/$(dirname .github/workflows/workflow-conformance.yml); cp -p whole/.github/workflows/workflow-conformance.yml t12/.github/workflows/workflow-conformance.yml; mkdir -p t4/$(dirname docs/ai-workflow/PARITY_LEDGER.md); cp -p whole/docs/ai-workflow/PARITY_LEDGER.md t4/docs/ai-workflow/PARITY_LEDGER.md; mkdir -p t5/$(dirname docs/ai-workflow/PARITY_LEDGER.md); cp -p whole/docs/ai-workflow/PARITY_LEDGER.md t5/docs/ai-workflow/PARITY_LEDGER.md; mkdir -p t6/$(dirname docs/ai-workflow/PARITY_LEDGER.md); cp -p whole/docs/ai-workflow/PARITY_LEDGER.md t6/docs/ai-workflow/PARITY_LEDGER.md; mkdir -p t7/$(dirname docs/ai-workflow/PARITY_LEDGER.md); cp -p whole/docs/ai-workflow/PARITY_LEDGER.md t7/docs/ai-workflow/PARITY_LEDGER.md; mkdir -p t8/$(dirname docs/ai-workflow/PARITY_LEDGER.md); cp -p whole/docs/ai-workflow/PARITY_LEDGER.md t8/docs/ai-workflow/PARITY_LEDGER.md; mkdir -p t9/$(dirname docs/ai-workflow/PARITY_LEDGER.md); cp -p whole/docs/ai-workflow/PARITY_LEDGER.md t9/docs/ai-workflow/PARITY_LEDGER.md; mkdir -p t10/$(dirname docs/ai-workflow/PARITY_LEDGER.md); cp -p whole/docs/ai-workflow/PARITY_LEDGER.md t10/docs/ai-workflow/PARITY_LEDGER.md; mkdir -p t11/$(dirname docs/ai-workflow/PARITY_LEDGER.md); cp -p whole/docs/ai-workflow/PARITY_LEDGER.md t11/docs/ai-workflow/PARITY_LEDGER.md; mkdir -p t12/$(dirname docs/ai-workflow/PARITY_LEDGER.md); cp -p whole/docs/ai-workflow/PARITY_LEDGER.md t12/docs/ai-workflow/PARITY_LEDGER.md; mkdir -p t5/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t5/docs/ai-workflow/parity.schema.json; mkdir -p t6/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t6/docs/ai-workflow/parity.schema.json; mkdir -p t7/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t7/docs/ai-workflow/parity.schema.json; mkdir -p t8/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t8/docs/ai-workflow/parity.schema.json; mkdir -p t9/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t9/docs/ai-workflow/parity.schema.json; mkdir -p t10/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t10/docs/ai-workflow/parity.schema.json; mkdir -p t11/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t11/docs/ai-workflow/parity.schema.json; mkdir -p t12/$(dirname docs/ai-workflow/parity.schema.json); cp -p whole/docs/ai-workflow/parity.schema.json t12/docs/ai-workflow/parity.schema.json; mkdir -p t6/$(dirname scripts/parity-tool.sh); cp -p whole/scripts/parity-tool.sh t6/scripts/parity-tool.sh; mkdir -p t7/$(dirname scripts/parity-tool.sh); cp -p whole/scripts/parity-tool.sh t7/scripts/parity-tool.sh; mkdir -p t8/$(dirname scripts/parity-tool.sh); cp -p whole/scripts/parity-tool.sh t8/scripts/parity-tool.sh; mkdir -p t9/$(dirname scripts/parity-tool.sh); cp -p whole/scripts/parity-tool.sh t9/scripts/parity-tool.sh; mkdir -p t10/$(dirname scripts/parity-tool.sh); cp -p whole/scripts/parity-tool.sh t10/scripts/parity-tool.sh; mkdir -p t11/$(dirname scripts/parity-tool.sh); cp -p whole/scripts/parity-tool.sh t11/scripts/parity-tool.sh; mkdir -p t12/$(dirname scripts/parity-tool.sh); cp -p whole/scripts/parity-tool.sh t12/scripts/parity-tool.sh; mkdir -p t7/$(dirname scripts/parity_state.py); cp -p whole/scripts/parity_state.py t7/scripts/parity_state.py; mkdir -p t8/$(dirname scripts/parity_state.py); cp -p whole/scripts/parity_state.py t8/scripts/parity_state.py; mkdir -p t9/$(dirname scripts/parity_state.py); cp -p whole/scripts/parity_state.py t9/scripts/parity_state.py; mkdir -p t10/$(dirname scripts/parity_state.py); cp -p whole/scripts/parity_state.py t10/scripts/parity_state.py; mkdir -p t11/$(dirname scripts/parity_state.py); cp -p whole/scripts/parity_state.py t11/scripts/parity_state.py; mkdir -p t12/$(dirname scripts/parity_state.py); cp -p whole/scripts/parity_state.py t12/scripts/parity_state.py; mkdir -p t8/$(dirname docs/ACTIVE_MILESTONE.md); cp -p whole/docs/ACTIVE_MILESTONE.md t8/docs/ACTIVE_MILESTONE.md; mkdir -p t9/$(dirname docs/ACTIVE_MILESTONE.md); cp -p whole/docs/ACTIVE_MILESTONE.md t9/docs/ACTIVE_MILESTONE.md; mkdir -p t10/$(dirname docs/ACTIVE_MILESTONE.md); cp -p whole/docs/ACTIVE_MILESTONE.md t10/docs/ACTIVE_MILESTONE.md; mkdir -p t11/$(dirname docs/ACTIVE_MILESTONE.md); cp -p whole/docs/ACTIVE_MILESTONE.md t11/docs/ACTIVE_MILESTONE.md; mkdir -p t12/$(dirname docs/ACTIVE_MILESTONE.md); cp -p whole/docs/ACTIVE_MILESTONE.md t12/docs/ACTIVE_MILESTONE.md; mkdir -p t9/$(dirname docs/ai-workflow/WORKFLOW_CONFIG.json); cp -p whole/docs/ai-workflow/WORKFLOW_CONFIG.json t9/docs/ai-workflow/WORKFLOW_CONFIG.json; mkdir -p t10/$(dirname docs/ai-workflow/WORKFLOW_CONFIG.json); cp -p whole/docs/ai-workflow/WORKFLOW_CONFIG.json t10/docs/ai-workflow/WORKFLOW_CONFIG.json; mkdir -p t11/$(dirname docs/ai-workflow/WORKFLOW_CONFIG.json); cp -p whole/docs/ai-workflow/WORKFLOW_CONFIG.json t11/docs/ai-workflow/WORKFLOW_CONFIG.json; mkdir -p t12/$(dirname docs/ai-workflow/WORKFLOW_CONFIG.json); cp -p whole/docs/ai-workflow/WORKFLOW_CONFIG.json t12/docs/ai-workflow/WORKFLOW_CONFIG.json; mkdir -p t10/$(dirname docs/ai-workflow/WORKFLOW_STATE.json); cp -p whole/docs/ai-workflow/WORKFLOW_STATE.json t10/docs/ai-workflow/WORKFLOW_STATE.json; mkdir -p t11/$(dirname docs/ai-workflow/WORKFLOW_STATE.json); cp -p whole/docs/ai-workflow/WORKFLOW_STATE.json t11/docs/ai-workflow/WORKFLOW_STATE.json; mkdir -p t12/$(dirname docs/ai-workflow/WORKFLOW_STATE.json); cp -p whole/docs/ai-workflow/WORKFLOW_STATE.json t12/docs/ai-workflow/WORKFLOW_STATE.json; mkdir -p t11/$(dirname .gitignore); cp -p whole/.gitignore t11/.gitignore; mkdir -p t12/$(dirname .gitignore); cp -p whole/.gitignore t12/.gitignore; mkdir -p t12/$(dirname CLAUDE.md); cp -p whole/CLAUDE.md t12/CLAUDE.md"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t0"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t1"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t2"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t3"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t4"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t5"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t6"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t7"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t8"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t9"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t10"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t11"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "t12"
+   },
+   {
+    "do": "sh",
+    "script": "diff -r whole t0 || true; diff -r whole t1 || true; diff -r whole t2 || true; diff -r whole t3 || true; diff -r whole t4 || true; diff -r whole t5 || true; diff -r whole t6 || true; diff -r whole t7 || true; diff -r whole t8 || true; diff -r whole t9 || true; diff -r whole t10 || true; diff -r whole t11 || true; diff -r whole t12 || true"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "trees",
+    "t0",
+    "t11"
+   ]
+  ]
+ }
+}

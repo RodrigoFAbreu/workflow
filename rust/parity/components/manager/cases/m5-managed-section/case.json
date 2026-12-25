@@ -1,0 +1,49 @@
+{
+ "id": "m5-managed-section",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "managed_claude_section",
+    "data": ""
+   },
+   {
+    "do": "managed_claude_section",
+    "data": "text"
+   },
+   {
+    "do": "managed_claude_section",
+    "data": "# Rules\n\nStop.\n\n<!-- workflow-manager:end -->\n\n"
+   },
+   {
+    "do": "managed_claude_section",
+    "data": "<!-- workflow-manager:end -->x<!-- workflow-manager:end -->"
+   },
+   {
+    "do": "managed_claude_section",
+    "data": "\u00ff<!-- workflow-manager:end -->\u00ff"
+   },
+   {
+    "do": "managed_claude_section",
+    "data": "\u00ff"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t"
+   ]
+  ]
+ }
+}

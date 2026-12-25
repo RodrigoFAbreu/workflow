@@ -1,0 +1,116 @@
+{
+ "id": "m5-git-folder-own-inside",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "uninstall"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "force": true
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "repo",
+    "main",
+    "empty"
+   ],
+   [
+    "git",
+    "main",
+    "commit",
+    "-q",
+    "--allow-empty",
+    "-m",
+    "a"
+   ],
+   [
+    "git",
+    "main",
+    "worktree",
+    "add",
+    "-q",
+    "{W}/t"
+   ],
+   [
+    "target",
+    "i",
+    "installed-90.1.0"
+   ],
+   [
+    "rm",
+    "i/.git"
+   ],
+   [
+    "move",
+    "t/.git",
+    "i/.git"
+   ],
+   [
+    "rm",
+    "t"
+   ],
+   [
+    "move",
+    "i",
+    "t"
+   ],
+   [
+    "move",
+    "main/.git/worktrees/t",
+    "t/own"
+   ],
+   [
+    "write",
+    "t/own/commondir",
+    "{W}/main/.git\n"
+   ],
+   [
+    "write",
+    "t/.git",
+    "gitdir: own\n"
+   ],
+   [
+    "record",
+    "t",
+    [
+     [
+      [
+       "managed",
+       "own/HEAD"
+      ],
+      {
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+       "executable": false
+      }
+     ]
+    ]
+   ]
+  ]
+ }
+}

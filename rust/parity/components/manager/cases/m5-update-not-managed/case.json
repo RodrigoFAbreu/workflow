@@ -1,0 +1,106 @@
+{
+ "id": "m5-update-not-managed",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "t"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "none"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "missing"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "bad"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "new"
+   },
+   {
+    "do": "status",
+    "target": "bad",
+    "release": "r2"
+   },
+   {
+    "do": "status",
+    "target": "new",
+    "release": "r2"
+   },
+   {
+    "do": "drift",
+    "release": "r2"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "mkdir",
+    "none"
+   ],
+   [
+    "target",
+    "bad",
+    "plain"
+   ],
+   [
+    "write",
+    "bad/.workflow-manager/installation.json",
+    "[]"
+   ],
+   [
+    "target",
+    "new",
+    "installed-90.1.0"
+   ],
+   [
+    "record",
+    "new",
+    [
+     [
+      [
+       "schema_version"
+      ],
+      99
+     ]
+    ]
+   ]
+  ]
+ }
+}

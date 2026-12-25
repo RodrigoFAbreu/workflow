@@ -1,0 +1,50 @@
+{
+ "id": "m5-bootstrap-newer",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r2"
+   },
+   {
+    "do": "status",
+    "release": "r2"
+   },
+   {
+    "do": "drift",
+    "release": "r2"
+   },
+   {
+    "do": "verify",
+    "release": "r2"
+   },
+   {
+    "do": "status"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ]
+  ]
+ }
+}

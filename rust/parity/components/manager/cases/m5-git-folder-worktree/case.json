@@ -1,0 +1,78 @@
+{
+ "id": "m5-git-folder-worktree",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true
+   },
+   {
+    "do": "drift",
+    "release": "r2"
+   },
+   {
+    "do": "uninstall"
+   },
+   {
+    "do": "sh",
+    "script": "git -C t rev-parse --is-inside-work-tree"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "repo",
+    "main",
+    "empty"
+   ],
+   [
+    "git",
+    "main",
+    "commit",
+    "-q",
+    "--allow-empty",
+    "-m",
+    "a"
+   ],
+   [
+    "git",
+    "main",
+    "worktree",
+    "add",
+    "-q",
+    "{W}/t"
+   ],
+   [
+    "trees",
+    "t",
+    "main"
+   ]
+  ]
+ }
+}

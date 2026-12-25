@@ -1,0 +1,119 @@
+t/ 755
+t/.claude/ 755
+t/.claude/commands/ 755
+t/.claude/commands/parity-plan.md 644 7757186389e8ee9ed726589811bd305c78637bcad3043edb3f3ad86d8c926d88
+t/.claude/commands/parity-review.md 644 3227d790a4a1d1aa7013c32ed9d4253d1bb2458a83113cb658404258853f9d44
+t/.git/ 755
+t/.github/ 755
+t/.github/workflows/ 755
+t/.github/workflows/workflow-conformance.yml 644 70f5e3c7392b19bd6af2acb650485ad826b8bb396cde227323da8eb325e3214b
+t/.gitignore 644 41ab44211761cae8db29a9d385124999efd9fb7286bf5b0812c099d2fd4ecfcd
+t/.workflow-manager/ 755
+t/.workflow-manager/installation.json 644 0ad960fb9332371db13931fb251b7dc9c0299ac1925e0c4d5e22fff01635b6fb
+t/CLAUDE.md 644 2098977590cd2bab3d58a21571a091964d128c1eb74793f1945ca644354f3f84
+t/README.md 644 5819cea7a3551b3915af4616df3a0840ecdc56cdc4966eb546fcf693d37dc86b
+t/docs/ 755
+t/docs/ACTIVE_MILESTONE.md 644 6a6328741f8f83d202ddfe528c2eef97aa119d77f90c7126e61cd094a968f1fe
+t/docs/ai-workflow/ 755
+t/docs/ai-workflow/PARITY_LEDGER.md 644 b62aa0c5885ecee82eafa1d63a62b8871033caed154f85a57b589230a746e5f9
+t/docs/ai-workflow/WORKFLOW_CONFIG.json 644 9dd817295e552879ce34262c96f1d463e62088a63bbd885ee794b0197a25ba05
+t/docs/ai-workflow/WORKFLOW_STATE.json 644 96067f314db85bc732594120938b5fa67a95c95afd9d7659f5d5b5edca549303
+t/docs/ai-workflow/parity.schema.json 644 efeda3e90f810555c1d56ee8125e7b0e5144e142660fecaf6686c9a0f7cc4c92
+t/gone/ 755
+t/gone/mine 644 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+t/scripts/ 755
+t/scripts/parity-tool.sh 755 f9ceb4e2a39b88fdcd6eee8c991d08688858b4578153b6c270cff40acd2dfde7
+t/scripts/parity_state.py 755 d980d4639dd35f4eca8a21e78fea65049f939510c96590664097aec0be9f51cd
+=== t/.workflow-manager/installation.json
+|{
+|  "schema_version": 1,
+|  "workflow_version": "90.2.0",
+|  "profile": "full",
+|  "upstream": {
+|    "repository": "parity-synthetic",
+|    "tag": "workflow-v90.2.0",
+|    "commit": "0000000000000000000000000000000000000000"
+|  },
+|  "provenance": {
+|    "origin": "authored",
+|    "base_release": "2.12.0"
+|  },
+|  "installed_at": "2000-01-01T00:00:00Z",
+|  "updated_at": "2000-01-02T00:00:00Z",
+|  "managed": {
+|    ".claude/commands/parity-plan.md": {
+|      "sha256": "7757186389e8ee9ed726589811bd305c78637bcad3043edb3f3ad86d8c926d88",
+|      "executable": false
+|    },
+|    ".claude/commands/parity-review.md": {
+|      "sha256": "3227d790a4a1d1aa7013c32ed9d4253d1bb2458a83113cb658404258853f9d44",
+|      "executable": false
+|    },
+|    ".github/workflows/workflow-conformance.yml": {
+|      "sha256": "70f5e3c7392b19bd6af2acb650485ad826b8bb396cde227323da8eb325e3214b",
+|      "executable": false
+|    },
+|    "docs/ai-workflow/PARITY_LEDGER.md": {
+|      "sha256": "b62aa0c5885ecee82eafa1d63a62b8871033caed154f85a57b589230a746e5f9",
+|      "executable": false
+|    },
+|    "docs/ai-workflow/parity.schema.json": {
+|      "sha256": "efeda3e90f810555c1d56ee8125e7b0e5144e142660fecaf6686c9a0f7cc4c92",
+|      "executable": false
+|    },
+|    "scripts/parity-tool.sh": {
+|      "sha256": "f9ceb4e2a39b88fdcd6eee8c991d08688858b4578153b6c270cff40acd2dfde7",
+|      "executable": true
+|    },
+|    "scripts/parity_state.py": {
+|      "sha256": "d980d4639dd35f4eca8a21e78fea65049f939510c96590664097aec0be9f51cd",
+|      "executable": true
+|    }
+|  },
+|  "generated": {
+|    "docs/ACTIVE_MILESTONE.md": {
+|      "sha256": "6a6328741f8f83d202ddfe528c2eef97aa119d77f90c7126e61cd094a968f1fe",
+|      "source": "template"
+|    },
+|    "docs/ai-workflow/WORKFLOW_CONFIG.json": {
+|      "sha256": "9dd817295e552879ce34262c96f1d463e62088a63bbd885ee794b0197a25ba05",
+|      "source": "template"
+|    },
+|    "docs/ai-workflow/WORKFLOW_STATE.json": {
+|      "sha256": "96067f314db85bc732594120938b5fa67a95c95afd9d7659f5d5b5edca549303",
+|      "source": "template"
+|    }
+|  },
+|  "merged": {
+|    ".gitignore": {
+|      "fragment_sha256": "f8f86914a9d0404debc57811cd869550c8da4e0bf7ce0525b6c7b7c139be49b5",
+|      "action": "appended"
+|    },
+|    "CLAUDE.md": {
+|      "managed_section_sha256": "94ecf47b70163ad0f4252fd35095b69524f0e3e2c96c840d2abb13d1fddfd539",
+|      "action": "replaced"
+|    }
+|  }
+|}
+|
+=== t/.gitignore
+|build/
+|
+|# --- AI Workflow (managed by workflow-manager) ---
+|.ai-review/
+|
+|# --- AI Workflow (managed by workflow-manager) ---
+|.ai-review/
+|__pycache__/
+|
+=== t/CLAUDE.md
+|# CLAUDE.md
+|
+|Stop and wait at every gate.
+|
+|<!-- workflow-manager:end -->
+|
+|# Our notes
+|
+|Keep this text.
+|

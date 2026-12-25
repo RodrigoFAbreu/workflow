@@ -1,0 +1,67 @@
+{
+ "id": "m5-stopped-bootstrap",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "sh",
+    "script": "chmod 755 t/scripts"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "status",
+    "release": "r1"
+   },
+   {
+    "do": "drift",
+    "release": "r1"
+   },
+   {
+    "do": "verify",
+    "release": "r1"
+   },
+   {
+    "do": "status"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "mkdir",
+    "t/scripts"
+   ],
+   [
+    "chmod",
+    "t/scripts",
+    "555"
+   ]
+  ]
+ }
+}

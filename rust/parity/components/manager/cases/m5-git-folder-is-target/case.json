@@ -1,0 +1,69 @@
+{
+ "id": "m5-git-folder-is-target",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "force": true
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "move",
+    "t/.git/HEAD",
+    "t/HEAD"
+   ],
+   [
+    "move",
+    "t/.git/config",
+    "t/config"
+   ],
+   [
+    "move",
+    "t/.git/objects",
+    "t/objects"
+   ],
+   [
+    "move",
+    "t/.git/refs",
+    "t/refs"
+   ],
+   [
+    "rm",
+    "t/.git"
+   ],
+   [
+    "write",
+    "t/.git",
+    "gitdir: .\n"
+   ]
+  ]
+ }
+}

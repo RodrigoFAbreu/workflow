@@ -1,0 +1,68 @@
+{
+ "id": "m5-bootstrap-through-links",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "link/../link"
+   },
+   {
+    "do": "uninstall",
+    "target": "link"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "symlink",
+    "real/commands",
+    "t/.claude/commands"
+   ],
+   [
+    "mkdir",
+    "t/.claude/real/commands"
+   ],
+   [
+    "symlink",
+    "t",
+    "link"
+   ],
+   [
+    "write",
+    "t/notes.md",
+    "Notes.\n"
+   ],
+   [
+    "rm",
+    "t/CLAUDE.md"
+   ],
+   [
+    "symlink",
+    "notes.md",
+    "t/CLAUDE.md"
+   ]
+  ]
+ }
+}

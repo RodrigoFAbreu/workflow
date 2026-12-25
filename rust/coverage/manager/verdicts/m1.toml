@@ -14,15 +14,3 @@ evidence = ["rust/parity/components/manager/tools/gen_m1_cases.py", "rust/crates
 verdict = "mirrored"
 reason = "a record with and without a source is read and serialized unchanged, and a wrong source is a corrupt record: the m1-record-rewritten-* and m1-record-read-source-* cases"
 evidence = ["rust/parity/components/manager/tools/gen_m1_cases.py", "rust/crates/workflow-manager/src/installation.rs"]
-
-["test_bootstrap.py::TestTheInstallationRecordSurvivesInterruption"]
-verdict = "not-ported"
-reason = "Installation.write is not ported yet"
-
-["test_bootstrap.py::TestDriftDetection"]
-verdict = "not-ported"
-reason = "Installation.write is not ported yet, nor is install.py"
-
-["test_bootstrap.py::TestReleaseResolution"]
-verdict = "not-ported"
-reason = "Installation.write is not ported yet, nor are install.py, source.py and cli.py"

@@ -1,0 +1,57 @@
+{
+ "id": "m5-refused-git-folder-elsewhere",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "sh",
+    "script": "rm t/scripts"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "repo",
+    "real",
+    "empty"
+   ],
+   [
+    "mkdir",
+    "t"
+   ],
+   [
+    "symlink",
+    "../real/.git",
+    "t/.git"
+   ],
+   [
+    "symlink",
+    "../real/.git/x",
+    "t/scripts"
+   ]
+  ]
+ }
+}

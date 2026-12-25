@@ -1,0 +1,33 @@
+{
+ "id": "m5-child-env-target-missing",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.child_env",
+  "rust_op": "install.child_env",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  "none"
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t/bin"
+   ],
+   [
+    "mkdir",
+    "out/bin"
+   ],
+   [
+    "env",
+    "PATH",
+    "{W}/none/bin:{W}/out/bin"
+   ]
+  ]
+ }
+}

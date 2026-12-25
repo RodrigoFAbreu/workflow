@@ -1,0 +1,38 @@
+{
+ "id": "m5-merge-claude-not-utf8-no-marker",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "merge_claude_md",
+    "data": "# Rules\n\nStop.\n\n<!-- workflow-manager:end -->\n\n"
+   },
+   {
+    "do": "merge_claude_md",
+    "data": "\n\n"
+   },
+   {
+    "do": "merge_claude_md",
+    "data": "\u00ff"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "latin1",
+    "t/CLAUDE.md",
+    "\u00c0\u0080 \u00f0\u009f\u0098 \u00ed\u00a0\u0080"
+   ]
+  ]
+ }
+}

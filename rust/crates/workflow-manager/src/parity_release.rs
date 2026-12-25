@@ -213,7 +213,11 @@ fn optional_text<'a>(
 
 /// `Installation(**fields)`
 fn installation(args: &Args) -> Result<Installation, BadRequest> {
-    let Value::Dict(given) = args.required(0, "fields")? else {
+    installation_of(args.required(0, "fields")?)
+}
+
+pub(crate) fn installation_of(fields: &Value) -> Result<Installation, BadRequest> {
+    let Value::Dict(given) = fields else {
         return Err(BadRequest("fields must be an object".to_owned()));
     };
     let mut record = Installation::new(Value::None, Value::None, Value::None);
@@ -241,7 +245,7 @@ fn of_release(result: Result<Value, ReleaseError>) -> Outcome {
     result.map_or_else(release_failure, Outcome::Value)
 }
 
-fn release_failure(error: ReleaseError) -> Outcome {
+pub(crate) fn release_failure(error: ReleaseError) -> Outcome {
     match error {
         ReleaseError::Python(e) => exception(&e),
         ReleaseError::Integrity(e) => refusal(
@@ -256,7 +260,7 @@ fn release_failure(error: ReleaseError) -> Outcome {
     }
 }
 
-fn of_installation(result: Result<Outcome, InstallationError>) -> Outcome {
+pub(crate) fn of_installation(result: Result<Outcome, InstallationError>) -> Outcome {
     result.unwrap_or_else(|error| match error {
         InstallationError::Python(e) => exception(&e),
         InstallationError::Corrupt(m) => refusal("CorruptInstallationError", m, Vec::new()),
@@ -269,14 +273,14 @@ fn of_installation(result: Result<Outcome, InstallationError>) -> Outcome {
     })
 }
 
-fn exception(error: &WorkflowError) -> Outcome {
+pub(crate) fn exception(error: &WorkflowError) -> Outcome {
     Outcome::Exception {
         class: error.class().to_owned(),
         message: error.message().to_owned(),
     }
 }
 
-fn refusal(class: &str, message: String, fields: Vec<(&str, Value)>) -> Outcome {
+pub(crate) fn refusal(class: &str, message: String, fields: Vec<(&str, Value)>) -> Outcome {
     let owned = |(name, value): (&str, Value)| (name.to_owned(), value);
     Outcome::Refusal {
         class: class.to_owned(),
@@ -318,7 +322,7 @@ fn artifact(a: &Artifact) -> Value {
     ])
 }
 
-fn fields(r: &Installation) -> Value {
+pub(crate) fn fields(r: &Installation) -> Value {
     dataclass([
         ("workflow_version", r.workflow_version.clone()),
         ("profile", r.profile.clone()),

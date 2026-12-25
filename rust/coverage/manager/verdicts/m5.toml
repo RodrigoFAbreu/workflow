@@ -1,0 +1,140 @@
+# install.py, Installation.write and child_env.py. Classes that run a command stay open for cli.py.
+
+["test_bootstrap.py::TestRecognition"]
+verdict = "mirrored"
+reason = "an unmanaged, a managed and no Git repository, a second bootstrap and an update of an unmanaged one: the m5-bootstrap-full, m5-bootstrap-not-a-target, m5-bootstrap-managed and m5-update-not-managed cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestInstalledLayout"]
+verdict = "function-covered"
+reason = "what each profile writes, the modes, the empty state, the ignore lines and the record: the m5-bootstrap-full and m5-bootstrap-runtime cases list every file. That the real release keeps the depth of its scripts is a property of its payload"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestBootstrapIsDeterministic"]
+verdict = "mirrored"
+reason = "the m5-rerun-bootstrap case compares the files and records of thirteen bootstraps with each other"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestPreExistingRepositoryContentIsRespected"]
+verdict = "mirrored"
+reason = "appending to .gitignore once, the text below the managed section and an existing state file: the m5-merge-* and m5-bootstrap-keeps-state cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestDriftDetection"]
+verdict = "mirrored"
+reason = "edited, deleted and not executable files, deleted and edited state, lost ignore lines, a changed and a missing CLAUDE.md, its repair and another version: the m5-update-edited, m5-update-modes, m5-update-deleted, m5-update-merged-edited, m5-merge-bootstrap-* and m5-verify-another-release cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestUpdate"]
+verdict = "mirrored"
+reason = "no change, a refused and a forced edit, kept and recreated state, both profile changes, the kept time and one CLAUDE.md section: the m5-update-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestUninstall"]
+verdict = "mirrored"
+reason = "the m5-uninstall-* and m5-update-prunes* cases list what is left, folders included"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestReleaseToReleaseUpdate"]
+verdict = "mirrored"
+reason = "the version, added, changed and dropped files, state and a changed state template, the check against both releases, an edit and the way back: the m5-update-newer, m5-update-older, m5-update-changed-templates, m5-update-edited and m5-verify-another-release cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestReleaseContentIsCheckedBeforeItIsInstalled"]
+verdict = "mirrored"
+reason = "a changed payload file and template under bootstrap and update, and what is on disk after it: the m5-release-changed-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestBootstrapDoesNotClobberTheRepositorysOwnFiles"]
+verdict = "function-covered"
+reason = "every collision with and without force, for bootstrap and update: the m5-collision-* cases. The test that runs the command waits for cli.py"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestInterruptedOperationsAreRerunnable"]
+verdict = "mirrored"
+reason = "a repeated bootstrap and update from the state behind each of their writes: the m5-rerun-* cases; errors at a write are the m5-stopped-* cases, and where a Ctrl-C is looked for is a Rust test"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py", "rust/crates/workflow-manager/src/install_tests.rs"]
+
+["test_bootstrap.py::TestTheInstallationRecordSurvivesInterruption"]
+verdict = "mirrored"
+reason = "the rename, its leftovers and failures, a damaged record under every operation and the recovery: the m5-record-write* and m5-record-damaged cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py", "rust/crates/workflow-manager/src/installation.rs"]
+
+["test_bootstrap.py::TestTheConformanceCiIsReleaseOwned"]
+verdict = "function-covered"
+reason = "that it is managed, updated, and dropped and restored with the profile: the m5-update-changed-templates case. That the real release declares it is a property of the release"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_bootstrap.py::TestStatusNeverClaimsCleanWithoutLooking"]
+verdict = "mirrored"
+reason = "status with and without a release: most m5-bootstrap-* and m5-update-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py", "rust/crates/workflow-manager/src/install.rs"]
+
+["test_bootstrap.py::TestNothingOutsideTheRepositoryIsTouched"]
+verdict = "mirrored"
+reason = "links and recorded paths that lead out of the repository or into its Git data, for bootstrap, update and uninstall, each form of a worktree, no answer from Git, and the links that are allowed: the m5-refused-*, m5-recorded-*, m5-git-folder-*, m5-worktree*, m5-record-write-links, m5-bootstrap-through-links and m5-uninstall-folder-links cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_child_env.py::TestThePath"]
+verdict = "mirrored"
+reason = "every form of an entry and of the target's name, an empty and a missing PATH, and the other variables: the m5-child-env-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py", "rust/crates/workflow-platform/src/process/environment.rs"]
+
+["test_child_env.py::TestEveryChild"]
+verdict = "not-ported"
+reason = "the m6-run-path-* cases run Git with a planted one on the PATH; the release's script and the commands wait for their slices"
+
+["test_bootstrap.py::TestReleaseResolution"]
+verdict = "not-ported"
+reason = "runs the commands: waits for cli.py"
+
+["test_bootstrap.py::TestNoRuntimeDependencyOnTheUpstreamRepository"]
+verdict = "not-ported"
+reason = "runs the commands with an empty home: waits for cli.py"
+
+["test_update_plan.py::TestPlanningWritesNothing"]
+verdict = "mirrored"
+reason = "the m5-plan-only case, with a plan and a refused one, and every refusal of a plan in the m5-collision-*, m5-recorded-* and m5-release-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_update_plan.py::TestPlanThenApplyEqualsUpdate"]
+verdict = "mirrored"
+reason = "the plan and the update of the same repository: the m5-update-newer, m5-update-edited, m5-update-half-done, m5-update-modes and m5-update-plan-for-another cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_update_plan.py::TestRefusalsAreRaisedIdentically"]
+verdict = "mirrored"
+reason = "the plan and the update refuse with one text: the m5-update-edited, m5-collision-update* and m5-update-not-managed cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_update_plan.py::TestLeftAlone"]
+verdict = "mirrored"
+reason = "each plan lists what it leaves and what it writes: the m5-update-* and m5-plan-only cases"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_update_plan.py::TestApplyKeepsItsContract"]
+verdict = "function-covered"
+reason = "a plan for another release: the m5-update-plan-for-another case; the order of the writes shows in what the m5-stopped-update-* cases leave. Python counts calls of a function that the test replaces"
+evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py", "rust/crates/workflow-manager/src/install.rs"]
+
+["test_release_source.py::TestSnapshots"]
+verdict = "function-covered"
+reason = "the m3-snapshot-* and m3-pinned-* cases; bootstrap reads the files of the snapshot only, and checks each: the m5-release-changed-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_release_source.py::TestLocalRelease"]
+verdict = "function-covered"
+reason = "the m3-local-* cases; a refused release is an error of its own, so there is none to install"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/crates/workflow-manager/src/install.rs"]
+
+["test_operator_ux.py::TestRefusals"]
+verdict = "not-ported"
+reason = "the texts and steps of each refusal are in the m5-collision-*, m5-refused-* and m5-update-edited cases; the output of the commands waits for cli.py"
+
+["test_operator_ux_report.py::TestCollisionAndDriftFindings"]
+verdict = "not-ported"
+reason = "the finding of a real refusal, with and without missing data, is in the m5-update-edited and m5-advice-uncommitted-data cases; the output of the command waits for cli.py"
+
+["test_update_path.py::TestCliUpdateToTheNewestRelease"]
+verdict = "not-ported"
+reason = "runs the commands: waits for cli.py"

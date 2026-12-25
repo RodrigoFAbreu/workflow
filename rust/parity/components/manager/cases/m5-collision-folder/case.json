@@ -1,0 +1,54 @@
+{
+ "id": "m5-collision-folder",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "force": true
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "mkdir",
+    "t/.claude/commands/parity-plan.md"
+   ],
+   [
+    "write",
+    "t/scripts/parity-tool.sh",
+    "Our own.\n"
+   ],
+   [
+    "chmod",
+    "t/scripts/parity-tool.sh",
+    "640"
+   ]
+  ]
+ }
+}

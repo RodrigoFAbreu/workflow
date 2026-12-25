@@ -1,0 +1,33 @@
+{
+ "id": "m5-child-env-dots",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.child_env",
+  "rust_op": "install.child_env",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  "t"
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t/bin"
+   ],
+   [
+    "mkdir",
+    "out/bin"
+   ],
+   [
+    "env",
+    "PATH",
+    "{W}/out/../t/bin:{W}/t/../out/bin:{W}/out/none/../../t"
+   ]
+  ]
+ }
+}
