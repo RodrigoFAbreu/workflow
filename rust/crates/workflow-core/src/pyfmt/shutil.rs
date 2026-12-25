@@ -18,6 +18,7 @@ use crate::pyfmt::os::{
     oserror, py_exists, py_is_dir, py_is_symlink, py_join, py_name, py_normalize, py_realpath,
 };
 use crate::pyfmt::py_repr_str;
+use crate::pyfmt::rmtree::Argument;
 
 fn shutil_error(message: String) -> WorkflowError {
     WorkflowError::stdlib("Error", message)
@@ -266,124 +267,24 @@ fn copytree(src: &Path, dst: &Path) -> Result<(), CopyFail> {
 }
 
 /// `shutil.rmtree(path)` (errors raised) with `path` a `pathlib.Path`, as the plan-stage
-/// functions call it: CPython's fd-based walk. A directory is emptied (files first, then each
+/// functions call it (`pyfmt::rmtree`). A directory is emptied (files first, then each
 /// subdirectory in reverse listing order) and then removed; the first failure raises with the
 /// path of the step it failed in (`err.filename = path`). The top-level path is the `Path`
 /// object, so an error that names it shows `PosixPath('...')`; the paths below it are `str`
 /// (`os.path.join`).
 pub fn rmtree(path: &Path) -> Result<(), WorkflowError> {
-    rmtree_with(path, true)
+    super::rmtree::rmtree(path, Argument::PathObject)
 }
 
 /// `shutil.rmtree(path)` with `path` a `str`: the same walk, the top-level path shown as `'...'`
 /// (what `shutil.move` of the `str` arguments the bundle relocation passes reaches).
 pub fn rmtree_str(path: &Path) -> Result<(), WorkflowError> {
-    rmtree_with(path, false)
-}
-
-fn rmtree_with(path: &Path, path_object: bool) -> Result<(), WorkflowError> {
-    let path = py_normalize(path);
-    let top = |e: &io::Error| {
-        if path_object {
-            oserror_path_object(e, &path)
-        } else {
-            oserror(e, Some(&path), None)
-        }
-    };
-    let shown = |p: &Path| {
-        if path_object {
-            path_object_repr(p)
-        } else {
-            py_repr_str(&crate::pyfmt::os::path_text(p))
-        }
-    };
-    let meta = fs::symlink_metadata(&path).map_err(|e| top(&e))?;
-    if !meta.is_dir() {
-        // `os.open(name, O_RDONLY | O_NONBLOCK)` of a link or file, then the `samestat` check.
-        // (`O_NONBLOCK` is 0o4000 on Linux; without it opening a FIFO with no writer blocks.)
-        return match fs::OpenOptions::new()
-            .read(true)
-            .custom_flags(0o4000)
-            .open(&path)
-        {
-            Err(e) => Err(top(&e)),
-            // `OSError("Cannot call rmtree on a symbolic link")` with `err.filename = path`: no errno.
-            Ok(_) if meta.file_type().is_symlink() => Err(WorkflowError::builtin(
-                "OSError",
-                format!("[Errno None] None: {}", shown(&path)),
-            )),
-            Ok(_) => Err(WorkflowError::builtin(
-                "NotADirectoryError",
-                format!("[Errno 20] Not a directory: {}", shown(&path)),
-            )),
-        };
-    }
-    rmtree_dir(
-        &path,
-        if path_object {
-            Top::PathObject
-        } else {
-            Top::Str
-        },
-    )
-}
-
-/// How the top-level directory of a walk is named in an error.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Top {
-    PathObject,
-    Str,
-    Below,
+    super::rmtree::rmtree(path, Argument::Str)
 }
 
 /// `repr(Path(...))` of a path as pathlib spells it.
 fn path_object_repr(path: &Path) -> String {
     format!("PosixPath({})", crate::state_reader::py_repr_path(path))
-}
-
-/// The `OSError` of a failed step whose `err.filename` is the `Path` object `path`.
-fn oserror_path_object(err: &io::Error, path: &Path) -> WorkflowError {
-    let errno = err.raw_os_error().unwrap_or(0);
-    WorkflowError::builtin(
-        crate::pyfmt::os::oserror_class(errno),
-        format!(
-            "[Errno {errno}] {}: {}",
-            crate::pyfmt::os::strerror(errno),
-            path_object_repr(path)
-        ),
-    )
-}
-
-fn rmtree_dir(dir: &Path, top: Top) -> Result<(), WorkflowError> {
-    let named = |e: &io::Error| {
-        if top == Top::PathObject {
-            oserror_path_object(e, dir)
-        } else {
-            oserror(e, Some(dir), None)
-        }
-    };
-    let entries = fs::read_dir(dir)
-        .map_err(|e| named(&e))?
-        .flatten()
-        .collect::<Vec<_>>();
-    let mut subdirs: Vec<PathBuf> = Vec::new();
-    for entry in entries {
-        let full = py_join(dir, Path::new(&entry.file_name()));
-        if entry.file_type().map(|t| t.is_dir()).unwrap_or(false) {
-            subdirs.push(full);
-            continue;
-        }
-        match fs::remove_file(&full) {
-            Ok(()) => {}
-            Err(e) if e.raw_os_error() == Some(2) => {}
-            // The directory's step catches the error and names the directory (`err.filename = path`).
-            Err(e) => return Err(named(&e)),
-        }
-    }
-    for sub in subdirs.into_iter().rev() {
-        rmtree_dir(&sub, Top::Below)?;
-    }
-    fs::remove_dir(dir).map_err(|e| named(&e))
 }
 
 /// `shutil.move(src, dst)`; the destination it moved to.

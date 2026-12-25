@@ -12,6 +12,7 @@ use std::os::unix::fs::{symlink, DirBuilderExt, OpenOptionsExt, PermissionsExt};
 use std::os::unix::process::ExitStatusExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use workflow_core::rm::{quoteaf, rm_rf};
 
 impl Shell<'_> {
     pub(super) fn redirect(&mut self, path: &Path, line: usize) -> Step<File> {
@@ -72,46 +73,11 @@ impl Shell<'_> {
         }
     }
 
-    pub(super) fn remove(&mut self, path: &Path) -> Step {
-        let result = match path.symlink_metadata() {
-            Ok(meta) if meta.is_dir() => {
-                let mut failed = false;
-                match fs::read_dir(path) {
-                    Ok(entries) => {
-                        for entry in entries {
-                            match entry {
-                                Ok(entry) => failed |= self.remove(&entry.path()).is_err(),
-                                Err(error) => {
-                                    self.utility_error("rm: cannot remove ", path, &error);
-                                    failed = true;
-                                }
-                            }
-                        }
-                    }
-                    Err(error) => {
-                        return Err(self.utility_error("rm: cannot remove ", path, &error));
-                    }
-                }
-                if failed {
-                    return Err(1);
-                }
-                fs::remove_dir(path)
-            }
-            Ok(_) => fs::remove_file(path),
-            Err(error) => Err(error),
-        };
-        match result {
-            Ok(()) => Ok(()),
-            Err(error)
-                if matches!(
-                    error.kind(),
-                    io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
-                ) =>
-            {
-                Ok(())
-            }
-            Err(error) => Err(self.utility_error("rm: cannot remove ", path, &error)),
-        }
+    /// One `rm -rf --` of `paths`.
+    pub(super) fn remove(&mut self, paths: &[&Path]) -> Step {
+        let errors = rm_rf(paths, utf8_locale());
+        self.out.stderr.extend_from_slice(&errors);
+        status(i32::from(!errors.is_empty()))
     }
 
     pub(super) fn glob_prefix(&self, parent: &Path, prefix: &str) -> Vec<PathBuf> {
@@ -199,7 +165,7 @@ impl Shell<'_> {
     }
 
     pub(super) fn copy_changed(&mut self, review: &Review<'_>) -> Step {
-        self.remove(&review.files)?;
+        self.remove(&[&review.files])?;
         self.mkdir(&review.files, 579)?;
         let diff = self.git_raw(
             &["diff", "--name-status", "-z", &review.base, "--", "."],
@@ -489,15 +455,7 @@ fn context_refusal(path: &[u8]) -> Option<&'static str> {
 
 // mktemp uses gnulib's locale quotes. cp and mv use shell quotes.
 fn locale_quoted(path: &Path) -> OsString {
-    let utf8 = ["LC_ALL", "LC_CTYPE", "LANG"]
-        .iter()
-        .filter_map(std::env::var_os)
-        .find(|value| !value.is_empty())
-        .is_some_and(|locale| {
-            let lower = locale.to_string_lossy().to_ascii_lowercase();
-            lower.ends_with(".utf8") || lower.ends_with(".utf-8")
-        });
-    if utf8 {
+    if utf8_locale() {
         let mut result = OsString::from("‘");
         result.push(path);
         result.push("’");
@@ -507,27 +465,19 @@ fn locale_quoted(path: &Path) -> OsString {
     }
 }
 
+fn utf8_locale() -> bool {
+    ["LC_ALL", "LC_CTYPE", "LANG"]
+        .iter()
+        .filter_map(std::env::var_os)
+        .find(|value| !value.is_empty())
+        .is_some_and(|locale| {
+            let lower = locale.to_string_lossy().to_ascii_lowercase();
+            lower.ends_with(".utf8") || lower.ends_with(".utf-8")
+        })
+}
+
 fn quoted(path: &Path) -> OsString {
-    let mut quoted = Vec::new();
-    let mut escaping = false;
-    quoted.push(b'\'');
-    for byte in path.as_os_str().as_bytes() {
-        let control = byte.is_ascii_control();
-        if control != escaping {
-            quoted.extend_from_slice(if control { b"'$'" } else { b"''" });
-            escaping = control;
-        }
-        match byte {
-            b'\n' => quoted.extend_from_slice(b"\\n"),
-            b'\r' => quoted.extend_from_slice(b"\\r"),
-            b'\t' => quoted.extend_from_slice(b"\\t"),
-            b'\'' => quoted.extend_from_slice(b"'\\''"),
-            _ if control => quoted.extend_from_slice(format!("\\{byte:03o}").as_bytes()),
-            _ => quoted.push(*byte),
-        }
-    }
-    quoted.push(b'\'');
-    OsString::from_vec(quoted)
+    OsString::from_vec(quoteaf(path.as_os_str().as_bytes(), utf8_locale()))
 }
 
 #[cfg(test)]

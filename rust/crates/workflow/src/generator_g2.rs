@@ -282,7 +282,7 @@ impl Shell<'_> {
                 ".pin.old-",
             ] {
                 for leftover in self.glob_prefix(&review.root_dir, prefix) {
-                    self.remove(&leftover)?;
+                    self.remove(&[&leftover])?;
                 }
             }
             let token = substitution(self.generator("token", &[], false)?);
@@ -313,14 +313,11 @@ impl Shell<'_> {
     fn cleanup(&mut self, review: &Review<'_>) -> Step {
         if let Some(stage) = &review.staging {
             if !stage.done {
-                // Both operands belong to the same rm invocation.
-                let root = self.remove(&stage.root);
-                let pin = self.remove(&stage.pin);
-                root.and(pin)?;
+                self.remove(&[&stage.root, &stage.pin])?;
             }
         }
         if let Some(outgoing) = &review.outgoing {
-            self.remove(outgoing)?;
+            self.remove(&[outgoing])?;
         }
         if !review.untracked.is_empty() {
             let _ = self.index_intent("reset", &review.untracked);
