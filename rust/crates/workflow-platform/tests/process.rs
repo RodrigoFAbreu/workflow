@@ -8,13 +8,16 @@
 
 #![deny(unsafe_code)]
 
+use std::cell::Cell;
 use std::fs::{self, File};
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{BufRead, BufReader, PipeReader, Read, Write};
 use std::net::TcpListener;
+use std::os::fd::{AsFd, AsRawFd};
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::process::{parent_id, CommandExt, ExitStatusExt};
 use std::path::{Path, PathBuf};
 use std::process::{self as std_process, ExitCode, Stdio};
+use std::rc::Rc;
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
@@ -22,7 +25,7 @@ use workflow_core::sys_access;
 use workflow_platform::https::{Client, Options, Request};
 use workflow_platform::process::{
     self, group_exists, group_of, session_of, signal_group, Command, Error, Finished, Input,
-    Interrupted, Interrupts, Place, Signal, StartPart, Stop,
+    Interrupted, Interrupts, Place, Signal, StartError, StartPart, Stop, Streams,
 };
 
 const LIMIT: Duration = Duration::from_secs(10);
@@ -45,12 +48,19 @@ const TESTS: &[(&str, fn())] = tests![
     what_is_left_in_the_group,
     a_leader_that_ended_before_the_kill,
     a_dropped_child_is_killed,
+    others_are_killed_at_every_end,
+    an_input_that_stays_open_until_the_answer,
+    a_conversation_that_does_not_end,
     group_ids_that_are_refused,
     programs_that_cannot_start,
     a_program_found_in_the_path,
     a_session_exists_when_spawn_returns,
     nothing_of_the_launcher_leaks,
     a_launcher_without_a_parent,
+    a_handed_over_program_leads_its_session_and_has_only_its_descriptors,
+    a_handed_over_lock_is_the_same_one,
+    a_handed_over_program_that_cannot_start_leaves_nothing,
+    a_supervisor_that_dies_during_a_handover,
     an_interrupt_before_the_start,
     an_interrupt_while_it_runs,
     a_second_interrupt_ends_only_the_grace_period,
@@ -322,6 +332,12 @@ fn act(name: &str, args: &[&str]) -> ExitCode {
             assert_eq!(interrupts.sleep(LONG), Err(Interrupted));
             process::end_unhandled()
         }
+        ("hand-over", [lock]) => {
+            let (lock, (read, _write)) = (locked(lock), std::io::pipe().unwrap());
+            handed(&Command::new("cat"), &read, Some(&lock)).unwrap();
+            say("started");
+            std_process::exit(0)
+        }
         ("child", [place, script]) => {
             let place = match *place {
                 "terminal" => Place::TerminalGroup,
@@ -533,6 +549,86 @@ fn a_leader_that_ended_before_the_kill() {
     }
 }
 
+fn others_are_killed_at_every_end() {
+    let dir = Dir::new();
+    let calls = Rc::new(Cell::new(0));
+    // How often the kill was called for a program that ends, or is ended, in this way.
+    let count = |script: &str, interrupts: &Interrupts, timeout: Option<Duration>| {
+        let file = dir.file("pid");
+        let _ = fs::remove_file(&file);
+        let script = format!("setsid sleep 30 >/dev/null 2>&1 & echo $! > {file}; {script}");
+        let mut child = sh(&script).place(KILL).spawn(&Interrupts::never()).unwrap();
+        let (other, leader) = (number(&line_of(&file)), child.pid());
+        let calls = Rc::clone(&calls);
+        calls.set(0);
+        let kill = Rc::clone(&calls);
+        child.also_kill(move || {
+            // The leader is there, as a zombie, unless this is the second call.
+            let first = kill.replace(kill.get() + 1) == 0;
+            assert_eq!(Path::new(&format!("/proc/{leader}")).exists(), first);
+            let _ = sys_access::signal_process(other, Signal::Kill);
+        });
+        let done = child.finish(interrupts, timeout);
+        until(|| !runs(other));
+        (calls.get(), done.map(|done| done.timed_out).ok())
+    };
+    let never = Interrupts::never();
+    assert_eq!(count("exit 3", &never, None), (1, Some(false)));
+    let short = Some(Duration::from_millis(100));
+    assert_eq!(count("sleep 30", &never, short), (2, Some(true)));
+    assert_eq!(
+        count("sleep 30", &Interrupts::at_checks(&[1]), None),
+        (1, None)
+    );
+
+    let mut child = sh("sleep 30").place(KILL).spawn(&never).unwrap();
+    let kill = Rc::clone(&calls);
+    child.also_kill(move || kill.set(100));
+    drop(child);
+    assert_eq!(calls.get(), 100);
+}
+
+fn conversation(script: &str, input: &[u8], timeout: Duration, until: &[u8]) -> Finished {
+    let command = sh(script).place(KILL).input(Input::Bytes(input.to_vec()));
+    let child = command.spawn(&Interrupts::never()).unwrap();
+    let mut accepts = |output: &[u8]| output.windows(until.len()).any(|part| part == until);
+    child
+        .finish_conversation(&Interrupts::never(), Some(timeout), &mut accepts)
+        .unwrap()
+}
+
+fn an_input_that_stays_open_until_the_answer() {
+    // `cat` ends with its input, which is after the answer.
+    let script =
+        "read one; sleep 0.2; printf 'ans'; sleep 0.1; echo wer; echo e >&2; cat; echo end";
+    let done = conversation(script, b"q\nrest\n", LONG, b"answer");
+    assert!(done.success());
+    assert_eq!(done.stdout, b"answer\nrest\nend\n");
+    assert_eq!(done.stderr, b"e\n");
+    // Both outputs are closed first.
+    let done = conversation("exec >&- 2>&-; cat; exit 4", b"q", LONG, b"answer");
+    assert_eq!((done.status.code(), done.timed_out), (Some(4), false));
+    // More than the pipes hold, in both directions.
+    let done = conversation("cat", &[b'x'; 1 << 20], LONG, &[b'x'; 1 << 20]);
+    assert_eq!((done.success(), done.stdout.len()), (true, 1 << 20));
+    // It ends without reading.
+    let done = conversation("exit 5", &[b'x'; 1 << 20], LONG, b"answer");
+    assert_eq!(done.status.code(), Some(5));
+}
+
+fn a_conversation_that_does_not_end() {
+    let time = Duration::from_millis(300);
+    // The first output is lost, what comes after the answer is not.
+    let done = conversation("echo early; sleep 30", b"q", time, b"answer");
+    assert_eq!((done.timed_out, &done.stdout[..]), (true, &b""[..]));
+    let script = "echo answer; cat; echo late; sleep 30";
+    let done = conversation(script, b"q", time, b"answer");
+    assert_eq!((done.timed_out, text(&done.stdout)), (true, "qlate"));
+    // It never reads.
+    let done = conversation("sleep 30", &[b'x'; 1 << 20], time, b"");
+    assert!(done.timed_out);
+}
+
 fn a_dropped_child_is_killed() {
     for place in PLACES {
         let command = Command::new("sleep").arg("30").place(place);
@@ -669,6 +765,10 @@ fn nothing_of_the_launcher_leaks() {
     // The shell's own look at the directory is descriptor 3.
     let script = "echo /proc/$$/fd/*; tr '\\0' ' ' < /proc/$$/cmdline; echo; env -0 | wc -c";
     for place in PLACES {
+        if place == KILL {
+            // What an earlier program left us, without close-on-exec, does not get there either.
+            sys_access::duplicate_for_exec(&File::open("/dev/zero").unwrap()).unwrap();
+        }
         let command = sh(script).place(place).env([("PATH", "/usr/bin:/bin")]);
         let child = command.spawn(&interrupts).unwrap();
         let pid = child.pid();
@@ -714,6 +814,198 @@ fn a_launcher_without_a_parent() {
     command.args([process::LAUNCHER_ARGUMENT, "/no/such/report", "echo", "ran"]);
     let done = command.output().unwrap();
     assert_eq!((done.status.code(), done.stdout), (Some(127), vec![]));
+}
+
+// ---------------------------------------------------------------------------
+// Programs that are handed over
+// ---------------------------------------------------------------------------
+
+fn locked(path: &str) -> File {
+    let lock = File::create(path).unwrap();
+    lock.try_lock().unwrap();
+    lock
+}
+
+/// Whether somebody could take the lock now.
+fn is_free(path: &str) -> bool {
+    File::open(path).unwrap().try_lock().is_ok()
+}
+
+fn handed(
+    command: &Command,
+    input: &PipeReader,
+    lock: Option<&File>,
+) -> Result<std_process::Child, StartError> {
+    command.hand_over(Streams {
+        input: input.as_fd(),
+        lock: lock.map(File::as_fd),
+        output: Stdio::null(),
+        errors: Stdio::null(),
+    })
+}
+
+/// What a process has open, by number.
+fn open_files(pid: i32) -> Vec<(i32, String)> {
+    let entries = fs::read_dir(format!("/proc/{pid}/fd")).unwrap();
+    let paths = entries.map(|entry| entry.unwrap().path());
+    let mut files: Vec<_> = paths
+        .map(|path| {
+            let target = fs::read_link(&path).unwrap();
+            let name = path.file_name().unwrap().to_str().unwrap();
+            (number(name), target.to_str().unwrap().to_owned())
+        })
+        .collect();
+    files.sort();
+    files
+}
+
+fn a_handed_over_program_leads_its_session_and_has_only_its_descriptors() {
+    let dir = Dir::new();
+    let path = dir.file("lock");
+    let lock = locked(&path);
+    // What an earlier program left us, without close-on-exec.
+    let leaked = sys_access::duplicate_for_exec(&File::open("/dev/zero").unwrap()).unwrap();
+    let theirs = |pid: i32| {
+        let command = fs::read(format!("/proc/{pid}/cmdline")).unwrap();
+        assert_eq!(command, b"cat\0");
+        assert_eq!(
+            (session_of(pid).unwrap(), group_of(pid).unwrap()),
+            (pid, pid)
+        );
+        open_files(pid)
+    };
+    let flags = |fd: i32| {
+        let info = fs::read_to_string(format!("/proc/self/fdinfo/{fd}")).unwrap();
+        let line = info.lines().find(|line| line.starts_with("flags:"));
+        i32::from_str_radix(line.unwrap().split_whitespace().last().unwrap(), 8).unwrap()
+    };
+    const CLOSE_ON_EXEC: i32 = 0o2_000_000;
+    for passed in [None, Some(&lock)] {
+        let (read, write) = std::io::pipe().unwrap();
+        let pipe = format!("/proc/self/fd/{}", read.as_raw_fd());
+        let pipe = fs::read_link(pipe).unwrap().to_str().unwrap().to_owned();
+        let mut child = handed(&Command::new("cat"), &read, passed).unwrap();
+        let null = || "/dev/null".to_owned();
+        let mut expected = vec![(0, pipe), (1, null()), (2, null())];
+        let files = theirs(child.id() as i32);
+        if passed.is_some() {
+            // The first number that the launcher found free.
+            expected.push((files[3].0, path.clone()));
+        }
+        assert_eq!(files, expected);
+        // Only here did the program lose the flag of a descriptor.
+        assert_ne!(flags(lock.as_raw_fd()) & CLOSE_ON_EXEC, 0);
+        assert_eq!(flags(leaked) & CLOSE_ON_EXEC, 0);
+
+        // Its input ends with the last writer.
+        drop(read);
+        std::thread::sleep(Duration::from_millis(50));
+        assert!(child.try_wait().unwrap().is_none());
+        drop(write);
+        assert!(child.wait().unwrap().success());
+    }
+}
+
+fn a_handed_over_lock_is_the_same_one() {
+    let dir = Dir::new();
+    let path = dir.file("lock");
+    let pids = dir.file("pids");
+    let lock = locked(&path);
+    let (read, write) = std::io::pipe().unwrap();
+    // The lock outlives us and the program itself, and ends with its last child.
+    let script = format!("sleep 30 & echo $! > {pids}; read line");
+    let mut child = handed(&sh(&script), &read, Some(&lock)).unwrap();
+    drop((lock, read));
+    let grandchild = number(&line_of(&pids));
+    assert!(!is_free(&path));
+    drop(write);
+    child.wait().unwrap();
+    assert!(!is_free(&path));
+    sys_access::signal_process(grandchild, Signal::Kill).unwrap();
+    until(|| is_free(&path));
+}
+
+fn a_handed_over_program_that_cannot_start_leaves_nothing() {
+    let dir = Dir::new();
+    let path = dir.file("lock");
+    let plain = dir.file("plain");
+    fs::write(&plain, "x").unwrap();
+    let missing = dir.file("missing");
+    let lock = locked(&path);
+    let (read, _write) = std::io::pipe().unwrap();
+    let cases = [
+        (Command::new(&missing), StartPart::Program, Some(2)),
+        (Command::new("no-such-program"), StartPart::Program, Some(2)),
+        (Command::new(&plain), StartPart::Program, Some(13)),
+        (
+            Command::new("cat").directory(&missing),
+            StartPart::Directory,
+            Some(2),
+        ),
+        (
+            Command::new("cat").directory(&plain),
+            StartPart::Directory,
+            Some(20),
+        ),
+        (Command::new("cat").arg("\0"), StartPart::Program, None),
+    ];
+    for passed in [None, Some(&lock)] {
+        for (command, part, errno) in &cases {
+            let e = handed(command, &read, passed).unwrap_err();
+            assert_eq!(
+                (e.part, e.error.raw_os_error()),
+                (*part, *errno),
+                "{command:?}"
+            );
+        }
+    }
+    // A failure of the launcher: its input is no longer there when it opens it.
+    let mut launcher = std_process::Command::new(exe());
+    let (report, for_launcher) = std::io::pipe().unwrap();
+    let for_launcher = format!(
+        "/proc/{}/fd/{}",
+        std_process::id(),
+        for_launcher.as_raw_fd()
+    );
+    launcher.args(["--internal-hand-over-in-new-session", &for_launcher]);
+    launcher.args([&missing, "touch", &missing]);
+    launcher.stdin(lock.try_clone().unwrap());
+    assert_eq!(launcher.status().unwrap().code(), Some(127));
+    drop(report);
+    assert!(!Path::new(&missing).exists());
+    // No child is left that could hold it.
+    drop((lock, launcher));
+    assert!(is_free(&path));
+    let children = format!("/proc/self/task/{}/children", std_process::id());
+    assert_eq!(fs::read_to_string(children).unwrap(), "");
+}
+
+/// It ends before the launcher reports, or right after. Either way nobody writes to the program,
+/// and the lock does not stay behind.
+fn a_supervisor_that_dies_during_a_handover() {
+    let dir = Dir::new();
+    let (path, ran) = (dir.file("lock"), dir.file("ran"));
+    // Nobody reads the report any more.
+    let lock = locked(&path);
+    let (report, writer) = std::io::pipe().unwrap();
+    let (read, _write) = std::io::pipe().unwrap();
+    let ours = |fd: i32| format!("/proc/{}/fd/{fd}", std_process::id());
+    let mut launcher = std_process::Command::new(exe());
+    launcher.args([
+        "--internal-hand-over-in-new-session",
+        &ours(writer.as_raw_fd()),
+    ]);
+    launcher.args([&ours(read.as_raw_fd()), "touch", &ran]);
+    drop(report);
+    let status = launcher.stdin(lock.try_clone().unwrap()).status().unwrap();
+    assert_eq!(status.code(), Some(127));
+    assert!(!Path::new(&ran).exists());
+    drop((lock, launcher));
+    assert!(is_free(&path));
+
+    let (status, said) = Act::start(&["hand-over", &path]).end();
+    assert_eq!((status.code(), &*said), (Some(0), "started\n"));
+    until(|| is_free(&path));
 }
 
 // ---------------------------------------------------------------------------

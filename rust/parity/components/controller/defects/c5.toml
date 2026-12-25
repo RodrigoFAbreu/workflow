@@ -1,0 +1,27 @@
+[[defect]]
+id = "DIV-CONTROLLER-CLAIMS-SURROGATES"
+kind = "divergence"
+description = "D-006: a Rust text holds no lone surrogate. An amendment witness, a committed state of the Workflow or an installation record that has one counts as no valid JSON. The witness and the states are then refused as unreadable, and the installed Workflow counts as unknown, where Python reads them."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c5-claims-json-surrogate"]
+
+[[defect]]
+id = "DIV-CONTROLLER-CLAIMS-NESTING"
+kind = "divergence"
+description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. A deeper amendment witness, committed state of the Workflow or installation record counts as no valid JSON. The witness and the states are then refused as unreadable, and the installed Workflow counts as unknown, where Python reads them or ends with a RecursionError."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c5-claims-json-nesting"]
+
+[[defect]]
+id = "DIV-CONTROLLER-FORGE-SURROGATES"
+kind = "divergence"
+description = "D-006: a Rust text holds no lone surrogate. An answer of gh that has one, even in a field that nobody reads, is refused as no JSON, where Python takes it. So the draft of a pull request can exist although the call that made it refuses; a second call finds it."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c5-forge-json-surrogate"]
+
+[[defect]]
+id = "DIV-CONTROLLER-FORGE-NESTING"
+kind = "divergence"
+description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. A deeper answer of gh is refused as no JSON, where Python takes it or ends with a RecursionError. So the draft of a pull request can exist although the call that made it refuses; a second call finds it."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c5-forge-json-nesting"]

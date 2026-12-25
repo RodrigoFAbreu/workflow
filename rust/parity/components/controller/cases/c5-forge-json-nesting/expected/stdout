@@ -1,0 +1,18 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#str [{"number": 1, "title": <1100 times [><1100 times ]>}]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.view_pr [7]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.create_draft_pr ["milestone/wi-1", "main", "feat: a title", "the body\n"]
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "feat: a title", "--body", "the body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"checks","checks":[{"name":"test","state":"SUCCESS","bucket":"pass"}]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null

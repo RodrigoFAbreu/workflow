@@ -1,0 +1,29 @@
+{
+  "id": "c5-claims-json-surrogate",
+  "kind": "cli",
+  "note": "A witness, a committed state, the state of another worktree and its installation record with a lone surrogate.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/forge_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "forge_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/forge_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "defect": "DIV-CONTROLLER-CLAIMS-SURROGATES"
+}

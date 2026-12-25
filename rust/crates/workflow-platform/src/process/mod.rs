@@ -3,8 +3,10 @@
 //! - [`Interrupts`]: where a Ctrl-C is seen. The handler only records it; [`Interrupts::check`]
 //!   and every wait here return [`Interrupted`].
 //! - [`Command`]: run a program with its output captured, in the terminal's process group or in
-//!   a session of its own, and stop it on a timeout or a Ctrl-C.
-//! - [`start_launcher_if_asked`]: the first call of a `main` that uses [`Place::OwnSession`].
+//!   a session of its own, and stop it on a timeout or a Ctrl-C. [`Command::hand_over`] starts
+//!   one that may outlive this process.
+//! - [`start_launcher_if_asked`]: the first call of a `main` that uses [`Place::OwnSession`] or
+//!   [`Command::hand_over`].
 //! - [`end_unhandled`] and [`EXIT_INTERRUPTED`]: how an interrupted process ends.
 //!
 //! A `main` that uses all of it:
@@ -24,8 +26,7 @@
 //! }
 //! ```
 //!
-//! Not here yet: passing extra descriptors to a child, the anchor process, the child subreaper,
-//! scans of `/proc`, and any caller.
+//! The Controller has its own anchor process, child subreaper and scans of `/proc`.
 
 mod command;
 mod interrupt;
@@ -38,7 +39,7 @@ use std::fmt;
 use std::io;
 use std::time::{Duration, Instant};
 
-pub use command::{Child, Command, Finished, Input, Place, Stop};
+pub use command::{Accepts, Child, Command, Finished, Input, Place, Stop, Streams};
 pub use interrupt::{end_unhandled, Interrupted, Interrupts, Waker, EXIT_INTERRUPTED};
 pub use launcher::{start_launcher_if_asked, LAUNCHER_ARGUMENT};
 pub use workflow_core::sys_access::{
@@ -128,6 +129,12 @@ impl Deadline {
     fn left(self) -> Option<Duration> {
         self.0
             .map(|end| end.saturating_duration_since(Instant::now()))
+    }
+
+    /// This end, or `least` from now if that is later.
+    fn at_least(self, least: Duration) -> Deadline {
+        let least = Instant::now().checked_add(least);
+        Deadline(self.0.and_then(|end| Some(end.max(least?))))
     }
 
     fn passed(self) -> bool {

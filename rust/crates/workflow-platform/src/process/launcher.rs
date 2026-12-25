@@ -3,11 +3,15 @@
 //!
 //! The launcher reports over a pipe that it opens through `/proc` and that closes when the
 //! program starts: `SESSION` once the session exists, then on a failure `FAILED` and the errno.
+//!
+//! A second mode, [`HANDOVER_ARGUMENT`], gives the program chosen descriptors, as Popen's
+//! `pass_fds` does. Each comes in a standard stream, where `std` puts it, so nothing in the parent
+//! ever loses its close-on-exec flag, which a child of another thread could use.
 
 use std::ffi::{CString, OsStr, OsString};
 use std::fs::{File, OpenOptions};
 use std::io::{self, Read, Write};
-use std::os::fd::{AsRawFd, OwnedFd};
+use std::os::fd::{AsRawFd, BorrowedFd, OwnedFd, RawFd};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::Path;
 use std::time::Duration;
@@ -18,6 +22,14 @@ use super::{StartError, StartPart};
 
 /// The first argument that selects the launcher mode.
 pub const LAUNCHER_ARGUMENT: &str = "--internal-start-in-new-session";
+
+/// The same, with a lock for the program.
+///
+/// Its first argument is `-`, or the path of the real standard input, which is a pipe that the
+/// parent has open. The one that the launcher got is then a lock: the program inherits it, still
+/// the same open file, under a number of 3 or higher.
+const HANDOVER_ARGUMENT: &str = "--internal-hand-over-in-new-session";
+const NOTHING: &str = "-";
 
 const SESSION: u8 = b'S';
 const FAILED: u8 = b'F';
@@ -32,14 +44,16 @@ const ENOTDIR: i32 = 20;
 /// first call in `main`: the program inherits what the process changed before.
 pub fn start_launcher_if_asked() {
     let mut args = std::env::args_os().skip(1);
-    if args.next().is_some_and(|arg| arg == LAUNCHER_ARGUMENT) {
-        launch(args);
+    let mode = args.next();
+    let hand_over = mode.as_ref().is_some_and(|arg| arg == HANDOVER_ARGUMENT);
+    if hand_over || mode.is_some_and(|arg| arg == LAUNCHER_ARGUMENT) {
+        launch(args, hand_over);
         std::process::exit(NOT_STARTED);
     }
 }
 
 /// The launcher. It returns only when the program did not start.
-fn launch(mut args: impl Iterator<Item = OsString>) {
+fn launch(mut args: impl Iterator<Item = OsString>, hand_over: bool) {
     // Opened by std with O_CLOEXEC, so the program does not get it.
     let Some(mut report) = args
         .next()
@@ -47,11 +61,13 @@ fn launch(mut args: impl Iterator<Item = OsString>) {
     else {
         return;
     };
+    let input = if hand_over { args.next() } else { None };
     let args: Option<Vec<CString>> = args.map(|a| CString::new(a.into_vec()).ok()).collect();
     let Some(args) = args.filter(|args| !args.is_empty()) else {
         return;
     };
-    let failure = match sys_access::new_session() {
+    let prepared = arrange_descriptors(input.as_deref().unwrap_or(OsStr::new(NOTHING)));
+    let failure = match prepared.and_then(|()| sys_access::new_session()) {
         Err(e) => e,
         Ok(()) => {
             if report.write_all(&[SESSION]).is_err() {
@@ -68,6 +84,28 @@ fn launch(mut args: impl Iterator<Item = OsString>) {
     };
     let errno = failure.raw_os_error().unwrap_or(0).to_ne_bytes();
     let _ = report.write_all(&[&[FAILED][..], &errno].concat());
+}
+
+/// Keep everything but the standard streams from the program. Unless `input` is [`NOTHING`], pass
+/// on the lock from the standard input and open `input` in its place.
+fn arrange_descriptors(input: &OsStr) -> io::Result<()> {
+    const EBADF: i32 = 9;
+    let open: Vec<_> = std::fs::read_dir("/proc/self/fd")?.collect::<Result<_, _>>()?;
+    let numbers = open
+        .iter()
+        .filter_map(|fd| fd.file_name().to_str()?.parse().ok());
+    for fd in numbers.filter(|fd| *fd > 2) {
+        match sys_access::close_on_exec(fd) {
+            // The listing itself had it.
+            Err(e) if e.raw_os_error() != Some(EBADF) => return Err(e),
+            _ => {}
+        }
+    }
+    if input != NOTHING {
+        sys_access::duplicate_for_exec(&io::stdin())?;
+        sys_access::replace_inherited(0, &File::open(input)?)?;
+    }
+    Ok(())
 }
 
 fn execute(args: &[CString]) -> io::Error {
@@ -117,6 +155,11 @@ pub(super) fn first_that_starts<T>(
     Err(kept.unwrap_or_else(|| io::Error::from_raw_os_error(ENOENT)))
 }
 
+/// How a child opens our descriptor `fd`.
+fn path_for_child(fd: RawFd) -> String {
+    format!("/proc/{}/fd/{fd}", std::process::id())
+}
+
 /// The parent's end of the launcher's report.
 pub(super) struct Report {
     read: File,
@@ -134,13 +177,29 @@ impl Report {
 
     /// The command that starts `program` through the launcher.
     pub fn command(&self, program: &OsStr) -> std::process::Command {
+        let mut command = self.launcher(LAUNCHER_ARGUMENT);
+        command.arg(program);
+        command
+    }
+
+    /// The same for a program that gets only its standard streams, and with an `input` also the
+    /// lock that the caller puts in the standard input.
+    pub fn handover(
+        &self,
+        program: &OsStr,
+        input: Option<BorrowedFd<'_>>,
+    ) -> std::process::Command {
+        let mut command = self.launcher(HANDOVER_ARGUMENT);
+        command.arg(input.map_or(NOTHING.to_owned(), |pipe| path_for_child(pipe.as_raw_fd())));
+        command.arg(program);
+        command
+    }
+
+    fn launcher(&self, mode: &str) -> std::process::Command {
         let fd = self.write.as_ref().map_or(-1, AsRawFd::as_raw_fd);
         // The kernel's own link: it works after an update replaced the file of this binary.
         let mut command = std::process::Command::new("/proc/self/exe");
-        command
-            .arg(LAUNCHER_ARGUMENT)
-            .arg(format!("/proc/{}/fd/{fd}", std::process::id()))
-            .arg(program);
+        command.arg(mode).arg(path_for_child(fd));
         command
     }
 

@@ -150,7 +150,7 @@ fn first_free<T>(
 
 /// `tempfile.gettempdir()`: the first candidate (`TMPDIR`, `TEMP`, `TMP`
 /// when set and non-empty, then `/tmp`, `/var/tmp`, `/usr/tmp`, then the
-/// working directory) in which a probe file can be created. Python caches
+/// working directory) in which a probe file can be created, written and removed. Python caches
 /// the answer for the life of the process; this does not (it only matters if
 /// the environment or the directories change mid-run).
 pub fn gettempdir() -> io::Result<PathBuf> {
@@ -176,11 +176,13 @@ pub fn gettempdir() -> io::Result<PathBuf> {
             let probe = dir.join(random_name()?);
             match create_file(&probe) {
                 Ok(mut f) => {
-                    use std::io::Write;
-                    let _ = f.write_all(b"blat");
+                    let written = std::io::Write::write(&mut f, b"blat");
                     drop(f);
-                    let _ = std::fs::remove_file(&probe);
-                    return Ok(dir);
+                    // A full disk takes a new file but no bytes: the next folder is tried.
+                    if std::fs::remove_file(&probe).is_ok() && written.is_ok() {
+                        return Ok(dir);
+                    }
+                    break;
                 }
                 Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,
                 Err(_) => break,
@@ -200,6 +202,15 @@ pub fn gettempdir() -> io::Result<PathBuf> {
     ))
 }
 
+/// `tempfile.mkdtemp(prefix=prefix, dir=root)`: a new folder of mode `0700` with a random name.
+pub fn make_dir_in(root: &Path, prefix: &str) -> io::Result<PathBuf> {
+    let path = first_free(random_name, |name| {
+        let path = root.join(format!("{prefix}{name}"));
+        create_dir(&path).map(|()| path)
+    })?;
+    py_abspath(&path)
+}
+
 /// The real temporary directory (`tempfile.gettempdir()`), random names.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct SystemTempRoot;
@@ -210,12 +221,7 @@ impl TempRoot for SystemTempRoot {
     }
 
     fn make_dir(&self, prefix: &str) -> io::Result<PathBuf> {
-        let root = self.root()?;
-        let p = first_free(random_name, |n| {
-            let p = root.join(format!("{prefix}{n}"));
-            create_dir(&p).map(|()| p)
-        })?;
-        py_abspath(&p)
+        make_dir_in(&self.root()?, prefix)
     }
 
     fn make_file(

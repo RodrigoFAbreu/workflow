@@ -2,6 +2,7 @@
 
 use std::ffi::{OsStr, OsString};
 use std::io::{self, ErrorKind, Read, Write};
+use std::os::fd::BorrowedFd;
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
@@ -20,6 +21,8 @@ const DRAIN: Duration = Duration::from_secs(2);
 /// The pauses between two looks at a program whose end no pipe shows: doubled up to the last.
 const FIRST_PAUSE: Duration = Duration::from_micros(500);
 const LAST_PAUSE: Duration = Duration::from_millis(50);
+/// What a program has at least to end after its input was closed.
+const LAST_LOOK: Duration = Duration::from_millis(1);
 /// A write of this size never blocks on a pipe that `poll` calls writable.
 const CHUNK: usize = 4096;
 
@@ -47,6 +50,20 @@ pub enum Input {
     Null,
     Inherit,
     Bytes(Vec<u8>),
+}
+
+/// What a program that is handed over ([`Command::hand_over`]) gets.
+#[derive(Debug)]
+pub struct Streams<'a> {
+    /// With a `lock` this is the read end of a pipe. The caller must close its own read end once
+    /// [`Command::hand_over`] returns: while it is open, a program that ends without reading
+    /// breaks no pipe, and a writer of more than the pipe holds waits for ever.
+    pub input: BorrowedFd<'a>,
+    /// It gets this one too, the same open file, under a number of 3 or higher: a `flock` on it
+    /// is held until the last process that has it ends.
+    pub lock: Option<BorrowedFd<'a>>,
+    pub output: Stdio,
+    pub errors: Stdio,
 }
 
 /// A program to run. Without other settings it runs in the terminal's group, with our
@@ -185,7 +202,41 @@ impl Command {
         }
     }
 
-    fn start(&self, mut command: std::process::Command) -> io::Result<Child> {
+    /// Start the program in a session of its own and leave it to the caller: nothing is
+    /// captured, no Ctrl-C is looked at, and dropping the child ends nothing. Only the program,
+    /// its arguments, the environment and the directory count here.
+    ///
+    /// The session exists when this returns. The program gets the `streams` and no other
+    /// descriptor of this process. Without a program there is no process left.
+    pub fn hand_over(&self, streams: Streams<'_>) -> Result<std::process::Child, StartError> {
+        self.refuse_bad_strings()?;
+        let of_the_launcher = |error| StartError {
+            part: StartPart::Launcher,
+            error,
+        };
+        let report = Report::new().map_err(of_the_launcher)?;
+        let pipe = streams.lock.and(Some(streams.input));
+        let slot = streams.lock.unwrap_or(streams.input);
+        let slot = slot.try_clone_to_owned().map_err(of_the_launcher)?;
+        let mut command = report.handover(&self.program, pipe);
+        self.configure(&mut command);
+        command
+            .stdin(slot)
+            .stdout(streams.output)
+            .stderr(streams.errors);
+        let mut child = command.spawn().map_err(|e| self.blame(e))?;
+        let started = report.wait(child.id() as i32);
+        let error = match started.unwrap_or_else(|e| Err(of_the_launcher(e))) {
+            Ok(()) => return Ok(child),
+            Err(e) => e,
+        };
+        let _ = child.kill();
+        let _ = child.wait();
+        Err(error)
+    }
+
+    /// The arguments, the environment and the directory.
+    fn configure(&self, command: &mut std::process::Command) {
         command.args(&self.args);
         if let Some(env) = &self.env {
             command
@@ -195,6 +246,10 @@ impl Command {
         if let Some(directory) = &self.directory {
             command.current_dir(directory);
         }
+    }
+
+    fn start(&self, mut command: std::process::Command) -> io::Result<Child> {
+        self.configure(&mut command);
         command
             .stdin(match self.input {
                 Input::Null => Stdio::null(),
@@ -215,8 +270,10 @@ impl Command {
                 stderr: process.stderr.take(),
                 stdout_bytes: Vec::new(),
                 stderr_bytes: Vec::new(),
+                hold_input: false,
             },
             process,
+            also_kill: None,
             place: self.place,
             end_group: self.end_group,
             reaped: false,
@@ -262,12 +319,17 @@ fn last_value(env: &[(OsString, OsString)], name: &str) -> Option<OsString> {
     found.map(|(_, value)| value.clone())
 }
 
+/// Says whether the standard output read so far is the answer that a program waits with its input
+/// open for.
+pub type Accepts<'a> = &'a mut dyn FnMut(&[u8]) -> bool;
+
 /// A started program. Dropping it kills it, or its whole session, and reaps it.
 pub struct Child {
     process: std::process::Child,
     place: Place,
     end_group: bool,
     pipes: Pipes,
+    also_kill: Option<Box<dyn Fn()>>,
     /// Until then the id of the process, and so of its group, cannot be reused.
     reaped: bool,
 }
@@ -278,17 +340,57 @@ impl Child {
         self.process.id() as i32
     }
 
+    /// Call `kill` at every end of the program, for processes of it that left its group: before the
+    /// reap, also when the child is dropped, and after a timeout once more when its output was
+    /// read. It must not panic.
+    pub fn also_kill(&mut self, kill: impl Fn() + 'static) {
+        self.also_kill = Some(Box::new(kill));
+    }
+
     /// Wait until the program ended and its output is complete. At the deadline or on a Ctrl-C
     /// it is ended as its [`Place`] says.
     ///
     /// A program that ended before the Ctrl-C was seen counts: the next check sees it. But when
     /// a program of the terminal's group failed, a pending Ctrl-C is the reason to give.
     pub fn finish(
-        mut self,
+        self,
         interrupts: &Interrupts,
         timeout: Option<Duration>,
     ) -> Result<Finished, Error> {
-        let in_time = match self.collect(interrupts, Deadline::after(timeout)) {
+        self.finish_with(interrupts, timeout, None)
+    }
+
+    /// The same, but the input stays open after its last byte until `accepts` takes the standard
+    /// output read so far, or the program closes both outputs. After a timeout, what was read
+    /// while the input was open is lost.
+    pub fn finish_conversation(
+        self,
+        interrupts: &Interrupts,
+        timeout: Option<Duration>,
+        accepts: Accepts,
+    ) -> Result<Finished, Error> {
+        self.finish_with(interrupts, timeout, Some(accepts))
+    }
+
+    fn finish_with(
+        mut self,
+        interrupts: &Interrupts,
+        timeout: Option<Duration>,
+        accepts: Option<Accepts>,
+    ) -> Result<Finished, Error> {
+        let deadline = Deadline::after(timeout);
+        let mut early = (Vec::new(), Vec::new());
+        let ended = match accepts {
+            None => self.collect(interrupts, deadline),
+            Some(accepts) => self
+                .converse(interrupts, deadline, accepts)
+                .and_then(|done| {
+                    early.0 = std::mem::take(&mut self.pipes.stdout_bytes);
+                    early.1 = std::mem::take(&mut self.pipes.stderr_bytes);
+                    Ok(done && self.collect(interrupts, deadline.at_least(LAST_LOOK))?)
+                }),
+        };
+        let in_time = match ended {
             Err(Error::Interrupted) => {
                 self.end_interrupted(interrupts);
                 return Err(Error::Interrupted);
@@ -300,10 +402,14 @@ impl Child {
                 // Before the reap, while the id still names this group.
                 self.signal_session(Signal::Kill);
             }
+            self.kill_others();
             self.reap()?
         } else {
+            early = (Vec::new(), Vec::new());
             let status = self.end(interrupts)?;
-            self.drain(interrupts)?;
+            let drained = self.drain(interrupts);
+            self.kill_others();
+            drained?;
             status
         };
         if self.place == Place::TerminalGroup && !status.success() {
@@ -311,8 +417,8 @@ impl Child {
         }
         Ok(Finished {
             status,
-            stdout: std::mem::take(&mut self.pipes.stdout_bytes),
-            stderr: std::mem::take(&mut self.pipes.stderr_bytes),
+            stdout: [early.0, std::mem::take(&mut self.pipes.stdout_bytes)].concat(),
+            stderr: [early.1, std::mem::take(&mut self.pipes.stderr_bytes)].concat(),
             timed_out: !in_time,
         })
     }
@@ -321,6 +427,34 @@ impl Child {
     /// grace period; it is returned after the kill and the reap.
     pub fn stop(mut self, interrupts: &Interrupts) -> Result<ExitStatus, Error> {
         self.end(interrupts)
+    }
+
+    /// Write the input and read the output until `accepts` takes it or both outputs are closed
+    /// (`true`), or the deadline (`false`). The input is closed at the end.
+    fn converse(
+        &mut self,
+        interrupts: &Interrupts,
+        deadline: Deadline,
+        accepts: Accepts,
+    ) -> Result<bool, Error> {
+        interrupts.check_scripted()?;
+        self.pipes.hold_input = true;
+        let done = loop {
+            if self.pipes.input_is_written()
+                && (self.pipes.at_end() || accepts(&self.pipes.stdout_bytes))
+            {
+                break true;
+            }
+            if deadline.passed() {
+                break false;
+            }
+            if self.pipes.transfer(interrupts, deadline.left())? {
+                interrupts.check()?;
+            }
+        };
+        self.pipes.hold_input = false;
+        self.pipes.input = None;
+        Ok(done)
     }
 
     /// Move input and output until the program ended (`true`) or the deadline (`false`).
@@ -404,7 +538,14 @@ impl Child {
         self.signal_session(Signal::Kill);
         // The program itself, also when its group could not be signalled.
         let _ = self.process.kill();
+        self.kill_others();
         self.reap()
+    }
+
+    fn kill_others(&self) {
+        if let Some(kill) = &self.also_kill {
+            kill();
+        }
     }
 
     /// Signal the whole session's group. A group that is gone or not ours to signal is not an
@@ -456,9 +597,16 @@ struct Pipes {
     stderr: Option<ChildStderr>,
     stdout_bytes: Vec<u8>,
     stderr_bytes: Vec<u8>,
+    /// Leave the input open when all of it is written.
+    hold_input: bool,
 }
 
 impl Pipes {
+    /// Whether nothing is left to write: also when the program closed its end.
+    fn input_is_written(&self) -> bool {
+        !matches!(&self.input, Some((_, bytes, written)) if *written < bytes.len())
+    }
+
     /// Whether the output is complete.
     fn at_end(&self) -> bool {
         self.stdout.is_none() && self.stderr.is_none()
@@ -471,13 +619,16 @@ impl Pipes {
     /// Wait once, then move what can be moved without blocking. The answer is that of
     /// [`Interrupts::poll`].
     fn transfer(&mut self, interrupts: &Interrupts, timeout: Option<Duration>) -> io::Result<bool> {
-        if matches!(&self.input, Some((_, bytes, written)) if *written == bytes.len()) {
+        let written = self.input_is_written();
+        if written && !self.hold_input {
             self.input = None;
         }
+        // A held input is always ready.
+        let unwritten = self.input.as_ref().filter(|_| !written);
         let mut fds = Vec::with_capacity(3);
         fds.extend(self.stdout.as_ref().map(PollFd::readable));
         fds.extend(self.stderr.as_ref().map(PollFd::readable));
-        fds.extend(self.input.as_ref().map(|(pipe, ..)| PollFd::writable(pipe)));
+        fds.extend(unwritten.map(|(pipe, ..)| PollFd::writable(pipe)));
         let signalled = interrupts.poll(&mut fds, timeout)?;
         let mut ready = fds.iter().map(PollFd::is_ready).collect::<Vec<_>>();
         ready.reverse();

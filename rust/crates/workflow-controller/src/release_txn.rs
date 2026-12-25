@@ -15,8 +15,9 @@
 //! a tag or a release. A read that cannot be decided refuses.
 
 use std::collections::BTreeSet;
-use std::ffi::OsString;
+use std::ffi::{OsStr, OsString};
 use std::io;
+use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::sync::{PoisonError, RwLock};
@@ -27,10 +28,11 @@ use workflow_core::git::{GitError, GitOutput, SpawnError, Timeout};
 use workflow_core::pyfmt::digest::sha256_hex;
 use workflow_core::pyfmt::os::{
     mkdir_plain, oserror, path_text, py_is_file, py_join, py_name, read_bytes, scandir_names,
-    write_bytes,
+    str_units, write_bytes,
 };
 use workflow_core::pyfmt::{
-    decode_utf8_strict, is_space, py_repr_list, py_repr_str, py_strip, splitlines,
+    decode_utf8_strict, is_space, py_repr_code_points, py_repr_list, py_repr_str, py_strip,
+    splitlines,
 };
 use workflow_core::temp::{SystemTempRoot, TempRoot};
 
@@ -521,15 +523,14 @@ fn downloaded(
     if !names.is_empty() {
         ctx.forge.download_assets(tag, directory)?;
     }
-    let mut on_disk: Vec<String> = scandir_names(directory)?
-        .iter()
-        .map(|name| name.to_string_lossy().into_owned())
-        .collect();
-    on_disk.sort();
-    if on_disk != sorted(&names) {
+    let mut on_disk = scandir_names(directory)?;
+    on_disk.sort_by_cached_key(|name| str_units(name.as_bytes()));
+    if !on_disk.iter().eq(sorted(&names).iter().map(OsStr::new)) {
+        let shown = |name: &OsString| py_repr_code_points(&str_units(name.as_bytes()));
+        let on_disk: Vec<String> = on_disk.iter().map(shown).collect();
         let message = format!(
-            "downloading {tag}'s assets gave {}, the release lists {}",
-            py_repr_list(&on_disk),
+            "downloading {tag}'s assets gave [{}], the release lists {}",
+            on_disk.join(", "),
             listed(&names)
         );
         return Err(refuse(message, vec![("tag", string(tag))]));
