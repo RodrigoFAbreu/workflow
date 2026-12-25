@@ -1,0 +1,165 @@
+{
+ "id": "m10b-alerts-mode-cleanup",
+ "kind": "function",
+ "function": {
+  "python": "retention_alert_wrappers.alerts",
+  "rust_op": "retention_alert.alerts",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "outcome": {
+     "report": {
+      "schema_version": 1,
+      "kind": "retention-report",
+      "complete": true,
+      "read_errors": [],
+      "repository": "o/r",
+      "archive_dir": "/a",
+      "ttl_days": 30,
+      "keep_recent": 3,
+      "finished": [
+       {
+        "work_item_id": "i0",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        },
+        "last_transition": "2026-01-01T00:00:00Z"
+       },
+       {
+        "work_item_id": "i1",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        },
+        "last_transition": "2026-01-01T00:00:00Z"
+       },
+       {
+        "work_item_id": "i2",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        },
+        "last_transition": "2026-01-01T00:00:00Z"
+       },
+       {
+        "work_item_id": "gone",
+        "review_folder": {
+         "present": false,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": true,
+         "readable": true
+        },
+        "last_transition": "2026-01-01T00:00:00Z"
+       },
+       {
+        "work_item_id": "aaa",
+        "review_folder": {
+         "present": false,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": true,
+         "readable": true
+        },
+        "last_transition": "2026-01-01T00:00:00Z"
+       }
+      ],
+      "kept_recent": [],
+      "not_finished": [],
+      "totals": {
+       "finished": 5,
+       "finished_folder_bytes": 3145735,
+       "archives": 4,
+       "prunable": 2
+      },
+      "removing": [
+       "z",
+       "a"
+      ],
+      "generated_at": "2026-10-27T00:00:00Z"
+     }
+    },
+    "version": "2.24.0"
+   },
+   {
+    "outcome": {
+     "raise": "KeyError"
+    },
+    "script_state": {
+     "raise": "KeyError"
+    },
+    "version": "2.24.0"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t"
+   ],
+   [
+    "json",
+    "t/.workflow-manager/retention-policy.json",
+    {
+     "schema_version": 1,
+     "mode": "cleanup",
+     "thresholds": {
+      "finished_items": 2,
+      "finished_folder_mib": 1,
+      "finished_max_age_days": 30,
+      "archives": 3,
+      "prunable_archives": 2
+     }
+    }
+   ],
+   [
+    "json",
+    "t/.workflow-manager/retention-adoption.json",
+    {
+     "schema_version": 1,
+     "sha256": "c5ad0fbb2bf21d94f373fbe87c940f55adc35829b3c65947d74b087cde6c37f6",
+     "adopted_at": "2000-01-01T00:00:00Z",
+     "confirmation": "Adopt the retention policy c5ad0fbb2bf2.",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 2,
+       "finished_folder_mib": 1,
+       "finished_max_age_days": 30,
+       "archives": 3,
+       "prunable_archives": 2
+      }
+     }
+    }
+   ]
+  ]
+ }
+}

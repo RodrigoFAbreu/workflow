@@ -10,10 +10,10 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 63 | 422 | Rust tests or parity cases cover the class's scenarios (cited) |
-| `function-covered` | 10 | 78 | every ported function the class uses has a parity case (cited) |
+| `mirrored` | 66 | 442 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `function-covered` | 11 | 85 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 147 | 647 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 190 | 1126 | open: its slice has not landed, or left it for later |
+| `not-ported` | 186 | 1099 | open: its slice has not landed, or left it for later |
 | Total | 410 | 2273 | 38 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -284,27 +284,27 @@ in its own setting, so it needs its own verdict.
 | `test_release_workflows.py` | `TestReleaseWorkflow` | 8 | 0 | `exempt-candidate` | checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool |
 | `test_release_workflows.py` | `TestRepositorySettings` | 5 | 0 | `exempt-candidate` | checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool |
 | `test_release_workflows.py` | `TestTitleWorkflow` | 2 | 0 | `exempt-candidate` | checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool |
-| `test_retention_alert.py` | `TestAge` | 6 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestAgeStep` | 7 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestAgeStepEndToEnd` | 1 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_alert.py` | `TestAge` | 6 | 0 | `mirrored` | the age limit to the second, unusable and future moments, the newest three, items without a folder and the age lines with their variants `rust/parity/components/manager/cases/m10b-evaluate-finished-max-age-days`, `rust/parity/components/manager/cases/m10b-evaluate-age`, `rust/parity/components/manager/cases/m10b-evaluate-age-moments`, `rust/parity/components/manager/cases/m10b-evaluate-together`, `rust/parity/components/manager/cases/m10b-helpers` |
+| `test_retention_alert.py` | `TestAgeStep` | 7 | 0 | `function-covered` | aged, evaluate and render are compared over the same kinds of items; the comparison with retention_cleanup.select and the sentence of the page are not ported `rust/parity/components/manager/cases/m10b-evaluate-age-step`, `rust/parity/components/manager/cases/m10b-evaluate-age` |
+| `test_retention_alert.py` | `TestAgeStepEndToEnd` | 1 | 0 | `not-ported` | runs verify: waits for cli.py |
 | `test_retention_alert.py` | `TestDocs` | 4 | 0 | `exempt-candidate` | checks the wording of the documentation pages about the retention alert |
-| `test_retention_alert.py` | `TestEvaluate` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestExitCodes` | 2 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestFollowUps` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestGate` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestNextStep` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestNothingElse` | 1 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestOutput` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestScriptState` | 8 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert.py` | `TestUnavailable` | 11 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert_json.py` | `TestCommand` | 7 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert_json.py` | `TestGoldens` | 13 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert_json.py` | `TestKeys` | 3 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert_json.py` | `TestNotAFalseAllClear` | 1 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert_json.py` | `TestObservedChanges` | 4 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_alert.py` | `TestEvaluate` | 10 | 0 | `mirrored` | each threshold below, at and above its limit, alone and together, on complete and incomplete reports, no report and every policy state and mode `rust/parity/components/manager/cases/m10b-evaluate-finished-items`, `rust/parity/components/manager/cases/m10b-evaluate-finished-folder-mib`, `rust/parity/components/manager/cases/m10b-evaluate-archives`, `rust/parity/components/manager/cases/m10b-evaluate-prunable-archives`, `rust/parity/components/manager/cases/m10b-evaluate-together`, `rust/parity/components/manager/cases/m10b-evaluate-policy-states` |
+| `test_retention_alert.py` | `TestExitCodes` | 2 | 0 | `not-ported` | exit codes of verify and doctor: waits for cli.py |
+| `test_retention_alert.py` | `TestFollowUps` | 5 | 0 | `not-ported` | both archive wordings and the no-release cause are in m10b-* cases; the command's own script state waits for cli.py |
+| `test_retention_alert.py` | `TestGate` | 5 | 0 | `not-ported` | that no other policy asks or starts anything is a Rust test of alert_lines and document, and the states are in m10b-alert-* cases; verify and doctor wait for cli.py |
+| `test_retention_alert.py` | `TestNextStep` | 5 | 0 | `not-ported` | the step by cause and release is in the m10b-evaluate-steps case; the class runs doctor and waits for cli.py |
+| `test_retention_alert.py` | `TestNothingElse` | 1 | 0 | `not-ported` | one call and an unchanged tree through verify and doctor: waits for cli.py |
+| `test_retention_alert.py` | `TestOutput` | 10 | 0 | `not-ported` | the lines are in the m10b-evaluate-* and m10b-alert-* cases; where verify and doctor print them waits for cli.py |
+| `test_retention_alert.py` | `TestScriptState` | 8 | 0 | `not-ported` | script_state and the release's own copy are compared in the m10b-release-* cases; the tests of the commands on an installed release wait for cli.py |
+| `test_retention_alert.py` | `TestUnavailable` | 11 | 0 | `not-ported` | the causes and steps, and a raise behind each boundary, are in the m10b-alert-* and m10b-release-* cases; verify, doctor and the installed script state of the command wait for cli.py |
+| `test_retention_alert_json.py` | `TestCommand` | 7 | 0 | `not-ported` | options, exit codes and refusals of doctor: waits for cli.py |
+| `test_retention_alert_json.py` | `TestGoldens` | 13 | 0 | `not-ported` | the documents, with those that raise, are compared in the m10b-alert-* cases; the class runs doctor and waits for cli.py |
+| `test_retention_alert_json.py` | `TestKeys` | 3 | 0 | `not-ported` | alert keys are in the m10b-alert-* cases; the class runs doctor and waits for cli.py |
+| `test_retention_alert_json.py` | `TestNotAFalseAllClear` | 1 | 0 | `not-ported` | each kind of document is in the m10b-alert-* cases; the class runs doctor and waits for cli.py |
+| `test_retention_alert_json.py` | `TestObservedChanges` | 4 | 0 | `not-ported` | the snapshot is in the m10b-alert-* cases; the class runs doctor and waits for cli.py |
 | `test_retention_alert_json.py` | `TestPages` | 4 | 0 | `exempt-candidate` | checks that the documentation pages describe every key and rule of the JSON alert |
-| `test_retention_alert_json.py` | `TestSharedAssessment` | 2 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_alert_json.py` | `TestTextUnchanged` | 1 | 0 | `not-ported` | not yet mirrored |
+| `test_retention_alert_json.py` | `TestSharedAssessment` | 2 | 0 | `not-ported` | text and document of one input are compared in the m10b-alert-* cases; the class runs doctor and waits for cli.py |
+| `test_retention_alert_json.py` | `TestTextUnchanged` | 1 | 0 | `not-ported` | the text is compared with Python's in m10b-* cases; the class runs the command and waits for cli.py |
 | `test_retention_cleanup.py` | `TestAgePreview` | 2 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_cleanup.py` | `TestAgeRule` | 7 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_cleanup.py` | `TestCommandNameIsNotAnInternalId` | 1 | 0 | `exempt-candidate` | tests one rule of tools/check_docs.py |
@@ -337,21 +337,21 @@ in its own setting, so it needs its own verdict.
 | `test_retention_run.py` | `TestReport` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_run.py` | `TestSentence` | 9 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_run.py` | `TestStop` | 21 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestArchiveCoverage` | 4 | 0 | `not-ported` | rendering and the commands are not ported yet |
-| `test_retention_status.py` | `TestCapabilityEndToEnd` | 1 | 0 | `not-ported` | release_key is ported (the m10a-release-keys case); the next step and the command are not yet |
+| `test_retention_status.py` | `TestArchiveCoverage` | 4 | 0 | `not-ported` | the coverage and store line is in the m10b-views-section case; what status and doctor print waits for cli.py |
+| `test_retention_status.py` | `TestCapabilityEndToEnd` | 1 | 0 | `not-ported` | the step by recorded release is in the m10b-views-next-step-by-release case; what status and doctor print waits for cli.py |
 | `test_retention_status.py` | `TestDefaultOff` | 2 | 0 | `not-ported` | the options of status and doctor: waits for cli.py |
 | `test_retention_status.py` | `TestDocs` | 10 | 0 | `not-ported` | the causes and steps of fetch are in the m10a-* cases; the page, and the causes that the commands build, are not ported yet |
-| `test_retention_status.py` | `TestHardenedValidation` | 13 | 0 | `not-ported` | _validate, _need and the values echoed are ported (the m10a-field-*, m10a-kind* and m10a-schema-version cases, and m11-shown-*); a report with a lone surrogate is a registered difference; what status and doctor print is not ported yet |
-| `test_retention_status.py` | `TestIncomplete` | 7 | 0 | `not-ported` | when failed queries give the forge note instead of the report is in the m10a-forge-not-queried case; rendering and the commands are not ported yet |
-| `test_retention_status.py` | `TestMalformedReports` | 11 | 0 | `not-ported` | every field missing, of another type or out of range and output that is not one object are in the m10a-field-* and m10a-not-an-object cases; _size, section and the commands are not ported yet |
-| `test_retention_status.py` | `TestNextStep` | 4 | 0 | `not-ported` | release_key is ported (the m10a-release-keys case); next_step is not yet |
+| `test_retention_status.py` | `TestHardenedValidation` | 13 | 0 | `not-ported` | _validate, _need and the values echoed are compared (the m10a-field-*, m10a-kind*, m10a-schema-version and m11-shown-* cases) and the printed lines are in the m10b-views-* cases; a report with a lone surrogate is a registered difference; what status and doctor print waits for cli.py |
+| `test_retention_status.py` | `TestIncomplete` | 7 | 0 | `not-ported` | the incomplete header, the capped lists and the forge note are in the m10a-forge-not-queried and m10b-views-section cases; what status and doctor print waits for cli.py |
+| `test_retention_status.py` | `TestMalformedReports` | 11 | 0 | `not-ported` | the refused fields are in the m10a-field-* and m10a-not-an-object cases, the sizes in m10b-sizes, and the boundary of section in the m10b-views-release-too-long case; what status and doctor print waits for cli.py |
+| `test_retention_status.py` | `TestNextStep` | 4 | 0 | `mirrored` | next_step for every order of items, interrupted removals, refused items, recorded releases and ids that need quotes is compared `rust/parity/components/manager/cases/m10b-views-next-step`, `rust/parity/components/manager/cases/m10b-views-next-step-by-release`, `rust/parity/components/manager/cases/m10b-views-names-in-the-report` |
 | `test_retention_status.py` | `TestNoWrites` | 1 | 0 | `not-ported` | the m10a-* cases show that fetch writes nothing; the commands are not ported yet |
-| `test_retention_status.py` | `TestNotAvailable` | 8 | 0 | `not-ported` | every cause and step is in the m10a-* cases, and the end of the whole group in Rust tests of the launch; what status and doctor print is not ported yet |
+| `test_retention_status.py` | `TestNotAvailable` | 8 | 0 | `not-ported` | every cause and step is in the m10a-* cases, the printed note in m10b-views-refusal, and the end of the whole group in Rust tests of the launch; what status and doctor print waits for cli.py |
 | `test_retention_status.py` | `TestOnlyTheReleasesCopyRuns` | 12 | 0 | `not-ported` | not yet mirrored |
-| `test_retention_status.py` | `TestOperatorWording` | 8 | 0 | `not-ported` | the steps of the forge note and a linked scripts folder are in the m10a-constants, m10a-forge-not-queried and m10a-target-with-a-link cases; rendering and the commands are not ported yet |
-| `test_retention_status.py` | `TestPruneLine` | 4 | 0 | `not-ported` | rendering and the commands are not ported yet |
+| `test_retention_status.py` | `TestOperatorWording` | 8 | 0 | `not-ported` | the forge steps, the list limit, the headers, the reason and the store noun are in the m10a-forge-not-queried and m10b-views-* cases; what status and doctor print waits for cli.py |
+| `test_retention_status.py` | `TestPruneLine` | 4 | 0 | `not-ported` | the prunable line on each side of PRUNE_FROM is in the m10b-views-prune-line case; the end-to-end test waits for cli.py |
 | `test_retention_status.py` | `TestRealScript` | 3 | 0 | `not-ported` | runs the commands with the real script: waits for cli.py |
-| `test_retention_status.py` | `TestRendering` | 8 | 0 | `not-ported` | the arguments, the folder and output on stderr are in the m10a-target-names, m10a-launch-what-it-gets and m10a-report-with-warnings cases; rendering and the commands are not ported yet |
+| `test_retention_status.py` | `TestRendering` | 8 | 0 | `not-ported` | the section's lines are in the m10b-views-* cases; what status and doctor print waits for cli.py |
 | `test_retention_unattended.py` | `TestCleanupPreview` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_retention_unattended.py` | `TestDescribe` | 1 | 0 | `mirrored` | the settings line: the m11-describe-unattended-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |
 | `test_retention_unattended.py` | `TestDigest` | 2 | 0 | `mirrored` | the digest with and without the unattended key: the m11-digest-* and m11-canonical-* cases `rust/parity/components/manager/tools/gen_m11_cases.py` |

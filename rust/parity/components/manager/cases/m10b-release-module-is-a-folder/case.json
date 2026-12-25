@@ -1,0 +1,98 @@
+{
+ "id": "m10b-release-module-is-a-folder",
+ "kind": "function",
+ "function": {
+  "python": "retention_alert_wrappers.release_calls",
+  "rust_op": "retention_alert.release_calls",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r"
+   },
+   {
+    "do": "sh",
+    "script": "rm t/scripts/workflow_forge.py && mkdir t/scripts/workflow_forge.py"
+   },
+   {
+    "release": "r",
+    "do": "script"
+   },
+   {
+    "release": "r",
+    "do": "fetch"
+   },
+   {
+    "do": "states",
+    "release": "r"
+   },
+   {
+    "do": "alert",
+    "release": "r"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r",
+    "90.3.0",
+    {
+     "like": "90.1.0",
+     "files": {
+      "scripts/workflow_retention.py": [
+       "distribution",
+       false,
+       "import json, os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport workflow_forge\nprint(json.dumps({\n    \"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": True, \"read_errors\": [], \"repository\": __file__,\n    \"archive_dir\": workflow_forge.__file__, \"ttl_days\": 30, \"keep_recent\": 3, \"kept_recent\": [], \"not_finished\": [],\n    \"finished\": [{\"work_item_id\": workflow_forge.ITEM, \"review_folder\": {\"present\": True, \"tracked_files\": 0,\n                  \"bytes\": 1}, \"archive\": {\"present\": False, \"readable\": True}}],\n    \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 1, \"archives\": 0, \"prunable\": 0}}))\n"
+      ],
+      "scripts/workflow_forge.py": [
+       "distribution",
+       false,
+       "ITEM = \"one\"\n"
+      ]
+     }
+    }
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "json",
+    "t/.workflow-manager/retention-policy.json",
+    {
+     "schema_version": 1,
+     "mode": "notify",
+     "thresholds": {
+      "finished_items": 1
+     }
+    }
+   ],
+   [
+    "json",
+    "t/.workflow-manager/retention-adoption.json",
+    {
+     "schema_version": 1,
+     "sha256": "f64a44e9b32409470e03c157e082efb981d42906ce246a44d39dca544bfffe3f",
+     "adopted_at": "2000-01-01T00:00:00Z",
+     "confirmation": "Adopt the retention policy f64a44e9b324.",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_items": 1
+      }
+     }
+    }
+   ]
+  ]
+ }
+}

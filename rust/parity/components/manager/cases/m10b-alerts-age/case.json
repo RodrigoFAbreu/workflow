@@ -1,0 +1,303 @@
+{
+ "id": "m10b-alerts-age",
+ "kind": "function",
+ "function": {
+  "python": "retention_alert_wrappers.alerts",
+  "rust_op": "retention_alert.alerts",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "outcome": {
+     "report": {
+      "schema_version": 1,
+      "kind": "retention-report",
+      "complete": true,
+      "read_errors": [],
+      "repository": "o/r",
+      "archive_dir": "/a",
+      "ttl_days": 30,
+      "keep_recent": 3,
+      "finished": [
+       {
+        "work_item_id": "a",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        },
+        "last_transition": "2026-01-01T00:00:00Z"
+       },
+       {
+        "work_item_id": "b",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        }
+       }
+      ],
+      "kept_recent": [],
+      "not_finished": [],
+      "totals": {
+       "finished": 2,
+       "finished_folder_bytes": 0,
+       "archives": 0,
+       "prunable": 0
+      },
+      "removing": [],
+      "generated_at": "2026-10-27T00:00:00Z"
+     }
+    },
+    "version": "2.24.0"
+   },
+   {
+    "outcome": {
+     "report": {
+      "schema_version": 1,
+      "kind": "retention-report",
+      "complete": true,
+      "read_errors": [],
+      "repository": "o/r",
+      "archive_dir": "/a",
+      "ttl_days": 30,
+      "keep_recent": 3,
+      "finished": [
+       {
+        "work_item_id": "a",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        }
+       }
+      ],
+      "kept_recent": [],
+      "not_finished": [],
+      "totals": {
+       "finished": 1,
+       "finished_folder_bytes": 0,
+       "archives": 0,
+       "prunable": 0
+      },
+      "removing": [],
+      "generated_at": "2026-10-27T00:00:00Z"
+     }
+    },
+    "version": "2.24.0"
+   },
+   {
+    "outcome": {
+     "report": {
+      "schema_version": 1,
+      "kind": "retention-report",
+      "complete": false,
+      "read_errors": [],
+      "repository": "o/r",
+      "archive_dir": "/a",
+      "ttl_days": 30,
+      "keep_recent": 3,
+      "finished": [
+       {
+        "work_item_id": "a",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        },
+        "last_transition": "2026-01-01T00:00:00Z"
+       }
+      ],
+      "kept_recent": [],
+      "not_finished": [],
+      "totals": {
+       "finished": 1,
+       "finished_folder_bytes": 0,
+       "archives": 0,
+       "prunable": 0
+      },
+      "removing": [],
+      "generated_at": "2026-10-27T00:00:00Z"
+     }
+    },
+    "version": "2.24.0"
+   },
+   {
+    "outcome": {
+     "report": {
+      "schema_version": 1,
+      "kind": "retention-report",
+      "complete": false,
+      "read_errors": [],
+      "repository": "o/r",
+      "archive_dir": "/a",
+      "ttl_days": 30,
+      "keep_recent": 3,
+      "finished": [
+       {
+        "work_item_id": "a",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        },
+        "last_transition": "2026-10-27T00:00:00Z"
+       }
+      ],
+      "kept_recent": [],
+      "not_finished": [],
+      "totals": {
+       "finished": 1,
+       "finished_folder_bytes": 0,
+       "archives": 0,
+       "prunable": 0
+      },
+      "removing": [],
+      "generated_at": "2026-10-27T00:00:00Z"
+     }
+    },
+    "version": "2.24.0"
+   },
+   {
+    "outcome": {
+     "report": {
+      "schema_version": 1,
+      "kind": "retention-report",
+      "complete": true,
+      "read_errors": [],
+      "repository": "o/r",
+      "archive_dir": "/a",
+      "ttl_days": 30,
+      "keep_recent": 3,
+      "finished": [
+       {
+        "work_item_id": "a",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 0,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        },
+        "last_transition": "2026-01-01T00:00:00Z"
+       }
+      ],
+      "kept_recent": [],
+      "not_finished": [],
+      "totals": {
+       "finished": 1,
+       "finished_folder_bytes": 0,
+       "archives": 0,
+       "prunable": 0
+      },
+      "removing": []
+     }
+    },
+    "version": "2.24.0"
+   },
+   {
+    "outcome": {
+     "report": {
+      "schema_version": 1,
+      "kind": "retention-report",
+      "complete": true,
+      "read_errors": [],
+      "repository": "o/r",
+      "archive_dir": "/a",
+      "ttl_days": 30,
+      "keep_recent": 3,
+      "finished": [
+       {
+        "work_item_id": "a",
+        "review_folder": {
+         "present": true,
+         "tracked_files": 1,
+         "bytes": 7
+        },
+        "archive": {
+         "present": false,
+         "readable": true
+        },
+        "last_transition": "2026-01-01T00:00:00Z"
+       }
+      ],
+      "kept_recent": [],
+      "not_finished": [],
+      "totals": {
+       "finished": 1,
+       "finished_folder_bytes": 0,
+       "archives": 0,
+       "prunable": 0
+      },
+      "removing": [],
+      "generated_at": "2026-10-27T00:00:00Z"
+     }
+    },
+    "version": "2.24.0"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t"
+   ],
+   [
+    "json",
+    "t/.workflow-manager/retention-policy.json",
+    {
+     "schema_version": 1,
+     "mode": "notify",
+     "thresholds": {
+      "finished_max_age_days": 30
+     }
+    }
+   ],
+   [
+    "json",
+    "t/.workflow-manager/retention-adoption.json",
+    {
+     "schema_version": 1,
+     "sha256": "6e8665f0864601db3f9080c0c8e1a45204860aad3e9bbd8eb5aa8713b6c52302",
+     "adopted_at": "2000-01-01T00:00:00Z",
+     "confirmation": "Adopt the retention policy 6e8665f08646.",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     }
+    }
+   ]
+  ]
+ }
+}

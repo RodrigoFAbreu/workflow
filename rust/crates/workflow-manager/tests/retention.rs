@@ -1,4 +1,5 @@
-//! Tests of `retention::launch_script` and `fetch` with real processes and signals.
+//! Tests of `retention::launch_script` and `fetch`, and of the alert over them, with real processes
+//! and signals.
 //!
 //! The program has a `main` of its own: it is also the launcher that starts a script in a new
 //! session, and it changes its own `PATH` and takes signals, so the tests run one after the
@@ -8,16 +9,26 @@
 
 use std::ffi::OsStr;
 use std::fs;
+use std::ops::Deref;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
 use std::time::{Duration, Instant};
 
+use workflow_core::errors::WorkflowError;
 use workflow_core::sys_access::{default_action, Signal};
+use workflow_manager::release::{sha256, Release};
 use workflow_manager::retention::{
-    fetch, launch_script, Finished, LaunchError, NotAvailable, Outcome, SCRIPT, STEP_PYTHON,
+    fetch, launch_script, Finished, LaunchError, NotAvailable, Outcome, EXECUTED, SCRIPT,
+    STEP_PYTHON,
 };
+use workflow_manager::retention_alert::{
+    alert_lines, checked_fetch, release_script, Failure, ScriptError, ScriptState,
+};
+use workflow_manager::retention_alert_json::document;
+use workflow_manager::retention_policy::digest_of;
 use workflow_platform::process::{start_launcher_if_asked, Interrupts};
+use workflow_pyvalue::value::{dumps, loads, Value};
 
 const LONG: Duration = Duration::from_secs(60);
 /// A child that ignores SIGTERM, and the ids of both processes in `pids`.
@@ -36,6 +47,10 @@ const TESTS: &[(&str, Test)] = tests![
     every_check_ends_the_call,
     a_process_that_left_the_group,
     the_version_of_python,
+    a_ctrl_c_passes_every_boundary,
+    nothing_is_asked_unless_the_policy_alerts,
+    the_copy_lasts_as_long_as_the_script_is_held,
+    // Last: it leaves a PATH without the programs that the others need.
     no_python_on_the_path,
 ];
 
@@ -297,4 +312,200 @@ fn no_python_on_the_path(scratch: &Scratch, _: &Interrupts) {
         (cause, STEP_PYTHON)
     );
     assert!(!scratch.ran());
+}
+
+// ---------------------------------------------------------------------------
+// The retention alert
+// ---------------------------------------------------------------------------
+
+const REPORT: &str = r#"{"schema_version":1,"kind":"retention-report","complete":true,
+"read_errors":[],"repository":"o/r","archive_dir":"/a","ttl_days":30,"keep_recent":3,
+"finished":[],"kept_recent":[],"not_finished":[],
+"totals":{"finished":0,"finished_folder_bytes":0,"archives":9,"prunable":0}}"#;
+
+/// A release that removes its folder when it is dropped, as a snapshot does.
+#[derive(Debug)]
+struct Snapshot(Release, PathBuf);
+
+impl Deref for Snapshot {
+    type Target = Release;
+
+    fn deref(&self) -> &Release {
+        &self.0
+    }
+}
+
+impl Drop for Snapshot {
+    fn drop(&mut self) {
+        fs::remove_dir_all(&self.1).unwrap();
+    }
+}
+
+impl Scratch {
+    /// Install a release whose two files hold `body`, and give the release's folder.
+    fn install(&self, body: &str) -> PathBuf {
+        let folder = self.0.join("snapshot");
+        let target = self.0.join("t");
+        let mut artifacts = Vec::new();
+        let mut managed = Vec::new();
+        for path in EXECUTED {
+            for root in [&folder, &target] {
+                fs::create_dir_all(root.join(path).parent().unwrap()).unwrap();
+                fs::write(root.join(path), body).unwrap();
+            }
+            let digest = sha256(body.as_bytes());
+            artifacts.push(format!(
+                r#"{{"target_path":"{path}","location":"{path}","sha256":"{digest}","size":1,
+                "executable":false,"category":"distribution"}}"#
+            ));
+            managed.push(format!(r#""{path}":{{"sha256":"{digest}"}}"#));
+        }
+        let manifest = format!(
+            r#"{{"workflow_version":"90.3.0","upstream":{{}},"artifacts":[{}],"templates":[]}}"#,
+            artifacts.join(",")
+        );
+        fs::write(folder.join("manifest.json"), manifest).unwrap();
+        let record = format!(
+            r#"{{"schema_version":1,"workflow_version":"90.3.0","profile":"runtime",
+            "upstream":{{}},"managed":{{{}}}}}"#,
+            managed.join(",")
+        );
+        self.put("installation.json", &record);
+        folder
+    }
+
+    fn put(&self, name: &str, text: &str) {
+        let folder = self.0.join("t/.workflow-manager");
+        fs::create_dir_all(&folder).unwrap();
+        fs::write(folder.join(name), text).unwrap();
+    }
+
+    fn adopt(&self, mode: &str) {
+        let policy =
+            format!(r#"{{"schema_version":1,"mode":"{mode}","thresholds":{{"archives":1}}}}"#);
+        let digest = digest_of(&loads(&policy).unwrap()).unwrap();
+        self.put("retention-policy.json", &policy);
+        let record = format!(
+            r#"{{"schema_version":1,"sha256":"{digest}","adopted_at":"2000-01-01T00:00:00Z",
+            "confirmation":"Adopt the retention policy {}.","policy":{policy}}}"#,
+            &digest[..12]
+        );
+        self.put("retention-adoption.json", &record);
+    }
+}
+
+fn installed() -> Value {
+    Value::Str("90.3.0".to_owned())
+}
+
+fn snapshot(folder: &Path) -> Result<Snapshot, Failure> {
+    Ok(Snapshot(Release::new(folder)?, folder.to_owned()))
+}
+
+fn a_ctrl_c_passes_every_boundary(scratch: &Scratch, _: &Interrupts) {
+    let folder = scratch.install("echo $$ >> \"$4/../pids\"; exec sleep 60\n");
+    let target = scratch.0.join("t");
+    scratch.adopt("notify");
+    let version = installed();
+
+    // While the release is resolved.
+    let stopped = release_script::<Snapshot>(&target, &version, || Err(Failure::Interrupted));
+    assert_eq!(
+        stopped.unwrap_err(),
+        ScriptError::Stopped(Failure::Interrupted)
+    );
+    // While the script runs; the release is kept, to be resolved again.
+    let run = |check: u32| {
+        let release = || Release::new(&folder).map(Box::new).map_err(Failure::from);
+        let open = || release_script(&target, &version, release);
+        checked_fetch(&target, open, &Interrupts::at_checks(&[check]))
+    };
+    let ok = || Ok(ScriptState::Ok);
+    let refused = WorkflowError::domain_refusal("D-006", "made by the test");
+    for check in 1..=4 {
+        let lines = alert_lines(&target, &version, ok, || run(check));
+        assert_eq!(lines, Err(Failure::Interrupted), "{check}");
+        let found = document(&target, &version, ok, || run(check));
+        assert_eq!(found.unwrap_err(), Failure::Interrupted, "{check}");
+        assert_all_end(&scratch.pids());
+    }
+    for passed in [Failure::Interrupted, Failure::Refused(refused)] {
+        let state = || Err(passed.clone());
+        let lines = alert_lines(&target, &version, state, || unreachable!());
+        assert_eq!(lines, Err(passed.clone()));
+        let found = document(&target, &version, state, || unreachable!());
+        assert_eq!(found.unwrap_err(), passed);
+    }
+}
+
+fn nothing_is_asked_unless_the_policy_alerts(scratch: &Scratch, _: &Interrupts) {
+    let target = scratch.0.join("t");
+    let silent = |when: &str| {
+        let lines = alert_lines(
+            &target,
+            &installed(),
+            || panic!("the script state was asked ({when})"),
+            || panic!("a report was asked ({when})"),
+        );
+        assert_eq!(lines, Ok(Vec::new()), "{when}");
+        let found = document(
+            &target,
+            &installed(),
+            || panic!("the script state was asked ({when})"),
+            || panic!("a report was asked ({when})"),
+        );
+        let text = found.unwrap().render().unwrap();
+        assert!(text.contains("\"not_applicable\""), "{when}");
+    };
+    silent("no policy");
+    for mode in ["off", "cleanup"] {
+        scratch.adopt(mode);
+        silent(mode);
+    }
+    scratch.adopt("both");
+    scratch.put("retention-adoption.json", "{}");
+    silent("a refused record");
+    // An alerting policy asks, and a script that may not run gets no report asked for.
+    scratch.adopt("both");
+    let lines = alert_lines(
+        &target,
+        &installed(),
+        || Ok(ScriptState::Modified),
+        || panic!("a report was asked"),
+    );
+    assert_eq!(lines.unwrap().len(), 2);
+}
+
+fn the_copy_lasts_as_long_as_the_script_is_held(scratch: &Scratch, interrupts: &Interrupts) {
+    let body = format!("cat <<'END'\n{REPORT}\nEND\n");
+    let folder = scratch.install(&body);
+    let target = scratch.0.join("t");
+    let script = release_script(&target, &installed(), || snapshot(&folder)).unwrap();
+    for _ in 0..2 {
+        let found = fetch(&target, script.path(), LONG, interrupts).unwrap();
+        let Outcome::Report(report) = found else {
+            panic!("{found:?}");
+        };
+        assert_eq!(
+            report,
+            loads(REPORT).unwrap(),
+            "{}",
+            dumps(&report).unwrap()
+        );
+        assert!(script.path().is_file());
+    }
+    let path = script.path().to_owned();
+    drop(script);
+    assert!(!path.exists() && !folder.exists());
+    // It is gone after the one run of a fetch, and when no script may run.
+    for changed in [false, true] {
+        let folder = scratch.install(&body);
+        if changed {
+            fs::write(target.join(SCRIPT), "exit 1\n").unwrap();
+        }
+        let open = || release_script(&target, &installed(), || snapshot(&folder));
+        let found = checked_fetch(&target, open, interrupts).unwrap();
+        assert_eq!(matches!(found, Outcome::Refusal(_)), changed);
+        assert!(!folder.exists());
+    }
 }

@@ -1,0 +1,122 @@
+# The printed report and the retention alert. A class that runs a command waits for cli.py; its reason says
+# what is already compared below the command.
+
+["test_retention_status.py::TestArchiveCoverage"]
+verdict = "not-ported"
+reason = "the coverage and store line is in the m10b-views-section case; what status and doctor print waits for cli.py"
+
+["test_retention_status.py::TestCapabilityEndToEnd"]
+verdict = "not-ported"
+reason = "the step by recorded release is in the m10b-views-next-step-by-release case; what status and doctor print waits for cli.py"
+
+["test_retention_status.py::TestHardenedValidation"]
+verdict = "not-ported"
+reason = "_validate, _need and the values echoed are compared (the m10a-field-*, m10a-kind*, m10a-schema-version and m11-shown-* cases) and the printed lines are in the m10b-views-* cases; a report with a lone surrogate is a registered difference; what status and doctor print waits for cli.py"
+
+["test_retention_status.py::TestIncomplete"]
+verdict = "not-ported"
+reason = "the incomplete header, the capped lists and the forge note are in the m10a-forge-not-queried and m10b-views-section cases; what status and doctor print waits for cli.py"
+
+["test_retention_status.py::TestMalformedReports"]
+verdict = "not-ported"
+reason = "the refused fields are in the m10a-field-* and m10a-not-an-object cases, the sizes in m10b-sizes, and the boundary of section in the m10b-views-release-too-long case; what status and doctor print waits for cli.py"
+
+["test_retention_status.py::TestNextStep"]
+verdict = "mirrored"
+reason = "next_step for every order of items, interrupted removals, refused items, recorded releases and ids that need quotes is compared"
+evidence = ["rust/parity/components/manager/cases/m10b-views-next-step", "rust/parity/components/manager/cases/m10b-views-next-step-by-release", "rust/parity/components/manager/cases/m10b-views-names-in-the-report"]
+
+["test_retention_status.py::TestNotAvailable"]
+verdict = "not-ported"
+reason = "every cause and step is in the m10a-* cases, the printed note in m10b-views-refusal, and the end of the whole group in Rust tests of the launch; what status and doctor print waits for cli.py"
+
+["test_retention_status.py::TestOperatorWording"]
+verdict = "not-ported"
+reason = "the forge steps, the list limit, the headers, the reason and the store noun are in the m10a-forge-not-queried and m10b-views-* cases; what status and doctor print waits for cli.py"
+
+["test_retention_status.py::TestPruneLine"]
+verdict = "not-ported"
+reason = "the prunable line on each side of PRUNE_FROM is in the m10b-views-prune-line case; the end-to-end test waits for cli.py"
+
+["test_retention_status.py::TestRendering"]
+verdict = "not-ported"
+reason = "the section's lines are in the m10b-views-* cases; what status and doctor print waits for cli.py"
+
+["test_retention_alert.py::TestEvaluate"]
+verdict = "mirrored"
+reason = "each threshold below, at and above its limit, alone and together, on complete and incomplete reports, no report and every policy state and mode"
+evidence = ["rust/parity/components/manager/cases/m10b-evaluate-finished-items", "rust/parity/components/manager/cases/m10b-evaluate-finished-folder-mib", "rust/parity/components/manager/cases/m10b-evaluate-archives", "rust/parity/components/manager/cases/m10b-evaluate-prunable-archives", "rust/parity/components/manager/cases/m10b-evaluate-together", "rust/parity/components/manager/cases/m10b-evaluate-policy-states"]
+
+["test_retention_alert.py::TestAge"]
+verdict = "mirrored"
+reason = "the age limit to the second, unusable and future moments, the newest three, items without a folder and the age lines with their variants"
+evidence = ["rust/parity/components/manager/cases/m10b-evaluate-finished-max-age-days", "rust/parity/components/manager/cases/m10b-evaluate-age", "rust/parity/components/manager/cases/m10b-evaluate-age-moments", "rust/parity/components/manager/cases/m10b-evaluate-together", "rust/parity/components/manager/cases/m10b-helpers"]
+
+["test_retention_alert.py::TestAgeStep"]
+verdict = "function-covered"
+reason = "aged, evaluate and render are compared over the same kinds of items; the comparison with retention_cleanup.select and the sentence of the page are not ported"
+evidence = ["rust/parity/components/manager/cases/m10b-evaluate-age-step", "rust/parity/components/manager/cases/m10b-evaluate-age"]
+
+["test_retention_alert.py::TestGate"]
+verdict = "not-ported"
+reason = "that no other policy asks or starts anything is a Rust test of alert_lines and document, and the states are in m10b-alert-* cases; verify and doctor wait for cli.py"
+
+["test_retention_alert.py::TestOutput"]
+verdict = "not-ported"
+reason = "the lines are in the m10b-evaluate-* and m10b-alert-* cases; where verify and doctor print them waits for cli.py"
+
+["test_retention_alert.py::TestUnavailable"]
+verdict = "not-ported"
+reason = "the causes and steps, and a raise behind each boundary, are in the m10b-alert-* and m10b-release-* cases; verify, doctor and the installed script state of the command wait for cli.py"
+
+["test_retention_alert.py::TestExitCodes"]
+verdict = "not-ported"
+reason = "exit codes of verify and doctor: waits for cli.py"
+
+["test_retention_alert.py::TestNextStep"]
+verdict = "not-ported"
+reason = "the step by cause and release is in the m10b-evaluate-steps case; the class runs doctor and waits for cli.py"
+
+["test_retention_alert.py::TestFollowUps"]
+verdict = "not-ported"
+reason = "both archive wordings and the no-release cause are in m10b-* cases; the command's own script state waits for cli.py"
+
+["test_retention_alert.py::TestNothingElse"]
+verdict = "not-ported"
+reason = "one call and an unchanged tree through verify and doctor: waits for cli.py"
+
+["test_retention_alert.py::TestAgeStepEndToEnd"]
+verdict = "not-ported"
+reason = "runs verify: waits for cli.py"
+
+["test_retention_alert.py::TestScriptState"]
+verdict = "not-ported"
+reason = "script_state and the release's own copy are compared in the m10b-release-* cases; the tests of the commands on an installed release wait for cli.py"
+
+["test_retention_alert_json.py::TestGoldens"]
+verdict = "not-ported"
+reason = "the documents, with those that raise, are compared in the m10b-alert-* cases; the class runs doctor and waits for cli.py"
+
+["test_retention_alert_json.py::TestObservedChanges"]
+verdict = "not-ported"
+reason = "the snapshot is in the m10b-alert-* cases; the class runs doctor and waits for cli.py"
+
+["test_retention_alert_json.py::TestKeys"]
+verdict = "not-ported"
+reason = "alert keys are in the m10b-alert-* cases; the class runs doctor and waits for cli.py"
+
+["test_retention_alert_json.py::TestNotAFalseAllClear"]
+verdict = "not-ported"
+reason = "each kind of document is in the m10b-alert-* cases; the class runs doctor and waits for cli.py"
+
+["test_retention_alert_json.py::TestCommand"]
+verdict = "not-ported"
+reason = "options, exit codes and refusals of doctor: waits for cli.py"
+
+["test_retention_alert_json.py::TestSharedAssessment"]
+verdict = "not-ported"
+reason = "text and document of one input are compared in the m10b-alert-* cases; the class runs doctor and waits for cli.py"
+
+["test_retention_alert_json.py::TestTextUnchanged"]
+verdict = "not-ported"
+reason = "the text is compared with Python's in m10b-* cases; the class runs the command and waits for cli.py"
