@@ -117,7 +117,7 @@ The checks run in Python's order, and the messages are Python's:
    - A candidate must exist (symlinks followed), pass `os.access(F_OK | X_OK)` and not be a
      directory.
    - `os.access` is plain `access(2)` with the real uid (`effective_ids=False`), in
-     `src/sys_access.rs`. That is the crate's one `unsafe` block (D-020); `unsafe_code` is
+     `src/sys_access.rs`, the one module with `unsafe` code (D-020); `unsafe_code` is
      denied at every crate root.
    - No candidate: `ForgeUnavailableError('gh is not installed (not found on PATH)')`.
 2. The candidate is resolved with `os.path.realpath`, and its directory is the resolved
