@@ -1,0 +1,119 @@
+{
+ "id": "m8-coverage-template",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.gather",
+  "rust_op": "coverage.gather",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m8_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "installed": "2.12.0",
+    "target": "t",
+    "source": "https://example.invalid/{version}/",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true,
+    "web": {
+     "https://example.invalid/3.0.0/workflow-3.0.0.manifest.json": "{\"workflow_version\": \"3.0.0\", \"manager\": {\"schema_version\": 1}}",
+     "https://example.invalid/3.0.0/SHA256SUMS": "0000000000000000000000000000000000000000000000000000000000000000  workflow-3.0.0.tar.gz\nbf40cdc0593470400ae8d757f91c581af5b77ac1db49f60096162ed86e96afd0  workflow-3.0.0.manifest.json\n"
+    }
+   },
+   {
+    "installed": "2.13.0",
+    "target": "t",
+    "source": "https://example.invalid/{version}/",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true,
+    "web": {
+     "https://example.invalid/2.13.0/workflow-2.13.0.manifest.json": "{\"workflow_version\": \"2.13.0\", \"manager\": {\"schema_version\": 1}}",
+     "https://example.invalid/2.13.0/SHA256SUMS": "0000000000000000000000000000000000000000000000000000000000000000  workflow-2.13.0.tar.gz\n08384afc9c24b5993ffe5629400afaf4a2f8d5ef924822cce4aca2d52079a2b3  workflow-2.13.0.manifest.json\n"
+    }
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "pins.json",
+    {
+     "schema_version": 1,
+     "repository": "parity/synthetic",
+     "releases": {}
+    }
+   ],
+   [
+    "json",
+    "t/manifest.json",
+    {
+     "workflow_version": "3.0.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ],
+   [
+    "json",
+    "old/manifest.json",
+    {
+     "workflow_version": "2.12.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ]
+  ]
+ }
+}

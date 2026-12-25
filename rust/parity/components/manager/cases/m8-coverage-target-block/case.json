@@ -1,0 +1,83 @@
+{
+ "id": "m8-coverage-target-block",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.gather",
+  "rust_op": "coverage.gather",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m8_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "installed": "2.12.0",
+    "target": "t",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.12.0",
+    "target": "u",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   },
+   {
+    "installed": "2.12.0",
+    "target": "v",
+    "source": "source",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "pins.json",
+    {
+     "schema_version": 1,
+     "repository": "parity/synthetic",
+     "releases": {}
+    }
+   ],
+   [
+    "json",
+    "t/manifest.json",
+    {
+     "workflow_version": "2.13.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 3
+     }
+    }
+   ],
+   [
+    "json",
+    "u/manifest.json",
+    {
+     "workflow_version": "2.14.0",
+     "upstream": {}
+    }
+   ],
+   [
+    "json",
+    "v/manifest.json",
+    {
+     "workflow_version": "2.15.0",
+     "upstream": {},
+     "manager": "x"
+    }
+   ]
+  ]
+ }
+}

@@ -195,7 +195,7 @@ fn outcome(result: Result<Value, SourceError>) -> Outcome {
     result.map_or_else(failure, Outcome::Value)
 }
 
-fn failure(error: SourceError) -> Outcome {
+pub(crate) fn failure(error: SourceError) -> Outcome {
     let message = error.to_string();
     let (class, fields) = match error {
         SourceError::NotPublished(e) => {
@@ -263,7 +263,7 @@ fn failure(error: SourceError) -> Outcome {
 }
 
 /// An outcome as a value of a bigger one: `{frame tag: payload}`.
-fn encoded(outcome: Outcome) -> Value {
+pub(crate) fn encoded(outcome: Outcome) -> Value {
     match outcome {
         Outcome::Value(value @ Value::Str(_)) => dict([("str", value)]),
         Outcome::Value(value) => dict([("json", value)]),
@@ -366,7 +366,7 @@ fn listed(listing: Listing) -> Value {
 }
 
 /// Only the shim reads a pin file.
-fn load_pins(path: &str) -> Request<Result<Pins, SourceError>> {
+pub(crate) fn load_pins(path: &str) -> Request<Result<Pins, SourceError>> {
     let content = std::fs::read_to_string(path).map_err(|e| BadRequest(e.to_string()))?;
     Ok(Pins::parse(&content, Path::new(path)))
 }
@@ -375,9 +375,9 @@ fn load_pins(path: &str) -> Request<Result<Pins, SourceError>> {
 
 /// The answers that a case gives for its URLs, and what was asked.
 #[derive(Default)]
-struct Web {
-    answers: Vec<(String, Value)>,
-    asked: RefCell<Vec<Value>>,
+pub(crate) struct Web {
+    pub(crate) answers: Vec<(String, Value)>,
+    pub(crate) asked: RefCell<Vec<Value>>,
 }
 
 impl Transport for Web {

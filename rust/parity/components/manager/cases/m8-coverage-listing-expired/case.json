@@ -1,0 +1,108 @@
+{
+ "id": "m8-coverage-listing-expired",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.gather",
+  "rust_op": "coverage.gather",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m8_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "installed": "2.12.0",
+    "target": "t",
+    "source": "https://github.com/RodrigoFAbreu/workflow/releases/download/v{version}/",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true,
+    "web": {
+     "https://api.github.com/repos/parity/synthetic/releases?per_page=100": {
+      "expired": "too slow"
+     }
+    }
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "pins.json",
+    {
+     "schema_version": 1,
+     "repository": "parity/synthetic",
+     "releases": {}
+    }
+   ],
+   [
+    "json",
+    "t/manifest.json",
+    {
+     "workflow_version": "3.0.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ],
+   [
+    "json",
+    "old/manifest.json",
+    {
+     "workflow_version": "2.12.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ]
+  ]
+ }
+}

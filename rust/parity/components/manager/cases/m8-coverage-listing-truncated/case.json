@@ -1,0 +1,108 @@
+{
+ "id": "m8-coverage-listing-truncated",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.gather",
+  "rust_op": "coverage.gather",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m8_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "installed": "2.12.0",
+    "target": "t",
+    "source": "https://github.com/RodrigoFAbreu/workflow/releases/download/v{version}/",
+    "cache": "cache",
+    "pins": "pins.json",
+    "discover": true,
+    "web": {
+     "https://github.com/RodrigoFAbreu/workflow/releases/download/v2.13.0/workflow-2.13.0.manifest.json": "{\"workflow_version\": \"2.13.0\", \"manager\": {\"schema_version\": 1}}",
+     "https://github.com/RodrigoFAbreu/workflow/releases/download/v2.13.0/SHA256SUMS": "0000000000000000000000000000000000000000000000000000000000000000  workflow-2.13.0.tar.gz\n08384afc9c24b5993ffe5629400afaf4a2f8d5ef924822cce4aca2d52079a2b3  workflow-2.13.0.manifest.json\n",
+     "https://api.github.com/repos/parity/synthetic/releases?per_page=100": "[{\"tag_name\": \"v1.0.0\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.0.tar.gz\"}, {\"name\": \"workflow-1.0.0.manifest.json\"}]}, {\"tag_name\": \"v1.0.1\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.1.tar.gz\"}, {\"name\": \"workflow-1.0.1.manifest.json\"}]}, {\"tag_name\": \"v1.0.2\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.2.tar.gz\"}, {\"name\": \"workflow-1.0.2.manifest.json\"}]}, {\"tag_name\": \"v1.0.3\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.3.tar.gz\"}, {\"name\": \"workflow-1.0.3.manifest.json\"}]}, {\"tag_name\": \"v1.0.4\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.4.tar.gz\"}, {\"name\": \"workflow-1.0.4.manifest.json\"}]}, {\"tag_name\": \"v1.0.5\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.5.tar.gz\"}, {\"name\": \"workflow-1.0.5.manifest.json\"}]}, {\"tag_name\": \"v1.0.6\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.6.tar.gz\"}, {\"name\": \"workflow-1.0.6.manifest.json\"}]}, {\"tag_name\": \"v1.0.7\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.7.tar.gz\"}, {\"name\": \"workflow-1.0.7.manifest.json\"}]}, {\"tag_name\": \"v1.0.8\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.8.tar.gz\"}, {\"name\": \"workflow-1.0.8.manifest.json\"}]}, {\"tag_name\": \"v1.0.9\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.9.tar.gz\"}, {\"name\": \"workflow-1.0.9.manifest.json\"}]}, {\"tag_name\": \"v1.0.10\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.10.tar.gz\"}, {\"name\": \"workflow-1.0.10.manifest.json\"}]}, {\"tag_name\": \"v1.0.11\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.11.tar.gz\"}, {\"name\": \"workflow-1.0.11.manifest.json\"}]}, {\"tag_name\": \"v1.0.12\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.12.tar.gz\"}, {\"name\": \"workflow-1.0.12.manifest.json\"}]}, {\"tag_name\": \"v1.0.13\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.13.tar.gz\"}, {\"name\": \"workflow-1.0.13.manifest.json\"}]}, {\"tag_name\": \"v1.0.14\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.14.tar.gz\"}, {\"name\": \"workflow-1.0.14.manifest.json\"}]}, {\"tag_name\": \"v1.0.15\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.15.tar.gz\"}, {\"name\": \"workflow-1.0.15.manifest.json\"}]}, {\"tag_name\": \"v1.0.16\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.16.tar.gz\"}, {\"name\": \"workflow-1.0.16.manifest.json\"}]}, {\"tag_name\": \"v1.0.17\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.17.tar.gz\"}, {\"name\": \"workflow-1.0.17.manifest.json\"}]}, {\"tag_name\": \"v1.0.18\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.18.tar.gz\"}, {\"name\": \"workflow-1.0.18.manifest.json\"}]}, {\"tag_name\": \"v1.0.19\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.19.tar.gz\"}, {\"name\": \"workflow-1.0.19.manifest.json\"}]}, {\"tag_name\": \"v1.0.20\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.20.tar.gz\"}, {\"name\": \"workflow-1.0.20.manifest.json\"}]}, {\"tag_name\": \"v1.0.21\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.21.tar.gz\"}, {\"name\": \"workflow-1.0.21.manifest.json\"}]}, {\"tag_name\": \"v1.0.22\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.22.tar.gz\"}, {\"name\": \"workflow-1.0.22.manifest.json\"}]}, {\"tag_name\": \"v1.0.23\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.23.tar.gz\"}, {\"name\": \"workflow-1.0.23.manifest.json\"}]}, {\"tag_name\": \"v1.0.24\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.24.tar.gz\"}, {\"name\": \"workflow-1.0.24.manifest.json\"}]}, {\"tag_name\": \"v1.0.25\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.25.tar.gz\"}, {\"name\": \"workflow-1.0.25.manifest.json\"}]}, {\"tag_name\": \"v1.0.26\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.26.tar.gz\"}, {\"name\": \"workflow-1.0.26.manifest.json\"}]}, {\"tag_name\": \"v1.0.27\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.27.tar.gz\"}, {\"name\": \"workflow-1.0.27.manifest.json\"}]}, {\"tag_name\": \"v1.0.28\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.28.tar.gz\"}, {\"name\": \"workflow-1.0.28.manifest.json\"}]}, {\"tag_name\": \"v1.0.29\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.29.tar.gz\"}, {\"name\": \"workflow-1.0.29.manifest.json\"}]}, {\"tag_name\": \"v1.0.30\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.30.tar.gz\"}, {\"name\": \"workflow-1.0.30.manifest.json\"}]}, {\"tag_name\": \"v1.0.31\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.31.tar.gz\"}, {\"name\": \"workflow-1.0.31.manifest.json\"}]}, {\"tag_name\": \"v1.0.32\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.32.tar.gz\"}, {\"name\": \"workflow-1.0.32.manifest.json\"}]}, {\"tag_name\": \"v1.0.33\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.33.tar.gz\"}, {\"name\": \"workflow-1.0.33.manifest.json\"}]}, {\"tag_name\": \"v1.0.34\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.34.tar.gz\"}, {\"name\": \"workflow-1.0.34.manifest.json\"}]}, {\"tag_name\": \"v1.0.35\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.35.tar.gz\"}, {\"name\": \"workflow-1.0.35.manifest.json\"}]}, {\"tag_name\": \"v1.0.36\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.36.tar.gz\"}, {\"name\": \"workflow-1.0.36.manifest.json\"}]}, {\"tag_name\": \"v1.0.37\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.37.tar.gz\"}, {\"name\": \"workflow-1.0.37.manifest.json\"}]}, {\"tag_name\": \"v1.0.38\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.38.tar.gz\"}, {\"name\": \"workflow-1.0.38.manifest.json\"}]}, {\"tag_name\": \"v1.0.39\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.39.tar.gz\"}, {\"name\": \"workflow-1.0.39.manifest.json\"}]}, {\"tag_name\": \"v1.0.40\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.40.tar.gz\"}, {\"name\": \"workflow-1.0.40.manifest.json\"}]}, {\"tag_name\": \"v1.0.41\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.41.tar.gz\"}, {\"name\": \"workflow-1.0.41.manifest.json\"}]}, {\"tag_name\": \"v1.0.42\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.42.tar.gz\"}, {\"name\": \"workflow-1.0.42.manifest.json\"}]}, {\"tag_name\": \"v1.0.43\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.43.tar.gz\"}, {\"name\": \"workflow-1.0.43.manifest.json\"}]}, {\"tag_name\": \"v1.0.44\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.44.tar.gz\"}, {\"name\": \"workflow-1.0.44.manifest.json\"}]}, {\"tag_name\": \"v1.0.45\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.45.tar.gz\"}, {\"name\": \"workflow-1.0.45.manifest.json\"}]}, {\"tag_name\": \"v1.0.46\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.46.tar.gz\"}, {\"name\": \"workflow-1.0.46.manifest.json\"}]}, {\"tag_name\": \"v1.0.47\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.47.tar.gz\"}, {\"name\": \"workflow-1.0.47.manifest.json\"}]}, {\"tag_name\": \"v1.0.48\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.48.tar.gz\"}, {\"name\": \"workflow-1.0.48.manifest.json\"}]}, {\"tag_name\": \"v1.0.49\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.49.tar.gz\"}, {\"name\": \"workflow-1.0.49.manifest.json\"}]}, {\"tag_name\": \"v1.0.50\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.50.tar.gz\"}, {\"name\": \"workflow-1.0.50.manifest.json\"}]}, {\"tag_name\": \"v1.0.51\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.51.tar.gz\"}, {\"name\": \"workflow-1.0.51.manifest.json\"}]}, {\"tag_name\": \"v1.0.52\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.52.tar.gz\"}, {\"name\": \"workflow-1.0.52.manifest.json\"}]}, {\"tag_name\": \"v1.0.53\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.53.tar.gz\"}, {\"name\": \"workflow-1.0.53.manifest.json\"}]}, {\"tag_name\": \"v1.0.54\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.54.tar.gz\"}, {\"name\": \"workflow-1.0.54.manifest.json\"}]}, {\"tag_name\": \"v1.0.55\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.55.tar.gz\"}, {\"name\": \"workflow-1.0.55.manifest.json\"}]}, {\"tag_name\": \"v1.0.56\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.56.tar.gz\"}, {\"name\": \"workflow-1.0.56.manifest.json\"}]}, {\"tag_name\": \"v1.0.57\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.57.tar.gz\"}, {\"name\": \"workflow-1.0.57.manifest.json\"}]}, {\"tag_name\": \"v1.0.58\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.58.tar.gz\"}, {\"name\": \"workflow-1.0.58.manifest.json\"}]}, {\"tag_name\": \"v1.0.59\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.59.tar.gz\"}, {\"name\": \"workflow-1.0.59.manifest.json\"}]}, {\"tag_name\": \"v1.0.60\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.60.tar.gz\"}, {\"name\": \"workflow-1.0.60.manifest.json\"}]}, {\"tag_name\": \"v1.0.61\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.61.tar.gz\"}, {\"name\": \"workflow-1.0.61.manifest.json\"}]}, {\"tag_name\": \"v1.0.62\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.62.tar.gz\"}, {\"name\": \"workflow-1.0.62.manifest.json\"}]}, {\"tag_name\": \"v1.0.63\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.63.tar.gz\"}, {\"name\": \"workflow-1.0.63.manifest.json\"}]}, {\"tag_name\": \"v1.0.64\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.64.tar.gz\"}, {\"name\": \"workflow-1.0.64.manifest.json\"}]}, {\"tag_name\": \"v1.0.65\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.65.tar.gz\"}, {\"name\": \"workflow-1.0.65.manifest.json\"}]}, {\"tag_name\": \"v1.0.66\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.66.tar.gz\"}, {\"name\": \"workflow-1.0.66.manifest.json\"}]}, {\"tag_name\": \"v1.0.67\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.67.tar.gz\"}, {\"name\": \"workflow-1.0.67.manifest.json\"}]}, {\"tag_name\": \"v1.0.68\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.68.tar.gz\"}, {\"name\": \"workflow-1.0.68.manifest.json\"}]}, {\"tag_name\": \"v1.0.69\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.69.tar.gz\"}, {\"name\": \"workflow-1.0.69.manifest.json\"}]}, {\"tag_name\": \"v1.0.70\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.70.tar.gz\"}, {\"name\": \"workflow-1.0.70.manifest.json\"}]}, {\"tag_name\": \"v1.0.71\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.71.tar.gz\"}, {\"name\": \"workflow-1.0.71.manifest.json\"}]}, {\"tag_name\": \"v1.0.72\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.72.tar.gz\"}, {\"name\": \"workflow-1.0.72.manifest.json\"}]}, {\"tag_name\": \"v1.0.73\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.73.tar.gz\"}, {\"name\": \"workflow-1.0.73.manifest.json\"}]}, {\"tag_name\": \"v1.0.74\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.74.tar.gz\"}, {\"name\": \"workflow-1.0.74.manifest.json\"}]}, {\"tag_name\": \"v1.0.75\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.75.tar.gz\"}, {\"name\": \"workflow-1.0.75.manifest.json\"}]}, {\"tag_name\": \"v1.0.76\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.76.tar.gz\"}, {\"name\": \"workflow-1.0.76.manifest.json\"}]}, {\"tag_name\": \"v1.0.77\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.77.tar.gz\"}, {\"name\": \"workflow-1.0.77.manifest.json\"}]}, {\"tag_name\": \"v1.0.78\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.78.tar.gz\"}, {\"name\": \"workflow-1.0.78.manifest.json\"}]}, {\"tag_name\": \"v1.0.79\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.79.tar.gz\"}, {\"name\": \"workflow-1.0.79.manifest.json\"}]}, {\"tag_name\": \"v1.0.80\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.80.tar.gz\"}, {\"name\": \"workflow-1.0.80.manifest.json\"}]}, {\"tag_name\": \"v1.0.81\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.81.tar.gz\"}, {\"name\": \"workflow-1.0.81.manifest.json\"}]}, {\"tag_name\": \"v1.0.82\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.82.tar.gz\"}, {\"name\": \"workflow-1.0.82.manifest.json\"}]}, {\"tag_name\": \"v1.0.83\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.83.tar.gz\"}, {\"name\": \"workflow-1.0.83.manifest.json\"}]}, {\"tag_name\": \"v1.0.84\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.84.tar.gz\"}, {\"name\": \"workflow-1.0.84.manifest.json\"}]}, {\"tag_name\": \"v1.0.85\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.85.tar.gz\"}, {\"name\": \"workflow-1.0.85.manifest.json\"}]}, {\"tag_name\": \"v1.0.86\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.86.tar.gz\"}, {\"name\": \"workflow-1.0.86.manifest.json\"}]}, {\"tag_name\": \"v1.0.87\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.87.tar.gz\"}, {\"name\": \"workflow-1.0.87.manifest.json\"}]}, {\"tag_name\": \"v1.0.88\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.88.tar.gz\"}, {\"name\": \"workflow-1.0.88.manifest.json\"}]}, {\"tag_name\": \"v1.0.89\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.89.tar.gz\"}, {\"name\": \"workflow-1.0.89.manifest.json\"}]}, {\"tag_name\": \"v1.0.90\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.90.tar.gz\"}, {\"name\": \"workflow-1.0.90.manifest.json\"}]}, {\"tag_name\": \"v1.0.91\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.91.tar.gz\"}, {\"name\": \"workflow-1.0.91.manifest.json\"}]}, {\"tag_name\": \"v1.0.92\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.92.tar.gz\"}, {\"name\": \"workflow-1.0.92.manifest.json\"}]}, {\"tag_name\": \"v1.0.93\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.93.tar.gz\"}, {\"name\": \"workflow-1.0.93.manifest.json\"}]}, {\"tag_name\": \"v1.0.94\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.94.tar.gz\"}, {\"name\": \"workflow-1.0.94.manifest.json\"}]}, {\"tag_name\": \"v1.0.95\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.95.tar.gz\"}, {\"name\": \"workflow-1.0.95.manifest.json\"}]}, {\"tag_name\": \"v1.0.96\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.96.tar.gz\"}, {\"name\": \"workflow-1.0.96.manifest.json\"}]}, {\"tag_name\": \"v1.0.97\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.97.tar.gz\"}, {\"name\": \"workflow-1.0.97.manifest.json\"}]}, {\"tag_name\": \"v1.0.98\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-1.0.98.tar.gz\"}, {\"name\": \"workflow-1.0.98.manifest.json\"}]}, {\"tag_name\": \"v2.13.0\", \"immutable\": true, \"assets\": [{\"name\": \"SHA256SUMS\"}, {\"name\": \"workflow-2.13.0.tar.gz\"}, {\"name\": \"workflow-2.13.0.manifest.json\"}]}]"
+    }
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "pins.json",
+    {
+     "schema_version": 1,
+     "repository": "parity/synthetic",
+     "releases": {}
+    }
+   ],
+   [
+    "json",
+    "t/manifest.json",
+    {
+     "workflow_version": "3.0.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ],
+   [
+    "json",
+    "old/manifest.json",
+    {
+     "workflow_version": "2.12.0",
+     "upstream": {},
+     "manager": {
+      "schema_version": 1,
+      "downgrade_boundary": {
+       "posture": "p",
+       "signals": [
+        {
+         "name": "n",
+         "label": "l",
+         "detect": {
+          "kind": "state-key",
+          "key": "k"
+         }
+        }
+       ]
+      },
+      "new_work_only": [
+       "one"
+      ],
+      "gate_default_change": "g",
+      "conformance": {
+       "suites": {},
+       "portability_exceptions": []
+      }
+     }
+    }
+   ]
+  ]
+ }
+}
