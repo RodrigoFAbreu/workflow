@@ -1,0 +1,52 @@
+{
+ "id": "m5-record-head",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "record_head",
+    "version": "1.0.0",
+    "profile": "full"
+   },
+   {
+    "do": "record_head",
+    "version": null,
+    "profile": "full"
+   },
+   {
+    "do": "record_head",
+    "version": "",
+    "profile": null
+   },
+   {
+    "do": "record_head",
+    "version": 7,
+    "profile": "x"
+   },
+   {
+    "do": "record_head",
+    "version": [
+     "a"
+    ],
+    "profile": "x"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t"
+   ]
+  ]
+ }
+}

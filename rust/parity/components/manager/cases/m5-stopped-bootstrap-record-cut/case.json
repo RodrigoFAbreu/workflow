@@ -1,0 +1,42 @@
+{
+ "id": "m5-stopped-bootstrap-record-cut",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "status"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "limit",
+    1000
+   ]
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "m5-collision-record-folder",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "status"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "force": true
+   },
+   {
+    "do": "uninstall"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "mkdir",
+    "t/.workflow-manager/installation.json/x"
+   ]
+  ]
+ }
+}

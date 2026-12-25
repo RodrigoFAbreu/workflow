@@ -1,0 +1,232 @@
+{
+ "id": "m5-advice-update",
+ "kind": "function",
+ "function": {
+  "python": "advice_wrappers.run",
+  "rust_op": "advice.run",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": [
+      "it leads outside the repository"
+     ]
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "a repo//x/.",
+      "release_version": null,
+      "release_source": null,
+      "release_cache": null,
+      "release_dir": null,
+      "manager_root": null,
+      "profile": null,
+      "dry_run": false
+     },
+     "holds_data": true
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": [
+      "it leads into the repository's .git"
+     ]
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "a repo//x/.",
+      "release_version": null,
+      "release_source": null,
+      "release_cache": null,
+      "release_dir": null,
+      "manager_root": null,
+      "profile": null,
+      "dry_run": false
+     },
+     "holds_data": true
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": [
+      "it is a file, and Git cannot say which folder it names"
+     ]
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "a repo//x/.",
+      "release_version": null,
+      "release_source": null,
+      "release_cache": null,
+      "release_dir": null,
+      "manager_root": null,
+      "profile": null,
+      "dry_run": false
+     },
+     "holds_data": true
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": [
+      "a directory is in the way"
+     ]
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "a repo//x/.",
+      "release_version": null,
+      "release_source": null,
+      "release_cache": null,
+      "release_dir": null,
+      "manager_root": null,
+      "profile": null,
+      "dry_run": false
+     },
+     "holds_data": true
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": [
+      "the repository has its own file here"
+     ]
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "a repo//x/.",
+      "release_version": null,
+      "release_source": null,
+      "release_cache": null,
+      "release_dir": null,
+      "manager_root": null,
+      "profile": null,
+      "dry_run": false
+     },
+     "holds_data": true
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": [
+      "it leads outside the repository",
+      "it leads into the repository's .git",
+      "it is a file, and Git cannot say which folder it names",
+      "a directory is in the way",
+      "the repository has its own file here"
+     ]
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "a repo//x/.",
+      "release_version": null,
+      "release_source": null,
+      "release_cache": null,
+      "release_dir": null,
+      "manager_root": null,
+      "profile": null,
+      "dry_run": false
+     },
+     "holds_data": true
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": [
+      "it leads into the repository's .git",
+      "it is a file, and Git cannot say which folder it names",
+      "a directory is in the way",
+      "the repository has its own file here"
+     ]
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "a repo//x/.",
+      "release_version": null,
+      "release_source": null,
+      "release_cache": null,
+      "release_dir": null,
+      "manager_root": null,
+      "profile": null,
+      "dry_run": false
+     },
+     "holds_data": true
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": [
+      "it is a file, and Git cannot say which folder it names",
+      "a directory is in the way",
+      "the repository has its own file here"
+     ]
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "a repo//x/.",
+      "release_version": null,
+      "release_source": null,
+      "release_cache": null,
+      "release_dir": null,
+      "manager_root": null,
+      "profile": null,
+      "dry_run": false
+     },
+     "holds_data": true
+    }
+   },
+   {
+    "fn": "step",
+    "error": {
+     "class": "CollisionError",
+     "details": [
+      "a directory is in the way",
+      "the repository has its own file here"
+     ]
+    },
+    "context": {
+     "args": {
+      "command": "update",
+      "target": "a repo//x/.",
+      "release_version": null,
+      "release_source": null,
+      "release_cache": null,
+      "release_dir": null,
+      "manager_root": null,
+      "profile": null,
+      "dry_run": false
+     },
+     "holds_data": true
+    }
+   }
+  ]
+ ]
+}

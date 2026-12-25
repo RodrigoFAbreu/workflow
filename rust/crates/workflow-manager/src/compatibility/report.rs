@@ -20,7 +20,11 @@ use super::{
     GATE_POLICY_PATH, NOT_MANAGED_PROBLEM, PROTECTED, RELEASE_COVERAGE_TITLES,
     RETIRED_DEFAULT_FROM, RETIRED_DEFAULT_NEXT_STEP, STATE_PATH, UNCLASSIFIED,
 };
-use crate::advice::{coverage_step, data_page, data_step, page, update_manager_page};
+use crate::advice::{
+    coverage_step, data_page, data_step, forbidden_step, force_cannot_help, not_a_directory_tail,
+    page, update_manager_page,
+};
+use crate::install::{Drift, InstallError};
 use crate::pyops::truthy;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -89,11 +93,36 @@ pub enum Refusal {
     Drift(String),
     Collision {
         message: String,
-        /// `--force` cannot help: a directory or a file is in the way of one.
-        not_a_directory: bool,
+        collisions: Vec<Drift>,
     },
     /// Any other `InstallError`.
     Install(String),
+}
+
+impl Refusal {
+    /// The refusal that `error` is, or `None` for what is no `InstallError` in Python.
+    pub fn of(error: &InstallError) -> Option<Self> {
+        Some(match error {
+            InstallError::Drift { message, .. } => Refusal::Drift(message.clone()),
+            InstallError::Collision {
+                message,
+                collisions,
+            } => Refusal::Collision {
+                message: message.clone(),
+                collisions: collisions.clone(),
+            },
+            InstallError::Install(message)
+            | InstallError::AlreadyManaged(message)
+            | InstallError::NotManaged(message)
+            | InstallError::TargetNotFound(message)
+            | InstallError::NotAGitRepository(message)
+            | InstallError::UnknownProfile(message) => Refusal::Install(message.clone()),
+            InstallError::Installation(_)
+            | InstallError::Release(_)
+            | InstallError::Python(_)
+            | InstallError::Interrupted => return None,
+        })
+    }
 }
 
 /// Whether the Manager may not print a command that writes Workflow data.
@@ -826,10 +855,10 @@ impl Steps<'_> {
             "refused-collision" => {
                 if let Some(Refusal::Collision {
                     message,
-                    not_a_directory,
+                    collisions,
                 }) = self.inputs.refusal
                 {
-                    self.collision_step(&mut finding, message, *not_a_directory);
+                    self.collision_step(&mut finding, message, collisions);
                 }
             }
             _ if incomplete && finding.title == UNCOMPLETED_TITLE => {
@@ -895,13 +924,16 @@ impl Steps<'_> {
     }
 
     /// The step for a refused collision, and the `--force` command when `--force` can help.
-    fn collision_step(&self, finding: &mut Finding, message: &str, not_a_directory: bool) {
+    fn collision_step(&self, finding: &mut Finding, message: &str, collisions: &[Drift]) {
         finding.commands.clear();
         finding.detail = if self.withheld {
             let step = self.data_step(&self.files);
             let again = rerun_phrase(true, true, &data_page(), "");
             format!("{message}\n{step}\n{again}")
-        } else if not_a_directory {
+        } else if force_cannot_help(collisions) {
+            let step = forbidden_step(collisions, &self.repo);
+            format!("{message}\nWhat to do: {step}")
+        } else if not_a_directory_tail(collisions) {
             format!(
                 "{message}\nWhat to do: move or remove that directory, or that file where a \
                  directory goes (--force cannot replace either), then run the update again"

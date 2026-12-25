@@ -1,0 +1,48 @@
+{
+ "id": "m5-uninstall-not-a-repository",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true
+   },
+   {
+    "do": "uninstall"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "target",
+    "t",
+    "installed-90.1.0"
+   ],
+   [
+    "rm",
+    "t/.git"
+   ]
+  ]
+ }
+}

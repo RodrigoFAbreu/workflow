@@ -1,0 +1,63 @@
+{
+ "id": "m5-refused-link-inside",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "force": true
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "mkdir",
+    "t/tools"
+   ],
+   [
+    "symlink",
+    "tools",
+    "t/scripts"
+   ],
+   [
+    "mkdir",
+    "out/folder"
+   ],
+   [
+    "write",
+    "out/file",
+    "kept\n"
+   ],
+   [
+    "trees",
+    "t",
+    "out"
+   ]
+  ]
+ }
+}

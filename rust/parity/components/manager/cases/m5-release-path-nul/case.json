@@ -1,0 +1,80 @@
+{
+ "id": "m5-release-path-nul",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "plan",
+    "release": "r1",
+    "report": true,
+    "target": "i"
+   },
+   {
+    "do": "update",
+    "release": "r1",
+    "report": true,
+    "target": "i",
+    "force": true
+   },
+   {
+    "do": "drift",
+    "target": "i",
+    "release": "r1"
+   },
+   {
+    "do": "verify",
+    "target": "i",
+    "release": "r1"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0",
+    {
+     "manifest": [
+      [
+       [
+        "artifacts",
+        1,
+        "target_path"
+       ],
+       "a\u0000b"
+      ]
+     ]
+    }
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "target",
+    "i",
+    "installed-90.1.0"
+   ],
+   [
+    "trees",
+    "t",
+    "i"
+   ]
+  ]
+ }
+}

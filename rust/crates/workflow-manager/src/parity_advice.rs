@@ -10,6 +10,7 @@ use workflow_pyvalue::value::Value;
 use crate::advice::{self, Args as CommandLine, Context, Failure};
 use crate::compatibility::{ContainmentError, DataFile, Finding, ReleaseMetadata, Severity};
 use crate::coverage::gather_metadata;
+use crate::install::{Drift, InstallError};
 use crate::installation::{InstallationError, UnsupportedInstallationSchemaError};
 use crate::parity_ops::{BadRequest, Op, Outcome};
 use crate::parity_release::block;
@@ -152,6 +153,7 @@ fn context(spec: &Value) -> Checked<Context> {
 /// An error that a case names by its Python class, with what picks its step.
 enum Raised {
     Plain(Failure<'static>),
+    Collision(Vec<Drift>),
     Installation(InstallationError),
     Source(SourceError),
     Containment(ContainmentError),
@@ -162,12 +164,37 @@ impl Raised {
     fn failure(&self) -> Failure<'_> {
         match self {
             Raised::Plain(failure) => *failure,
+            Raised::Collision(collisions) => Failure::Collision(collisions),
             Raised::Installation(error) => Failure::Installation(error),
             Raised::Source(error) => Failure::Source(error),
             Raised::Containment(error) => Failure::Containment(error),
             Raised::Python(error) => Failure::Python(error),
         }
     }
+}
+
+/// What `advice` says to `error` for `command` on `target`: whether it reads the repository, and
+/// the step.
+pub(crate) fn advised(error: &InstallError, command: &str, target: &Path) -> Value {
+    let context = Context {
+        args: CommandLine {
+            command: Some(command.to_owned()),
+            target: Some(target.to_owned()),
+            ..CommandLine::default()
+        },
+        ..Context::default()
+    };
+    let needs = advice::needs_data(error.into(), &context.args);
+    pair(
+        Value::Bool(needs),
+        maybe(advice::next_step(error.into(), &context)),
+    )
+}
+
+/// Collisions with these details.
+pub(crate) fn collisions(details: &[String]) -> Vec<Drift> {
+    let collision = |detail: &String| Drift::new("a", "occupied", detail.as_str());
+    details.iter().map(collision).collect()
 }
 
 fn raised(spec: &Value) -> Checked<Raised> {
@@ -182,11 +209,7 @@ fn raised(spec: &Value) -> Checked<Raised> {
         "NotManagedError" => Raised::Plain(Failure::NotManaged),
         "UnknownProfileError" => Raised::Plain(Failure::UnknownProfile),
         "DriftError" => Raised::Plain(Failure::Drift),
-        "CollisionError" => {
-            let details = strings(of(spec, "details"))?;
-            let not_a_directory = advice::not_a_directory_tail(details.iter().map(String::as_str));
-            Raised::Plain(Failure::Collision { not_a_directory })
-        }
+        "CollisionError" => Raised::Collision(collisions(&strings(of(spec, "details"))?)),
         "CorruptInstallationError" => Raised::Installation(InstallationError::Corrupt(message)),
         "UnsupportedInstallationSchemaError" => {
             let value = of(spec, "value").clone();
@@ -301,9 +324,8 @@ fn run(call: &Value) -> Checked<Value> {
             )]),
         },
         "not_a_directory" => {
-            let details = strings(of(call, "details"))?;
-            let tail = advice::not_a_directory_tail(details.iter().map(String::as_str));
-            Value::Bool(tail)
+            let collisions = collisions(&strings(of(call, "details"))?);
+            Value::Bool(advice::not_a_directory_tail(&collisions))
         }
         _ => return Err(bad("a known fn")),
     })

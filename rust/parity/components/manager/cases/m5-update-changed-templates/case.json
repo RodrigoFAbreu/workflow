@@ -1,0 +1,85 @@
+{
+ "id": "m5-update-changed-templates",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "update",
+    "release": "r3",
+    "report": true
+   },
+   {
+    "do": "status",
+    "release": "r3"
+   },
+   {
+    "do": "drift",
+    "release": "r3"
+   },
+   {
+    "do": "verify",
+    "release": "r3"
+   },
+   {
+    "do": "status"
+   },
+   {
+    "do": "update",
+    "release": "r3",
+    "report": true,
+    "profile": "runtime"
+   },
+   {
+    "do": "status",
+    "release": "r3"
+   },
+   {
+    "do": "drift",
+    "release": "r3"
+   },
+   {
+    "do": "verify",
+    "release": "r3"
+   },
+   {
+    "do": "status"
+   },
+   {
+    "do": "update",
+    "release": "r3",
+    "report": true,
+    "profile": "full"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "target",
+    "t",
+    "installed-90.1.0"
+   ],
+   [
+    "release",
+    "r3",
+    "90.3.0",
+    {
+     "like": "90.1.0",
+     "templates": {
+      "docs/ACTIVE_MILESTONE.md": "Another text.\n",
+      ".github/workflows/workflow-conformance.yml": "name: another\n"
+     }
+    }
+   ]
+  ]
+ }
+}

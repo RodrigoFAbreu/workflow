@@ -1,0 +1,39 @@
+{
+ "id": "m5-merge-gitignore-not-a-file",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "merge_gitignore",
+    "data": "a\n"
+   },
+   {
+    "do": "merge_gitignore",
+    "target": "d",
+    "data": "a\n"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t/.gitignore"
+   ],
+   [
+    "symlink",
+    "nowhere",
+    "d/.gitignore"
+   ]
+  ]
+ }
+}

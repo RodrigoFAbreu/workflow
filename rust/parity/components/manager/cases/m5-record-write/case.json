@@ -1,0 +1,65 @@
+{
+ "id": "m5-record-write",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "write",
+    "fields": {
+     "workflow_version": "1.0.0",
+     "profile": "full",
+     "upstream": {
+      "name": "\u00fc"
+     }
+    }
+   },
+   {
+    "do": "write",
+    "fields": {
+     "workflow_version": "1.0.0",
+     "profile": "full",
+     "upstream": {
+      "name": "\u00fc"
+     }
+    }
+   },
+   {
+    "do": "write",
+    "target": "none/deeper",
+    "fields": {}
+   },
+   {
+    "do": "write",
+    "target": "folder//.",
+    "fields": {}
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t"
+   ],
+   [
+    "mkdir",
+    "folder"
+   ],
+   [
+    "trees",
+    "t",
+    "folder",
+    "none"
+   ]
+  ]
+ }
+}

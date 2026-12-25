@@ -1,0 +1,150 @@
+{
+ "id": "m5-update-profile-refused",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "profile": "other"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "r"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "r",
+    "profile": ""
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "n"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "n",
+    "profile": ""
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "l"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "l",
+    "profile": ""
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "r",
+    "profile": "full"
+   },
+   {
+    "do": "status",
+    "target": "n"
+   },
+   {
+    "do": "status",
+    "target": "n",
+    "release": "r1"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "target",
+    "t",
+    "installed-90.1.0"
+   ],
+   [
+    "target",
+    "r",
+    "installed-90.1.0"
+   ],
+   [
+    "record",
+    "r",
+    [
+     [
+      [
+       "profile"
+      ],
+      "other"
+     ]
+    ]
+   ],
+   [
+    "target",
+    "n",
+    "installed-90.1.0"
+   ],
+   [
+    "record",
+    "n",
+    [
+     [
+      [
+       "profile"
+      ],
+      null
+     ]
+    ]
+   ],
+   [
+    "target",
+    "l",
+    "installed-90.1.0"
+   ],
+   [
+    "record",
+    "l",
+    [
+     [
+      [
+       "profile"
+      ],
+      [
+       "full"
+      ]
+     ]
+    ]
+   ]
+  ]
+ }
+}

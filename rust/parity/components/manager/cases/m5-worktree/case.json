@@ -1,0 +1,77 @@
+{
+ "id": "m5-worktree",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "main/linked"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "main/linked"
+   },
+   {
+    "do": "uninstall",
+    "target": "main/linked"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "target",
+    "main",
+    "plain"
+   ],
+   [
+    "git",
+    "main",
+    "add",
+    "-A"
+   ],
+   [
+    "git",
+    "main",
+    "commit",
+    "-q",
+    "-m",
+    "a"
+   ],
+   [
+    "git",
+    "main",
+    "worktree",
+    "add",
+    "-q",
+    "{W}/main/linked"
+   ],
+   [
+    "trees",
+    "main"
+   ]
+  ]
+ }
+}

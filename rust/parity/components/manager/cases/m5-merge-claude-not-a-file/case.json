@@ -1,0 +1,29 @@
+{
+ "id": "m5-merge-claude-not-a-file",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "merge_claude_md",
+    "data": "# Rules\n\nStop.\n\n<!-- workflow-manager:end -->\n\n"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t/CLAUDE.md"
+   ]
+  ]
+ }
+}

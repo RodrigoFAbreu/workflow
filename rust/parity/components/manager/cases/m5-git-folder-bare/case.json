@@ -1,0 +1,74 @@
+{
+ "id": "m5-git-folder-bare",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "target": "repo.git/t"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "repo.git/t"
+   },
+   {
+    "do": "uninstall",
+    "target": "repo.git/t"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "repo",
+    "main",
+    "a"
+   ],
+   [
+    "git",
+    ".",
+    "clone",
+    "-q",
+    "--bare",
+    "main",
+    "repo.git"
+   ],
+   [
+    "git",
+    "repo.git",
+    "worktree",
+    "add",
+    "-q",
+    "-b",
+    "side",
+    "{W}/repo.git/t"
+   ],
+   [
+    "trees",
+    "repo.git/t"
+   ]
+  ]
+ }
+}

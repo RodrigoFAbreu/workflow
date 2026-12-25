@@ -1,14 +1,15 @@
 //! The parity shim's operations for the report of `compatibility`.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use workflow_core::errors::WorkflowError;
 use workflow_pyvalue::value::Value;
 
-use crate::advice::not_a_directory_tail;
 use crate::compatibility::{self as facts, *};
+use crate::install::InstallError;
 use crate::installation::Installation;
+use crate::parity_advice::collisions;
 use crate::parity_compatibility::{bytes_path, dict, list, optional, owned_list, str};
 use crate::parity_ops::{BadRequest, Op, Outcome};
 use crate::release::{parse_manager_block, STATE_TEMPLATES};
@@ -232,13 +233,10 @@ fn refusal(spec: &Value) -> Checked<Option<Refusal>> {
     let message = text(of(spec, "message"))?.to_owned();
     Ok(match text(of(spec, "kind"))? {
         "drift" => Some(Refusal::Drift(message)),
-        "collision" => {
-            let details = list_of(spec, "details")?;
-            Some(Refusal::Collision {
-                message,
-                not_a_directory: not_a_directory_tail(details.iter().map(String::as_str)),
-            })
-        }
+        "collision" => Some(Refusal::Collision {
+            message,
+            collisions: collisions(&list_of(spec, "details")?),
+        }),
         "install" => Some(Refusal::Install(message)),
         _ => None,
     })
@@ -277,6 +275,22 @@ fn report(call: &Value) -> Checked<Value> {
         Ok(built) => whole(&built),
         Err(error) => failed(&error),
     })
+}
+
+/// The blocked findings of the report on `target` when its update is refused with `error`; null
+/// when `error` gives none.
+pub(crate) fn refused(target: &Path, error: &InstallError) -> Result<Value, WorkflowError> {
+    let Some(refusal) = Refusal::of(error) else {
+        return Ok(Value::None);
+    };
+    let inputs = ReportInputs {
+        refusal: Some(&refusal),
+        ..ReportInputs::default()
+    };
+    let report = build_report(&read_repository(target)?, &inputs)?;
+    let blocked = report.findings.iter();
+    let blocked = blocked.filter(|f| f.severity == Severity::Blocked);
+    Ok(Value::List(blocked.map(finding).collect()))
 }
 
 fn failed(error: &WorkflowError) -> Value {

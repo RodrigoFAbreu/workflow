@@ -1,0 +1,33 @@
+{
+ "id": "m5-merge-gitignore-bad-fragment",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "merge_gitignore",
+    "data": "\u00ff\n"
+   },
+   {
+    "do": "merge_gitignore",
+    "data": "a\n\u00e9"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t"
+   ]
+  ]
+ }
+}

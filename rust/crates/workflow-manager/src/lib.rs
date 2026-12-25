@@ -18,6 +18,7 @@ pub mod installation;
 pub mod package;
 mod parity_advice;
 mod parity_compatibility;
+mod parity_install;
 pub mod parity_ops;
 mod parity_package;
 mod parity_release;

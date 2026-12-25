@@ -1,0 +1,44 @@
+{
+ "id": "m5-record-write-read-only",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "write",
+    "fields": {
+     "workflow_version": "1.0.0",
+     "profile": "full",
+     "upstream": {
+      "name": "\u00fc"
+     }
+    }
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "mkdir",
+    "t"
+   ],
+   [
+    "mkdir",
+    "t/.workflow-manager"
+   ],
+   [
+    "chmod",
+    "t/.workflow-manager",
+    "555"
+   ]
+  ]
+ }
+}

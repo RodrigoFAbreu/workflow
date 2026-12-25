@@ -10,40 +10,40 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 46 | 326 | Rust tests or parity cases cover the class's scenarios (cited) |
-| `function-covered` | 4 | 30 | every ported function the class uses has a parity case (cited) |
+| `mirrored` | 63 | 422 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `function-covered` | 10 | 78 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 147 | 647 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 213 | 1270 | open: its slice has not landed, or left it for later |
+| `not-ported` | 190 | 1126 | open: its slice has not landed, or left it for later |
 | Total | 410 | 2273 | 38 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
 |---|---|---:|---:|---|---|
-| `test_bootstrap.py` | `TestBootstrapDoesNotClobberTheRepositorysOwnFiles` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestBootstrapIsDeterministic` | 1 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestDriftDetection` | 13 | 0 | `not-ported` | Installation.write is not ported yet, nor is install.py |
+| `test_bootstrap.py` | `TestBootstrapDoesNotClobberTheRepositorysOwnFiles` | 10 | 0 | `function-covered` | every collision with and without force, for bootstrap and update: the m5-collision-* cases. The test that runs the command waits for cli.py `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_bootstrap.py` | `TestBootstrapIsDeterministic` | 1 | 0 | `mirrored` | the m5-rerun-bootstrap case compares the files and records of thirteen bootstraps with each other `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_bootstrap.py` | `TestDriftDetection` | 13 | 0 | `mirrored` | edited, deleted and not executable files, deleted and edited state, lost ignore lines, a changed and a missing CLAUDE.md, its repair and another version: the m5-update-edited, m5-update-modes, m5-update-deleted, m5-update-merged-edited, m5-merge-bootstrap-* and m5-verify-another-release cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
 | `test_bootstrap.py` | `TestInstallationRecord` | 3 | 0 | `mirrored` | the refused schema, the lossless round trip and the default provenance: the m1-record-from-*, m1-record-rewritten-* and m1-record-to-dict-* cases `rust/parity/components/manager/tools/gen_m1_cases.py`, `rust/crates/workflow-manager/src/installation.rs` |
-| `test_bootstrap.py` | `TestInstalledLayout` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestInterruptedOperationsAreRerunnable` | 3 | 0 | `not-ported` | not yet mirrored |
+| `test_bootstrap.py` | `TestInstalledLayout` | 10 | 0 | `function-covered` | what each profile writes, the modes, the empty state, the ignore lines and the record: the m5-bootstrap-full and m5-bootstrap-runtime cases list every file. That the real release keeps the depth of its scripts is a property of its payload `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_bootstrap.py` | `TestInterruptedOperationsAreRerunnable` | 3 | 0 | `mirrored` | a repeated bootstrap and update from the state behind each of their writes: the m5-rerun-* cases; errors at a write are the m5-stopped-* cases, and where a Ctrl-C is looked for is a Rust test `rust/parity/components/manager/tools/gen_m5_cases.py`, `rust/crates/workflow-manager/src/install_tests.rs` |
 | `test_bootstrap.py` | `TestManagerRootAlias` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestNoRuntimeDependencyOnTheUpstreamRepository` | 2 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestNothingOutsideTheRepositoryIsTouched` | 18 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestPreExistingRepositoryContentIsRespected` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestRecognition` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestReleaseContentIsCheckedBeforeItIsInstalled` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestReleaseResolution` | 17 | 0 | `not-ported` | Installation.write is not ported yet, nor are install.py, source.py and cli.py |
-| `test_bootstrap.py` | `TestReleaseToReleaseUpdate` | 8 | 0 | `not-ported` | not yet mirrored |
+| `test_bootstrap.py` | `TestNoRuntimeDependencyOnTheUpstreamRepository` | 2 | 0 | `not-ported` | runs the commands with an empty home: waits for cli.py |
+| `test_bootstrap.py` | `TestNothingOutsideTheRepositoryIsTouched` | 18 | 0 | `mirrored` | links and recorded paths that lead out of the repository or into its Git data, for bootstrap, update and uninstall, each form of a worktree, no answer from Git, and the links that are allowed: the m5-refused-*, m5-recorded-*, m5-git-folder-*, m5-worktree*, m5-record-write-links, m5-bootstrap-through-links and m5-uninstall-folder-links cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_bootstrap.py` | `TestPreExistingRepositoryContentIsRespected` | 5 | 0 | `mirrored` | appending to .gitignore once, the text below the managed section and an existing state file: the m5-merge-* and m5-bootstrap-keeps-state cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_bootstrap.py` | `TestRecognition` | 5 | 0 | `mirrored` | an unmanaged, a managed and no Git repository, a second bootstrap and an update of an unmanaged one: the m5-bootstrap-full, m5-bootstrap-not-a-target, m5-bootstrap-managed and m5-update-not-managed cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_bootstrap.py` | `TestReleaseContentIsCheckedBeforeItIsInstalled` | 4 | 0 | `mirrored` | a changed payload file and template under bootstrap and update, and what is on disk after it: the m5-release-changed-* cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_bootstrap.py` | `TestReleaseResolution` | 17 | 0 | `not-ported` | runs the commands: waits for cli.py |
+| `test_bootstrap.py` | `TestReleaseToReleaseUpdate` | 8 | 0 | `mirrored` | the version, added, changed and dropped files, state and a changed state template, the check against both releases, an edit and the way back: the m5-update-newer, m5-update-older, m5-update-changed-templates, m5-update-edited and m5-verify-another-release cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
 | `test_bootstrap.py` | `TestSourceRecord` | 3 | 0 | `mirrored` | a record with and without a source is read and serialized unchanged, and a wrong source is a corrupt record: the m1-record-rewritten-* and m1-record-read-source-* cases `rust/parity/components/manager/tools/gen_m1_cases.py`, `rust/crates/workflow-manager/src/installation.rs` |
-| `test_bootstrap.py` | `TestStatusNeverClaimsCleanWithoutLooking` | 2 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestTheConformanceCiIsReleaseOwned` | 7 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestTheInstallationRecordSurvivesInterruption` | 4 | 0 | `not-ported` | Installation.write is not ported yet |
-| `test_bootstrap.py` | `TestUninstall` | 3 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestUpdate` | 9 | 0 | `not-ported` | not yet mirrored |
+| `test_bootstrap.py` | `TestStatusNeverClaimsCleanWithoutLooking` | 2 | 0 | `mirrored` | status with and without a release: most m5-bootstrap-* and m5-update-* cases `rust/parity/components/manager/tools/gen_m5_cases.py`, `rust/crates/workflow-manager/src/install.rs` |
+| `test_bootstrap.py` | `TestTheConformanceCiIsReleaseOwned` | 7 | 0 | `function-covered` | that it is managed, updated, and dropped and restored with the profile: the m5-update-changed-templates case. That the real release declares it is a property of the release `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_bootstrap.py` | `TestTheInstallationRecordSurvivesInterruption` | 4 | 0 | `mirrored` | the rename, its leftovers and failures, a damaged record under every operation and the recovery: the m5-record-write* and m5-record-damaged cases `rust/parity/components/manager/tools/gen_m5_cases.py`, `rust/crates/workflow-manager/src/installation.rs` |
+| `test_bootstrap.py` | `TestUninstall` | 3 | 0 | `mirrored` | the m5-uninstall-* and m5-update-prunes* cases list what is left, folders included `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_bootstrap.py` | `TestUpdate` | 9 | 0 | `mirrored` | no change, a refused and a forced edit, kept and recreated state, both profile changes, the kept time and one CLAUDE.md section: the m5-update-* cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
 | `test_bootstrap_e2e.py` | `TestBootstrappedRepositorySatisfiesTheFrozenSuite` | 0 | 7 | `not-ported` | not yet mirrored |
 | `test_bootstrap_e2e.py` | `TestCliDrivesTheSameOperations` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap_e2e.py` | `TestUpdatePreservesLiveWorkItemState` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_child_env.py` | `TestEveryChild` | 4 | 0 | `not-ported` | not yet mirrored |
+| `test_child_env.py` | `TestEveryChild` | 4 | 0 | `not-ported` | the m6-run-path-* cases run Git with a planted one on the PATH; the release's script and the commands wait for their slices |
 | `test_child_env.py` | `TestNoChildIsForgotten` | 1 | 0 | `not-ported` | not yet mirrored |
-| `test_child_env.py` | `TestThePath` | 4 | 0 | `not-ported` | not yet mirrored |
+| `test_child_env.py` | `TestThePath` | 4 | 0 | `mirrored` | every form of an entry and of the target's name, an empty and a missing PATH, and the other variables: the m5-child-env-* cases `rust/parity/components/manager/tools/gen_m5_cases.py`, `rust/crates/workflow-platform/src/process/environment.rs` |
 | `test_compatibility.py` | `TestClassifiersMatchTheWorkflow` | 4 | 0 | `function-covered` | the two path classifiers, the stage reader and the artifacts path: the m6-classify-* and m6-artifacts-path-* cases. The comparison with the Workflow's own classifiers stays a test of the Python `rust/parity/components/manager/tools/gen_m6_cases.py`, `rust/crates/workflow-manager/src/compatibility.rs` |
 | `test_compatibility.py` | `TestDowngrade` | 8 | 0 | `mirrored` | the crossed boundaries, each signal present and absent, the witnesses, plan inputs, trailers and suffixed checkpoint ids: the m7-report-every-signal*, m7-edges-* and m7-published-* cases `rust/parity/components/manager/tools/gen_m7_cases.py` |
 | `test_compatibility.py` | `TestGatesChange` | 3 | 0 | `mirrored` | crossing 2.8.0 with and without a policy, outside the range, and a gate change from a manifest block: the m7-report-gates-* and m7-blocks-* cases `rust/parity/components/manager/tools/gen_m7_cases.py` |
@@ -132,7 +132,7 @@ in its own setting, so it needs its own verdict.
 | `test_operator_ux.py` | `TestProblemLines` | 7 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux.py` | `TestProgramName` | 2 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux.py` | `TestRecordRows` | 6 | 0 | `not-ported` | not yet mirrored |
-| `test_operator_ux.py` | `TestRefusals` | 11 | 0 | `not-ported` | not yet mirrored |
+| `test_operator_ux.py` | `TestRefusals` | 11 | 0 | `not-ported` | the texts and steps of each refusal are in the m5-collision-*, m5-refused-* and m5-update-edited cases; the output of the commands waits for cli.py |
 | `test_operator_ux.py` | `TestReleaseRows` | 18 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux.py` | `TestSuccessNext` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux.py` | `TestTargetRows` | 9 | 0 | `not-ported` | not yet mirrored |
@@ -151,7 +151,7 @@ in its own setting, so it needs its own verdict.
 | `test_operator_ux_readonly.py` | `TestSameTextForEveryGitState` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux_readonly.py` | `TestSweepForCrashes` | 1 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux_readonly.py` | `TestUnreadableAndAwkwardPaths` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_operator_ux_report.py` | `TestCollisionAndDriftFindings` | 2 | 0 | `not-ported` | not yet mirrored |
+| `test_operator_ux_report.py` | `TestCollisionAndDriftFindings` | 2 | 0 | `not-ported` | the finding of a real refusal, with and without missing data, is in the m5-update-edited and m5-advice-uncommitted-data cases; the output of the command waits for cli.py |
 | `test_operator_ux_report.py` | `TestReportSteps` | 14 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux_report.py` | `TestStatusBlock` | 16 | 0 | `not-ported` | not yet mirrored |
 | `test_operator_ux_report.py` | `TestStatusContainment` | 10 | 0 | `not-ported` | not yet mirrored |
@@ -255,7 +255,7 @@ in its own setting, so it needs its own verdict.
 | `test_release_source.py` | `TestCache` | 9 | 0 | `not-ported` | the m3-pinned-* and m3-discard-* cases cover entries, hits, misses and broken entries, and m4-mirror-stopped the stopped server; the command that names an undeletable entry waits for cli.py |
 | `test_release_source.py` | `TestDeterministicBuild` | 10 | 0 | `not-ported` | not yet mirrored |
 | `test_release_source.py` | `TestFetch` | 10 | 0 | `mirrored` | http, file URLs and a directory, the order of the assets, redirects and their limit, refused targets, a missing asset and the size limit: the m4-answer-*, m4-redirect-*, m4-file-* and m4-mirror* cases, and m3-copy and m3-read `rust/parity/components/manager/tools/gen_m4_cases.py`, `rust/parity/components/manager/tools/gen_m3_cases.py` |
-| `test_release_source.py` | `TestLocalRelease` | 10 | 0 | `not-ported` | the m3-local-* cases cover all but the installation of a local release, which waits for install.py |
+| `test_release_source.py` | `TestLocalRelease` | 10 | 0 | `function-covered` | the m3-local-* cases; a refused release is an error of its own, so there is none to install `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/crates/workflow-manager/src/install.rs` |
 | `test_release_source.py` | `TestLocking` | 2 | 0 | `mirrored` | a held lock is waited for (m3-lock-*), and resolves at the same time fetch once (source_tests.rs) `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/crates/workflow-manager/src/source_tests.rs` |
 | `test_release_source.py` | `TestPackageCommand` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_release_source.py` | `TestPinChecks` | 9 | 0 | `mirrored` | every package that disagrees with its pin, an unusable cache, unpinned and malformed versions, and what is left on disk: the m3-fetch-pinned-*, m3-root-* and m3-version-* cases `rust/parity/components/manager/tools/gen_m3_cases.py` |
@@ -263,7 +263,7 @@ in its own setting, so it needs its own verdict.
 | `test_release_source.py` | `TestRoundTrip` | 3 | 0 | `mirrored` | what the class says about extraction: the files, modes and version of the release, no staging directory, a carried manifest of another version, an existing destination. The archive is written by the case generator, since building a package is not ported. The m2-extract, m2-version-other and m2-dest-* cases `rust/parity/components/manager/tools/gen_m2_cases.py`, `rust/crates/workflow-manager/src/package.rs` |
 | `test_release_source.py` | `TestSafeExtraction` | 19 | 0 | `mirrored` | every crafted archive of the class: links, devices, unsafe and outside paths, a wrong top directory, duplicates, extra and missing members, digests, modes, a malformed or missing manifest, an empty and a corrupt archive; the size limit is reached with a claimed size instead of a patched constant. The m2-member-*, m2-manifest-*, m2-files-*, m2-contents-*, m2-mode-*, m2-directories-differ, m2-top-other, m2-tar-zeros, m2-gzip-test-suite and m2-extract cases, which also record what is left on disk `rust/parity/components/manager/tools/gen_m2_cases.py`, `rust/crates/workflow-manager/src/package.rs` |
 | `test_release_source.py` | `TestSha256Sums` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestSnapshots` | 9 | 0 | `not-ported` | the m3-snapshot-* and m3-pinned-* cases cover all but the boundary between resolve and an installation, which waits for install.py |
+| `test_release_source.py` | `TestSnapshots` | 9 | 0 | `function-covered` | the m3-snapshot-* and m3-pinned-* cases; bootstrap reads the files of the snapshot only, and checks each: the m5-release-changed-* cases `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/parity/components/manager/tools/gen_m5_cases.py` |
 | `test_release_source.py` | `TestSourceSelection` | 7 | 0 | `mirrored` | precedence, the default, accepted and refused templates, the cache directory: the m3-select-*, m3-location-*, m3-urls and m3-cache-root-* cases. That the errors end a command as install.py's do belongs to the commands `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/crates/workflow-manager/src/source_tests.rs` |
 | `test_release_versioning.py` | `TestAssertFullPlanRefusesTheStopgap` | 2 | 0 | `exempt-candidate` | tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks |
 | `test_release_versioning.py` | `TestAssertNotSuperseded` | 4 | 0 | `exempt-candidate` | tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks |
@@ -408,14 +408,14 @@ in its own setting, so it needs its own verdict.
 | `test_update_ergonomics_e2e.py` | `TestDowngrade` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_update_ergonomics_e2e.py` | `TestLegacyItem` | 2 | 0 | `not-ported` | not yet mirrored |
 | `test_update_ergonomics_e2e.py` | `TestProcessItemAtImplementing` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_update_path.py` | `TestCliUpdateToTheNewestRelease` | 4 | 0 | `not-ported` | not yet mirrored |
+| `test_update_path.py` | `TestCliUpdateToTheNewestRelease` | 4 | 0 | `not-ported` | runs the commands: waits for cli.py |
 | `test_update_path.py` | `TestTheRealPinsDefineAnUpdatePath` | 2 | 0 | `exempt-candidate` | checks that the Python test matrix has two pinned releases and an updated class |
 | `test_update_path.py` | `TestUpdatedRepositorySatisfiesTheFrozenSuite` | 0 | 7 | `not-ported` | not yet mirrored |
-| `test_update_plan.py` | `TestApplyKeepsItsContract` | 2 | 0 | `not-ported` | not yet mirrored |
-| `test_update_plan.py` | `TestLeftAlone` | 2 | 0 | `not-ported` | not yet mirrored |
-| `test_update_plan.py` | `TestPlanThenApplyEqualsUpdate` | 8 | 0 | `not-ported` | not yet mirrored |
-| `test_update_plan.py` | `TestPlanningWritesNothing` | 2 | 0 | `not-ported` | not yet mirrored |
-| `test_update_plan.py` | `TestRefusalsAreRaisedIdentically` | 5 | 0 | `not-ported` | not yet mirrored |
+| `test_update_plan.py` | `TestApplyKeepsItsContract` | 2 | 0 | `function-covered` | a plan for another release: the m5-update-plan-for-another case; the order of the writes shows in what the m5-stopped-update-* cases leave. Python counts calls of a function that the test replaces `rust/parity/components/manager/tools/gen_m5_cases.py`, `rust/crates/workflow-manager/src/install.rs` |
+| `test_update_plan.py` | `TestLeftAlone` | 2 | 0 | `mirrored` | each plan lists what it leaves and what it writes: the m5-update-* and m5-plan-only cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_update_plan.py` | `TestPlanThenApplyEqualsUpdate` | 8 | 0 | `mirrored` | the plan and the update of the same repository: the m5-update-newer, m5-update-edited, m5-update-half-done, m5-update-modes and m5-update-plan-for-another cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_update_plan.py` | `TestPlanningWritesNothing` | 2 | 0 | `mirrored` | the m5-plan-only case, with a plan and a refused one, and every refusal of a plan in the m5-collision-*, m5-recorded-* and m5-release-* cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
+| `test_update_plan.py` | `TestRefusalsAreRaisedIdentically` | 5 | 0 | `mirrored` | the plan and the update refuse with one text: the m5-update-edited, m5-collision-update* and m5-update-not-managed cases `rust/parity/components/manager/tools/gen_m5_cases.py` |
 | `test_workflow_2_6_0_hardening_disposable_repo.py` | `TestClosedDefectCensus` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_workflow_2_6_0_hardening_disposable_repo.py` | `TestScenario1FreshItemsUseScopedFeedback` | 1 | 0 | `not-ported` | not yet mirrored |
 | `test_workflow_2_6_0_hardening_disposable_repo.py` | `TestScenario2CompletedLegacyItemFlatFeedbackIsUntouched` | 1 | 0 | `not-ported` | not yet mirrored |
