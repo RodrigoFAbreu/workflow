@@ -1,0 +1,84 @@
+{
+  "id": "m4-github-listing-long",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {
+        "p": {
+          "proxy": {
+            "api.github.com:443": "api",
+            "github.com:443": "hub",
+            "release-assets.githubusercontent.com:443": "assets"
+          }
+        },
+        "api": {
+          "tls": "server",
+          "routes": {
+            "/repos/parity/synthetic/releases?per_page=100": [
+              "HTTP/1.1 200 OK\r\n\r\n",
+              {
+                "zeros": 8388609
+              }
+            ]
+          }
+        },
+        "hub": {
+          "tls": "server",
+          "routes": {
+            "/RodrigoFAbreu/workflow/releases/download/v90.1.0/SHA256SUMS": [
+              "HTTP/1.1 302 Found\r\nLocation: https://release-assets.githubusercontent.com/90.1.0/SHA256SUMS\r\nContent-Length: 0\r\n\r\n"
+            ],
+            "/RodrigoFAbreu/workflow/releases/download/v90.1.0/workflow-90.1.0.tar.gz": [
+              "HTTP/1.1 302 Found\r\nLocation: https://release-assets.githubusercontent.com/90.1.0/workflow-90.1.0.tar.gz\r\nContent-Length: 0\r\n\r\n"
+            ],
+            "/RodrigoFAbreu/workflow/releases/download/v90.1.0/workflow-90.1.0.manifest.json": [
+              "HTTP/1.1 302 Found\r\nLocation: https://release-assets.githubusercontent.com/90.1.0/workflow-90.1.0.manifest.json\r\nContent-Length: 0\r\n\r\n"
+            ]
+          }
+        },
+        "assets": {
+          "tls": "server",
+          "folder": "source"
+        }
+      },
+      "env": {
+        "SSL_CERT_FILE": "@tls@/ca.pem",
+        "https_proxy": "http://127.0.0.1:@p@"
+      }
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": "export LC_ALL=C; { find . -mindepth 1 -printf '%m %y %P %l\\n'; find . -type f ! -name SOURCE -exec sha256sum {} +; cat cache/*/SOURCE; } 2>/dev/null | sed -E \"s/(workflow-release-|\\.90\\.[12]\\.0\\.)[a-z0-9_]{8}/\\1RANDOM/g; s|$PWD|CWD|g\" | sort",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "https://github.com/RodrigoFAbreu/workflow/releases/download/v{version}/",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "listing"
+      },
+      {
+        "call": "choose",
+        "local": [
+          "1.0.0"
+        ]
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

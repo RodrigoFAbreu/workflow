@@ -2,7 +2,7 @@
 //!
 //! The pins are the trust root. Every function here takes them as an argument; only the binary's
 //! `main` names the ones it was built with, and nothing reads a pin file at run time.
-//! Transfers from a URL are behind [`Transport`]; they are not ported yet.
+//! Transfers from a URL are behind [`Transport`], which `transport.rs` implements.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::{OsStr, OsString};
@@ -162,8 +162,6 @@ pub enum SourceError {
     Discovery(DiscoveryFailure),
     /// `ReleaseIntegrityError`, or any other Python exception.
     Release(ReleaseError),
-    /// A transfer from a URL. No walk skips it, so a command cannot take it for "offline".
-    NotPorted(String),
 }
 
 impl From<ReleaseError> for SourceError {
@@ -189,14 +187,13 @@ impl fmt::Display for SourceError {
             SourceError::Discovery(e) => &e.reason,
             SourceError::Release(ReleaseError::Integrity(e)) => &e.message,
             SourceError::Release(ReleaseError::Python(e)) => e.message(),
-            SourceError::NotPorted(message) => message,
         })
     }
 }
 
 impl SourceError {
     /// Whether this is one of Python's own exceptions, of class `ancestor` or below.
-    fn is_a(&self, ancestor: &str) -> bool {
+    pub(crate) fn is_a(&self, ancestor: &str) -> bool {
         matches!(self, SourceError::Release(ReleaseError::Python(e)) if e.is_a(ancestor))
     }
 
@@ -209,7 +206,7 @@ impl SourceError {
     }
 }
 
-type Result<T> = std::result::Result<T, SourceError>;
+pub(crate) type Result<T> = std::result::Result<T, SourceError>;
 
 fn integrity(message: String, kind: &'static str) -> SourceError {
     SourceError::Release(ReleaseError::Integrity(ReleaseIntegrityError {
@@ -220,7 +217,7 @@ fn integrity(message: String, kind: &'static str) -> SourceError {
     }))
 }
 
-fn unavailable(message: String, kind: Option<&'static str>) -> SourceError {
+pub(crate) fn unavailable(message: String, kind: Option<&'static str>) -> SourceError {
     SourceError::Unavailable(ReleaseUnavailableError {
         message,
         kind,
@@ -233,6 +230,13 @@ fn discovery_failure(reason: String) -> SourceError {
     SourceError::Discovery(DiscoveryFailure {
         reason,
         expired: false,
+    })
+}
+
+pub(crate) fn expired() -> SourceError {
+    SourceError::Discovery(DiscoveryFailure {
+        reason: "the discovery time limit passed".to_owned(),
+        expired: true,
     })
 }
 
@@ -429,7 +433,9 @@ pub(crate) fn check_url(url: &str) -> Result<()> {
 
 /// How bytes come from a source that is a URL.
 pub trait Transport {
-    /// `_http_read`: the bytes at `url`, at most `cap` of them, before `deadline`.
+    /// `_http_read`: the bytes at `url`, at most `cap` of them, before `deadline`. A failure to get
+    /// them is a [`ReleaseUnavailableError`], or a [`DiscoveryFailure`] once the time is up; never
+    /// an `OSError`.
     fn read(
         &self,
         url: &str,
@@ -439,28 +445,8 @@ pub trait Transport {
     ) -> Result<Vec<u8>>;
 
     /// The URL half of `ReleaseSource.fetch`: `url` copied to `dest`, at most
-    /// [`MAX_ASSET_BYTES`].
+    /// [`MAX_ASSET_BYTES`]. An `OSError` is for [`ReleaseSource::fetch`] to name.
     fn copy(&self, url: &str, dest: &Path) -> Result<()>;
-}
-
-/// The transport until the real one is ported: every transfer fails.
-pub struct NotPorted;
-
-impl Transport for NotPorted {
-    fn read(
-        &self,
-        url: &str,
-        _cap: usize,
-        _deadline: Option<&Deadline>,
-        _accept: Option<&str>,
-    ) -> Result<Vec<u8>> {
-        let message = format!("cannot fetch {url}: transfers from a URL are not ported yet");
-        Err(SourceError::NotPorted(message))
-    }
-
-    fn copy(&self, url: &str, _dest: &Path) -> Result<()> {
-        self.read(url, MAX_ASSET_BYTES, None, None).map(|_| ())
-    }
 }
 
 /// A URL template with a `{version}` field, or a local directory holding `<version>/`
@@ -668,6 +654,10 @@ impl Deadline {
         Deadline(Instant::now() + time)
     }
 
+    pub(crate) fn end(&self) -> Instant {
+        self.0
+    }
+
     /// Zero once the time is up.
     pub fn remaining(&self) -> Duration {
         self.0.saturating_duration_since(Instant::now())
@@ -678,10 +668,7 @@ impl Deadline {
     pub fn timeout(&self) -> Result<Duration> {
         let left = self.remaining();
         if left.is_zero() {
-            return Err(SourceError::Discovery(DiscoveryFailure {
-                reason: "the discovery time limit passed".to_owned(),
-                expired: true,
-            }));
+            return Err(expired());
         }
         Ok(left.min(Duration::from_secs(DISCOVERY_TIMEOUT_SECONDS)))
     }

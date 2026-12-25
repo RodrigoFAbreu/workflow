@@ -13,41 +13,6 @@ fn pins(releases: &str) -> Pins {
     Pins::parse(&text, Path::new("pins.json")).unwrap()
 }
 
-/// Until the transfers are ported, no command can take their absence for "offline".
-#[test]
-fn a_transfer_from_a_url_is_a_failure_of_its_own() {
-    let dir = scratch();
-    let digest = "a".repeat(64);
-    let pins = pins(&format!(
-        r#"{{"1.0.0": {{"archive": "workflow-1.0.0.tar.gz", "sha256": "{digest}",
-            "manifest_sha256": "{digest}"}}}}"#
-    ));
-    fn stops<T>(result: Result<T>) {
-        assert!(matches!(result.err(), Some(SourceError::NotPorted(_))));
-    }
-    let deadline = Deadline::default();
-    let source = ReleaseSource::select(None, &|_| None, &NotPorted).unwrap();
-    stops(source.read("1.0.0", SUMS_NAME, 1, None));
-    stops(source.fetch("1.0.0", SUMS_NAME, &dir.0.join("x")));
-    stops(source.inspect("1.0.0", None));
-    stops(source.listing("a/b", &deadline));
-
-    let mut cache = ReleaseCache::new(&dir.0, Some(source), &pins);
-    cache.discover = true;
-    for version in ["1.0.0", "2.0.0"] {
-        let version = Value::Str(version.to_owned());
-        stops(cache.ensure(&version));
-        stops(cache.resolve(&version, None, false));
-    }
-    let mut chooser = Chooser::new(&cache, [], None);
-    stops(chooser.next().unwrap());
-    assert!(chooser.next().is_none() && chooser.offline.is_none());
-    let left = os::scandir_names(&dir.0).unwrap();
-    assert!(left
-        .iter()
-        .all(|name| name.to_string_lossy().ends_with(".lock")));
-}
-
 #[test]
 fn a_manifest_replaced_after_the_check_is_not_served() {
     let dir = scratch();
@@ -65,6 +30,25 @@ fn a_manifest_replaced_after_the_check_is_not_served() {
     assert_eq!(pinned_manifest(&dir.0, &pin), None);
 }
 
+/// For a source that asks nothing.
+struct NoWeb;
+
+impl Transport for NoWeb {
+    fn read(
+        &self,
+        _url: &str,
+        _cap: usize,
+        _deadline: Option<&Deadline>,
+        _accept: Option<&str>,
+    ) -> Result<Vec<u8>> {
+        unreachable!()
+    }
+
+    fn copy(&self, _url: &str, _dest: &Path) -> Result<()> {
+        unreachable!()
+    }
+}
+
 #[test]
 fn a_source_that_is_not_utf_8_is_refused() {
     let refused = |result: Result<String>| {
@@ -72,9 +56,9 @@ fn a_source_that_is_not_utf_8_is_refused() {
         assert!(text.contains("is not UTF-8"), "{text}");
     };
     let odd = OsStr::from_bytes(b"a\xff");
-    let selected = ReleaseSource::select(None, &|_| Some(odd.to_owned()), &NotPorted);
+    let selected = ReleaseSource::select(None, &|_| Some(odd.to_owned()), &NoWeb);
     refused(selected.map(|source| source.value));
-    let mut source = ReleaseSource::new("a", &NotPorted).unwrap();
+    let mut source = ReleaseSource::new("a", &NoWeb).unwrap();
     source.directory = Some(odd.into());
     refused(source.identity("a/b"));
 }

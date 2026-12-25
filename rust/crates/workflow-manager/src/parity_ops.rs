@@ -18,6 +18,7 @@ const OPS: &[&[(&str, Op)]] = &[
     crate::parity_retention_policy::OPS,
     crate::parity_compatibility::OPS,
     crate::parity_report::OPS,
+    crate::parity_transport::OPS,
     crate::parity_advice::OPS,
 ];
 

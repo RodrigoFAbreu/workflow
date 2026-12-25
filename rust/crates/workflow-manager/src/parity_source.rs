@@ -140,7 +140,17 @@ pub(crate) const OPS: &[(&str, Op)] = &[
                 .map(|timeout| Value::Bool(timeout == most)),
         ))
     }),
-    ("source.run", run),
+    ("source.run", |args| {
+        let answers = match args.required(0, "defaults")?.get("web") {
+            Some(Value::Dict(answers)) => answers.clone(),
+            _ => Vec::new(),
+        };
+        let web = Web {
+            answers,
+            asked: RefCell::default(),
+        };
+        run(args, &web, &|| Value::List(web.asked.take()))
+    }),
 ];
 
 // -------------------------------------------------------------------- values
@@ -250,7 +260,6 @@ pub(crate) fn failure(error: SourceError) -> Outcome {
             let class = e.class().to_owned();
             return Outcome::Exception { class, message };
         }
-        SourceError::NotPorted(_) => ("NotPorted", Vec::new()),
     };
     Outcome::Refusal {
         class: class.to_owned(),
@@ -435,18 +444,15 @@ fn shell(command: &str, arguments: &[&Path]) -> Request<String> {
 /// `run(defaults, steps)`: calls in the working directory, one after the other. Each gives its
 /// outcome and the lines that changed in what the shell command `listing` prints; a snapshot is
 /// removed after that. The shell command `start` comes first, and `finally` empties the
-/// directory.
-fn run(args: &Args) -> Request<Outcome> {
+/// directory. `asked` tells what the transport was asked since the last time.
+pub(crate) fn run(
+    args: &Args,
+    transport: &dyn Transport,
+    asked: &dyn Fn() -> Value,
+) -> Request<Outcome> {
     let defaults = args.required(0, "defaults")?;
     let Value::List(steps) = args.required(1, "steps")? else {
         return Err(BadRequest("steps must be a list".to_owned()));
-    };
-    let web = Web {
-        answers: match defaults.get("web") {
-            Some(Value::Dict(answers)) => answers.clone(),
-            _ => Vec::new(),
-        },
-        asked: RefCell::default(),
     };
     let command = |name| string(defaults.get(name).unwrap_or(&Value::None));
     let listing = command("listing")?;
@@ -461,7 +467,7 @@ fn run(args: &Args) -> Request<Outcome> {
             let given = step.get(name).or_else(|| defaults.get(name));
             given.unwrap_or(&Value::None)
         };
-        let (outcome, held) = call(&field, &web)?;
+        let (outcome, held) = call(&field, transport, asked)?;
         let after = lines()?;
         let (old, new): (HashSet<_>, HashSet<_>) =
             (before.iter().collect(), after.iter().collect());
@@ -483,7 +489,8 @@ fn run(args: &Args) -> Request<Outcome> {
 
 fn call<'v>(
     field: &dyn Fn(&str) -> &'v Value,
-    web: &Web,
+    transport: &dyn Transport,
+    asked: &dyn Fn() -> Value,
 ) -> Request<(Outcome, Option<SnapshotRelease>)> {
     let given = |name| string(field(name));
     let name = given("call")?;
@@ -503,7 +510,7 @@ fn call<'v>(
         let release = source::local_release(directory, requested, &pins, parent);
         return Ok(snapshot(release));
     }
-    let source = optional(field("source"))?.map(|value| ReleaseSource::new(value, web));
+    let source = optional(field("source"))?.map(|value| ReleaseSource::new(value, transport));
     let source = match source.transpose() {
         Ok(source) => source,
         Err(error) => return Ok((failure(error), None)),
@@ -595,7 +602,7 @@ fn call<'v>(
             let fetched = from()?.fetch(given("version")?, given("name")?, &dest);
             fetched.map(|()| Value::None)
         }
-        "asked" => Ok(Value::List(web.asked.take())),
+        "asked" => Ok(asked()),
         _ => return Err(BadRequest(format!("no such call: {name}"))),
     };
     Ok((outcome(result), None))

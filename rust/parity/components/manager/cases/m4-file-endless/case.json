@@ -1,0 +1,53 @@
+{
+  "id": "m4-file-endless",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {},
+      "env": {}
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": ":",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "http://127.0.0.1:@a@/{version}",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "read",
+        "version": "1.0.0",
+        "source": "file:///dev/zero?{version}",
+        "name": "x",
+        "cap": 100
+      },
+      {
+        "call": "fetch",
+        "version": "1.0.0",
+        "name": "x",
+        "dest": "out",
+        "source": "file:///dev/zero?{version}"
+      },
+      {
+        "call": "sh",
+        "command": "rm -f out"
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

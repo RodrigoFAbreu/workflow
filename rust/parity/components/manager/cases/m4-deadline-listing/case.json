@@ -1,0 +1,54 @@
+{
+  "id": "m4-deadline-listing",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {
+        "p": {
+          "proxy": {
+            "api.github.com:443": [
+              "HTTP/1.1 200",
+              {
+                "drip": " "
+              }
+            ]
+          }
+        }
+      },
+      "env": {
+        "https_proxy": "http://127.0.0.1:@p@"
+      },
+      "quiet": true
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": ":",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "http://127.0.0.1:@a@/{version}",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "listing",
+        "source": "https://github.com/RodrigoFAbreu/workflow/releases/download/v{version}/",
+        "seconds": 2
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

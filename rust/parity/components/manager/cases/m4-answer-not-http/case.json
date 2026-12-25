@@ -1,0 +1,62 @@
+{
+  "id": "m4-answer-not-http",
+  "kind": "function",
+  "function": {
+    "python": "transport_wrappers.run",
+    "rust_op": "transport.run",
+    "rust_shim": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/web.py",
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "servers": {
+        "a": {
+          "routes": {
+            "/1.0.0/x": [
+              "hello\r\n\r\n"
+            ]
+          }
+        }
+      },
+      "env": {}
+    },
+    {
+      "start": "chmod -R go-w .",
+      "listing": ":",
+      "finally": "chmod -R u+rwX . && find . -mindepth 1 -delete",
+      "root": "cache",
+      "source": "http://127.0.0.1:@a@/{version}",
+      "pins": "pins.json",
+      "discover": true
+    },
+    [
+      {
+        "call": "read",
+        "version": "1.0.0",
+        "source": "http://127.0.0.1:@a@/{version}",
+        "name": "x",
+        "cap": 100
+      },
+      {
+        "call": "fetch",
+        "version": "1.0.0",
+        "name": "x",
+        "dest": "out",
+        "source": "http://127.0.0.1:@a@/{version}"
+      },
+      {
+        "call": "sh",
+        "command": "cat out 2>/dev/null; rm -f out"
+      },
+      {
+        "call": "sh",
+        "command": ":"
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "defect": "DIV-HTTP-MALFORMED"
+}

@@ -1148,7 +1148,7 @@ pub fn needs_data(failure: Failure, args: &Args) -> bool {
             | SourceError::Floor(_)
             | SourceError::Incompatible(_) => writing(),
             SourceError::Release(error) => release(error),
-            SourceError::Discovery(_) | SourceError::NotPorted(_) => false,
+            SourceError::Discovery(_) => false,
         },
         Failure::Release(error) => release(error),
         Failure::Python(error) => python(error),
@@ -1190,7 +1190,7 @@ pub fn next_step(failure: Failure, context: &Context) -> Option<String> {
             SourceError::Incompatible(error) => incompatible(context, &error.needs),
             SourceError::Unavailable(error) => return unavailable(context, error),
             SourceError::Release(error) => return release(error),
-            SourceError::Discovery(_) | SourceError::NotPorted(_) => return None,
+            SourceError::Discovery(_) => return None,
         },
         Failure::Release(error) => return release(error),
         Failure::Containment(error) => return containment(context, error),

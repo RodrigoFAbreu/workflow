@@ -10,10 +10,10 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 42 | 295 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 46 | 326 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 4 | 30 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 146 | 643 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 211 | 1255 | open: its slice has not landed, or left it for later |
+| `not-ported` | 207 | 1224 | open: its slice has not landed, or left it for later |
 | Total | 403 | 2223 | 37 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -63,9 +63,9 @@ in its own setting, so it needs its own verdict.
 | `test_conformance_suite.py` | `TestConformanceFixture` | 0 | 4 | `exempt-candidate` | runs a published Workflow release's own suites in a repository that fixture.py assembles, without the Manager's install code |
 | `test_conformance_suite.py` | `TestPinnedVersionsCarryTheirRecords` | 2 | 0 | `exempt-candidate` | checks that the pins, the suite counts and tests/portability_exceptions.json name the same releases |
 | `test_conformance_suite.py` | `TestPortabilityExceptions250RequiredEmptyEntry` | 3 | 0 | `exempt-candidate` | checks entries of tests/portability_exceptions.json, a record of the Python tests |
-| `test_discovery.py` | `TestABodyReadKeepsToTheDeadline` | 3 | 0 | `not-ported` | not yet mirrored |
-| `test_discovery.py` | `TestAProxyConnectReplyIsBounded` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_discovery.py` | `TestAnExpiredReadLeavesNothingBehind` | 14 | 0 | `not-ported` | not yet mirrored |
+| `test_discovery.py` | `TestABodyReadKeepsToTheDeadline` | 3 | 0 | `mirrored` | trickling headers and bodies end at the deadline (the m4-deadline-* cases, transport_tests.rs), a stream is read part by part (source_tests.rs) `rust/parity/components/manager/tools/gen_m4_cases.py`, `rust/crates/workflow-manager/src/transport_tests.rs`, `rust/crates/workflow-manager/src/source_tests.rs` |
+| `test_discovery.py` | `TestAProxyConnectReplyIsBounded` | 4 | 0 | `mirrored` | a trickling reply to CONNECT ends at the deadline with the connection closed (m4-deadline-listing, transport_tests.rs), and a proxy that refuses is a fetch error (m4-proxy-*) `rust/parity/components/manager/tools/gen_m4_cases.py`, `rust/crates/workflow-manager/src/transport_tests.rs` |
+| `test_discovery.py` | `TestAnExpiredReadLeavesNothingBehind` | 14 | 0 | `mirrored` | each stalling server ends as an expired failure (the m4-deadline-* cases), in time and with the connection closed (transport_tests.rs); redirects, the size limit and a refused connection before the deadline: m4-redirect-*, m4-answer-* and m4-refused. The check for worker threads has no counterpart, since the client may use one `rust/parity/components/manager/tools/gen_m4_cases.py`, `rust/crates/workflow-manager/src/transport_tests.rs` |
 | `test_discovery.py` | `TestArchiveAvailability` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestChooser` | 3 | 0 | `mirrored` | order, laziness, the floor and pinned-only: the m3-choose* and m3-web-* cases `rust/parity/components/manager/tools/gen_m3_cases.py` |
 | `test_discovery.py` | `TestDiscoveryOverADirectory` | 7 | 0 | `not-ported` | not yet mirrored |
@@ -77,7 +77,7 @@ in its own setting, so it needs its own verdict.
 | `test_discovery.py` | `TestOperatorPolish` | 4 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestTemplateMirror` | 1 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestTestsStayHermetic` | 5 | 0 | `not-ported` | not yet mirrored |
-| `test_discovery.py` | `TestTheBoundedPieces` | 14 | 0 | `not-ported` | not yet mirrored |
+| `test_discovery.py` | `TestTheBoundedPieces` | 14 | 0 | `not-ported` | it tests Python's own connection classes with fake sockets. The tests of workflow-platform cover the deadline in every phase and a lookup that hangs; that a second address is tried after a refusal has no test of its own |
 | `test_discovery.py` | `TestTheCacheIsBoundToItsSource` | 5 | 0 | `mirrored` | an entry under another source, tampered entries, a repeated name in the stored sums, and SOURCE: the m3-other-source-*, m3-record-* and m3-discovered-* cases, which call the cache where the class runs bootstrap; a manifest replaced after the check (source_tests.rs) `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/crates/workflow-manager/src/source_tests.rs` |
 | `test_discovery.py` | `TestTheDescriptorProbe` | 7 | 0 | `not-ported` | not yet mirrored |
 | `test_discovery.py` | `TestTheFloor` | 11 | 0 | `not-ported` | not yet mirrored |
@@ -247,9 +247,9 @@ in its own setting, so it needs its own verdict.
 | `test_release_metadata.py` | `TestTheLatestFilterKeepsTheDefault` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_release_metadata.py` | `TestTheListedReleasesOfTheMetadata` | 4 | 0 | `mirrored` | newest listed and read, and the latest of an explicit run with its note for each reason to drop a release: the m7-releases-latest case `rust/parity/components/manager/tools/gen_m7_cases.py` |
 | `test_release_metadata.py` | `TestTheResolver` | 8 | 0 | `mirrored` | built-in data over a block, missing blocks and items, the range's direction and the catalog finding, and that none withholds a write: the m7-blocks-*, m7-releases-ranges and m7-data-withheld-* cases `rust/parity/components/manager/tools/gen_m7_cases.py` |
-| `test_release_source.py` | `TestCache` | 9 | 0 | `not-ported` | the m3-pinned-* and m3-discard-* cases cover entries, hits, misses and broken entries; the stopped server and the command that names an undeletable entry wait for the transfers and cli.py |
+| `test_release_source.py` | `TestCache` | 9 | 0 | `not-ported` | the m3-pinned-* and m3-discard-* cases cover entries, hits, misses and broken entries, and m4-mirror-stopped the stopped server; the command that names an undeletable entry waits for cli.py |
 | `test_release_source.py` | `TestDeterministicBuild` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_release_source.py` | `TestFetch` | 10 | 0 | `not-ported` | a directory is covered by the m3-copy and m3-read cases; transfers from a URL are not ported yet |
+| `test_release_source.py` | `TestFetch` | 10 | 0 | `mirrored` | http, file URLs and a directory, the order of the assets, redirects and their limit, refused targets, a missing asset and the size limit: the m4-answer-*, m4-redirect-*, m4-file-* and m4-mirror* cases, and m3-copy and m3-read `rust/parity/components/manager/tools/gen_m4_cases.py`, `rust/parity/components/manager/tools/gen_m3_cases.py` |
 | `test_release_source.py` | `TestLocalRelease` | 10 | 0 | `not-ported` | the m3-local-* cases cover all but the installation of a local release, which waits for install.py |
 | `test_release_source.py` | `TestLocking` | 2 | 0 | `mirrored` | a held lock is waited for (m3-lock-*), and resolves at the same time fetch once (source_tests.rs) `rust/parity/components/manager/tools/gen_m3_cases.py`, `rust/crates/workflow-manager/src/source_tests.rs` |
 | `test_release_source.py` | `TestPackageCommand` | 5 | 0 | `not-ported` | not yet mirrored |
