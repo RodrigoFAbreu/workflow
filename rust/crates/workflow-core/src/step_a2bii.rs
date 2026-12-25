@@ -36,14 +36,16 @@ use crate::git::{run_text, GitEnv};
 use crate::git_state::read_json_at_commit_or_empty;
 use crate::git_transitions_5b as b;
 use crate::git_transitions_5c_claims::lifecycle_lock;
-use crate::git_transitions_5d::read_amendment_witness;
-use crate::git_transitions_5e_lifecycle::{clear_amendment_resolution, clear_amendment_witness};
+use crate::git_transitions_5d::{read_amendment_witness, withdraw_opened_witness};
+use crate::git_transitions_5e_lifecycle::{
+    clear_amendment_resolution, clear_amendment_witness, committed_view, seq_of, working_view,
+};
 use crate::git_transitions_5g2::{request_plan_amendment, request_plan_amendment_transaction_with};
 use crate::git_transitions_5g3::{ingest_manual_review_verdict, IngestRequest, IngestSeams};
 use crate::git_transitions_5h::plan_approval_takeover_evidence;
 use crate::ids::SystemIds;
 use crate::pure_state::adoption::assert_gate_policy_fields_unchanged_or_tightened;
-use crate::pure_state::amendment::amendment_request_projection_sha256;
+use crate::pure_state::amendment::{amendment_request_projection_sha256, entry};
 use crate::pure_state::apply_binding::{
     assert_apply_plan_review_feedback, assert_apply_review_feedback_binding,
 };
@@ -643,6 +645,25 @@ fn pending_own_request(ctx: &Ctx<'_>, reason: &str) -> Option<(Value, Vec<u8>)> 
     lifecycle_lock(git, root, wi, check).ok().flatten()
 }
 
+/// The witness of a request whose commit was refused and whose state write was restored goes back
+/// too, under the lifecycle lock: only while neither `HEAD` nor the working state holds an entry
+/// at its sequence number.
+fn withdraw_request_witness(ctx: &Ctx<'_>, opened: &[u8], before: Option<&[u8]>) -> R<()> {
+    let (git, root, wi) = (ctx.seams.git, &ctx.repo_root, ctx.work_item_id.as_str());
+    lifecycle_lock(git, root, wi, || {
+        let Some(witness) = read_amendment_witness(git, root, wi)? else {
+            return Ok(());
+        };
+        let seq = seq_of(&witness["amendment_seq"])?;
+        let head = committed_view(git, root, "HEAD", wi)?;
+        let working = working_view(&path_text(root), wi)?;
+        if entry(head.as_ref(), seq).is_some() || entry(working.as_ref(), seq).is_some() {
+            return Ok(());
+        }
+        withdraw_opened_witness(git, ctx.seams.temp, root, wi, opened, before)
+    })
+}
+
 /// request-plan-amendment steps 0 to 3: the guard, the open-journal stop, the one entry point
 /// (the lifecycle lock (9), then the state transaction publishing the witness first), the state
 /// file staged whole and committed alone, then the gate-policy content check.
@@ -673,7 +694,9 @@ fn amendment_request(ctx: &mut Ctx<'_>) -> S<Done> {
         ));
     }
     let pending = pending_own_request(ctx, &reason);
-    with_locks(seams.git, seams.temp, &root, None, |txn| {
+    let witness_before = b::read_amendment_witness_bytes(seams.git, &root, &wi);
+    let mut opened = None;
+    let done = with_locks(seams.git, seams.temp, &root, None, |txn| {
         let recovered = pending.is_some();
         let mut adopted = None;
         let item = match pending.clone() {
@@ -700,7 +723,13 @@ fn amendment_request(ctx: &mut Ctx<'_>) -> S<Done> {
                     &wi,
                     &s(&reason),
                     &now,
-                    |mutate| txn.publish_for_commit(|state| mutate(state)),
+                    |mutate| {
+                        let state = txn.publish_for_commit(|state| mutate(state))?;
+                        opened = b::read_amendment_witness_bytes(seams.git, &root, &wi)
+                            .ok()
+                            .flatten();
+                        Ok(state)
+                    },
                 )
                 .map_err(with_evidence)?;
                 new_state["work_items"][wi.as_str()].clone()
@@ -754,7 +783,12 @@ fn amendment_request(ctx: &mut Ctx<'_>) -> S<Done> {
             ],
             commit: Some(commit),
         })
-    })
+    });
+    if let (Err(_), Some(opened), Ok(before)) = (&done, &opened, &witness_before) {
+        // Best effort, as the restore of the state file: the step's own refusal stands.
+        let _ = withdraw_request_witness(ctx, opened, before.as_deref());
+    }
+    done
 }
 
 fn amendment_clear_witness(ctx: &mut Ctx<'_>) -> S<Done> {

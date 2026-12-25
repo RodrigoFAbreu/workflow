@@ -28,8 +28,10 @@ use std::io::{Read, Write};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::{ChildStderr, ChildStdin, ChildStdout, Command, Stdio};
+use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Mutex;
+use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use crate::pyfmt::{
@@ -245,6 +247,17 @@ impl SystemGit {
 
 impl GitRunner for SystemGit {
     fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+        self.run_with(cmd, &start_thread)
+    }
+}
+
+impl SystemGit {
+    /// [`GitRunner::run`] with the threads for the pipes made by `start`.
+    pub(crate) fn run_with(
+        &self,
+        cmd: &GitCommand,
+        start: &dyn Fn(Job) -> std::io::Result<JoinHandle<()>>,
+    ) -> Result<GitOutput, RunFailure> {
         let program = self.program.as_deref().unwrap_or(Path::new("git"));
         let build = |candidate: &Path| {
             let mut c = Command::new(candidate);
@@ -268,23 +281,22 @@ impl GitRunner for SystemGit {
             });
             c
         };
-        let mut child = spawn_with_path_walk(program, cmd, build)?;
+        let refused = |e: std::io::Error| spawn_error(program, cmd, &e);
         let writer = cmd.stdin.clone().map(|data| {
-            let mut stdin = child.stdin.take().expect("piped stdin");
-            std::thread::spawn(move || {
+            PipeThread::new(start, move |mut stdin: ChildStdin| {
                 // A child that exits early closes the pipe; Python ignores EPIPE too.
                 let _ = stdin.write_all(&data);
             })
         });
-        let drain = |mut pipe: Box<dyn Read + Send>| {
-            std::thread::spawn(move || {
-                let mut buf = Vec::new();
-                let _ = pipe.read_to_end(&mut buf);
-                buf
-            })
-        };
-        let out_t = drain(Box::new(child.stdout.take().expect("piped stdout")));
-        let err_t = drain(Box::new(child.stderr.take().expect("piped stderr")));
+        let writer = writer.transpose().map_err(refused)?;
+        let out_t = PipeThread::new(start, read_all::<ChildStdout>).map_err(refused)?;
+        let err_t = PipeThread::new(start, read_all::<ChildStderr>).map_err(refused)?;
+        let mut child = spawn_with_path_walk(program, cmd, build)?;
+        if let Some(w) = &writer {
+            w.send(child.stdin.take().expect("piped stdin"));
+        }
+        out_t.send(child.stdout.take().expect("piped stdout"));
+        err_t.send(child.stderr.take().expect("piped stderr"));
         let deadline = cmd.timeout.map(|t| Instant::now() + t.duration());
         let status = loop {
             match child.try_wait() {
@@ -292,15 +304,16 @@ impl GitRunner for SystemGit {
                     if deadline.is_none()
                         || (out_t.is_finished()
                             && err_t.is_finished()
-                            && writer
-                                .as_ref()
-                                .is_none_or(std::thread::JoinHandle::is_finished)) =>
+                            && writer.as_ref().is_none_or(PipeThread::is_finished)) =>
                 {
                     break s;
                 }
                 Ok(Some(_)) => {}
                 Ok(None) => {}
-                Err(e) => return Err(spawn_error(program, cmd, &e)),
+                Err(e) => {
+                    let _ = child.wait();
+                    return Err(spawn_error(program, cmd, &e));
+                }
             }
             if deadline.is_some_and(|d| Instant::now() >= d) {
                 // Python kills and waits for the process, not for the pipes;
@@ -326,6 +339,62 @@ impl GitRunner for SystemGit {
             stderr: err_t.join().unwrap_or_default(),
         })
     }
+}
+
+type Job = Box<dyn FnOnce() + Send>;
+
+/// Starts a thread, or says why there is none.
+pub(crate) fn start_thread(job: Job) -> std::io::Result<JoinHandle<()>> {
+    std::thread::Builder::new().spawn(job)
+}
+
+/// A thread for one pipe of a child, made before the child starts, so that a child never runs
+/// without it: when the system refuses the thread, nothing was started. It waits for its pipe, and
+/// ends when none comes because the child could not start.
+pub(crate) struct PipeThread<P, T> {
+    pipe: Sender<P>,
+    result: Receiver<T>,
+    thread: JoinHandle<()>,
+}
+
+impl<P: Send + 'static, T: Send + 'static> PipeThread<P, T> {
+    pub(crate) fn new(
+        start: &dyn Fn(Job) -> std::io::Result<JoinHandle<()>>,
+        work: impl FnOnce(P) -> T + Send + 'static,
+    ) -> std::io::Result<Self> {
+        let (pipe, taken) = channel();
+        let (done, result) = channel();
+        let thread = start(Box::new(move || {
+            if let Ok(pipe) = taken.recv() {
+                let _ = done.send(work(pipe));
+            }
+        }))?;
+        Ok(PipeThread {
+            pipe,
+            result,
+            thread,
+        })
+    }
+
+    /// Hand the pipe over.
+    pub(crate) fn send(&self, pipe: P) {
+        let _ = self.pipe.send(pipe);
+    }
+
+    fn is_finished(&self) -> bool {
+        self.thread.is_finished()
+    }
+
+    /// Wait for the end of the work; `None` when the thread got no pipe or panicked.
+    pub(crate) fn join(self) -> Option<T> {
+        self.result.recv().ok()
+    }
+}
+
+fn read_all<P: Read>(mut pipe: P) -> Vec<u8> {
+    let mut buf = Vec::new();
+    let _ = pipe.read_to_end(&mut buf);
+    buf
 }
 
 /// The directories CPython's `os.get_exec_path(env)` returns for the child's
@@ -907,6 +976,39 @@ mod tests {
 
     fn cwd() -> PathBuf {
         PathBuf::from("/repo")
+    }
+
+    #[test]
+    fn nothing_starts_when_a_thread_for_its_pipes_is_refused() {
+        let dir = crate::testdir::TestDir::new("git-threads");
+        let mut cmd = command(
+            vec!["-c".into(), "cat > ran; echo done".into()],
+            &dir,
+            CwdRepr::Path,
+            GitEnv::Inherit,
+            Some(b"text"),
+        );
+        let git = SystemGit::with_program("/bin/sh");
+        for allowed in 0..3 {
+            let started = std::cell::Cell::new(0);
+            let done = git.run_with(&cmd, &|job| {
+                if started.replace(started.get() + 1) == allowed {
+                    return Err(std::io::Error::from_raw_os_error(11));
+                }
+                start_thread(job)
+            });
+            let Err(RunFailure::Spawn(error)) = done else {
+                panic!("{allowed}: {done:?}");
+            };
+            assert_eq!(
+                error.to_string(),
+                "[Errno 11] Resource temporarily unavailable"
+            );
+            assert!(!dir.join("ran").exists(), "{allowed}");
+        }
+        cmd.timeout = Some(Timeout::Int(10));
+        assert_eq!(git.run(&cmd).unwrap().stdout, b"done\n");
+        assert_eq!(std::fs::read(dir.join("ran")).unwrap(), b"text");
     }
 
     #[test]

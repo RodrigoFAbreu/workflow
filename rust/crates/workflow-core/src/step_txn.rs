@@ -14,9 +14,10 @@
 //! creates there.
 //!
 //! Owner decision OQ2 (A2-INV section 6): [`Txn::publish_for_commit`] remembers the state file's
-//! bytes and its index entry before the write it is going to commit; when the step then fails
-//! (an error or a panic) before [`Txn::commit`] lands, the runner puts both back under the state
-//! lock, unless another writer changed the file since. A commit that git itself reports as failed
+//! bytes and its index entries (every stage, with their marks) before the write it is going to
+//! commit; when the step then fails (an error or a panic) before [`Txn::commit`] lands, the runner
+//! puts both back under the state lock, unless another writer changed the file since; index
+//! entries that are no longer the ones the step left stay as they are. A commit that git itself reports as failed
 //! but that moved `HEAD` is a landed commit: nothing is restored. This changes only what happens
 //! after a failed or interrupted commit; every successful path stays byte-identical to Python.
 
@@ -26,12 +27,12 @@ use std::path::{Path, PathBuf};
 use serde_json::{Map, Value};
 
 use crate::constants::{DEFAULT_STATE_PATH, STATE_LOCK_PATH};
-use crate::git::{run_text, GitEnv, GitRunner};
+use crate::git::{run_bytes, run_text, GitEnv, GitRunner};
 use crate::git_transitions as t;
 use crate::git_transitions_5b::head_sha_or_none;
 use crate::git_transitions_5c_claims::lifecycle_lock;
 use crate::pyfmt::os::py_join;
-use crate::pyfmt::{py_strip, py_truthy};
+use crate::pyfmt::{py_repr_str, py_strip, py_truthy};
 use crate::state_io::{
     acquire_state_lock, assert_technical_review_block_pins_monotonic, make_temp,
     publish_state_file, replace, write_flush_fsync,
@@ -43,14 +44,37 @@ use crate::wferr::Error;
 
 type R<T> = Result<T, Error>;
 
-/// What the state file and its index entry were before the write a step commits.
+/// One index entry of the state file.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct IndexEntry {
+    mode: String,
+    oid: String,
+    /// `0`, or `1` to `3` while a merge of the file is unresolved.
+    stage: String,
+    skip_worktree: bool,
+    assume_unchanged: bool,
+    intent_to_add: bool,
+}
+
+/// The empty blob (what `git add --intent-to-add` records) and the empty tree, by object format.
+const EMPTY_BLOB_AND_TREE: [(&str, &str); 2] = [
+    (
+        "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+    ),
+    (
+        "473a0f4c3be8a93681a267e3b1e9a7dcda1185436fe141f7749120a303721813",
+        "6ef19b41225c5369f1c104d45d8d85efa9b057b53b14b4b9b939dd74decc5321",
+    ),
+];
+
+/// What the state file and its index entries were before the write a step commits.
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Snapshot {
     /// The file's bytes (`None`: absent).
     bytes: Option<Vec<u8>>,
-    /// `git ls-files --stage -- <state>`: `"<mode> <sha> <stage>\t<path>"`, empty when the path is
-    /// not in the index.
-    index: String,
+    /// Every index entry of the path; empty when it is not in the index.
+    index: Vec<IndexEntry>,
 }
 
 /// The state of one locked run.
@@ -61,6 +85,8 @@ pub struct Txn<'a> {
     armed: Option<Snapshot>,
     /// The state file's bytes as the last [`Txn::publish_for_commit`] left them.
     published: Option<Vec<u8>>,
+    /// The state file's index entries as this step's staging left them.
+    staged: Option<Vec<IndexEntry>>,
     committed: bool,
 }
 
@@ -94,7 +120,7 @@ impl<'a> Txn<'a> {
     }
 
     /// [`Txn::publish`] of the write this step commits: remembers the state file and its index
-    /// entry first (under the same lock), so a failure before the commit lands restores both
+    /// entries first (under the same lock), so a failure before the commit lands restores both
     /// (OQ2).
     pub fn publish_for_commit(&mut self, mutator: impl FnOnce(&mut Value) -> R<Value>) -> R<Value> {
         let _lock = acquire_state_lock(&self.repo_root, Path::new(STATE_LOCK_PATH))?;
@@ -123,7 +149,8 @@ impl<'a> Txn<'a> {
     }
 
     /// Whether the index now holds `blob` for the state file (after the `git add`).
-    pub fn staged_blob_is(&self, blob: &str) -> R<bool> {
+    pub fn staged_blob_is(&mut self, blob: &str) -> R<bool> {
+        self.note_staged();
         let staged = run_text(
             self.git,
             &["git", "rev-parse", &format!(":{DEFAULT_STATE_PATH}")],
@@ -133,10 +160,19 @@ impl<'a> Txn<'a> {
         Ok(py_strip(&staged) == blob)
     }
 
-    /// Put the state file's index entry back to what it was before [`Txn::adopt_for_commit`].
+    /// Remember the state file's index entries as this step's staging left them: only these are
+    /// taken back when the step fails.
+    pub fn note_staged(&mut self) {
+        if self.armed.is_some() {
+            self.staged = self.index_entries().ok();
+        }
+    }
+
+    /// Put the state file's index entries back to what they were before
+    /// [`Txn::adopt_for_commit`].
     pub fn unstage(&self) {
         if let Some(snap) = &self.armed {
-            self.restore_index(snap);
+            let _ = self.restore_index(snap);
         }
     }
 
@@ -146,22 +182,88 @@ impl<'a> Txn<'a> {
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
             Err(e) => return Err(Error::Workflow(crate::pyfmt::os::oserror(&e, None, None))),
         };
-        let index = run_text(
-            self.git,
-            &["git", "ls-files", "--stage", "--", DEFAULT_STATE_PATH],
-            &self.repo_root,
-            GitEnv::Inherit,
-        )?;
         Ok(Snapshot {
             bytes,
-            index: py_strip(&index).to_owned(),
+            index: self.index_entries()?,
         })
+    }
+
+    /// Run git in the repository, with `input` on its standard input when given.
+    fn run_git(&self, argv: &[&str], input: Option<&str>) -> R<String> {
+        let input = input.map(str::as_bytes);
+        let out = run_bytes(self.git, argv, &self.repo_root, GitEnv::Inherit, input)?;
+        Ok(String::from_utf8_lossy(&out).into_owned())
+    }
+
+    /// Every index entry of the state file, with its marks. An entry that cannot be read in full,
+    /// or could not be put back as it is, is an error.
+    fn index_entries(&self) -> R<Vec<IndexEntry>> {
+        let argv = [
+            "git",
+            "ls-files",
+            "--stage",
+            "-v",
+            "-z",
+            "--",
+            DEFAULT_STATE_PATH,
+        ];
+        let listed = self.run_git(&argv, None)?;
+        let mut entries = Vec::new();
+        for line in listed.split_terminator('\0') {
+            let (head, path) = line.split_once('\t').unwrap_or((line, DEFAULT_STATE_PATH));
+            if path != DEFAULT_STATE_PATH {
+                continue; // GIT_ICASE_PATHSPECS
+            }
+            let fields: Vec<&str> = head.split(' ').collect();
+            let (tag, mode, oid, stage) = match fields[..] {
+                [tag @ ("H" | "h" | "S" | "s"), mode, oid, "0"] => (tag, mode, oid, "0"),
+                [tag @ "M", mode, oid, stage @ ("1" | "2" | "3")] => (tag, mode, oid, stage),
+                _ => {
+                    return Err(Error::builtin(
+                        "RuntimeError",
+                        format!(
+                            "the index entry of {DEFAULT_STATE_PATH} is not one this step can put \
+                             back: {}",
+                            py_repr_str(line)
+                        ),
+                    ))
+                }
+            };
+            entries.push(IndexEntry {
+                mode: mode.to_owned(),
+                oid: oid.to_owned(),
+                stage: stage.to_owned(),
+                skip_worktree: tag.eq_ignore_ascii_case("s"),
+                assume_unchanged: tag == "h" || tag == "s",
+                intent_to_add: stage == "0" && self.is_intent_to_add(oid)?,
+            });
+        }
+        Ok(entries)
+    }
+
+    /// Whether the entry with this object is an intent to add: it names the empty blob, and a
+    /// comparison that leaves such entries out does not show the path.
+    fn is_intent_to_add(&self, oid: &str) -> R<bool> {
+        let Some((_, tree)) = EMPTY_BLOB_AND_TREE.iter().find(|(blob, _)| *blob == oid) else {
+            return Ok(false);
+        };
+        let argv = [
+            "git",
+            "diff-index",
+            "--cached",
+            "--ita-invisible-in-index",
+            tree,
+            "--",
+            DEFAULT_STATE_PATH,
+        ];
+        Ok(self.run_git(&argv, None)?.is_empty())
     }
 
     /// Run a `git commit` argv; from here on a failure no longer restores anything. Returns the
     /// new `HEAD`. A commit is landed by what git did, not by what it said: when git fails after
     /// it moved `HEAD` (it can exit non-zero once the commit exists), the commit counts as made.
     pub fn commit(&mut self, argv: &[String]) -> R<String> {
+        self.note_staged();
         let refs: Vec<&str> = argv.iter().map(String::as_str).collect();
         let before = head_sha_or_none(self.git, Some(&self.repo_root));
         let ran = run_text(self.git, &refs, &self.repo_root, GitEnv::Inherit);
@@ -172,14 +274,19 @@ impl<'a> Txn<'a> {
         t::head_sha(self.git, &self.repo_root)
     }
 
-    /// Put the state file and its index entry back (OQ2), under the state lock and only while the
-    /// file is still what this step published. Best effort: a failure here leaves the step's own
-    /// refusal standing, as `state_transaction`'s `on_failure` does.
+    /// Put the state file and its index entries back (OQ2), under the state lock and only while the
+    /// file is still what this step published. The index goes first: when it cannot be put back,
+    /// or the process stops in between, the published write stays in the file, which the next run
+    /// recognises. Best effort: a failure here leaves the step's own refusal standing, as
+    /// `state_transaction`'s `on_failure` does.
     fn restore(&self, snap: &Snapshot) {
         let Ok(_lock) = acquire_state_lock(&self.repo_root, Path::new(STATE_LOCK_PATH)) else {
             return;
         };
         if std::fs::read(self.state_path()).ok() != self.published {
+            return;
+        }
+        if self.restore_index(snap).is_err() {
             return;
         }
         let path = self.state_path();
@@ -199,36 +306,79 @@ impl<'a> Txn<'a> {
                 let _ = std::fs::remove_file(&path);
             }
         }
-        self.restore_index(snap);
     }
 
-    fn restore_index(&self, snap: &Snapshot) {
-        let entry = snap.index.split_once('\t').map(|(head, _)| head.to_owned());
-        let argv: Vec<String> = match entry.as_deref().map(|h| h.split(' ').collect::<Vec<_>>()) {
-            Some(parts) if parts.len() == 3 => vec![
-                "git".into(),
-                "update-index".into(),
-                "--add".into(),
-                "--cacheinfo".into(),
-                format!("{},{},{}", parts[0], parts[1], DEFAULT_STATE_PATH),
-            ],
-            _ => vec![
-                "git".into(),
-                "update-index".into(),
-                "--force-remove".into(),
-                "--".into(),
-                DEFAULT_STATE_PATH.into(),
-            ],
+    /// Put the state file's index entries back to `snap`'s, only while they are the ones this step
+    /// left. Git offers no compare-and-write, so the comparison comes right before the write.
+    fn restore_index(&self, snap: &Snapshot) -> R<()> {
+        let now = self.index_entries()?;
+        if now == snap.index {
+            return Ok(());
+        }
+        let own = match &self.staged {
+            Some(staged) => now == *staged,
+            // the staging itself failed: it may have staged the published file all the same
+            None => {
+                let blob = self.run_git(&["git", "hash-object", "--", DEFAULT_STATE_PATH], None)?;
+                matches!(&now[..], [e] if e.stage == "0" && e.oid == py_strip(&blob))
+            }
         };
-        let refs: Vec<&str> = argv.iter().map(String::as_str).collect();
-        let _ = run_text(self.git, &refs, &self.repo_root, GitEnv::Inherit);
+        if !own {
+            return Ok(());
+        }
+        self.write_index(&snap.index)
+    }
+
+    /// Make `entries` the state file's index entries. One git call, so one replacement of the
+    /// index, except for an intent to add, which only `git add` can record.
+    fn write_index(&self, entries: &[IndexEntry]) -> R<()> {
+        const PATH: &str = DEFAULT_STATE_PATH;
+        // core.ignoreStat would mark every entry written here as assume-unchanged
+        let update = ["git", "-c", "core.ignoreStat=false", "update-index"];
+        let mut argv = update.to_vec();
+        let remove = [&update[..], &["--force-remove", "--", PATH]].concat();
+        let entry = match entries {
+            [] => return self.run_git(&remove, None).map(drop),
+            [entry] if entry.stage == "0" => entry,
+            unmerged => {
+                let mut lines = format!("0 {}\t{PATH}\0", "0".repeat(unmerged[0].oid.len()));
+                for e in unmerged {
+                    lines += &format!("{} {} {}\t{PATH}\0", e.mode, e.oid, e.stage);
+                }
+                argv.extend(["-z", "--index-info"]);
+                return self.run_git(&argv, Some(&lines)).map(drop);
+            }
+        };
+        let info = format!("{},{},{PATH}", entry.mode, entry.oid);
+        if entry.intent_to_add {
+            self.run_git(&remove, None)?;
+            let chmod = if entry.mode == "100755" {
+                "--chmod=+x"
+            } else {
+                "--chmod=-x"
+            };
+            self.run_git(&["git", "add", "-f", "-N", chmod, "--", PATH], None)?;
+            if !entry.skip_worktree && !entry.assume_unchanged {
+                return Ok(());
+            }
+        } else {
+            argv.extend(["--add", "--cacheinfo", &info]);
+        }
+        // each mark applies to the paths after it, in order
+        if entry.skip_worktree {
+            argv.extend(["--skip-worktree", PATH]);
+        }
+        if entry.assume_unchanged {
+            argv.extend(["--assume-unchanged", PATH]);
+        }
+        self.run_git(&argv, None).map(drop)
     }
 }
 
 /// Run `body` with the step's locks: the lifecycle lock of `lifecycle` first, for the whole body,
 /// when given; the state lock only inside each [`Txn::publish`]. A failure (an error or a panic)
 /// after [`Txn::publish_for_commit`] and before a commit lands restores the state file and its
-/// index entry, under the state lock.
+/// index entries, under the state lock.
 pub fn with_locks<T>(
     git: &dyn GitRunner,
     temp: &dyn TempRoot,
@@ -244,6 +394,7 @@ pub fn with_locks<T>(
             repo_root: repo_root.to_path_buf(),
             armed: None,
             published: None,
+            staged: None,
             committed: false,
         };
         let attempt = catch_unwind(AssertUnwindSafe(|| body(&mut txn)));
@@ -372,7 +523,7 @@ mod tests {
     use super::*;
     use serde_json::json;
 
-    use crate::git::SystemGit;
+    use crate::git::{start_thread, GitCommand, GitOutput, RunFailure, SystemGit};
     use crate::state_io::held_primitives;
     use crate::temp::SystemTempRoot;
     use crate::testdir::TestDir;
@@ -587,6 +738,7 @@ mod tests {
             repo_root: dir.to_path_buf(),
             armed: None,
             published: None,
+            staged: None,
             committed: false,
         };
         // another writer got in after the verification: nothing is adopted
@@ -601,5 +753,228 @@ mod tests {
         assert!(!txn.staged_blob_is(&blob).unwrap());
         txn.unstage();
         assert!(sh(&dir, &["diff", "--cached", "--name-only"]).is_empty());
+    }
+
+    /// What the index says of the state file: its entries with their marks, and whether a
+    /// comparison that leaves intents to add out shows the path.
+    fn index_of(dir: &Path) -> String {
+        sh(
+            dir,
+            &["ls-files", "--stage", "-v", "--", DEFAULT_STATE_PATH],
+        ) + &sh(
+            dir,
+            &[
+                "diff-index",
+                "--cached",
+                "--ita-invisible-in-index",
+                EMPTY_BLOB_AND_TREE[0].1,
+                "--",
+                DEFAULT_STATE_PATH,
+            ],
+        )
+    }
+
+    /// Stage the state file as the scoped staging does: a new entry, without marks.
+    fn stage_entry(dir: &Path) {
+        let blob = sh(dir, &["hash-object", "-w", DEFAULT_STATE_PATH]);
+        let info = format!("100644,{},{DEFAULT_STATE_PATH}", blob.trim());
+        sh(dir, &["update-index", "--add", "--cacheinfo", &info]);
+    }
+
+    fn index_info(dir: &Path, lines: &str) {
+        let git = SystemGit::default();
+        let argv = [
+            "git",
+            "-c",
+            "core.ignoreStat=false",
+            "update-index",
+            "--index-info",
+        ];
+        run_bytes(&git, &argv, dir, GitEnv::Inherit, Some(lines.as_bytes())).unwrap();
+    }
+
+    #[test]
+    fn a_failed_step_restores_every_form_of_index_entry() {
+        const P: &str = DEFAULT_STATE_PATH;
+        let unmerged = |stages: &'static [(u8, &str)]| {
+            let stages: Vec<(u8, String)> =
+                stages.iter().map(|(n, m)| (*n, (*m).to_owned())).collect();
+            move |dir: &Path| {
+                let blob = |text: &str| {
+                    std::fs::write(dir.join("side"), text).unwrap();
+                    sh(dir, &["hash-object", "-w", "side"]).trim().to_owned()
+                };
+                let mut lines = format!("0 {}\t{P}\n", "0".repeat(40));
+                for (stage, mode) in &stages {
+                    let oid = blob(&format!("side {stage}"));
+                    lines += &format!("{mode} {oid} {stage}\t{P}\n");
+                }
+                index_info(dir, &lines);
+            }
+        };
+        let marks = |marks: &'static [&str]| {
+            move |dir: &Path| {
+                for mark in marks {
+                    sh(dir, &["update-index", mark, P]);
+                }
+            }
+        };
+        let intent = |marks: &'static [&str], chmod: &'static str| {
+            move |dir: &Path| {
+                sh(dir, &["rm", "-q", "--cached", P]);
+                sh(dir, &["add", "-N", chmod, "--", P]);
+                for mark in marks {
+                    sh(dir, &["update-index", mark, P]);
+                }
+            }
+        };
+        type Setup = Box<dyn Fn(&Path)>;
+        let forms: Vec<(&str, Setup)> = vec![
+            ("clean", Box::new(|_: &Path| ())),
+            (
+                "absent",
+                Box::new(|d: &Path| drop(sh(d, &["rm", "-q", "--cached", P]))),
+            ),
+            (
+                "mode",
+                Box::new(|d: &Path| drop(sh(d, &["update-index", "--chmod=+x", P]))),
+            ),
+            (
+                "both sides",
+                Box::new(unmerged(&[(1, "100644"), (2, "100755"), (3, "100644")])),
+            ),
+            (
+                "deleted by them",
+                Box::new(unmerged(&[(1, "100644"), (2, "100644")])),
+            ),
+            (
+                "deleted by us",
+                Box::new(unmerged(&[(1, "100644"), (3, "100755")])),
+            ),
+            (
+                "added by both",
+                Box::new(unmerged(&[(2, "100644"), (3, "100644")])),
+            ),
+            ("added by us", Box::new(unmerged(&[(2, "100644")]))),
+            ("added by them", Box::new(unmerged(&[(3, "100644")]))),
+            ("base only", Box::new(unmerged(&[(1, "100644")]))),
+            ("skip", Box::new(marks(&["--skip-worktree"]))),
+            ("assume", Box::new(marks(&["--assume-unchanged"]))),
+            (
+                "two marks",
+                Box::new(marks(&["--skip-worktree", "--assume-unchanged"])),
+            ),
+            ("intent", Box::new(intent(&[], "--chmod=-x"))),
+            ("intent, mode", Box::new(intent(&[], "--chmod=+x"))),
+            (
+                "intent, marks",
+                Box::new(intent(
+                    &["--skip-worktree", "--assume-unchanged"],
+                    "--chmod=-x",
+                )),
+            ),
+        ];
+        for (name, setup) in &forms {
+            let dir = repo("txn-forms");
+            // every entry this user's git writes would be marked assume-unchanged
+            sh(&dir, &["config", "core.ignoreStat", "true"]);
+            sh(&dir, &["update-index", "--no-assume-unchanged", P]);
+            setup(&dir);
+            let before = (index_of(&dir), std::fs::read(dir.join(P)).unwrap());
+            let git = SystemGit::default();
+            let result: Result<(), StepError> =
+                with_locks(&git, &SystemTempRoot, &dir, None, |txn| {
+                    txn.publish_for_commit(write_x)?;
+                    stage_entry(&dir);
+                    assert_ne!(index_of(&dir), before.0, "{name}");
+                    txn.note_staged();
+                    Err(crate::step_cli::refusal("X", "refused"))
+                });
+            assert!(result.is_err());
+            let after = (index_of(&dir), std::fs::read(dir.join(P)).unwrap());
+            assert_eq!(after, before, "{name}");
+        }
+    }
+
+    #[test]
+    fn index_entries_that_changed_after_the_staging_stay() {
+        let dir = repo("txn-other-entry");
+        let git = SystemGit::default();
+        let result: Result<(), StepError> = with_locks(&git, &SystemTempRoot, &dir, None, |txn| {
+            txn.publish_for_commit(write_x)?;
+            stage_entry(&dir);
+            txn.note_staged();
+            sh(&dir, &["update-index", "--chmod=+x", DEFAULT_STATE_PATH]);
+            Err(crate::step_cli::refusal("X", "refused"))
+        });
+        assert!(result.is_err());
+        assert!(index_of(&dir).starts_with("H 100755 "));
+    }
+
+    #[test]
+    fn index_entries_that_cannot_be_read_refuse_before_the_write() {
+        let dir = repo("txn-unread");
+        let before = std::fs::read(dir.join(DEFAULT_STATE_PATH)).unwrap();
+        std::fs::write(dir.join(".git/index"), "no index").unwrap();
+        let git = SystemGit::default();
+        let result: Result<(), StepError> = with_locks(&git, &SystemTempRoot, &dir, None, |txn| {
+            txn.publish_for_commit(write_x)?;
+            Ok(())
+        });
+        assert!(result.is_err());
+        assert_eq!(std::fs::read(dir.join(DEFAULT_STATE_PATH)).unwrap(), before);
+    }
+
+    /// Has the system refuse the `nth` thread of a `git commit`.
+    struct RefusedThread(SystemGit, usize);
+
+    impl GitRunner for RefusedThread {
+        fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+            let commit = cmd.args.first().is_some_and(|a| a == "commit");
+            let started = std::cell::Cell::new(0);
+            self.0.run_with(cmd, &|job| {
+                if commit && started.replace(started.get() + 1) == self.1 {
+                    return Err(std::io::Error::from_raw_os_error(11));
+                }
+                start_thread(job)
+            })
+        }
+    }
+
+    #[test]
+    fn a_refused_thread_leaves_no_commit_behind() {
+        for nth in 0..2 {
+            let dir = repo("txn-thread");
+            // written by another program, so that no thread here holds it open when git runs it
+            let script = "mkdir -p .git/hooks && cd .git/hooks && \
+                printf '#!/bin/sh\\n: > .git/ran\\nsleep 1\\n' > pre-commit && chmod +x pre-commit";
+            let made = std::process::Command::new("sh")
+                .args(["-c", script])
+                .current_dir(&*dir)
+                .status();
+            assert!(made.unwrap().success());
+            let state = || {
+                (
+                    sh(&dir, &["rev-parse", "HEAD"]),
+                    index_of(&dir),
+                    std::fs::read(dir.join(DEFAULT_STATE_PATH)).unwrap(),
+                )
+            };
+            let before = state();
+            let git = RefusedThread(SystemGit::default(), nth);
+            let result: Result<String, StepError> =
+                with_locks(&git, &SystemTempRoot, &dir, None, |txn| {
+                    txn.publish_for_commit(write_x)?;
+                    sh(&dir, &["add", "--", DEFAULT_STATE_PATH]);
+                    Ok(txn.commit(&commit_argv("s", &[], &["T: 1".into()]))?)
+                });
+            let Err(StepError::Raised(error)) = result else {
+                panic!("the step fails");
+            };
+            assert_eq!(error.class_name(), "BlockingIOError");
+            std::thread::sleep(std::time::Duration::from_millis(2000));
+            assert!(!dir.join(".git/ran").exists(), "git commit never ran");
+            assert_eq!(state(), before);
+        }
     }
 }

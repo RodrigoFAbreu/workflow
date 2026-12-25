@@ -1,0 +1,16 @@
+{
+  "commit": null,
+  "evidence": {
+    "holder": "the requester's HEAD was detached, so its branch cannot be checked",
+    "literal": "clear amendment witness wi <DIGEST>",
+    "requester_branch": null,
+    "requester_worktree": "<CWD>",
+    "seq": 1,
+    "skipped_worktrees": []
+  },
+  "message": "'wi': amendment seq 1 is open (requested from worktree '<CWD>', branch None): the requester's HEAD was detached, so its branch cannot be checked -- a second amendment request would fork amendment_history; if that amendment was abandoned, clear the witness with the literal 'clear amendment witness wi <DIGEST>'",
+  "ok": false,
+  "refusal": "AmendmentInFlightError",
+  "state_changed": false,
+  "step": "amendment request"
+}

@@ -39,6 +39,7 @@ use crate::git_transitions_5b::PathClasses;
 use crate::git_transitions_5c as h;
 use crate::git_transitions_5c_claims as c;
 use crate::ids::IdSource;
+use crate::pure_state::amendment::{none_witness, witness_without_previous};
 use crate::pure_state::bundle_generation::bundle_generation_record_role;
 use crate::pure_state::literals::{
     claim_reference, guard_clearance_authorization_literal, guard_release_authorization_literal,
@@ -1417,12 +1418,17 @@ pub fn publish_amendment_witness(
     assert_not_symlink(&path, "amendment witness")?;
     mkdir_parents_exist_ok(&parent)?;
     let payload = format!("{}\n", dumps_indent2_sorted(witness)?);
+    write_witness_bytes(temp, &path, payload.as_bytes())
+}
+
+fn write_witness_bytes(temp: &dyn TempRoot, path: &Path, payload: &[u8]) -> R<()> {
+    let parent = py_parent(path);
     let (tmp, mut file) = make_temp(temp, &parent, ".amendment-", ".tmp")?;
     let attempt = (|| -> Result<(), WorkflowError> {
-        write_flush_fsync(&mut file, payload.as_bytes())
+        write_flush_fsync(&mut file, payload)
             .map_err(|e| crate::pyfmt::os::oserror(&e, None, None))?;
         drop(file);
-        replace(&tmp, &path)
+        replace(&tmp, path)
     })();
     if let Err(e) = attempt {
         unlink_missing_ok(&tmp)?;
@@ -1430,6 +1436,43 @@ pub fn publish_amendment_witness(
     }
     fsync_dir(&parent)?;
     Ok(())
+}
+
+/// Put the witness file back to `before`, its bytes before a request opened it (`None`: there was
+/// no file), only while it still holds `opened`, the bytes that request wrote. When another witness
+/// had taken the place of `before` by then, that one (the opened witness's `previous`) goes back
+/// instead. Only called while holding the lifecycle lock (9).
+pub fn withdraw_opened_witness(
+    git: &dyn GitRunner,
+    temp: &dyn TempRoot,
+    repo_root: &Path,
+    work_item_id: &str,
+    opened: &[u8],
+    before: Option<&[u8]>,
+) -> R<()> {
+    b::assert_lifecycle_lock_held(git, repo_root, work_item_id)?;
+    if b::read_amendment_witness_bytes(git, repo_root, work_item_id)?.as_deref() != Some(opened) {
+        return Ok(());
+    }
+    let Some(witness) = read_amendment_witness(git, repo_root, work_item_id)? else {
+        return Ok(());
+    };
+    let replaced = match before {
+        // a request that finds no file replaces the empty witness
+        None => Some(none_witness(&str_value(work_item_id))),
+        Some(bytes) => crate::state_io::loads_raw(bytes)
+            .ok()
+            .and_then(|w| witness_without_previous(&w).ok()),
+    };
+    if !replaced.is_some_and(|w| py_eq(&w, &witness["previous"])) {
+        return rollback_witness(git, temp, repo_root, work_item_id, &witness).map(drop);
+    }
+    let path = b::amendment_witness_path(git, repo_root, work_item_id)?;
+    if let Some(bytes) = before {
+        return write_witness_bytes(temp, &path, bytes);
+    }
+    unlink_missing_ok(&path)?;
+    Ok(fsync_dir(&py_parent(&path))?)
 }
 
 /// `_rollback_witness(repo_root, work_item_id, witness, probe)` (workflow_state.py:8602):
@@ -1996,6 +2039,42 @@ mod tests {
         assert!(!id_matches(None, &json!("w1")));
         assert!(!id_matches(Some("5"), &json!(5)));
         assert!(!id_matches(None, &json!(false)));
+    }
+
+    #[test]
+    fn a_request_that_found_no_witness_file_gives_back_what_it_replaced() {
+        let dir = TestDir::new("withdraw");
+        init(&dir);
+        let root = std::fs::canonicalize(&dir).unwrap();
+        let (git, temp) = (SystemGit::default(), FixedRootTemp::new(&root));
+        let path = b::amendment_witness_path(&git, &root, "w1").unwrap();
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        // The lock itself would refuse while another test of this process holds one.
+        let lock = b::lifecycle_lock_path(&git, &root, "w1").unwrap();
+        let _held = crate::state_io::PrimitiveHeld::new("9", &path_text(&lock));
+        let none = none_witness(&json!("w1"));
+        let witness = |seq: i64, status: &str, previous: &Value| {
+            let mut w = none.clone();
+            w["amendment_seq"] = json!(seq);
+            w["status"] = json!(status);
+            w["amendment_base_commit"] = json!("0".repeat(40));
+            w["request_projection_sha256"] = json!("1".repeat(64));
+            w["requested_at"] = json!("t");
+            w["previous"] = previous.clone();
+            w
+        };
+        let mut resolved = witness(1, "RESOLVED", &Value::Null);
+        resolved["resolved_at_plan_revision"] = json!(2);
+        resolved["resolution_projection_sha256"] = json!("2".repeat(64));
+        for (seq, previous, left) in [(1, &none, None), (2, &resolved, Some(&resolved))] {
+            publish_amendment_witness(&git, &temp, &root, "w1", &witness(seq, "OPEN", previous))
+                .unwrap();
+            let opened = std::fs::read(&path).unwrap();
+            withdraw_opened_witness(&git, &temp, &root, "w1", &opened, None).unwrap();
+            let now = std::fs::read(&path).ok();
+            let now = now.map(|raw| serde_json::from_slice::<Value>(&raw).unwrap());
+            assert_eq!(now.as_ref(), left, "{seq}");
+        }
     }
 
     #[test]
