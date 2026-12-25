@@ -13,10 +13,13 @@ Crates, under `crates/`:
   `ast.parse` (D-017), standard library only, with PSF-derived code
   (`crates/workflow-pyast/NOTICE`, `crates/workflow-pyast/docs/PYAST.md`);
   `workflow-core` depends on it (the `pyast.*` parity ops).
+- `workflow-platform`: platform services for the Manager and the Controller, now the HTTPS client
+  (`crates/workflow-platform/docs/HTTPS.md`). `workflow` and `workflow-core` must not depend on it.
 
 The toolchain is pinned in `rust-toolchain.toml`; the external dependencies are
-`serde_json` (D-008) and `sha2` (the digests of `workflow_fingerprint`), and
-`deny.toml` configures cargo-deny.
+`serde_json` (D-008), `sha2` (the digests of `workflow_fingerprint`) and, in
+`workflow-platform` only, `ureq`, `rustls` and `aws-lc-rs`,
+which need a C compiler to build. `deny.toml` configures cargo-deny.
 
 CI: `.github/workflows/rust.yml`, called by `ci.yml`'s `rust` job when
 anything under `rust/` changes. `ci/affected_crates.py` picks the crates that

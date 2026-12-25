@@ -1,0 +1,15 @@
+[package]
+name = "workflow-platform"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Platform services for the Workflow Manager and Workflow Controller ports: HTTPS"
+
+# The owner approved these crates and what they pull in (docs/HTTPS.md, "Dependencies").
+# `workflow` and `workflow-core` must never depend on this crate.
+[dependencies]
+ureq = { version = "=3.6.0", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "=0.23.49", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+# The version that rustls uses. This crate itself uses only its SHA-1, for the file names of
+# certificates (src/https/certificate.rs).
+aws-lc-rs = { version = "=1.20.0", default-features = false, features = ["aws-lc-sys"] }
