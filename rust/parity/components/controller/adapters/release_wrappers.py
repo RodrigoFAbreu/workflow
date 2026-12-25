@@ -413,15 +413,20 @@ def answer(plan, rule, program, argv, earlier):
 # --------------------------------------------------------------------- one call
 
 def install(scene, without, cache):
-    folder = scene.root / "bin"
+    folder, written = scene.root / "bin", scene.root / "bin.new"
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir()
+    written.mkdir()
     for program in PROGRAMS:
         if program != without:
-            target = folder / program
-            target.write_text(SHIM.format(python=sys.executable, real=scene.real, folder=str(Path(__file__).resolve().parent),
-                                          cache=cache, control=str(scene.root / "control"), program=program), "utf-8")
-            target.chmod(0o755)
+            (written / program).write_text(SHIM.format(
+                python=sys.executable, real=scene.real, folder=str(Path(__file__).resolve().parent),
+                cache=cache, control=str(scene.root / "control"), program=program), "utf-8")
+    # Several scenes run at once, each in a thread. A child that another thread starts holds what this
+    # process has open for writing until its `exec`, and a program that is open for writing cannot be
+    # started ("Text file busy"). So another process writes the programs that are started.
+    subprocess.run(["install", "-m", "755", "-t", folder, *sorted(written.iterdir())], check=True)
+    shutil.rmtree(written)
 
 
 def start(scene, spec, command, stop=None):
@@ -496,12 +501,12 @@ def masked(text, root):
 
 
 def stopped(scene, spec, command, stop):
-    """The copy of the scene after a stop at one process: what was left, or None when nothing was
-    stopped, because there are fewer processes."""
+    """The copy of the scene after a stop at one process: what was left, or None and the answer of
+    the side when nothing was stopped, because there were fewer processes."""
     place = scene.copy(Path(os.environ["HOME"]).resolve() / "-".join(["stop", *map(str, stop)]) / "scene")
     done, entries = start(place, spec, command, stop)
     if done.returncode == 0:
-        return place, None, [], []
+        return place, None, [masked(done.stdout.decode("utf-8", "replace"), place.root)], []
     last = processes(entries[-1:], place.root)[-1].strip()
     state = [masked(line, place.root) for line in place.state()]
     return place, last, [line for line in state if not line.startswith("tmp: ")], \
@@ -534,7 +539,7 @@ def stop_everywhere(scene, stops, command, out):
     before = [masked(line, scene.root) for line in before]
     for (when, number), (place, last, state, left) in zip(points, found):
         if last is None:
-            raise SystemExit(f"process {number} was not reached again")
+            raise SystemExit(f"process {number} was not reached again: {state[0][:2000]}")
         out.append(f"== stopped {when} process {number}: {masked(last, place.root)}")
         out += [f"   left {line}" for line in left]
         key = "\n".join(state)
