@@ -1,0 +1,6 @@
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+refusing to update: this release needs paths the repository is using for something else:
+  occupied: docs/ai-workflow/parity.schema.json (the repository has its own file here)
+  occupied: scripts/parity_state.py (the repository has its own file here)
+  occupied: ../x (it leads outside the repository)
+next: nothing was changed, and --force cannot go past this. Where a line names a link you made, put a file or folder in its place. Where it names a path you do not know, do not trust this repository's `.workflow-manager/installation.json`

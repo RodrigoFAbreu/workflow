@@ -1,0 +1,48 @@
+{
+ "id": "m9b-adopt-empty-object-confirm",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "installed-90.1.0",
+   "--step",
+   "[\"write\", \"target/.workflow-manager/retention-policy.json\", \"{}\"]",
+   "--still",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "adopt-retention-policy",
+   "target",
+   "--confirm",
+   "Adopt the retention policy 000000000000."
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "installed-90.1.0",
+   "--step",
+   "[\"write\", \"target/.workflow-manager/retention-policy.json\", \"{}\"]",
+   "--still",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "adopt-retention-policy",
+   "target",
+   "--confirm",
+   "Adopt the retention policy 000000000000."
+  ]
+ }
+}

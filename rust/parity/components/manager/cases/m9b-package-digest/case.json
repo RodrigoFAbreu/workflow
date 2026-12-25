@@ -1,0 +1,44 @@
+{
+ "id": "m9b-package-digest",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--source",
+   "90.1.0",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "package",
+   "verify",
+   "source/90.1.0/workflow-90.1.0.tar.gz",
+   "--sha256",
+   "e10c26cd444ee280f33bd88acc84c05972d3532b9438086cf00995d65f4702af"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--source",
+   "90.1.0",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "package",
+   "verify",
+   "source/90.1.0/workflow-90.1.0.tar.gz",
+   "--sha256",
+   "e10c26cd444ee280f33bd88acc84c05972d3532b9438086cf00995d65f4702af"
+  ]
+ }
+}

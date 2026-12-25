@@ -1,0 +1,29 @@
+would update target from workflow 90.1.0 to workflow 7     (dry run: nothing written)
+  would remove .claude/commands/parity-old.md
+  would add .claude/commands/parity-review.md
+  would update docs/ai-workflow/parity.schema.json
+  would update scripts/parity_state.py
+  would append .gitignore workflow entries
+  would replace managed CLAUDE.md section
+left alone:
+  .claude/commands/parity-plan.md   already identical to the release
+  .github/workflows/workflow-conformance.yml   already identical to the release
+  docs/ai-workflow/PARITY_LEDGER.md   already identical to the release
+  scripts/parity-tool.sh   already identical to the release
+  docs/ai-workflow/WORKFLOW_STATE.json   repository-local state
+  docs/ai-workflow/WORKFLOW_CONFIG.json   repository-local state
+  docs/ACTIVE_MILESTONE.md   repository-local state
+  .gitignore   the repository's own text outside the managed entries
+  CLAUDE.md   the repository's own text outside the managed entries
+  .ai-review/   the Workflow's runtime workspace
+
+$ --release-dir release update target
+updated target to workflow 7
+  removed .claude/commands/parity-old.md
+  added .claude/commands/parity-review.md
+  updated docs/ai-workflow/parity.schema.json
+  updated scripts/parity_state.py
+  appended .gitignore workflow entries
+  replaced managed CLAUDE.md section
+next: run `workflow-manager --release-dir release verify target`, then review and commit what changed (`git -C target status`)
+exit 0

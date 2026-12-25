@@ -13,6 +13,7 @@ A step is a JSON list. A path is relative to the working directory; one that sta
     ["manifest", PATH, {...}]       a JSON file with these fields changed
     ["checkout", NAME, KIND]        a Git checkout of the Manager: tagged, dirty or untagged
     ["commit"]
+    ["git", ARGUMENT, ...]  Git in target/
 """
 import codecs
 import hashlib
@@ -155,6 +156,8 @@ def apply(text, commit):
         checkout(args[0], args[1], commit)
     elif kind == "commit":
         commit(Path("target"))
+    elif kind == "git":
+        subprocess.run(["git", "-C", "target", *args], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
         path = Path(decoded(args[0]))
         if kind == "write":

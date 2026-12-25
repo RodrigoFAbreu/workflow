@@ -1,6 +1,7 @@
 //! What no parity case can show: a Ctrl-C while the program waits for Git, for the release's
-//! retention script or for the release source. It ends the program as a Ctrl-C does, and nothing
-//! is reported as a finding.
+//! retention script or for the release source, while it writes an installation and while it
+//! unpacks a package. It ends the program as a Ctrl-C does, and nothing is reported as a
+//! finding. Once an installation is being written it is written completely.
 
 use std::fs;
 use std::io::Read;
@@ -10,7 +11,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-use workflow_manager::install::{bootstrap, Origin};
+use workflow_manager::install::{bootstrap, verify, Origin};
 use workflow_manager::release::{Release, CLAUDE_TEMPLATE, GITIGNORE_TEMPLATE, STATE_TEMPLATES};
 use workflow_platform::process::Interrupts;
 use workflow_pyvalue::value::Value;
@@ -36,59 +37,79 @@ fn sh(script: &str, arguments: &[&Path]) {
     assert!(done.status.success(), "{done:?}");
 }
 
-/// The repository `target`, installed from the release directory `release` of version 1.0.0.
-fn installed(name: &str) -> Scratch {
-    let folder = std::env::temp_dir().join(format!("wm-int-{name}-{}", std::process::id()));
-    fs::create_dir(&folder).unwrap();
-    let scratch = Scratch(folder);
-    let release = scratch.0.join("release");
-    fs::create_dir(&release).unwrap();
-    let marker = scratch.0.join("started");
-    let script = format!(
-        "import time\nopen({:?}, 'w').close()\ntime.sleep({SLEEP})\n",
-        marker.to_str().unwrap()
-    );
-    let listed = |target: &str, content: &str| {
-        let location = target.replace('/', "_");
-        fs::write(release.join(&location), content).unwrap();
-        let digest = sha256(&release.join(&location));
+/// A release directory of `version` whose artifacts are these target paths, all with `content`.
+fn release(folder: &Path, version: &str, artifacts: &[String], content: &str) {
+    fs::create_dir(folder).unwrap();
+    // Every artifact is the one file.
+    fs::write(folder.join("payload"), content).unwrap();
+    // With the marker, so that an update finds the section of the installed `CLAUDE.md` again.
+    let template = "x\n<!-- workflow-manager:end -->\n";
+    fs::write(folder.join("template"), template).unwrap();
+    let record = |target: &str, location: &str, content: &str, digest: &str| {
         format!(
             r#"{{"target_path":"{target}","location":"{location}","sha256":"{digest}","size":{},"executable":false,"category":"distribution"}}"#,
             content.len()
         )
     };
-    // Files of this test's own release, not of the repository.
-    let installed = |name: &str, content: &str| listed(&format!("scripts/{name}"), content);
-    let artifacts = [
-        installed("workflow_retention.py", &script),
-        installed("workflow_forge.py", "# the forge\n"),
-    ];
+    let payload = sha256(&folder.join("payload"));
+    let artifacts: Vec<String> = artifacts
+        .iter()
+        .map(|target| record(target, "payload", content, &payload))
+        .collect();
+    let blank = sha256(&folder.join("template"));
     let templates: Vec<String> = STATE_TEMPLATES
         .iter()
         .chain(&[GITIGNORE_TEMPLATE, CLAUDE_TEMPLATE])
-        .map(|target| listed(target, "x\n"))
+        .map(|target| record(target, "template", template, &blank))
         .collect();
     let manifest = format!(
-        r#"{{"workflow_version":"1.0.0","upstream":{{}},"artifacts":[{}],"templates":[{}]}}"#,
+        r#"{{"workflow_version":"{version}","upstream":{{}},"artifacts":[{}],"templates":[{}]}}"#,
         artifacts.join(","),
         templates.join(",")
     );
-    fs::write(release.join("manifest.json"), manifest).unwrap();
+    fs::write(folder.join("manifest.json"), manifest).unwrap();
+}
+
+/// A folder with the release `release` of version 1.0.0, whose retention script sleeps, the
+/// empty repository `target` and a pin file without releases.
+fn prepared(name: &str) -> Scratch {
+    let folder = std::env::temp_dir().join(format!("wm-int-{name}-{}", std::process::id()));
+    fs::create_dir(&folder).unwrap();
+    let scratch = Scratch(folder);
+    let marker = scratch.0.join("started");
+    let script = format!(
+        "import time\nopen({:?}, 'w').close()\ntime.sleep({SLEEP})\n",
+        marker.to_str().unwrap()
+    );
+    // Files of this test's own release, not of the repository.
+    let installed = |name: &str| format!("scripts/{name}");
+    let artifacts = [
+        installed("workflow_retention.py"),
+        installed("workflow_forge.py"),
+    ];
+    release(&scratch.0.join("release"), "1.0.0", &artifacts, &script);
     let target = scratch.0.join("target");
     fs::create_dir(&target).unwrap();
     sh(r#"git init -q "$1""#, &[&target]);
-    let release = Release::new(&release).unwrap();
-    let from = Origin {
-        release: &release,
-        source: &Value::None,
-    };
-    let now = Some("2000-01-01T00:00:00Z");
-    bootstrap(&target, from, "full", false, now, &Interrupts::never()).unwrap();
     fs::write(
         scratch.0.join("pins.json"),
         r#"{"schema_version":1,"repository":"a/b","releases":{}}"#,
     )
     .unwrap();
+    scratch
+}
+
+/// [`prepared`], with `target` installed from the release.
+fn installed(name: &str) -> Scratch {
+    let scratch = prepared(name);
+    let release = Release::new(&scratch.0.join("release")).unwrap();
+    let from = Origin {
+        release: &release,
+        source: &Value::None,
+    };
+    let now = Some("2000-01-01T00:00:00Z");
+    let target = scratch.0.join("target");
+    bootstrap(&target, from, "full", false, now, &Interrupts::never()).unwrap();
     scratch
 }
 
@@ -102,9 +123,21 @@ fn sha256(path: &Path) -> String {
 fn interrupted(
     scratch: &Scratch,
     arguments: &[&str],
-    path: Option<String>,
+    environment: &[(&str, String)],
+    alone: bool,
+    started: impl FnMut() -> bool,
+) -> String {
+    signalled(scratch, arguments, environment, alone, started, || {})
+}
+
+/// [`interrupted`], with `sent` called as soon as the signal is on its way.
+fn signalled(
+    scratch: &Scratch,
+    arguments: &[&str],
+    environment: &[(&str, String)],
     alone: bool,
     mut started: impl FnMut() -> bool,
+    sent: impl FnOnce(),
 ) -> String {
     let program = env!("CARGO_BIN_EXE_workflow-manager-parity-cli");
     let mut command = Command::new("env");
@@ -118,9 +151,7 @@ fn interrupted(
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .process_group(0);
-    if let Some(path) = path {
-        command.env("PATH", path);
-    }
+    command.envs(environment.iter().map(|(name, value)| (name, value)));
     let mut child = command.spawn().unwrap();
     let begun = Instant::now();
     while !started() {
@@ -128,7 +159,7 @@ fn interrupted(
             panic!("ended by itself: {:?}", child.wait_with_output().unwrap());
         }
         assert!(begun.elapsed() < Duration::from_secs(30), "never started");
-        std::thread::sleep(Duration::from_millis(20));
+        std::thread::sleep(Duration::from_millis(1));
     }
     let id = child.id();
     let whom = if alone {
@@ -136,11 +167,12 @@ fn interrupted(
     } else {
         format!("-{id}")
     };
-    let sent = Command::new("kill")
+    let killed = Command::new("kill")
         .args(["-s", "INT", "--", &whom])
         .status()
         .unwrap();
-    assert!(sent.success());
+    sent();
+    assert!(killed.success());
     let done = child.wait_with_output().unwrap();
     assert!(begun.elapsed() < Duration::from_secs(45), "waited it out");
     assert_eq!(done.status.signal(), Some(SIGINT), "{done:?}");
@@ -149,9 +181,8 @@ fn interrupted(
     String::from_utf8_lossy(&done.stdout).into_owned()
 }
 
-#[test]
-fn a_ctrl_c_during_git_is_no_finding() {
-    let scratch = installed("git");
+/// A `git` that says in `started` that it runs, and then only sleeps: the environment to find it.
+fn sleeping_git(scratch: &Scratch) -> ((&'static str, String), PathBuf) {
     let bin = scratch.0.join("bin");
     fs::create_dir(&bin).unwrap();
     let marker = scratch.0.join("git-started");
@@ -159,9 +190,136 @@ fn a_ctrl_c_during_git_is_no_finding() {
         format!(r#"printf '#!/bin/sh\n: >"%s"\nexec sleep {SLEEP}\n' "$2" >"$1"; chmod 755 "$1""#);
     sh(&fake, &[&bin.join("git"), &marker]);
     let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap());
+    (("PATH", path), marker)
+}
+
+/// The names in `folder`, without `.git`, and the bytes of each file: what a command could change.
+fn contents(folder: &Path) -> Vec<(PathBuf, Vec<u8>)> {
+    let mut found = Vec::new();
+    let mut folders = vec![folder.to_path_buf()];
+    while let Some(next) = folders.pop() {
+        for entry in fs::read_dir(next).unwrap() {
+            let path = entry.unwrap().path();
+            if path.ends_with(".git") {
+                continue;
+            }
+            if path.is_dir() {
+                folders.push(path.clone());
+                found.push((path, Vec::new()));
+            } else {
+                let data = fs::read(&path).unwrap();
+                found.push((path, data));
+            }
+        }
+    }
+    found.sort();
+    found
+}
+
+#[test]
+fn a_ctrl_c_during_git_is_no_finding() {
+    let scratch = installed("git");
+    let (path, marker) = sleeping_git(&scratch);
     let arguments = ["--release-dir", "release", "doctor", "target"];
-    let printed = interrupted(&scratch, &arguments, Some(path), false, || marker.exists());
+    let printed = interrupted(&scratch, &arguments, &[path], false, || marker.exists());
     assert!(!printed.contains("matches"), "{printed}");
+}
+
+/// Git is asked before the first write of each command that writes.
+#[test]
+fn a_ctrl_c_before_the_first_write_changes_nothing() {
+    for command in ["bootstrap", "update", "uninstall"] {
+        let name = format!("before-{command}");
+        let scratch = match command {
+            "bootstrap" => prepared(&name),
+            _ => installed(&name),
+        };
+        let target = scratch.0.join("target");
+        let before = contents(&target);
+        let (path, marker) = sleeping_git(&scratch);
+        let arguments = match command {
+            "uninstall" => vec!["uninstall", "target"],
+            _ => vec!["--release-dir", "release", command, "target"],
+        };
+        let printed = interrupted(&scratch, &arguments, &[path], false, || marker.exists());
+        assert_eq!(printed, "", "{command}");
+        assert_eq!(contents(&target), before, "{command}");
+    }
+}
+
+/// Far more files than are written while the signal is sent.
+const MANY: usize = 4000;
+/// What the record of the new release holds.
+const NEW: &str = r#""workflow_version": "2.0.0""#;
+
+/// SIGINT once the first of many files is there: the installation is completed, its record
+/// last, and what was done is said.
+#[test]
+fn a_ctrl_c_during_the_writes_leaves_a_complete_installation() {
+    for command in ["bootstrap", "update"] {
+        let name = format!("writes-{command}");
+        let scratch = match command {
+            "bootstrap" => prepared(&name),
+            _ => installed(&name),
+        };
+        let files: Vec<String> = (0..MANY).map(|n| format!("many/{n:05}")).collect();
+        release(&scratch.0.join("many"), "2.0.0", &files, "x\n");
+        let target = scratch.0.join("target");
+        let record = target.join(".workflow-manager/installation.json");
+        let written = || fs::read_to_string(&record).unwrap_or_default();
+        let arguments = ["--release-dir", "many", command, "target"];
+        // The record must still be the old one when the signal has been sent.
+        let mut early = false;
+        let printed = signalled(
+            &scratch,
+            &arguments,
+            &[],
+            true,
+            || target.join(&files[0]).exists(),
+            || early = !written().contains(NEW),
+        );
+        assert!(early, "{command}: the signal came after the record");
+        assert!(written().contains(NEW), "{command}: no record");
+        assert!(printed.contains("next: run"), "{command}: {printed}");
+        assert!(target.join(&files[MANY - 1]).exists(), "{command}");
+        let release = Release::new(&scratch.0.join("many")).unwrap();
+        let problems = verify(&target, &release).unwrap();
+        assert!(problems.is_empty(), "{command}: {problems:?}");
+    }
+}
+
+#[test]
+fn a_ctrl_c_during_a_resolve_writes_nothing() {
+    let scratch = prepared("fetch");
+    let target = scratch.0.join("target");
+    let (source, listener) = silent_source();
+    let arguments = [
+        "--release-source",
+        &source,
+        "--release-version",
+        "1.0.0",
+        "bootstrap",
+        "target",
+    ];
+    let printed = interrupted(&scratch, &arguments, &[], true, asked(&listener));
+    assert_eq!(printed, "");
+    assert_eq!(contents(&target), []);
+}
+
+#[test]
+fn a_ctrl_c_while_a_package_is_unpacked_removes_the_folder() {
+    let scratch = prepared("unpack");
+    let temporary = scratch.0.join("tmp");
+    fs::create_dir(&temporary).unwrap();
+    let pack = r#"cd "$1" && mkdir -m 755 workflow-1.0.0 && head -c 60000000 /dev/zero >workflow-1.0.0/big \
+        && chmod 644 workflow-1.0.0/big && tar -czf big.tar.gz workflow-1.0.0 && rm -r workflow-1.0.0"#;
+    sh(pack, &[&scratch.0]);
+    let unpacking = || fs::read_dir(&temporary).unwrap().next().is_some();
+    let environment = [("TMPDIR", temporary.to_str().unwrap().to_owned())];
+    let arguments = ["package", "verify", "big.tar.gz"];
+    let printed = interrupted(&scratch, &arguments, &environment, true, unpacking);
+    assert_eq!(printed, "");
+    assert_eq!(fs::read_dir(&temporary).unwrap().count(), 0);
 }
 
 #[test]
@@ -175,21 +333,22 @@ fn a_ctrl_c_during_the_retention_script_ends_the_command() {
         "target",
         "--retention",
     ];
-    let printed = interrupted(&scratch, &arguments, None, false, || marker.exists());
+    let printed = interrupted(&scratch, &arguments, &[], false, || marker.exists());
     assert!(!printed.contains("retention:"), "{printed}");
 }
 
-#[test]
-fn a_ctrl_c_during_a_download_ends_the_resolve() {
-    let scratch = installed("resolve");
+/// A release source that reads a request and never answers it.
+fn silent_source() -> (String, TcpListener) {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     listener.set_nonblocking(true).unwrap();
     let address = listener.local_addr().unwrap();
-    let source = format!("http://{address}/v{{version}}/");
-    let arguments = ["--release-source", &source, "status", "target"];
+    (format!("http://{address}/v{{version}}/"), listener)
+}
+
+/// Whether the source has been asked; the connections stay open.
+fn asked(listener: &TcpListener) -> impl FnMut() -> bool + '_ {
     let mut held = Vec::new();
-    let printed = interrupted(&scratch, &arguments, None, true, || {
-        // The request is read and never answered.
+    move || {
         if let Ok((mut connection, _)) = listener.accept() {
             connection.set_nonblocking(false).unwrap();
             let mut first = [0; 1];
@@ -197,6 +356,14 @@ fn a_ctrl_c_during_a_download_ends_the_resolve() {
             held.push(connection);
         }
         !held.is_empty()
-    });
+    }
+}
+
+#[test]
+fn a_ctrl_c_during_a_download_ends_the_resolve() {
+    let scratch = installed("resolve");
+    let (source, listener) = silent_source();
+    let arguments = ["--release-source", &source, "status", "target"];
+    let printed = interrupted(&scratch, &arguments, &[], true, asked(&listener));
     assert!(!printed.contains("matches"), "{printed}");
 }

@@ -176,7 +176,21 @@ class Offline(Fixture):
                 self.assertEqual(python[:2], ["{PYTHON}", "{COMPONENT}/fixtures/run_case.py"])
                 self.assertEqual(python[cut + 1:cut + 6], ["{PYTHON}", "-s", "-S", "-B", manager])
                 if rust is not None:
-                    self.assertEqual(rust[:cut + 1], python[:cut + 1], "both sides need the same setup")
+                    setup, arguments = self.taken_apart(rust)
+                    self.assertEqual(setup, self.taken_apart(python)[0], "both sides need the same setup")
+                    if arguments is not None:
+                        self.assertEqual(arguments, self.taken_apart(python)[1], "and the same arguments")
+
+    @staticmethod
+    def taken_apart(argv):
+        """The setup without the count of `--program`, and the arguments behind the program that
+        it counts; None without a count."""
+        cut = argv.index("--")
+        setup, command = argv[:cut], argv[cut + 1:]
+        if "--program" not in setup:
+            return setup, None
+        at = setup.index("--program") + 1
+        return setup[:at] + setup[at + 1:], command[int(setup[at]):]
 
 
 if __name__ == "__main__":

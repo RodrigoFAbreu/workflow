@@ -1,0 +1,7 @@
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+error: [Errno 13] Permission denied: 'target/docs/ai-workflow/PARITY_LEDGER.md'
+next: fix the cause named above, then run the same command again; if it then lists a file as modified or in the way that you did not edit, it is a partial write from this run, and adding --force replaces it (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#an-install-stopped-part-way)
+$ verify target
+error: target is not a managed repository (no .workflow-manager/installation.json)
+next: to install the Workflow there run `workflow-manager bootstrap target`
+$ status target

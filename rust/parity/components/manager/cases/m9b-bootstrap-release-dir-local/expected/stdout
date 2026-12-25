@@ -1,0 +1,11 @@
+bootstrapped workflow 90.1.0 (full) into target
+  7 managed files, 3 state files, 2 merged files
+next: run `workflow-manager --release-dir release verify target`, then review and commit what changed (`git -C target status`)
+$ --release-dir release status target
+workflow 90.1.0 (full profile) — clean
+  source: (local, unpublished)
+  work in flight: none
+next: `workflow-manager --release-dir release doctor target` reports what an update would meet
+exit 0
+$ verify target
+exit 1

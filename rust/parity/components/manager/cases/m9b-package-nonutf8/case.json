@@ -1,0 +1,44 @@
+{
+ "id": "m9b-package-nonutf8",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--source",
+   "90.1.0",
+   "--step",
+   "[\"move\", \"source/90.1.0/workflow-90.1.0.tar.gz\", \"b:t\\\\xff\"]",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "package",
+   "verify",
+   "b:t\\xff"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--source",
+   "90.1.0",
+   "--step",
+   "[\"move\", \"source/90.1.0/workflow-90.1.0.tar.gz\", \"b:t\\\\xff\"]",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "package",
+   "verify",
+   "b:t\\xff"
+  ]
+ }
+}

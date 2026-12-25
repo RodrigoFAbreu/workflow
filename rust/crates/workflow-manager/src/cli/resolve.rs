@@ -261,14 +261,26 @@ impl Cli<'_> {
         }))
     }
 
-    /// Choose the newest usable release and acquire it, for a command that only reads.
-    /// Candidates are walked newest first; an availability failure skips one with a line, an
-    /// integrity failure refuses.
-    pub(super) fn choose_and_resolve(
+    /// [`Cli::choose_and_resolve`] for a command that only reads the repository.
+    pub(super) fn choose_readonly(
         &self,
         floor: Option<&str>,
         installed: Option<&str>,
     ) -> Result<(SnapshotRelease, Destinations)> {
+        let (release, destinations) = self.choose_and_resolve(floor, installed, true)?;
+        let destinations = destinations.expect("a read-only choice plans its destinations");
+        Ok((release, destinations))
+    }
+
+    /// Choose the newest usable release and acquire it. Candidates are walked newest first; an
+    /// availability failure skips one with a line, an integrity failure refuses. A `readonly`
+    /// choice plans the destinations of each candidate and writes no cache lock.
+    pub(super) fn choose_and_resolve(
+        &self,
+        floor: Option<&str>,
+        installed: Option<&str>,
+        readonly: bool,
+    ) -> Result<(SnapshotRelease, Option<Destinations>)> {
         let cache = self.cache(None)?;
         let local = self.alias_releases()?.into_iter().map(|(v, _)| v);
         let mut chooser = Chooser::new(&cache, local, floor);
@@ -278,13 +290,18 @@ impl Cli<'_> {
         for version in chooser.by_ref() {
             let version = version?;
             self.interrupts.check()?;
-            let mut leaves = vec![version.clone()];
-            if let Some(installed) = installed.filter(|i| !i.is_empty()) {
-                leaves.push(installed.to_owned());
-            }
-            let destinations = self.plan_destinations(&leaves)?;
+            let destinations = match readonly {
+                true => {
+                    let mut leaves = vec![version.clone()];
+                    if let Some(installed) = installed.filter(|i| !i.is_empty()) {
+                        leaves.push(installed.to_owned());
+                    }
+                    Some(self.plan_destinations(&leaves)?)
+                }
+                false => None,
+            };
             let named = Value::Str(version.clone());
-            match self.resolve_compatible(Some(&named), Some(&destinations)) {
+            match self.resolve_compatible(Some(&named), destinations.as_ref()) {
                 Ok(release) => {
                     if let Some(error) = skipped.first() {
                         note_incompatible(error)?;

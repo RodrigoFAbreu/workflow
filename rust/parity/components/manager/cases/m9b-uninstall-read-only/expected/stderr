@@ -1,0 +1,5 @@
+error: [Errno 13] Permission denied: 'target/scripts/parity-tool.sh'
+next: fix the cause named above, then run the same command again (it removes only what is left)
+$ verify target
+error: cannot fetch source/90.1.0/SHA256SUMS: [Errno 2] No such file or directory: 'source/90.1.0/SHA256SUMS'
+next: the source directory source has no 90.1.0/ with SHA256SUMS, the archive and the manifest asset: fix --release-source (or $WORKFLOW_MANAGER_RELEASE_SOURCE), or leave it unset to download
