@@ -1,0 +1,29 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1", "switch": false, "more": {"state": "ABANDONED"}},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}],
+ "variants": {
+  "a second and a third generation": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-D", "milestone/m1"], {"change": "m1", "more": {"state": "ABANDONED"}}]},
+   {"call": "binding_entries", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "binding_lines", "args": ["$root/repo", "$root/runtime", null]}],
+  "its branches are left": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "branch", "milestone/m1"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "origin", "milestone/m1"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "branch", "-D", "milestone/m1"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]]}],
+  "on its branch": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "milestone/m1"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "its preconditions fail": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]}],
+  "another item": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": null}}, {"items": {"m2": {"phase": "PLANNING", "plan_path": "plans/m2.md", "base_commit": "$policy"}}, "active": "m2"}, {"write": "repo/plans/m2.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}]
+ }
+}

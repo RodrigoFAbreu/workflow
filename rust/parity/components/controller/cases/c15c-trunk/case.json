@@ -1,0 +1,29 @@
+{
+  "id": "c15c-trunk",
+  "kind": "cli",
+  "note": "The trunk without a work item in progress: a milestone starts from a clean trunk that is the remote's.",
+  "cwd_tree": true,
+  "timeout": 300,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/trunk_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "branch_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/trunk_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

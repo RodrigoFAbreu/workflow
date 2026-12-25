@@ -1,0 +1,44 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"], [["milestone_branches", "pull_request", "release_notes"], {"path": "notes/{work_item_id}.md", "heading": "Release notes"}]]},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "variants": {
+  "absent": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}}, {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "milestone_notes", "args": ["$root/repo", "$root/runtime", "m1", "$accepted"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "no section": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/notes/m1.md", "text": "# m1\n\n## Other\n\nx\n"}, {"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}}, {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "milestone_notes", "args": ["$root/repo", "$root/runtime", "m1", "$accepted"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "empty": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/notes/m1.md", "text": "## Release notes\n\n## Next\n"}, {"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}}, {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "milestone_notes", "args": ["$root/repo", "$root/runtime", "m1", "$accepted"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "included": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/notes/m1.md", "text": "## Release notes\n\n- One.\n\n- Two.\n\n## Next\nx\n"}, {"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}}, {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "milestone_notes", "args": ["$root/repo", "$root/runtime", "m1", "$accepted"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "with a trailer": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/notes/m1.md", "text": "## Release notes\n\nx\n\nSigned-off-by: a <a@b>\n"}, {"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}}, {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "milestone_notes", "args": ["$root/repo", "$root/runtime", "m1", "$accepted"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "with a marker": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/notes/m1.md", "text": "## Release notes\n\n<!-- workflow-controller: release-notes -->\n"}, {"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}}, {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "milestone_notes", "args": ["$root/repo", "$root/runtime", "m1", "$accepted"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "not UTF-8": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/notes/m1.md", "hex": "23232052656c65617365206e6f7465730a0aff0a"}, {"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}}, {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "milestone_notes", "args": ["$root/repo", "$root/runtime", "m1", "$accepted"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "with a control character": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/notes/m1.md", "text": "## Release notes\n\na\u0007b\n"}, {"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}}, {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "milestone_notes", "args": ["$root/repo", "$root/runtime", "m1", "$accepted"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "very long": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/notes/m1.md", "text": "## Release notes\n\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n- a long line\n"}, {"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "milestone/m1"], {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}}, {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]},
+   {"call": "milestone_notes", "args": ["$root/repo", "$root/runtime", "m1", "$accepted"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}]}
+}

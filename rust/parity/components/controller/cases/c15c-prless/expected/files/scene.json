@@ -1,0 +1,40 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"},
+  {"commit": "repo", "as": "work", "files": {}, "message": "Work\n"},
+  {"accept": "m1", "as": "accepted"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"change": "m1", "more": {"state": "BRANCH_BOUND", "superseded_prs": [1], "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1:main"]],
+ "variants": {
+  "from the branch": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "from the trunk": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"]]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]}],
+  "from the trunk, the branch gone": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "branch", "milestone/m1", "$accepted"]]}],
+  "from another worktree": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"], ["git", "repo", "worktree", "add", "-q", "../other", "milestone/m1"]]}],
+  "with a later commit": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"commit": "repo", "as": "more", "files": {"more": "x\n"}, "message": "More\n"}, ["git", "repo", "switch", "-q", "main"]]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "milestone/m1"]]}],
+  "without an acceptance commit": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "reset", "-q", "--hard", "$work"], {"accept": "m1", "as": "plain", "trailer": false}, ["git", "repo", "push", "-q", "-f", "origin", "milestone/m1", "milestone/m1:main"]]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"]]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "abandon"]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "dirty": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"write": "repo/.gitignore", "text": "x\n"}]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "checkout", "-q", "--", "."]]}]
+ }
+}

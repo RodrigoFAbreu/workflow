@@ -1,0 +1,76 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 69ac8b92d9507054b19718f716d02c31080c2b59
+work = eed5fb1e53cca74caa51dd2e9b8f0cc99a06287c
+accepted = e51859e2daff8ee93ac6eb3ed2eb8141cf3af434
+==== both
+== branch_tip_for_trunk_side ["$root/repo", "$root/runtime", "m1"]
+#str e51859e2daff8ee93ac6eb3ed2eb8141cf3af434
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+== branch_tip_for_trunk_side ["$root/repo", "$root/runtime", "m1"]
+#str e51859e2daff8ee93ac6eb3ed2eb8141cf3af434
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+==== only on the remote
+== branch_tip_for_trunk_side ["$root/repo", "$root/runtime", "m1"]
+#str e51859e2daff8ee93ac6eb3ed2eb8141cf3af434
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/m1:refs/remotes/origin/milestone/m1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/m1^{commit}"] stdin=null
+==== nowhere
+== branch_tip_for_trunk_side ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 exists neither locally nor on origin; its last observed tip is e51859e2daff8ee93ac6eb3ed2eb8141cf3af434 Exit: restore it there by hand (`git branch milestone/m1 e51859e2daff8ee93ac6eb3ed2eb8141cf3af434`).","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":["restore it there by hand (`git branch milestone/m1 e51859e2daff8ee93ac6eb3ed2eb8141cf3af434`)"],"last_tip":"e51859e2daff8ee93ac6eb3ed2eb8141cf3af434"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+==== apart
+server = f23b9b5453b8e768b79b966278dc90450b87c1e7
+own = 310ce421b546b3057ad9fb7884f6deef2e7f128b
+== branch_tip_for_trunk_side ["$root/repo", "$root/runtime", "m1"]
+#str 310ce421b546b3057ad9fb7884f6deef2e7f128b
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+==== rewritten
+== branch_tip_for_trunk_side ["$root/repo", "$root/runtime", "m1"]
+#str 69ac8b92d9507054b19718f716d02c31080c2b59
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+==== checked out elsewhere
+== require_not_checked_out_elsewhere ["$root/repo", "$root/runtime", "m1"]
+#json null
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== require_not_checked_out_elsewhere ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"milestone/m1 is checked out in the worktree /else/second; run this there, or switch that worktree off it first","evidence":{"work_item_id":"m1","branch":"milestone/m1","exits":[],"worktree":"/else/second"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== require_not_checked_out_elsewhere ["$root/repo", "$root/runtime", "m1"]
+#json null
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== require_not_checked_out_elsewhere ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git worktree list returned a record without a path: {'branch': 'refs/heads/milestone/m1'}","evidence":{"stdout":"branch refs/heads/milestone/m1\u0000\u0000"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "worktree", "list", "--porcelain", "-z"] stdin=null

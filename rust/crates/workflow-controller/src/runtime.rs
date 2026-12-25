@@ -34,6 +34,7 @@ use workflow_core::pyfmt::os::{
 use workflow_core::pyfmt::{py_repr_code_points, py_repr_str};
 
 use crate::errors::{ControllerError, ErrorKind};
+use crate::gitrepo::GitRepoError;
 use crate::value::{dumps_with, loads_bytes, DumpOptions, LoadsBytesError, Value};
 
 /// Precedence ladder rows, named so evidence can report which one fired.
@@ -91,6 +92,15 @@ impl std::error::Error for Raised {}
 impl From<ControllerError> for Raised {
     fn from(e: ControllerError) -> Self {
         Raised::Refusal(e)
+    }
+}
+
+impl From<Raised> for GitRepoError {
+    fn from(e: Raised) -> Self {
+        match e {
+            Raised::Refusal(e) => e.into(),
+            Raised::Exception(e) => e.into(),
+        }
     }
 }
 
@@ -684,13 +694,16 @@ pub fn read_json(path: &Path) -> Result<Option<Value>> {
     };
     match loads_bytes(&raw) {
         Ok(value) => Ok(Some(value)),
-        Err(LoadsBytesError::Loads(e)) => Err(WorkflowError::from_loads_error(&e).into()),
-        Err(LoadsBytesError::Unicode(e)) => {
-            Err(WorkflowError::builtin("UnicodeDecodeError", e.to_string()).into())
-        }
-        Err(LoadsBytesError::Codec(e)) => {
-            Err(WorkflowError::builtin("UnicodeDecodeError", e.to_string()).into())
-        }
+        Err(error) => Err(loads_exception(&error).into()),
+    }
+}
+
+/// The exception of `json.loads` of bytes.
+pub(crate) fn loads_exception(error: &LoadsBytesError) -> WorkflowError {
+    match error {
+        LoadsBytesError::Loads(e) => WorkflowError::from_loads_error(e),
+        LoadsBytesError::Unicode(e) => WorkflowError::builtin("UnicodeDecodeError", e.to_string()),
+        LoadsBytesError::Codec(e) => WorkflowError::builtin("UnicodeDecodeError", e.to_string()),
     }
 }
 

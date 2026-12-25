@@ -1,0 +1,37 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 6528616df2bf1bb0a0c626aa9393e9ad9ec697b9
+work = 9096156a617f514b94f745c72ad36dd7830783f1
+accepted = 4d3cdfb174393e0802a1c2917711124f6d721da4
+squash = 6488f9debc4f74c60b34bcba49f3e6838781ab11
+== step ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"InvalidRepositoryPolicyError","code":"INVALID_REPOSITORY_POLICY","message":".workflow-controller/policy.json: release.version_source: cannot read the version at 6488f9debc4f74c60b34bcba49f3e6838781ab11: pyproject.toml declares no static [project].version","evidence":{"path":".workflow-controller/policy.json","field":"release.version_source","problem":"cannot read the version at 6488f9debc4f74c60b34bcba49f3e6838781ab11: pyproject.toml declares no static [project].version","rev":"6488f9debc4f74c60b34bcba49f3e6838781ab11"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6488f9debc4f74c60b34bcba49f3e6838781ab11", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1f6a538a1e233573386dc9f9ea8e5256d5d97bc2"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "6488f9debc4f74c60b34bcba49f3e6838781ab11^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6488f9debc4f74c60b34bcba49f3e6838781ab11", "6488f9debc4f74c60b34bcba49f3e6838781ab11"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6488f9debc4f74c60b34bcba49f3e6838781ab11", "--", "pyproject.toml"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "38c626fa83ffc6d60da55eff6f23d106023029ce"] stdin=other
+== step ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"InvalidRepositoryPolicyError","code":"INVALID_REPOSITORY_POLICY","message":".workflow-controller/policy.json: release.version_source: cannot read the version at 6488f9debc4f74c60b34bcba49f3e6838781ab11: pyproject.toml declares no static [project].version","evidence":{"path":".workflow-controller/policy.json","field":"release.version_source","problem":"cannot read the version at 6488f9debc4f74c60b34bcba49f3e6838781ab11: pyproject.toml declares no static [project].version","rev":"6488f9debc4f74c60b34bcba49f3e6838781ab11"}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6488f9debc4f74c60b34bcba49f3e6838781ab11", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1f6a538a1e233573386dc9f9ea8e5256d5d97bc2"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "6488f9debc4f74c60b34bcba49f3e6838781ab11^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6488f9debc4f74c60b34bcba49f3e6838781ab11", "6488f9debc4f74c60b34bcba49f3e6838781ab11"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6488f9debc4f74c60b34bcba49f3e6838781ab11", "--", "pyproject.toml"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "38c626fa83ffc6d60da55eff6f23d106023029ce"] stdin=other

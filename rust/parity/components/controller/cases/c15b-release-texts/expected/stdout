@@ -1,0 +1,27 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== release_text [{"state": "NONE"}]
+#str NONE (the policy at the squash commit does not enable releases)
+== release_text [{"state": "SKIPPED", "reason": "r"}]
+#str SKIPPED (r)
+== release_text [{"state": "SUPERSEDED", "tag": "v2", "url": "u"}]
+#str v2 u (a later release covering the squash commit)
+== release_text [{"state": "ALREADY_RELEASED", "version": "1", "tag": "v1", "url": "u"}]
+#str v1 u
+== release_text [{"state": "NO_CHANGE", "version": "1", "detail": "d"}]
+#str NO_CHANGE 1: d
+== release_text [{"state": "NO_CHANGE", "tag": "", "url": "u"}]
+#str NO_CHANGE None: None
+== release_text [{"state": "ALREADY_RELEASED", "tag": 123, "url": "u"}]
+#str 123 u
+== release_text [{"state": "ALREADY_RELEASED", "tag": 0, "url": "u"}]
+#str ALREADY_RELEASED None: None
+== stops_after_close [{}]
+#json false
+== stops_after_close [{"release": null}]
+#json false
+== stops_after_close [{"release": {"state": "SKIPPED"}}]
+#json false
+== stops_after_close [{"release": {"state": "NONE"}}]
+#json true
+== stops_after_close [{"release": {}}]
+#json true

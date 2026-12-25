@@ -1,0 +1,13 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"]], "version": "1.0.0"},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "calls": [
+  {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "feat: x"], "quiet": true},
+  {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "anything: x"], "quiet": true},
+  {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "docs!: x"], "quiet": true},
+  {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "x"], "quiet": true},
+  {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", ""], "quiet": true}]
+}

@@ -1,0 +1,62 @@
+# Later verdicts: where a comment here says that a class is open or has none, a later file may have it.
+#
+# Slice C15: the first part of the milestone-branch lifecycle, `controller/milestone_branch.py`: the
+# records, the bound branch, its pull request, the merge and the close-out. The `c15b-*` parity
+# cases run whole steps on a bound branch with a real Git and a model of `gh`. They compare each
+# process in order, the records, events, refs and pull requests, and what follows a stop.
+#
+# Left without a verdict here:
+# - every other class of test_milestone_branch.py and test_pull_request_lifecycle.py, which start
+#   at the preflight or at the trunk side: they are in c15c.toml.
+# - test_pr_report.py::DispatchTest and ::VendoredAgreementTest: a later file has them.
+
+["test_milestone_branch.py::StateModelTest"]
+verdict = "mirrored"
+reason = "the classes of the states, every pair of states against the table, malformed records, and an interrupted rename aside"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-constants",
+    "rust/parity/components/controller/cases/c15b-transitions",
+    "rust/parity/components/controller/cases/c15b-records",
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]
+
+["test_milestone_branch.py::AcceptanceCommitTest"]
+verdict = "mirrored"
+reason = "the acceptance commit of the item itself, and a completion without the trailer"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-readiness-acceptance",
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]
+
+["test_pull_request_lifecycle.py::PlanTitleTest"]
+verdict = "mirrored"
+reason = "the one declared title, each malformed declaration, and the header of the plan that the test reads"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-titles",
+    "rust/parity/components/controller/cases/c15b-titles-text",
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]
+
+["test_pull_request_lifecycle.py::VerifiedSquashTest"]
+verdict = "mirrored"
+reason = "each fact that proves a squash and each merge that is not one, the comparison with merge-tree, merge drivers, and a Git that is too old"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-squash-verified",
+    "rust/parity/components/controller/cases/c15b-squash-diverged",
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]
+
+["test_pull_request_lifecycle.py::GateTextTest"]
+verdict = "mirrored"
+reason = "a text for every gate, the texts of squash mode, and the selected commands"
+evidence = [
+    "rust/parity/components/controller/cases/c15b-constants",
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]
+
+["test_forge_adapter.py::ContextForgeTest"]
+verdict = "mirrored"
+reason = "the default forge, a kind without an adapter, and the factory"
+evidence = [
+    "rust/crates/workflow-controller/tests/milestone_branch.rs",
+]

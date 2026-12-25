@@ -1,0 +1,43 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== plan_title ["# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"]
+#json ["feat: add the thing",null]
+== plan_title ["# Plan\n\n\nThe plan.\n"]
+#json [null,"the plan has 0 `Pull request title:` lines, not exactly one"]
+== plan_title ["# Plan\n\nPull request title: `feat: add the thing`\nPull request title: `feat: add the thing`\n\nThe plan.\n"]
+#json [null,"the plan has 2 `Pull request title:` lines, not exactly one"]
+== plan_title ["Pull request title: `feat: a `b` c`\n"]
+#json [null,"the plan's line 'Pull request title: `feat: a `b` c`' is not ``Pull request title: `<title>` ``"]
+== plan_title ["Pull request title: `feat: a\n"]
+#json [null,"the plan's line 'Pull request title: `feat: a' is not ``Pull request title: `<title>` ``"]
+== plan_title ["Pull request title: feat: a\n"]
+#json [null,"the plan's line 'Pull request title: feat: a' is not ``Pull request title: `<title>` ``"]
+== plan_title ["Pull request title: `feat: a` (draft)\n"]
+#json [null,"the plan's line 'Pull request title: `feat: a` (draft)' is not ``Pull request title: `<title>` ``"]
+== plan_title ["Pull request title: ``\n"]
+#json [null,"the plan's line 'Pull request title: ``' is not ``Pull request title: `<title>` ``"]
+== plan_title [" Pull request title: `feat: a`\n"]
+#json [null,"the plan has 0 `Pull request title:` lines, not exactly one"]
+== plan_title ["Pull request title: `feat: a`\r\n"]
+#json [null,"the plan's line 'Pull request title: `feat: a`\\r' is not ``Pull request title: `<title>` ``"]
+== plan_title ["Pull request title: `a\rb`"]
+#json [null,"the plan's line 'Pull request title: `a\\rb`' is not ``Pull request title: `<title>` ``"]
+== plan_title ["Pull request title: `é   'x' \"y\"`"]
+#json b'["\xc3\xa9 \xe2\x80\xa8 \'x\' \\"y\\"",null]'
+== plan_title ["Pull request title: é\t'x'​\""]
+#json [null,"the plan's line 'Pull request title: é\\t\\'x\\'\\u200b\"' is not ``Pull request title: `<title>` ``"]
+== plan_title ["Pull request title:"]
+#json [null,"the plan's line 'Pull request title:' is not ``Pull request title: `<title>` ``"]
+== plan_title ["x Pull request title: `feat: a`"]
+#json [null,"the plan has 0 `Pull request title:` lines, not exactly one"]
+== plan_title [{"hex": "50756c6c2072657175657374207469746c653a206061ff6260"}]
+#json ["a�b",null]
+== plan_title [{"hex": "50756c6c2072657175657374207469746c653a20c3"}]
+#json [null,"the plan's line 'Pull request title: \\udcc3' is not ``Pull request title: `<title>` ``"]
+== squash_body ["m1", "p.md", null, null, null, false]
+#str b'Milestone `m1`, planned in `p.md`, driven by workflow-controller.\n\n<!-- workflow-controller: work_item=m1 -->\n'
+== squash_body ["m1", null, null, null, null, true]
+#str b'Milestone `m1`, planned in `unrecorded`, driven by workflow-controller.\n\n<!-- workflow-controller: work_item=m1 -->\n'
+== squash_body ["m1", "", "c0", "b", null, false]
+#str b'Milestone `m1`, planned in `unrecorded`, driven by workflow-controller.\nAccepted at c0 on `b`; merge with "Squash and merge".\n\n<!-- workflow-controller: work_item=m1 -->\n'
+== squash_body ["m1", "p.md", "c0", "b", "BLOCK\nmore", true]
+#str b'BLOCK\nmore\n\nMilestone `m1`, planned in `p.md`, driven by workflow-controller.\nAccepted at c0 on `b`; squash-merged into the trunk as one commit.\n\n<!-- workflow-controller: work_item=m1 -->\n'

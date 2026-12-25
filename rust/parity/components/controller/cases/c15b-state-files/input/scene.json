@@ -1,0 +1,50 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "variants": {
+  "no JSON": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {}, "raw": "{"}]},
+   {"call": "worktree_state", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "committed_state", "args": ["$root/repo", "$root/runtime", "m1", "HEAD"], "before": [{"commit": "repo", "as": "odd", "files": {"odd.txt": "odd\n"}, "message": "Change odd\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "a list": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {}, "raw": "[]"}]},
+   {"call": "worktree_state", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "committed_state", "args": ["$root/repo", "$root/runtime", "m1", "HEAD"], "before": [{"commit": "repo", "as": "odd", "files": {"odd.txt": "odd\n"}, "message": "Change odd\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "items as a list": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {}, "raw": "{\"work_items\": []}"}]},
+   {"call": "worktree_state", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "committed_state", "args": ["$root/repo", "$root/runtime", "m1", "HEAD"], "before": [{"commit": "repo", "as": "odd", "files": {"odd.txt": "odd\n"}, "message": "Change odd\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "an item as a text": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {}, "raw": "{\"work_items\": {\"m1\": \"x\"}}"}]},
+   {"call": "worktree_state", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "committed_state", "args": ["$root/repo", "$root/runtime", "m1", "HEAD"], "before": [{"commit": "repo", "as": "odd", "files": {"odd.txt": "odd\n"}, "message": "Change odd\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "no items": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {}, "raw": "{}"}]},
+   {"call": "worktree_state", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "committed_state", "args": ["$root/repo", "$root/runtime", "m1", "HEAD"], "before": [{"commit": "repo", "as": "odd", "files": {"odd.txt": "odd\n"}, "message": "Change odd\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "a null item list": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {}, "raw": "{\"work_items\": null}"}]},
+   {"call": "worktree_state", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "committed_state", "args": ["$root/repo", "$root/runtime", "m1", "HEAD"], "before": [{"commit": "repo", "as": "odd", "files": {"odd.txt": "odd\n"}, "message": "Change odd\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "no phase": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {}, "raw": "{\"work_items\": {\"m1\": {}}}"}]},
+   {"call": "worktree_state", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "committed_state", "args": ["$root/repo", "$root/runtime", "m1", "HEAD"], "before": [{"commit": "repo", "as": "odd", "files": {"odd.txt": "odd\n"}, "message": "Change odd\n"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"]}]}
+}

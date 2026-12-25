@@ -1,0 +1,207 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 6b66bf1cc14ada6397784b511c7cb2f57a30229a
+work = ba716400524582a5dc4a5809856ce10dd94c7260
+==== changed on the branch
+changed = efa2d3c96c3cb61c2e55ad130ad1ed0918fb168f
+accepted = d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1
+== preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"checks_pending","work_item_id":"m1","branch":"milestone/m1","message":"pull request #1's title or body was just updated; its checks re-run","exits":["re-run the step once the checks finish"],"merge_method":"squash","waitable":false,"class":"blocker"}},"events":["push_intent","pushed","pr_edited"]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1b4ba9d5acf1f986aefe9e07d658fa8ab8ae91ee"] stdin=other
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/m1:refs/remotes/origin/milestone/m1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "ba716400524582a5dc4a5809856ce10dd94c7260", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "ba716400524582a5dc4a5809856ce10dd94c7260", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/m1:refs/remotes/origin/milestone/m1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "ba716400524582a5dc4a5809856ce10dd94c7260", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "push", "--porcelain", "--", "origin", "refs/heads/milestone/m1:refs/heads/milestone/m1"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1...6b66bf1cc14ada6397784b511c7cb2f57a30229a"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "6b66bf1cc14ada6397784b511c7cb2f57a30229a..d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "ba716400524582a5dc4a5809856ce10dd94c7260", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "b2bc9b7c795308b5c2d29f47fe7e87febaee970e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "efa2d3c96c3cb61c2e55ad130ad1ed0918fb168f", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "b2bc9b7c795308b5c2d29f47fe7e87febaee970e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "034435f2949afa5d69577e96fd7ba5a1b8b262b5"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1b4ba9d5acf1f986aefe9e07d658fa8ab8ae91ee"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "--", "notes/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "cb50dedb6c1c3858f8516a37d1fe72d955170226"] stdin=null
+   env of git: GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE
+   git ["interpret-trailers", "--parse"] stdin=other (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   git ["interpret-trailers", "--parse"] stdin=other (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   git ["interpret-trailers", "--parse"] stdin=other (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   gh ["pr", "edit", "1", "--body", "<!-- workflow-controller: release-notes work_item=m1 sha256=15f60ebae7a24d0a3a2b16e89f5728fdc07d07288beef13abbfa25c96eccbcb0 -->\n- The right one.\n<!-- workflow-controller: release-notes end -->\n\nMilestone `m1`, planned in `plans/m1.md`, driven by workflow-controller.\nAccepted at d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1 on `milestone/m1`; merge with \"Squash and merge\".\n\n<!-- workflow-controller: work_item=m1 -->\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   -origin.git: ref refs/heads/milestone/m1 ba716400524582a5dc4a5809856ce10dd94c7260
+   +origin.git: ref refs/heads/milestone/m1 d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1
+   -repo: ref refs/remotes/origin/milestone/m1 ba716400524582a5dc4a5809856ce10dd94c7260
+   +repo: ref refs/remotes/origin/milestone/m1 d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "ba716400524582a5dc4a5809856ce10dd94c7260", "remote_trunk": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "tip": "ba716400524582a5dc4a5809856ce10dd94c7260"}, "merged_head": null, "policy": "89aff2603cf58583", "pr": {"head_oid": "ba716400524582a5dc4a5809856ce10dd94c7260", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_OPEN", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "6b66bf1cc14ada6397784b511c7cb2f57a30229a"}
+   -pull request {"baseRefName": "main", "body": "x", "checks": [["ci", "pass"]], "headRefName": "milestone/m1", "headRefOid": "ba716400524582a5dc4a5809856ce10dd94c7260", "isCrossRepository": false, "isDraft": true, "mergeCommit": null, "mergedAt": null, "number": 1, "state": "OPEN", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "commit": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "event": "push_intent", "state": "PR_OPEN"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:04Z", "binding_generation": 1, "commit": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "event": "pushed", "state": "PR_OPEN"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:08Z", "binding_generation": 1, "body": true, "event": "pr_edited", "pr": 1, "release_notes": "included", "state": "PR_OPEN", "title": null}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "last_observation": {"behind": 0, "fresh": true, "observed_at": "2026-01-01T00:00:05Z", "push": {"intent": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "outcome": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"}, "remote_branch": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "remote_trunk": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "tip": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"}, "merged_head": null, "policy": "89aff2603cf58583", "pr": {"head_oid": "ba716400524582a5dc4a5809856ce10dd94c7260", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_OPEN", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:07Z", "work_item_id": "m1", "workflow_base_commit": "6b66bf1cc14ada6397784b511c7cb2f57a30229a"}
+   +pull request {"baseRefName": "main", "body": "<!-- workflow-controller: release-notes work_item=m1 sha256=15f60ebae7a24d0a3a2b16e89f5728fdc07d07288beef13abbfa25c96eccbcb0 -->\n- The right one.\n<!-- workflow-controller: release-notes end -->\n\nMilestone `m1`, planned in `plans/m1.md`, driven by workflow-controller.\nAccepted at d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1 on `milestone/m1`; merge with \"Squash and merge\".\n\n<!-- workflow-controller: work_item=m1 -->\n", "checks": [["ci", "pass"]], "headRefName": "milestone/m1", "headRefOid": "ba716400524582a5dc4a5809856ce10dd94c7260", "isCrossRepository": false, "isDraft": true, "mergeCommit": null, "mergedAt": null, "number": 1, "state": "OPEN", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}
+== preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"merge_pull_request","work_item_id":"m1","branch":"milestone/m1","message":"pull request #1 (https://github.com/owner/name/pull/1) is ready; a human merges it on GitHub with \"Squash and merge\". The squash commit's subject is the pull request's title and its body the pull request's body. The Controller never merges","exits":["merge pull request #1 on GitHub with \"Squash and merge\""],"merge_method":"squash","waitable":false,"class":"user_gate"}},"events":["ready"]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1b4ba9d5acf1f986aefe9e07d658fa8ab8ae91ee"] stdin=other
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/m1:refs/remotes/origin/milestone/m1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1...6b66bf1cc14ada6397784b511c7cb2f57a30229a"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "6b66bf1cc14ada6397784b511c7cb2f57a30229a..d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "ba716400524582a5dc4a5809856ce10dd94c7260", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "b2bc9b7c795308b5c2d29f47fe7e87febaee970e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "efa2d3c96c3cb61c2e55ad130ad1ed0918fb168f", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "b2bc9b7c795308b5c2d29f47fe7e87febaee970e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "034435f2949afa5d69577e96fd7ba5a1b8b262b5"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1b4ba9d5acf1f986aefe9e07d658fa8ab8ae91ee"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "--", "notes/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "cb50dedb6c1c3858f8516a37d1fe72d955170226"] stdin=null
+   env of git: GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE
+   git ["interpret-trailers", "--parse"] stdin=other (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   git ["interpret-trailers", "--parse"] stdin=other (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   git ["interpret-trailers", "--parse"] stdin=other (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   gh ["pr", "checks", "1", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+   gh ["pr", "ready", "1", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "last_observation": {"behind": 0, "fresh": true, "observed_at": "2026-01-01T00:00:05Z", "push": {"intent": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "outcome": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"}, "remote_branch": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "remote_trunk": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "tip": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"}, "merged_head": null, "policy": "89aff2603cf58583", "pr": {"head_oid": "ba716400524582a5dc4a5809856ce10dd94c7260", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_OPEN", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:07Z", "work_item_id": "m1", "workflow_base_commit": "6b66bf1cc14ada6397784b511c7cb2f57a30229a"}
+   -pull request {"baseRefName": "main", "body": "<!-- workflow-controller: release-notes work_item=m1 sha256=15f60ebae7a24d0a3a2b16e89f5728fdc07d07288beef13abbfa25c96eccbcb0 -->\n- The right one.\n<!-- workflow-controller: release-notes end -->\n\nMilestone `m1`, planned in `plans/m1.md`, driven by workflow-controller.\nAccepted at d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1 on `milestone/m1`; merge with \"Squash and merge\".\n\n<!-- workflow-controller: work_item=m1 -->\n", "checks": [["ci", "pass"]], "headRefName": "milestone/m1", "headRefOid": "ba716400524582a5dc4a5809856ce10dd94c7260", "isCrossRepository": false, "isDraft": true, "mergeCommit": null, "mergedAt": null, "number": 1, "state": "OPEN", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}
+   +milestones/m1/events.jsonl: {"accepted_head": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "at": "2026-01-01T00:00:05Z", "binding_generation": 1, "event": "ready", "pr": 1, "release_notes": "included", "state": "READY"}
+   +milestones/m1.json: {"accepted_head": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "last_observation": {"behind": 0, "fresh": true, "observed_at": "2026-01-01T00:00:01Z", "remote_branch": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "remote_trunk": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "tip": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1"}, "merged_head": null, "policy": "89aff2603cf58583", "pr": {"head_oid": "d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1", "is_draft": false, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "READY", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:04Z", "work_item_id": "m1", "workflow_base_commit": "6b66bf1cc14ada6397784b511c7cb2f57a30229a"}
+   +pull request {"baseRefName": "main", "body": "<!-- workflow-controller: release-notes work_item=m1 sha256=15f60ebae7a24d0a3a2b16e89f5728fdc07d07288beef13abbfa25c96eccbcb0 -->\n- The right one.\n<!-- workflow-controller: release-notes end -->\n\nMilestone `m1`, planned in `plans/m1.md`, driven by workflow-controller.\nAccepted at d9dcaa3a30b4f4e07307d6eeaf3d0dcd7f4bc6c1 on `milestone/m1`; merge with \"Squash and merge\".\n\n<!-- workflow-controller: work_item=m1 -->\n", "checks": [["ci", "pass"]], "headRefName": "milestone/m1", "headRefOid": "ba716400524582a5dc4a5809856ce10dd94c7260", "isCrossRepository": false, "isDraft": false, "mergeCommit": null, "mergedAt": null, "number": 1, "state": "OPEN", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}
+==== changed in the working tree
+accepted = 91576a71039acc59edd47bf56a9602787d32a720
+== preflight ["$root/repo", "$root/runtime", null]
+#json {"outcome":{"gate":{"code":"checks_pending","work_item_id":"m1","branch":"milestone/m1","message":"pull request #1's title or body was just updated; its checks re-run","exits":["re-run the step once the checks finish"],"merge_method":"squash","waitable":false,"class":"blocker"}},"events":["push_intent","pushed","pr_edited"]}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "769ddfca497d0d0633ea14440fed13e27fc3a39b"] stdin=other
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/m1:refs/remotes/origin/milestone/m1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "ba716400524582a5dc4a5809856ce10dd94c7260", "91576a71039acc59edd47bf56a9602787d32a720"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "ba716400524582a5dc4a5809856ce10dd94c7260", "91576a71039acc59edd47bf56a9602787d32a720"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/m1:refs/remotes/origin/milestone/m1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "ba716400524582a5dc4a5809856ce10dd94c7260", "91576a71039acc59edd47bf56a9602787d32a720"] stdin=null
+   git ["-C", "<ROOT>/repo", "push", "--porcelain", "--", "origin", "refs/heads/milestone/m1:refs/heads/milestone/m1"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "91576a71039acc59edd47bf56a9602787d32a720"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "91576a71039acc59edd47bf56a9602787d32a720...6b66bf1cc14ada6397784b511c7cb2f57a30229a"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "91576a71039acc59edd47bf56a9602787d32a720", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "6b66bf1cc14ada6397784b511c7cb2f57a30229a..91576a71039acc59edd47bf56a9602787d32a720"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "ba716400524582a5dc4a5809856ce10dd94c7260", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "b2bc9b7c795308b5c2d29f47fe7e87febaee970e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "91576a71039acc59edd47bf56a9602787d32a720", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "91576a71039acc59edd47bf56a9602787d32a720"] stdin=null
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "91576a71039acc59edd47bf56a9602787d32a720"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "1751501baa22b4a5ede0b452fbab4442f69bf569"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "034435f2949afa5d69577e96fd7ba5a1b8b262b5"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "769ddfca497d0d0633ea14440fed13e27fc3a39b"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "91576a71039acc59edd47bf56a9602787d32a720", "--", "notes/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "cb50dedb6c1c3858f8516a37d1fe72d955170226"] stdin=null
+   env of git: GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE
+   git ["interpret-trailers", "--parse"] stdin=other (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   git ["interpret-trailers", "--parse"] stdin=other (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   git ["interpret-trailers", "--parse"] stdin=other (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   gh ["pr", "edit", "1", "--body", "<!-- workflow-controller: release-notes work_item=m1 sha256=15f60ebae7a24d0a3a2b16e89f5728fdc07d07288beef13abbfa25c96eccbcb0 -->\n- The right one.\n<!-- workflow-controller: release-notes end -->\n\nMilestone `m1`, planned in `plans/m1.md`, driven by workflow-controller.\nAccepted at 91576a71039acc59edd47bf56a9602787d32a720 on `milestone/m1`; merge with \"Squash and merge\".\n\n<!-- workflow-controller: work_item=m1 -->\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   -origin.git: ref refs/heads/milestone/m1 ba716400524582a5dc4a5809856ce10dd94c7260
+   +origin.git: ref refs/heads/milestone/m1 91576a71039acc59edd47bf56a9602787d32a720
+   -repo: ref refs/remotes/origin/milestone/m1 ba716400524582a5dc4a5809856ce10dd94c7260
+   +repo: ref refs/remotes/origin/milestone/m1 91576a71039acc59edd47bf56a9602787d32a720
+   -milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "ba716400524582a5dc4a5809856ce10dd94c7260", "remote_trunk": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "tip": "ba716400524582a5dc4a5809856ce10dd94c7260"}, "merged_head": null, "policy": "89aff2603cf58583", "pr": {"head_oid": "ba716400524582a5dc4a5809856ce10dd94c7260", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_OPEN", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "6b66bf1cc14ada6397784b511c7cb2f57a30229a"}
+   -pull request {"baseRefName": "main", "body": "x", "checks": [["ci", "pass"]], "headRefName": "milestone/m1", "headRefOid": "ba716400524582a5dc4a5809856ce10dd94c7260", "isCrossRepository": false, "isDraft": true, "mergeCommit": null, "mergedAt": null, "number": 1, "state": "OPEN", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:02Z", "binding_generation": 1, "commit": "91576a71039acc59edd47bf56a9602787d32a720", "event": "push_intent", "state": "PR_OPEN"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:04Z", "binding_generation": 1, "commit": "91576a71039acc59edd47bf56a9602787d32a720", "event": "pushed", "state": "PR_OPEN"}
+   +milestones/m1/events.jsonl: {"at": "2026-01-01T00:00:08Z", "binding_generation": 1, "body": true, "event": "pr_edited", "pr": 1, "release_notes": "included", "state": "PR_OPEN", "title": null}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "milestone/m1", "branch_point": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "last_observation": {"behind": 0, "fresh": true, "observed_at": "2026-01-01T00:00:05Z", "push": {"intent": "91576a71039acc59edd47bf56a9602787d32a720", "outcome": "91576a71039acc59edd47bf56a9602787d32a720"}, "remote_branch": "91576a71039acc59edd47bf56a9602787d32a720", "remote_trunk": "6b66bf1cc14ada6397784b511c7cb2f57a30229a", "tip": "91576a71039acc59edd47bf56a9602787d32a720"}, "merged_head": null, "policy": "89aff2603cf58583", "pr": {"head_oid": "ba716400524582a5dc4a5809856ce10dd94c7260", "is_draft": true, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "<ROOT>/repo/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "../origin.git", "worktree_root": "<ROOT>/repo"}, "schema_version": 1, "state": "PR_OPEN", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:07Z", "work_item_id": "m1", "workflow_base_commit": "6b66bf1cc14ada6397784b511c7cb2f57a30229a"}
+   +pull request {"baseRefName": "main", "body": "<!-- workflow-controller: release-notes work_item=m1 sha256=15f60ebae7a24d0a3a2b16e89f5728fdc07d07288beef13abbfa25c96eccbcb0 -->\n- The right one.\n<!-- workflow-controller: release-notes end -->\n\nMilestone `m1`, planned in `plans/m1.md`, driven by workflow-controller.\nAccepted at 91576a71039acc59edd47bf56a9602787d32a720 on `milestone/m1`; merge with \"Squash and merge\".\n\n<!-- workflow-controller: work_item=m1 -->\n", "checks": [["ci", "pass"]], "headRefName": "milestone/m1", "headRefOid": "ba716400524582a5dc4a5809856ce10dd94c7260", "isCrossRepository": false, "isDraft": true, "mergeCommit": null, "mergedAt": null, "number": 1, "state": "OPEN", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}

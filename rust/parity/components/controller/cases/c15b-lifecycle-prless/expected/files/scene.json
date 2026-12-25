@@ -1,0 +1,9 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"}],
+ "calls": [
+  {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+  {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"}, {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}, ["git", "repo", "push", "-q", "origin", "HEAD:main"]]},
+  {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"accept": "m1", "as": "accepted"}, ["git", "repo", "push", "-q", "origin", "HEAD:main"]]}]
+}

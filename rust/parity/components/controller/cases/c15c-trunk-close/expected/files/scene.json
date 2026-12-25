@@ -1,0 +1,70 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"},
+  {"commit": "repo", "as": "work", "files": {}, "message": "Work\n"},
+  {"accept": "m1", "as": "accepted"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n", "isDraft": true}},
+  {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}],
+ "variants": {
+  "merged": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "merged, before the pull": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]}],
+  "ready and merged": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "READY", "accepted_head": "$accepted"}}, {"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "a commit that was not merged": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"commit": "repo", "as": "more", "files": {"more": "x\n"}, "message": "More\n"}, {"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "branch", "-f", "milestone/m1", "$accepted"]]}],
+  "the branch is gone": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "another worktree": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "worktree", "add", "-q", "../other", "milestone/m1"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "worktree", "remove", "../other"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]}],
+  "a squash": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge", "method": "squash"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "a rebase": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"origin": "main", "as": "next", "files": {"n": "x\n"}}, {"merge": 1, "as": "merge", "method": "rebase"}, ["git", "repo", "switch", "-q", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "closed": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "CLOSED"}, ["git", "repo", "switch", "-q", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "state": "OPEN"}]}],
+  "merged and taken back": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "m1", "more": {"state": "MERGED", "merged_head": "$accepted"}}, {"merge": 1, "as": "merge"}, ["git", "origin.git", "update-ref", "refs/heads/main", "$policy"], ["git", "repo", "switch", "-q", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "origin.git", "update-ref", "refs/heads/main", "$merge"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]}],
+  "the policy is switched off since": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"], {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "enabled"], false]]}]}],
+  "no policy since": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"], {"land": "None", "as": "none", "raw": null}]}],
+  "two bindings": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"], {"bind": "a1"}, ["git", "repo", "switch", "-q", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"change": "a1", "more": {"state": "CLOSED"}}]}],
+  "and a new plan": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"], {"items": {"m2": {"phase": "PLANNING", "plan_path": "plans/m2.md", "base_commit": "$policy"}}, "active": "m2"}, {"write": "repo/plans/m2.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "a planned bind after it": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"], {"bind": "m2", "switch": false, "more": {"state": "BRANCH_PLANNED"}}, {"items": {"m2": {"phase": "PLANNING", "plan_path": "plans/m2.md", "base_commit": "$policy"}}, "active": "m2"}, {"write": "repo/plans/m2.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]}],
+  "gh does not answer": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]], "on": [{"at": ["gh"], "exit": 1, "err": "no network\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}]
+ }
+}

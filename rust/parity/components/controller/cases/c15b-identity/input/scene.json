@@ -1,0 +1,30 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}},
+  {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$work"}, "last_observation": {"tip": "$work", "remote_branch": "$work", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}},
+  {"change": "m1", "more": {"pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$work"}}}],
+ "variants": {
+  "another base": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "baseRefName": "other"}]},
+   {"call": "verified_pr", "args": ["$root/repo", "$root/runtime", "m1", 1]}],
+  "all at once": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "shown": {"headRefName": "x", "baseRefName": "y", "isCrossRepository": true, "url": "https://github.com/a/b/pull/1"}}]}],
+  "an odd URL": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "url": "https://github.com/owner/name/pull/1/files"}]}],
+  "another number in the URL": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "url": "https://github.com/owner/name/pull/10"}]}],
+  "closed, still closed, open": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "state": "CLOSED"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "state": "OPEN"}]}],
+  "closed, then merged": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "state": "CLOSED"}]},
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "state": "OPEN"}, {"merge": 1, "as": "merge"}]}],
+  "it is gone": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"change": "m1", "more": {"pr": {"number": 9, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$work"}}}]}]}
+}

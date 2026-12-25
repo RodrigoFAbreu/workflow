@@ -55,7 +55,7 @@ fn dict<const N: usize>(items: [(&str, Value); N]) -> Value {
     Value::Dict(items.map(|(key, value)| (key.to_owned(), value)).into())
 }
 
-fn pull_request(pr: PullRequest) -> Value {
+pub(super) fn pull_request(pr: PullRequest) -> Value {
     dict([
         ("number", int(&pr.number)),
         ("state", string(pr.state)),

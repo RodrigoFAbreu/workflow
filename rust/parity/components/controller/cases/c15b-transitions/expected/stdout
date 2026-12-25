@@ -1,0 +1,128 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 69ac8b92d9507054b19718f716d02c31080c2b59
+==== created
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_PLANNED", "binding_generation": 1, "z": 1, "a": {"y": 1, "b": null}}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"BRANCH_PLANNED","binding_generation":1,"z":1,"a":{"y":1,"b":null},"updated_at":"NOW"}
+   +milestones/m1.json: {"a": {"b": null, "y": 1}, "binding_generation": 1, "branch": "b", "schema_version": 1, "state": "BRANCH_PLANNED", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1", "z": 1}
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#json {"a":{"b":null,"y":1},"binding_generation":1,"branch":"b","schema_version":1,"state":"BRANCH_PLANNED","trunk":"main","updated_at":"NOW","work_item_id":"m1","z":1}
+==== not created
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_OPEN", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition (no record) -> PR_OPEN for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":null,"to_state":"PR_OPEN"}}
+== read_record ["$root/repo", "$root/runtime", "m1"]
+#json null
+==== an unknown state
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "ODD", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing to write a binding record in state 'ODD'","evidence":{"work_item_id":"m1","branch":null,"exits":[]}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"state": "CLOSED"}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing to write a binding record in state 'CLOSED'","evidence":{"work_item_id":null,"branch":null,"exits":[]}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"work_item_id": "m1"}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing to write a binding record in state None","evidence":{"work_item_id":"m1","branch":null,"exits":[]}}
+==== to BRANCH_PLANNED
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition BRANCH_BOUND -> BRANCH_PLANNED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"BRANCH_BOUND","to_state":"BRANCH_PLANNED"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition READY -> BRANCH_PLANNED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"READY","to_state":"BRANCH_PLANNED"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> BRANCH_PLANNED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"BRANCH_PLANNED"}}
+==== to BRANCH_BOUND
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_BOUND", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"BRANCH_BOUND","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "BRANCH_BOUND", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "BRANCH_BOUND", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_BOUND", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition READY -> BRANCH_BOUND for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"READY","to_state":"BRANCH_BOUND"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_BOUND", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> BRANCH_BOUND for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"BRANCH_BOUND"}}
+==== to PR_PLANNED
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"PR_PLANNED","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "BRANCH_BOUND", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "PR_PLANNED", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition READY -> PR_PLANNED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"READY","to_state":"PR_PLANNED"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> PR_PLANNED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"PR_PLANNED"}}
+==== to PR_OPEN
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_OPEN", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition BRANCH_BOUND -> PR_OPEN for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"BRANCH_BOUND","to_state":"PR_OPEN"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_OPEN", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition READY -> PR_OPEN for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"READY","to_state":"PR_OPEN"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_OPEN", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> PR_OPEN for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"PR_OPEN"}}
+==== to READY
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "READY", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition BRANCH_BOUND -> READY for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"BRANCH_BOUND","to_state":"READY"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "READY", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"READY","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "READY", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "READY", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "READY", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> READY for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"READY"}}
+==== to MERGED
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"MERGED","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "BRANCH_BOUND", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "MERGED", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"MERGED","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "READY", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "MERGED", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> MERGED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"MERGED"}}
+==== to MERGED_SQUASHED
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED_SQUASHED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition BRANCH_BOUND -> MERGED_SQUASHED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"BRANCH_BOUND","to_state":"MERGED_SQUASHED"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED_SQUASHED", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"MERGED_SQUASHED","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "READY", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "MERGED_SQUASHED", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED_SQUASHED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> MERGED_SQUASHED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"MERGED_SQUASHED"}}
+==== to CLOSED
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "CLOSED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition BRANCH_BOUND -> CLOSED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"BRANCH_BOUND","to_state":"CLOSED"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "CLOSED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition READY -> CLOSED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"READY","to_state":"CLOSED"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "CLOSED", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"CLOSED","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "CLOSED", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "CLOSED", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+==== to MERGED_REWRITTEN
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED_REWRITTEN", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition BRANCH_BOUND -> MERGED_REWRITTEN for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"BRANCH_BOUND","to_state":"MERGED_REWRITTEN"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED_REWRITTEN", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"MERGED_REWRITTEN","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "READY", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "MERGED_REWRITTEN", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED_REWRITTEN", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> MERGED_REWRITTEN for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"MERGED_REWRITTEN"}}
+==== to MERGED_BEFORE_ACCEPTANCE
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED_BEFORE_ACCEPTANCE", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"MERGED_BEFORE_ACCEPTANCE","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "BRANCH_BOUND", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "MERGED_BEFORE_ACCEPTANCE", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED_BEFORE_ACCEPTANCE", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"MERGED_BEFORE_ACCEPTANCE","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "READY", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "MERGED_BEFORE_ACCEPTANCE", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "MERGED_BEFORE_ACCEPTANCE", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> MERGED_BEFORE_ACCEPTANCE for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"MERGED_BEFORE_ACCEPTANCE"}}
+==== to PR_CLOSED_UNMERGED
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_CLOSED_UNMERGED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition BRANCH_BOUND -> PR_CLOSED_UNMERGED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"BRANCH_BOUND","to_state":"PR_CLOSED_UNMERGED"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_CLOSED_UNMERGED", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"PR_CLOSED_UNMERGED","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "READY", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "PR_CLOSED_UNMERGED", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_CLOSED_UNMERGED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> PR_CLOSED_UNMERGED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"PR_CLOSED_UNMERGED"}}
+==== to ABANDONED
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "ABANDONED", "binding_generation": 1}]
+#json {"schema_version":1,"work_item_id":"m1","branch":"b","trunk":"main","state":"ABANDONED","binding_generation":1,"updated_at":"NOW"}
+   -milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "BRANCH_BOUND", "trunk": "main", "work_item_id": "m1"}
+   +milestones/m1.json: {"binding_generation": 1, "branch": "b", "schema_version": 1, "state": "ABANDONED", "trunk": "main", "updated_at": "NOW", "work_item_id": "m1"}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "ABANDONED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition READY -> ABANDONED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"READY","to_state":"ABANDONED"}}
+== write_record ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "ABANDONED", "binding_generation": 1}]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"refusing the binding transition CLOSED -> ABANDONED for m1: it is not in the transition table","evidence":{"work_item_id":"m1","branch":"b","exits":[],"from_state":"CLOSED","to_state":"ABANDONED"}}

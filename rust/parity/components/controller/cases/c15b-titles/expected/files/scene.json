@@ -1,0 +1,40 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"]]},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "variants": {
+  "declared": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": []}],
+  "edited only": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `fix: another`\n\nThe plan.\n"}]}],
+  "unknown type": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"commit": "repo", "as": "t", "files": {"plans/m1.md": "# Plan\n\nPull request title: `ci: x`\n\nThe plan.\n"}, "message": "Change t\n"}]}],
+  "breaking without release": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"commit": "repo", "as": "t", "files": {"plans/m1.md": "# Plan\n\nPull request title: `docs!: x`\n\nThe plan.\n"}, "message": "Change t\n"}]}],
+  "two": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"commit": "repo", "as": "t", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Change t\n"}]}],
+  "not UTF-8": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/plans/m1.md", "hex": "2320506c616e0a0a50756c6c2072657175657374207469746c653a2060666561743a206162ff6364600a0a54686520706c616e2e0a"}, {"commit": "repo", "as": "t", "files": {"t.txt": "t\n"}, "message": "Change t\n"}]}],
+  "not UTF-8 elsewhere": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/plans/m1.md", "hex": "2320506c616e0a0a50756c6c2072657175657374207469746c653a2060666561743a2061646420746865207468696e67600a0a54686520706c616e2e0aff0a"}, {"commit": "repo", "as": "t", "files": {"t.txt": "t\n"}, "message": "Change t\n"}]}],
+  "not UTF-8 and malformed": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/plans/m1.md", "hex": "50756c6c2072657175657374207469746c653a20e9270a"}, {"commit": "repo", "as": "t", "files": {"t.txt": "t\n"}, "message": "Change t\n"}]}],
+  "no plan path": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {"m1": {"plan_path": ""}}}, {"commit": "repo", "as": "t", "files": {"t.txt": "t\n"}, "message": "Change t\n"}]}],
+  "a plan path that is a number": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {"m1": {"plan_path": 7}}}, {"commit": "repo", "as": "t", "files": {"t.txt": "t\n"}, "message": "Change t\n"}]}],
+  "no plan": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {"m1": {"plan_path": "nowhere.md"}}}, {"commit": "repo", "as": "t", "files": {"t.txt": "t\n"}, "message": "Change t\n"}]}],
+  "no item": [
+   {"call": "declared_title", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"items": {"m1": null}}, {"commit": "repo", "as": "t", "files": {"t.txt": "t\n"}, "message": "Change t\n"}]}],
+  "title_problem": [
+   {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "feat: x"], "quiet": true},
+   {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "chore: x"], "quiet": true},
+   {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "x"], "quiet": true},
+   {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "feat(a): "], "quiet": true},
+   {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "feat!: x"], "quiet": true},
+   {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "docs!: x"], "quiet": true},
+   {"call": "title_problem", "args": ["$root/repo", "$root/runtime", "m1", "Feat: x"], "quiet": true}]}
+}

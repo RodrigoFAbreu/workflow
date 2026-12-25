@@ -1,0 +1,53 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== invert_branch ["milestone/{work_item_id}", "milestone/m1"]
+#str m1
+== invert_branch ["milestone/{work_item_id}", "milestone/"]
+#json null
+== invert_branch ["milestone/{work_item_id}", "milestone/M1"]
+#json null
+== invert_branch ["milestone/{work_item_id}", "other/m1"]
+#json null
+== invert_branch ["{work_item_id}-x", "a-x"]
+#str a
+== invert_branch ["{work_item_id}-x", "-x"]
+#json null
+== invert_branch ["a{work_item_id}a", "a"]
+#json null
+== invert_branch ["milestone/{work_item_id}", "milestone/a/b"]
+#json null
+== invert_branch ["milestone/{work_item_id}", "milestone/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#json null
+== forge_repository_of [null]
+#json null
+== forge_repository_of [""]
+#json null
+== forge_repository_of ["https://github.com/o/n"]
+#str o/n
+== forge_repository_of ["https://github.com/o/n.git"]
+#str o/n
+== forge_repository_of ["https://github.com/o/n.git/"]
+#str o/n
+== forge_repository_of ["https://github.com/o/n/"]
+#str o/n
+== forge_repository_of ["git@github.com:o/n.git"]
+#str o/n
+== forge_repository_of ["ssh://git@github.com/o/n"]
+#str o/n
+== forge_repository_of ["git@github.com/o/n"]
+#str o/n
+== forge_repository_of ["ssh://git@github.com:o/n.git"]
+#str o/n
+== forge_repository_of ["https://github.com/o"]
+#json null
+== forge_repository_of ["https://github.com/o/n/x"]
+#json null
+== forge_repository_of ["https://github.com/o/.git"]
+#str o/.git
+== forge_repository_of ["http://github.com/o/n"]
+#json null
+== forge_repository_of ["https://user@github.com/o/n"]
+#json null
+== forge_repository_of ["https://github.com/o/n.git.git"]
+#str o/n.git
+== forge_repository_of ["../origin.git"]
+#json null

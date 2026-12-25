@@ -1,0 +1,25 @@
+{
+ "setup": [],
+ "calls": [
+  {"call": "plan_title", "args": ["# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"], "quiet": true},
+  {"call": "plan_title", "args": ["# Plan\n\n\nThe plan.\n"], "quiet": true},
+  {"call": "plan_title", "args": ["# Plan\n\nPull request title: `feat: add the thing`\nPull request title: `feat: add the thing`\n\nThe plan.\n"], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title: `feat: a `b` c`\n"], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title: `feat: a\n"], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title: feat: a\n"], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title: `feat: a` (draft)\n"], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title: ``\n"], "quiet": true},
+  {"call": "plan_title", "args": [" Pull request title: `feat: a`\n"], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title: `feat: a`\r\n"], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title: `a\rb`"], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title: `é   'x' \"y\"`"], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title: é\t'x'​\""], "quiet": true},
+  {"call": "plan_title", "args": ["Pull request title:"], "quiet": true},
+  {"call": "plan_title", "args": ["x Pull request title: `feat: a`"], "quiet": true},
+  {"call": "plan_title", "args": [{"hex": "50756c6c2072657175657374207469746c653a206061ff6260"}], "quiet": true},
+  {"call": "plan_title", "args": [{"hex": "50756c6c2072657175657374207469746c653a20c3"}], "quiet": true},
+  {"call": "squash_body", "args": ["m1", "p.md", null, null, null, false], "quiet": true},
+  {"call": "squash_body", "args": ["m1", null, null, null, null, true], "quiet": true},
+  {"call": "squash_body", "args": ["m1", "", "c0", "b", null, false], "quiet": true},
+  {"call": "squash_body", "args": ["m1", "p.md", "c0", "b", "BLOCK\nmore", true], "quiet": true}]
+}

@@ -1,0 +1,28 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"},
+  {"accept": "m1", "as": "accepted"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]]}},
+  {"change": "m1", "more": {"state": "PR_OPEN", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": true, "head_oid": "$accepted"}, "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}],
+ "variants": {
+  "both": [
+   {"call": "branch_tip_for_trunk_side", "args": ["$root/repo", "$root/runtime", "m1"]},
+   {"call": "branch_tip_for_trunk_side", "args": ["$root/repo", "$root/runtime", "m1"], "before": [["git", "origin.git", "update-ref", "refs/heads/milestone/m1", "$work"]]}],
+  "only on the remote": [
+   {"call": "branch_tip_for_trunk_side", "args": ["$root/repo", "$root/runtime", "m1"], "before": [["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"]]}],
+  "nowhere": [
+   {"call": "branch_tip_for_trunk_side", "args": ["$root/repo", "$root/runtime", "m1"], "before": [["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "origin.git", "update-ref", "-d", "refs/heads/milestone/m1"]]}],
+  "apart": [
+   {"call": "branch_tip_for_trunk_side", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"origin": "milestone/m1", "as": "server"}, {"commit": "repo", "as": "own", "files": {"own.txt": "own\n"}, "message": "Change own\n"}]}],
+  "rewritten": [
+   {"call": "branch_tip_for_trunk_side", "args": ["$root/repo", "$root/runtime", "m1"], "before": [["git", "repo", "reset", "-q", "--hard", "$policy"], ["git", "origin.git", "update-ref", "-d", "refs/heads/milestone/m1"]]}],
+  "checked out elsewhere": [
+   {"call": "require_not_checked_out_elsewhere", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["git", "worktree"], "out": "worktree $root/repo\u0000branch refs/heads/milestone/m1\u0000\u0000"}]},
+   {"call": "require_not_checked_out_elsewhere", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["git", "worktree"], "out": "worktree $root/repo\u0000HEAD 1\u0000detached\u0000\u0000worktree /else/second\u0000branch refs/heads/milestone/m1\u0000\u0000"}]},
+   {"call": "require_not_checked_out_elsewhere", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["git", "worktree"], "out": "worktree /bare\u0000bare\u0000\u0000worktree /else/second\u0000branch refs/heads/milestone/m10\u0000\u0000"}]},
+   {"call": "require_not_checked_out_elsewhere", "args": ["$root/repo", "$root/runtime", "m1"], "on": [{"at": ["git", "worktree"], "out": "branch refs/heads/milestone/m1\u0000\u0000"}]}]}
+}

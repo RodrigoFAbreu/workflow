@@ -1,0 +1,18 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"},
+  {"commit": "repo", "as": "work", "files": {}, "message": "Work\n"},
+  {"accept": "m1", "as": "accepted"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"change": "m1", "more": {"state": "BRANCH_BOUND", "superseded_prs": [1], "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1:main"]],
+ "stops": {
+  "call": {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+  "then": [
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]}]
+ }
+}

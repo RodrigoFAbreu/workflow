@@ -1,0 +1,14 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"], [["milestone_branches", "pull_request", "release_notes"], {"path": "notes/{work_item_id}.md", "heading": "Release notes"}]]},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}],
+ "calls": [
+  {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+  {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "title": "feat: something else"}]},
+  {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"write": "repo/notes/m1.md", "text": "# m1\n\n## Release notes\n\n- It can do more.\n"}, {"accept": "m1", "as": "accepted"}]},
+  {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"edit": 1, "checks": [["ci", "pass"], ["lint", "skipping"]]}]},
+  {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"]},
+  {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"merge": 1, "as": "squash", "method": "squash"}]}]
+}

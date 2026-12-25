@@ -1,0 +1,56 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy"}],
+ "variants": {
+  "no JSON": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "text": "{"}]},
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "write_record", "args": ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}], "quiet": true}],
+  "empty": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "text": ""}]},
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "write_record", "args": ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}], "quiet": true}],
+  "a list": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "text": "[]"}]},
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "write_record", "args": ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}], "quiet": true}],
+  "null": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "text": "null"}]},
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "write_record", "args": ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}], "quiet": true}],
+  "another version": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "text": "{\"schema_version\": 2, \"work_item_id\": \"m1\", \"branch\": \"b\", \"trunk\": \"main\", \"state\": \"BRANCH_BOUND\", \"binding_generation\": 1}"}]},
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "write_record", "args": ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}], "quiet": true}],
+  "an unknown state": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "text": "{\"schema_version\": 1, \"work_item_id\": \"m1\", \"branch\": \"b\", \"trunk\": \"main\", \"state\": \"ODD\", \"binding_generation\": 1}"}]},
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "write_record", "args": ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}], "quiet": true}],
+  "a branch as a number": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "text": "{\"schema_version\": 1, \"work_item_id\": \"m1\", \"branch\": 1, \"trunk\": \"main\", \"state\": \"BRANCH_BOUND\", \"binding_generation\": 1}"}]},
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "write_record", "args": ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}], "quiet": true}],
+  "another work item": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "text": "{\"schema_version\": 1, \"work_item_id\": \"m2\", \"branch\": \"b\", \"trunk\": \"main\", \"state\": \"BRANCH_BOUND\", \"binding_generation\": 1}"}]},
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "write_record", "args": ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "PR_PLANNED", "binding_generation": 1}], "quiet": true}],
+  "not UTF-8": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"write": "runtime/repositories/key/milestones/m1.json", "hex": "22ff22"}]}],
+  "null and a new one": [
+   {"call": "write_record", "args": ["$root/repo", "$root/runtime", "m1", {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_BOUND", "binding_generation": 1}], "quiet": true, "before": [{"record": "m1.json", "text": "null"}]}],
+  "a folder": [
+   {"call": "read_record", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"mkdir": "runtime/repositories/key/milestones/m1.json"}]}],
+  "no folder": [
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "abandoned_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "retire_abandoned", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "lists": [
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m2.json", "json": {"schema_version": 1, "work_item_id": "m2", "branch": "b", "trunk": "main", "state": "BRANCH_BOUND", "binding_generation": 1}}, {"record": "m1.json", "json": {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "BRANCH_BOUND", "binding_generation": 1}}, {"record": "m10.json", "json": {"schema_version": 1, "work_item_id": "m10", "branch": "b", "trunk": "main", "state": "BRANCH_BOUND", "binding_generation": 1}}, {"record": "m1.abandoned-1.json", "json": {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "ABANDONED", "binding_generation": 1, "n": "1"}}, {"record": "m1.abandoned-10.json", "json": {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "ABANDONED", "binding_generation": 1, "n": "10"}}, {"record": "m1.abandoned-2.json", "json": {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "ABANDONED", "binding_generation": 1, "n": "2"}}, {"record": "m1.abandoned-0.json", "text": "x"}, {"record": "Odd.json", "text": "x"}, {"record": "m1.txt", "text": "x"}]},
+   {"call": "abandoned_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "retire_abandoned", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true},
+   {"call": "retire_abandoned", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "json": {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "ABANDONED", "binding_generation": 1, "new": 1}}]},
+   {"call": "retire_abandoned", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"record": "m1.json", "json": {"schema_version": 1, "work_item_id": "m1", "branch": "b", "trunk": "main", "state": "ABANDONED", "binding_generation": 1, "n": "2"}}]},
+   {"call": "live_records", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true}],
+  "a damaged policy": [
+   {"call": "discover_on_branch", "args": ["$root/repo", "$root/runtime", "m1"], "quiet": true, "before": [{"bind": "m1"}, {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"}, {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"}, {"change": "m1", "more": {"policy": {"raw": "{}", "sha256": "0", "snapshot": {}}, "state": "PR_PLANNED", "last_observation": {"tip": "$work", "remote_branch": "$work", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}]}]}
+}

@@ -1,0 +1,92 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []}],
+ "variants": {
+  "bound, then its steps": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve m1\n\nWorkflow-Work-Item: m1\nWorkflow-Plan-Approval: PLAN-1\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "every plan stage": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "DISCOVERY", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLAN_REVIEW", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLAN_APPROVAL", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": null, "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": 7, "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]}],
+  "no phase": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"base_commit": "$policy"}}, "active": "m1"}]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "approved": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy", "plan_approval": {"approval_id": "PLAN-1"}}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "a false approval": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy", "plan_approval": false}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]}],
+  "no base": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": null}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": 3}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "0000000000000000000000000000000000000000"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "main~"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]}],
+  "a base off the trunk": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "side"], {"commit": "repo", "as": "side", "files": {"side": "x\n"}, "message": "Side\n"}, ["git", "repo", "switch", "-q", "main"], {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$side"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]}],
+  "all at once": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md", "base_commit": null, "plan_approval": {}}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]}],
+  "several items": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"items": {"a1": {"phase": "PLANNING", "plan_path": "plans/a1.md", "base_commit": "$policy"}}, "active": "a1"}, {"write": "repo/plans/a1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "a child": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"items": {"c1": {"phase": "PLANNING", "parent_work_item_id": "m1"}}, "active": "c1"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": null}}]}],
+  "a complete item": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "MILESTONE_COMPLETE"}}, "active": null}, ["git", "repo", "add", "-A"], ["git", "repo", "stash", "-q"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "stash", "pop", "-q"]]}],
+  "another item is requested": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", "other"], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "an odd state file": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {}, "raw": "[]\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {}, "raw": "{\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {}, "raw": "{}\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {}, "raw": "{\"work_items\": []}\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {}, "raw": "{\"work_items\": {\"m1\": 3}}\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {}, "raw": "{\"work_items\": {\"m1\": {}, \"active_work_item_id\": 3}}\n"}]}],
+  "a local branch": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, ["git", "repo", "branch", "milestone/m1"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "a remote branch": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, ["git", "repo", "push", "-q", "origin", "HEAD:refs/heads/milestone/m1"]]}],
+  "both branches": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, ["git", "repo", "branch", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "milestone/m1"]]}],
+  "a branch below the name": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, ["git", "repo", "branch", "milestone/m1/x"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "branch", "-D", "milestone/m1/x"]]}],
+  "a name that Git refuses": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"a..b": {"phase": "PLANNING", "plan_path": "plans/a..b.md", "base_commit": "$policy"}}, "active": "a..b"}, {"write": "repo/plans/a..b.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"a..b": null}}, {"items": {"m1.lock": {"phase": "PLANNING", "plan_path": "plans/m1.lock.md", "base_commit": "$policy"}}, "active": "m1.lock"}, {"write": "repo/plans/m1.lock.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]}],
+  "the trunk is ahead": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Ahead", "as": "ahead", "push": false}, {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "the remote does not answer": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, ["git", "repo", "remote", "set-url", "origin", "../missing.git"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "remote", "remove", "origin"]]}],
+  "the switch fails": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}], "on": [{"at": ["git", "switch"], "exit": 128, "err": "fatal: no space\n"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "the switch did not switch": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}], "on": [{"at": ["git", "switch"], "exit": 0}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "a detached head": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, ["git", "repo", "switch", "-q", "--detach"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "another branch": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, ["git", "repo", "switch", "-q", "-c", "topic"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "milestone"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "other/m1"]]}]
+ }
+}

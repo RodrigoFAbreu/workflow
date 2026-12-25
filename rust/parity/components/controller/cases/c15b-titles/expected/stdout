@@ -1,0 +1,132 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = 76aa24584e75fba94707361cc57d22ccb3cf972e
+work = 1a17578fddda6355b92210270eb121cd847812fc
+==== declared
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":"plans/m1.md","title":"feat: add the thing","problem":null}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8f80f40d74e3f3a79ccb21f16828f5eded8bb697"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "034435f2949afa5d69577e96fd7ba5a1b8b262b5"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "236e3443e98c86f1f72ba834c13ef191bedeb564"] stdin=other
+==== edited only
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":"plans/m1.md","title":"feat: add the thing","problem":null}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8f80f40d74e3f3a79ccb21f16828f5eded8bb697"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "034435f2949afa5d69577e96fd7ba5a1b8b262b5"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "236e3443e98c86f1f72ba834c13ef191bedeb564"] stdin=other
+==== unknown type
+t = 2c45168eb0d32249395862b862a9e73a6b54c3c0
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":"plans/m1.md","title":null,"problem":"'ci: x' has the unknown type 'ci'; the allowed types are ['chore', 'docs', 'feat', 'fix']"}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8f80f40d74e3f3a79ccb21f16828f5eded8bb697"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "809466e0e007cf1c09fdfbcbf6d3263f7c2c0a04"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "236e3443e98c86f1f72ba834c13ef191bedeb564"] stdin=other
+==== breaking without release
+t = 319caddabc994cad3b1d0b0cea4ae3047300b151
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":"plans/m1.md","title":null,"problem":"'docs!: x' marks a breaking change on 'docs', which releases nothing; a breaking change must release: use `feat!` or `fix!`"}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8f80f40d74e3f3a79ccb21f16828f5eded8bb697"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ed608c272f45f0f7844fd5793087a603f5b11fb6"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "236e3443e98c86f1f72ba834c13ef191bedeb564"] stdin=other
+==== two
+t = fa9ba1058be15144d7dfde8a7d257097d0eded7e
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":"plans/m1.md","title":null,"problem":"the plan has 2 `Pull request title:` lines, not exactly one"}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8f80f40d74e3f3a79ccb21f16828f5eded8bb697"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "d2fb89ac64328e46cda8439c3f0f65bbe85cba89"] stdin=null
+==== not UTF-8
+t = 183a5bf462f4a2b211bae3bd134a12d724415566
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":"plans/m1.md","title":null,"problem":"the plan's declared title 'feat: ab\\udcffcd' is not valid UTF-8"}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8f80f40d74e3f3a79ccb21f16828f5eded8bb697"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "4599669c6874666c35475ed399c605047559748c"] stdin=null
+==== not UTF-8 elsewhere
+t = c33286eec6e091bd54267ebba5daf57f5798225c
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":"plans/m1.md","title":"feat: add the thing","problem":null}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8f80f40d74e3f3a79ccb21f16828f5eded8bb697"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "4762ded76fd8ccbfca2f650776bc5419a1bfc59a"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "236e3443e98c86f1f72ba834c13ef191bedeb564"] stdin=other
+==== not UTF-8 and malformed
+t = 4b0c0c86fdda1c132cdebdf33ffa2d4bc065a58e
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":"plans/m1.md","title":null,"problem":"the plan's line \"Pull request title: \\udce9'\" is not ``Pull request title: `<title>` ``"}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8f80f40d74e3f3a79ccb21f16828f5eded8bb697"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "plans/m1.md"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8f08262ae2467b19ba3792713ddb38d50a4b6bd0"] stdin=null
+==== no plan path
+t = 96765d569539a9a22eead22c62a8570a6894a02a
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":null,"title":null,"problem":"docs/ai-workflow/WORKFLOW_STATE.json at HEAD records no plan_path for m1"}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "26f2fb002e6b4b886f2ac9bfc43debe60e1e7a0e"] stdin=null
+==== a plan path that is a number
+t = b3fdf81481080ca9d458f2987df5dc5256e14970
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":null,"title":null,"problem":"docs/ai-workflow/WORKFLOW_STATE.json at HEAD records no plan_path for m1"}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "9a8dd8b66872342ea9dabd5266f7a79d0b4d0ecf"] stdin=null
+==== no plan
+t = d9c22cb9288582d95c3511b97b63d67bb5af904b
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":"nowhere.md","title":null,"problem":"HEAD has no nowhere.md"}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "0f9894155f8d1db5653bb1f33c9105bbefbabe25"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "nowhere.md"] stdin=null
+==== no item
+t = 9d78a1792e6e0f18e91e7f34744bf7dd6245902f
+== declared_title ["$root/repo", "$root/runtime", "m1"]
+#json {"plan_path":null,"title":null,"problem":"docs/ai-workflow/WORKFLOW_STATE.json at HEAD records no plan_path for m1"}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "4856f9577ad95bd96e0410b0ad369b87b5e11822"] stdin=null
+==== title_problem
+== title_problem ["$root/repo", "$root/runtime", "m1", "feat: x"]
+#json null
+== title_problem ["$root/repo", "$root/runtime", "m1", "chore: x"]
+#json null
+== title_problem ["$root/repo", "$root/runtime", "m1", "x"]
+#str 'x' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description
+== title_problem ["$root/repo", "$root/runtime", "m1", "feat(a): "]
+#str 'feat(a): ' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description
+== title_problem ["$root/repo", "$root/runtime", "m1", "feat!: x"]
+#json null
+== title_problem ["$root/repo", "$root/runtime", "m1", "docs!: x"]
+#str 'docs!: x' marks a breaking change on 'docs', which releases nothing; a breaking change must release: use `feat!` or `fix!`
+== title_problem ["$root/repo", "$root/runtime", "m1", "Feat: x"]
+#str 'Feat: x' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description

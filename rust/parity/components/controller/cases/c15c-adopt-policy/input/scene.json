@@ -1,0 +1,24 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []}],
+ "variants": {
+  "the branch changed its format": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "milestone/m1"], {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"land": "Mine", "as": "mine", "edit": [[["milestone_branches", "branch_format"], "mine/{work_item_id}"]], "push": false}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "the branch changed its format, and has the name of the new one": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "mine/m1"], {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"land": "Mine", "as": "mine", "edit": [[["milestone_branches", "branch_format"], "mine/{work_item_id}"]], "push": false}]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]}],
+  "the branch switched it off": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "milestone/m1"], {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"land": "Off", "as": "off", "edit": [[["milestone_branches", "enabled"], false]], "push": false}]}],
+  "the branch removed it": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "milestone/m1"], {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"land": "None", "as": "none", "raw": null, "push": false}]}],
+  "switched off at the branch point": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Off", "as": "off", "edit": [[["milestone_branches", "enabled"], false]]}, ["git", "repo", "switch", "-q", "-c", "milestone/m1"], {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"land": "On", "as": "on", "edit": [[["milestone_branches", "enabled"], true]], "push": false}]}],
+  "no policy at the branch point": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "None", "as": "none", "raw": null}, ["git", "repo", "switch", "-q", "-c", "milestone/m1"], {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"land": "On", "as": "on", "push": false}]}],
+  "inadmissible at the branch point": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"land": "Odd", "as": "odd", "raw": "{\n"}, ["git", "repo", "switch", "-q", "-c", "milestone/m1"], {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"land": "On", "as": "on", "push": false}]}],
+  "the policy at the branch point changes meanwhile": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "-c", "milestone/m1"], {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"}, {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, {"land": "Mine", "as": "mine", "edit": [[["milestone_branches", "branch_format"], "mine/{work_item_id}"]], "push": false}], "on": [{"at": ["git", "ls-remote"], "nth": 2, "do": [["git", "repo", "push", "-q", "origin", "milestone/m1:main"]]}]}]
+ }
+}

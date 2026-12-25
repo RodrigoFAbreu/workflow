@@ -1,0 +1,44 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"},
+  {"commit": "repo", "as": "work", "files": {}, "message": "Work\n"},
+  {"accept": "m1", "as": "accepted"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"change": "m1", "more": {"state": "PR_PLANNED", "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}],
+ "variants": {
+  "none": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"]]},
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "milestone/m1"]]}],
+  "none, but on the trunk": [
+   {"call": "predict", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "origin", "milestone/m1:main"], ["git", "repo", "switch", "-q", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]}],
+  "none, before the acceptance": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "push", "-q", "-f", "origin", "$work:milestone/m1"], ["git", "repo", "reset", "-q", "--hard", "$work"], ["git", "repo", "push", "-q", "origin", "milestone/m1:main"], ["git", "repo", "switch", "-q", "main"]]}],
+  "open": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, ["git", "repo", "switch", "-q", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"merge": 1, "as": "merge"}]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]}],
+  "closed": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, {"edit": 1, "state": "CLOSED"}, ["git", "repo", "switch", "-q", "main"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null]},
+   {"call": "acknowledge", "args": ["$root/repo", "$root/runtime", "m1", "new-pr"]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "milestone/m1"]]}],
+  "a closed one and a merged one": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, {"edit": 1, "state": "CLOSED"}, {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, {"merge": 2, "as": "merge"}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "pull", "-q", "--ff-only", "origin", "main"]]},
+   {"call": "binding_entries", "args": ["$root/repo", "$root/runtime", null]}],
+  "two open ones": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, ["git", "repo", "switch", "-q", "main"]]}],
+  "two merged ones": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, {"merge": 1, "as": "merge"}, {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, {"edit": 2, "state": "MERGED", "mergedAt": "x", "mergeCommit": {"oid": "$merge"}}, ["git", "repo", "switch", "-q", "main"]]}],
+  "another worktree": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n"}}, ["git", "repo", "switch", "-q", "main"], ["git", "repo", "worktree", "add", "-q", "../other", "milestone/m1"]]}],
+  "the branch is gone": [
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "switch", "-q", "main"], ["git", "repo", "branch", "-q", "-D", "milestone/m1"], ["git", "repo", "push", "-q", "origin", "--delete", "milestone/m1"]]},
+   {"call": "preflight", "args": ["$root/repo", "$root/runtime", null], "before": [["git", "repo", "branch", "milestone/m1", "$accepted"]]}]
+ }
+}

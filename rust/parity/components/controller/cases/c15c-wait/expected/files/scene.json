@@ -1,0 +1,47 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": [[["milestone_branches", "pull_request", "merge_method"], "squash"], [["milestone_branches", "pull_request", "auto_merge"], true], [["release", "enabled"], true]], "version": "1.0.0"},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "PLANNING", "plan_path": "plans/m1.md", "base_commit": "$policy"}}, "active": "m1"},
+  {"write": "repo/plans/m1.md", "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"},
+  {"commit": "repo", "as": "work", "files": {"pyproject.toml": "[project]\nname = \"pkg\"\nversion = \"1.1.0\"\n"}, "message": "Work\n"},
+  {"accept": "m1", "as": "accepted"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"pr": {"title": "feat: add the thing", "checks": [["ci", "pass"]], "body": "The body.\n", "isDraft": false}},
+  {"change": "m1", "more": {"state": "READY", "pr": {"number": 1, "url": "https://github.com/owner/name/pull/1", "is_draft": false, "head_oid": "$accepted"}, "accepted_head": "$accepted", "last_observation": {"tip": "$accepted", "remote_branch": "$accepted", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}],
+ "variants": {
+  "to the release": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30}, "on": [{"at": ["sleep"], "nth": 1, "do": [{"edit": 1, "checks": [["ci", "pass"]]}, {"edit": 1, "shown": {"mergeStateStatus": "UNKNOWN"}}]}, {"at": ["sleep"], "nth": 2, "do": [{"edit": 1, "shown": {}}]}, {"at": ["sleep"], "nth": 3, "do": [{"tag": "v1.1.0", "at": "origin/main"}, {"release": "v1.1.0", "at": "origin/main"}]}]}],
+  "one budget": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30}, "on": [{"at": ["sleep"], "nth": 3, "do": [{"edit": 1, "checks": [["ci", "pass"]]}, {"edit": 1, "shown": {"mergeStateStatus": "UNKNOWN"}}]}]},
+   {"call": "binding_entries", "args": ["$root/repo", "$root/runtime", null]}],
+  "a gate that comes back": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30}, "on": [{"at": ["sleep"], "nth": 1, "do": [{"edit": 1, "checks": [["ci", "pass"]]}, {"edit": 1, "shown": {"mergeStateStatus": "UNKNOWN"}}]}, {"at": ["sleep"], "nth": 2, "do": [{"edit": 1, "checks": [["ci", "pending"]]}]}, {"at": ["sleep"], "nth": 3, "do": [{"edit": 1, "checks": [["ci", "pass"]]}, {"edit": 1, "shown": {"mergeStateStatus": "UNKNOWN"}}]}]}],
+  "a gate that needs a person": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30}, "on": [{"at": ["sleep"], "nth": 1, "do": [{"edit": 1, "checks": [["ci", "fail"]]}]}]},
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "options": {"wait_seconds": 100, "poll_seconds": 30}}],
+  "a refusal": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30}, "on": [{"at": ["sleep"], "nth": 1, "do": [["git", "repo", "remote", "set-url", "origin", "../missing.git"]]}]}],
+  "zero seconds": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 0, "poll_seconds": 30}}],
+  "less than one poll": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 10, "poll_seconds": 30}},
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "options": {"wait_seconds": 30, "poll_seconds": 30}},
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "options": {"wait_seconds": 31, "poll_seconds": 30}}],
+  "a poll of one hour": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 3600}}],
+  "interrupted at once": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30, "interrupt": 1}},
+   {"call": "repository_preflight", "args": ["$root/repo", "$root/runtime", null]}],
+  "interrupted later": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30, "interrupt": 3}}],
+  "without the automatic merge": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30, "auto_merge": false}},
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"edit": 1, "checks": [["ci", "pass"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30, "auto_merge": false}}],
+  "nothing to wait for": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", null], "before": [{"commit": "repo", "as": "more", "files": {"more": "x\n"}, "message": "More\n"}], "options": {"wait_seconds": 100, "poll_seconds": 30}}],
+  "a request": [
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", "m2"], "before": [{"edit": 1, "checks": [["ci", "pending"]]}], "options": {"wait_seconds": 100, "poll_seconds": 30}},
+   {"call": "waiting_preflight", "args": ["$root/repo", "$root/runtime", "m1"], "options": {"wait_seconds": 100, "poll_seconds": 30, "interrupt": 1}}]
+ }
+}
