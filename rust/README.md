@@ -13,8 +13,9 @@ Crates, under `crates/`:
   `ast.parse` (D-017), standard library only, with PSF-derived code
   (`crates/workflow-pyast/NOTICE`, `crates/workflow-pyast/docs/PYAST.md`);
   `workflow-core` depends on it (the `pyast.*` parity ops).
-- `workflow-platform`: platform services for the Manager and the Controller, now the HTTPS client
-  (`crates/workflow-platform/docs/HTTPS.md`). `workflow` and `workflow-core` must not depend on it.
+- `workflow-platform`: platform services for the Manager and the Controller: the HTTPS client
+  (`crates/workflow-platform/docs/HTTPS.md`), child processes and Ctrl-C (`src/process/`, D-034).
+  It depends on `workflow-core`; `workflow` and `workflow-core` must not depend on it.
 
 The toolchain is pinned in `rust-toolchain.toml`; the external dependencies are
 `serde_json` (D-008), `sha2` (the digests of `workflow_fingerprint`) and, in
@@ -32,7 +33,8 @@ select it by the broader diff, recording stamps and shard fingerprints. The
 weekly main audit and `force_full` dispatches run both commands over the
 whole corpus, including the dispatch for the integrated merge-queue candidate.
 See [Trusted recordings and live runs](parity/README.md#trusted-recordings-and-live-runs).
-Run the Rust tests locally with `cd rust && cargo test --locked`.
+Run the Rust tests locally with `cd rust && cargo test --locked`. The process tests of
+`workflow-platform` run in PID namespaces (`unshare`) and fail where none can be made.
 
 The golden set that cutover criterion (b) requires green, and how the private trailer corpus
 runs in CI from an encrypted copy, are defined in
