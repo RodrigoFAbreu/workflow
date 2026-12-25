@@ -1,0 +1,6104 @@
+{
+ "id": "m10b-evaluate-age-step",
+ "kind": "function",
+ "function": {
+  "python": "retention_alert_wrappers.evaluate",
+  "rust_op": "retention_alert.evaluate",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "old",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "old",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "old",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "old",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "old",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "old",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "first",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "second",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "first",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "second",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "first",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "second",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "first",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "second",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "first",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "second",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "first",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "second",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "z-archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "a-remove",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "z-archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "a-remove",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "z-archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "a-remove",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "z-archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "a-remove",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "z-archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "a-remove",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "z-archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "a-remove",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "bad",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": false
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "bad",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": false
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "bad",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": false
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "bad",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": false
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "bad",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": false
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "bad",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": false
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "busy",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "busy",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "busy",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "busy",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "busy",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "busy",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "tracked",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "young",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "runtime",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "-x",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 5,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "runtime",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "-x",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 5,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "runtime",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "-x",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 5,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "runtime",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "-x",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 5,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "runtime",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "-x",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 5,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "runtime",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "archive",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "-x",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 5,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "Bad Id",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 3,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 3,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 3,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 3,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 3,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "can",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 1,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 3,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "twice",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.21.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": false,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": true,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "res",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [
+      "busy",
+      "res"
+     ],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.20.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_items": 1,
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "old",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "other",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "notify",
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_folder_mib": 1,
+       "finished_max_age_days": 30
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "old",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "other",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 7
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-10-27T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "totals": {
+      "finished": 2,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     },
+     "removing": [],
+     "generated_at": "2026-10-27T00:00:00Z"
+    },
+    "version": "2.24.0"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "m10b-release-linked-copy",
+ "kind": "function",
+ "function": {
+  "python": "retention_alert_wrappers.release_calls",
+  "rust_op": "retention_alert.release_calls",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r"
+   },
+   {
+    "do": "sh",
+    "script": "mv r/payload/scripts/workflow_retention.py r/payload/real.py"
+   },
+   {
+    "do": "sh",
+    "script": "ln -s ../real.py r/payload/scripts/workflow_retention.py"
+   },
+   {
+    "release": "r",
+    "do": "script"
+   },
+   {
+    "release": "r",
+    "do": "fetch"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r",
+    "90.3.0",
+    {
+     "like": "90.1.0",
+     "files": {
+      "scripts/workflow_retention.py": [
+       "distribution",
+       false,
+       "import json, os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport workflow_forge\nprint(json.dumps({\n    \"schema_version\": 1, \"kind\": \"retention-report\", \"complete\": True, \"read_errors\": [], \"repository\": __file__,\n    \"archive_dir\": workflow_forge.__file__, \"ttl_days\": 30, \"keep_recent\": 3, \"kept_recent\": [], \"not_finished\": [],\n    \"finished\": [{\"work_item_id\": workflow_forge.ITEM, \"review_folder\": {\"present\": True, \"tracked_files\": 0,\n                  \"bytes\": 1}, \"archive\": {\"present\": False, \"readable\": True}}],\n    \"totals\": {\"finished\": 1, \"finished_folder_bytes\": 1, \"archives\": 0, \"prunable\": 0}}))\n"
+      ],
+      "scripts/workflow_forge.py": [
+       "distribution",
+       false,
+       "ITEM = \"one\"\n"
+      ]
+     }
+    }
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ]
+  ]
+ }
+}

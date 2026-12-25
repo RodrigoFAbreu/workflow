@@ -2,7 +2,7 @@
 //!
 //! The installed release's `workflow_retention.py report --json` is run and its output checked
 //! before any of it is printed. The Manager's own commands run the script through
-//! [`launch_script`] too. Rendering the report is not ported yet.
+//! [`launch_script`] too.
 
 use std::ffi::{OsStr, OsString};
 use std::io;
@@ -17,6 +17,7 @@ use workflow_core::pyfmt::os::{
 };
 use workflow_core::pyfmt::{is_decimal, py_strip, splitlines};
 use workflow_platform::process::{Command, Error, Interrupts, Place, StartError, StartPart, Stop};
+use workflow_pyvalue::pynum::format_fixed;
 use workflow_pyvalue::value::{loads, LoadsError, Value};
 
 use crate::child_env::child_env;
@@ -581,6 +582,294 @@ pub fn fetch(
         )),
     };
     Ok(Outcome::Refusal(refusal))
+}
+
+// ---------------------------------------------------------------------------
+// Rendering
+// ---------------------------------------------------------------------------
+
+// A report here has passed `validate`, so every member these read is there.
+
+/// The items of the list `value[key]`.
+pub(crate) fn members<'a>(value: &'a Value, key: &str) -> &'a [Value] {
+    match value.get(key) {
+        Some(Value::List(items)) => items,
+        _ => &[],
+    }
+}
+
+/// The text `value[key]`.
+pub(crate) fn string_of<'a>(value: &'a Value, key: &str) -> &'a str {
+    value.get(key).and_then(as_text).unwrap_or_default()
+}
+
+/// The number `value[key]`.
+pub(crate) fn number_of(value: &Value, key: &str) -> u64 {
+    match value.get(key) {
+        Some(Value::Int(digits)) => digits.parse().unwrap_or_default(),
+        _ => 0,
+    }
+}
+
+/// Whether `value[object][key]` is true.
+pub(crate) fn holds(value: &Value, object: &str, key: &str) -> bool {
+    value.get(object).and_then(|object| object.get(key)) == Some(&Value::Bool(true))
+}
+
+/// The code of a forge query that failed.
+pub(crate) fn query_failure(entry: &Value) -> Option<&str> {
+    string_of(entry, "reason").strip_prefix("query_failed:")
+}
+
+/// `release_key(version) >= from`, as tuples.
+pub(crate) fn at_least(version: &Value, from: [u64; 3]) -> Result<bool, WorkflowError> {
+    // Canonical digits: the longer number is the larger one.
+    let order = |digits: &str| (digits.len(), digits.to_owned());
+    let key = release_key(version)?;
+    Ok(key.is_some_and(|key| {
+        let key = key.iter().map(|part| order(part.digits()));
+        key.ge(from.iter().map(|part| order(&part.to_string())))
+    }))
+}
+
+/// A count of bytes, as `_size` prints it.
+pub fn size(count: u64) -> String {
+    if count < 1 << 10 {
+        return format!("{count} B");
+    }
+    let (unit, shift) = match count {
+        _ if count < 1 << 20 => ("KiB", 10),
+        _ if count < 1 << 30 => ("MiB", 20),
+        _ => ("GiB", 30),
+    };
+    // As Python's `count / (1 << shift)`: dividing by a power of two adds no error.
+    let number = count as f64 / (1_u64 << shift) as f64;
+    format!("{} {unit}", format_fixed(number, 1))
+}
+
+fn counted(number: u64, noun: &str) -> String {
+    let plural = if number == 1 { "" } else { "s" };
+    format!("{number} {noun}{plural}")
+}
+
+/// The first five, and how many more there are.
+fn listed<T: AsRef<str>>(items: &[T]) -> String {
+    const LIMIT: usize = 5;
+    let first: Vec<&str> = items.iter().take(LIMIT).map(AsRef::as_ref).collect();
+    let mut shown = first.join(", ");
+    if items.len() > LIMIT {
+        shown.push_str(&format!(" and {} more", items.len() - LIMIT));
+    }
+    shown
+}
+
+fn run_script(command: &str, item: &str) -> String {
+    let item = shell_quoted(item);
+    format!("in the repository, run `python3 -I {SCRIPT} {command} {item} --apply`")
+}
+
+/// The one thing for the user to do: the first of archive, remove, resume an interrupted
+/// removal. A command that the installed Workflow release lacks is replaced by the update step.
+pub fn next_step(report: &Value, version: &Value, target: &Path) -> Result<String, WorkflowError> {
+    let finished: Vec<&Value> = members(report, "finished").iter().collect();
+    next_step_for(&finished, members(report, "removing"), version, target)
+}
+
+/// [`next_step`] of a report that lists `finished`.
+pub(crate) fn next_step_for(
+    finished: &[&Value],
+    removing: &[Value],
+    version: &Value,
+    target: &Path,
+) -> Result<String, WorkflowError> {
+    let id = |entry: &Value| string_of(entry, "work_item_id").to_owned();
+    let present = |entry: &Value| holds(entry, "review_folder", "present");
+    let untracked = |entry: &Value| {
+        let folder = entry.get("review_folder");
+        folder.is_some_and(|folder| number_of(folder, "tracked_files") == 0)
+    };
+    let archived = |entry: &Value| holds(entry, "archive", "present");
+    let readable = |entry: &Value| holds(entry, "archive", "readable");
+    let interrupted = |entry: &Value| {
+        let own = string_of(entry, "work_item_id");
+        removing.iter().any(|item| as_text(item) == Some(own))
+    };
+    let first = |wanted: &dyn Fn(&Value) -> bool| finished.iter().find(|e| wanted(e)).copied();
+
+    let found = first(&|e| !archived(e) && readable(e) && present(e) && untracked(e))
+        .map(|e| ("archive", e))
+        .or_else(|| {
+            first(&|e| archived(e) && readable(e) && present(e) && untracked(e) && !interrupted(e))
+                .or_else(|| {
+                    first(&|e| {
+                        interrupted(e) && archived(e) && readable(e) && untracked(e) && !present(e)
+                    })
+                })
+                .map(|e| ("remove", e))
+        });
+    let Some((kind, entry)) = found else {
+        let tracked = finished.iter().filter(|e| present(e) && !untracked(e));
+        let who = match tracked.count() {
+            0 => return Ok("nothing to archive".to_owned()),
+            1 => "1 finished work item has".to_owned(),
+            count => format!("{count} finished work items have"),
+        };
+        return Ok(format!(
+            "nothing to archive: {who} tracked review files; the script archives and removes \
+             only untracked folders"
+        ));
+    };
+    let needed = if kind == "archive" {
+        ARCHIVE_FROM
+    } else {
+        REMOVE_FROM
+    };
+    if !at_least(version, needed)? {
+        let target = shell_quoted(&path_text(target));
+        return Ok(format!(
+            "this Workflow release has no `{kind}` command; {PROGRAM} update {target}"
+        ));
+    }
+    let mut text = run_script(kind, &id(entry));
+    if kind == "archive" {
+        text.push_str(" (run it without `--apply` first for a dry run)");
+    }
+    Ok(text)
+}
+
+/// The section of a report that was read.
+pub fn render(
+    report: &Value,
+    version: &Value,
+    target: &Path,
+) -> Result<Vec<String>, WorkflowError> {
+    let finished = members(report, "finished");
+    let totals = report.get("totals").unwrap_or(&Value::None);
+    let total = |key| number_of(totals, key);
+    let unknown = finished.iter().filter(|e| !holds(e, "archive", "readable"));
+    let unknown = unknown.count();
+    let archived = finished
+        .iter()
+        .filter(|e| holds(e, "archive", "present") && holds(e, "archive", "readable"));
+    let failed: Vec<String> = members(report, "not_finished")
+        .iter()
+        .filter_map(|e| {
+            let code = query_failure(e)?;
+            Some(format!("{} ({code})", string_of(e, "work_item_id")))
+        })
+        .collect();
+    let complete = report.get("complete") == Some(&Value::Bool(true));
+    let incomplete = !complete || !failed.is_empty();
+    let kept = members(report, "kept_recent").len();
+    let ttl = number_of(report, "ttl_days");
+
+    let mut lines = Vec::new();
+    if incomplete {
+        lines.push(
+            "retention: INCOMPLETE (read-only); the numbers below are lower bounds".to_owned(),
+        );
+        let errors: Vec<String> = members(report, "read_errors")
+            .iter()
+            .map(|e| format!("{} ({})", string_of(e, "path"), string_of(e, "error")))
+            .collect();
+        if !errors.is_empty() {
+            lines.push(format!("  could not read: {}", listed(&errors)));
+        } else if !complete {
+            lines.push("  the script reports an incomplete read".to_owned());
+        }
+        if !failed.is_empty() {
+            let failed = listed(&failed);
+            lines.push(format!("  not checked against the forge: {failed}"));
+        }
+    } else if total("finished") == 0 {
+        let beyond = match kept {
+            0 => String::new(),
+            recent => format!(" beyond the {recent} most recent"),
+        };
+        lines.push(format!(
+            "retention (read-only; the Workflow script found no finished work item{beyond}):"
+        ));
+    } else {
+        lines.push(
+            "retention (read-only; the Workflow script made one forge query per finished item):"
+                .to_owned(),
+        );
+    }
+    lines.push(format!(
+        "  repository {}, archive directory {}, time to live {ttl} days",
+        string_of(report, "repository"),
+        string_of(report, "archive_dir")
+    ));
+    let unknown = match unknown {
+        0 => String::new(),
+        count => format!(" ({count} unknown)"),
+    };
+    lines.push(format!(
+        "  finished work items: {} (review folders {}), kept as the most recent: {kept}",
+        total("finished"),
+        size(total("finished_folder_bytes"))
+    ));
+    let prunable = total("prunable");
+    lines.push(format!(
+        "  with an archive: {} of {}{unknown}; archive store: {}, {prunable} prunable (older \
+         than {ttl} days)",
+        archived.count(),
+        total("finished"),
+        counted(total("archives"), "archive")
+    ));
+    if prunable > 0 {
+        lines.push(if at_least(version, PRUNE_FROM)? {
+            format!(
+                "  prunable archives: python3 -I {SCRIPT} prune ID --apply removes one (run \
+                 `report` to list them)"
+            )
+        } else {
+            let target = shell_quoted(&path_text(target));
+            format!(
+                "  prunable archives: this Workflow release has no prune command: {PROGRAM} \
+                 update {target}"
+            )
+        });
+    }
+    lines.push(match report.get("removing") {
+        None => "  interrupted removals: not reported by this Workflow release".to_owned(),
+        Some(_) => {
+            let removing = members(report, "removing").iter().filter_map(as_text);
+            let removing: Vec<&str> = removing.collect();
+            let shown = match removing.is_empty() {
+                true => "none".to_owned(),
+                false => listed(&removing),
+            };
+            format!("  interrupted removals: {shown}")
+        }
+    });
+    let step = if incomplete {
+        STEP_INCOMPLETE.to_owned()
+    } else {
+        next_step(report, version, target)?
+    };
+    lines.push(format!("  next: {step}"));
+    Ok(lines)
+}
+
+/// The lines to print under `--retention` for a managed repository whose script was run. One
+/// boundary: no report may change an exit code. A refusal of the port's own domain passes it.
+pub fn section(
+    target: &Path,
+    version: &Value,
+    outcome: &Outcome,
+) -> Result<Vec<String>, WorkflowError> {
+    let report = match outcome {
+        Outcome::Report(report) => report,
+        Outcome::Refusal(refusal) => return Ok(render_note(refusal).into()),
+    };
+    match render(report, version, target) {
+        Err(error) if !error.is_domain_refusal() => {
+            let cause = format!("the script's report is malformed: {}", error.class());
+            Ok(render_note(&other_failure(cause)).into())
+        }
+        rendered => rendered,
+    }
 }
 
 #[cfg(test)]

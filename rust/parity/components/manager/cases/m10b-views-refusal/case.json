@@ -1,0 +1,213 @@
+{
+ "id": "m10b-views-refusal",
+ "kind": "function",
+ "function": {
+  "python": "retention_alert_wrappers.views",
+  "rust_op": "retention_alert.views",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "refusal": [
+     "plain",
+     "plain"
+    ]
+   },
+   {
+    "refusal": [
+     "two words",
+     "two words"
+    ]
+   },
+   {
+    "refusal": [
+     "it's",
+     "it's"
+    ]
+   },
+   {
+    "refusal": [
+     "say \"x\"",
+     "say \"x\""
+    ]
+   },
+   {
+    "refusal": [
+     "$(x);|&*?",
+     "$(x);|&*?"
+    ]
+   },
+   {
+    "refusal": [
+     "-rf",
+     "-rf"
+    ]
+   },
+   {
+    "refusal": [
+     "",
+     ""
+    ]
+   },
+   {
+    "refusal": [
+     "\u00e9",
+     "\u00e9"
+    ]
+   },
+   {
+    "refusal": [
+     "e\u0301",
+     "e\u0301"
+    ]
+   },
+   {
+    "refusal": [
+     "\u6f22\u5b57",
+     "\u6f22\u5b57"
+    ]
+   },
+   {
+    "refusal": [
+     "\uff37",
+     "\uff37"
+    ]
+   },
+   {
+    "refusal": [
+     "\ud83d\ude00",
+     "\ud83d\ude00"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u200fb",
+     "a\u200fb"
+    ]
+   },
+   {
+    "refusal": [
+     "\u202eabc",
+     "\u202eabc"
+    ]
+   },
+   {
+    "refusal": [
+     "a\nb",
+     "a\nb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\n",
+     "a\n"
+    ]
+   },
+   {
+    "refusal": [
+     "a\rb",
+     "a\rb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\r\nb",
+     "a\r\nb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u000bb",
+     "a\u000bb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\fb",
+     "a\fb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u001cb",
+     "a\u001cb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u001db",
+     "a\u001db"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u001eb",
+     "a\u001eb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u0085b",
+     "a\u0085b"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u2028b",
+     "a\u2028b"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u2029b",
+     "a\u2029b"
+    ]
+   },
+   {
+    "refusal": [
+     "a\tb",
+     "a\tb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u0000b",
+     "a\u0000b"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u001b[31mb",
+     "a\u001b[31mb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\u007fb",
+     "a\u007fb"
+    ]
+   },
+   {
+    "refusal": [
+     "a\\b",
+     "a\\b"
+    ]
+   },
+   {
+    "refusal": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+   },
+   {
+    "refusal": [
+     "%+,-./:=@_",
+     "%+,-./:=@_"
+    ]
+   }
+  ]
+ ]
+}
