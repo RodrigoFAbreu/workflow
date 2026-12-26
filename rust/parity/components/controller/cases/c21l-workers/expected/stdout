@@ -1,0 +1,213 @@
+== the worker runs
+3 records
+   'a' 'LAUNCHED' None {"resume_marked": {"outcome": "worker_active", "reason": "Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`.", "liveness": {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}}}
+   'b' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'c' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/b.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "c", "seq": 4, "status": "FINISHED", "v": 1}
+process w runs
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c/decision.json", "--work-item", "wi-1"]}
+== the worker of a completed job runs
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 6, "status": "FINISHED", "v": 1}
+process w runs
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== the worker is gone and its pid is another's
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+process w runs
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== only the group runs
+1 records
+   'a' 'LAUNCHED' None {"resume_marked": {"outcome": "worker_active", "reason": "Job a's recorded worker leader (pid <w>) is not running, but running process(es) <child of w> are in its recorded process group <w>. That group number may have been reused since the job started: verify those processes (`ps -o pid,pgid,lstart,args -g <w>`) before ending the group (`kill -TERM -- -<w>`), or wait for them; then run `workflow-controller resume <ROOT>/repo`.", "liveness": {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "member_scan", "members": [<child of w>], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}}}
+process w has ended
+== another machine
+1 records
+   'a' 'LAUNCHED' None {"resume_marked": {"outcome": "worker_unverifiable", "reason": "Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.", "liveness": {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}}}
+== a tool of the worker runs
+2 records
+   'a' 'COMPLETED' None {"resume_marked": {"outcome": "owned_work_active", "reason": "Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "tag", "cmdline": "sleep 300"}]}}
+   'b' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/b.json
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 6, "status": "FINISHED", "v": 1}
+process w runs
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+== a tool that the record names
+1 records
+   'a' 'COMPLETED' None {"resume_marked": {"outcome": "owned_work_active", "reason": "Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "recorded", "cmdline": "sleep 300"}]}}
+process w runs
+== the generator of the job runs
+1 records
+   'a' 'COMPLETED' None {"resume_marked": {"outcome": "owned_work_active", "reason": "Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "tag", "cmdline": "sleep 300"}]}}
+process w runs
+== the generator of a completed job runs whose worker is recorded as running
+refused StaleJobRecordError: job 'a' is 'COMPLETED' but its worker_state is 'RUNNING' -- COMPLETED is written only after the worker ENDED -- `workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED
+   job_id: "a"
+   status: "COMPLETED"
+   worker_state: "RUNNING"
+   clearing_command: "`workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED"
+process w runs
+== an older record without a state of its worker
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+process w runs
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== resume: a worker that ended and that nobody waited for
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+process w has ended
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== resume: another boot of this machine
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+process w runs
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== resume: a record without the boot
+1 records
+   'a' 'LAUNCHED' None {"resume_marked": {"outcome": "worker_unverifiable", "reason": "Job a's recorded worker cannot be verified from here: without a boot identity, a live member of the recorded group may be a later boot's reuse of the same number. Recorded context: hostname='<hostname>', machine_id='<machine_id>', boot_id=None, pid_namespace='<pid_namespace>'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.", "liveness": {"verdict": "unverifiable", "row": "no_boot_identity", "reason": "without a boot identity, a live member of the recorded group may be a later boot's reuse of the same number", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": null, "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}}}
+process w runs
+== resume: the same name of another machine
+1 records
+   'a' 'LAUNCHED' None {"resume_marked": {"outcome": "worker_unverifiable", "reason": "Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='<hostname>', machine_id='another', boot_id='another', pid_namespace='<pid_namespace>'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.", "liveness": {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "another", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "another"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}}}
+process w runs
+== resume: another process namespace
+1 records
+   'a' 'LAUNCHED' None {"resume_marked": {"outcome": "worker_unverifiable", "reason": "Job a's recorded worker cannot be verified from here: same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container. Recorded context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.", "liveness": {"verdict": "unverifiable", "row": "same_boot", "reason": "same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "pid:[1]", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}}}
+process w runs
+== abandon: a worker that ended and that nobody waited for
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   worker_liveness: {"acknowledged": false, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": "not live", "process_basis": "no_running_member", "reason": "no running member of the recorded process group exists in this boot and pid namespace", "recorded": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": <start_ticks of w>}, "row": "same_boot", "verdict": "inactive"}
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+process w has ended
+== abandon: another boot of this machine
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   worker_liveness: {"acknowledged": false, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": null, "process_basis": null, "reason": "the recorded boot of this host is over, so no process from it can exist", "recorded": {"boot_id": "another", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": <start_ticks of w>}, "row": "other_boot_same_host", "verdict": "inactive"}
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+process w runs
+== abandon: a record without the boot
+refused LifecycleWorkerUnverifiableError: `resume --abandon 'a'` refused without --acknowledge-unverifiable-worker: Job a's recorded worker cannot be verified from here: without a boot identity, a live member of the recorded group may be a later boot's reuse of the same number. Recorded context: hostname='<hostname>', machine_id='<machine_id>', boot_id=None, pid_namespace='<pid_namespace>'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "no_boot_identity", "reason": "without a boot identity, a live member of the recorded group may be a later boot's reuse of the same number", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": null, "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== abandon: the same name of another machine
+refused LifecycleWorkerUnverifiableError: `resume --abandon 'a'` refused without --acknowledge-unverifiable-worker: Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='<hostname>', machine_id='another', boot_id='another', pid_namespace='<pid_namespace>'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "another", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "another"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== abandon: another process namespace
+refused LifecycleWorkerUnverifiableError: `resume --abandon 'a'` refused without --acknowledge-unverifiable-worker: Job a's recorded worker cannot be verified from here: same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container. Recorded context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "same_boot", "reason": "same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "pid:[1]", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== the Controller ended before it started its worker
+1 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}

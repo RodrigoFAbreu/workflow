@@ -1,0 +1,60 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "another job waits for resume",
+   "asks": "checkpoint",
+   "given": {},
+   "records": {
+    "c21m-old": {
+     "base": "launched"
+    }
+   }
+  },
+  {
+   "note": "the lifecycle lock is held",
+   "asks": "checkpoint",
+   "given": {},
+   "processes": {
+    "other": {
+     "sh": "exec 9< repo/.git; flock 9; echo ready; exec sleep 300"
+    }
+   }
+  },
+  {
+   "note": "the state cannot be read",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": "{"
+   }
+  },
+  {
+   "note": "the answer cannot be read",
+   "asks": "checkpoint",
+   "given": {},
+   "flow": {
+    "next-action": [
+     {
+      "raw": "no",
+      "exit": 1
+     }
+    ]
+   }
+  },
+  {
+   "note": "another release",
+   "asks": "checkpoint",
+   "given": {
+    "workflow_version": "2.11.0"
+   }
+  },
+  {
+   "note": "a work item that is not there",
+   "asks": "checkpoint",
+   "given": {
+    "work_item_id": "wi-9"
+   }
+  }
+ ]
+}

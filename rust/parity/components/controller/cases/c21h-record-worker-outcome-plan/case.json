@@ -1,0 +1,28 @@
+{
+  "id": "c21h-record-worker-outcome-plan",
+  "kind": "cli",
+  "note": "A lost job whose record has any value at ['worker_outcome'], for the plan role.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_carry_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "job_carry_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_carry_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

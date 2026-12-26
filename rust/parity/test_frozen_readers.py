@@ -274,6 +274,12 @@ _TARGET_REPO_LINES = {
     'crates/workflow-controller/tests/codex_carry.rs': (
         'for name in ["scripts/a.py", "scripts/b.py", NATIVE_EXECUTABLE_KEY] {',
     ),
+    'crates/workflow-controller/tests/job_codex_carry.rs': (
+        'const GENERATOR_PATH: &str = "scripts/prepare-ai-review.sh";',
+        '("scripts/workflow_fingerprint.py", FINGERPRINT),',
+        '("scripts/workflow_protocol.py", PROTOCOL),',
+        '("scripts/workflow_state.py", "STATE = 1\\n"),',
+    ),
     'crates/workflow-controller/tests/protocol.rs': (
         'const STATE: &str = "scripts/workflow_state.py";',
         'assert_eq!(keys, ["scripts/a.py", "scripts/b.py", "scripts/workflow"]);',

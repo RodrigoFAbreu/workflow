@@ -1,0 +1,129 @@
+== a tester
+the record
+   '<JOB>' 'FINISHED' None {}
+gone jobs
+file folder functional
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "codex exec exited 0 but wrote no final message", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "codex", "head": "<HEAD>", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "<TIME>", "operator_home": "<ROOT>/op/codex", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [], "row": "38e", "sandbox": "<ROOT>/rt/functional/<JOB>", "state_identity": "sha256:aa", "tester_message": "", "timeout_seconds": 60, "writable": [".workflow-manager", ".ai-review"]}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "awaiting evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "485397d250cb94dff61a70dc3e891d0e6bc9d7a659110b92d43fd9f15100c479", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: awaiting evidence", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": null, "duration_api_ms": null, "duration_ms": null, "effort": "high", "harness": "codex", "job_seconds": <TIME>, "model": "gpt-6.1-sol", "models": null, "problems": [{"kind": "no_stream", "path": null}], "results": 0, "role": "functional-tester", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": null, "version": 1, "workflow_version": "2.12.0"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": 777, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "routing-config", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "functional-tester", "single_agent": true, "sources": {"effort": "config-role", "harness": "config-role", "model": "config-role"}}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "functional.test", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "finished", "functional": {"detail": "codex exec exited 0 but wrote no final message", "gate": null, "outcome": "recorded"}, "job_id": "<JOB>", "seq": 4, "v": 1}
+file 644 jobs/<JOB>/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "<HEAD>",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "<TIME>",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:<JOB>",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 644 jobs/<JOB>/functional-evidence-flow-2.json
+   {
+     "flow_id": "flow-2",
+     "head": "<HEAD>",
+     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
+     "ran_at": "<TIME>",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:<JOB>",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-2"
+     }
+   }
+   (no end of line)
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<JOB>/functional-evidence-flow-1.json", "--run-ref", "controller:<JOB>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"<TIME>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<JOB>\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<JOB>/functional-evidence-flow-2.json", "--run-ref", "controller:<JOB>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"<TIME>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<JOB>\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
+work/log given <ROOT>/rt/functional/<JOB>/scratch/out
+work/log given CODEX_HOME=<ROOT>/rt/functional/<JOB>/codex-home
+work/log given HOME=<ROOT>/rt/functional/<JOB>/home
+work/log given LANG=C.UTF-8
+work/log given LC_ALL=C.UTF-8
+work/log given PATH=<ROOT>/p/bin:/bin:/usr/local/bin:/usr/bin:/bin
+work/log given TMPDIR=<ROOT>/rt/functional/<JOB>/scratch/tmp
+work/log given WORKFLOW_CONTROLLER_OWNERSHIP=<ROOT>:tester
+work/log got 600 ./auth.json
+work/log got | {"token": "secret"}got 600 ./config.toml
+work/log got | # Written by the Controller for one tester job; never edited.
+work/log got | # Known limit: the composed configuration is read by the app-server just before the launch, so a layer that changes in that window, or a setting only exec composes differently, is not seen.
+work/log got | model_provider = "openai"
+work/log got | project_root_markers = [".git"]
+work/log got | default_permissions = "tester"
+work/log got | [permissions.tester.filesystem]
+work/log got | ":minimal" = "read"
+work/log got | "/bin" = "read"
+work/log got | "<ROOT>/opt/controller" = "read"
+work/log got | "<ROOT>/p/bin" = "read"
+work/log got | "<ROOT>/p/lib/node_modules/@openai/codex" = "read"
+work/log got | "<ROOT>/p/lib/node_modules/@openai/codex/bin" = "read"
+work/log got | "<ROOT>/py" = "read"
+work/log got | "<ROOT>/py/bin" = "read"
+work/log got | "<ROOT>/rt/functional/<JOB>/bin" = "read"
+work/log got | "<ROOT>/rt/functional/<JOB>/scratch" = "write"
+work/log got | "<ROOT>/rt/functional/<JOB>/tree" = "read"
+work/log got | "<ROOT>/sys/usr" = "read"
+work/log got | [permissions.tester.network]
+work/log got | enabled = false
+work/log got 644 ./sessions/2026/10/17/rollout-1.jsonl
+work/log got | {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+work/log got | {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+work/log got 644 ./sessions/2026/10/17/rollout-2.jsonl
+work/log got | {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+work/log got | {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+work/log got the end
+643ded8f5403d9407e5d06c0c0a2887474bd54e01830a74c2138e0e65da4c03c  - ./AGENTS.md
+748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704  - ./auth.json
+d265badf21ce01c3f2fd63403ba3027e1a21b8528e47cf699a6baa85ee9b5711  - ./config.toml
+aa73fa3e4045d135957346619c8fa6eca430acdc669abf795fb4db58a6e539c2  - ./history.jsonl
+226727a2b58b519a3569b5a42fd022a66f77d040f182e74a2cd1e1b918226c8a  - ./hooks.json
+41db38d616cdf6014fd4a82e1ad9667bdf8bc181b1269af7997e2b26e8bb6d91  - ./prompts/users.md
+46771ee1f71356297ac45f16c7bb5334e266d2f432e7cd1c3a08c4fac14fe206  - ./rules/users.rules
+dcc43b58f763cc0e79548450eb5cb57632a6099a76cdaeaa6c7d2bd2cbfae98f  - ./skills/users/SKILL.md

@@ -1,0 +1,2393 @@
+{
+ "bases": {
+  "old": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   }
+  },
+  "launched": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "RUNNING"
+   }
+  },
+  "completed": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "COMPLETED",
+   "worker_outcome": "SUCCESS",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "ENDED"
+   },
+   "ending_offset": 10
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobscan.holds",
+   "note": "the block has another type",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": null
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": true
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": false
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": 0
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": 1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": -1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": ""
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": "text"
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": []
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {}
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "a": 1
+       }
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": null
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": true
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": false
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": 0
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": 1
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": -1
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": ""
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": "text"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": []
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": {}
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "worker_process": {
+        "a": 1
+       }
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": null
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": true
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": false
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": 0
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": 1
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": -1
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": ""
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": "text"
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": []
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": {}
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "worker_process": {
+        "a": 1
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the block has another type, and nothing runs",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": null
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": true
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": false
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": 0
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": 1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": -1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": ""
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": "text"
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": []
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {}
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "a": 1
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "no block",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {},
+      "drop": [
+       "worker_process"
+      ]
+     },
+     {
+      "base": "old",
+      "set": {},
+      "drop": [
+       "worker_process"
+      ]
+     },
+     {
+      "base": "completed",
+      "set": {},
+      "drop": [
+       "worker_process"
+      ]
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "no block, a process has the tag",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {},
+      "drop": [
+       "worker_process"
+      ]
+     },
+     {
+      "base": "old",
+      "set": {},
+      "drop": [
+       "worker_process"
+      ]
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "server\u0000--port\u00001\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "pid",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": null,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": true,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 0,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 1,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": -5,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": {
+         "__float__": "4194400.0"
+        },
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": "4194400",
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": [
+         4194400
+        ],
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": {
+         "a": 1
+        },
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 1000000000000000000000000000000,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "pgid",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": null,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": true,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 0,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 1,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": -5,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": {
+         "__float__": "4194400.0"
+        },
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": "4194400",
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": [
+         4194400
+        ],
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": {
+         "a": 1
+        },
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "start_ticks",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": null,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": true,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 0,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 1,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": -5,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": {
+         "__float__": "4194400.0"
+        },
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": "4194400",
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": [
+         4194400
+        ],
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": {
+         "a": 1
+        },
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 1000000000000000000000000000000,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "boot_id",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": null,
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": true,
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": 0,
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": 1,
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": -5,
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": {
+         "__float__": "4194400.0"
+        },
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "4194400",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": [
+         4194400
+        ],
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": {
+         "a": 1
+        },
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": 1000000000000000000000000000000,
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "pid_namespace",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": null,
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": true,
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": 0,
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": 1,
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": -5,
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": {
+         "__float__": "4194400.0"
+        },
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "4194400",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": [
+         4194400
+        ],
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": {
+         "a": 1
+        },
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": 1000000000000000000000000000000,
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "hostname",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": null,
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": true,
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": 0,
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": 1,
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": -5,
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": {
+         "__float__": "4194400.0"
+        },
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "4194400",
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": [
+         4194400
+        ],
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": {
+         "a": 1
+        },
+        "machine_id": "machine-a"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": 1000000000000000000000000000000,
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "machine_id",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": null
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": true
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": 0
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": 1
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": -5
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": {
+         "__float__": "4194400.0"
+        }
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "4194400"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": [
+         4194400
+        ]
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": {
+         "a": 1
+        }
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": 1000000000000000000000000000000
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "without pid",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "without pgid",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "without start_ticks",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "without boot_id",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "without pid_namespace",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "without hostname",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "without machine_id",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the job id",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "job_id": null
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": true
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": false
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": 0
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": 1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": -1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": ""
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": "text"
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": []
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": {}
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "job_id": {
+        "a": 1
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {},
+      "drop": [
+       "job_id"
+      ]
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the state",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": null
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": true
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": false
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": 0
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": 1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": -1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": ""
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": "text"
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": []
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {}
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "a": 1
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": 5
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  }
+ ]
+}

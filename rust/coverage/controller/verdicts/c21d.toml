@@ -1,0 +1,203 @@
+# The notifications of `controller/job.py`: what a record means to the user, the send, and the recovery after a crash.
+#
+# Not proven here: the class drives a whole step, a resume, the usage budget or the command line, or it checks
+# `milestone_branch`. The parity cases that hold the part of the notifications (c21d-*):
+# test_notifications_wiring.py::RecoveryTest | recover-jobs, recover-order, recover-limit, recover-crash; it drives
+#   `execute_step` and `resume`, and counts how often a log is read
+# test_notifications_wiring.py::FinishedJobWiringTest, ::NoSideEffectTest | send-job; whole steps
+# test_notifications_wiring.py::BranchWiringTest | send-branch-gate, send-merges, send-refusal; whole runs of the
+#   command line
+# test_notifications_wiring.py::GateStreakTest, ::ObservationTest, ::RunsTextTest | `milestone_branch` alone
+# test_notifications_wiring.py::UsageOccurrenceTest, ::UsageNotificationHookTest, ::UsageReleaseWiringTest,
+#   ::UsageRenewWiringTest, ::UsageShowWiringTest | the usage budget and its command
+# test_protocol_decision.py::JobWiringTest | derive-gates
+# test_protocol_job.py::OutcomesEvidenceTest, ::OutcomesFailureTest, ::ThePreLaunchStopsTest | derive-gates, derive-finished
+# test_protocol_job.py::ReviewWaitProductionPathTest, ::BlockedDispositionProductionPathTest,
+#   ::ControllerCodedGateOverARow14DecisionTest | derive-gates
+# test_protocol_job.py::ReviewWaitLiveUpgradeTest | superseded, recover-jobs
+# test_protocol_lifecycle.py::SatisfyGateLifecycleApprovalTest, ::SatisfyGateLifecycleRefusalTest,
+#   ::PrDefectLoopLifecycleReopenTest, ::PrDefectLoopLifecycleReportTest, ::PrDefectLoopLifecycleStopTest |
+#   derive-gates, derive-finished
+# test_functional_lifecycle.py::CycleClosesTest, ::PersonStopsTest, ::NoRunTest, ::IsolationTest | derive-gates
+# test_review_job.py::VerdictEvidenceTest, ::NotificationTest | derive-failed, derive-finished, facts
+# test_review_same_provider.py::RunTest, ::DistinctRefusalTest | derive-failed
+#
+# Live tests: none checks a notification.
+#
+# Of the classes named here, these have their verdict in another file of this folder: RecoveryTest (c21l.toml).
+#
+# Test method | Parity case, or test of tests/job_notices.rs. All of tests/test_notifications_wiring.py.
+#
+# DeriveJobEventTest
+# test_a_finished_plan_job_sends_step_done_and_milestone_planned | derive-finished
+# test_finished_job_event_types_by_action_and_phase | derive-finished
+# test_an_approval_is_sent_only_when_the_phase_moved | derive-finished
+# test_milestone_started_needs_the_bootstrap_and_names_the_new_item | derive-finished, bootstrap
+# test_failed_and_incomplete_are_blockers_keyed_on_the_job | derive-failed
+# test_a_lifecycle_gate_is_a_user_gate_with_the_resume_command | derive-gates, recover-jobs
+# test_a_gate_the_workflow_calls_blocked_is_a_blocker_and_the_others_ask_a_person | derive-gates
+# test_a_branch_gate_record_and_the_non_events_derive_nothing | derive-gates, derive-failed
+# test_two_invocations_build_the_same_bodies | recover-crash, a_recovered_notice_is_the_same_one_for_the_server
+#
+# RefusalRepositoryTest
+# test_a_refusal_on_a_relative_repository_names_the_directory | send-refusal
+#
+# GateClassificationTest
+# test_every_gate_code_is_classified | branch-gates
+# test_an_unclassified_code_is_none | branch-gates
+# test_a_wait_code_is_a_wait_only_when_waitable | branch-gates
+# test_a_wait_gate_notifies_only_when_a_run_waited_and_the_wait_is_spent | branch-gates
+# test_a_spent_checks_wait_is_a_blocker_only_when_the_checks_have_been_pending_long | branch-gates, send-branch-gate
+# test_a_checks_pending_gate_that_cannot_wait_follows_the_same_rule | branch-gates
+# test_the_age_is_measured_from_the_newest_binding_event | facts
+#
+# BranchGateIdentityTest
+# test_classes_map_to_event_types | branch-gates
+# test_checks_failing_streak_separates_a_rerun_on_the_same_head | branch-gates
+# test_release_failed_keys_on_the_latest_release_failed_event_at | branch-gates
+# test_other_gates_key_on_head_event_at_and_streak | branch-gates
+# test_a_gate_with_no_head_and_no_event_keys_on_the_state_revision | branch-gates, send-branch-gate
+# test_the_work_item_and_generation_are_part_of_every_key | branch-gates
+# test_a_repository_namespaces_the_key | send-job (the targets that have no name)
+#
+# PrMergedTest
+# test_keyed_on_the_work_item_and_pull_request | facts
+# test_a_pr_less_close_out_keys_on_the_generation | facts
+#
+# RunRecordWiringTest
+# test_a_configured_run_writes_notifier_active_before_any_job | run-finished
+# test_an_unconfigured_or_disabled_notifier_writes_no_notifier_active | run-finished
+# test_close_sends_run_finished_then_writes_the_summary_after_the_flush | run-finished
+# test_exit_16_sends_no_run_finished_and_an_interrupt_sends_none | run-finished
+# test_no_notifier_leaves_the_run_log_exactly_as_before | run-finished
+#
+# ReviewWaitDeriveTest
+# test_a_protocol_external_review_wait_at_each_manual_phase_is_a_low_info_event_with_the_gates_identity |
+#   derive-gates, superseded
+# test_every_other_protocol_gate_and_every_legacy_gate_stays_a_user_gate | derive-gates
+# test_a_blocked_disposition_and_pending_checks_keep_their_events | derive-gates
+# test_each_tester_fault_stop_waits_or_blocks_and_the_others_keep_their_events | derive-gates
+# test_titles_are_the_exact_text_and_never_hold_the_identity | derive-gates
+# test_a_normal_merge_is_info_and_the_owners_branch_gates_stay_user_gates | send-merges, branch-gates
+#
+# OrchestratorStopDeriveTest
+# test_each_row_of_the_issue_table_gets_the_event_the_rule_names | derive-gates
+# test_a_record_from_before_this_change_stays_a_user_gate | derive-gates
+# test_the_event_keeps_the_stops_identity_and_is_a_duplicate_of_the_old_user_gate | derive-gates, superseded
+# test_a_code_overrides_the_review_wait_match_and_a_null_code_keeps_it | derive-gates
+# test_a_tester_record_with_a_code_is_still_routed_by_its_functional_block | derive-gates
+#
+# SupersededNoticeTest and TesterStopSupersededNoticeTest, which has the same tests
+# test_delivered_outcomes_veto_on_both_questions_and_spent_attempts_only_on_recovery | superseded
+# test_the_log_of_any_recent_run_counts_and_another_key_does_not | superseded
+# test_only_the_newest_runs_by_name_are_read | superseded
+# test_a_missing_log_an_unresolvable_root_and_a_stop_with_nothing_superseded_send | superseded, send-job; Rust
+#   always has a root, that of the notifier
+# test_a_symlinked_run_directory_or_log_is_not_followed | superseded
+# test_a_wait_is_sent_as_review_wait_low_and_only_once_across_steps | superseded
+# test_an_old_user_gate_already_delivered_is_never_followed_by_a_review_wait_on_the_live_path | superseded
+# test_a_delivered_notice_under_an_unrelated_key_never_suppresses_the_review_wait | superseded
+# test_a_failed_or_rejected_old_user_gate_does_not_veto_a_fresh_send_but_recovery_replays_nothing | superseded
+# test_recovery_sends_a_never_handled_stop_once_as_review_wait | superseded, recover-crash
+# test_recovery_does_not_resend_a_stop_whose_old_user_gate_was_handled | superseded
+#
+# ChecksWaitUpgradeTest
+# test_a_checks_wait_is_sent_low_and_only_once_across_steps | superseded
+# test_a_lane_blocked_delivered_in_an_earlier_run_is_not_announced_again_as_checks_wait | superseded
+# test_a_stop_whose_lane_blocked_was_never_handled_sends_one_checks_wait | superseded
+# test_a_checks_wait_already_sent_does_not_stop_the_later_long_lane_blocked | superseded
+
+["test_notifications_wiring.py::DeriveJobEventTest"]
+verdict = "mirrored"
+reason = "the events of a record of each status, command and phase, and that a second process builds the same bodies"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-derive-finished",
+    "rust/parity/components/controller/cases/c21d-derive-failed",
+    "rust/parity/components/controller/cases/c21d-derive-gates",
+    "rust/parity/components/controller/cases/c21d-bootstrap",
+    "rust/parity/components/controller/cases/c21d-recover-jobs",
+    "rust/parity/components/controller/cases/c21d-recover-crash",
+    "rust/crates/workflow-controller/tests/job_notices.rs",
+]
+
+["test_notifications_wiring.py::RefusalRepositoryTest"]
+verdict = "mirrored"
+reason = "a refusal on a relative repository names its directory"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-send-refusal",
+]
+
+["test_notifications_wiring.py::GateClassificationTest"]
+verdict = "mirrored"
+reason = "the type of each code of a branch gate, with and without a wait, and the age of pending checks"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-branch-gates",
+    "rust/parity/components/controller/cases/c21d-facts",
+    "rust/parity/components/controller/cases/c21d-send-branch-gate",
+]
+
+["test_notifications_wiring.py::BranchGateIdentityTest"]
+verdict = "mirrored"
+reason = "what makes a branch gate a new occurrence: item, generation, head, event, streak and revision"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-branch-gates",
+    "rust/parity/components/controller/cases/c21d-send-branch-gate",
+    "rust/parity/components/controller/cases/c21d-send-job",
+]
+
+["test_notifications_wiring.py::PrMergedTest"]
+verdict = "mirrored"
+reason = "the event of a merge with and without a pull request"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-facts",
+]
+
+["test_notifications_wiring.py::RunRecordWiringTest"]
+verdict = "mirrored"
+reason = "the log and the summary of a run for each notifier and each end of the run"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-run-finished",
+]
+
+["test_notifications_wiring.py::ReviewWaitDeriveTest"]
+verdict = "mirrored"
+reason = "the event of each wait and stop at a lifecycle gate, with the exact titles"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-derive-gates",
+    "rust/parity/components/controller/cases/c21d-superseded",
+    "rust/parity/components/controller/cases/c21d-branch-gates",
+    "rust/parity/components/controller/cases/c21d-send-merges",
+]
+
+["test_notifications_wiring.py::OrchestratorStopDeriveTest"]
+verdict = "mirrored"
+reason = "the event of each row and code of a gate of the protocol"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-derive-gates",
+    "rust/parity/components/controller/cases/c21d-superseded",
+]
+
+["test_notifications_wiring.py::SupersededNoticeTest"]
+verdict = "mirrored"
+reason = "an older notice of the same stop, for each outcome and each place of the log"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-superseded",
+    "rust/parity/components/controller/cases/c21d-recover-crash",
+    "rust/parity/components/controller/cases/c21d-send-job",
+]
+
+["test_notifications_wiring.py::TesterStopSupersededNoticeTest"]
+verdict = "mirrored"
+reason = "the same for the stops of the tester"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-superseded",
+    "rust/parity/components/controller/cases/c21d-recover-crash",
+    "rust/parity/components/controller/cases/c21d-send-job",
+]
+
+["test_notifications_wiring.py::ChecksWaitUpgradeTest"]
+verdict = "mirrored"
+reason = "the notice of a wait for checks and the later blocker"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-superseded",
+]

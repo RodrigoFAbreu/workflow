@@ -1,0 +1,218 @@
+== jobrecord.persist: a new record
+#json, a list
+   null
+   {"status": "PLANNED", "event_seq": 1}
+   null
+   {"status": "PLANNED", "event_seq": 2}
+   null
+   {"status": "PLANNED", "event_seq": 3}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "planned", "job_id": "job-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:06Z", "command": "/x", "event": "launched", "job_id": "job-1", "n": null, "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:07Z", "event": "worker_exited", "job_id": "job-1", "seq": 3, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 3,
+        "status": "PLANNED"
+      }
+== jobrecord.persist: unknown fields keep their place
+#json, a list
+   null
+   {"zeta": [1, {"b": null, "a": "é\n"}], "status": "PLANNED", "event_seq": 5, "unknown": {"kept": true}, "alpha": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "reconciled", "job_id": "job-1", "seq": 5, "v": 1}
+   644 jobs/job-1.json
+      {
+        "alpha": 1,
+        "event_seq": 5,
+        "status": "PLANNED",
+        "unknown": {
+          "kept": true
+        },
+        "zeta": [
+          1,
+          {
+            "a": "\u00e9\n",
+            "b": null
+          }
+        ]
+      }
+== jobrecord.persist: details replace the fields of the line
+#json, a list
+   null
+   {"event_seq": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "other", "more": [1], "seq": 9, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 1
+      }
+== jobrecord.persist: event_seq null
+#json, a list
+   null
+   {"event_seq": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 1
+      }
+== jobrecord.persist: event_seq true
+#json, a list
+   null
+   {"event_seq": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 1
+      }
+== jobrecord.persist: event_seq 0
+#json, a list
+   null
+   {"event_seq": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 1
+      }
+== jobrecord.persist: event_seq -3
+#json, a list
+   null
+   {"event_seq": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 1
+      }
+== jobrecord.persist: event_seq {"__float__": "2.0"}
+#json, a list
+   null
+   {"event_seq": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 1
+      }
+== jobrecord.persist: event_seq "3"
+#json, a list
+   null
+   {"event_seq": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 1
+      }
+== jobrecord.persist: event_seq [1]
+#json, a list
+   null
+   {"event_seq": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 1
+      }
+== jobrecord.persist: event_seq 1000000000000000000000000000000
+#json, a list
+   null
+   {"event_seq": 1000000000000000000000000000001}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 1000000000000000000000000000001, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 1000000000000000000000000000001
+      }
+== jobrecord.persist: the files are there
+#json, a list
+   null
+   {"event_seq": 2}
+   640 jobs/job-1/events.jsonl
+      @@ -1,0 +2 @@
+      +{"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 2, "v": 1}
+   644 jobs/job-1.json
+      @@ -1 +1,3 @@
+      -old
+      +{
+      +  "event_seq": 2
+      +}
+== jobrecord.persist: the last line was cut
+#json, a list
+   null
+   {"event_seq": 2}
+   600 jobs/job-1/events.jsonl
+      @@ -1 +1 @@
+      -{"seq":
+      +{"seq":{"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 2, "v": 1}
+   644 jobs/job-1.json
+      {
+        "event_seq": 2
+      }
+== jobrecord.event_facts
+#json, a list
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": 1, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": 2, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": 1000000000000000000000000000000, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": 1000000000000000000000000000000, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": "FAILED", "code": "X"}, "final": "failed"}
+   {"seq": null, "reconciled": {"status": "FAILED", "code": null}, "final": "failed"}
+   {"seq": null, "reconciled": {"status": "FAILED", "code": [1]}, "final": "failed"}
+   {"seq": null, "reconciled": {"status": null, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": true, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": false, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": 0, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": 1, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": 2, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": -1, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": {"__float__": "1.0"}, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": {"__float__": "2.0"}, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": {"__float__": "nan"}, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": 1000000000000000000000000000000, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": "", "code": null}, "final": ""}
+   {"seq": null, "reconciled": {"status": "text", "code": null}, "final": "text"}
+   {"seq": null, "reconciled": {"status": [], "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": ["x"], "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": [[]], "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": {}, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": {"a": 1}, "code": null}, "final": null}
+   {"seq": null, "reconciled": {"status": "GATE_BLOCKED", "code": null}, "final": "gate_blocked"}
+   {"seq": null, "reconciled": {"status": "HANDOFF_PENDING", "code": null}, "final": "handoff_pending"}
+   {"seq": null, "reconciled": {"status": "DECLINED", "code": null}, "final": "declined"}

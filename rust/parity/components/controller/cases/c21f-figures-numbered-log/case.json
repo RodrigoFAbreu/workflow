@@ -1,0 +1,29 @@
+{
+  "id": "c21f-figures-numbered-log",
+  "kind": "cli",
+  "note": "A number as the path of a job's log names no file for Rust.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_scan_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "job_scan_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_scan_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "defect": "DIV-CONTROLLER-TELEMETRY-NUMBERED-LOG"
+}

@@ -1,0 +1,31 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "nothing", "given": {"calls": [["abandon", ""]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "a dot", "given": {"calls": [["abandon", "."]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "two dots", "given": {"calls": [["abandon", ".."]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "three dots", "given": {"calls": [["abandon", "..."]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "a way out", "given": {"calls": [["abandon", "../identity"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}, "files": {"rt/identity.json": {"id": 1}}},
+  {"note": "a way in", "given": {"calls": [["abandon", "abandoned/z"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}, "files": {"rt/jobs/abandoned/z.json": "x"}},
+  {"note": "an absolute path", "given": {"calls": [["abandon", "$root/rt/jobs/a"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "a slash", "given": {"calls": [["abandon", "/"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "a trailing slash", "given": {"calls": [["abandon", "a/"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "a NUL", "given": {"calls": [["abandon", "a\u0000b"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "the name of the file", "given": {"calls": [["abandon", "a.json"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "no such job", "given": {"calls": [["abandon", "nobody"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "a quote", "given": {"calls": [["abandon", "it's"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "a line break", "given": {"calls": [["abandon", "a\nb"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}},
+  {"note": "a link", "given": {"calls": [["abandon", "l"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}, "sh": "ln -s a.json rt/jobs/l.json"},
+  {"note": "a link to elsewhere", "given": {"calls": [["abandon", "l"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}, "sh": "mv rt/jobs/a.json rt/x.json; ln -s ../x.json rt/jobs/l.json"},
+  {"note": "a broken link", "given": {"calls": [["abandon", "l"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}, "sh": "ln -s nowhere rt/jobs/l.json"},
+  {"note": "a folder", "given": {"calls": [["abandon", "l"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}, "sh": "mkdir rt/jobs/l.json"},
+  {"note": "a pipe", "given": {"calls": [["abandon", "l"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}, "sh": "mkfifo rt/jobs/l.json"},
+  {"note": "no folder of jobs", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned"}, "b": {"base": "finished"}, "c": {"base": "launched", "set": {"target_repo": "$root/other"}}}, "sh": "rm -r rt/jobs"},
+  {"note": "nothing is open", "given": {"calls": [["abandon", "x"]]}},
+  {"note": "the folder of jobs is a link", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned"}}, "sh": "mv rt/jobs rt/real; ln -s real rt/jobs"},
+  {"note": "a name with a space", "given": {"calls": [["abandon", "a b"]]}, "records": {"a b": {"base": "planned"}}},
+  {"note": "a hidden name", "given": {"calls": [["abandon", ".a"]]}, "records": {".a": {"base": "planned"}}},
+  {"note": "a file named only .json", "given": {"calls": [["abandon", ".json"], ["abandon", ""]]}, "sh": "echo '{' > rt/jobs/.json"},
+  {"note": "a file of dots", "given": {"calls": [["abandon", "..."]]}, "sh": "echo '{' > rt/jobs/....json"}
+ ]
+}

@@ -1,0 +1,47 @@
+== resume
+2 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+   'b' 'INTERRUPTED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 2, "status": "INTERRUPTED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== abandon
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+== a record of another target
+1 records
+   'b' 'INTERRUPTED' None {"reconciled_this_call": true}
+file 644 jobs/b.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== under a drifted installation
+refused DriftedInstallationError: the installation has drifted

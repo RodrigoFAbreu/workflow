@@ -1,0 +1,13 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the anchor runs: resume", "given": {"calls": [["resume"]]}, "processes": {"k": {}}, "records": {"a": {"base": "launched", "set": {"worker_anchor": {"process": "k"}, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "the anchor runs: abandon", "given": {"calls": [["abandon", "a"]]}, "processes": {"k": {}}, "records": {"a": {"base": "launched", "set": {"worker_anchor": {"process": "k"}, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "the pid is another's: resume", "given": {"calls": [["resume"]]}, "processes": {"k": {}}, "records": {"a": {"base": "launched", "set": {"worker_anchor": {"process": "k", "with": {"start_ticks": 1}}, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "the pid is another's: abandon", "given": {"calls": [["abandon", "a"]]}, "processes": {"k": {}}, "records": {"a": {"base": "launched", "set": {"worker_anchor": {"process": "k", "with": {"start_ticks": 1}}, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "the anchor of a final job: resume", "given": {"calls": [["resume"]]}, "processes": {"k": {}}, "records": {"a": {"base": "finished", "set": {"worker_anchor": {"process": "k"}, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "the anchor of a final job: abandon", "given": {"calls": [["abandon", "a"]]}, "processes": {"k": {}}, "records": {"a": {"base": "finished", "set": {"worker_anchor": {"process": "k"}, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "the anchor of another target's job: resume", "given": {"calls": [["resume"]]}, "processes": {"k": {}}, "records": {"a": {"base": "launched", "set": {"target_repo": "$root/other", "worker_anchor": {"process": "k"}, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "the anchor of another target's job: abandon", "given": {"calls": [["abandon", "a"]]}, "processes": {"k": {}}, "records": {"a": {"base": "launched", "set": {"target_repo": "$root/other", "worker_anchor": {"process": "k"}, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}}
+ ]
+}

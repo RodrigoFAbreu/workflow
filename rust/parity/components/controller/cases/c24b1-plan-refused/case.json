@@ -1,0 +1,28 @@
+{
+ "id": "c24b1-plan-refused",
+ "kind": "cli",
+ "note": "What the worker of a plan may not do in its clone: each is refused, nothing of it reaches the managed repository, and the clone stays.",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_step_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "job_step_wrappers.run"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_step_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

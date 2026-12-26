@@ -1,0 +1,362 @@
+{
+  "id": "c13b-ownership-life",
+  "kind": "function",
+  "note": "One process from its first sighting to its end: it leaves the group, loses its tag, is adopted, and its id is used again.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194400 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "other\u0000name\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S {own} 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              []
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              []
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401",
+                  "gone",
+                  ""
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              [
+                [
+                  "4194401/stat",
+                  "mode",
+                  "000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              [
+                [
+                  "4194401",
+                  "gone",
+                  ""
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S {own} 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) Z {own} 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=Z\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S {own} 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}

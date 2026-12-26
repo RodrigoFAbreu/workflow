@@ -1,0 +1,17 @@
+{"setup": [
+ ],
+"calls": [
+ {"call": "jobrecord.persist", "note": "the job folder is a file", "before": [{"write": "runtime/jobs", "text": "x"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1", "record": {"a": 1}, "events": [
+   {"event": "planned"},
+   {"event": "launched"}]}},
+ {"call": "jobrecord.persist", "note": "a folder in the record's place", "before": [{"mkdir": "runtime/jobs/job-1.json"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1", "record": {"a": 1, "event_seq": 2}, "events": [{"event": "x"}]}},
+ {"call": "jobrecord.persist", "note": "the temporary name is taken", "before": [{"write": "runtime/jobs/.job-1.json.0123456789abcdef.tmp", "text": "x"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1", "record": {"a": 1}, "events": [{"event": "x"}]}},
+ {"call": "jobrecord.persist", "note": "the job folder leads out", "before": [{"mkdir": "outside"}, {"mkdir": "runtime"}, {"link": "runtime/jobs", "to": "../outside"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1", "record": {"a": 1}, "events": [{"event": "x"}]}},
+ {"call": "jobrecord.persist", "note": "the record is a link: the file behind it is replaced", "before": [{"write": "outside.json", "text": "x"}, {"mkdir": "runtime/jobs"}, {"link": "runtime/jobs/job-2.json", "to": "nothing"}, {"write": "runtime/jobs/real.json", "text": "real"}, {"link": "runtime/jobs/job-1.json", "to": "real.json"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1", "record": {"a": 1}, "events": [{"event": "x"}]}},
+ {"call": "jobrecord.persist", "note": "a file in the place of the log's folder", "before": [{"write": "runtime/jobs/job-1", "text": "x"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1", "record": {"a": 1}, "events": [
+   {"event": "planned"},
+   {"event": "launched"}]}},
+ {"call": "jobrecord.persist", "note": "a folder in the log's place", "before": [{"mkdir": "runtime/jobs/job-1/events.jsonl"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1", "record": {"a": 1}, "events": [
+   {"event": "planned"},
+   {"event": "launched"}]}},
+ {"call": "jobrecord.persist", "note": "the log leads out", "before": [{"write": "outside.log", "text": ""}, {"mkdir": "runtime/jobs/job-1"}, {"link": "runtime/jobs/job-1/events.jsonl", "to": "../../../outside.log"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1", "record": {"a": 1}, "events": [{"event": "x"}]}}]}

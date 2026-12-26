@@ -1,0 +1,35 @@
+== final records
+10 records
+   'a' 'FINISHED' None {}
+   'b' 'FINISHED' None {"resume_marked": {"outcome": "unreadable", "case": 1, "code": "StaleJobRecordError", "reason": "unknown_schema_version", "message": "job 'b' declares schema_version=7, which this generation does not recognise (expected 1)"}}
+   'c' 'FINISHED' None {}
+   'd' 'FINISHED' None {}
+   'e' 'FINISHED' None {"resume_marked": {"outcome": "unreadable", "case": 3, "code": "StaleJobRecordError", "reason": "review_record_malformed", "message": "job 'e' is a review record but its review block is absent or names no known stage"}}
+   'f' 'FINISHED' None {}
+   'g' 'FINISHED' None {"resume_marked": {"outcome": "unreadable", "case": 2, "code": "StaleJobRecordError", "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'g' carries work_item_id=null but its expected_transition.from is 'PLANNING', not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record"}}
+   None 'FINISHED' None {}
+   'i' 'INCOMPLETE' None {"resume_marked": {"outcome": "unreadable", "case": 3, "code": "StaleJobRecordError", "reason": "functional_record_malformed", "message": "job 'i' is a tester record but its functional block is absent or says nothing about a launch"}}
+   'j' 'INTERRUPTED' None {"reconciled_this_call": true}
+file 644 jobs/j.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/j/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "j", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== every final status
+6 records
+   'failed' 'FAILED' None {}
+   'finished' 'FINISHED' None {}
+   'gate_blocked' 'GATE_BLOCKED' None {}
+   'handoff_pending' 'HANDOFF_PENDING' None {}
+   'incomplete' 'INCOMPLETE' None {}
+   'interrupted' 'INTERRUPTED' None {}
+== a final record that says it was not declined
+3 records
+   'a' 'DECLINED' None {"resume_marked": {"outcome": "malformed", "case": 4, "code": "StaleJobRecordError", "reason": "declined_status_without_flag", "message": "job 'a' is DECLINED but selected_action.declined is False, not True"}}
+   'b' 'DECLINED' None {}
+   'c' 'FINISHED' None {"resume_marked": {"outcome": "malformed", "case": 4, "code": "StaleJobRecordError", "reason": "declined_flag_without_status", "message": "job 'c' carries selected_action.declined=True but its status is 'FINISHED', not DECLINED"}}
+== a final record whose target is gone
+1 records
+   'a' 'FINISHED' None {"resume_marked": {"outcome": "unreadable", "case": 2, "code": "StaleJobRecordError", "reason": "target_repo_unresolvable", "message": "job 'a' names target_repo '<ROOT>/repo', which no longer resolves to a directory"}}

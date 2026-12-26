@@ -1,0 +1,53 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py '{\"usage\": {\"token\": \"t1\", \"provider\": \"codex\", \"role\": \"review-plan\", \"model\": \"m\", \"repository\": \"/r\", \"run_id\": \"run-1\", \"started_at\": 1759999000, \"window_resets_at\": 1792300000, \"five_hour_start\": 10, \"weekly_start\": 2, \"reserved_five_hour\": 8, \"reserved_weekly\": 1, \"accounting\": \"open\"}, \"controller_settings\": {\"values\": {\"usage.reservation_seconds\": 0.04}}}'\ncat > rt/usage.json <<'END'\n{\"version\": 2, \"readings\": {}, \"reservations\": {\"t1\": {\"provider\": \"codex\", \"role\": \"review-plan\", \"model\": \"m\", \"repository\": \"/r\", \"run_id\": \"run-1\", \"job_id\": \"job1\", \"created_at\": 1759999000, \"renewed_at\": 1759999000, \"expires_at\": 1760006200, \"rolled_over\": 0, \"five_hour\": {\"amount\": 8, \"start\": 10, \"window_resets_at\": 1792300000}, \"weekly\": {\"amount\": 1, \"start\": 2, \"window_resets_at\": 1792800000}, \"baseline\": {\"five_hour\": {\"start\": 10, \"window_resets_at\": 1792300000}, \"weekly\": {\"start\": 2, \"window_resets_at\": 1792800000}}}}, \"lapsed\": {}, \"ledger\": [], \"settled\": {}, \"spend\": {\"run\": {}, \"repository\": {}}}\nEND\nchmod 600 rt/usage.json"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "n=0; until grep -q '\"renewed_at\": 1759999100' rt/usage.json; do n=$((n+1)); [ $n -lt 2000 ] || exit 1; sleep 0.01; done; kill -INT $PPID"
+    },
+    "ctrl_c": true,
+    "usage_now": {
+     "__float__": "1759999100.0"
+    }
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ],
+  [
+   "reconcile",
+   {
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ]
+ ]
+}

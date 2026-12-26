@@ -1,0 +1,499 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "Ctrl-C while it runs",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ],
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "codex": "n=0; until grep -q worker_process \"$here/../rt/jobs/\"c21m-*.json || [ $n -ge 1500 ]; do n=$((n + 1)); sleep 0.01; done; kill -INT \"$(cat \"$here/../work/side\")\"; touch \"$here/../work/at\"; n=0; until [ -e \"$here/../work/go\" ] || [ $n -ge 1500 ]; do n=$((n + 1)); sleep 0.01; done; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   }
+  },
+  {
+   "note": "Ctrl-C while it runs, with a reservation",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ]
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "codex": "n=0; until grep -q worker_process \"$here/../rt/jobs/\"c21m-*.json || [ $n -ge 1500 ]; do n=$((n + 1)); sleep 0.01; done; kill -INT \"$(cat \"$here/../work/side\")\"; touch \"$here/../work/at\"; n=0; until [ -e \"$here/../work/go\" ] || [ $n -ge 1500 ]; do n=$((n + 1)); sleep 0.01; done; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "milestone-implement",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "lost before the clone",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "lost": {
+     "status": "LAUNCHED",
+     "codex_worker.lock_inherited": "false"
+    }
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "codex": "touch \"$here/../work/at\"; n=0; until [ -e \"$here/../work/go\" ] || [ $n -ge 1500 ]; do n=$((n + 1)); sleep 0.01; done; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "then": [
+    [
+     "step"
+    ],
+    [
+     "sh",
+     "touch work/go"
+    ],
+    [
+     "resume"
+    ]
+   ],
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "milestone-implement",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "lost before it starts",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "lost": {
+     "codex_worker.clone.branch": "main"
+    }
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "codex": "touch \"$here/../work/at\"; n=0; until [ -e \"$here/../work/go\" ] || [ $n -ge 1500 ]; do n=$((n + 1)); sleep 0.01; done; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "then": [
+    [
+     "step"
+    ],
+    [
+     "sh",
+     "touch work/go"
+    ],
+    [
+     "resume"
+    ]
+   ],
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "milestone-implement",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "lost while it runs",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "lost": {
+     "worker_process": "there"
+    }
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "codex": "touch \"$here/../work/at\"; n=0; until [ -e \"$here/../work/go\" ] || [ $n -ge 1500 ]; do n=$((n + 1)); sleep 0.01; done; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "then": [
+    [
+     "step"
+    ],
+    [
+     "sh",
+     "touch work/go"
+    ],
+    [
+     "resume"
+    ]
+   ],
+   "wait": "work/at",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "milestone-implement",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "lost when it has ended",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "lost": {
+     "status": "COMPLETED"
+    }
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "then": [
+    [
+     "resume"
+    ]
+   ],
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   }
+  },
+  {
+   "note": "lost when its commits are landed",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "lost": {
+     "codex_worker.landing.outcome": "landed"
+    }
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "then": [
+    [
+     "resume"
+    ]
+   ],
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   }
+  },
+  {
+   "note": "lost at the end",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "lost": {
+     "status": "FINISHED"
+    }
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "then": [
+    [
+     "resume"
+    ]
+   ],
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   }
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+== jobrecord.persist: the job folder is a file
+#json, a list
+   {"raised": "FileExistsError: [Errno 17] File exists: '<ROOT>/runtime/jobs'"}
+   {"a": 1}
+   {"raised": "FileExistsError: [Errno 17] File exists: '<ROOT>/runtime/jobs'"}
+   {"a": 1}
+== jobrecord.persist: a folder in the record's place
+#json, a list
+   {"raised": "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/runtime/jobs/.job-1.json.0123456789abcdef.tmp' -> '<ROOT>/runtime/jobs/job-1.json'"}
+   {"a": 1, "event_seq": 2}
+== jobrecord.persist: the temporary name is taken
+#json, a list
+   {"raised": "FileExistsError: [Errno 17] File exists: '<ROOT>/runtime/jobs/.job-1.json.0123456789abcdef.tmp'"}
+   {"a": 1}
+== jobrecord.persist: the job folder leads out
+#json, a list
+   {"raised": "RuntimeContainmentError: refusing to write <ROOT>/runtime/jobs/job-1.json -- it is outside the permitted root <ROOT>/runtime"}
+   {"a": 1}
+== jobrecord.persist: the record is a link: the file behind it is replaced
+#json, a list
+   null
+   {"a": 1, "event_seq": 1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "event": "x", "job_id": "job-1", "seq": 1, "v": 1}
+   644 jobs/real.json
+      @@ -1 +1,4 @@
+      -real
+      +{
+      +  "a": 1,
+      +  "event_seq": 1
+      +}
+== jobrecord.persist: a file in the place of the log's folder
+#json, a list
+   null
+   {"a": 1, "event_seq": 1}
+   null
+   {"a": 1, "event_seq": 2}
+   stderr workflow-controller: warning: could not write <ROOT>/runtime/jobs/job-1/events.jsonl: [Errno 17] File exists: '<ROOT>/runtime/jobs/job-1'
+   644 jobs/job-1.json
+      {
+        "a": 1,
+        "event_seq": 2
+      }
+== jobrecord.persist: a folder in the log's place
+#json, a list
+   null
+   {"a": 1, "event_seq": 1}
+   null
+   {"a": 1, "event_seq": 2}
+   stderr workflow-controller: warning: could not write <ROOT>/runtime/jobs/job-1/events.jsonl: [Errno 21] Is a directory: '<ROOT>/runtime/jobs/job-1/events.jsonl'
+   644 jobs/job-1.json
+      {
+        "a": 1,
+        "event_seq": 2
+      }
+== jobrecord.persist: the log leads out
+#json, a list
+   null
+   {"a": 1, "event_seq": 1}
+   stderr workflow-controller: warning: could not write <ROOT>/runtime/jobs/job-1/events.jsonl: refusing to write <ROOT>/runtime/jobs/job-1/events.jsonl -- it is outside the permitted root <ROOT>/runtime
+   644 jobs/job-1.json
+      {
+        "a": 1,
+        "event_seq": 1
+      }

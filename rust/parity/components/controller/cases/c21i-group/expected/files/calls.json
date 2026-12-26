@@ -1,0 +1,97 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py"
+  ],
+  [
+   "run",
+   {
+    "ctrl_c": true,
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "stays": true,
+     "sh": "kill -INT $PPID"
+    }
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ],
+  [
+   "reconcile",
+   {
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ],
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py '{\"codex_review\": {\"stage\": \"preparing\"}, \"worker_process\": {\"pid\": 1, \"pgid\": 1, \"start_ticks\": 1, \"boot_id\": \"other\", \"pid_namespace\": \"x\", \"hostname\": \"h\", \"machine_id\": \"m\"}}'"
+  ],
+  [
+   "reconcile",
+   {
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py '{\"codex_review\": {\"stage\": \"preparing\"}}'"
+  ],
+  [
+   "reconcile",
+   {
+    "ctrl_c": true,
+    "scan": [
+     [],
+     false
+    ]
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py '{\"codex_review\": {\"stage\": \"preparing\"}, \"worker_process\": {\"pid\": 4194400, \"pgid\": 4194400, \"start_ticks\": 1, \"boot_id\": \"other\", \"pid_namespace\": \"x\", \"hostname\": \"h\", \"machine_id\": \"m\"}}'"
+  ],
+  [
+   "reconcile",
+   {
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ]
+ ]
+}

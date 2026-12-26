@@ -45,6 +45,18 @@ harness = false
 name = "codex_worker"
 harness = false
 
+[[test]]
+name = "job_codex_carry"
+harness = false
+
+[[test]]
+name = "job_functional"
+harness = false
+
+[[test]]
+name = "job_step"
+harness = false
+
 [dependencies]
 workflow-core = { path = "../workflow-core" }
 workflow-platform = { path = "../workflow-platform" }

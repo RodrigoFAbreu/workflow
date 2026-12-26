@@ -1,0 +1,19 @@
+== ["sh", ". ./lib.sh; place live impl"]
+ok ""
+== ["start", "<ROOT>/live", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REV
+ok null
+== ["sh", ". ./lib.sh; worked live impl"]
+ok ""
+== ["sh", ". ./lib.sh; cd live/m; git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1; cd ../..; tip=$(git -C live/m rev-parse refs/controller/landing/job1); edit live \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\
+ok ""
+== ["stops", ["end_without", "<ROOT>/live", {}], {"look": ". ./lib.sh; brief live"}]
+ok "git rev-parse [\"COMPLETED\", \"worker_ran\", \"started\", null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "git status [\"COMPLETED\", \"worker_ran\", \"started\", null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "git ls-files [\"COMPLETED\", \"worker_ran\", \"started\", null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "git update-ref [\"COMPLETED\", \"worker_ran\", \"started\", null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "the end [\"COMPLETED\", \"worker_ran\", \"started\", null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""

@@ -1,0 +1,38 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n", "sh": "cat >
+raised "KeyboardInterrupt: "
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"stage\": \"recording\", \"verdict_sha256\": \"9ca35db0641bcfcfc91b5db2f076743cc7b7bbf0a95af65000fd06dd176bfab8\"}"
+ok "record event_seq 3"
+ok "record updated_at \"2026-01-02T03:04:10Z\""
+ok "record worker_process {\"has\": [\"boot_id\", \"hostname\", \"machine_id\", \"pgid\", \"pid\", \"pid_namespace\", \"start_ticks\"], \"is_in_event\": true, \"lives\": false}"
+ok "event {\"at\": \"2026-01-02T03:04:06Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:08Z\", \"event\": \"worker_spawned\", \"job_id\": \"job1\", \"pgid\": \"<PID>\", \"pid\": \"<PID>\", \"seq\": 2, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:11Z\", \"event\": \"codex_review_recording\", \"job_id\": \"job1\", \"seq\": 3, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 1 state AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW {\"implementation\": {\"external\": 0, \"local\": 1}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""
+== ["sh", "rm fault.py"]
+ok ""
+== ["reconcile", {"ctrl_c": true}]
+ok "FINISHED"
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"stage\": \"recording\", \"verdict_sha256\": \"9ca35db0641bcfcfc91b5db2f076743cc7b7bbf0a95af65000fd06dd176bfab8\"}"
+ok "record event_seq 4"
+ok "record observed_phase_after \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\""
+ok "record protocol reconcile {\"class\": \"gate_reached\", \"evidence\": {\"completed_checkpoints\": [], \"recorded_stage\": \"LOCAL_MODEL_IMPLEMENTATION_REVIEW\", \"started_checkpoints\": []}, \"from\": {\"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\", \"state_identity\": \"4e9f4aef47b263f92672b3c1eb2d3708f9012442ddfc1e2d885ab35cc8f2200c\"}, \"invalid_reasons\": [], \"next\": {\"action\": {\"allowed_results\": [], \"arguments\": {\"work_item_id\": \"wi-1\"}, \"id\": \"implementation.review.external\", \"invocation\": null, \"worker\": {\"fresh_session\": false, \"independent_of\": [], \"role\": \"external\", \"user_only\": false}}, \"alternatives\": [], \"basis\": {\"checkpoints\": {\"CP1\": \"COMPLETE\"}, \"head\": \"3149f4112f29f92e6aaf4c6610391a537b095cef\", \"phase\": \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\", \"state_identity\": \"a99c9b1d5485da0c6e909a93e17bc666b757ac9a9772db5a7b12f039afe32f62\", \"state_revision\": 5, \"work_item_id\": \"wi-1\"}, \"disposition\": \"external_gate\", \"reason\": {\"code\": \"awaiting_external_review\", \"remedy\": null, \"text\": \"awaiting the manual external implementation-review verdict\"}, \"row\": \"28\", \"satisfied_by\": \"implementation_review_verdict\", \"snapshot\": {\"current_checkpoint_id\": null, \"governing_workflow_version\": \"2.2\", \"implementation_revision\": 1, \"next_checkpoint_id\": null, \"phase\": \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\", \"plan_approval\": \"CURRENT\", \"plan_review_publication_status\": null, \"plan_revision\": 1, \"registry_complete\": null, \"review_round\": {\"current\": \"implementation_external\", \"implementation\": 1, \"implementation_external\": 0, \"implementation_local\": 1, \"plan\": 1, \"plan_external\": 0, \"plan_local\": 0}, \"technical_approval\": null, \"work_item_type\": \"product\"}}, \"to\": {\"phase\": \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\", \"state_identity\": \"a99c9b1d5485da0c6e909a93e17bc666b757ac9a9772db5a7b12f039afe32f62\"}}"
+ok "record reconciled_at \"2026-01-02T03:04:12Z\""
+ok "record status \"FINISHED\""
+ok "record transition_verified true"
+ok "record updated_at \"2026-01-02T03:04:12Z\""
+ok "record worker_process {\"has\": [\"boot_id\", \"hostname\", \"machine_id\", \"pgid\", \"pid\", \"pid_namespace\", \"start_ticks\"], \"is_in_event\": true, \"lives\": false}"
+ok "event {\"at\": \"2026-01-02T03:04:06Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:08Z\", \"event\": \"worker_spawned\", \"job_id\": \"job1\", \"pgid\": \"<PID>\", \"pid\": \"<PID>\", \"seq\": 2, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:11Z\", \"event\": \"codex_review_recording\", \"job_id\": \"job1\", \"seq\": 3, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:13Z\", \"event\": \"reconciled\", \"job_id\": \"job1\", \"observed_phase_after\": \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\", \"seq\": 4, \"transition_verified\": true, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 0 state AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW {\"implementation\": {\"external\": 0, \"local\": 1}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""

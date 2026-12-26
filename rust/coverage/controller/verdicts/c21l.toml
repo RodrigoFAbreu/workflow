@@ -1,0 +1,516 @@
+# `resume` and `resume --abandon` of `controller/job.py`: what a Controller does with the jobs that an earlier one left.
+#
+# Cases without another prefix are c21l-*. R: is a test of tests/job_resume.rs.
+#
+# Many scenes of Python's tests start a step and kill the Controller, or write the record of an old Workflow. The cases write
+# the same records themselves, for a target with the orchestration protocol, whose Workflow is a stand-in of the scene.
+#
+# Not proven here: the class also asserts what a later step does, or an exit code or text of the command line. The part of
+# `resume` and `resume --abandon`:
+#
+# test_job.py::PendingJobReconciliationRefusalTest | one-bad-record, abandon-open, abandon-replaced
+# test_job.py::BaseVersionPlannedRecordTest | old-records (planned)
+# test_job.py::SpawnFlushFailureTest | judged, workers
+# test_job.py::UsageLimitLegacyTest, test_protocol_outcome.py::UsageLimitTest | judged, old-records (the usage limit)
+# test_job_codex_worker_resume.py::VerdictRowsTest
+#   test_phase_one_never_re_attaches_to_a_codex_record | codex-processes
+#   test_step_is_refused_while_the_pending_record_is_unreconciled_and_held | none: it is the step
+#   the others | codex-processes, c21g-end-group, c21g-end-group-stuck
+# test_job_codex_worker_resume.py::ProtocolKilledLandingTest | codex-workers-drift, codex-target-damaged; its last test is
+#   the command
+# test_job_codex_worker_interrupt.py::BeforeTheSpawnTest | codex-workers (launched), workers (before it started its worker)
+# test_job_codex_worker_interrupt.py::KilledControllerTest | codex-processes; the first kill is the step's
+# test_job_codex_apply.py::PlanRoleTest, ::ImplRoleTest, ::PlanGuardedRunTest, ::ImplGuardedRunTest,
+#   test_codex_apply_regeneration.py::ImplRegenerationTest, test_codex_apply_safety.py::PlanBoundaryTest | carries,
+#   carries-given-up, stops-carry
+# test_job_codex_review.py::PlanJobTests, ::ImplementationJobTests | codex-reviews, stops-codex
+# test_job_codex_worker_limit.py::LimitedJobTest | judged (the usage limit)
+# test_review_job.py::ReplayTest
+#   test_a_killed_controller_with_the_codex_group_alive_is_resumed | external-processes, usage; a step is refused in it
+#   test_a_controller_killed_between_the_spawn_and_the_process_flush_is_still_found_by_tag | external-processes, usage
+#   test_a_record_that_never_launched_is_released_with_no_charge | usage
+#   test_the_credentials_are_copied_back_on_the_resume_branch,
+#   test_a_changed_operator_file_is_never_overwritten_by_the_resume_branch,
+#   test_a_verdict_the_dead_run_left_is_kept_by_the_resume_branch | external-reviews
+#   test_an_expired_deadline_ends_the_replayed_record_incomplete | external-reviews, external-times
+#   test_abandon_uses_the_same_branch | external-processes, abandon-refused
+#   test_a_group_that_cannot_be_judged_is_refused_not_guessed | external-processes
+# test_usage_gate.py::ReplayTest | usage; the rest is in c21c.toml, and one test is the step alone
+# test_protocol_outcome.py::CliResumeDriftTest | drift
+# test_protocol_job.py::CurrencyCheckTest, ::IdentityRecheckTest, ::ReviewWaitLiveUpgradeTest | judged, one-bad-record
+# test_resume.py::PreMilestoneUnreconcilableRecordTest | abandon-open, abandon-refused, abandon-workers
+# test_resume.py::AbandonBeyondPreMilestoneRecordsTest
+#   test_a_record_whose_work_item_vanished, test_a_record_whose_status_is_outside_the_enumeration | abandon-open,
+#     one-bad-record
+#   test_an_unparseable_file_is_set_aside_and_replaced_from_any_target,
+#   test_an_unknown_schema_version_is_replaced | abandon-replaced, one-bad-record
+#   test_an_unreadable_file_is_named_for_clearing_by_hand_everywhere,
+#   test_a_newer_generation_record_is_refused_and_named_as_that_generations | abandon-refused, one-bad-record
+#   test_the_job_id_constraint_refuses_before_anything_is_read_or_written | abandon-names
+# test_resume.py::BootKeyedLivenessResumeTest | workers, abandon-workers, c21f-holds-worker
+# test_resume.py::NoKillAdviceAcrossBootsTest | locks, c21f-lock-workers
+# test_resume.py::ReattachAfterControllerLossTest, ::DrainDetachedReattachTest | followed, workers, locks
+# test_resume.py::IncompleteLifecyclePairTest, ::SettleWindowLossTest, ::EndedSessionLossTest | followed
+# test_resume.py::AbandonWithAnOrphanedAnchorTest | anchors, abandon-workers
+# test_resume.py::SupervisorLockScopeTest | locks, followed, and R: a_ctrl_c_leaves_a_worker_alone_and_every_lock_free
+# test_resume.py::SupervisorProbeTest | workers (an older record); its command also has an exit code
+# test_resume.py::ObservationPathsNeverReadTest | none: it watches which files Python opens, also those of `explain`
+# test_resume.py::EndToEndInterruptionTest, ::BootstrapEndToEndInterruptionTest, ::OrphanWorkerTest,
+#   ::CrossProcessEventSeqTest | judged, workers; the log of the step before is the step's
+# test_lifecycle_orchestration.py::AbandonedApplyRelaunchBoundTest | abandon-open
+# test_lifecycle_orchestration.py::ResumeReconciliationTest | judged
+# test_usage_record_job.py::ResumeJsonTest, test_cli.py::ResumeCommandTest, ::ExitCodeTableTest, ::LockErrorCliTest,
+#   ::UnreadableJobFileCliTest, ::ResumeWorkerHoldExitTest, ::ExplainPendingJobsTest, ::ResumeWithUnreadableManifestTest,
+#   ::SettingsWiringTest | none: it is the command line
+#
+# test_integration_disposable_repo.py::Protocol22ImplementationReviewGatesTest, test_route_select_job.py::ChainStepTest,
+#   test_trunk_preflight.py::MilestoneBindingTest, test_observe.py::JobActivityTest, ::TrackedFollowTest,
+#   test_docs.py::CommandRuleTest, test_plan_document_consistency.py::OperatorDocumentCommandLineTest | none: whole steps,
+#   the presenter, or the documents
+#
+# Live test, which starts the real codex: test_codex_worker_ownership_live.py::LiveOwnershipTest | codex-processes.
+#
+# Each test of the classes below | its cases:
+# test_resume.py::Case1UninterpretableTest
+#   test_unknown_schema_version_on_non_terminal_record_raises,
+#     test_unknown_schema_version_with_absent_status_raises_fail_closed,
+#     test_newer_controller_generation_on_completed_preempts_the_table,
+#     test_newer_controller_generation_on_planned_raises_rather_than_interrupted,
+#     test_unrecognised_status_with_newer_generation_raises_fail_closed | one-bad-record
+#   test_unknown_schema_version_on_terminal_record_is_surfaced_unreadable,
+#     test_terminal_record_failing_case1_never_raises | damaged-history
+# test_resume.py::Case2UnresolvableSubjectTest
+#   test_launched_record_naming_a_deleted_target_raises_and_aborts | several, codex-target-damaged
+#   test_work_item_id_absent_from_target_state_raises,
+#     test_null_work_item_id_with_real_phase_expected_transition_raises | one-bad-record
+#   test_terminal_record_with_deleted_target_is_surfaced_unreadable_never_raises | damaged-history
+#   test_null_work_item_id_row7_record_is_valid_case2_and_reaches_the_table | judged
+# test_resume.py::Case3WorkerOutcomeDisagreementTest
+#   all five tests | one-bad-record
+# test_resume.py::Case4DerivedFieldDisagreementTest
+#   test_non_terminal_record_with_declined_true_raises_and_aborts,
+#     test_unrecognised_status_with_declined_true_raises_from_unknown_status_row_not_case4 | one-bad-record
+#   test_terminal_declined_status_with_declined_false_is_surfaced_malformed | damaged-history
+# test_resume.py::BaseVersionRecordShapeTest
+#   test_a_record_without_controller_runtime_validates_and_resumes | judged
+# test_resume.py::UnknownStatusRowTest
+#   test_first_flush_record_missing_status_raises_from_unknown_status_row | one-bad-record
+# test_resume.py::TerminalRecordsTest
+#   test_every_terminal_status_is_returned_verbatim_and_left_on_disk | damaged-history
+# test_resume.py::ReconcilePlannedTest
+#   test_planned_reconciles_to_interrupted_and_is_persisted | several, one-bad-record
+# test_resume.py::TargetScopingTest
+#   test_records_for_a_different_target_repository_are_left_untouched | several, drift
+# test_resume.py::ZombieWorkerResumeTest
+#   test_an_unreaped_zombie_leader_and_a_zombie_only_group | workers (its first process), c21f-holds-worker (a member
+#     of the group)
+# test_resume.py::ResumeLockScopeTest
+#   test_a_root_that_is_no_longer_a_git_repository_is_exit_20_with_nothing_reconciled | codex-target-damaged
+# test_resume.py::ReconciliationEventTest
+#   test_a_planned_record_without_event_seq_reconciles_as_seq_one,
+#     test_a_malformed_event_seq_restarts_at_one_and_never_raises | record-fields
+#   test_a_launched_record_continues_from_its_event_seq, test_an_unreconcilable_orphan_marked_failed_records_its_code
+#     | judged, old-records
+#   test_abandon_marking_failed_continues_the_sequence | abandon-open
+#   test_abandon_replacing_carries_only_a_valid_event_seq | abandon-replaced
+# test_protocol_outcome.py::ResumeTest
+#   all six tests | judged
+# test_protocol_outcome.py::DriftedResumeTest
+#   test_a_changed_map_marks_the_pending_job_failed_without_running_a_script,
+#     test_an_equal_map_re_raises_and_leaves_the_record_untouched,
+#     test_unreadable_unchanged_scripts_leave_the_record_untouched, test_nothing_pending_re_raises | drift
+#   test_a_pending_legacy_record_under_drift_is_still_refused | old-records
+# test_protocol_job.py::AFunctionalRecordIsResumableTest
+#   test_a_tester_record_left_launched_by_a_dead_controller_is_reconciled_interrupted | external-testers, several
+# test_job_codex_worker_resume.py::DriftedTest
+#   test_a_lone_codex_record_not_admitted_is_refused_before_any_write_and_the_orphan_keeps_running | codex-processes
+# test_job_codex_worker_resume.py::ProtocolCodexTest
+#   test_a_protocol_codex_record_reaches_the_workflows_own_reconcile_after_the_group_is_ended,
+#     test_an_admitted_record_with_an_orphan_alive_is_held_and_nothing_is_ended,
+#     test_a_protocol_record_not_admitted_is_refused_before_any_write_and_the_orphan_keeps_running | codex-processes
+#   test_an_admitted_record_with_nothing_alive_is_failed_release_changed_with_the_copy_removed,
+#     test_a_drifted_resume_of_a_launched_record_settles_the_job_directory_and_lands_nothing | codex-workers-drift,
+#     c21g-settle-dir
+# test_job_codex_worker_resume.py::AbandonTest
+#   test_inactive_is_marked_failed_with_the_credential_copy_gone | codex-workers-abandon
+#   the other five tests | codex-processes
+# test_job_codex_worker_resume.py::WindowsTest
+#   test_killed_before_the_fetch_resume_ends_the_landing_interrupted_and_nothing_landed,
+#     test_killed_after_the_fetch_the_leftover_landing_ref_is_removed,
+#     test_killed_after_the_merge_resume_records_landed_recovered_and_removes_the_tree,
+#     test_a_recovery_that_removed_the_tree_names_no_clone,
+#     test_the_branch_at_neither_commit_is_landing_unverified_and_the_clone_is_kept,
+#     test_the_branch_at_base_with_the_workers_content_staged_is_merge_left_tree_dirty | codex-workers
+#   test_no_intent_block_and_a_dirty_tree_is_landing_interrupted_with_the_paths,
+#     test_a_range_that_removes_an_ignore_rule_is_landing_unverified_never_landed,
+#     test_a_failed_removal_of_the_tree_is_recorded_as_tree_left | c21g-recover-repository
+#   test_a_kill_between_the_removal_of_the_tree_and_the_terminal_write_is_finished_by_resume,
+#     test_a_final_block_with_the_tree_still_there_is_removed_by_resume | stops-codex, c21g-recover-landing-block
+#   test_a_final_nothing_block_goes_to_the_reconciliation_and_the_tree_is_removed | c21g-recover-landing-block,
+#     c21g-stops-nothing
+# test_job_codex_worker_resume.py::RemovedCloneTest
+#   test_a_branch_moved_after_the_first_removal_reports_the_clone_removed_not_kept | codex-workers, c21g-recover-
+#     clone-block
+#   test_a_landing_unreadable_recovery_with_the_tree_gone_has_no_stale_clone | c21g-recover-repository
+#   test_an_abandon_whose_clone_is_gone_says_so_and_names_none | codex-workers-abandon
+#   test_a_refusal_with_the_tree_standing_still_says_kept | codex-target-damaged
+#   test_the_helper_leaves_a_clone_null_alone_and_reads_the_path_only | c21g-kept-clone
+# test_job_codex_worker_resume.py::LaunchedLandingTest
+#   test_a_kill_between_prepare_and_the_clone_block_ends_interrupted_naming_the_derived_path | c21g-stops-launched,
+#     c21g-reconcile
+#   test_a_launched_record_whose_worker_committed_does_not_land_and_names_the_clone,
+#     test_a_launched_record_that_reconciles_finished_names_the_clone_it_kept,
+#     test_a_launched_record_whose_tree_is_gone_names_no_clone_and_claims_none_kept | codex-workers
+#   test_a_launched_record_that_reconciles_failed_names_the_clone_beside_its_evidence,
+#     test_a_launched_record_that_reconciles_incomplete_names_the_clone_beside_its_evidence | c21g-reconcile-evidence
+#   test_a_launched_record_that_raises_unreconcilable_is_persisted_failed_naming_the_clone,
+#     test_an_unreconcilable_launched_record_that_persisted_nothing_settles_nothing | none (D-031)
+# test_job_codex_worker_resume.py::AbandonLandingTest
+#   test_abandon_deletes_the_landing_ref_and_adds_the_final_block,
+#     test_abandon_of_a_launched_record_keeps_only_the_tree_and_the_sessions,
+#     test_abandon_of_a_launched_record_names_the_clone_it_kept,
+#     test_abandon_after_a_merge_that_holds_removes_the_tree_and_keeps_the_code | codex-workers-abandon
+#   test_abandon_of_a_completed_record_whose_tree_removal_failed_names_the_clone | c21g-evidence
+#   test_abandon_of_an_unreadable_record_names_a_tree_standing_at_the_derived_path | abandon-replaced
+#   test_abandon_over_a_missing_managed_root_ends_with_landing_unreadable_and_no_exception,
+#     test_a_resume_over_a_missing_root_refuses_with_nothing_written_and_abandon_then_ends_it | codex-target-damaged
+#   test_abandon_over_a_malformed_clone_or_landing_block_ends_with_landing_unreadable | codex-target-damaged,
+#     c21g-recover-clone-block
+# test_job_codex_worker_resume.py::UnreadableTest
+#   test_a_garbage_git_index_ends_failed_landing_unreadable_with_the_clone_kept,
+#     test_a_removed_git_directory_refuses_resume_and_abandon_with_nothing_written,
+#     test_the_restored_git_directory_lets_abandon_end_the_record | codex-target-damaged
+#   test_a_malformed_clone_block_and_a_malformed_landing_block_end_landing_unreadable | codex-target-damaged,
+#     c21g-recover-clone-block
+#   test_a_failed_ref_delete_names_the_ref_and_changes_no_cause | c21g-recover
+# test_job_codex_worker_resume.py::ProtocolMergedDriftTest
+#   test_a_landed_record_removes_the_tree_and_names_no_clone | codex-workers-drift
+#   test_a_failed_removal_names_the_clone_the_recovery_left | c21g-recover-repository, c21g-evidence
+# test_job_codex_worker_usage.py::ResumeSettlesTest
+#   test_resume_ends_the_orphan_and_settles_its_reservation_as_unknown | usage
+# test_job_codex_apply.py::RecoveryTest
+#   test_resume_recovers_each_stage | carries, stops-carry, c21h-stages-plan
+#   test_abandon_ends_each_stage_without_carrying_out, test_a_drifted_release_ends_each_stage_without_carrying_out |
+#     carries-given-up, c21h-end-without-plan
+#   test_a_carry_record_never_reaches_the_worker_reconciler | carries (the end is that of the carry)
+# test_job_codex_apply.py::ImplRecoveryTest
+#   test_resume_after_the_landing_finishes_the_carry_out_and_lands_nothing_twice,
+#     test_resume_before_the_landing_lands_then_carries_out | carries, stops-carry, c21h-stages-impl
+#   test_abandon_after_the_landing_carries_nothing_out_and_keeps_the_clone,
+#     test_abandon_before_the_landing_lands_nothing_and_keeps_the_clone,
+#     test_a_drifted_release_after_the_landing_carries_nothing_out_and_keeps_the_clone | carries-given-up, c21h-end-
+#     without-impl
+# test_review_same_provider.py::ClaudeRecoveryTest
+#   test_refreshed_claude_credentials_are_copied_back_before_the_scratch_home_is_removed,
+#     test_an_operator_file_that_changed_meanwhile_is_kept,
+#     test_an_unchanged_or_invalid_scratch_credential_is_not_copied | external-reviews
+#   test_the_recovery_messages_name_claude_not_codex | external-processes, external-reviews; the messages of processes
+#     that do not end are in c21g-end-group-stuck, the name in c21b-kinds
+# test_notifications_wiring.py::RecoveryTest
+#   test_a_terminal_record_with_a_notifier_active_line_and_no_outcome_is_recovered_once | notices, c21d-recover-crash
+#   test_nothing_is_recovered_without_a_notifier_active_line,
+#     test_handled_outcomes_are_not_recovered_but_unsent_ones_are,
+#     test_a_disabled_type_is_recovered_late_only_when_enabled_inside_the_window,
+#     test_an_inert_notifier_recovers_nothing | c21d-recover-jobs
+#   test_a_record_older_than_the_window_is_not_recovered | c21d-recover-order
+#   test_a_recovered_422_is_a_duplicate_not_a_conflict | c21d-recover-crash
+#   test_a_record_reconciled_in_this_call_is_recovered_whatever_its_age | notices, c21d-recover-order
+#   test_the_recovery_bound_examines_at_most_fifty_historical_records | c21d-recover-limit
+#   test_each_examined_run_log_is_read_once | none: how often a log is read cannot be seen from outside; Rust keeps
+#     what it read
+#
+# Of the classes named here, these have their verdict in another file of this folder: UsageLimitLegacyTest,
+# BeforeTheSpawnTest, CurrencyCheckTest (c21m.toml).
+
+["test_resume.py::Case1UninterpretableTest"]
+verdict = "mirrored"
+reason = "records in another format or of a newer Controller: a final one is marked, any other ends the call"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-one-bad-record",
+    "rust/parity/components/controller/cases/c21l-damaged-history",
+]
+
+["test_resume.py::Case2UnresolvableSubjectTest"]
+verdict = "mirrored"
+reason = "a target or a work item that is gone, and a record without a work item"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-target-damaged",
+    "rust/parity/components/controller/cases/c21l-one-bad-record",
+    "rust/parity/components/controller/cases/c21l-damaged-history",
+    "rust/parity/components/controller/cases/c21l-judged",
+]
+
+["test_resume.py::Case3WorkerOutcomeDisagreementTest"]
+verdict = "mirrored"
+reason = "an outcome that does not fit the status ends the call"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-one-bad-record",
+]
+
+["test_resume.py::Case4DerivedFieldDisagreementTest"]
+verdict = "mirrored"
+reason = "the mark of a declined action against the status"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-one-bad-record",
+    "rust/parity/components/controller/cases/c21l-damaged-history",
+]
+
+["test_resume.py::BaseVersionRecordShapeTest"]
+verdict = "mirrored"
+reason = "a record that names no runtime of its Controller"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-judged",
+]
+
+["test_resume.py::UnknownStatusRowTest"]
+verdict = "mirrored"
+reason = "a record without a status ends the call"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-one-bad-record",
+]
+
+["test_resume.py::TerminalRecordsTest"]
+verdict = "mirrored"
+reason = "each final status is given back as it is"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-damaged-history",
+]
+
+["test_resume.py::ReconcilePlannedTest"]
+verdict = "mirrored"
+reason = "a planned job is interrupted"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-several",
+    "rust/parity/components/controller/cases/c21l-one-bad-record",
+]
+
+["test_resume.py::TargetScopingTest"]
+verdict = "mirrored"
+reason = "the jobs of another target are left alone"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-several",
+    "rust/parity/components/controller/cases/c21l-drift",
+]
+
+["test_resume.py::ZombieWorkerResumeTest"]
+verdict = "mirrored"
+reason = "a worker that has ended and that nobody waited for is not running"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-workers",
+    "rust/parity/components/controller/cases/c21f-holds-worker",
+]
+
+["test_resume.py::ResumeLockScopeTest"]
+verdict = "mirrored"
+reason = "a target without its Git directory: a refusal, with nothing written"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-target-damaged",
+]
+
+["test_resume.py::ReconciliationEventTest"]
+verdict = "mirrored"
+reason = "the number and the fields of the event of each end; the end of an orphan that cannot be reconciled is one of old releases only (D-031), and its counterpart is the changed release"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-old-records",
+    "rust/parity/components/controller/cases/c21l-judged",
+    "rust/parity/components/controller/cases/c21l-record-fields",
+    "rust/parity/components/controller/cases/c21l-abandon-open",
+    "rust/parity/components/controller/cases/c21l-abandon-replaced",
+]
+
+["test_protocol_outcome.py::ResumeTest"]
+verdict = "mirrored"
+reason = "launched and completed jobs that moved or did not move, and an edited script"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-judged",
+]
+
+["test_protocol_outcome.py::DriftedResumeTest"]
+verdict = "mirrored"
+reason = "a drifted installation: what ends a job, what is refused, and that no script runs"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-drift",
+    "rust/parity/components/controller/cases/c21l-old-records",
+]
+
+["test_protocol_job.py::AFunctionalRecordIsResumableTest"]
+verdict = "mirrored"
+reason = "the record of a tester that a lost Controller left"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-external-testers",
+    "rust/parity/components/controller/cases/c21l-several",
+]
+
+["test_job_codex_worker_resume.py::DriftedTest"]
+verdict = "mirrored"
+reason = "a job of Codex that the drift does not explain is refused, and its worker goes on"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-processes",
+]
+
+["test_job_codex_worker_resume.py::ProtocolCodexTest"]
+verdict = "mirrored"
+reason = "the group is ended before the Workflow is asked; under a drifted installation nothing is ended"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-processes",
+    "rust/parity/components/controller/cases/c21l-codex-workers-drift",
+    "rust/parity/components/controller/cases/c21g-settle-dir",
+]
+
+["test_job_codex_worker_resume.py::AbandonTest"]
+verdict = "mirrored"
+reason = "each answer about the worker, with and without the target"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-processes",
+    "rust/parity/components/controller/cases/c21l-codex-workers-abandon",
+]
+
+["test_job_codex_worker_resume.py::WindowsTest"]
+verdict = "mirrored"
+reason = "each point at which a landing can be lost"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-workers",
+    "rust/parity/components/controller/cases/c21l-stops-codex",
+    "rust/parity/components/controller/cases/c21g-recover",
+    "rust/parity/components/controller/cases/c21g-recover-repository",
+    "rust/parity/components/controller/cases/c21g-recover-landing-block",
+    "rust/parity/components/controller/cases/c21g-stops-nothing",
+]
+
+["test_job_codex_worker_resume.py::RemovedCloneTest"]
+verdict = "mirrored"
+reason = "a clone that is gone is never said to be kept"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-workers",
+    "rust/parity/components/controller/cases/c21l-codex-workers-abandon",
+    "rust/parity/components/controller/cases/c21l-codex-target-damaged",
+    "rust/parity/components/controller/cases/c21g-recover-clone-block",
+    "rust/parity/components/controller/cases/c21g-recover-repository",
+    "rust/parity/components/controller/cases/c21g-kept-clone",
+]
+
+["test_job_codex_worker_resume.py::LaunchedLandingTest"]
+verdict = "mirrored"
+reason = "a job that was lost before its landing; its two tests of a job that cannot be reconciled are about old releases only (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-workers",
+    "rust/parity/components/controller/cases/c21g-reconcile",
+    "rust/parity/components/controller/cases/c21g-reconcile-evidence",
+    "rust/parity/components/controller/cases/c21g-stops-launched",
+]
+
+["test_job_codex_worker_resume.py::AbandonLandingTest"]
+verdict = "mirrored"
+reason = "a job that is given up at each point of its landing"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-workers-abandon",
+    "rust/parity/components/controller/cases/c21l-abandon-replaced",
+    "rust/parity/components/controller/cases/c21l-codex-target-damaged",
+    "rust/parity/components/controller/cases/c21l-stops-abandon",
+    "rust/parity/components/controller/cases/c21g-evidence",
+    "rust/parity/components/controller/cases/c21g-recover-clone-block",
+]
+
+["test_job_codex_worker_resume.py::UnreadableTest"]
+verdict = "mirrored"
+reason = "a Git directory, an index and blocks that cannot be read"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-target-damaged",
+    "rust/parity/components/controller/cases/c21g-recover",
+    "rust/parity/components/controller/cases/c21g-recover-clone-block",
+]
+
+["test_job_codex_worker_resume.py::ProtocolMergedDriftTest"]
+verdict = "mirrored"
+reason = "a landing that is there, under a drifted installation"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-codex-workers-drift",
+    "rust/parity/components/controller/cases/c21g-recover-repository",
+    "rust/parity/components/controller/cases/c21g-evidence",
+]
+
+["test_job_codex_worker_usage.py::ResumeSettlesTest"]
+verdict = "mirrored"
+reason = "the reservation of a worker of Codex that a resume ended"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-usage",
+]
+
+["test_job_codex_apply.py::RecoveryTest"]
+verdict = "mirrored"
+reason = "a carry that was lost at each stage: resumed, given up, and under a drifted installation"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-carries",
+    "rust/parity/components/controller/cases/c21l-carries-given-up",
+    "rust/parity/components/controller/cases/c21l-stops-carry",
+    "rust/parity/components/controller/cases/c21h-stages-plan",
+    "rust/parity/components/controller/cases/c21h-end-without-plan",
+]
+
+["test_job_codex_apply.py::ImplRecoveryTest"]
+verdict = "mirrored"
+reason = "the same for the implementer, before and after the landing"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-carries",
+    "rust/parity/components/controller/cases/c21l-carries-given-up",
+    "rust/parity/components/controller/cases/c21l-stops-carry",
+    "rust/parity/components/controller/cases/c21h-stages-impl",
+    "rust/parity/components/controller/cases/c21h-end-without-impl",
+]
+
+["test_review_same_provider.py::ClaudeRecoveryTest"]
+verdict = "mirrored"
+reason = "the credentials of a review by claude, and that the messages name it"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-external-reviews",
+    "rust/parity/components/controller/cases/c21l-external-processes",
+    "rust/parity/components/controller/cases/c21g-end-group-stuck",
+    "rust/parity/components/controller/cases/c21b-kinds",
+]
+
+["test_notifications_wiring.py::RecoveryTest"]
+verdict = "mirrored"
+reason = "the notices that a lost Controller did not send, through the whole call and at each rule"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-notices",
+    "rust/parity/components/controller/cases/c21d-recover-jobs",
+    "rust/parity/components/controller/cases/c21d-recover-order",
+    "rust/parity/components/controller/cases/c21d-recover-limit",
+    "rust/parity/components/controller/cases/c21d-recover-crash",
+]
+
+["test_resume.py::ReconcileLaunchedTest"]
+verdict = "dropped"
+reason = "8 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031)"
+
+["test_resume.py::RowPredicateResumePathTest"]
+verdict = "dropped"
+reason = "4 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031)"
+
+["test_resume.py::ReconcileCompletedTest"]
+verdict = "dropped"
+reason = "7 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031)"
+
+["test_resume.py::PlanBundlePostconditionResumeTest"]
+verdict = "dropped"
+reason = "5 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031)"
+
+["test_resume.py::PlanBundlePostconditionRowSevenResumeTest"]
+verdict = "dropped"
+reason = "3 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031)"
+
+["test_resume.py::PartialApplyPlanReviewResumeTest"]
+verdict = "dropped"
+reason = "4 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031)"
+
+["test_resume.py::ImplementationStageResumeTest"]
+verdict = "dropped"
+reason = "5 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031)"
+
+["test_resume.py::VerificationWorkflowFailureTest"]
+verdict = "dropped"
+reason = "11 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031); that a changed release fails is in c21l-old-records"
+
+["test_resume.py::UnreconcilableOrphanTest"]
+verdict = "dropped"
+reason = "1 test: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031)"

@@ -1,0 +1,12 @@
+{"common": {"job": "c21k-goes-on", "claude": "echo '  went wrong' >&2; exit 5\n"},
+ "runs": [
+{"note": "two rounds", "history": [{"functional": {"outcome": "findings", "head": "0000000000000000000000000000000000000000"}}, {"functional": {"outcome": "findings", "head": "0000000000000000000000000000000000000000"}}]},
+{"note": "another head", "history": [{"functional": {"head": "0000000000000000000000000000000000000000"}}]},
+{"note": "another checklist", "history": [{"functional": {"checklist_blob": "0000000000000000000000000000000000000000"}}]},
+{"note": "not all was recorded", "history": [{"functional": {"all_recorded": false}}]},
+{"note": "a number in the place of the flag", "history": [{"functional": {"all_recorded": 1}}]},
+{"note": "the last one counts", "history": [{}, {"functional": {"head": "0000000000000000000000000000000000000000"}}]},
+{"note": "another work item, target and kind", "history": [{"work_item_id": "wi-2"}, {"target_repo": "/other"}, {"kind": "external_review"}]},
+{"note": "never launched", "history": [{"functional": {"launched": false}}]},
+{"note": "no block", "history": [{"functional": "words"}, {"functional": null}]}
+]}

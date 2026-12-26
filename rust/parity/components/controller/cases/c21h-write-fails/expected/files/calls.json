@@ -1,0 +1,318 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "clock": [
+     "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "",
+     "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "",
+     "",
+     "",
+     "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"
+  ]
+ ]
+}

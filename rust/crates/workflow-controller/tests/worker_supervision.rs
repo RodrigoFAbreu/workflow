@@ -1,6 +1,6 @@
 //! Real workers under supervision: turns, background tasks, wakeups, command brackets, and the
 //! processes that a worker leaves behind. A test with a `test_` name mirrors the Python test of
-//! that name.
+//! that name. The parity cases `c13c-*` compare the same rules second by second.
 
 #[macro_use]
 mod namespace;

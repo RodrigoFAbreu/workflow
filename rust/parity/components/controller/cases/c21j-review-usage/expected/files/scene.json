@@ -1,0 +1,5 @@
+{"runs": [
+{"note": "it cannot be read at the end", "files": {"bin/run": "echo '{' > $here/../rt/usage.json; verdict APPROVE\n"}},
+{"note": "another process settled it", "files": {"settled.json": {"version": 2, "readings": {}, "reservations": {}, "lapsed": {}, "ledger": [], "settled": {"0123456789abcdef": 1767323001}, "spend": {"run": {}, "repository": {}}}, "bin/run": "cat $here/../settled.json > $here/../rt/usage.json; verdict APPROVE\n"}},
+{"note": "the reservation is gone", "files": {"bin/run": "rm $here/../rt/usage.json; verdict APPROVE\n"}}
+]}

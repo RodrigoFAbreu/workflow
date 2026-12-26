@@ -1,0 +1,350 @@
+== jobrecord.branch_gate: the work item is there
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":"wi-1","observed_phase_before":"PLANNING","pre_state":{"phase":"PLANNING","governing_workflow_version":"2.2","target_head":"ac4817f5fd283e338aeb5490be2dc27e307e6d05","state_revision":null,"plan_revision":null,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{"CP1":{"status":"PENDING"}},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":null,"task_addendum":null,"automatic":false,"declined":false,"reason":"The tree has changes.","evidence":["repository preflight: dirty_tree (milestone/wi-1)","exit: git -C x status","exit: again"]},"status":"GATE_BLOCKED","human_gate_pending":{"repository":"<ROOT>/repo","work_item_id":"wi-1","phase":"MILESTONE_BRANCH","what_is_required":"commit, stash or discard the tracked changes (dirty_tree): The tree has changes.","artifact_path":null,"safe_resume_command":"git -C x status"},"handoff_pending":false,"created_at":"2026-01-02T03:04:08Z","updated_at":"2026-01-02T03:04:08Z","run_id":"run-1","event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "job-1", "reason": "The tree has changes.", "seq": 1, "v": 1, "what_is_required": "commit, stash or discard the tracked changes (dirty_tree): The tree has changes."}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:08Z",
+        "event_seq": 1,
+        "handoff_pending": false,
+        "human_gate_pending": {
+          "artifact_path": null,
+          "phase": "MILESTONE_BRANCH",
+          "repository": "<ROOT>/repo",
+          "safe_resume_command": "git -C x status",
+          "what_is_required": "commit, stash or discard the tracked changes (dirty_tree): The tree has changes.",
+          "work_item_id": "wi-1"
+        },
+        "job_id": "job-1",
+        "observed_phase_before": "PLANNING",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {
+            "CP1": {
+              "status": "PENDING"
+            }
+          },
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": "2.2",
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "PLANNING",
+          "plan_revision": null,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": null,
+          "target_head": "ac4817f5fd283e338aeb5490be2dc27e307e6d05",
+          "tracked_changes": {}
+        },
+        "run_id": "run-1",
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": null,
+          "declined": false,
+          "evidence": [
+            "repository preflight: dirty_tree (milestone/wi-1)",
+            "exit: git -C x status",
+            "exit: again"
+          ],
+          "kind": "slash_command",
+          "reason": "The tree has changes.",
+          "task_addendum": null
+        },
+        "status": "GATE_BLOCKED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:08Z",
+        "work_item_id": "wi-1"
+      }
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": null,
+        "exit_code": null,
+        "job_ids": [
+          "job-1"
+        ],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "running",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:12Z"
+      }
+== jobrecord.branch_gate: another merge method
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":"wi-1","observed_phase_before":"PLANNING","pre_state":{"phase":"PLANNING","governing_workflow_version":"2.2","target_head":"ac4817f5fd283e338aeb5490be2dc27e307e6d05","state_revision":null,"plan_revision":null,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{"CP1":{"status":"PENDING"}},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":null,"task_addendum":null,"automatic":false,"declined":false,"reason":"The tree has changes.","evidence":["repository preflight: checks_pending (b)"]},"status":"GATE_BLOCKED","human_gate_pending":{"repository":"<ROOT>/repo","work_item_id":"wi-1","phase":"MILESTONE_BRANCH","what_is_required":"wait for the pull request's checks to finish (checks_pending): The tree has changes.","artifact_path":null,"safe_resume_command":"workflow-controller step <ROOT>/repo"},"handoff_pending":false,"created_at":"2026-01-02T03:04:05Z","updated_at":"2026-01-02T03:04:05Z","event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:06Z", "event": "gate_blocked", "job_id": "job-1", "reason": "The tree has changes.", "seq": 1, "v": 1, "what_is_required": "wait for the pull request's checks to finish (checks_pending): The tree has changes."}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:05Z",
+        "event_seq": 1,
+        "handoff_pending": false,
+        "human_gate_pending": {
+          "artifact_path": null,
+          "phase": "MILESTONE_BRANCH",
+          "repository": "<ROOT>/repo",
+          "safe_resume_command": "workflow-controller step <ROOT>/repo",
+          "what_is_required": "wait for the pull request's checks to finish (checks_pending): The tree has changes.",
+          "work_item_id": "wi-1"
+        },
+        "job_id": "job-1",
+        "observed_phase_before": "PLANNING",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {
+            "CP1": {
+              "status": "PENDING"
+            }
+          },
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": "2.2",
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "PLANNING",
+          "plan_revision": null,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": null,
+          "target_head": "ac4817f5fd283e338aeb5490be2dc27e307e6d05",
+          "tracked_changes": {}
+        },
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": null,
+          "declined": false,
+          "evidence": [
+            "repository preflight: checks_pending (b)"
+          ],
+          "kind": "slash_command",
+          "reason": "The tree has changes.",
+          "task_addendum": null
+        },
+        "status": "GATE_BLOCKED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:05Z",
+        "work_item_id": "wi-1"
+      }
+== jobrecord.branch_gate: the work item is gone
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":"wi-9","observed_phase_before":"__NO_PHASE__","pre_state":{"phase":"__NO_PHASE__","governing_workflow_version":null,"target_head":"ac4817f5fd283e338aeb5490be2dc27e307e6d05","state_revision":null,"plan_revision":null,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":null,"task_addendum":null,"automatic":false,"declined":false,"reason":"The tree has changes.","evidence":["repository preflight: dirty_tree (b)"]},"status":"GATE_BLOCKED","human_gate_pending":{"repository":"<ROOT>/repo","work_item_id":"wi-9","phase":"MILESTONE_BRANCH","what_is_required":"commit, stash or discard the tracked changes (dirty_tree): The tree has changes.","artifact_path":null,"safe_resume_command":"workflow-controller step <ROOT>/repo"},"handoff_pending":false,"created_at":"2026-01-02T03:04:05Z","updated_at":"2026-01-02T03:04:05Z","event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:06Z", "event": "gate_blocked", "job_id": "job-1", "reason": "The tree has changes.", "seq": 1, "v": 1, "what_is_required": "commit, stash or discard the tracked changes (dirty_tree): The tree has changes."}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:05Z",
+        "event_seq": 1,
+        "handoff_pending": false,
+        "human_gate_pending": {
+          "artifact_path": null,
+          "phase": "MILESTONE_BRANCH",
+          "repository": "<ROOT>/repo",
+          "safe_resume_command": "workflow-controller step <ROOT>/repo",
+          "what_is_required": "commit, stash or discard the tracked changes (dirty_tree): The tree has changes.",
+          "work_item_id": "wi-9"
+        },
+        "job_id": "job-1",
+        "observed_phase_before": "__NO_PHASE__",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {},
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": null,
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "__NO_PHASE__",
+          "plan_revision": null,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": null,
+          "target_head": "ac4817f5fd283e338aeb5490be2dc27e307e6d05",
+          "tracked_changes": {}
+        },
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": null,
+          "declined": false,
+          "evidence": [
+            "repository preflight: dirty_tree (b)"
+          ],
+          "kind": "slash_command",
+          "reason": "The tree has changes.",
+          "task_addendum": null
+        },
+        "status": "GATE_BLOCKED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:05Z",
+        "work_item_id": "wi-9"
+      }
+== jobrecord.branch_gate: the trunk
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":null,"observed_phase_before":"__NO_PHASE__","pre_state":{"phase":"__NO_PHASE__","governing_workflow_version":null,"target_head":"ac4817f5fd283e338aeb5490be2dc27e307e6d05","state_revision":null,"plan_revision":null,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":null,"task_addendum":null,"automatic":false,"declined":false,"reason":"The tree has changes.","evidence":["repository preflight: dirty_tree (None)"]},"status":"GATE_BLOCKED","human_gate_pending":{"repository":"<ROOT>/repo","work_item_id":"","phase":"MILESTONE_BRANCH","what_is_required":"commit, stash or discard the tracked changes (dirty_tree): The tree has changes.","artifact_path":null,"safe_resume_command":"workflow-controller step <ROOT>/repo"},"handoff_pending":false,"created_at":"2026-01-02T03:04:05Z","updated_at":"2026-01-02T03:04:05Z","event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:06Z", "event": "gate_blocked", "job_id": "job-1", "reason": "The tree has changes.", "seq": 1, "v": 1, "what_is_required": "commit, stash or discard the tracked changes (dirty_tree): The tree has changes."}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:05Z",
+        "event_seq": 1,
+        "handoff_pending": false,
+        "human_gate_pending": {
+          "artifact_path": null,
+          "phase": "MILESTONE_BRANCH",
+          "repository": "<ROOT>/repo",
+          "safe_resume_command": "workflow-controller step <ROOT>/repo",
+          "what_is_required": "commit, stash or discard the tracked changes (dirty_tree): The tree has changes.",
+          "work_item_id": ""
+        },
+        "job_id": "job-1",
+        "observed_phase_before": "__NO_PHASE__",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {},
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": null,
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "__NO_PHASE__",
+          "plan_revision": null,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": null,
+          "target_head": "ac4817f5fd283e338aeb5490be2dc27e307e6d05",
+          "tracked_changes": {}
+        },
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": null,
+          "declined": false,
+          "evidence": [
+            "repository preflight: dirty_tree (None)"
+          ],
+          "kind": "slash_command",
+          "reason": "The tree has changes.",
+          "task_addendum": null
+        },
+        "status": "GATE_BLOCKED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:05Z",
+        "work_item_id": null
+      }
+== jobrecord.branch_gate: a state that is not valid
+#refusal {"class":"MalformedWorkflowStateError","code":"MALFORMED_WORKFLOW_STATE","message":"<ROOT>/broken/docs/ai-workflow/WORKFLOW_STATE.json's work_items is not a JSON object","evidence":{"state_path":"<ROOT>/broken/docs/ai-workflow/WORKFLOW_STATE.json"}}

@@ -1,0 +1,45 @@
+== jobscan.supervise: nothing runs
+#json {"log":[],"locks":["end job-1=free"],"end":null}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: only an untagged process runs
+#json {"log":[],"locks":["end job-1=free"],"end":null}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: a process has the tag
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerActiveError","message":"job job-1's Controller was lost between spawning its worker and recording it, so there is nothing to re-attach to, but process(es) carrying its ownership tag are running: pid 4194400 (claude -p). End that worker by hand (`kill 4194400`); its stdin anchor then ends itself within 60 s, and a later `workflow-controller resume <ROOT>/repo` reconciles the record (fail-closed) -- nothing was reconciled","evidence":{"job_id":"job-1","tagged_processes":[{"pid":4194400,"start_ticks":100,"source":"tag","cmdline":"claude -p"}]}}}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: two have it
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerActiveError","message":"job job-1's Controller was lost between spawning its worker and recording it, so there is nothing to re-attach to, but process(es) carrying its ownership tag are running: pid 4194400 (claude -p), pid 4194600 (command line unreadable). End that worker by hand (`kill 4194400 4194600`); its stdin anchor then ends itself within 60 s, and a later `workflow-controller resume <ROOT>/repo` reconciles the record (fail-closed) -- nothing was reconciled","evidence":{"job_id":"job-1","tagged_processes":[{"pid":4194400,"start_ticks":100,"source":"tag","cmdline":"claude -p"},{"pid":4194600,"start_ticks":400,"source":"tag","cmdline":""}]}}}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: a stat cannot be read
+#json {"log":[],"locks":["end job-1=free"],"end":null}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: no tag
+#json {"log":[],"locks":["end job-1=free"],"end":null}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: the tag is null
+#json {"log":[],"locks":["end job-1=free"],"end":null}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: the tag is ""
+#json {"log":[],"locks":["end job-1=free"],"end":null}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: the tag is 5
+#json {"log":[],"locks":["end job-1=free"],"end":null}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: the tag is ["job-1"]
+#json {"log":[],"locks":["end job-1=free"],"end":null}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: the worker is null
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerActiveError","message":"job job-1's Controller was lost between spawning its worker and recording it, so there is nothing to re-attach to, but process(es) carrying its ownership tag are running: pid 4194400 (claude -p). End that worker by hand (`kill 4194400`); its stdin anchor then ends itself within 60 s, and a later `workflow-controller resume <ROOT>/repo` reconciles the record (fail-closed) -- nothing was reconciled","evidence":{"job_id":"job-1","tagged_processes":[{"pid":4194400,"start_ticks":100,"source":"tag","cmdline":"claude -p"}]}}}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: the worker is 5
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerActiveError","message":"job job-1's Controller was lost between spawning its worker and recording it, so there is nothing to re-attach to, but process(es) carrying its ownership tag are running: pid 4194400 (claude -p). End that worker by hand (`kill 4194400`); its stdin anchor then ends itself within 60 s, and a later `workflow-controller resume <ROOT>/repo` reconciles the record (fail-closed) -- nothing was reconciled","evidence":{"job_id":"job-1","tagged_processes":[{"pid":4194400,"start_ticks":100,"source":"tag","cmdline":"claude -p"}]}}}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: the worker is "x"
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerActiveError","message":"job job-1's Controller was lost between spawning its worker and recording it, so there is nothing to re-attach to, but process(es) carrying its ownership tag are running: pid 4194400 (claude -p). End that worker by hand (`kill 4194400`); its stdin anchor then ends itself within 60 s, and a later `workflow-controller resume <ROOT>/repo` reconciles the record (fail-closed) -- nothing was reconciled","evidence":{"job_id":"job-1","tagged_processes":[{"pid":4194400,"start_ticks":100,"source":"tag","cmdline":"claude -p"}]}}}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: the worker is [4194400]
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerActiveError","message":"job job-1's Controller was lost between spawning its worker and recording it, so there is nothing to re-attach to, but process(es) carrying its ownership tag are running: pid 4194400 (claude -p). End that worker by hand (`kill 4194400`); its stdin anchor then ends itself within 60 s, and a later `workflow-controller resume <ROOT>/repo` reconciles the record (fail-closed) -- nothing was reconciled","evidence":{"job_id":"job-1","tagged_processes":[{"pid":4194400,"start_ticks":100,"source":"tag","cmdline":"claude -p"}]}}}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: the first of two jobs ends it
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerActiveError","message":"job job-1's Controller was lost between spawning its worker and recording it, so there is nothing to re-attach to, but process(es) carrying its ownership tag are running: pid 4194400 (claude -p). End that worker by hand (`kill 4194400`); its stdin anchor then ends itself within 60 s, and a later `workflow-controller resume <ROOT>/repo` reconciles the record (fail-closed) -- nothing was reconciled","evidence":{"job_id":"job-1","tagged_processes":[{"pid":4194400,"start_ticks":100,"source":"tag","cmdline":"claude -p"}]}}}
+   600 jobs/job-1/supervisor.lock

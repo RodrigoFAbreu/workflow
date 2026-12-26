@@ -1,0 +1,71 @@
+== there is a pull request
+plan: "report"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_FUNCTIONAL_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"]}
+protocol: {"decision": {"row": "38f", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_FUNCTIONAL_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "external_gate", "satisfied_by": "pr_review_result", "action": {"id": "pr.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_pr_fact", "remedy": null, "text": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet"}, "policy": {"source": "policy.json", "digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic"}}, "envelope_digest": "d3ed1b29fb635f24a0946e0bdd3720b345abf2c141a7f60263529dbeff99d961", "action_id": "pr.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: {"phase": "AWAITING_FUNCTIONAL_REVIEW", "governing_workflow_version": "2.2", "target_head": "<HEAD>", "state_revision": null, "plan_revision": null, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {"CP1": {"status": "PENDING"}}, "bundle_id": null, "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "comparable": true, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d", "digest": "cfa93336f3c6921f778be82eb897e10d56eae102e2253a889ecf9ce7b9f1426e", "executable": false}}}
+binding: null
+report: {"row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "pull_request": 12, "waits": true, "last_report": null}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== there is no record of it: the gate stays
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_FUNCTIONAL_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "reason_code": "awaiting_pr_fact", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== no reviewed commit
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_FUNCTIONAL_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: {"phase": "AWAITING_FUNCTIONAL_REVIEW", "governing_workflow_version": "2.2", "target_head": "<HEAD>", "state_revision": null, "plan_revision": null, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {"CP1": {"status": "PENDING"}}, "bundle_id": null, "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "comparable": true, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d", "digest": "2d8f102586348759f31c679afbb592d7bf796ed8d18f8d4b830fb7894ff2e710", "executable": false}}}
+binding: null
+gate: as before
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== the functional test runs by itself
+plan: "functional"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_FUNCTIONAL_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: awaiting evidence", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"]}
+protocol: {"decision": {"row": "38e", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_FUNCTIONAL_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "external_gate", "satisfied_by": "functional_evidence", "action": {"id": "functional.evidence.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "awaiting evidence"}, "policy": {"source": "policy.json", "digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic"}}, "envelope_digest": "485397d250cb94dff61a70dc3e891d0e6bc9d7a659110b92d43fd9f15100c479", "action_id": "functional.evidence.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: {"phase": "AWAITING_FUNCTIONAL_REVIEW", "governing_workflow_version": "2.2", "target_head": "<HEAD>", "state_revision": null, "plan_revision": null, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {"CP1": {"status": "PENDING"}}, "bundle_id": null, "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "comparable": true, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d", "digest": "cfa93336f3c6921f778be82eb897e10d56eae102e2253a889ecf9ce7b9f1426e", "executable": false}}}
+binding: null
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== it does not
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_FUNCTIONAL_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: awaiting evidence", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "awaiting evidence; action: functional.evidence.external; satisfied by: functional_evidence", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "reason_code": "awaiting_functional_evidence", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== the setting changes nothing at the gate of the pull request
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_FUNCTIONAL_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"]}
+protocol: {"decision": {"row": "38f", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_FUNCTIONAL_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "external_gate", "satisfied_by": "pr_review_result", "action": {"id": "pr.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_pr_fact", "remedy": null, "text": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet"}, "policy": {"source": "policy.json", "digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic"}}, "envelope_digest": "d3ed1b29fb635f24a0946e0bdd3720b345abf2c141a7f60263529dbeff99d961", "action_id": "pr.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "reason_code": "awaiting_pr_fact", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]

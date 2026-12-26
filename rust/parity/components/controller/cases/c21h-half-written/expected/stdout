@@ -1,0 +1,354 @@
+== ["sh", ". ./lib.sh; place s plan"]
+ok ""
+== ["start", "<ROOT>/s", "apply-plan-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "REVISING_PLAN", "target_h
+ok null
+== ["sh", ". ./lib.sh; worked s plan"]
+ok ""
+== ["complete", "<ROOT>/s", {"clock": ["", "rm -rf keep; cp -a s keep"]}]
+ok {"landing": null, "event_seq": 6, "stage": "done"}
+== ["sh", ". ./lib.sh; edit keep 'print(c[\"stage\"], sorted(c[\"writes\"]), c[\"state\"])'"]
+ok "out ['.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md', 'docs/ai-workflow/PLAN.md'] True"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; true"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok " M docs/ai-workflow/WORKFLOW_STATE.json"
+ok "644 .ai-review/wi-1/archive/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/current/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md d4a26f6d"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 47780381"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$docs/PLAN.md $docs/PLAN.md"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok " M docs/ai-workflow/WORKFLOW_STATE.json"
+ok "644 .ai-review/wi-1/archive/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/current/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md d4a26f6d"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 47780381"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$item/plan-inputs/REVIEW_REQUEST.md $item/plan-inputs/"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok " M docs/ai-workflow/WORKFLOW_STATE.json"
+ok "644 .ai-review/wi-1/archive/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/current/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md d4a26f6d"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 47780381"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$docs/PLAN.md $docs/PLAN.md; cp $clone/$item/plan-inputs/REVIEW_REQUEST.md $item/plan-inputs/"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok " M docs/ai-workflow/WORKFLOW_STATE.json"
+ok "644 .ai-review/wi-1/archive/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/current/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md d4a26f6d"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 47780381"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$docs/PLAN.md $docs/PLAN.md; cp $clone/$item/plan-inputs/REVIEW_REQUEST.md $item/plan-inputs/; cp $clone/$state_file $state_file"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": []}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok " M docs/ai-workflow/WORKFLOW_STATE.json"
+ok "644 .ai-review/wi-1/archive/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/current/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md d4a26f6d"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 4feb7e3b"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$state_file $state_file"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok " M docs/ai-workflow/WORKFLOW_STATE.json"
+ok "644 .ai-review/wi-1/archive/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/current/MANIFEST.md c27e6426"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md d4a26f6d"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 4feb7e3b"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; echo half > $docs/PLAN.md"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "docs/ai-workflow/PLAN.md in the managed repository is neither what was carried in nor what the worker wrote", "evidence": {"path": "docs/ai-workflow/PLAN.md", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 68f2f236"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; rm $docs/PLAN.md"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "docs/ai-workflow/PLAN.md in the managed repository is neither what was carried in nor what the worker wrote", "evidence": {"path": "docs/ai-workflow/PLAN.md", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " D docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; rm -r $clone"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_clone_gone", "message": "the clone is gone before the carry out finished", "evidence": {"clone": "<ROOT>/s/rt/worker/job1/tree", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"], "cause": "carry_clone_gone"}, "codex_carry": {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}}, "event_seq": 6}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; rm $clone/$docs/PLAN.md"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_clone_gone", "message": "the clone is gone before the carry out finished", "evidence": {"clone": "<ROOT>/s/rt/worker/job1/tree", "not_written": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"], "cause": "carry_clone_gone"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; echo later > $clone/$docs/PLAN.md"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path 'docs/ai-workflow/PLAN.md' is refused: it changed in the clone after the check", "evidence": {"detail": "kind", "path": "docs/ai-workflow/PLAN.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; rm $clone/$state_file"]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_clone_gone", "message": "the clone is gone before the carry out finished", "evidence": {"clone": "<ROOT>/s/rt/worker/job1/tree", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"], "cause": "carry_clone_gone"}, "codex_carry": {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; state $clone/$state_file \"i['plan_revision'] = 9\""]
+ok ""
+== ["progress", "<ROOT>/s"]
+ok {"stage": "out", "not_written": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json"]}
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "reconcile_invalid", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "SUCCESS", "reconcile_class": "invalid", "invalid_reasons": [{"code": "plan_review_not_bound", "text": "AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED"}]}, "event_seq": 7}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok " M docs/ai-workflow/WORKFLOW_STATE.json"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md d4a26f6d"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 32205032"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""

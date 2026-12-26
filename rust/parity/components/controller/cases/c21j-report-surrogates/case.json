@@ -1,0 +1,29 @@
+{
+  "id": "c21j-report-surrogates",
+  "kind": "cli",
+  "note": "D-006: an answer of the forge that has a lone surrogate as an escape stops the report in Rust.",
+  "cwd_tree": true,
+  "defect": "DIV-CONTROLLER-PR-REPORT-SURROGATES",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_external_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "job_external_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_external_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

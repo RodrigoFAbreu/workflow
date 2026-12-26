@@ -1,0 +1,11 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "ended by this call, and again", "given": {"notifier": true, "calls": [["resume"], ["resume"]]}, "records": {"a": {"base": "launched", "set": {"run_id": "run-1"}}, "b": {"base": "completed", "set": {"run_id": "run-1", "worker_outcome": "FAILURE"}}}, "files": {"rt/runs/run-1/notifications.jsonl": "{\"at\": \"T\", \"status\": \"notifier_active\"}\n"}},
+  {"note": "ended before", "given": {"notifier": true, "calls": [["resume"], ["resume"]]}, "records": {"a": {"base": "finished", "set": {"run_id": "run-1", "updated_at": "2026-01-02T03:04:00Z"}}}, "files": {"rt/runs/run-1/notifications.jsonl": "{\"at\": \"T\", \"status\": \"notifier_active\"}\n"}},
+  {"note": "sent before", "given": {"notifier": true}, "records": {"a": {"base": "finished", "set": {"run_id": "run-1", "updated_at": "2026-01-02T03:04:00Z"}}}, "files": {"rt/runs/run-1/notifications.jsonl": "{\"at\": \"T\", \"status\": \"notifier_active\"}\n{\"at\": \"T\", \"status\": \"sent\", \"event_type\": \"step_done\", \"idempotency_key\": \"wc-step_done-repo-a\"}\n"}},
+  {"note": "a record of nobody stops the call before the notices", "given": {"notifier": true}, "records": {"a": {"base": "launched", "set": {"run_id": "run-1"}}, "b": {"base": "planned", "set": {"status": "RUNNING"}}}, "files": {"rt/runs/run-1/notifications.jsonl": "{\"at\": \"T\", \"status\": \"notifier_active\"}\n"}},
+  {"note": "given up", "given": {"notifier": true, "calls": [["abandon", "a"], ["resume"]]}, "records": {"a": {"base": "launched", "set": {"run_id": "run-1"}}}, "files": {"rt/runs/run-1/notifications.jsonl": "{\"at\": \"T\", \"status\": \"notifier_active\"}\n"}},
+  {"note": "no notifier", "records": {"a": {"base": "launched", "set": {"run_id": "run-1"}}}, "files": {"rt/runs/run-1/notifications.jsonl": "{\"at\": \"T\", \"status\": \"notifier_active\"}\n"}}
+ ]
+}

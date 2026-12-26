@@ -1,0 +1,14 @@
+== {"call": "job.installed_release", "args": ["$root/repo"], "record": false}
+#json ["2.12.0",null]
+== {"call": "job.installed_release", "args": ["$root/repo"], "record": false}
+#json ["2.6.0",null]
+== {"call": "job.installed_release", "args": ["$root/repo"], "record": false}
+#json [null,{"code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}]
+== {"call": "job.installed_release", "args": ["$root/repo"], "record": false}
+#json [null,{"code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not contain a JSON object"}]
+== {"call": "job.installed_release", "args": ["$root/repo"], "record": false}
+#json [null,{"code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not declare a workflow_version"}]
+== {"call": "job.installed_release", "args": ["$root/repo"], "record": false}
+#json [null,{"code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not declare a workflow_version"}]
+== {"call": "job.installed_release", "args": ["$root/repo"], "record": false}
+#json [null,{"code":"UNMANAGED_REPOSITORY","message":"<ROOT>/repo has no .workflow-manager/installation.json -- not a Workflow-managed repository"}]

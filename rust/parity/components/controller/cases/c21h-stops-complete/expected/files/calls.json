@@ -1,0 +1,56 @@
+{
+ "calls": [
+  [
+   "sh",
+   "rm -rf live copies points ended"
+  ],
+  [
+   "sh",
+   "place live plan"
+  ],
+  [
+   "start",
+   "$root/live",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked live plan"
+  ],
+  [
+   "stops",
+   [
+    "complete",
+    "$root/live",
+    {}
+   ],
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf live copies points ended"
+  ],
+  [
+   "sh",
+   "place live impl"
+  ],
+  [
+   "start",
+   "$root/live",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked live impl"
+  ],
+  [
+   "stops",
+   [
+    "complete",
+    "$root/live",
+    {}
+   ],
+   {}
+  ]
+ ]
+}

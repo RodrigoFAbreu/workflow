@@ -1,0 +1,13 @@
+{"common": {"job": "c21k-stops"},
+ "runs": [
+{"note": "no flow is recognised", "checklist": "# M\n\n## Functional review checklist\n\nLook around.\n"},
+{"note": "the section is not there", "checklist": "# M\n"},
+{"note": "only a part is recognised", "checklist": "## Functional review checklist\n\n| # | Do |\n| --- | --- |\n| A1 | run |\n| 1 b/ | look |\n"},
+{"note": "the checklist is not tracked", "sh": "git -C repo rm -q --cached docs/ACTIVE_MILESTONE.md; git -C repo -c user.name=t -c user.email=t@invalid -c maintenance.auto=false -c gc.auto=0 commit -q -m gone"},
+{"note": "no commit", "sh": "rm -rf repo/.git; git init -q -b main repo"},
+{"note": "unchanged", "history": [{}]},
+{"note": "unchanged, without a run", "given": {"run": null}, "history": [{}]},
+{"note": "unchanged, and the reason has no text", "history": [{}], "given": {"answer": {"reason": {"text": ""}}}},
+{"note": "unchanged comes before the bound", "history": [{"functional": {"outcome": "findings"}}, {"functional": {"outcome": "findings"}}, {"functional": {"outcome": "findings"}}]},
+{"note": "the bound", "history": [{"functional": {"outcome": "findings", "head": "0000000000000000000000000000000000000000"}}, {"functional": {"outcome": "findings", "head": "0000000000000000000000000000000000000000"}}, {"functional": {"outcome": "findings", "head": "0000000000000000000000000000000000000000"}}]}
+]}

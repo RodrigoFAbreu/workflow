@@ -1,0 +1,670 @@
+== jobrecord.no_launch: a gate
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":"wi-1","observed_phase_before":"PLANNING","pre_state":{"phase":"PLANNING","governing_workflow_version":"2.2","target_head":"abc","state_revision":4,"plan_revision":1,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{"CP1":{"status":"PENDING"}},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":null,"task_addendum":null,"automatic":false,"declined":false,"reason":"why","evidence":["seen","é"]},"status":"GATE_BLOCKED","human_gate_pending":{"repository":"<ROOT>/repo","work_item_id":"wi-1","phase":"PLANNING","what_is_required":"Look at the plan.","artifact_path":null,"safe_resume_command":"workflow-controller step x"},"handoff_pending":false,"created_at":"2026-01-02T03:04:05Z","updated_at":"2026-01-02T03:04:05Z","event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:06Z", "event": "gate_blocked", "job_id": "job-1", "reason": "why", "seq": 1, "v": 1, "what_is_required": "Look at the plan."}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:05Z",
+        "event_seq": 1,
+        "handoff_pending": false,
+        "human_gate_pending": {
+          "artifact_path": null,
+          "phase": "PLANNING",
+          "repository": "<ROOT>/repo",
+          "safe_resume_command": "workflow-controller step x",
+          "what_is_required": "Look at the plan.",
+          "work_item_id": "wi-1"
+        },
+        "job_id": "job-1",
+        "observed_phase_before": "PLANNING",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {
+            "CP1": {
+              "status": "PENDING"
+            }
+          },
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": "2.2",
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "PLANNING",
+          "plan_revision": 1,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": 4,
+          "target_head": "abc",
+          "tracked_changes": {}
+        },
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": null,
+          "declined": false,
+          "evidence": [
+            "seen",
+            "\u00e9"
+          ],
+          "kind": "slash_command",
+          "reason": "why",
+          "task_addendum": null
+        },
+        "status": "GATE_BLOCKED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:05Z",
+        "work_item_id": "wi-1"
+      }
+== jobrecord.no_launch: a gate of the Workflow, in a run
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":"wi-1","observed_phase_before":"PLANNING","pre_state":{"phase":"PLANNING","governing_workflow_version":"2.2","target_head":"abc","state_revision":4,"plan_revision":1,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{"CP1":{"status":"PENDING"}},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":null,"task_addendum":null,"automatic":false,"declined":false,"reason":"why","evidence":["seen","é"]},"status":"GATE_BLOCKED","human_gate_pending":{"repository":"<ROOT>/repo","work_item_id":"wi-1","phase":"PLANNING","what_is_required":"Look at the plan.","artifact_path":null,"safe_resume_command":"workflow-controller step x"},"handoff_pending":false,"created_at":"2026-01-02T03:04:08Z","updated_at":"2026-01-02T03:04:08Z","run_id":"run-1","protocol_gate":{"row":"7","disposition":"human_gate","action_id":"plan.author","reason_code":"needs_person","code":null},"event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "job-1", "reason": "why", "seq": 1, "v": 1, "what_is_required": "Look at the plan."}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:08Z",
+        "event_seq": 1,
+        "handoff_pending": false,
+        "human_gate_pending": {
+          "artifact_path": null,
+          "phase": "PLANNING",
+          "repository": "<ROOT>/repo",
+          "safe_resume_command": "workflow-controller step x",
+          "what_is_required": "Look at the plan.",
+          "work_item_id": "wi-1"
+        },
+        "job_id": "job-1",
+        "observed_phase_before": "PLANNING",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {
+            "CP1": {
+              "status": "PENDING"
+            }
+          },
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": "2.2",
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "PLANNING",
+          "plan_revision": 1,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": 4,
+          "target_head": "abc",
+          "tracked_changes": {}
+        },
+        "protocol_gate": {
+          "action_id": "plan.author",
+          "code": null,
+          "disposition": "human_gate",
+          "reason_code": "needs_person",
+          "row": "7"
+        },
+        "run_id": "run-1",
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": null,
+          "declined": false,
+          "evidence": [
+            "seen",
+            "\u00e9"
+          ],
+          "kind": "slash_command",
+          "reason": "why",
+          "task_addendum": null
+        },
+        "status": "GATE_BLOCKED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:08Z",
+        "work_item_id": "wi-1"
+      }
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": null,
+        "exit_code": null,
+        "job_ids": [
+          "job-1"
+        ],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "running",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:12Z"
+      }
+== jobrecord.no_launch: further fields
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":"wi-1","observed_phase_before":"PLANNING","pre_state":{"phase":"PLANNING","governing_workflow_version":"2.2","target_head":"abc","state_revision":4,"plan_revision":1,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{"CP1":{"status":"PENDING"}},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":null,"task_addendum":null,"automatic":false,"declined":false,"reason":"why","evidence":["seen","é"]},"status":"GATE_BLOCKED","human_gate_pending":{"repository":"<ROOT>/repo","work_item_id":"wi-1","phase":"PLANNING","what_is_required":"Look at the plan.","artifact_path":null,"safe_resume_command":"workflow-controller step x"},"handoff_pending":false,"created_at":"2026-01-02T03:04:05Z","updated_at":"replaced","protocol_gate":{"row":null,"disposition":null,"action_id":null,"reason_code":null,"code":"Other"},"functional":{"gate":"x"},"event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:06Z", "event": "gate_blocked", "job_id": "job-1", "reason": "why", "seq": 1, "v": 1, "what_is_required": "Look at the plan."}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:05Z",
+        "event_seq": 1,
+        "functional": {
+          "gate": "x"
+        },
+        "handoff_pending": false,
+        "human_gate_pending": {
+          "artifact_path": null,
+          "phase": "PLANNING",
+          "repository": "<ROOT>/repo",
+          "safe_resume_command": "workflow-controller step x",
+          "what_is_required": "Look at the plan.",
+          "work_item_id": "wi-1"
+        },
+        "job_id": "job-1",
+        "observed_phase_before": "PLANNING",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {
+            "CP1": {
+              "status": "PENDING"
+            }
+          },
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": "2.2",
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "PLANNING",
+          "plan_revision": 1,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": 4,
+          "target_head": "abc",
+          "tracked_changes": {}
+        },
+        "protocol_gate": {
+          "action_id": null,
+          "code": "Other",
+          "disposition": null,
+          "reason_code": null,
+          "row": null
+        },
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": null,
+          "declined": false,
+          "evidence": [
+            "seen",
+            "\u00e9"
+          ],
+          "kind": "slash_command",
+          "reason": "why",
+          "task_addendum": null
+        },
+        "status": "GATE_BLOCKED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "replaced",
+        "work_item_id": "wi-1"
+      }
+== jobrecord.no_launch: declined
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":"wi-1","observed_phase_before":"PLANNING","pre_state":{"phase":"PLANNING","governing_workflow_version":"2.2","target_head":"abc","state_revision":4,"plan_revision":1,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{"CP1":{"status":"PENDING"}},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":"/x","task_addendum":null,"automatic":false,"declined":true,"reason":"why","evidence":["seen","é"]},"status":"DECLINED","human_gate_pending":null,"handoff_pending":false,"created_at":"2026-01-02T03:04:08Z","updated_at":"2026-01-02T03:04:08Z","run_id":"run-1","event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:11Z", "event": "declined", "job_id": "job-1", "reason": "why", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:08Z",
+        "event_seq": 1,
+        "handoff_pending": false,
+        "human_gate_pending": null,
+        "job_id": "job-1",
+        "observed_phase_before": "PLANNING",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {
+            "CP1": {
+              "status": "PENDING"
+            }
+          },
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": "2.2",
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "PLANNING",
+          "plan_revision": 1,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": 4,
+          "target_head": "abc",
+          "tracked_changes": {}
+        },
+        "run_id": "run-1",
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": "/x",
+          "declined": true,
+          "evidence": [
+            "seen",
+            "\u00e9"
+          ],
+          "kind": "slash_command",
+          "reason": "why",
+          "task_addendum": null
+        },
+        "status": "DECLINED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:08Z",
+        "work_item_id": "wi-1"
+      }
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "DECLINED", "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": null,
+        "exit_code": null,
+        "job_ids": [
+          "job-1"
+        ],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "running",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:12Z"
+      }
+== jobrecord.no_launch: a handoff waits
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":"wi-1","observed_phase_before":"PLANNING","pre_state":{"phase":"PLANNING","governing_workflow_version":"2.2","target_head":"abc","state_revision":4,"plan_revision":1,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{"CP1":{"status":"PENDING"}},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":"/x","task_addendum":null,"automatic":true,"declined":false,"reason":"why","evidence":["seen","é"]},"status":"HANDOFF_PENDING","human_gate_pending":null,"handoff_pending":true,"created_at":"2026-01-02T03:04:05Z","updated_at":"2026-01-02T03:04:05Z","event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:06Z", "event": "handoff_pending", "job_id": "job-1", "reason": "why", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:05Z",
+        "event_seq": 1,
+        "handoff_pending": true,
+        "human_gate_pending": null,
+        "job_id": "job-1",
+        "observed_phase_before": "PLANNING",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {
+            "CP1": {
+              "status": "PENDING"
+            }
+          },
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": "2.2",
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "PLANNING",
+          "plan_revision": 1,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": 4,
+          "target_head": "abc",
+          "tracked_changes": {}
+        },
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": true,
+          "command": "/x",
+          "declined": false,
+          "evidence": [
+            "seen",
+            "\u00e9"
+          ],
+          "kind": "slash_command",
+          "reason": "why",
+          "task_addendum": null
+        },
+        "status": "HANDOFF_PENDING",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:05Z",
+        "work_item_id": "wi-1"
+      }
+== jobrecord.no_launch: no work item yet
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":null,"observed_phase_before":"__NO_PHASE__","pre_state":{"phase":"__NO_PHASE__","governing_workflow_version":"2.2","target_head":"abc","state_revision":4,"plan_revision":1,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{"CP1":{"status":"PENDING"}},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":null,"task_addendum":null,"automatic":false,"declined":true,"reason":"why","evidence":["seen","é"]},"status":"DECLINED","human_gate_pending":null,"handoff_pending":false,"created_at":"2026-01-02T03:04:05Z","updated_at":"2026-01-02T03:04:05Z","event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:06Z", "event": "declined", "job_id": "job-1", "reason": "why", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:05Z",
+        "event_seq": 1,
+        "handoff_pending": false,
+        "human_gate_pending": null,
+        "job_id": "job-1",
+        "observed_phase_before": "__NO_PHASE__",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {
+            "CP1": {
+              "status": "PENDING"
+            }
+          },
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": "2.2",
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "__NO_PHASE__",
+          "plan_revision": 1,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": 4,
+          "target_head": "abc",
+          "tracked_changes": {}
+        },
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": null,
+          "declined": true,
+          "evidence": [
+            "seen",
+            "\u00e9"
+          ],
+          "kind": "slash_command",
+          "reason": "why",
+          "task_addendum": null
+        },
+        "status": "DECLINED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:05Z",
+        "work_item_id": null
+      }
+== jobrecord.no_launch: a write that fails, in a run
+#exception FileExistsError: [Errno 17] File exists: '<ROOT>/runtime/jobs'
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": "job-1",
+        "ended_at": null,
+        "exit_code": null,
+        "job_ids": [
+          "job-1"
+        ],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "running",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobrecord.no_launch: a run that cannot be written
+#json {"schema_version":1,"job_id":"job-1","controller_generation":5,"controller_source_commit":"c0ffee","controller_source_tree_digest":"sha256:aa","controller_runtime":{"runtime_kind":"source","version":"1.35.1","source_kind":"snapshot","source_commit":"c0ffee","tree_digest":"sha256:aa","package_digest":null,"build_origin":null,"release_tag":null,"generation":5},"target_repo":"<ROOT>/repo","target_workflow_version":"2.12.0","work_item_id":"wi-1","observed_phase_before":"PLANNING","pre_state":{"phase":"PLANNING","governing_workflow_version":"2.2","target_head":"abc","state_revision":4,"plan_revision":1,"implementation_revision":null,"last_completed_checkpoint_id":null,"checkpoints":{"CP1":{"status":"PENDING"}},"bundle_id":null,"bundle_manifest_readable":false,"bundle_manifest_bundle_id":null,"bundle_manifest_generation_head":null,"bundle_generated_digest":null,"rejected_marker_present":false,"child_work_item_ids":[],"functional_review_consumed_blob":null,"functional_checklist_evidence":null,"pre_work_item_keys":["wi-1"],"tracked_changes":{}},"selected_action":{"kind":"slash_command","command":null,"task_addendum":null,"automatic":false,"declined":true,"reason":"why","evidence":["seen","é"]},"status":"DECLINED","human_gate_pending":null,"handoff_pending":false,"created_at":"2026-01-02T03:04:08Z","updated_at":"2026-01-02T03:04:08Z","run_id":"run-1","event_seq":1}
+   stderr workflow-controller: warning: could not write <ROOT>/runtime/runs/run-1.json: [Errno 17] File exists: '<ROOT>/runtime/runs'
+   600 jobs/job-1/events.jsonl
+      {"at": "2026-01-02T03:04:11Z", "event": "declined", "job_id": "job-1", "reason": "why", "seq": 1, "v": 1}
+   644 jobs/job-1.json
+      {
+        "controller_generation": 5,
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "controller_source_commit": "c0ffee",
+        "controller_source_tree_digest": "sha256:aa",
+        "created_at": "2026-01-02T03:04:08Z",
+        "event_seq": 1,
+        "handoff_pending": false,
+        "human_gate_pending": null,
+        "job_id": "job-1",
+        "observed_phase_before": "PLANNING",
+        "pre_state": {
+          "bundle_generated_digest": null,
+          "bundle_id": null,
+          "bundle_manifest_bundle_id": null,
+          "bundle_manifest_generation_head": null,
+          "bundle_manifest_readable": false,
+          "checkpoints": {
+            "CP1": {
+              "status": "PENDING"
+            }
+          },
+          "child_work_item_ids": [],
+          "functional_checklist_evidence": null,
+          "functional_review_consumed_blob": null,
+          "governing_workflow_version": "2.2",
+          "implementation_revision": null,
+          "last_completed_checkpoint_id": null,
+          "phase": "PLANNING",
+          "plan_revision": 1,
+          "pre_work_item_keys": [
+            "wi-1"
+          ],
+          "rejected_marker_present": false,
+          "state_revision": 4,
+          "target_head": "abc",
+          "tracked_changes": {}
+        },
+        "run_id": "run-1",
+        "schema_version": 1,
+        "selected_action": {
+          "automatic": false,
+          "command": null,
+          "declined": true,
+          "evidence": [
+            "seen",
+            "\u00e9"
+          ],
+          "kind": "slash_command",
+          "reason": "why",
+          "task_addendum": null
+        },
+        "status": "DECLINED",
+        "target_repo": "<ROOT>/repo",
+        "target_workflow_version": "2.12.0",
+        "updated_at": "2026-01-02T03:04:08Z",
+        "work_item_id": "wi-1"
+      }

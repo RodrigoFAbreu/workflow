@@ -1,0 +1,57 @@
+== lock: free
+#json
+{"path":"<ROOT>/runtime/jobs/job-1/supervisor.lock","held":"held, 0 inherited","released":"free, 0 inherited"}
+   600 runtime/jobs/job-1/supervisor.lock, 0 bytes
+== lock: the file is there and has a content
+#json
+{"path":"<ROOT>/runtime/jobs/job-1/supervisor.lock","held":"held, 0 inherited","released":"free, 0 inherited"}
+   644 runtime/jobs/job-1/supervisor.lock, 3 bytes
+== lock: held for a moment
+#json
+{"path":"<ROOT>/runtime/jobs/job-1/supervisor.lock","held":"held, 0 inherited","released":"free, 0 inherited"}
+   644 runtime/jobs/job-1/supervisor.lock, 0 bytes
+== lock: held
+#refusal
+{"class":"LifecycleWorkerActiveError","code":"LIFECYCLE_WORKER_ACTIVE","message":"job job-1's supervisor lock <ROOT>/runtime/jobs/job-1/supervisor.lock is held by another Controller (pid <H>), which is attached to the job and supervising it -- nothing was launched","evidence":{"job_id":"job-1","supervisor_lock":"<ROOT>/runtime/jobs/job-1/supervisor.lock","supervisor":"attached","supervisor_pids":[<H>]}}
+   waited
+   644 runtime/jobs/job-1/supervisor.lock, 0 bytes
+== lock: held by the job's anchor
+#refusal
+{"class":"LifecycleWorkerActiveError","code":"LIFECYCLE_WORKER_ACTIVE","message":"job job-1's supervisor lock <ROOT>/runtime/jobs/job-1/supervisor.lock is held by another Controller (its pid could not be read from /proc/locks), which is attached to the job and supervising it -- nothing was launched","evidence":{"job_id":"job-1","supervisor_lock":"<ROOT>/runtime/jobs/job-1/supervisor.lock","supervisor":"unattached","supervisor_pids":[]}}
+   waited
+   644 runtime/jobs/job-1/supervisor.lock, 0 bytes
+== lock: held by an anchor with another start
+#refusal
+{"class":"LifecycleWorkerActiveError","code":"LIFECYCLE_WORKER_ACTIVE","message":"job job-1's supervisor lock <ROOT>/runtime/jobs/job-1/supervisor.lock is held by another Controller (pid <H>), which is attached to the job and supervising it -- nothing was launched","evidence":{"job_id":"job-1","supervisor_lock":"<ROOT>/runtime/jobs/job-1/supervisor.lock","supervisor":"attached","supervisor_pids":[<H>]}}
+   waited
+   644 runtime/jobs/job-1/supervisor.lock, 0 bytes
+== lock: the record names another job
+#refusal
+{"class":"LifecycleWorkerActiveError","code":"LIFECYCLE_WORKER_ACTIVE","message":"job job-1's supervisor lock <ROOT>/runtime/jobs/job-1/supervisor.lock is held by another Controller (pid <H>), which is attached to the job and supervising it -- nothing was launched","evidence":{"job_id":"job-1","supervisor_lock":"<ROOT>/runtime/jobs/job-1/supervisor.lock","supervisor":"attached","supervisor_pids":[<H>]}}
+   waited
+   644 runtime/jobs/job-1/supervisor.lock, 0 bytes
+== lock: shared by another
+#refusal
+{"class":"LifecycleWorkerActiveError","code":"LIFECYCLE_WORKER_ACTIVE","message":"job job-1's supervisor lock <ROOT>/runtime/jobs/job-1/supervisor.lock is held by another Controller (pid <H>), which is attached to the job and supervising it -- nothing was launched","evidence":{"job_id":"job-1","supervisor_lock":"<ROOT>/runtime/jobs/job-1/supervisor.lock","supervisor":"attached","supervisor_pids":[<H>]}}
+   waited
+   644 runtime/jobs/job-1/supervisor.lock, 0 bytes
+== lock: another job is held
+#json
+{"path":"<ROOT>/runtime/jobs/job-1/supervisor.lock","held":"held, 0 inherited","released":"free, 0 inherited"}
+   600 runtime/jobs/job-1/supervisor.lock, 0 bytes
+   644 runtime/jobs/job-2/supervisor.lock, 0 bytes
+== lock: a link to a held file
+#refusal
+{"class":"LifecycleWorkerActiveError","code":"LIFECYCLE_WORKER_ACTIVE","message":"job job-1's supervisor lock <ROOT>/runtime/jobs/job-1/supervisor.lock is held by another Controller (pid <H>), which is attached to the job and supervising it -- nothing was launched","evidence":{"job_id":"job-1","supervisor_lock":"<ROOT>/runtime/jobs/job-1/supervisor.lock","supervisor":"attached","supervisor_pids":[<H>]}}
+   waited
+   777 runtime/jobs/job-1/supervisor.lock, 11 bytes
+== lock: the file leads out
+#refusal
+{"class":"RuntimeContainmentError","code":"RUNTIME_CONTAINMENT_VIOLATION","message":"refusing to write <ROOT>/runtime/jobs/job-1/supervisor.lock -- it is outside the permitted root <ROOT>/runtime","evidence":{"path":"<ROOT>/runtime/jobs/job-1/supervisor.lock","root":"<ROOT>/runtime"}}
+   777 runtime/jobs/job-1/supervisor.lock, 21 bytes
+== lock: the job's folder is a file
+#exception
+FileExistsError: [Errno 17] File exists: '<ROOT>/runtime/jobs/job-1'
+== lock: a folder in the file's place
+#exception
+IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/runtime/jobs/job-1/supervisor.lock'

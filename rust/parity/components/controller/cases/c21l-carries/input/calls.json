@@ -1,0 +1,11 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "impl", "carry": {"kind": "impl", "role": "apply-implementation-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "given": {"calls": [["resume"], ["resume"]]}},
+  {"note": "plan", "carry": {"kind": "plan", "role": "apply-plan-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "given": {"calls": [["resume"], ["resume"]]}},
+  {"note": "self", "carry": {"kind": "self", "role": "milestone-implement-self-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "given": {"calls": [["resume"], ["resume"]]}},
+  {"note": "the worker failed", "carry": {"kind": "plan", "role": "apply-plan-review", "worked": true, "record": {"worker_outcome": "FAILURE"}}, "look": ". ./lib.sh; look s; cat s/ops.log"},
+  {"note": "the worker had only begun", "carry": {"kind": "plan", "role": "apply-plan-review", "worked": false, "record": {"status": "LAUNCHED"}}, "look": ". ./lib.sh; look s; cat s/ops.log", "sh": "python3 -c 'import json; p = \"s/rt/jobs/job1.json\"; r = json.load(open(p)); del r[\"worker_outcome\"]; json.dump(r, open(p, \"w\"), indent=2, sort_keys=True)'"},
+  {"note": "the target changed", "carry": {"kind": "plan", "role": "apply-plan-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "sh": "echo other > s/m/docs/ai-workflow/PLAN.md"}
+ ]
+}

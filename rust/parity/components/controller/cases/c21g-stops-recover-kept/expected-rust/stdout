@@ -1,0 +1,43 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "cp -r t live"]
+ok ""
+== ["prepare", "live", "<ROOT>/live/m", "<ROOT>/live/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd live/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo n > new.txt"]
+ok ""
+== ["sh", "cd live/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["stops", ["reconcile", "<ROOT>/live/m", "<ROOT>/live/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/live/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_wor
+ok "git rev-parse [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git symbolic-ref [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git rev-parse [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git rev-parse [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git status [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git ls-files [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git rev-list [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git update-ref [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git config [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git rev-parse [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "git status [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "clock [\"COMPLETED\", \"started\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "clock [\"FINISHED\", \"landed\"] -> [\"FINISHED\", \"landed\", null, true, true, false, null] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "clock [\"FINISHED\", \"landed\"] -> [\"FINISHED\", \"landed\", null, true, true, false, null] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "clock [\"FINISHED\", \"landed\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""
+ok "the end [\"FINISHED\", \"landed\"] -> [\"FINISHED\", \"landed\", null, true, true, false, \"CodexCloneKept\"] work, 0 changed, refs heads/trunk , job codex-home tree "
+ok ""

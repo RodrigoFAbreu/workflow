@@ -1,5 +1,5 @@
 //! Mirrors the parts of `tests/test_worker.py` and `tests/test_unsafe_process_group.py` that
-//! `worker` covers so far, with real processes.
+//! `worker` covers so far, with real processes. The parity cases `c13-*` compare the rest.
 
 mod namespace;
 mod processes;

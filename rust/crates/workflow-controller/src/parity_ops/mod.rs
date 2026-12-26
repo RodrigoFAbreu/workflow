@@ -23,6 +23,21 @@ mod generator_run;
 mod gitops;
 mod host;
 mod identity;
+mod job;
+mod job_carry;
+mod job_codex;
+mod job_codex_review;
+mod job_external;
+mod job_functional;
+mod job_gates;
+mod job_notify;
+mod job_plan;
+mod job_record;
+mod job_resume;
+mod job_scan;
+mod job_step;
+mod job_supervisor;
+mod job_usage;
 mod managed;
 mod milestone_branch;
 mod model_discovery;
@@ -46,6 +61,7 @@ mod titles;
 mod usage;
 mod usage_probe;
 mod verify_command;
+mod worker;
 
 use serde_json::Value as Json;
 
@@ -91,6 +107,7 @@ const GROUPS: &[&[(&str, Op)]] = &[
     functional_run::OPS,
     notify::OPS,
     settings::OPS,
+    worker::OPS,
     review_run::OPS,
     review_launch::OPS,
     codex_review_role::OPS,
@@ -102,6 +119,21 @@ const GROUPS: &[&[(&str, Op)]] = &[
     codex_tester::OPS,
     codex_carry::OPS,
     codex_landing::OPS,
+    job::OPS,
+    job_carry::OPS,
+    job_codex::OPS,
+    job_codex_review::OPS,
+    job_external::OPS,
+    job_functional::OPS,
+    job_plan::OPS,
+    job_record::OPS,
+    job_supervisor::OPS,
+    job_usage::OPS,
+    job_notify::OPS,
+    job_gates::OPS,
+    job_resume::OPS,
+    job_scan::OPS,
+    job_step::OPS,
 ];
 
 fn ops() -> impl Iterator<Item = &'static (&'static str, Op)> {

@@ -1,0 +1,71 @@
+== ["sh", ". ./lib.sh; place s self"]
+ok ""
+== ["start", "<ROOT>/s", "milestone-implement-self-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "SELF_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s self"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > scripts/new.py && commit script)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "surface_touched", "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A scripts/new.py']", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "surface_touched", "base": "89a3824810b31292e3483aa09f82563ee87a45db", "tip": "4590d4c33129cea803c5a0963cb276cd6b294762", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A scripts/new.py']"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"i['plan_revision'] = 5\" && commit field)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "state_touched", "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.plan_revision']", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "state_touched", "base": "89a3824810b31292e3483aa09f82563ee87a45db", "tip": "14360e7657cc06c5a0705e050e5b8eb343655d1f", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.plan_revision']"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"d['work_items']['other']['count'] = 9\" && commit other)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "state_touched", "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.other']", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "state_touched", "base": "89a3824810b31292e3483aa09f82563ee87a45db", "tip": "edae2b6febb7715d463bcc99a2aea47cb763e62b", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.other']"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""

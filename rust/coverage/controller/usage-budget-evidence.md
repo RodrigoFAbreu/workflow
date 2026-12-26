@@ -1,7 +1,7 @@
 # Usage budget test evidence
 
 Each row names the evidence for one test in `tests/test_usage.py` at `v1.35.1`.
-Case names refer to Controller parity cases. Rust test names refer to the usage tests.
+Case names refer to Controller parity cases. Rust test names refer to the usage tests or the renewal ticker tests.
 
 ## ClaudeReaderTest
 
@@ -100,6 +100,13 @@ Case names refer to Controller parity cases. Rust test names refer to the usage 
 | `test_a_job_that_outlives_the_lease_keeps_its_reservation_when_renewed` | `regular_renewal_preserves_a_running_reservation` |
 | `test_a_lapsed_reservation_is_abandoned_after_seven_days_at_its_forecast` | `c12f-lapse-revive-abandon`, `abandoned_reservation_is_not_forecast_history` |
 | `test_bind_job_writes_the_job_id` | `c12f-lifecycle` |
+
+## RenewalTickerTest
+
+| Python test | Evidence |
+| --- | --- |
+| `test_renews_once_per_step_survives_errors_and_stops_idempotently` | `stop_wakes_a_long_wait_and_is_idempotent`, `errors_and_panics_are_reported_and_the_thread_can_stop_itself` |
+| `test_interval` | `c12f-renewal-interval`, `ticker_interval_examples` |
 
 ## CompleteTest
 

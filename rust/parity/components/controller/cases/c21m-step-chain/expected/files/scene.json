@@ -1,0 +1,650 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "the first one",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "claude-code",
+       "model": "opus",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "sonnet",
+         "effort": "high"
+        },
+        {
+         "harness": "codex",
+         "model": "gpt-6.1-sol",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "without a budget",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "claude-code",
+       "model": "opus",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "sonnet",
+         "effort": "high"
+        },
+        {
+         "harness": "codex",
+         "model": "gpt-6.1-sol",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the first provider is held",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "claude": {
+      "token": "0123456789abcdef"
+     },
+     "codex": {
+      "hold": {
+       "provider": "codex",
+       "percent": 91.5,
+       "forecast": 8,
+       "resume_at": 1767330000,
+       "reason": "five_hour_pause",
+       "waitable": true,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     }
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "Claude is held, and Codex is chosen",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "claude": {
+      "hold": {
+       "provider": "claude",
+       "percent": 91.5,
+       "forecast": 8,
+       "resume_at": 1767330000,
+       "reason": "five_hour_pause",
+       "waitable": true,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     },
+     "codex": {
+      "token": "0123456789abcdef"
+     }
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "claude-code",
+       "model": "opus",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "codex",
+         "model": "gpt-6.1-sol",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "milestone-implement",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    },
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands"
+  },
+  {
+   "note": "both are held, and the second one is free first",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "claude": {
+      "hold": {
+       "provider": "claude",
+       "percent": 91.5,
+       "forecast": 8,
+       "resume_at": 1767320000,
+       "reason": "five_hour_pause",
+       "waitable": true,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     },
+     "codex": {
+      "hold": {
+       "provider": "codex",
+       "percent": 91.5,
+       "forecast": 8,
+       "resume_at": 1767330000,
+       "reason": "five_hour_pause",
+       "waitable": true,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     }
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "both are capped",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "claude": {
+      "hold": {
+       "provider": "claude",
+       "percent": 91.5,
+       "forecast": 8,
+       "resume_at": null,
+       "reason": "cap",
+       "waitable": false,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     },
+     "codex": {
+      "hold": {
+       "provider": "codex",
+       "percent": 91.5,
+       "forecast": 8,
+       "resume_at": null,
+       "reason": "cap",
+       "waitable": false,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     }
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "claude-code",
+       "model": "opus",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "sonnet",
+         "effort": "high"
+        },
+        {
+         "harness": "codex",
+         "model": "gpt-6.1-sol",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the budget fails at the first one",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "claude": {
+      "token": "0123456789abcdef"
+     },
+     "codex": {
+      "error": "no such window"
+     }
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the budget fails at the second one",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "claude": {
+      "error": "no such window"
+     },
+     "codex": {
+      "hold": {
+       "provider": "codex",
+       "percent": 91.5,
+       "forecast": 8,
+       "resume_at": null,
+       "reason": "cap",
+       "waitable": false,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     }
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

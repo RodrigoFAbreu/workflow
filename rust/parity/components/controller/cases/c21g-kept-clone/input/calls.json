@@ -1,0 +1,405 @@
+{
+ "op": "jobcodex.run",
+ "calls": [
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree && ln -s nowhere gone && ln -s rt/worker/job1/tree there && echo f > file"
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1"
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2"
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": null
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": null
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": [
+     1
+    ]
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": [
+     1
+    ]
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {}
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {}
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": 7
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": 7
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": {
+      "path": 7
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": {
+      "path": 7
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/none"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/none"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/gone"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/gone"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/gone/"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/gone/"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/there/"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/there/"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/file"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/file"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/./rt//worker"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": {
+      "path": "$root/./rt//worker"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": {
+      "path": "rt"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": {
+      "path": "rt"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "clone": {
+      "path": "a\u0000b"
+     }
+    }
+   }
+  ],
+  [
+   "clone",
+   "$root/rt",
+   {
+    "job_id": "job2",
+    "codex_worker": {
+     "clone": {
+      "path": "a\u0000b"
+     }
+    }
+   }
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job1"
+   },
+   null
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job2"
+   },
+   null
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job1"
+   },
+   {}
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job2"
+   },
+   {}
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job1"
+   },
+   {
+    "clone": null
+   }
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job2"
+   },
+   {
+    "clone": null
+   }
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job1"
+   },
+   {
+    "clone": 7,
+    "a": 1
+   }
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job2"
+   },
+   {
+    "clone": 7,
+    "a": 1
+   }
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job1"
+   },
+   {
+    "a": 1
+   }
+  ],
+  [
+   "with_kept_clone",
+   "$root/rt",
+   {
+    "job_id": "job2"
+   },
+   {
+    "a": 1
+   }
+  ]
+ ]
+}

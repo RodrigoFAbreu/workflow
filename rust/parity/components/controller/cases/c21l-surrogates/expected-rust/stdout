@@ -1,0 +1,17 @@
+== resume
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/a.json holds JSON that this Controller does not read: the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \ud800 at line 2 column 11 (char 12) -- once nothing of its job runs, remove <ROOT>/rt/jobs/a.json by hand
+   path: "<ROOT>/rt/jobs/a.json"
+   error: "the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \\ud800 at line 2 column 11 (char 12)"
+   clearing_command: "remove <ROOT>/rt/jobs/a.json by hand"
+== abandon
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: <ROOT>/rt/jobs/a.json holds JSON that this Controller does not read (the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \ud800 at line 2 column 11 (char 12)), so it cannot tell whether its worker runs -- once nothing of the job runs, remove <ROOT>/rt/jobs/a.json by hand
+   job_id: "a"
+   error: "the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \\ud800 at line 2 column 11 (char 12)"
+   clearing_command: "remove <ROOT>/rt/jobs/a.json by hand"
+== a record of another target
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/a.json holds JSON that this Controller does not read: the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \ud800 at line 2 column 11 (char 12) -- once nothing of its job runs, remove <ROOT>/rt/jobs/a.json by hand
+   path: "<ROOT>/rt/jobs/a.json"
+   error: "the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \\ud800 at line 2 column 11 (char 12)"
+   clearing_command: "remove <ROOT>/rt/jobs/a.json by hand"
+== under a drifted installation
+refused DriftedInstallationError: the installation has drifted

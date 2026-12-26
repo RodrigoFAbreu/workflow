@@ -1,0 +1,8 @@
+{"common": {"call": "report", "given": {"ctrl_c": true}},
+ "runs": [
+{"note": "while the forge is asked", "given": {"gh": [{"interrupt": true, "exit": 130, "err": "stopped"}]}},
+{"note": "while the forge is asked again", "given": {"wait_seconds": 100, "poll_seconds": 10, "gh": ["[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}, {\"status\": \"IN_PROGRESS\"}]}]", {"interrupt": true, "exit": 130}]}},
+{"note": "while the step waits", "given": {"wait_seconds": 60, "poll_seconds": 60, "real_time": true, "gh": [{"out": "[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}, {\"status\": \"IN_PROGRESS\"}]}]", "sh": "(sleep 2; kill -INT $1) > /dev/null 2>&1 &"}]}},
+{"note": "at the state", "given": {"gh": ["[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}]}]"]}, "flow": {"next-action": [{"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "while the Workflow has the report", "given": {"gh": ["[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}]}]"]}, "flow": {"record-external-result": [{"sh": "kill -INT $1; sleep 30"}]}}
+]}

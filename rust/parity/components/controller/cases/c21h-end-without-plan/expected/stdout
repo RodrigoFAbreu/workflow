@@ -1,0 +1,168 @@
+== ["sh", ". ./lib.sh; place s plan"]
+ok ""
+== ["start", "<ROOT>/s", "apply-plan-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "REVISING_PLAN", "target_h
+ok null
+== ["sh", ". ./lib.sh; worked s plan"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942 commit\trefs/heads/trunk"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"preparing\"'"]
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942 commit\trefs/heads/trunk"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"carried_in\"'"]
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942 commit\trefs/heads/trunk"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"carried_in\"; r[\"worker_process\"] = {\"pid\": 1}'"]
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942 commit\trefs/heads/trunk"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"'"]
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942 commit\trefs/heads/trunk"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'"]
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942 commit\trefs/heads/trunk"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942", "tip": "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"]
+ok "HEAD start on refs/heads/trunk, index 50cce66b, refs controller/landing/job1 heads/trunk "
+ok " M docs/ai-workflow/PLAN.md"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d"
+ok "644 docs/ai-workflow/PLAN.md 7da0a769"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 99e94980"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942 commit\trefs/controller/landing/job1"
+ok "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942 commit\trefs/heads/trunk"
+ok ""

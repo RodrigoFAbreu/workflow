@@ -1,0 +1,76 @@
+{
+  "id": "c13-anchor-arguments",
+  "kind": "function",
+  "note": "The arguments that both programs' anchors take, with floats as Python writes them.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "anchor_arguments",
+        [
+          7,
+          4194400,
+          123,
+          "launch-1",
+          "/x/supervisor.lock",
+          null,
+          null
+        ]
+      ],
+      [
+        "anchor_arguments",
+        [
+          3,
+          2,
+          null,
+          "",
+          "rel ative",
+          {
+            "__float__": "0.1"
+          },
+          {
+            "__float__": "1.0"
+          }
+        ]
+      ],
+      [
+        "anchor_arguments",
+        [
+          2147483647,
+          4194400,
+          1180591620717411303424,
+          "a:b",
+          "é",
+          {
+            "__float__": "1e+16"
+          },
+          {
+            "__float__": "1e-05"
+          }
+        ]
+      ],
+      [
+        "anchor_arguments",
+        [
+          3,
+          2,
+          0,
+          "t",
+          "l",
+          {
+            "__float__": "300.0"
+          },
+          {
+            "__float__": "0.0"
+          }
+        ]
+      ]
+    ]
+  ]
+}

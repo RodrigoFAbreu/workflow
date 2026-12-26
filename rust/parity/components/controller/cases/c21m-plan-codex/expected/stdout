@@ -1,0 +1,116 @@
+== a checkpoint
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/milestone-implement wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.checkpoint", "arguments": {"work_item_id": "wi-1"}, "invocation": "/milestone-implement wi-1", "worker": {"role": "implementer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "action_id": "implementation.checkpoint", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: {"phase": "PLANNING", "governing_workflow_version": "2.2", "target_head": "<HEAD>", "state_revision": null, "plan_revision": null, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {"CP1": {"status": "PENDING"}}, "bundle_id": null, "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": {}}
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: {"role": "milestone-implement", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": false, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}
+entry launcher_error: null
+entry argv: ["<ROOT>/bin/codex", "exec", "--strict-config", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]", "-c", "model=\"gpt-6.1-sol\"", "-c", "model_reasoning_effort=\"high\"", "-c", "service_tier=\"default\"", "-c", "approval_policy=\"never\"", "-c", "projects={\"<ROOT>/rt/worker/c21m-plan/tree\"={trust_level=\"untrusted\"}}", "-c", "skills.bundled.enabled=false", "-c", "default_permissions=\"worker\"", "-c", "shell_environment_policy.inherit=\"none\"", "-c", "shell_environment_policy.set={PATH=\"<ROOT>/rt/worker/c21m-plan/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/worker/c21m-plan/home\", TMPDIR=\"<ROOT>/rt/worker/c21m-plan/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\", GIT_CONFIG_NOSYSTEM=\"1\", GIT_TERMINAL_PROMPT=\"0\"}", "-C", "<ROOT>/rt/worker/c21m-plan/tree", "--ignore-rules", "--color", "never", "-o", "<ROOT>/rt/worker/c21m-plan/last-message.md", "-"]
+entry environment: ["CODEX_HOME", "GIT_CEILING_DIRECTORIES", "HOME", "LANG", "LC_ALL", "PATH", "TMPDIR", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== the last review of the implementer
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/milestone-implement wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.self_review"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.self_review", "arguments": {"work_item_id": "wi-1"}, "invocation": "/milestone-implement wi-1", "worker": {"role": "self_reviewer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "4beadf6e135b45d47309de08ded9a46c73f9d84fba21a5fe901d42cb5e8c8203", "action_id": "implementation.self_review", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: {"role": "milestone-implement-self-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}
+entry launcher_error: null
+entry argv: as before
+entry environment: ["CODEX_HOME", "GIT_CEILING_DIRECTORIES", "HOME", "LANG", "LC_ALL", "PATH", "TMPDIR", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== a review
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/review-plan wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: plan.review.local"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "plan.review.local", "arguments": {"work_item_id": "wi-1"}, "invocation": "/review-plan wi-1", "worker": {"role": "independent_reviewer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "592627ecb9cdbc2cd728929792e20b01e24eafd1e733a2da9aa8f87e6010645d", "action_id": "plan.review.local", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/review-plan wi-1"
+entry route: {"role": "review-plan", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}
+entry launcher_error: null
+entry argv: as before
+entry environment: ["CODEX_HOME", "GIT_CEILING_DIRECTORIES", "HOME", "LANG", "LC_ALL", "PATH", "TMPDIR", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== an apply
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/apply-implementation-review wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.apply_review"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.apply_review", "arguments": {"work_item_id": "wi-1"}, "invocation": "/apply-implementation-review wi-1", "worker": {"role": "applier", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "5c6ac5e8a9f4f43096b9b8cd81cba71eb2f3d5ff4ddbd72a9c66da7b76fff034", "action_id": "implementation.apply_review", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/apply-implementation-review wi-1"
+entry route: {"role": "apply-implementation-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": false, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}
+entry launcher_error: null
+entry argv: as before
+entry environment: ["CODEX_HOME", "GIT_CEILING_DIRECTORIES", "HOME", "LANG", "LC_ALL", "PATH", "TMPDIR", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== a chain
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/milestone-implement wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.checkpoint", "arguments": {"work_item_id": "wi-1"}, "invocation": "/milestone-implement wi-1", "worker": {"role": "implementer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "action_id": "implementation.checkpoint", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: {"role": "milestone-implement", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": false, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}
+entry launcher_error: null
+entry argv: as before
+entry environment: ["CODEX_HOME", "GIT_CEILING_DIRECTORIES", "HOME", "LANG", "LC_ALL", "PATH", "TMPDIR", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+entry route: {"role": "milestone-implement", "model": "opus", "effort": "high", "harness": "claude-code", "single_agent": false, "fresh_session": true, "sources": {"model": "config-chain", "effort": "config-chain", "harness": "config-chain"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "opus", "--effort", "high", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== a branch is bound: only the entry of Claude has other tools
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: {"schema_version": 1, "state": "BRANCH_BOUND", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "repository": {"forge_repository": "owner/name"}, "bound_at": "2026-01-01T00:00:00Z"}
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: {"role": "milestone-implement", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": false, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}
+entry launcher_error: null
+entry argv: ["<ROOT>/bin/codex", "exec", "--strict-config", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]", "-c", "model=\"gpt-6.1-sol\"", "-c", "model_reasoning_effort=\"high\"", "-c", "service_tier=\"default\"", "-c", "approval_policy=\"never\"", "-c", "projects={\"<ROOT>/rt/worker/c21m-plan/tree\"={trust_level=\"untrusted\"}}", "-c", "skills.bundled.enabled=false", "-c", "default_permissions=\"worker\"", "-c", "shell_environment_policy.inherit=\"none\"", "-c", "shell_environment_policy.set={PATH=\"<ROOT>/rt/worker/c21m-plan/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/worker/c21m-plan/home\", TMPDIR=\"<ROOT>/rt/worker/c21m-plan/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\", GIT_CONFIG_NOSYSTEM=\"1\", GIT_TERMINAL_PROMPT=\"0\"}", "-C", "<ROOT>/rt/worker/c21m-plan/tree", "--ignore-rules", "--color", "never", "-o", "<ROOT>/rt/worker/c21m-plan/last-message.md", "-"]
+entry environment: ["CODEX_HOME", "GIT_CEILING_DIRECTORIES", "HOME", "LANG", "LC_ALL", "PATH", "TMPDIR", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+entry route: {"role": "milestone-implement", "model": "opus", "effort": "high", "harness": "claude-code", "single_agent": false, "fresh_session": true, "sources": {"model": "config-chain", "effort": "config-chain", "harness": "config-chain"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "opus", "--effort", "high", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "Bash(gh:*),Bash(git push:*),Bash(git rebase:*),Bash(git switch:*),Bash(git checkout -b:*),Bash(git reset --hard:*),CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]

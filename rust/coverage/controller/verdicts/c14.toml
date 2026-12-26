@@ -11,8 +11,8 @@
 #   cases.
 # - test_settings.py::ProcessDefaultsTest and IsolationTest: need `cli.py` and Python's own test
 #   process. Setting and restoring the values is in tests/settings.rs.
-# - test_review_mode.py: FlagTest and JobChoiceTest need the command line and the job runner,
-#   FamilyTest the review harnesses, and WorkerFamiliesTest has a test of the job runner; its
+# - test_review_mode.py: FlagTest and JobChoiceTest need the command line, FamilyTest the review
+#   harnesses, and WorkerFamiliesTest has a test of the job runner that is not covered here; its
 #   other tests are in tests/review_mode.rs and `c14-review-*`.
 
 ["test_settings.py::TableTest"]

@@ -1,0 +1,239 @@
+== impl
+1 records
+   'job1' 'FINISHED' None {"reconciled_this_call": true}
+1 records
+   'job1' 'FINISHED' None {}
+gone worker/job1/tree
+file 644 jobs/job1.json
+   codex_carry.stage: "done"
+   codex_carry.state: false
+   codex_carry.state_after_sha256: null
+   codex_carry.writes: {".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md": {"mode": 420, "sha256": "368ceac49c48cc11c2bf47e71f8dd0cf8a23fe657eb0bdc1eaca78c482947e97"}}
+   codex_worker.landing: {"base": "<HEAD>", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["7bd000077d48a8a847d46976b9c047e3a0511a70", "ef2cd3d07d8c5d196003a0772fd668f0b45d243c"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "ef2cd3d07d8c5d196003a0772fd668f0b45d243c"}
+   event_seq: 12
+   observed_phase_after: "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "APPLYING_REVIEW_FEEDBACK", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {}, "to": {"phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:19Z"
+   regeneration: {"argument": "post-fix", "ownership_tag": "job1-regeneration-<RANDOM>", "returncode": 0, "stage": "finished", "stderr_tail": "", "stdout_tail": "made\n"}
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:19Z"
+file 600 jobs/job1/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "ef2cd3d07d8c5d196003a0772fd668f0b45d243c", "v": 1}
+   {"at": "2026-01-02T03:04:08Z", "commits": 2, "event": "codex_landed", "job_id": "job1", "seq": 6, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "codex_carry_out", "job_id": "job1", "seq": 7, "v": 1}
+   {"at": "2026-01-02T03:04:12Z", "event": "codex_carry_done", "job_id": "job1", "seq": 8, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "regeneration_checked", "job_id": "job1", "seq": 9, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "regeneration_started", "job_id": "job1", "seq": 10, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "regeneration_finished", "job_id": "job1", "seq": 11, "v": 1}
+   {"at": "2026-01-02T03:04:20Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 12, "status": "FINISHED", "v": 1}
+file folder worker/job1
+HEAD handed on refs/heads/trunk, index 86fe6d0f, refs heads/trunk
+644 .ai-review/wi-1/archive/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 docs/ai-workflow/PLAN.md 471e1738
+644 docs/ai-workflow/WORKFLOW_STATE.json b12be06e
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt f719efd4
+job:
+protocol describe
+protocol reconcile
+generator bfa11eaa70760de27bc998247dbceb8d5fc153a0 post-fix wi-1
+protocol describe
+protocol reconcile
+== plan
+1 records
+   'job1' 'FINISHED' None {"reconciled_this_call": true}
+1 records
+   'job1' 'FINISHED' None {}
+gone worker/job1/carry/state_in.json
+gone worker/job1/tree
+file 644 jobs/job1.json
+   codex_carry.stage: "done"
+   codex_carry.state: true
+   codex_carry.state_after_sha256: "cc7730e3a9590cf3e8a62378b6fde6d120ca3cc0152f371109fb1e1942cf51ef"
+   codex_carry.writes: {".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": {"mode": 420, "sha256": "7dcde4d3691be654dfebaefa462589962d34bf1c77e78a029bb07848c3854210"}, "docs/ai-workflow/PLAN.md": {"mode": 420, "sha256": "601243a9451d2a0218ea0f7eb8b7cff41b851abdced1b603cd6df5b7e6d33569"}}
+   event_seq: 10
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "REVISING_PLAN", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:15Z"
+   regeneration: {"argument": "plan", "ownership_tag": "job1-regeneration-<RANDOM>", "returncode": 0, "stage": "finished", "stderr_tail": "", "stdout_tail": "made\n"}
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:15Z"
+file 600 jobs/job1/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "codex_carry_out", "job_id": "job1", "seq": 5, "v": 1}
+   {"at": "2026-01-02T03:04:08Z", "event": "codex_carry_done", "job_id": "job1", "seq": 6, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "regeneration_checked", "job_id": "job1", "seq": 7, "v": 1}
+   {"at": "2026-01-02T03:04:12Z", "event": "regeneration_started", "job_id": "job1", "seq": 8, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "regeneration_finished", "job_id": "job1", "seq": 9, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 10, "status": "FINISHED", "v": 1}
+file folder worker/job1
+HEAD start on refs/heads/trunk, index ca22687b, refs heads/trunk
+ M docs/ai-workflow/PLAN.md
+ M docs/ai-workflow/WORKFLOW_STATE.json
+644 .ai-review/wi-1/archive/MANIFEST.md c27e6426
+644 .ai-review/wi-1/current/MANIFEST.md c27e6426
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 246b9da5
+644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d
+644 docs/ai-workflow/PLAN.md d4a26f6d
+644 docs/ai-workflow/WORKFLOW_STATE.json e1699302
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job:
+protocol describe
+protocol reconcile
+generator bfa11eaa70760de27bc998247dbceb8d5fc153a0 plan wi-1
+protocol describe
+protocol reconcile
+== self
+1 records
+   'job1' 'FINISHED' None {"reconciled_this_call": true}
+1 records
+   'job1' 'FINISHED' None {}
+gone worker/job1/tree
+file 644 jobs/job1.json
+   codex_carry.stage: "done"
+   codex_carry.state: false
+   codex_carry.state_after_sha256: null
+   codex_carry.writes: {".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md": {"mode": 420, "sha256": "368ceac49c48cc11c2bf47e71f8dd0cf8a23fe657eb0bdc1eaca78c482947e97"}}
+   codex_worker.landing: {"base": "<HEAD>", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["823bc699dc6deba749c0903dff3d8d13a18df0b1", "be96974c8a895d72d288266dc899a77120956f60"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "be96974c8a895d72d288266dc899a77120956f60"}
+   event_seq: 12
+   observed_phase_after: "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "SELF_REVIEWING_IMPLEMENTATION", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {}, "to": {"phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:19Z"
+   regeneration: {"argument": "implementation", "ownership_tag": "job1-regeneration-<RANDOM>", "returncode": 0, "stage": "finished", "stderr_tail": "", "stdout_tail": "made\n"}
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:19Z"
+file 600 jobs/job1/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "be96974c8a895d72d288266dc899a77120956f60", "v": 1}
+   {"at": "2026-01-02T03:04:08Z", "commits": 2, "event": "codex_landed", "job_id": "job1", "seq": 6, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "codex_carry_out", "job_id": "job1", "seq": 7, "v": 1}
+   {"at": "2026-01-02T03:04:12Z", "event": "codex_carry_done", "job_id": "job1", "seq": 8, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "regeneration_checked", "job_id": "job1", "seq": 9, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "regeneration_started", "job_id": "job1", "seq": 10, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "regeneration_finished", "job_id": "job1", "seq": 11, "v": 1}
+   {"at": "2026-01-02T03:04:20Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 12, "status": "FINISHED", "v": 1}
+file folder worker/job1
+HEAD record on refs/heads/trunk, index 86fe6d0f, refs heads/trunk
+644 .ai-review/wi-1/archive/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 docs/ai-workflow/PLAN.md 471e1738
+644 docs/ai-workflow/WORKFLOW_STATE.json b12be06e
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt f719efd4
+job:
+protocol describe
+protocol reconcile
+generator bfa11eaa70760de27bc998247dbceb8d5fc153a0 implementation wi-1
+protocol describe
+protocol reconcile
+== the worker failed
+1 records
+   'job1' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/job1/carry/state_in.json
+file 644 jobs/job1.json
+   event_seq: 5
+   observed_phase_after: "REVISING_PLAN"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/s/rt/worker/job1/tree", "code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "REVISING_PLAN", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/job1/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FAILED", "v": 1}
+HEAD start on refs/heads/trunk, index ca22687b, refs heads/trunk
+ M docs/ai-workflow/PLAN.md
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f
+644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d
+644 docs/ai-workflow/PLAN.md 7da0a769
+644 docs/ai-workflow/WORKFLOW_STATE.json 6f1d9641
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job: tree
+protocol describe
+== the worker had only begun
+1 records
+   'job1' 'INTERRUPTED' None {"reconciled_this_call": true}
+gone worker/job1/carry/state_in.json
+gone worker/job1/tree
+file 644 jobs/job1.json
+   codex_carry.stage: "done"
+   codex_carry.state: false
+   codex_carry.state_after_sha256: null
+   event_seq: 7
+   observed_phase_after: "REVISING_PLAN"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "REVISING_PLAN", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {}, "to": {"phase": "REVISING_PLAN", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:09Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/job1/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "codex_carry_out", "job_id": "job1", "seq": 5, "v": 1}
+   {"at": "2026-01-02T03:04:08Z", "event": "codex_carry_done", "job_id": "job1", "seq": 6, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 7, "status": "INTERRUPTED", "v": 1}
+file folder worker/job1
+HEAD start on refs/heads/trunk, index ca22687b, refs heads/trunk
+ M docs/ai-workflow/PLAN.md
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f
+644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d
+644 docs/ai-workflow/PLAN.md 7da0a769
+644 docs/ai-workflow/WORKFLOW_STATE.json 6f1d9641
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job:
+protocol describe
+protocol reconcile
+== the target changed
+1 records
+   'job1' 'FAILED' CodexCarryRefused {"reconciled_this_call": true}
+gone worker/job1/carry/state_in.json
+file 644 jobs/job1.json
+   event_seq: 5
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "carry_managed_changed", "clone": "<ROOT>/s/rt/worker/job1/tree", "code": "CodexCarryRefused", "codex_carry": {"not_written": [], "stage": "worker_ran"}, "evidence": {"cause": "carry_managed_changed", "paths": ["docs/ai-workflow/PLAN.md"]}, "message": "the managed repository's members changed while the worker ran: docs/ai-workflow/PLAN.md"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/job1/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "CodexCarryRefused", "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FAILED", "v": 1}
+HEAD start on refs/heads/trunk, index ca22687b, refs heads/trunk
+ M docs/ai-workflow/PLAN.md
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f
+644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d
+644 docs/ai-workflow/PLAN.md e45c9c26
+644 docs/ai-workflow/WORKFLOW_STATE.json 6f1d9641
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job: tree

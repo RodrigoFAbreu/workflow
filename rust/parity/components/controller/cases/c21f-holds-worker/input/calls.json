@@ -1,0 +1,1500 @@
+{
+ "bases": {
+  "old": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   }
+  },
+  "launched": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "RUNNING"
+   }
+  },
+  "completed": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "COMPLETED",
+   "worker_outcome": "SUCCESS",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "ENDED"
+   },
+   "ending_offset": 10
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobscan.holds",
+   "note": "it runs",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "it is a zombie",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) Z 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "its first thread has ended",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) Z 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ],
+      [
+       "4194400/task/4194400/stat",
+       "text",
+       "4194400 (x) Z 1 4194400 1 0 -1 0 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/task/4194401/stat",
+       "text",
+       "4194401 (x) S 1 4194400 1 0 -1 0 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "it is gone",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "its number is another process's",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 999 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "other\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "a member of its group runs",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 300 0 0\n"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "make\u0000all\u0000"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "two members",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 300 0 0\n"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "make\u0000all\u0000"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 301 0 0\n"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "cc\u0000"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the anchor alone",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "its stat cannot be read",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "text",
+       "odd"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "another process's stat cannot be read",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194900/stat",
+       "text",
+       "odd"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "another boot",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-b",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "another host",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-b",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-b"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "a host without a machine id",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-b",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": null
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "another namespace",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[7]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "no namespace",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": null,
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "no boot id, it runs",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": null,
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "no boot id, it is gone",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": null,
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "nothing is known here",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {}
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "/proc is another namespace's",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "COMPLETED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": "PLANNED"
+      }
+     },
+     {
+      "base": "old",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "/proc has no answer, and the group exists",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "pid": {
+         "group": true
+        },
+        "pgid": {
+         "group": true
+        },
+        "start_ticks": 100,
+        "boot_id": "boot-a",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host-a",
+        "machine_id": "machine-a"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": []
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  }
+ ]
+}

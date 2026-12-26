@@ -1,0 +1,127 @@
+# How the job of a Codex implementer ends, and the landing of its commits, in `controller/job.py`.
+#
+# Not proven here: the class starts a whole step, or drives `resume`, `resume --abandon` or the command line, and checks
+# what those do too. The parity cases that hold the part of the landing (c21g-*); "none" is a test with no such part:
+#
+# test_job_codex_worker_landing.py::LandedTest
+#   test_a_legacy_worker_that_commits_the_expected_transition_ends_finished_and_verified,
+#   test_an_ordinary_worker_failure_with_a_clean_range_is_landed_and_judged_by_the_reconciliation | land-lands
+#   test_the_usage_of_the_run_is_unchanged_by_the_landing | land-lands (no other field of the record changes)
+#   test_the_intent_is_written_before_the_fetch_and_the_final_block_replaces_it | stops-land, land-fails
+#   test_a_worker_that_commits_nothing_keeps_the_ordinary_failure_and_the_tree_is_removed | land-lands, stops-nothing
+#   test_a_failed_removal_of_the_tree_is_recorded_as_tree_left_and_ends_the_job_as_it_would_have | recover-repository
+# test_job_codex_worker_landing.py::RefusedTest
+#   test_a_branch_that_moved_during_the_run_refuses_and_leaves_the_repository_unchanged,
+#   test_a_dirty_managed_tree_refuses, test_an_extra_ref_in_the_clone_refuses,
+#   test_every_cause_ends_the_job_the_same_way | land-refused
+#   test_a_refused_block_and_failed_are_one_write | stops-refused, land-refused
+#   test_a_breach_through_the_nested_repository_scan_lands_nothing,
+#   test_a_breach_through_the_codex_build_lands_nothing | land-refused (what the launcher said is an argument)
+#   test_a_lander_that_raises_is_a_landing_error_refusal | land-fails
+# test_job_codex_worker_landing.py::DirectoryTest | settle-dir, kept-clone
+# test_job_codex_worker_landing.py::CloneNamedLiveTest | kept-clone, reconcile, recover-repository
+# test_job_codex_worker_landing.py::ImplementerRouteTest
+#   test_the_policy_reaches_the_preparer_the_launcher_and_the_lander | land-refused, land-state (the lander)
+#   test_a_range_that_touches_the_surface_is_refused_and_the_clone_kept | land-refused
+#   test_a_clean_clone_is_removed_exactly_as_before, test_a_nothing_landing_with_a_clean_clone_is_removed | land-lands
+# test_job_codex_worker_landing.py::ImplementerUnfinishedWorkTest | land-lands
+# test_job_codex_worker_landing.py::OtherRouteTest | land-lands
+# test_job_codex_worker_landing.py::ProtocolLandingTest | land-lands, kept-clone
+# test_job_codex_worker_landing.py::ImplementerNotStartedTest, ::OtherRouteNotCheckedTest | none: it is the launch
+# test_job_codex_worker_resume.py::VerdictRowsTest
+#   test_active_ends_the_group_and_the_nested_child_settles_the_credentials_and_reconciles,
+#   test_no_worker_process_and_a_tagged_process_alive_ends_it | end-group, credentials
+#   test_inactive_with_nothing_owned_reconciles_and_touches_no_process,
+#   test_no_worker_process_and_nothing_alive_is_reconciled | end-group, reconcile
+#   test_unverifiable_is_refused_before_anything_is_ended_or_written | end-group
+#   test_an_unlistable_proc_with_no_live_leader_ends_nothing_and_reconciles_nothing,
+#   test_an_unlistable_proc_with_a_live_leader_ends_the_group_then_refuses_and_a_second_resume_reconciles | end-group-stuck
+#   test_the_credential_is_not_copied_over_an_operator_file_that_moved | credentials
+#   test_phase_one_never_re_attaches_to_a_codex_record, test_step_is_refused_while_the_pending_record_is_unreconciled_and_held |
+#     none: they are the resume and the step
+# test_job_codex_worker_resume.py::WindowsTest: its endings FINISHED come from the reconciliation, here an argument.
+#   test_killed_before_the_fetch_resume_ends_the_landing_interrupted_and_nothing_landed,
+#   test_killed_after_the_fetch_the_leftover_landing_ref_is_removed,
+#   test_killed_after_the_merge_resume_records_landed_recovered_and_removes_the_tree,
+#   test_a_recovery_that_removed_the_tree_names_no_clone | reconcile, stops-land
+#   test_the_branch_at_neither_commit_is_landing_unverified_and_the_clone_is_kept | recover
+#   test_the_branch_at_base_with_the_workers_content_staged_is_merge_left_tree_dirty,
+#   test_no_intent_block_and_a_dirty_tree_is_landing_interrupted_with_the_paths,
+#   test_a_range_that_removes_an_ignore_rule_is_landing_unverified_never_landed,
+#   test_a_failed_removal_of_the_tree_is_recorded_as_tree_left | recover-repository
+#   test_a_kill_between_the_removal_of_the_tree_and_the_terminal_write_is_finished_by_resume,
+#   test_a_final_block_with_the_tree_still_there_is_removed_by_resume,
+#   test_a_final_nothing_block_goes_to_the_reconciliation_and_the_tree_is_removed | recover-landing-block, stops-nothing
+# test_job_codex_worker_resume.py::RemovedCloneTest
+#   test_a_branch_moved_after_the_first_removal_reports_the_clone_removed_not_kept | recover-clone-block, evidence
+#   test_a_landing_unreadable_recovery_with_the_tree_gone_has_no_stale_clone,
+#   test_a_refusal_with_the_tree_standing_still_says_kept | recover-repository
+#   test_an_abandon_whose_clone_is_gone_says_so_and_names_none | evidence
+#   test_the_helper_leaves_a_clone_null_alone_and_reads_the_path_only | kept-clone
+# test_job_codex_worker_resume.py::LaunchedLandingTest | reconcile, reconcile-evidence, stops-launched, kept-clone. Its two
+#   tests of an UnreconcilableJobError are about records of an old Workflow (D-031).
+# test_job_codex_worker_resume.py::AbandonLandingTest | recover, recover-clone-block, recover-landing-block, evidence
+# test_job_codex_worker_resume.py::UnreadableTest
+#   test_a_garbage_git_index_ends_failed_landing_unreadable_with_the_clone_kept | recover-repository
+#   test_a_malformed_clone_block_and_a_malformed_landing_block_end_landing_unreadable | recover-clone-block,
+#     recover-landing-block
+#   test_a_failed_ref_delete_names_the_ref_and_changes_no_cause | recover
+#   test_a_removed_git_directory_refuses_resume_and_abandon_with_nothing_written,
+#   test_the_restored_git_directory_lets_abandon_end_the_record | none: the resume looks before
+# test_job_codex_worker_resume.py::AbandonTest, ::ProtocolCodexTest | credentials, settle-dir
+# test_job_codex_worker_resume.py::ProtocolMergedDriftTest, ::ProtocolKilledLandingTest | recover, evidence, kept-clone
+# test_job_codex_worker_resume.py::DriftedTest | none: nothing of the job is touched
+# test_job_codex_worker_resume.py::JobIdTest: it tests the ids that Python's own tests use.
+# test_job_codex_worker_interrupt.py::BeforeTheSpawnTest, ::KilledControllerTest | stops-launched, end-group
+# test_codex_implement_job.py::CleanCheckpointTest | land-lands, land-state
+# test_codex_implement_safety.py::SurfacePlantTest, ::StatePlantTest, ::NetChangeTest, ::CheckpointStateTest,
+#   ::GuardBreachTest | land-refused, land-state; the checks themselves are of `codex_worker_landing.py`
+# test_unsafe_process_group.py::UnsafeGroupNeverReachesTheOsTest: one test is about the run of a reviewer.
+#   test_end_review_group_of_a_record_with_a_fake_group_sends_nothing | the group goes through the guard that the tests of
+#     src/worker/kill.rs prove
+#   test_end_review_group_of_a_record_with_a_real_group_ends_it | end-group
+# test_job_codex_apply.py, test_codex_carry.py, test_functional_codex_route.py, test_review_same_provider.py: their classes
+#   start a step of the roles whose changes are carried, or a review.
+#
+# Live tests, which start the real codex: test_codex_worker_clone_live.py, test_codex_worker_job_live.py,
+# test_codex_worker_ownership_live.py, test_codex_implement_live.py.
+#
+# Each test of the classes below | its cases:
+# ImplementerWindowsTest
+#   test_every_window_before_the_branch_moves_ends_landing_interrupted_for_either_range | recover, stops-land,
+#     recover-repository
+#   test_a_kill_after_the_merge_recovers_as_landed_for_either_range | recover, recover-repository
+# ImplementerRecoveryTest
+#   test_a_kill_after_the_merge_with_a_dirty_clone_resumes_to_a_kept_and_named_clone | reconcile, stops-recover-kept
+#   test_a_kill_after_the_landing_before_the_clone_is_settled_resumes_to_the_same_ending | stops-land-kept,
+#     recover-landing-block
+#   test_a_clean_clone_is_still_removed_by_the_recovery | recover
+#   test_the_recovery_probe_runs_no_program_of_the_clone_whatever_its_config_says,
+#   test_an_unreadable_clone_is_kept_as_unfinished_work_with_the_reason | recover-repository
+#
+# Of the classes named here, these have their verdict in another file of this folder: WindowsTest, RemovedCloneTest,
+# LaunchedLandingTest, AbandonLandingTest, UnreadableTest, AbandonTest, ProtocolCodexTest, ProtocolMergedDriftTest,
+# DriftedTest (c21l.toml); ImplementerRouteTest, ImplementerUnfinishedWorkTest, BeforeTheSpawnTest, NetChangeTest
+# (c21m.toml).
+
+["test_job_codex_worker_resume.py::ImplementerWindowsTest"]
+verdict = "mirrored"
+reason = "a Controller killed at each point of an implementer's landing, for commits that would land and commits that would not"
+evidence = [
+    "rust/parity/components/controller/cases/c21g-recover",
+    "rust/parity/components/controller/cases/c21g-recover-repository",
+    "rust/parity/components/controller/cases/c21g-stops-land",
+    "rust/crates/workflow-controller/tests/job_codex_landing.rs",
+]
+
+["test_job_codex_worker_resume.py::ImplementerRecoveryTest"]
+verdict = "mirrored"
+reason = "the clone of an implementer after a recovered landing: clean, with work no commit has, with a filter, and unreadable"
+evidence = [
+    "rust/parity/components/controller/cases/c21g-recover",
+    "rust/parity/components/controller/cases/c21g-reconcile",
+    "rust/parity/components/controller/cases/c21g-recover-landing-block",
+    "rust/parity/components/controller/cases/c21g-recover-repository",
+    "rust/parity/components/controller/cases/c21g-stops-land-kept",
+    "rust/parity/components/controller/cases/c21g-stops-recover-kept",
+]

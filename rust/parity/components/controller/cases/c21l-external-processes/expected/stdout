@@ -1,0 +1,203 @@
+== a review runs
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+process w has ended
+== a tester runs, and another process
+1 records
+   'a' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+process w has ended
+process x runs
+== the pid is another's now
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+process w has ended
+== only a process with the tag runs
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+process w has ended
+== a review on another machine, and a process with its tag here
+refused LifecycleWorkerUnverifiableError: job a's Codex review process cannot be judged from here: Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== a tester on another machine
+refused LifecycleWorkerUnverifiableError: job a's Claude review process cannot be judged from here: Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+== a review is given up while it runs
+the record
+   'a' 'INTERRUPTED' ReviewInterrupted {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+process w has ended
+== a tester is given up while it runs
+the record
+   'a' 'INTERRUPTED' FunctionalInterrupted {}
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+process w has ended
+== a review on another machine is given up
+refused LifecycleWorkerUnverifiableError: job a's Codex review process cannot be judged from here: Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+== a review on another machine is given up with the acknowledgement
+refused LifecycleWorkerUnverifiableError: job a's Codex review process cannot be judged from here: Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+== a review of claude on another machine
+refused LifecycleWorkerUnverifiableError: job a's Claude review process cannot be judged from here: Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+== a review runs, and its Controller left everything
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {}
+gone reviews/a/codex-home/auth.json
+gone reviews/a/tree
+gone reviews/a/verdict.md
+file 644 jobs/a.json
+   event_seq: 5
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: "copied"
+   review.outcome: "interrupted"
+   review.verdicts: [{"attempt": 1, "disposition": "not-ingested: interrupted", "path": "reviews/a-verdict-1.md", "sha256": "cbd0489b6bcf5c0705c38c19d6a50f8eb368cf630d46bdc6398633b839e6c590", "status": "REVISE"}]
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "a", "seq": 5, "token": "t-a", "v": 1}
+file 644 reviews/a-verdict-1.md
+   Status: REVISE
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"t-a": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 8, "window_resets_at": 1767326600}}}, "run": {"codex": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+process w has ended
+{"tokens": "new"}
+Status: REVISE
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "codex",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "external-review",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "t-a": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "codex": {
+        "/r": {
+          "charged": 8,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "codex": {
+        "run-1": {
+          "charged": 8.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+the lock is free

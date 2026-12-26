@@ -1,0 +1,297 @@
+== jobrecord.run: just opened: also what stays when the process ends
+#str run-1
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": null,
+        "exit_code": null,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "running",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:06Z"
+      }
+== jobrecord.run: a step
+#str run-1
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 0, "run_id": "run-1", "seq": 2, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "step",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 0,
+        "job_ids": [],
+        "max_steps": null,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobrecord.run: inside of a job
+#str run-1
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:09Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": "job-1",
+        "ended_at": null,
+        "exit_code": null,
+        "job_ids": [
+          "job-1"
+        ],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "running",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:08Z"
+      }
+== jobrecord.run: two jobs
+#str run-1
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:09Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+      {"at": "2026-01-02T03:04:13Z", "event": "job_started", "job_id": "job-2", "run_id": "run-1", "seq": 4, "v": 1}
+      {"at": "2026-01-02T03:04:15Z", "event": "job_ended", "job_id": "job-2", "run_id": "run-1", "seq": 5, "status": "FAILED", "v": 1}
+      {"at": "2026-01-02T03:04:18Z", "event": "run_ended", "exit_code": 30, "run_id": "run-1", "seq": 6, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:16Z",
+        "exit_code": 30,
+        "job_ids": [
+          "job-1",
+          "job-2"
+        ],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:17Z"
+      }
+== jobrecord.run: a Ctrl-C in a job
+#str run-1
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:09Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:12Z", "event": "run_interrupted", "run_id": "run-1", "seq": 3, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": "job-1",
+        "ended_at": "2026-01-02T03:04:10Z",
+        "exit_code": null,
+        "job_ids": [
+          "job-1"
+        ],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "interrupted",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:11Z"
+      }
+== jobrecord.run: a Ctrl-C between jobs
+#str run-1
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:09Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+      {"at": "2026-01-02T03:04:14Z", "event": "run_interrupted", "run_id": "run-1", "seq": 4, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:12Z",
+        "exit_code": null,
+        "job_ids": [
+          "job-1"
+        ],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "interrupted",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:13Z"
+      }
+== jobrecord.run: one more line after the end
+#str run-1
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 16, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "failed": 0, "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+      {"at": "2026-01-02T03:04:12Z", "event": "bare", "run_id": "run-1", "seq": 4, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 16,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }

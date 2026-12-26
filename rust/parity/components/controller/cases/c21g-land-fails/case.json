@@ -1,0 +1,28 @@
+{
+  "id": "c21g-land-fails",
+  "kind": "cli",
+  "note": "A landing where a write of the record fails, before the fetch and after the merge, where Git does not start, and where the record has no usable clone block. Every one of them that has not moved the branch ends the job, and no commit lands unannounced.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_codex_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "job_codex_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_codex_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

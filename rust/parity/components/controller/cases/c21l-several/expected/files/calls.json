@@ -1,0 +1,10 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "every kind", "given": {"calls": [["resume"], ["resume"]]}, "records": {"a-planned": {"base": "planned"}, "b-launched": {"base": "launched"}, "c-completed": {"base": "completed"}, "d-finished": {"base": "finished"}, "e-old-planned": {"base": "old_planned"}, "f-old": {"base": "old_launched"}, "g-old-done": {"base": "old_completed"}, "h-review": {"base": "review"}, "i-tester": {"base": "functional"}, "j-codex": {"base": "worker"}, "k-codex-planned": {"base": "worker", "set": {"status": "PLANNED"}}, "l-other": {"base": "planned", "set": {"target_repo": "$root/other"}}, "m-failed": {"base": "completed", "set": {"status": "FAILED"}}, "n-blocked": {"base": "completed", "set": {"status": "GATE_BLOCKED"}}}, "files": {"rt/jobs/abandoned/z.json": "not a record", "rt/jobs/notes.txt": "no job file"}},
+  {"note": "nothing to do"},
+  {"note": "no folder of jobs", "sh": "rmdir rt/jobs"},
+  {"note": "no target folder", "sh": "rm -rf repo", "records": {"a": {"base": "planned"}}},
+  {"note": "no target folder and a launched job", "sh": "rm -rf repo", "records": {"a": {"base": "launched"}}}
+ ]
+}

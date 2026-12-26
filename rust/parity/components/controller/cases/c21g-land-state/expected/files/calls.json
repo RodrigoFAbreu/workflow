@@ -1,0 +1,585 @@
+{
+ "op": "jobcodex.run",
+ "calls": [
+  [
+   "sh",
+   "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init && cp -r ../../t ../../u && cd ../../u/m && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "sh",
+   "cp -r u s1"
+  ],
+  [
+   "sh",
+   "git -C s1/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s1",
+   "$root/s1/m",
+   "$root/s1/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s1/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s1/m",
+   "$root/s1/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s1/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s1"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s1/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s2"
+  ],
+  [
+   "sh",
+   "git -C s2/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s2",
+   "$root/s2/m",
+   "$root/s2/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s2/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s2/m",
+   "$root/s2/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s2/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s2"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s2/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s3"
+  ],
+  [
+   "sh",
+   "git -C s3/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s3",
+   "$root/s3/m",
+   "$root/s3/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s3/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s3/m",
+   "$root/s3/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s3/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s3"
+     },
+     "implementer": true
+    },
+    "codex_carry": {
+     "role": "milestone-implement-self-review"
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s3/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s4"
+  ],
+  [
+   "sh",
+   "git -C s4/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s4",
+   "$root/s4/m",
+   "$root/s4/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s4/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s4/m",
+   "$root/s4/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s4/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s4"
+     },
+     "implementer": true
+    },
+    "codex_carry": {
+     "role": "milestone-implement-self-review"
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s4/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s5"
+  ],
+  [
+   "sh",
+   "git -C s5/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s5",
+   "$root/s5/m",
+   "$root/s5/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s5/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s5/m",
+   "$root/s5/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s5/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s5"
+     },
+     "implementer": true
+    },
+    "codex_carry": {
+     "role": "other"
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s5/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s6"
+  ],
+  [
+   "sh",
+   "git -C s6/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s6",
+   "$root/s6/m",
+   "$root/s6/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s6/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s6/m",
+   "$root/s6/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s6/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s6"
+     },
+     "implementer": true
+    },
+    "codex_carry": [
+     {
+      "role": "milestone-implement-self-review"
+     }
+    ]
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s6/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s7"
+  ],
+  [
+   "sh",
+   "git -C s7/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s7",
+   "$root/s7/m",
+   "$root/s7/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s7/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s7/m",
+   "$root/s7/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s7/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s7"
+     },
+     "implementer": true
+    },
+    "codex_carry": {
+     "role": [
+      1
+     ]
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s7/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s8"
+  ],
+  [
+   "sh",
+   "git -C s8/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s8",
+   "$root/s8/m",
+   "$root/s8/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s8/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s8/m",
+   "$root/s8/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": null,
+    "target_repo": "$root/s8/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s8"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s8/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s9"
+  ],
+  [
+   "sh",
+   "git -C s9/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s9",
+   "$root/s9/m",
+   "$root/s9/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s9/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s9/m",
+   "$root/s9/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "other",
+    "target_repo": "$root/s9/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s9"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s9/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s10"
+  ],
+  [
+   "sh",
+   "git -C s10/m rev-parse HEAD"
+  ],
+  [
+   "prepare",
+   "s10",
+   "$root/s10/m",
+   "$root/s10/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s10/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m state"
+  ],
+  [
+   "land",
+   "$root/s10/m",
+   "$root/s10/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "",
+    "target_repo": "$root/s10/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s10"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s10/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "sh",
+   "cp -r u s11"
+  ],
+  [
+   "prepare",
+   "s11",
+   "$root/s11/m",
+   "$root/s11/rt",
+   "job1",
+   "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+  ],
+  [
+   "sh",
+   "cd s11/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"
+  ],
+  [
+   "land",
+   "$root/s11/m",
+   "$root/s11/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": null,
+    "target_repo": "$root/s11/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s11"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s11/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ]
+ ]
+}

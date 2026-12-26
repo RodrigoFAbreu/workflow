@@ -1,11 +1,51 @@
 # Slice C13: the worker's identity and liveness, its launch, supervision and reattach, the stdin
 # anchor, and the worker's children: ownership, reaping and kills (`controller/worker.py`,
-# `controller/anchor.py`). The classes that the Rust tests show without a parity case.
+# `controller/anchor.py`). The classes are shown by the Rust tests and the `c13-*` cases.
+#
+# Left without a verdict:
+# - test_worker.py::RouteArgvTest: the command line is compared (`c13-worker-argv`), and
+#   tests/worker_launch.rs shows that the worker receives it. Every route's own command line, which
+#   `job.py` puts together, is not compared here.
+# - test_unsafe_process_group.py::UnsafeGroupNeverReachesTheOsTest: five of eight tests are in
+#   src/worker/kill.rs. The other three are of `review.py` and `job.py`.
+# - test_unsafe_process_group.py::TestProcessSignalGuardTest: it tests a guard of the Python test
+#   suite itself.
 
 ["test_unsafe_process_group.py::SignalableGroupTest"]
 verdict = "mirrored"
 reason = "every value that is no worker group, our own group, and ids that are"
 evidence = ["rust/crates/workflow-controller/tests/worker.rs"]
+
+["test_worker.py::ReapingSweepTest"]
+verdict = "mirrored"
+reason = "every test by its name over a made /proc, sequences of sweeps against Python, and real orphans"
+evidence = [
+    "rust/crates/workflow-controller/src/worker/reaping/tests.rs",
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+    "rust/parity/components/controller/cases/c13b-reaping-sweep",
+    "rust/parity/components/controller/cases/c13b-reaping-identity",
+    "rust/parity/components/controller/cases/c13b-reaping-full-scan",
+    "rust/parity/components/controller/cases/c13b-reaping-launches",
+]
+
+["test_worker.py::ReapingPredicateTest"]
+verdict = "mirrored"
+reason = "every test by its name; exclusions, launches and killed children also against Python and with real processes"
+evidence = [
+    "rust/crates/workflow-controller/src/worker/reaping/tests.rs",
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+    "rust/parity/components/controller/cases/c13b-reaping-excluded",
+    "rust/parity/components/controller/cases/c13b-reaping-killed",
+]
+
+["test_worker.py::ForeignBornTest"]
+verdict = "mirrored"
+reason = "every test by its name, the walk and the pruning against Python, and a real orphan of our own session"
+evidence = [
+    "rust/crates/workflow-controller/src/worker/reaping/tests.rs",
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+    "rust/parity/components/controller/cases/c13b-reaping-session",
+]
 
 ["test_worker.py::IdleReaperTest"]
 verdict = "mirrored"
@@ -47,6 +87,15 @@ evidence = [
     "rust/crates/workflow-controller/tests/worker_launch.rs",
 ]
 
+["test_worker.py::UserOnlyCommandTest"]
+verdict = "mirrored"
+reason = "a launch refuses every name and starts nothing; the accepted and refused tasks also against Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+    "rust/parity/components/controller/cases/c13-user-only-accepted",
+    "rust/parity/components/controller/cases/c13-user-only-refused",
+]
+
 ["test_worker.py::LaunchMechanicsTest"]
 verdict = "mirrored"
 reason = "every test by its name with a real launch of a fake worker"
@@ -59,6 +108,15 @@ verdict = "mirrored"
 reason = "the test by its name, and what Popen says about each start that fails"
 evidence = [
     "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_worker.py::LaunchOnSpawnTest"]
+verdict = "mirrored"
+reason = "the callback, its failures and an interrupt with real launches; the captured identity against Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+    "rust/crates/workflow-controller/tests/worker.rs",
+    "rust/parity/components/controller/cases/c13-capture",
 ]
 
 ["test_worker.py::TimeoutNoneTest"]
@@ -75,9 +133,102 @@ evidence = [
     "rust/crates/workflow-controller/tests/worker_launch.rs",
 ]
 
+["test_worker.py::GroupDrainTest"]
+verdict = "mirrored"
+reason = "six tests by their name with real launches; the drain by killpg and scripted drains against Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+    "rust/parity/components/controller/cases/c13-killpg-form",
+    "rust/parity/components/controller/cases/c13c-supervise-drain",
+]
+
+["test_worker.py::AnchorTest"]
+verdict = "mirrored"
+reason = "the launch around a real anchor, and the anchor alone, orphaned or beside a daemon"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+    "rust/crates/workflow-controller/tests/anchor.rs",
+    "rust/parity/components/controller/cases/c13-anchor-orphaned",
+    "rust/parity/components/controller/cases/c13-anchor-tagged",
+]
+
+["test_worker.py::SupervisionTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch; scripted streams, clocks and wakeups against Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_supervision.rs",
+    "rust/parity/components/controller/cases/c13c-supervise-tasks",
+    "rust/parity/components/controller/cases/c13c-supervise-wakeups",
+    "rust/parity/components/controller/cases/c13c-supervise-anchor",
+    "rust/parity/components/controller/cases/c13c-supervise-times",
+]
+
+["test_worker.py::LifecycleBracketSupervisionTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch; scripted brackets against Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_supervision.rs",
+    "rust/parity/components/controller/cases/c13c-supervise-brackets",
+]
+
+["test_worker.py::WrongMatchTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch; scripted settle windows against Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_supervision.rs",
+    "rust/parity/components/controller/cases/c13c-supervise-wakeups",
+    "rust/parity/components/controller/cases/c13c-supervise-brackets",
+]
+
+["test_worker.py::OwnershipProvenanceTest"]
+verdict = "mirrored"
+reason = "every test by its name over a made /proc"
+evidence = [
+    "rust/crates/workflow-controller/src/worker/ownership/tests.rs",
+    "rust/crates/workflow-controller/src/worker/supervision/tests.rs",
+    "rust/parity/components/controller/cases/c13c-supervise-owned",
+]
+
+["test_worker.py::CmdlineFillTest"]
+verdict = "mirrored"
+reason = "every test by its name over a made /proc"
+evidence = [
+    "rust/crates/workflow-controller/src/worker/ownership/tests.rs",
+    "rust/crates/workflow-controller/src/worker/supervision/tests.rs",
+    "rust/parity/components/controller/cases/c13b-ownership-cmdline",
+    "rust/parity/components/controller/cases/c13c-supervise-owned",
+]
+
+["test_worker.py::OwnershipTest"]
+verdict = "mirrored"
+reason = "eleven tests by their name with real launches; the six that patch /proc, the subreaper or a record are scripted against Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_supervision.rs",
+    "rust/parity/components/controller/cases/c13b-ownership-tag",
+    "rust/parity/components/controller/cases/c13b-ownership-membership",
+    "rust/parity/components/controller/cases/c13b-ownership-recorded",
+    "rust/parity/components/controller/cases/c13b-ownership-life",
+    "rust/parity/components/controller/cases/c13b-ownership-unreadable",
+    "rust/parity/components/controller/cases/c13c-supervise-owned",
+    "rust/parity/components/controller/cases/c13c-supervise-drain",
+]
+
 ["test_worker.py::ChildReapingTest"]
 verdict = "mirrored"
 reason = "every test by its name with a real launch of a fake worker"
 evidence = [
     "rust/crates/workflow-controller/tests/worker_supervision.rs",
+]
+
+["test_worker.py::ReapingLaunchTest"]
+verdict = "mirrored"
+reason = "the launches, exclusions and gates with real processes; no launch leaves a child, also after a detach or an error. The sweep has no switch, so the sequence without it is only compared by script"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_supervision.rs",
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+    "rust/crates/workflow-controller/src/worker/reaping/tests.rs",
+    "rust/parity/components/controller/cases/c13b-reaping-launches",
+    "rust/parity/components/controller/cases/c13c-supervise-turns",
 ]

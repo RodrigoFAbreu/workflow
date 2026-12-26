@@ -1,0 +1,53 @@
+== jobrecord.scan: no folder
+#json, a list
+== jobrecord.scan: a file as the folder
+#json, a list
+== jobrecord.scan: an empty folder
+#json, a list
+== jobrecord.scan: a link to a folder
+#json, a list
+   ["<ROOT>/runtime/jobs/a.json", "regular", {}]
+== jobrecord.scan: names
+#json, a list
+   ["<ROOT>/runtime/jobs/ .json", "regular", {}]
+   ["<ROOT>/runtime/jobs/.hidden.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/10.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/9.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/B.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/a-1.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/a.b.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/a.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/b.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/x\\udcff.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/é.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/￮.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/😀.json", "regular", {}]
+== jobrecord.scan: kinds
+#json, a list
+   ["<ROOT>/runtime/jobs/0.json", "regular", {"a": 1}]
+   ["<ROOT>/runtime/jobs/1-link.json", "other", null]
+   ["<ROOT>/runtime/jobs/2-dangling.json", "other", null]
+   ["<ROOT>/runtime/jobs/3-folder.json", "other", null]
+   ["<ROOT>/runtime/jobs/4-fifo.json", "other", null]
+   ["<ROOT>/runtime/jobs/5-loop.json", "other", null]
+== jobrecord.scan: contents
+#json, a list
+   ["<ROOT>/runtime/jobs/00-empty.json", "regular", null]
+   ["<ROOT>/runtime/jobs/01-list.json", "regular", null]
+   ["<ROOT>/runtime/jobs/02-null.json", "regular", null]
+   ["<ROOT>/runtime/jobs/03-text.json", "regular", null]
+   ["<ROOT>/runtime/jobs/04-cut.json", "regular", null]
+   ["<ROOT>/runtime/jobs/05-extra.json", "regular", null]
+   ["<ROOT>/runtime/jobs/06-space.json", "regular", {}]
+   ["<ROOT>/runtime/jobs/07-bytes.json", "regular", null]
+   ["<ROOT>/runtime/jobs/08-bom.json", "regular", null]
+   ["<ROOT>/runtime/jobs/09-twice.json", "regular", {"a": 3, "b": 2}]
+   ["<ROOT>/runtime/jobs/10-lines.json", "regular", {"a": "x\r\n", "b": 1}]
+   ["<ROOT>/runtime/jobs/11-numbers.json", "regular", {"a": {"__float__": "inf"}, "b": {"__float__": "-inf"}, "c": {"__float__": "nan"}, "d": {"__float__": "1.5"}, "e": 0, "f": {"__float__": "-0.0"}, "g": 123456789012345678901234567890, "h": {"__float__": "1000.0"}}]
+   ["<ROOT>/runtime/jobs/12-digits.json", "regular", null]
+   ["<ROOT>/runtime/jobs/13-digits.json", "regular", {"a": <4300 times 7>}]
+   ["<ROOT>/runtime/jobs/14-pair.json", "regular", {"a": "😀"}]
+   ["<ROOT>/runtime/jobs/15-control.json", "regular", null]
+   ["<ROOT>/runtime/jobs/16-nested.json", "regular", {"a": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}]
+   ["<ROOT>/runtime/jobs/17-closed.json", "regular", null]

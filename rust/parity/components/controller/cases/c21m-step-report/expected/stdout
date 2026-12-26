@@ -1,0 +1,1191 @@
+== it is reported, and then again
+the record
+   '<JOB>' 'FINISHED' None {}
+the record
+   '<JOB>-2' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>-2.json
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "pr_report_unchanged: reported; the report changed nothing -- the pull request's state is as the Workflow already holds it. The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "work_item_id": "wi-1"}
+   job_id: "<JOB>-2"
+   kind: "pr_report"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "the query output equals what the last report sent", "outcome": "unchanged", "pull_request": 1, "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658", "raw_sha256": "0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da", "refusal": null, "repository": "owner/name", "result": null, "row": "38f", "wait": null}
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol: {"action_id": "pr.review.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "pr.review.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "awaiting_pr_fact", "remedy": null, "text": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet"}, "row": "38f", "satisfied_by": "pr_review_result", "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "d3ed1b29fb635f24a0946e0bdd3720b345abf2c141a7f60263529dbeff99d961", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   protocol_gate: {"action_id": "pr.review.external", "code": "pr_report_unchanged", "disposition": "external_gate", "reason_code": "awaiting_pr_fact", "row": "38f"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": "pr.report", "declined": false, "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"], "kind": "pr_report", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>-2/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>-2", "pr_report": {"outcome": "unchanged", "raw_sha256": "0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da"}, "seq": 1, "v": 1}
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "pr_report"
+   observed_phase_after: "ACCEPTED"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "reported", "outcome": "reported", "pull_request": 1, "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658", "raw_sha256": "0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da", "refusal": null, "repository": "owner/name", "result": {"fact_id": "fact-1", "pr_review": "pr_review", "slot": "pr_reported"}, "row": "38f", "wait": null}
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "pr_report": {"outcome": "reported", "raw_sha256": "0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da"}, "seq": 1, "v": 1}
+file 644 jobs/<JOB>/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "<TIME>",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 1, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}]}]",
+       "raw_sha256": "0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:<JOB>"
+   }
+   (no end of line)
+file 644 repositories/<KEY>/milestones/wi-1.json
+   {
+     "binding_generation": 1,
+     "branch": "milestone/wi-1",
+     "branch_point": "0e59efb26a3c967592660921a03d421ec623e658",
+     "last_observation": {
+       "behind": 0,
+       "fresh": true,
+       "gate": {
+         "code": null,
+         "streak": 1
+       },
+       "observed_at": "<TIME>",
+       "remote_branch": "<HEAD>",
+       "remote_trunk": "045dac24827d1083496b2dd6828c728ba13ee753",
+       "tip": "<HEAD>"
+     },
+     "merged_head": null,
+     "policy": {
+       "raw": "{\n  \"schema_version\": 1,\n  \"trunk\": {\n    \"branch\": \"main\",\n    \"remote\": \"origin\"\n  },\n  \"forge\": {\n    \"kind\": \"github\",\n    \"repository\": \"owner/name\"\n  },\n  \"milestone_branches\": {\n    \"enabled\": true,\n    \"branch_format\": \"milestone/{work_item_id}\",\n    \"pull_request\": {\n      \"draft\": true,\n      \"ready_requires_green_checks\": true\n    }\n  },\n  \"release\": {\n    \"enabled\": false,\n    \"trigger\": \"conventional_commit\",\n    \"version_scheme\": \"semver\",\n    \"tag_format\": \"v{version}\",\n    \"abandoned_tags\": [],\n    \"build\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"build\",\n        \"{version}\",\n        \"{commit}\"\n      ],\n      \"env\": {\n        \"BUILD_TAG\": \"{tag}\"\n      }\n    },\n    \"verify\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"verify\",\n        \"{artifact}\",\n        \"{version}\",\n        \"{commit}\",\n        \"{tag}\"\n      ]\n    },\n    \"artifacts\": {\n      \"paths\": [\n        \"dist/pkg-{version}.txt\"\n      ],\n      \"checksums\": \"SHA256SUMS\"\n    },\n    \"publication\": {\n      \"kind\": \"github_release\",\n      \"title\": \"Release {tag}\",\n      \"notes\": \"pkg {tag}\\n\"\n    },\n    \"change_types\": {\n      \"feat\": \"minor\",\n      \"fix\": \"patch\",\n      \"docs\": \"none\",\n      \"chore\": \"none\"\n    }\n  }\n}\n",
+       "sha256": "ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809",
+       "snapshot": {
+         "forge": {
+           "kind": "github",
+           "repository": "owner/name"
+         },
+         "milestone_branches": {
+           "branch_format": "milestone/{work_item_id}",
+           "enabled": true,
+           "pull_request": {
+             "draft": true,
+             "ready_requires_green_checks": true
+           }
+         },
+         "release": {
+           "abandoned_tags": [],
+           "artifacts": {
+             "checksums": "SHA256SUMS",
+             "paths": [
+               "dist/pkg-{version}.txt"
+             ]
+           },
+           "build": {
+             "argv": [
+               "tool",
+               "build",
+               "{version}",
+               "{commit}"
+             ],
+             "env": {
+               "BUILD_TAG": "{tag}"
+             },
+             "kind": "command"
+           },
+           "change_types": {
+             "chore": "none",
+             "docs": "none",
+             "feat": "minor",
+             "fix": "patch"
+           },
+           "enabled": false,
+           "publication": {
+             "kind": "github_release",
+             "notes": "pkg {tag}\n",
+             "title": "Release {tag}"
+           },
+           "tag_format": "v{version}",
+           "trigger": "conventional_commit",
+           "verify": {
+             "argv": [
+               "tool",
+               "verify",
+               "{artifact}",
+               "{version}",
+               "{commit}",
+               "{tag}"
+             ],
+             "kind": "command"
+           },
+           "version_scheme": "semver"
+         },
+         "schema_version": 1,
+         "trunk": {
+           "branch": "main",
+           "remote": "origin"
+         }
+       }
+     },
+     "pr": {
+       "head_oid": "<HEAD>",
+       "is_draft": true,
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1"
+     },
+     "repository": {
+       "common_dir": "<ROOT>/repo/.git",
+       "forge_repository": "owner/name",
+       "remote": "origin",
+       "remote_url": "../origin.git",
+       "worktree_root": "<ROOT>/repo"
+     },
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "superseded_prs": [],
+     "trunk": "main",
+     "updated_at": "<TIME>",
+     "work_item_id": "wi-1",
+     "workflow_base_commit": "0e59efb26a3c967592660921a03d421ec623e658"
+   }
+file 600 repositories/<KEY>/milestones/wi-1/events.jsonl
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "push_intent", "state": "PR_OPEN"}
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "pushed", "state": "PR_OPEN"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "of this process", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>", "<JOB>-2"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>-2", "run_id": "run-1", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>-2", "run_id": "run-1", "seq": 5, "status": "GATE_BLOCKED", "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/<JOB>/pr-review-result.json", "--run-ref", "controller:<JOB>"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"<TIME>\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"0e59efb26a3c967592660921a03d421ec623e658\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"[{\\\"number\\\": 1, \\\"state\\\": \\\"OPEN\\\", \\\"reviewDecision\\\": null, \\\"statusCheckRollup\\\": [{\\\"conclusion\\\": \\\"SUCCESS\\\", \\\"status\\\": \\\"COMPLETED\\\"}]}]\",\n    \"raw_sha256\": \"0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:<JOB>\"\n}"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"]
+gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "0e59efb26a3c967592660921a03d421ec623e658", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"]
+gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "0e59efb26a3c967592660921a03d421ec623e658", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+outside
+Work
+Reviewed
+Policy
+Workflow
+Initial commit
+  main
+* milestone/wi-1
+  remotes/origin/main
+  remotes/origin/milestone/wi-1
+== there is nothing to report: the gate stays
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "pr_report_no_pull_request: nothing was reported: no pull request carries 0e59efb26a3c967592660921a03d421ec623e658. The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   kind: "pr_report"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "no pull request carries 0e59efb26a3c967592660921a03d421ec623e658", "outcome": "no_pull_request", "pull_request": 1, "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658", "raw_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945", "refusal": null, "repository": "owner/name", "result": null, "row": "38f", "wait": null}
+   pre_state: as before
+   protocol: as before
+   protocol_gate: {"action_id": "pr.review.external", "code": "pr_report_no_pull_request", "disposition": "external_gate", "reason_code": "awaiting_pr_fact", "row": "38f"}
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "pr_report": {"outcome": "no_pull_request", "raw_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}, "seq": 1, "v": 1}
+file 644 repositories/<KEY>/milestones/wi-1.json
+   {
+     "binding_generation": 1,
+     "branch": "milestone/wi-1",
+     "branch_point": "0e59efb26a3c967592660921a03d421ec623e658",
+     "last_observation": {
+       "behind": 0,
+       "fresh": true,
+       "gate": {
+         "code": null,
+         "streak": 1
+       },
+       "observed_at": "<TIME>",
+       "push": {
+         "intent": "<HEAD>",
+         "outcome": "<HEAD>"
+       },
+       "remote_branch": "<HEAD>",
+       "remote_trunk": "045dac24827d1083496b2dd6828c728ba13ee753",
+       "tip": "<HEAD>"
+     },
+     "merged_head": null,
+     "policy": {
+       "raw": as before
+       "sha256": "ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809",
+       "snapshot": {
+         "forge": {
+           "kind": "github",
+           "repository": "owner/name"
+         },
+         "milestone_branches": {
+           "branch_format": "milestone/{work_item_id}",
+           "enabled": true,
+           "pull_request": {
+             "draft": true,
+             "ready_requires_green_checks": true
+           }
+         },
+         "release": {
+           "abandoned_tags": [],
+           "artifacts": {
+             "checksums": "SHA256SUMS",
+             "paths": [
+               "dist/pkg-{version}.txt"
+             ]
+           },
+           "build": {
+             "argv": [
+               "tool",
+               "build",
+               "{version}",
+               "{commit}"
+             ],
+             "env": {
+               "BUILD_TAG": "{tag}"
+             },
+             "kind": "command"
+           },
+           "change_types": {
+             "chore": "none",
+             "docs": "none",
+             "feat": "minor",
+             "fix": "patch"
+           },
+           "enabled": false,
+           "publication": {
+             "kind": "github_release",
+             "notes": "pkg {tag}\n",
+             "title": "Release {tag}"
+           },
+           "tag_format": "v{version}",
+           "trigger": "conventional_commit",
+           "verify": {
+             "argv": [
+               "tool",
+               "verify",
+               "{artifact}",
+               "{version}",
+               "{commit}",
+               "{tag}"
+             ],
+             "kind": "command"
+           },
+           "version_scheme": "semver"
+         },
+         "schema_version": 1,
+         "trunk": {
+           "branch": "main",
+           "remote": "origin"
+         }
+       }
+     },
+     "pr": {
+       "head_oid": "f8722c887768540a2e38b7f8aded703f111b65bf",
+       "is_draft": true,
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1"
+     },
+     "repository": {
+       "common_dir": "<ROOT>/repo/.git",
+       "forge_repository": "owner/name",
+       "remote": "origin",
+       "remote_url": "../origin.git",
+       "worktree_root": "<ROOT>/repo"
+     },
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "superseded_prs": [],
+     "trunk": "main",
+     "updated_at": "<TIME>",
+     "work_item_id": "wi-1",
+     "workflow_base_commit": "0e59efb26a3c967592660921a03d421ec623e658"
+   }
+file 600 repositories/<KEY>/milestones/wi-1/events.jsonl
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "push_intent", "state": "PR_OPEN"}
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "pushed", "state": "PR_OPEN"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"]
+gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "0e59efb26a3c967592660921a03d421ec623e658", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+outside
+Work
+Reviewed
+Policy
+Workflow
+Initial commit
+  main
+* milestone/wi-1
+  remotes/origin/main
+  remotes/origin/milestone/wi-1
+== the forge fails
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "pr_report_forge_unavailable: nothing was reported: the query could not be answered (gh pr list failed (exit 1)). The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   kind: "pr_report"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "gh pr list failed (exit 1)", "outcome": "forge_unavailable", "pull_request": 1, "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658", "raw_sha256": null, "refusal": null, "repository": "owner/name", "result": null, "row": "38f", "wait": null}
+   pre_state: as before
+   protocol: as before
+   protocol_gate: {"action_id": "pr.review.external", "code": "pr_report_forge_unavailable", "disposition": "external_gate", "reason_code": "awaiting_pr_fact", "row": "38f"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "pr_report": {"outcome": "forge_unavailable", "raw_sha256": null}, "seq": 1, "v": 1}
+file 644 repositories/<KEY>/milestones/wi-1.json
+   {
+     "binding_generation": 1,
+     "branch": "milestone/wi-1",
+     "branch_point": "0e59efb26a3c967592660921a03d421ec623e658",
+     "last_observation": {
+       "behind": 0,
+       "fresh": true,
+       "gate": {
+         "code": null,
+         "streak": 1
+       },
+       "observed_at": "<TIME>",
+       "push": {
+         "intent": "<HEAD>",
+         "outcome": "<HEAD>"
+       },
+       "remote_branch": "<HEAD>",
+       "remote_trunk": "045dac24827d1083496b2dd6828c728ba13ee753",
+       "tip": "<HEAD>"
+     },
+     "merged_head": null,
+     "policy": {
+       "raw": as before
+       "sha256": "ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809",
+       "snapshot": {
+         "forge": {
+           "kind": "github",
+           "repository": "owner/name"
+         },
+         "milestone_branches": {
+           "branch_format": "milestone/{work_item_id}",
+           "enabled": true,
+           "pull_request": {
+             "draft": true,
+             "ready_requires_green_checks": true
+           }
+         },
+         "release": {
+           "abandoned_tags": [],
+           "artifacts": {
+             "checksums": "SHA256SUMS",
+             "paths": [
+               "dist/pkg-{version}.txt"
+             ]
+           },
+           "build": {
+             "argv": [
+               "tool",
+               "build",
+               "{version}",
+               "{commit}"
+             ],
+             "env": {
+               "BUILD_TAG": "{tag}"
+             },
+             "kind": "command"
+           },
+           "change_types": {
+             "chore": "none",
+             "docs": "none",
+             "feat": "minor",
+             "fix": "patch"
+           },
+           "enabled": false,
+           "publication": {
+             "kind": "github_release",
+             "notes": "pkg {tag}\n",
+             "title": "Release {tag}"
+           },
+           "tag_format": "v{version}",
+           "trigger": "conventional_commit",
+           "verify": {
+             "argv": [
+               "tool",
+               "verify",
+               "{artifact}",
+               "{version}",
+               "{commit}",
+               "{tag}"
+             ],
+             "kind": "command"
+           },
+           "version_scheme": "semver"
+         },
+         "schema_version": 1,
+         "trunk": {
+           "branch": "main",
+           "remote": "origin"
+         }
+       }
+     },
+     "pr": {
+       "head_oid": "f8722c887768540a2e38b7f8aded703f111b65bf",
+       "is_draft": true,
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1"
+     },
+     "repository": {
+       "common_dir": "<ROOT>/repo/.git",
+       "forge_repository": "owner/name",
+       "remote": "origin",
+       "remote_url": "../origin.git",
+       "worktree_root": "<ROOT>/repo"
+     },
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "superseded_prs": [],
+     "trunk": "main",
+     "updated_at": "<TIME>",
+     "work_item_id": "wi-1",
+     "workflow_base_commit": "0e59efb26a3c967592660921a03d421ec623e658"
+   }
+file 600 repositories/<KEY>/milestones/wi-1/events.jsonl
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "push_intent", "state": "PR_OPEN"}
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "pushed", "state": "PR_OPEN"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"]
+gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "0e59efb26a3c967592660921a03d421ec623e658", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+outside
+Work
+Reviewed
+Policy
+Workflow
+Initial commit
+  main
+* milestone/wi-1
+  remotes/origin/main
+  remotes/origin/milestone/wi-1
+== the forge says no JSON: the Workflow gets it as it is
+the record
+   '<JOB>' 'FINISHED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "pr_report"
+   observed_phase_after: "ACCEPTED"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "reported", "outcome": "reported", "pull_request": 1, "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658", "raw_sha256": "564739ea8fa5926d4fa5c9734fed462061960a22e6b8d5c06e94969d97891bf2", "refusal": null, "repository": "owner/name", "result": {"fact_id": "fact-1", "pr_review": "pr_review", "slot": "pr_reported"}, "row": "38f", "wait": null}
+   pre_state: as before
+   protocol: as before
+   schema_version: 1
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "pr_report": {"outcome": "reported", "raw_sha256": "564739ea8fa5926d4fa5c9734fed462061960a22e6b8d5c06e94969d97891bf2"}, "seq": 1, "v": 1}
+file 644 jobs/<JOB>/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "<TIME>",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658",
+       "query": "pr-list-v1",
+       "raw": "no\n",
+       "raw_sha256": "564739ea8fa5926d4fa5c9734fed462061960a22e6b8d5c06e94969d97891bf2",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:<JOB>"
+   }
+   (no end of line)
+file 644 repositories/<KEY>/milestones/wi-1.json
+   {
+     "binding_generation": 1,
+     "branch": "milestone/wi-1",
+     "branch_point": "0e59efb26a3c967592660921a03d421ec623e658",
+     "last_observation": {
+       "behind": 0,
+       "fresh": true,
+       "gate": {
+         "code": null,
+         "streak": 1
+       },
+       "observed_at": "<TIME>",
+       "push": {
+         "intent": "<HEAD>",
+         "outcome": "<HEAD>"
+       },
+       "remote_branch": "<HEAD>",
+       "remote_trunk": "045dac24827d1083496b2dd6828c728ba13ee753",
+       "tip": "<HEAD>"
+     },
+     "merged_head": null,
+     "policy": {
+       "raw": "{\n  \"schema_version\": 1,\n  \"trunk\": {\n    \"branch\": \"main\",\n    \"remote\": \"origin\"\n  },\n  \"forge\": {\n    \"kind\": \"github\",\n    \"repository\": \"owner/name\"\n  },\n  \"milestone_branches\": {\n    \"enabled\": true,\n    \"branch_format\": \"milestone/{work_item_id}\",\n    \"pull_request\": {\n      \"draft\": true,\n      \"ready_requires_green_checks\": true\n    }\n  },\n  \"release\": {\n    \"enabled\": false,\n    \"trigger\": \"conventional_commit\",\n    \"version_scheme\": \"semver\",\n    \"tag_format\": \"v{version}\",\n    \"abandoned_tags\": [],\n    \"build\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"build\",\n        \"{version}\",\n        \"{commit}\"\n      ],\n      \"env\": {\n        \"BUILD_TAG\": \"{tag}\"\n      }\n    },\n    \"verify\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"verify\",\n        \"{artifact}\",\n        \"{version}\",\n        \"{commit}\",\n        \"{tag}\"\n      ]\n    },\n    \"artifacts\": {\n      \"paths\": [\n        \"dist/pkg-{version}.txt\"\n      ],\n      \"checksums\": \"SHA256SUMS\"\n    },\n    \"publication\": {\n      \"kind\": \"github_release\",\n      \"title\": \"Release {tag}\",\n      \"notes\": \"pkg {tag}\\n\"\n    },\n    \"change_types\": {\n      \"feat\": \"minor\",\n      \"fix\": \"patch\",\n      \"docs\": \"none\",\n      \"chore\": \"none\"\n    }\n  }\n}\n",
+       "sha256": "ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809",
+       "snapshot": {
+         "forge": {
+           "kind": "github",
+           "repository": "owner/name"
+         },
+         "milestone_branches": {
+           "branch_format": "milestone/{work_item_id}",
+           "enabled": true,
+           "pull_request": {
+             "draft": true,
+             "ready_requires_green_checks": true
+           }
+         },
+         "release": {
+           "abandoned_tags": [],
+           "artifacts": {
+             "checksums": "SHA256SUMS",
+             "paths": [
+               "dist/pkg-{version}.txt"
+             ]
+           },
+           "build": {
+             "argv": [
+               "tool",
+               "build",
+               "{version}",
+               "{commit}"
+             ],
+             "env": {
+               "BUILD_TAG": "{tag}"
+             },
+             "kind": "command"
+           },
+           "change_types": {
+             "chore": "none",
+             "docs": "none",
+             "feat": "minor",
+             "fix": "patch"
+           },
+           "enabled": false,
+           "publication": {
+             "kind": "github_release",
+             "notes": "pkg {tag}\n",
+             "title": "Release {tag}"
+           },
+           "tag_format": "v{version}",
+           "trigger": "conventional_commit",
+           "verify": {
+             "argv": [
+               "tool",
+               "verify",
+               "{artifact}",
+               "{version}",
+               "{commit}",
+               "{tag}"
+             ],
+             "kind": "command"
+           },
+           "version_scheme": "semver"
+         },
+         "schema_version": 1,
+         "trunk": {
+           "branch": "main",
+           "remote": "origin"
+         }
+       }
+     },
+     "pr": {
+       "head_oid": "f8722c887768540a2e38b7f8aded703f111b65bf",
+       "is_draft": true,
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1"
+     },
+     "repository": {
+       "common_dir": "<ROOT>/repo/.git",
+       "forge_repository": "owner/name",
+       "remote": "origin",
+       "remote_url": "../origin.git",
+       "worktree_root": "<ROOT>/repo"
+     },
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "superseded_prs": [],
+     "trunk": "main",
+     "updated_at": "<TIME>",
+     "work_item_id": "wi-1",
+     "workflow_base_commit": "0e59efb26a3c967592660921a03d421ec623e658"
+   }
+file 600 repositories/<KEY>/milestones/wi-1/events.jsonl
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "push_intent", "state": "PR_OPEN"}
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "pushed", "state": "PR_OPEN"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/<JOB>/pr-review-result.json", "--run-ref", "controller:<JOB>"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"<TIME>\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"0e59efb26a3c967592660921a03d421ec623e658\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"no\\n\",\n    \"raw_sha256\": \"564739ea8fa5926d4fa5c9734fed462061960a22e6b8d5c06e94969d97891bf2\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:<JOB>\"\n}"}
+gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"]
+gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "0e59efb26a3c967592660921a03d421ec623e658", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+outside
+Work
+Reviewed
+Policy
+Workflow
+Initial commit
+  main
+* milestone/wi-1
+  remotes/origin/main
+  remotes/origin/milestone/wi-1
+== the forge says no JSON, and the Workflow refuses that
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "pr_report_refused: the Workflow refused the report (WorkflowProtocolRefusedError: protocol record-external-result was refused (forge_unparseable): the raw output is not JSON); nothing was written. The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   kind: "pr_report"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "protocol record-external-result was refused (forge_unparseable): the raw output is not JSON", "outcome": "refused", "pull_request": 1, "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658", "raw_sha256": "564739ea8fa5926d4fa5c9734fed462061960a22e6b8d5c06e94969d97891bf2", "refusal": {"code": "WorkflowProtocolRefusedError", "message": "protocol record-external-result was refused (forge_unparseable): the raw output is not JSON"}, "repository": "owner/name", "result": null, "row": "38f", "wait": null}
+   pre_state: as before
+   protocol: as before
+   protocol_gate: {"action_id": "pr.review.external", "code": "pr_report_refused", "disposition": "external_gate", "reason_code": "awaiting_pr_fact", "row": "38f"}
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "pr_report": {"outcome": "refused", "raw_sha256": "564739ea8fa5926d4fa5c9734fed462061960a22e6b8d5c06e94969d97891bf2"}, "seq": 1, "v": 1}
+file 644 jobs/<JOB>/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "<TIME>",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658",
+       "query": "pr-list-v1",
+       "raw": "no\n",
+       "raw_sha256": "564739ea8fa5926d4fa5c9734fed462061960a22e6b8d5c06e94969d97891bf2",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:<JOB>"
+   }
+   (no end of line)
+file 644 repositories/<KEY>/milestones/wi-1.json
+   {
+     "binding_generation": 1,
+     "branch": "milestone/wi-1",
+     "branch_point": "0e59efb26a3c967592660921a03d421ec623e658",
+     "last_observation": {
+       "behind": 0,
+       "fresh": true,
+       "gate": {
+         "code": null,
+         "streak": 1
+       },
+       "observed_at": "<TIME>",
+       "push": {
+         "intent": "<HEAD>",
+         "outcome": "<HEAD>"
+       },
+       "remote_branch": "<HEAD>",
+       "remote_trunk": "045dac24827d1083496b2dd6828c728ba13ee753",
+       "tip": "<HEAD>"
+     },
+     "merged_head": null,
+     "policy": {
+       "raw": "{\n  \"schema_version\": 1,\n  \"trunk\": {\n    \"branch\": \"main\",\n    \"remote\": \"origin\"\n  },\n  \"forge\": {\n    \"kind\": \"github\",\n    \"repository\": \"owner/name\"\n  },\n  \"milestone_branches\": {\n    \"enabled\": true,\n    \"branch_format\": \"milestone/{work_item_id}\",\n    \"pull_request\": {\n      \"draft\": true,\n      \"ready_requires_green_checks\": true\n    }\n  },\n  \"release\": {\n    \"enabled\": false,\n    \"trigger\": \"conventional_commit\",\n    \"version_scheme\": \"semver\",\n    \"tag_format\": \"v{version}\",\n    \"abandoned_tags\": [],\n    \"build\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"build\",\n        \"{version}\",\n        \"{commit}\"\n      ],\n      \"env\": {\n        \"BUILD_TAG\": \"{tag}\"\n      }\n    },\n    \"verify\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"verify\",\n        \"{artifact}\",\n        \"{version}\",\n        \"{commit}\",\n        \"{tag}\"\n      ]\n    },\n    \"artifacts\": {\n      \"paths\": [\n        \"dist/pkg-{version}.txt\"\n      ],\n      \"checksums\": \"SHA256SUMS\"\n    },\n    \"publication\": {\n      \"kind\": \"github_release\",\n      \"title\": \"Release {tag}\",\n      \"notes\": \"pkg {tag}\\n\"\n    },\n    \"change_types\": {\n      \"feat\": \"minor\",\n      \"fix\": \"patch\",\n      \"docs\": \"none\",\n      \"chore\": \"none\"\n    }\n  }\n}\n",
+       "sha256": "ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809",
+       "snapshot": {
+         "forge": {
+           "kind": "github",
+           "repository": "owner/name"
+         },
+         "milestone_branches": {
+           "branch_format": "milestone/{work_item_id}",
+           "enabled": true,
+           "pull_request": {
+             "draft": true,
+             "ready_requires_green_checks": true
+           }
+         },
+         "release": {
+           "abandoned_tags": [],
+           "artifacts": {
+             "checksums": "SHA256SUMS",
+             "paths": [
+               "dist/pkg-{version}.txt"
+             ]
+           },
+           "build": {
+             "argv": [
+               "tool",
+               "build",
+               "{version}",
+               "{commit}"
+             ],
+             "env": {
+               "BUILD_TAG": "{tag}"
+             },
+             "kind": "command"
+           },
+           "change_types": {
+             "chore": "none",
+             "docs": "none",
+             "feat": "minor",
+             "fix": "patch"
+           },
+           "enabled": false,
+           "publication": {
+             "kind": "github_release",
+             "notes": "pkg {tag}\n",
+             "title": "Release {tag}"
+           },
+           "tag_format": "v{version}",
+           "trigger": "conventional_commit",
+           "verify": {
+             "argv": [
+               "tool",
+               "verify",
+               "{artifact}",
+               "{version}",
+               "{commit}",
+               "{tag}"
+             ],
+             "kind": "command"
+           },
+           "version_scheme": "semver"
+         },
+         "schema_version": 1,
+         "trunk": {
+           "branch": "main",
+           "remote": "origin"
+         }
+       }
+     },
+     "pr": {
+       "head_oid": "f8722c887768540a2e38b7f8aded703f111b65bf",
+       "is_draft": true,
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1"
+     },
+     "repository": {
+       "common_dir": "<ROOT>/repo/.git",
+       "forge_repository": "owner/name",
+       "remote": "origin",
+       "remote_url": "../origin.git",
+       "worktree_root": "<ROOT>/repo"
+     },
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "superseded_prs": [],
+     "trunk": "main",
+     "updated_at": "<TIME>",
+     "work_item_id": "wi-1",
+     "workflow_base_commit": "0e59efb26a3c967592660921a03d421ec623e658"
+   }
+file 600 repositories/<KEY>/milestones/wi-1/events.jsonl
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "push_intent", "state": "PR_OPEN"}
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "pushed", "state": "PR_OPEN"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/<JOB>/pr-review-result.json", "--run-ref", "controller:<JOB>"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"<TIME>\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"0e59efb26a3c967592660921a03d421ec623e658\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"no\\n\",\n    \"raw_sha256\": \"564739ea8fa5926d4fa5c9734fed462061960a22e6b8d5c06e94969d97891bf2\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:<JOB>\"\n}"}
+gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"]
+gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "0e59efb26a3c967592660921a03d421ec623e658", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+outside
+Work
+Reviewed
+Policy
+Workflow
+Initial commit
+  main
+* milestone/wi-1
+  remotes/origin/main
+  remotes/origin/milestone/wi-1
+== there is no record of a pull request: the gate stays
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "cfa93336f3c6921f778be82eb897e10d56eae102e2253a889ecf9ce7b9f1426e", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol_gate: {"action_id": "pr.review.external", "code": null, "disposition": "external_gate", "reason_code": "awaiting_pr_fact", "row": "38f"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"], "kind": "slash_command", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "seq": 1, "v": 1, "what_is_required": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== there is none, and the functional test is a person's
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "awaiting evidence; action: functional.evidence.external; satisfied by: functional_evidence", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pre_state: as before
+   protocol_gate: {"action_id": "functional.evidence.external", "code": null, "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "slash_command", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: awaiting evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: awaiting evidence", "seq": 1, "v": 1, "what_is_required": "awaiting evidence; action: functional.evidence.external; satisfied by: functional_evidence"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== the Workflow refuses it
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "pr_report_refused: the Workflow refused the report (WorkflowProtocolRefusedError: protocol record-external-result was refused (stale_basis): no); nothing was written. The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   kind: "pr_report"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "protocol record-external-result was refused (stale_basis): no", "outcome": "refused", "pull_request": 1, "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658", "raw_sha256": "0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da", "refusal": {"code": "WorkflowProtocolRefusedError", "message": "protocol record-external-result was refused (stale_basis): no"}, "repository": "owner/name", "result": null, "row": "38f", "wait": null}
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol: as before
+   protocol_gate: {"action_id": "pr.review.external", "code": "pr_report_refused", "disposition": "external_gate", "reason_code": "awaiting_pr_fact", "row": "38f"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": "pr.report", "declined": false, "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"], "kind": "pr_report", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "pr_report": {"outcome": "refused", "raw_sha256": "0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da"}, "seq": 1, "v": 1}
+file 644 jobs/<JOB>/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "<TIME>",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "0e59efb26a3c967592660921a03d421ec623e658",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 1, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}]}]",
+       "raw_sha256": "0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:<JOB>"
+   }
+   (no end of line)
+file 644 repositories/<KEY>/milestones/wi-1.json
+   {
+     "binding_generation": 1,
+     "branch": "milestone/wi-1",
+     "branch_point": "0e59efb26a3c967592660921a03d421ec623e658",
+     "last_observation": {
+       "behind": 0,
+       "fresh": true,
+       "gate": {
+         "code": null,
+         "streak": 1
+       },
+       "observed_at": "<TIME>",
+       "push": {
+         "intent": "<HEAD>",
+         "outcome": "<HEAD>"
+       },
+       "remote_branch": "<HEAD>",
+       "remote_trunk": "045dac24827d1083496b2dd6828c728ba13ee753",
+       "tip": "<HEAD>"
+     },
+     "merged_head": null,
+     "policy": {
+       "raw": "{\n  \"schema_version\": 1,\n  \"trunk\": {\n    \"branch\": \"main\",\n    \"remote\": \"origin\"\n  },\n  \"forge\": {\n    \"kind\": \"github\",\n    \"repository\": \"owner/name\"\n  },\n  \"milestone_branches\": {\n    \"enabled\": true,\n    \"branch_format\": \"milestone/{work_item_id}\",\n    \"pull_request\": {\n      \"draft\": true,\n      \"ready_requires_green_checks\": true\n    }\n  },\n  \"release\": {\n    \"enabled\": false,\n    \"trigger\": \"conventional_commit\",\n    \"version_scheme\": \"semver\",\n    \"tag_format\": \"v{version}\",\n    \"abandoned_tags\": [],\n    \"build\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"build\",\n        \"{version}\",\n        \"{commit}\"\n      ],\n      \"env\": {\n        \"BUILD_TAG\": \"{tag}\"\n      }\n    },\n    \"verify\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"verify\",\n        \"{artifact}\",\n        \"{version}\",\n        \"{commit}\",\n        \"{tag}\"\n      ]\n    },\n    \"artifacts\": {\n      \"paths\": [\n        \"dist/pkg-{version}.txt\"\n      ],\n      \"checksums\": \"SHA256SUMS\"\n    },\n    \"publication\": {\n      \"kind\": \"github_release\",\n      \"title\": \"Release {tag}\",\n      \"notes\": \"pkg {tag}\\n\"\n    },\n    \"change_types\": {\n      \"feat\": \"minor\",\n      \"fix\": \"patch\",\n      \"docs\": \"none\",\n      \"chore\": \"none\"\n    }\n  }\n}\n",
+       "sha256": "ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809",
+       "snapshot": {
+         "forge": {
+           "kind": "github",
+           "repository": "owner/name"
+         },
+         "milestone_branches": {
+           "branch_format": "milestone/{work_item_id}",
+           "enabled": true,
+           "pull_request": {
+             "draft": true,
+             "ready_requires_green_checks": true
+           }
+         },
+         "release": {
+           "abandoned_tags": [],
+           "artifacts": {
+             "checksums": "SHA256SUMS",
+             "paths": [
+               "dist/pkg-{version}.txt"
+             ]
+           },
+           "build": {
+             "argv": [
+               "tool",
+               "build",
+               "{version}",
+               "{commit}"
+             ],
+             "env": {
+               "BUILD_TAG": "{tag}"
+             },
+             "kind": "command"
+           },
+           "change_types": {
+             "chore": "none",
+             "docs": "none",
+             "feat": "minor",
+             "fix": "patch"
+           },
+           "enabled": false,
+           "publication": {
+             "kind": "github_release",
+             "notes": "pkg {tag}\n",
+             "title": "Release {tag}"
+           },
+           "tag_format": "v{version}",
+           "trigger": "conventional_commit",
+           "verify": {
+             "argv": [
+               "tool",
+               "verify",
+               "{artifact}",
+               "{version}",
+               "{commit}",
+               "{tag}"
+             ],
+             "kind": "command"
+           },
+           "version_scheme": "semver"
+         },
+         "schema_version": 1,
+         "trunk": {
+           "branch": "main",
+           "remote": "origin"
+         }
+       }
+     },
+     "pr": {
+       "head_oid": "f8722c887768540a2e38b7f8aded703f111b65bf",
+       "is_draft": true,
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1"
+     },
+     "repository": {
+       "common_dir": "<ROOT>/repo/.git",
+       "forge_repository": "owner/name",
+       "remote": "origin",
+       "remote_url": "../origin.git",
+       "worktree_root": "<ROOT>/repo"
+     },
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "superseded_prs": [],
+     "trunk": "main",
+     "updated_at": "<TIME>",
+     "work_item_id": "wi-1",
+     "workflow_base_commit": "0e59efb26a3c967592660921a03d421ec623e658"
+   }
+file 600 repositories/<KEY>/milestones/wi-1/events.jsonl
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "push_intent", "state": "PR_OPEN"}
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "pushed", "state": "PR_OPEN"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/<JOB>/pr-review-result.json", "--run-ref", "controller:<JOB>"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"<TIME>\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"0e59efb26a3c967592660921a03d421ec623e658\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"[{\\\"number\\\": 1, \\\"state\\\": \\\"OPEN\\\", \\\"reviewDecision\\\": null, \\\"statusCheckRollup\\\": [{\\\"conclusion\\\": \\\"SUCCESS\\\", \\\"status\\\": \\\"COMPLETED\\\"}]}]\",\n    \"raw_sha256\": \"0f271fbf6aec90507e6591487adc7d03a168ac3e42a0cc33bece1a2da81dd5da\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:<JOB>\"\n}"}
+gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"]
+gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "0e59efb26a3c967592660921a03d421ec623e658", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+outside
+Work
+Reviewed
+Policy
+Workflow
+Initial commit
+  main
+* milestone/wi-1
+  remotes/origin/main
+  remotes/origin/milestone/wi-1

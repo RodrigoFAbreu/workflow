@@ -1,0 +1,107 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "a gate",
+   "asks": "checkpoint",
+   "given": {
+    "preflight": {
+     "gate": {
+      "code": "dirty_tree",
+      "work_item_id": "wi-1",
+      "branch": "milestone/wi-1",
+      "message": "commit first",
+      "exits": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "note": "a gate without an item that can be waited for",
+   "asks": "checkpoint",
+   "given": {
+    "preflight": {
+     "gate": {
+      "code": "release_pending",
+      "message": "wait",
+      "waitable": true
+     }
+    }
+   }
+  },
+  {
+   "note": "a milestone is closed out",
+   "asks": "checkpoint",
+   "given": {
+    "preflight": {
+     "proceed": {
+      "stop": true,
+      "action": "closed_out",
+      "binding": {
+       "schema_version": 1,
+       "state": "BRANCH_BOUND",
+       "work_item_id": "wi-1",
+       "branch": "milestone/wi-1",
+       "trunk": "main",
+       "binding_generation": 1,
+       "repository": {
+        "forge_repository": "owner/name"
+       },
+       "bound_at": "2026-01-01T00:00:00Z",
+       "release": {
+        "version": "1.2.0",
+        "tag": "v1.2.0"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "another release is installed",
+   "asks": "checkpoint",
+   "given": {
+    "workflow_version": "2.11.0",
+    "preflight_events": [
+     "closed"
+    ],
+    "preflight": {
+     "proceed": {
+      "action": "closed_out"
+     }
+    }
+   }
+  },
+  {
+   "note": "a gate in front of another release",
+   "asks": "checkpoint",
+   "given": {
+    "workflow_version": "2.11.0",
+    "preflight": {
+     "gate": {
+      "code": "dirty_tree",
+      "work_item_id": "wi-1",
+      "branch": "milestone/wi-1",
+      "message": "commit first",
+      "exits": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "note": "another script",
+   "asks": "checkpoint",
+   "given": {
+    "digests": {
+     "scripts/workflow_protocol.py": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   }
+  }
+ ]
+}

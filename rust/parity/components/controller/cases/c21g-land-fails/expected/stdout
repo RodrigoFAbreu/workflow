@@ -1,0 +1,267 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s1/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s1/m", "<ROOT>/s1/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s1/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/s1/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/s1/rt/jobs/job1.json'"
+== ["sh", "cd s1/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cd s1/rt/jobs && ls -A . job1; test -d job1.json && rmdir job1.json && echo '{}' > job1.json || true"]
+ok ".:"
+ok "job1.json"
+ok ""
+== ["show", "<ROOT>/s1/rt", "job1"]
+ok {"record": {}, "events": []}
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s2/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s2/m", "<ROOT>/s2/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s2/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "landing_error", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the intent could not be recorded: [Errno 21] Is a directory: '<ROOT>/s2/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/s2/rt/jobs/job1.json'"}}
+== ["sh", "cd s2/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cd s2/rt/jobs && ls -A . job1; test -d job1.json && rmdir job1.json && echo '{}' > job1.json || true"]
+ok ".:"
+ok "job1"
+ok "job1.json"
+ok ""
+ok "job1:"
+ok "events.jsonl"
+ok ""
+== ["show", "<ROOT>/s2/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s2/rt/worker/job1/tree"}, "implementer": false, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "landing_error", "clone_kept": true, "commits": [], "dirty": [], "message": "the intent could not be recorded: [Errno 21] Is a directory: '<ROOT>/s2/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/s2/rt/jobs/job1.json'", "moved": false, "outcome": "refused", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 5, "job_id": "job1", "later_field": [1], "reconciliation_evidence": {"cause": "landing_error", "clone": "<ROOT>/s2/rt/worker/job1/tree", "code": "CodexLandingRefused", "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "landing_error", "clone_kept": true, "commits": [], "dirty": [], "message": "the intent could not be recorded: [Errno 21] Is a directory: '<ROOT>/s2/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/s2/rt/jobs/job1.json'", "moved": false, "outcome": "refused", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}, "message": "the intent could not be recorded: [Errno 21] Is a directory: '<ROOT>/s2/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/s2/rt/jobs/job1.json'"}, "schema_version": 1, "status": "FAILED", "target_repo": "<ROOT>/s2/m", "transition_verified": false, "updated_at": "2026-01-02T03:04:08Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:09Z", "cause": "landing_error", "error": "CodexLandingRefused", "event": "failed", "job_id": "job1", "seq": 5, "v": 1}]}
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s3/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s3/m", "<ROOT>/s3/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s3/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/s3/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/s3/rt/jobs/job1.json'"
+== ["sh", "cd s3/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/config.toml"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/home"
+ok "../rt/worker/job1/last-message.md"
+ok "../rt/worker/job1/scratch"
+ok "../rt/worker/job1/scratch/tmp"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cd s3/rt/jobs && ls -A . job1; test -d job1.json && rmdir job1.json && echo '{}' > job1.json || true"]
+ok ".:"
+ok "job1"
+ok "job1.json"
+ok ""
+ok "job1:"
+ok "events.jsonl"
+ok ""
+== ["show", "<ROOT>/s3/rt", "job1"]
+ok {"record": {}, "events": [{"at": "2026-01-02T03:04:11Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}]}
+== ["sh", "cp -r t s4"]
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s4/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s4/m", "<ROOT>/s4/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s4/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/s4/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/s4/rt/jobs/job1.json'"
+== ["sh", "cd s4/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/config.toml"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/home"
+ok "../rt/worker/job1/last-message.md"
+ok "../rt/worker/job1/scratch"
+ok "../rt/worker/job1/scratch/tmp"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cd s4/rt/jobs && ls -A . job1; test -d job1.json && rmdir job1.json && echo '{}' > job1.json || true"]
+ok ".:"
+ok "job1"
+ok "job1.json"
+ok ""
+ok "job1:"
+ok "events.jsonl"
+ok ""
+== ["show", "<ROOT>/s4/rt", "job1"]
+ok {"record": {}, "events": [{"at": "2026-01-02T03:04:14Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}]}
+== ["sh", "cp -r t s5"]
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s5/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s5/m", "<ROOT>/s5/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s5/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/s5/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/s5/rt/jobs/job1.json'"
+== ["sh", "cd s5/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/config.toml"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/home"
+ok "../rt/worker/job1/last-message.md"
+ok "../rt/worker/job1/scratch"
+ok "../rt/worker/job1/scratch/tmp"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cd s5/rt/jobs && ls -A . job1; test -d job1.json && rmdir job1.json && echo '{}' > job1.json || true"]
+ok ".:"
+ok "job1"
+ok "job1.json"
+ok ""
+ok "job1:"
+ok "events.jsonl"
+ok ""
+== ["show", "<ROOT>/s5/rt", "job1"]
+ok {"record": {}, "events": [{"at": "2026-01-02T03:04:17Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}]}
+== ["sh", "cp -r t s6"]
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s6/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s6/m", "<ROOT>/s6/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s6/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "landing_error", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "an unexpected failure: git rev-parse could not run: [Errno 2] No such file or directory: 'git'"}}
+== ["sh", "cd s6/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cd s6/rt/jobs && ls -A . job1; test -d job1.json && rmdir job1.json && echo '{}' > job1.json || true"]
+ok ".:"
+ok "job1"
+ok "job1.json"
+ok ""
+ok "job1:"
+ok "events.jsonl"
+ok ""
+== ["show", "<ROOT>/s6/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s6/rt/worker/job1/tree"}, "implementer": false, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "landing_error", "clone_kept": true, "commits": [], "dirty": [], "message": "an unexpected failure: git rev-parse could not run: [Errno 2] No such file or directory: 'git'", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}}, "event_seq": 5, "job_id": "job1", "later_field": [1], "reconciliation_evidence": {"cause": "landing_error", "clone": "<ROOT>/s6/rt/worker/job1/tree", "code": "CodexLandingRefused", "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "landing_error", "clone_kept": true, "commits": [], "dirty": [], "message": "an unexpected failure: git rev-parse could not run: [Errno 2] No such file or directory: 'git'", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}, "message": "an unexpected failure: git rev-parse could not run: [Errno 2] No such file or directory: 'git'"}, "schema_version": 1, "status": "FAILED", "target_repo": "<ROOT>/s6/m", "transition_verified": false, "updated_at": "2026-01-02T03:04:19Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:20Z", "cause": "landing_error", "error": "CodexLandingRefused", "event": "failed", "job_id": "job1", "seq": 5, "v": 1}]}
+== ["sh", "cp -r t s7"]
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s7/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s7/m", "<ROOT>/s7/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s7/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "fetch_failed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the fetch from the clone failed: git fetch could not run: [Errno 2] No such file or directory: 'git'"}}
+== ["sh", "cd s7/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cd s7/rt/jobs && ls -A . job1; test -d job1.json && rmdir job1.json && echo '{}' > job1.json || true"]
+ok ".:"
+ok "job1"
+ok "job1.json"
+ok ""
+ok "job1:"
+ok "events.jsonl"
+ok ""
+== ["show", "<ROOT>/s7/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s7/rt/worker/job1/tree"}, "implementer": false, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "fetch_failed", "clone_kept": true, "commits": [], "dirty": [], "message": "the fetch from the clone failed: git fetch could not run: [Errno 2] No such file or directory: 'git'", "moved": false, "outcome": "refused", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 6, "job_id": "job1", "later_field": [1], "reconciliation_evidence": {"cause": "fetch_failed", "clone": "<ROOT>/s7/rt/worker/job1/tree", "code": "CodexLandingRefused", "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "fetch_failed", "clone_kept": true, "commits": [], "dirty": [], "message": "the fetch from the clone failed: git fetch could not run: [Errno 2] No such file or directory: 'git'", "moved": false, "outcome": "refused", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}, "message": "the fetch from the clone failed: git fetch could not run: [Errno 2] No such file or directory: 'git'"}, "schema_version": 1, "status": "FAILED", "target_repo": "<ROOT>/s7/m", "transition_verified": false, "updated_at": "2026-01-02T03:04:23Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:22Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}, {"at": "2026-01-02T03:04:24Z", "cause": "fetch_failed", "error": "CodexLandingRefused", "event": "failed", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cp -r t s8"]
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s8/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s8/m", "<ROOT>/s8/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s8/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "fast_forward_failed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the merge failed with the branch at the base: git merge could not run: [Errno 2] No such file or directory: 'git'"}}
+== ["sh", "cd s8/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cd s8/rt/jobs && ls -A . job1; test -d job1.json && rmdir job1.json && echo '{}' > job1.json || true"]
+ok ".:"
+ok "job1"
+ok "job1.json"
+ok ""
+ok "job1:"
+ok "events.jsonl"
+ok ""
+== ["show", "<ROOT>/s8/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s8/rt/worker/job1/tree"}, "implementer": false, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "fast_forward_failed", "clone_kept": true, "commits": [], "dirty": [], "message": "the merge failed with the branch at the base: git merge could not run: [Errno 2] No such file or directory: 'git'", "moved": false, "outcome": "refused", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 6, "job_id": "job1", "later_field": [1], "reconciliation_evidence": {"cause": "fast_forward_failed", "clone": "<ROOT>/s8/rt/worker/job1/tree", "code": "CodexLandingRefused", "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "fast_forward_failed", "clone_kept": true, "commits": [], "dirty": [], "message": "the merge failed with the branch at the base: git merge could not run: [Errno 2] No such file or directory: 'git'", "moved": false, "outcome": "refused", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}, "message": "the merge failed with the branch at the base: git merge could not run: [Errno 2] No such file or directory: 'git'"}, "schema_version": 1, "status": "FAILED", "target_repo": "<ROOT>/s8/m", "transition_verified": false, "updated_at": "2026-01-02T03:04:27Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:26Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}, {"at": "2026-01-02T03:04:28Z", "cause": "fast_forward_failed", "error": "CodexLandingRefused", "event": "failed", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cp -r t s9"]
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s9/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s9/m", "<ROOT>/s9/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s9/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {}, "
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}
+== ["sh", "cd s9/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["show", "<ROOT>/s9/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {}, "implementer": false, "landing": {"base": "", "branch": "", "cause": "landing_error", "clone_kept": true, "commits": [], "dirty": [], "message": "the record holds no usable clone block", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}}, "event_seq": 5, "job_id": "job1", "later_field": [1], "reconciliation_evidence": {"cause": "landing_error", "clone": null, "code": "CodexLandingRefused", "landing": {"base": "", "branch": "", "cause": "landing_error", "clone_kept": true, "commits": [], "dirty": [], "message": "the record holds no usable clone block", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}, "message": "the record holds no usable clone block"}, "schema_version": 1, "status": "FAILED", "target_repo": "<ROOT>/s9/m", "transition_verified": false, "updated_at": "2026-01-02T03:04:29Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:30Z", "cause": "landing_error", "error": "CodexLandingRefused", "event": "failed", "job_id": "job1", "seq": 5, "v": 1}]}
+== ["sh", "cp -r t s10"]
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s10/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s10/m", "<ROOT>/s10/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s10/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}
+== ["sh", "cd s10/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["show", "<ROOT>/s10/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "path": "/x"}, "implementer": false, "landing": {"base": "", "branch": "", "cause": "landing_error", "clone_kept": true, "commits": [], "dirty": [], "message": "the record holds no usable clone block", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}}, "event_seq": 5, "job_id": "job1", "later_field": [1], "reconciliation_evidence": {"cause": "landing_error", "clone": "/x", "code": "CodexLandingRefused", "landing": {"base": "", "branch": "", "cause": "landing_error", "clone_kept": true, "commits": [], "dirty": [], "message": "the record holds no usable clone block", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}, "message": "the record holds no usable clone block"}, "schema_version": 1, "status": "FAILED", "target_repo": "<ROOT>/s10/m", "transition_verified": false, "updated_at": "2026-01-02T03:04:31Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:32Z", "cause": "landing_error", "error": "CodexLandingRefused", "event": "failed", "job_id": "job1", "seq": 5, "v": 1}]}

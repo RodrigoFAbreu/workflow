@@ -1,0 +1,77 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "a person decides",
+   "asks": "human",
+   "given": {}
+  },
+  {
+   "note": "the item is blocked",
+   "asks": "blocked",
+   "given": {}
+  },
+  {
+   "note": "the milestone is complete",
+   "asks": "complete",
+   "given": {}
+  },
+  {
+   "note": "an action that this Controller does not know",
+   "asks": "checkpoint",
+   "given": {},
+   "answer": {
+    "action": {
+     "id": "plan.new"
+    }
+   }
+  },
+  {
+   "note": "a newer Controller waits",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "rt/handoff.json": {
+     "state": "PENDING",
+     "generation": 6
+    }
+   }
+  },
+  {
+   "note": "the handoff is no concern of a gate",
+   "asks": "human",
+   "given": {},
+   "files": {
+    "rt/handoff.json": {
+     "state": "PENDING"
+    }
+   }
+  },
+  {
+   "note": "a file of a handoff that is not JSON",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "rt/handoff.json": "{"
+   }
+  },
+  {
+   "note": "the Workflow gives an error",
+   "asks": "checkpoint",
+   "given": {},
+   "flow": {
+    "next-action": [
+     {
+      "error": {
+       "code": "internal_error",
+       "message": "no",
+       "class": "internal",
+       "retryable": false,
+       "native": null
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

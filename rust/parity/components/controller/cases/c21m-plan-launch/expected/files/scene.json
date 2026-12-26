@@ -1,0 +1,131 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "plan",
+   "asks": "plan",
+   "given": {}
+  },
+  {
+   "note": "checkpoint",
+   "asks": "checkpoint",
+   "given": {}
+  },
+  {
+   "note": "self-review",
+   "asks": "self-review",
+   "given": {}
+  },
+  {
+   "note": "review-plan",
+   "asks": "review-plan",
+   "given": {}
+  },
+  {
+   "note": "apply-plan",
+   "asks": "apply-plan",
+   "given": {}
+  },
+  {
+   "note": "review-implementation",
+   "asks": "review-implementation",
+   "given": {}
+  },
+  {
+   "note": "apply-implementation",
+   "asks": "apply-implementation",
+   "given": {}
+  },
+  {
+   "note": "satisfy",
+   "asks": "satisfy",
+   "given": {}
+  },
+  {
+   "note": "a model and an effort for the role",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "model": "opus",
+       "effort": "high"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "another program and another permission mode",
+   "asks": "checkpoint",
+   "given": {
+    "claude_bin": "$root/c laude",
+    "permission_mode": "bypassPermissions"
+   }
+  },
+  {
+   "note": "an empty name of the program is none",
+   "asks": "checkpoint",
+   "given": {
+    "claude_bin": ""
+   }
+  },
+  {
+   "note": "a branch is bound",
+   "asks": "checkpoint",
+   "given": {
+    "preflight": {
+     "proceed": {
+      "binding": {
+       "schema_version": 1,
+       "state": "BRANCH_BOUND",
+       "work_item_id": "wi-1",
+       "branch": "milestone/wi-1",
+       "trunk": "main",
+       "binding_generation": 1,
+       "repository": {
+        "forge_repository": "owner/name"
+       },
+       "bound_at": "2026-01-01T00:00:00Z"
+      },
+      "action": "bound"
+     }
+    },
+    "preflight_events": [
+     "branch_bound"
+    ]
+   }
+  },
+  {
+   "note": "the environment has no tag, and a name that is not text",
+   "asks": "checkpoint",
+   "given": {
+    "environment": {
+     "A": "1",
+     "PYTHONPATH": ""
+    }
+   }
+  },
+  {
+   "note": "the item that was asked for",
+   "asks": "checkpoint",
+   "given": {
+    "work_item_id": "wi-1"
+   }
+  },
+  {
+   "note": "the preflight names the item",
+   "asks": "checkpoint",
+   "given": {
+    "work_item_id": "wi-0",
+    "preflight": {
+     "proceed": {
+      "work_item_override": "wi-1",
+      "action": "closed_out"
+     }
+    }
+   }
+  }
+ ]
+}

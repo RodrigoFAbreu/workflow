@@ -21,9 +21,9 @@ use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-
 use std::thread;
 use std::time::Duration;
+
 use workflow_core::entropy;
 use workflow_core::errors::WorkflowError;
 use workflow_core::git::{subprocess_run, GitEnv, GitError, SubprocessCall};

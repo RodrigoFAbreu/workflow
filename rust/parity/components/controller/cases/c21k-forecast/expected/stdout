@@ -1,0 +1,24 @@
+== forecast: a run
+#json {"row":"38e","head":"f71b16a1caf1edcac18777d3cffa532575c8b877","refused":[{"pattern":"*.pyc","reason":"a glob"}],"checklist_blob":"853582376f07c8160394b46062eca32433b35860","flows":["flow-1","flow-2"],"next":"run","detail":null,"rounds":0,"previous":null,"kept_sandboxes":[]}
+== forecast: the setting is off
+#json null
+== forecast: the last test has no block
+#json {"row":"38e","head":"f71b16a1caf1edcac18777d3cffa532575c8b877","refused":[{"pattern":"*.pyc","reason":"a glob"}],"checklist_blob":"853582376f07c8160394b46062eca32433b35860","flows":["flow-1","flow-2"],"next":"run","detail":null,"rounds":0,"previous":null,"kept_sandboxes":[]}
+== forecast: another gate
+#json null
+== forecast: an unreadable checklist
+#json {"row":"38e","head":"4b2640c0e415ecff431453c451fe8692b5cb6573","refused":[],"checklist_blob":null,"flows":[],"next":"checklist_unrecognised","detail":"no functional flow can be recognised in the 'Functional review checklist' section: the section is missing: write a heading named exactly 'Functional review checklist' (any heading level, any case). The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.","rounds":0,"previous":null,"kept_sandboxes":[]}
+== forecast: unchanged
+#json {"row":"38e","head":"f71b16a1caf1edcac18777d3cffa532575c8b877","refused":[{"pattern":"*.pyc","reason":"a glob"}],"checklist_blob":"853582376f07c8160394b46062eca32433b35860","flows":["flow-1","flow-2"],"next":"functional_unchanged","detail":"the gate awaits functional evidence","rounds":0,"previous":{"job_id":"old-0","outcome":"recorded","head":"f71b16a1caf1edcac18777d3cffa532575c8b877"},"kept_sandboxes":[]}
+== forecast: the bound
+#json {"row":"38e","head":"f71b16a1caf1edcac18777d3cffa532575c8b877","refused":[{"pattern":"*.pyc","reason":"a glob"}],"checklist_blob":"853582376f07c8160394b46062eca32433b35860","flows":["flow-1","flow-2"],"next":"functional_rounds_exhausted","detail":null,"rounds":4,"previous":{"job_id":"old-3","outcome":"findings","head":"0000000000000000000000000000000000000000"},"kept_sandboxes":[]}
+== forecast: the last test has little
+#json {"row":"38e","head":"f71b16a1caf1edcac18777d3cffa532575c8b877","refused":[{"pattern":"*.pyc","reason":"a glob"}],"checklist_blob":"853582376f07c8160394b46062eca32433b35860","flows":["flow-1","flow-2"],"next":"run","detail":null,"rounds":0,"previous":{"job_id":"old-0","outcome":7,"head":null},"kept_sandboxes":[]}
+== forecast: kept sandboxes and refused lines
+#json {"row":"38e","head":"c947b67d5e20819c3d2f75dcfa50fc2206969760","refused":[{"pattern":"*.pyc","reason":"a glob"},{"pattern":"!keep","reason":"a negation"}],"checklist_blob":"853582376f07c8160394b46062eca32433b35860","flows":["flow-1","flow-2"],"next":"run","detail":null,"rounds":0,"previous":null,"kept_sandboxes":["a","b"]}
+== forecast: no commit
+#json {"raised":"TypeError: expected str, bytes or os.PathLike object, not NoneType"}
+== forecast: no repository
+#json {"refused":{"class":"GitOperationError","message":"git symbolic-ref failed (exit 128): fatal: not a git repository (or any of the parent directories): .git","evidence":{"argv":["git","-C","<ROOT>/repo","symbolic-ref","-q","HEAD"],"exit_code":128,"stderr":"fatal: not a git repository (or any of the parent directories): .git"}}}
+== forecast: records that nobody can read
+#json {"row":"38e","head":"f71b16a1caf1edcac18777d3cffa532575c8b877","refused":[{"pattern":"*.pyc","reason":"a glob"}],"checklist_blob":"853582376f07c8160394b46062eca32433b35860","flows":["flow-1","flow-2"],"next":"run","detail":null,"rounds":0,"previous":null,"kept_sandboxes":[]}

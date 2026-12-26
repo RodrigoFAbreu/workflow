@@ -1,4 +1,11 @@
-# The Controller's defect register: what the port reads with Git.
+# The Controller's defect register: what the port reads with Git, and what it checks at the end of a job of Codex.
+
+[[defect]]
+id = "DIV-CONTROLLER-GENERATOR-BRANCH"
+kind = "divergence"
+description = "D-009: the branch that a job is bound to is looked at again when the job ends."
+link = "docs/rust-port/DECISIONS.md"
+cases = []
 
 [[defect]]
 id = "DIV-CONTROLLER-GIT-SETTINGS"
@@ -12,4 +19,4 @@ id = "DIV-CONTROLLER-CARRY-INDEX"
 kind = "divergence"
 description = "D-009: before a carry the clone and its index are checked, and so is a clone before its work is counted."
 link = "docs/rust-port/DECISIONS.md"
-cases = ["c20b-check-out", "c20b-recover", "c19b-unfinished-work"]
+cases = ["c20b-check-out", "c20b-recover", "c19b-unfinished-work", "c21g-stops-land-kept", "c21g-stops-recover-kept", "c21m-step-codex-clone"]

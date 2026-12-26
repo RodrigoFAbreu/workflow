@@ -1,0 +1,536 @@
+== plan: the bundle is generated, and the next review can start
+the record
+   '<JOB>' 'FINISHED' None {}
+said the next review can start: AWAITING_LOCAL_PLAN_REVIEW
+
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_carry: {"base_commit": "<HEAD>", "clone": {"base": "<HEAD>", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": []}, "head": "<HEAD>", "path": "<ROOT>/rt/worker/<JOB>/tree", "refs": ["refs/heads/main"]}, "dirty_at_start": ["docs/ai-workflow/WORKFLOW_STATE.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/wi-1-PLAN.md"], "in_digests": {".ai-review/wi-1/current/CHANGED_FILES.txt": "c7695f8c102c2cc059faba726f1061d1c3d26de3da008e79831e7dcf0742079f", ".ai-review/wi-1/current/COMMITS.txt": "4b0c597176e1dc24ae98d41ce55d6d934f082e2d363952f7ac3af3f6a947972c", ".ai-review/wi-1/current/CONTEXT_FILES.txt": "d0919d5bb7576d4b1a495856f1e561985d1063a8e22c74dfb90a5267c165331d", ".ai-review/wi-1/current/DIFF.patch": "0d16550d9747051c6953cf1d94d6e5dfafd3e692fd1072563c111fbd79e9d9f6", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", ".ai-review/wi-1/current/MANIFEST.md": "28cb6c2d93264ee5bbb8b21682e8b03c29c0977ae74621976b054fa9164f18bc", ".ai-review/wi-1/current/PLAN.md": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f", ".ai-review/wi-1/current/REVIEW_REQUEST.md": "9bd10c50dcca2553d0e56cb2a2bf9619f19bd0204c23ad67e43f1be262d4b2a7", ".ai-review/wi-1/current/TEST_RESULTS.md": "65d0869b40156e73bcf6029606bbce41b1cee7a530950972db8d7304e88d0db6", ".ai-review/wi-1/current/files/README.md": "7595dc3d02e2cc6240b07b3f15b0aa5866ee8498d6496e27ad07ed69e3440486", ".ai-review/wi-1/current/files/docs/ai-workflow/WORKFLOW_STATE.json": "e63a02d66122ebd1ffad34e1dc7481e6471ee12d7f38b02e1cfc7fabe48c4a3e", ".ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-artifacts.json": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", ".ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-registry.json": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", ".ai-review/wi-1/current/files/docs/ai-workflow/requirements/wi-1-mapping.json": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", ".ai-review/wi-1/current/files/docs/ai-workflow/wi-1-PLAN.md": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f", ".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md": "fc3580ac8a3a927a4fc562566f74866a1e0fab176e683e7d19f84f52f32629ed", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt": "d0919d5bb7576d4b1a495856f1e561985d1063a8e22c74dfb90a5267c165331d", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": "9bd10c50dcca2553d0e56cb2a2bf9619f19bd0204c23ad67e43f1be262d4b2a7", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": "65d0869b40156e73bcf6029606bbce41b1cee7a530950972db8d7304e88d0db6", "docs/ai-workflow/WORKFLOW_STATE.json": "4f244f7746cd955b124a8f7b4348877b17250a607fc13aeff35abf2d6d35c6c1", "docs/ai-workflow/registry/wi-1-artifacts.json": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "docs/ai-workflow/registry/wi-1-registry.json": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", "docs/ai-workflow/requirements/wi-1-mapping.json": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "docs/ai-workflow/wi-1-PLAN.md": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f"}, "intent_to_add": ["docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/wi-1-PLAN.md"], "managed": {".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt": "d0919d5bb7576d4b1a495856f1e561985d1063a8e22c74dfb90a5267c165331d", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": "9bd10c50dcca2553d0e56cb2a2bf9619f19bd0204c23ad67e43f1be262d4b2a7", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": "65d0869b40156e73bcf6029606bbce41b1cee7a530950972db8d7304e88d0db6", "docs/ai-workflow/WORKFLOW_STATE.json": "4f244f7746cd955b124a8f7b4348877b17250a607fc13aeff35abf2d6d35c6c1", "docs/ai-workflow/registry/wi-1-artifacts.json": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "docs/ai-workflow/registry/wi-1-registry.json": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", "docs/ai-workflow/requirements/wi-1-mapping.json": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "docs/ai-workflow/wi-1-PLAN.md": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f"}, "members": {}, "pre_step_head": "<HEAD>", "role": "apply-plan-review", "set": {"item_root": ".ai-review/wi-1", "named": ["docs/ai-workflow/wi-1-PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "role": "apply-plan-review", "work_item_id": "wi-1"}, "stage": "done", "state": true, "state_after_sha256": "9ff15909a00730a1abcf11aa8877317d5cfbaeca1afb4b49ab6aa9d4d7864ec2", "state_entry_in_sha256": "a75f87af0aeddd9569c32f7ad1b753bac90b46c99278e3fecdd78ca7415ce6f7", "state_in_sha256": "4f244f7746cd955b124a8f7b4348877b17250a607fc13aeff35abf2d6d35c6c1", "work_item_id": "wi-1", "writes": {".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": {"mode": 420, "sha256": "99651a751276b58265c2f1a976c8777317d8a0711c5a1a2cbe1b34b0f1840fd2"}, ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": {"mode": 420, "sha256": "9cd2e5d3f5c79616e76728ea5f947372a5ef89614c520f05a468702babc8ac44"}, "docs/ai-workflow/registry/wi-1-registry.json": {"mode": 420, "sha256": "f63ed205bbb626c216e50207424a40f1aeaae51cd9963864042d80caee336dd6"}, "docs/ai-workflow/wi-1-PLAN.md": {"mode": 420, "sha256": "8cd244ecedb105da61e82223f878876f38a0c4bf4b7c5594facddca85baabaa3"}}}
+   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "<HEAD>", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": []}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 15
+   expected_transition: {"from": "REVISING_PLAN", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "REVISING_PLAN"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "3852829a3312260fd26fd26771a669dc2737d8478034400fc4ac2bf1cdcba24a", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "REVISING_PLAN", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "4f244f7746cd955b124a8f7b4348877b17250a607fc13aeff35abf2d6d35c6c1", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 f36c9109210a13027cbecb3ea62b9f14e0fdb36a"}, "docs/ai-workflow/registry/wi-1-artifacts.json": {"comparable": true, "digest": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "entry": " A docs/ai-workflow/registry/wi-1-artifacts.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/registry/wi-1-registry.json": {"comparable": true, "digest": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", "entry": " A docs/ai-workflow/registry/wi-1-registry.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/requirements/wi-1-mapping.json": {"comparable": true, "digest": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "entry": " A docs/ai-workflow/requirements/wi-1-mapping.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/wi-1-PLAN.md": {"comparable": true, "digest": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f", "entry": " A docs/ai-workflow/wi-1-PLAN.md", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}}}
+   protocol: {"action_id": "plan.apply_review", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.apply_review", "invocation": "/apply-plan-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "<HEAD>", "phase": "REVISING_PLAN", "state_identity": "2c67c0b6219aa72b4c52a1433a38aa302d50b72492cd47ccd240cad1a72822e0", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "review_feedback_to_apply", "remedy": null, "text": "the REVISE binds by content"}, "row": "8", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "REVISING_PLAN", "plan_approval": null, "plan_review_publication_status": "NEEDS_EDIT", "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 1, "plan_external": 0, "plan_local": 1}, "technical_approval": null, "work_item_type": "product"}}, "envelope_digest": "6b1b61e0c3c4c1734c7e5d378c4157ae630afb4d6f444d28b1c4049393f063d7", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "REVISING_PLAN", "state_identity": "2c67c0b6219aa72b4c52a1433a38aa302d50b72492cd47ccd240cad1a72822e0"}, "invalid_reasons": [], "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.review.local", "invocation": "/review-plan wi-1", "worker": {"fresh_session": true, "independent_of": ["planner"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "<HEAD>", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "d9cddc65d3f0d5451b2ec3418207732d52ac76e2c468cff24fe0c629f37f0657", "state_revision": 6, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the bound plan bundle awaits its local model review"}, "row": "12", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_approval": null, "plan_review_publication_status": "BOUND", "plan_revision": 2, "registry_complete": null, "review_round": {"current": "plan_local", "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 2, "plan_external": 0, "plan_local": 1}, "technical_approval": null, "work_item_type": "product"}}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "d9cddc65d3f0d5451b2ec3418207732d52ac76e2c468cff24fe0c629f37f0657"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "2c67c0b6219aa72b4c52a1433a38aa302d50b72492cd47ccd240cad1a72822e0", "workflow_release": "2.29.22"}
+   regeneration: {"argument": "plan", "ownership_tag": "<JOB>-regeneration-<RANDOM>", "returncode": 0, "stage": "finished", "stderr_tail": "", "stdout_tail": "=== derived plan-stage document (WFR-67) ===\nwork_item_id: wi-1\npinned snapshot: <ROOT>/repo/.ai-review/wi-1/.pin.staging-<RANDOM>\nwrote: <ROOT>/repo/.ai-review/wi-1/current.staging-<RANDOM>/current/PLAN.md\n=== wrote MANIFEST.md (stage: plan) ===\nwork_item_id: wi-1\nwrote: <ROOT>/repo/.ai-review/wi-1/current.staging-<RANDOM>/current/MANIFEST.md\nreview_content_id (write -> recompute -> equal): 1fce8fce521487b88980b3d3252e8fad99362e42ec546d0ee3609b10b9b25706\nbundle_id (write -> recompute -> equal): <BUNDLE>\nBundle ready:\n  stage:        plan\n  work_item_id: wi-1\n  branch:       main\n  base:         <HEAD>\n  head:         <HEAD>\n  bundle:       .ai-review/wi-1/current\n  archive:      .ai-review/wi-1/review-bundle.tar.gz\n"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/apply-plan-review wi-1", "declined": false, "evidence": ["protocol row 8: review_feedback_to_apply (automatic)", "protocol action: plan.apply_review"], "kind": "slash_command", "reason": "the REVISE binds by content", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": null, "duration_api_ms": null, "duration_ms": null, "effort": "high", "harness": "codex", "job_seconds": <TIME>, "model": "gpt-6.1-sol", "models": null, "problems": [{"kind": "no_stream", "path": null}], "results": 0, "role": "apply-plan-review", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": null, "version": 1, "workflow_version": "2.29.22"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": 777, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": null, "owned_processes_seen": null, "permission_denials": null, "result_excerpt": "done", "session_id": null, "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout", "stop_reason": null, "stream_diagnosis": {"breach": [], "credentials": "unchanged", "detail": "", "harness": "codex", "readings": [{"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}], "subagents": [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}], "subtype": "success", "usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]}, "subtype": "success", "terminal_reason": null, "total_cost_usd": null}
+   worker_outcome: "SUCCESS"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "routing-config", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "apply-plan-review", "single_agent": false, "sources": {"effort": "config-role", "harness": "config-role", "model": "config-role"}}
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>/events.jsonl", "format": "text", "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout"}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/apply-plan-review wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "base": "<HEAD>", "event": "codex_carry_preparing", "job_id": "<JOB>", "pre_step_head": "<HEAD>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_preparing", "job_id": "<JOB>", "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_carried_in", "job_id": "<JOB>", "seq": 6, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 7, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 8, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": 9, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>", "seq": 10, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 11, "v": 1}
+   {"at": "<TIME>", "event": "regeneration_checked", "job_id": "<JOB>", "seq": 12, "v": 1}
+   {"at": "<TIME>", "event": "regeneration_started", "job_id": "<JOB>", "seq": 13, "v": 1}
+   {"at": "<TIME>", "event": "regeneration_finished", "job_id": "<JOB>", "seq": 14, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 15, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "of this process", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 5
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+seed|
+ M docs/ai-workflow/WORKFLOW_STATE.json
+ A docs/ai-workflow/registry/wi-1-artifacts.json
+ A docs/ai-workflow/registry/wi-1-registry.json
+ A docs/ai-workflow/requirements/wi-1-mapping.json
+ A docs/ai-workflow/wi-1-PLAN.md
+stage: plan
+plan_revision: 2
+.ai-review/wi-1/current/CHANGED_FILES.txt 619487bc4318
+.ai-review/wi-1/current/COMMITS.txt ef6417739fd0
+.ai-review/wi-1/current/CONTEXT_FILES.txt b43bf86b50fd
+.ai-review/wi-1/current/DIFF.patch 9855380cb0c8
+.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md e69de29bb2d1
+.ai-review/wi-1/current/MANIFEST.md 7d793d8804da
+.ai-review/wi-1/current/PLAN.md 2b94fcfc96a7
+.ai-review/wi-1/current/REVIEW_REQUEST.md 17d48f98ff8a
+.ai-review/wi-1/current/TEST_RESULTS.md af1e4021b8f4
+.ai-review/wi-1/current/files/README.md cd1e988a5482
+.ai-review/wi-1/current/files/docs/ai-workflow/WORKFLOW_STATE.json afec228c18f8
+.ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-artifacts.json 20d0983f16db
+.ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-registry.json 65e19c24d7dd
+.ai-review/wi-1/current/files/docs/ai-workflow/requirements/wi-1-mapping.json c05571cfcd17
+.ai-review/wi-1/current/files/docs/ai-workflow/wi-1-PLAN.md 2b94fcfc96a7
+.ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt b43bf86b50fd
+.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 17d48f98ff8a
+.ai-review/wi-1/plan-inputs/TEST_RESULTS.md af1e4021b8f4
+docs/ai-workflow/WORKFLOW_CONFIG.json 109bb30bf256
+docs/ai-workflow/WORKFLOW_STATE.json afec228c18f8
+docs/ai-workflow/registry/wi-1-artifacts.json 20d0983f16db
+docs/ai-workflow/registry/wi-1-registry.json 65e19c24d7dd
+docs/ai-workflow/requirements/wi-1-mapping.json c05571cfcd17
+docs/ai-workflow/wi-1-PLAN.md 2b94fcfc96a7
+Codex was started 1 times
+== plan: the gate, and what the operator generates
+the record
+   '<JOB>' 'GATE_BLOCKED' carry_bundle_regeneration_pending {}
+said the next review cannot start: PlanReviewBundleUnverifiedError
+
+said exit 0
+
+said the next review can start: AWAITING_LOCAL_PLAN_REVIEW
+
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_carry: as before
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 12
+   expected_transition: {"from": "REVISING_PLAN", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "carry_bundle_regeneration_pending: the carried-out plan, registry and review inputs are in the managed repository, but the Controller did not regenerate the bundle (surface_foreign_entry: scripts/ holds entries the installed release does not: sitecustomize.py). In the managed repository, in order: (1) run `scripts/prepare-ai-review.sh <HEAD> plan wi-1`; (2) take the next step: `workflow-controller --work-item wi-1 explain <ROOT>/repo`", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "REVISING_PLAN"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: {"action_id": "plan.apply_review", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.apply_review", "invocation": "/apply-plan-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "<HEAD>", "phase": "REVISING_PLAN", "state_identity": "2c67c0b6219aa72b4c52a1433a38aa302d50b72492cd47ccd240cad1a72822e0", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "review_feedback_to_apply", "remedy": null, "text": "the REVISE binds by content"}, "row": "8", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "REVISING_PLAN", "plan_approval": null, "plan_review_publication_status": "NEEDS_EDIT", "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 1, "plan_external": 0, "plan_local": 1}, "technical_approval": null, "work_item_type": "product"}}, "envelope_digest": "6b1b61e0c3c4c1734c7e5d378c4157ae630afb4d6f444d28b1c4049393f063d7", "protocol_version": "1.0", "reconcile": {"class": "invalid", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "REVISING_PLAN", "state_identity": "2c67c0b6219aa72b4c52a1433a38aa302d50b72492cd47ccd240cad1a72822e0"}, "invalid_reasons": [{"code": "plan_review_not_bound", "text": "AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED"}], "next": {"action": null, "alternatives": [{"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "plan.withdraw", "invocation": "/milestone-plan wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "planner", "user_only": false}}], "basis": {"checkpoints": {}, "head": "<HEAD>", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "d9cddc65d3f0d5451b2ec3418207732d52ac76e2c468cff24fe0c629f37f0657", "state_revision": 6, "work_item_id": "wi-1"}, "disposition": "blocked", "reason": {"code": "bundle_unverified", "remedy": "regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages)", "text": "'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: MANIFEST.md's plan_revision 1 is not the state mirror 2 -- a stale-revision bundle"}, "row": "10", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_approval": null, "plan_review_publication_status": "BUNDLE_UNVERIFIED", "plan_revision": 2, "registry_complete": null, "review_round": {"current": "plan_local", "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 2, "plan_external": 0, "plan_local": 1}, "technical_approval": null, "work_item_type": "product"}}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "d9cddc65d3f0d5451b2ec3418207732d52ac76e2c468cff24fe0c629f37f0657"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "2c67c0b6219aa72b4c52a1433a38aa302d50b72492cd47ccd240cad1a72822e0", "workflow_release": "2.29.22"}
+   protocol_gate: {"action_id": "plan.apply_review", "code": "carry_bundle_regeneration_pending", "disposition": "automatic", "reason_code": "review_feedback_to_apply", "row": "8"}
+   reconciliation_evidence: {"carry_base": "<HEAD>", "code": "carry_bundle_regeneration_pending", "landed_head": null, "reconcile_class": "invalid", "regeneration": {"cause": "surface_foreign_entry", "detail": "scripts/ holds entries the installed release does not: sitecustomize.py"}}
+   regeneration: {"argument": "plan", "cause": "surface_foreign_entry", "detail": "scripts/ holds entries the installed release does not: sitecustomize.py", "stage": "refused"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: as before
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/apply-plan-review wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "base": "<HEAD>", "event": "codex_carry_preparing", "job_id": "<JOB>", "pre_step_head": "<HEAD>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_preparing", "job_id": "<JOB>", "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_carried_in", "job_id": "<JOB>", "seq": 6, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 7, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 8, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": 9, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>", "seq": 10, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 11, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 12, "transition_verified": false, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 5
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+seed|
+ M docs/ai-workflow/WORKFLOW_STATE.json
+ A docs/ai-workflow/registry/wi-1-artifacts.json
+ A docs/ai-workflow/registry/wi-1-registry.json
+ A docs/ai-workflow/requirements/wi-1-mapping.json
+ A docs/ai-workflow/wi-1-PLAN.md
+stage: plan
+plan_revision: 2
+.ai-review/wi-1/current/CHANGED_FILES.txt 619487bc4318
+.ai-review/wi-1/current/COMMITS.txt ef6417739fd0
+.ai-review/wi-1/current/CONTEXT_FILES.txt b43bf86b50fd
+.ai-review/wi-1/current/DIFF.patch 9855380cb0c8
+.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md e69de29bb2d1
+.ai-review/wi-1/current/MANIFEST.md 7d793d8804da
+.ai-review/wi-1/current/PLAN.md 2b94fcfc96a7
+.ai-review/wi-1/current/REVIEW_REQUEST.md 17d48f98ff8a
+.ai-review/wi-1/current/TEST_RESULTS.md af1e4021b8f4
+.ai-review/wi-1/current/files/README.md cd1e988a5482
+.ai-review/wi-1/current/files/docs/ai-workflow/WORKFLOW_STATE.json afec228c18f8
+.ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-artifacts.json 20d0983f16db
+.ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-registry.json 65e19c24d7dd
+.ai-review/wi-1/current/files/docs/ai-workflow/requirements/wi-1-mapping.json c05571cfcd17
+.ai-review/wi-1/current/files/docs/ai-workflow/wi-1-PLAN.md 2b94fcfc96a7
+.ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt b43bf86b50fd
+.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 17d48f98ff8a
+.ai-review/wi-1/plan-inputs/TEST_RESULTS.md af1e4021b8f4
+docs/ai-workflow/WORKFLOW_CONFIG.json 109bb30bf256
+docs/ai-workflow/WORKFLOW_STATE.json afec228c18f8
+docs/ai-workflow/registry/wi-1-artifacts.json 20d0983f16db
+docs/ai-workflow/registry/wi-1-registry.json 65e19c24d7dd
+docs/ai-workflow/requirements/wi-1-mapping.json c05571cfcd17
+docs/ai-workflow/wi-1-PLAN.md 2b94fcfc96a7
+Codex was started 1 times
+== plan: the gate, and the next step without a new bundle
+the record
+   '<JOB>' 'GATE_BLOCKED' carry_bundle_regeneration_pending {}
+the record
+   '<JOB>-2' 'GATE_BLOCKED' None {}
+said the next review cannot start: PlanReviewBundleUnverifiedError
+
+gone jobs
+file 644 jobs/<JOB>-2.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "/milestone-plan wi-1", "what_is_required": "bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: MANIFEST.md's plan_revision 1 is not the state mirror 2 -- a stale-revision bundle; remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages); alternatives: plan.withdraw (/milestone-plan wi-1)", "work_item_id": "wi-1"}
+   job_id: "<JOB>-2"
+   observed_phase_before: "AWAITING_LOCAL_PLAN_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "e2a628ca8a972f064065b132025f807202fa7389bae8a324512e8007d44ad11a", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_revision": 2, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 6, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "4579fff32c8cd79cea025670f9c424e03e9a3e32e07fd1c0a454d13aad75ea5d", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 f36c9109210a13027cbecb3ea62b9f14e0fdb36a"}, "docs/ai-workflow/registry/wi-1-artifacts.json": {"comparable": true, "digest": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "entry": " A docs/ai-workflow/registry/wi-1-artifacts.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/registry/wi-1-registry.json": {"comparable": true, "digest": "f63ed205bbb626c216e50207424a40f1aeaae51cd9963864042d80caee336dd6", "entry": " A docs/ai-workflow/registry/wi-1-registry.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/requirements/wi-1-mapping.json": {"comparable": true, "digest": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "entry": " A docs/ai-workflow/requirements/wi-1-mapping.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/wi-1-PLAN.md": {"comparable": true, "digest": "8cd244ecedb105da61e82223f878876f38a0c4bf4b7c5594facddca85baabaa3", "entry": " A docs/ai-workflow/wi-1-PLAN.md", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}}}
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "bundle_unverified", "row": "10"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 10: bundle_unverified (blocked)"], "kind": "slash_command", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: MANIFEST.md's plan_revision 1 is not the state mirror 2 -- a stale-revision bundle", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>-2/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>-2", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: MANIFEST.md's plan_revision 1 is not the state mirror 2 -- a stale-revision bundle", "seq": 1, "v": 1, "what_is_required": "bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: MANIFEST.md's plan_revision 1 is not the state mirror 2 -- a stale-revision bundle; remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages); alternatives: plan.withdraw (/milestone-plan wi-1)"}
+file 644 jobs/<JOB>.json
+   codex_carry: as before
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 12
+   expected_transition: {"from": "REVISING_PLAN", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "carry_bundle_regeneration_pending: the carried-out plan, registry and review inputs are in the managed repository, but the Controller did not regenerate the bundle (surface_foreign_entry: scripts/ holds entries the installed release does not: sitecustomize.py). In the managed repository, in order: (1) run `scripts/prepare-ai-review.sh <HEAD> plan wi-1`; (2) take the next step: `workflow-controller --work-item wi-1 explain <ROOT>/repo`", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "REVISING_PLAN"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "3852829a3312260fd26fd26771a669dc2737d8478034400fc4ac2bf1cdcba24a", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "REVISING_PLAN", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "4f244f7746cd955b124a8f7b4348877b17250a607fc13aeff35abf2d6d35c6c1", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 f36c9109210a13027cbecb3ea62b9f14e0fdb36a"}, "docs/ai-workflow/registry/wi-1-artifacts.json": {"comparable": true, "digest": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "entry": " A docs/ai-workflow/registry/wi-1-artifacts.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/registry/wi-1-registry.json": {"comparable": true, "digest": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", "entry": " A docs/ai-workflow/registry/wi-1-registry.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/requirements/wi-1-mapping.json": {"comparable": true, "digest": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "entry": " A docs/ai-workflow/requirements/wi-1-mapping.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/wi-1-PLAN.md": {"comparable": true, "digest": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f", "entry": " A docs/ai-workflow/wi-1-PLAN.md", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}}}
+   protocol: as before
+   protocol_gate: {"action_id": "plan.apply_review", "code": "carry_bundle_regeneration_pending", "disposition": "automatic", "reason_code": "review_feedback_to_apply", "row": "8"}
+   reconciliation_evidence: as before
+   regeneration: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/apply-plan-review wi-1", "declined": false, "evidence": ["protocol row 8: review_feedback_to_apply (automatic)", "protocol action: plan.apply_review"], "kind": "slash_command", "reason": "the REVISE binds by content", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: as before
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/apply-plan-review wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "base": "<HEAD>", "event": "codex_carry_preparing", "job_id": "<JOB>", "pre_step_head": "<HEAD>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_preparing", "job_id": "<JOB>", "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_carried_in", "job_id": "<JOB>", "seq": 6, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 7, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 8, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": 9, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>", "seq": 10, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 11, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 12, "transition_verified": false, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>", "<JOB>-2"]
+   max_steps: 5
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>-2", "run_id": "run-1", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>-2", "run_id": "run-1", "seq": 5, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+seed|
+ M docs/ai-workflow/WORKFLOW_STATE.json
+ A docs/ai-workflow/registry/wi-1-artifacts.json
+ A docs/ai-workflow/registry/wi-1-registry.json
+ A docs/ai-workflow/requirements/wi-1-mapping.json
+ A docs/ai-workflow/wi-1-PLAN.md
+?? scripts/sitecustomize.py
+stage: plan
+plan_revision: 1
+.ai-review/wi-1/current/CHANGED_FILES.txt 50e658dc5919
+.ai-review/wi-1/current/COMMITS.txt ef6417739fd0
+.ai-review/wi-1/current/CONTEXT_FILES.txt b43bf86b50fd
+.ai-review/wi-1/current/DIFF.patch 57a271c7944b
+.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md e69de29bb2d1
+.ai-review/wi-1/current/MANIFEST.md 820a8e49f166
+.ai-review/wi-1/current/PLAN.md a9a9ab3508a7
+.ai-review/wi-1/current/REVIEW_REQUEST.md fbd840b1cd76
+.ai-review/wi-1/current/TEST_RESULTS.md 7142a1fbf20d
+.ai-review/wi-1/current/files/README.md cd1e988a5482
+.ai-review/wi-1/current/files/docs/ai-workflow/WORKFLOW_STATE.json 450a425679c6
+.ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-artifacts.json 20d0983f16db
+.ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-registry.json f76bfd3ae504
+.ai-review/wi-1/current/files/docs/ai-workflow/requirements/wi-1-mapping.json c05571cfcd17
+.ai-review/wi-1/current/files/docs/ai-workflow/wi-1-PLAN.md a9a9ab3508a7
+.ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt b43bf86b50fd
+.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 17d48f98ff8a
+.ai-review/wi-1/plan-inputs/TEST_RESULTS.md af1e4021b8f4
+docs/ai-workflow/WORKFLOW_CONFIG.json 109bb30bf256
+docs/ai-workflow/WORKFLOW_STATE.json afec228c18f8
+docs/ai-workflow/registry/wi-1-artifacts.json 20d0983f16db
+docs/ai-workflow/registry/wi-1-registry.json 65e19c24d7dd
+docs/ai-workflow/requirements/wi-1-mapping.json c05571cfcd17
+docs/ai-workflow/wi-1-PLAN.md 2b94fcfc96a7
+Codex was started 1 times
+== plan: compiled code that Python would load in the place of a script is in the cache of the scripts: it does not run
+the record
+   '<JOB>' 'FINISHED' None {}
+said 1
+
+said the next review can start: AWAITING_LOCAL_PLAN_REVIEW
+
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_carry: {"base_commit": "<HEAD>", "clone": {"base": "<HEAD>", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": []}, "head": "<HEAD>", "path": "<ROOT>/rt/worker/<JOB>/tree", "refs": ["refs/heads/main"]}, "dirty_at_start": ["docs/ai-workflow/WORKFLOW_STATE.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/wi-1-PLAN.md"], "in_digests": {".ai-review/wi-1/current/CHANGED_FILES.txt": "131885d7abe8f8f0d71be508e80005fdfc6e07af53a38270ca4511dbd01b9a2b", ".ai-review/wi-1/current/COMMITS.txt": "c2dc2c06de4641088a7d959f8738857076fe59c831081d498cfd4070dbf9fa9f", ".ai-review/wi-1/current/CONTEXT_FILES.txt": "d0919d5bb7576d4b1a495856f1e561985d1063a8e22c74dfb90a5267c165331d", ".ai-review/wi-1/current/DIFF.patch": "301cbf7114a6cc4b18e6aac3b109b914bf983fc2a9670382e04e3081c94b567c", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", ".ai-review/wi-1/current/MANIFEST.md": "665d675feebfc02490889ab0fee362306b10aa528f0cedebd9fdb8d4fc1dec84", ".ai-review/wi-1/current/PLAN.md": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f", ".ai-review/wi-1/current/REVIEW_REQUEST.md": "841a1ea1b5401b7a0e41b84128bc4ffb344b73426c57cdaf73c7bfe24ab4c6ce", ".ai-review/wi-1/current/TEST_RESULTS.md": "6bed86be12ce2f7d64a3f35fbabd607a37f9c656117aa29ea56415e58e9eee22", ".ai-review/wi-1/current/files/README.md": "7595dc3d02e2cc6240b07b3f15b0aa5866ee8498d6496e27ad07ed69e3440486", ".ai-review/wi-1/current/files/docs/ai-workflow/WORKFLOW_STATE.json": "cfe63224cf95e8eb7d850b0f481c6af40d14b64b9cacfc0542a6c77954841d6d", ".ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-artifacts.json": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", ".ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-registry.json": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", ".ai-review/wi-1/current/files/docs/ai-workflow/requirements/wi-1-mapping.json": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", ".ai-review/wi-1/current/files/docs/ai-workflow/wi-1-PLAN.md": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f", ".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md": "26e861d7c7fb7d05164ce5394bff572aced87b830c8b41e9b9e349d7eccff490", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt": "d0919d5bb7576d4b1a495856f1e561985d1063a8e22c74dfb90a5267c165331d", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": "841a1ea1b5401b7a0e41b84128bc4ffb344b73426c57cdaf73c7bfe24ab4c6ce", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": "6bed86be12ce2f7d64a3f35fbabd607a37f9c656117aa29ea56415e58e9eee22", "docs/ai-workflow/WORKFLOW_STATE.json": "863c903b9441ba28dbc74a246e6cd2655c41c9682b9c8662edee8e357be8c8ca", "docs/ai-workflow/registry/wi-1-artifacts.json": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "docs/ai-workflow/registry/wi-1-registry.json": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", "docs/ai-workflow/requirements/wi-1-mapping.json": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "docs/ai-workflow/wi-1-PLAN.md": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f"}, "intent_to_add": ["docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/wi-1-PLAN.md"], "managed": {".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt": "d0919d5bb7576d4b1a495856f1e561985d1063a8e22c74dfb90a5267c165331d", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": "841a1ea1b5401b7a0e41b84128bc4ffb344b73426c57cdaf73c7bfe24ab4c6ce", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": "6bed86be12ce2f7d64a3f35fbabd607a37f9c656117aa29ea56415e58e9eee22", "docs/ai-workflow/WORKFLOW_STATE.json": "863c903b9441ba28dbc74a246e6cd2655c41c9682b9c8662edee8e357be8c8ca", "docs/ai-workflow/registry/wi-1-artifacts.json": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "docs/ai-workflow/registry/wi-1-registry.json": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", "docs/ai-workflow/requirements/wi-1-mapping.json": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "docs/ai-workflow/wi-1-PLAN.md": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f"}, "members": {}, "pre_step_head": "<HEAD>", "role": "apply-plan-review", "set": {"item_root": ".ai-review/wi-1", "named": ["docs/ai-workflow/wi-1-PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "role": "apply-plan-review", "work_item_id": "wi-1"}, "stage": "done", "state": true, "state_after_sha256": "5f1dc6f06acdef0b9d074e46013d3a3f181a7866bc4291d615ead9609a22d8ca", "state_entry_in_sha256": "e8de83d2ceaaf1aea110927d697123d21b7e53ed97497a94aa09620901cb5425", "state_in_sha256": "863c903b9441ba28dbc74a246e6cd2655c41c9682b9c8662edee8e357be8c8ca", "work_item_id": "wi-1", "writes": {".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": {"mode": 420, "sha256": "58d021de2f4f7345011ad5f78fb2e392f813278a9e2c9eb71de5e90d286f8429"}, ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": {"mode": 420, "sha256": "10b72447c0edfbecc8b99323ba25bea5889bfab82ce88c33eafca9b08dfe20ac"}, "docs/ai-workflow/registry/wi-1-registry.json": {"mode": 420, "sha256": "f63ed205bbb626c216e50207424a40f1aeaae51cd9963864042d80caee336dd6"}, "docs/ai-workflow/wi-1-PLAN.md": {"mode": 420, "sha256": "8cd244ecedb105da61e82223f878876f38a0c4bf4b7c5594facddca85baabaa3"}}}
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 15
+   expected_transition: {"from": "REVISING_PLAN", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "REVISING_PLAN"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "47d8711b398aa6344b2303115dfb90b251065f1f229b3c3248fa29c51d001093", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "REVISING_PLAN", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "863c903b9441ba28dbc74a246e6cd2655c41c9682b9c8662edee8e357be8c8ca", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 f36c9109210a13027cbecb3ea62b9f14e0fdb36a"}, "docs/ai-workflow/registry/wi-1-artifacts.json": {"comparable": true, "digest": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "entry": " A docs/ai-workflow/registry/wi-1-artifacts.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/registry/wi-1-registry.json": {"comparable": true, "digest": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", "entry": " A docs/ai-workflow/registry/wi-1-registry.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/requirements/wi-1-mapping.json": {"comparable": true, "digest": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "entry": " A docs/ai-workflow/requirements/wi-1-mapping.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/wi-1-PLAN.md": {"comparable": true, "digest": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f", "entry": " A docs/ai-workflow/wi-1-PLAN.md", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}}}
+   protocol: {"action_id": "plan.apply_review", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.apply_review", "invocation": "/apply-plan-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "<HEAD>", "phase": "REVISING_PLAN", "state_identity": "e7e42b28ed77251c01eaa8545136847b2181997df2fd4adeb1cdbc00cbbed830", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "review_feedback_to_apply", "remedy": null, "text": "the REVISE binds by content"}, "row": "8", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "REVISING_PLAN", "plan_approval": null, "plan_review_publication_status": "NEEDS_EDIT", "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 1, "plan_external": 0, "plan_local": 1}, "technical_approval": null, "work_item_type": "product"}}, "envelope_digest": "dba66847bc8fdcdc218af121f16f94d430e361ce565403c647971d4a55cd9bfe", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "REVISING_PLAN", "state_identity": "e7e42b28ed77251c01eaa8545136847b2181997df2fd4adeb1cdbc00cbbed830"}, "invalid_reasons": [], "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.review.local", "invocation": "/review-plan wi-1", "worker": {"fresh_session": true, "independent_of": ["planner"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "<HEAD>", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "a84c6f380fe1c055b7b2f97a2d2f8e704538c29b97c877140b869045ccffd7e1", "state_revision": 6, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the bound plan bundle awaits its local model review"}, "row": "12", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_approval": null, "plan_review_publication_status": "BOUND", "plan_revision": 2, "registry_complete": null, "review_round": {"current": "plan_local", "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 2, "plan_external": 0, "plan_local": 1}, "technical_approval": null, "work_item_type": "product"}}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "a84c6f380fe1c055b7b2f97a2d2f8e704538c29b97c877140b869045ccffd7e1"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "e7e42b28ed77251c01eaa8545136847b2181997df2fd4adeb1cdbc00cbbed830", "workflow_release": "2.29.22"}
+   regeneration: {"argument": "plan", "ownership_tag": "<JOB>-regeneration-<RANDOM>", "returncode": 0, "stage": "finished", "stderr_tail": "", "stdout_tail": "=== derived plan-stage document (WFR-67) ===\nwork_item_id: wi-1\npinned snapshot: <ROOT>/repo/.ai-review/wi-1/.pin.staging-<RANDOM>\nwrote: <ROOT>/repo/.ai-review/wi-1/current.staging-<RANDOM>/current/PLAN.md\n=== wrote MANIFEST.md (stage: plan) ===\nwork_item_id: wi-1\nwrote: <ROOT>/repo/.ai-review/wi-1/current.staging-<RANDOM>/current/MANIFEST.md\nreview_content_id (write -> recompute -> equal): 3ebae0392ac12a641708690342e5633421afde8f178af1e091112d682434bc77\nbundle_id (write -> recompute -> equal): <BUNDLE>\nBundle ready:\n  stage:        plan\n  work_item_id: wi-1\n  branch:       main\n  base:         <HEAD>\n  head:         <HEAD>\n  bundle:       .ai-review/wi-1/current\n  archive:      .ai-review/wi-1/review-bundle.tar.gz\n"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: as before
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/apply-plan-review wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "base": "<HEAD>", "event": "codex_carry_preparing", "job_id": "<JOB>", "pre_step_head": "<HEAD>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_preparing", "job_id": "<JOB>", "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_carried_in", "job_id": "<JOB>", "seq": 6, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 7, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 8, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": 9, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>", "seq": 10, "v": 1}
+   {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 11, "v": 1}
+   {"at": "<TIME>", "event": "regeneration_checked", "job_id": "<JOB>", "seq": 12, "v": 1}
+   {"at": "<TIME>", "event": "regeneration_started", "job_id": "<JOB>", "seq": 13, "v": 1}
+   {"at": "<TIME>", "event": "regeneration_finished", "job_id": "<JOB>", "seq": 14, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 15, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 5
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+seed|
+ M docs/ai-workflow/WORKFLOW_STATE.json
+ A docs/ai-workflow/registry/wi-1-artifacts.json
+ A docs/ai-workflow/registry/wi-1-registry.json
+ A docs/ai-workflow/requirements/wi-1-mapping.json
+ A docs/ai-workflow/wi-1-PLAN.md
+stage: plan
+plan_revision: 2
+.ai-review/wi-1/current/CHANGED_FILES.txt ffe67fe2ae1c
+.ai-review/wi-1/current/COMMITS.txt 68ae0aca0038
+.ai-review/wi-1/current/CONTEXT_FILES.txt b43bf86b50fd
+.ai-review/wi-1/current/DIFF.patch d4901a2e3e27
+.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md e69de29bb2d1
+.ai-review/wi-1/current/MANIFEST.md 0061dcf5b043
+.ai-review/wi-1/current/PLAN.md 2b94fcfc96a7
+.ai-review/wi-1/current/REVIEW_REQUEST.md 21be51605ea1
+.ai-review/wi-1/current/TEST_RESULTS.md 163114293662
+.ai-review/wi-1/current/files/README.md cd1e988a5482
+.ai-review/wi-1/current/files/docs/ai-workflow/WORKFLOW_STATE.json 07ecc81d7dbe
+.ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-artifacts.json 20d0983f16db
+.ai-review/wi-1/current/files/docs/ai-workflow/registry/wi-1-registry.json 65e19c24d7dd
+.ai-review/wi-1/current/files/docs/ai-workflow/requirements/wi-1-mapping.json c05571cfcd17
+.ai-review/wi-1/current/files/docs/ai-workflow/wi-1-PLAN.md 2b94fcfc96a7
+.ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt b43bf86b50fd
+.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 21be51605ea1
+.ai-review/wi-1/plan-inputs/TEST_RESULTS.md 163114293662
+docs/ai-workflow/WORKFLOW_CONFIG.json 109bb30bf256
+docs/ai-workflow/WORKFLOW_STATE.json 07ecc81d7dbe
+docs/ai-workflow/registry/wi-1-artifacts.json 20d0983f16db
+docs/ai-workflow/registry/wi-1-registry.json 65e19c24d7dd
+docs/ai-workflow/requirements/wi-1-mapping.json c05571cfcd17
+docs/ai-workflow/wi-1-PLAN.md 2b94fcfc96a7
+Codex was started 1 times

@@ -1,0 +1,116 @@
+# The job of `controller/job.py` that runs the functional tester at the Workflow's gate for the functional evidence, and
+# hands the result of each flow to the Workflow.
+#
+# Not proven here: the class starts a whole step of a real Workflow, or drives `resume`, `explain` or the command line, and
+# checks what those do too. The parity cases that hold the part of this job (c21k-*); "none" is a test with no such part:
+#
+# test_functional_lifecycle.py::CycleClosesTest | recorded, findings, goes-on; the fix, the reviews and the acceptance
+#   between two tests are the Workflow's and the step's
+# test_functional_lifecycle.py::PersonStopsTest | findings, stops (unchanged, the bound)
+# test_functional_lifecycle.py::NoRunTest | applies (the setting is off), environment, stops
+# test_functional_lifecycle.py::IsolationTest | breach, recorded; the real start is c17d-tester and what is refused there
+#   by the fake sandbox is of Python's test suite
+# test_functional_codex_route.py::CodexRouteTest
+#   test_the_codex_route_runs_the_codex_launch_with_the_codex_provider_and_home,
+#   test_the_claude_branch_is_called_with_todays_keyword_arguments | recorded
+#   test_a_codex_refusal_ends_at_the_gate_not_started | not-started
+#   test_a_codex_route_with_an_unverified_build_stops_before_any_reservation | unavailable
+#   test_options_without_the_codex_entry_end_before_any_usage_or_record,
+#   test_a_harness_with_no_launch_is_refused_by_name,
+#   test_a_caller_without_harnesses_still_runs_claude_from_the_top_level_keys | none: no caller leaves an entry out, and
+#   the Rust options always have both
+# test_functional_codex_route.py::ReconcileTest | none: it is the resume
+# test_functional_select.py::SelectionTest
+#   test_a_one_entry_chain_is_unchanged, test_a_codex_one_entry_chain_is_unchanged,
+#   test_a_one_entry_claude_record_has_no_selection_dimensions | recorded
+#   test_a_codex_entry_without_options_falls_through | none: as above
+#   the others | chain, held; the rows of the telemetry are c7-*
+# test_functional_select.py::IndependenceTest | none: it is the choice of a reviewer
+# test_protocol_job.py::OutcomesEvidenceTest | recorded, findings, ends, applies; the rows after a test are the Workflow's
+# test_protocol_job.py::OutcomesFailureTest | findings, environment, ends, stops (the count of the rounds); what the
+#   Workflow has consumed is its own
+# test_protocol_job.py::ThePreLaunchStopsTest | stops, ends (a planted link), forecast; the text of `explain` is the
+#   command line's
+# test_protocol_job.py::TheRowThirtySevenNoteTest | none: it is the task of a worker
+# test_protocol_job.py::AFunctionalRecordIsResumableTest | none: it is the resume
+# test_review_round_lifecycle.py::FunctionalFixLoopTest | none: a whole lifecycle
+# test_cli.py::SettingsWiringTest | none: the options are the command line's
+#
+# Live tests: test_codex_tester_live.py::LiveTesterRunTest starts the real Codex. Its second test goes through the start of
+# this job; c21k-recorded and c18c-launch do that with a fake one.
+#
+# Of the classes named here, these have their verdict in another file of this folder: AFunctionalRecordIsResumableTest
+# (c21l.toml).
+#
+# Test method | Parity case (c21k-*)
+#
+# UsageAndTelemetryTest
+# test_the_rollouts_give_the_job_a_usage_record_with_their_tokens | recorded (by Codex, which says what it used)
+# test_a_launch_without_rollouts_gives_the_empty_record | recorded (by Codex, which says nothing of what it used)
+# test_a_launched_codex_tester_has_a_telemetry_block_of_its_harness | recorded (by Codex)
+# test_a_tester_that_was_not_started_has_no_block | not-started
+# test_a_claude_tester_keeps_the_block_its_launch_left | recorded (by Claude)
+#
+# TheFaultStopsSandboxTest
+# test_each_cause_of_an_unavailable_tester_is_a_review_wait_with_nothing_recorded | not-started for the end;
+#   c17d-tester-refused, c18c-launch-refused for each cause
+# test_a_host_without_bwrap_stops_before_any_reservation_with_one_record | unavailable; c17d-tester-selection for `bwrap`
+# test_a_chain_whose_every_entry_fails_the_probe_ends_at_the_stop_with_a_cause | chain
+# test_a_breach_records_nothing_and_keeps_the_sandbox,
+# test_an_unbound_clone_records_nothing_even_for_a_passed_flow | breach
+#
+# TheFaultStopsRecordTest
+# test_unreadable_results_record_nothing, test_unreadable_results_show_the_testers_final_message | ends
+# test_a_refusal_after_two_entries_keeps_those_two_and_names_the_workflow_code | refused
+# test_a_usage_limit_is_the_ordinary_incomplete_outcome_and_the_run_is_charged | ends
+# test_a_fault_after_the_run_ends_the_record_failed_and_releases_the_reservation | findings (the place cannot be asked for)
+# test_the_reservation_is_released_on_a_fault_and_on_a_clean_run | recorded, findings; that nothing is open after a failed job
+#   is c21f-pending-records
+#
+# HostRerunWiringTest
+# test_a_passing_rerun_is_recorded_once_per_flow_before_the_currency_check | environment, ctrl-c
+# test_a_failed_rerun_stops_at_flows_not_runnable_naming_the_command_the_status_and_the_log,
+# test_the_step_passes_the_checklists_setup_to_the_rerun, test_a_flow_without_a_block_stops_with_the_remedy_in_the_text,
+# test_the_setting_off_and_an_old_caller_without_the_key_do_not_rerun (the port's caller always gives the setting),
+# test_a_breach_of_the_real_repository_is_an_isolation_breach_with_nothing_recorded,
+# test_a_defect_flow_is_never_rerun_and_still_ends_in_findings | environment
+
+["test_functional_codex_route.py::UsageAndTelemetryTest"]
+verdict = "mirrored"
+reason = "the usage and the telemetry of a test by Codex with and without its own figures, by Claude, and of one that never started"
+evidence = [
+    "rust/parity/components/controller/cases/c21k-recorded",
+    "rust/parity/components/controller/cases/c21k-not-started",
+]
+
+["test_protocol_job.py::TheFaultStopsSandboxTest"]
+verdict = "mirrored"
+reason = "a tester that cannot run, found before and at its start, a breach and a clone that is not the candidate"
+evidence = [
+    "rust/parity/components/controller/cases/c21k-unavailable",
+    "rust/parity/components/controller/cases/c21k-not-started",
+    "rust/parity/components/controller/cases/c21k-chain",
+    "rust/parity/components/controller/cases/c21k-breach",
+    "rust/parity/components/controller/cases/c17d-tester-refused",
+    "rust/parity/components/controller/cases/c17d-tester-selection",
+    "rust/parity/components/controller/cases/c18c-launch-refused",
+]
+
+["test_protocol_job.py::TheFaultStopsRecordTest"]
+verdict = "mirrored"
+reason = "results that cannot be used, a result that the Workflow refuses, a limit, a fault after the run, and the reservation at each end"
+evidence = [
+    "rust/parity/components/controller/cases/c21k-ends",
+    "rust/parity/components/controller/cases/c21k-refused",
+    "rust/parity/components/controller/cases/c21k-findings",
+    "rust/parity/components/controller/cases/c21f-pending-records",
+    "rust/crates/workflow-controller/tests/job_functional.rs",
+]
+
+["test_protocol_job.py::HostRerunWiringTest"]
+verdict = "mirrored"
+reason = "the rerun on the host that passes, fails, has a setup, has no command, is off, is not needed, or changes the repository"
+evidence = [
+    "rust/parity/components/controller/cases/c21k-environment",
+    "rust/parity/components/controller/cases/c21k-ctrl-c",
+]

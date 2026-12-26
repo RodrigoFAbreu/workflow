@@ -1,0 +1,9 @@
+{"common": {"job": "c21k-first-write"},
+ "runs": [
+{"note": "the folder of the jobs is a file", "files": {"rt/jobs": "a file\n"}},
+{"note": "the same without a reservation", "given": {"gate": {"token": null}}, "files": {"rt/jobs": "a file\n"}},
+{"note": "a folder is in the place of the record", "sh": "mkdir -p rt/jobs/@JOB@.json/full"},
+{"note": "the budget does not know the reservation", "given": {"gate": {"token": "unknown"}}},
+{"note": "the record is there and its event cannot be written", "given": {"watch": true}, "sh": "mkdir -p rt/jobs; echo file > rt/jobs/@JOB@"},
+{"note": "the budget cannot be read", "files": {"rt/usage.json": "{"}}
+]}

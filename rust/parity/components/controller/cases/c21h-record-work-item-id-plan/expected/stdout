@@ -1,0 +1,85 @@
+== ["sh", ". ./lib.sh; place s plan"]
+ok ""
+== ["start", "<ROOT>/s", "apply-plan-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "REVISING_PLAN", "target_h
+ok null
+== ["sh", ". ./lib.sh; worked s plan"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give 'None''s carry paths: 'None'", "evidence": {"work_item_id": "None", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give '5''s carry paths: '5'", "evidence": {"work_item_id": "5", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = 1.5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give '1.5''s carry paths: '1.5'", "evidence": {"work_item_id": "1.5", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = True'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give 'True''s carry paths: 'True'", "evidence": {"work_item_id": "True", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give 'x''s carry paths: 'x'", "evidence": {"work_item_id": "x", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = \"\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give '''s carry paths: ''", "evidence": {"work_item_id": "", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = []'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give '[]''s carry paths: '[]'", "evidence": {"work_item_id": "[]", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give '[1]''s carry paths: '[1]'", "evidence": {"work_item_id": "[1]", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = {}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give '{}''s carry paths: '{}'", "evidence": {"work_item_id": "{}", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the state file does not give \"{'a': 1}\"'s carry paths: \"{'a': 1}\"", "evidence": {"work_item_id": "{'a': 1}", "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'del r[\"work_item_id\"]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "KeyError: 'work_item_id'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""

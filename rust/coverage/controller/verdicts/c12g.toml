@@ -1,8 +1,5 @@
 # Usage budget readers, shared record, and reservation lifecycle.
 #
-# Left without a verdict:
-# - test_usage.py::RenewalTickerTest: the renewal of a reservation at intervals is not covered here.
-#
 # The per-test inventory is in ../usage-budget-evidence.md.
 
 ["test_usage.py::ClaudeReaderTest"]
@@ -69,6 +66,15 @@ evidence = [
     "rust/parity/components/controller/cases/c12f-holds",
     "rust/parity/components/controller/cases/c12f-lapse-revive-abandon",
     "rust/parity/components/controller/cases/c12f-lifecycle",
+]
+
+["test_usage.py::RenewalTickerTest"]
+verdict = "mirrored"
+reason = "renewal cadence, repeatable start and stop, and continuing after a callback error"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/admission.rs",
+    "rust/crates/workflow-controller/src/usage/ticker.rs",
+    "rust/parity/components/controller/cases/c12f-renewal-interval",
 ]
 
 ["test_usage.py::CompleteTest"]

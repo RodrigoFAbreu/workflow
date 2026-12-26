@@ -1,0 +1,143 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {
+    "outcome": "INTERRUPTED"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {
+    "outcome": "FAILURE"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {
+    "outcome": null
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {
+    "outcome": 5
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {
+    "outcome": [
+     "SUCCESS"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {
+    "outcome": "INTERRUPTED"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ]
+ ]
+}

@@ -1,0 +1,537 @@
+== no JSON
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/b.json could not be read or parsed as JSON: Expecting value: line 1 column 12 (char 11) -- `workflow-controller resume --abandon b <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+   path: "<ROOT>/rt/jobs/b.json"
+   error: "Expecting value: line 1 column 12 (char 11)"
+   clearing_command: "workflow-controller resume --abandon b <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== empty
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/b.json could not be read or parsed as JSON: Expecting value: line 1 column 1 (char 0) -- `workflow-controller resume --abandon b <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+   path: "<ROOT>/rt/jobs/b.json"
+   error: "Expecting value: line 1 column 1 (char 0)"
+   clearing_command: "workflow-controller resume --abandon b <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== not UTF-8
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/b.json could not be read or parsed as JSON: 'utf-8' codec can't decode byte 0xff in position 2: invalid start byte -- `workflow-controller resume --abandon b <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+   path: "<ROOT>/rt/jobs/b.json"
+   error: "'utf-8' codec can't decode byte 0xff in position 2: invalid start byte"
+   clearing_command: "workflow-controller resume --abandon b <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a list
+2 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'c' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "c", "seq": 4, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c/decision.json", "--work-item", "wi-1"]}
+== a number
+2 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'c' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "c", "seq": 4, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c/decision.json", "--work-item", "wi-1"]}
+== a name with spaces and a quote
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/b 'c.json could not be read or parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) -- `workflow-controller resume --abandon b 'c <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+   path: "<ROOT>/rt/jobs/b 'c.json"
+   error: "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+   clearing_command: "workflow-controller resume --abandon b 'c <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a name with a line break
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/b
+c.json could not be read or parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) -- `workflow-controller resume --abandon b
+c <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+   path: "<ROOT>/rt/jobs/b\nc.json"
+   error: "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+   clearing_command: "workflow-controller resume --abandon b\nc <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a link
+refused StaleJobRecordError: job file <ROOT>/rt/jobs/b.json is not a regular file (a symlink, directory, FIFO or other special file); it is never opened, and `resume --abandon` handles only regular files -- remove it by hand
+   path: "<ROOT>/rt/jobs/b.json"
+   job_id: "b"
+   clearing_command: "remove <ROOT>/rt/jobs/b.json by hand"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a broken link
+refused StaleJobRecordError: job file <ROOT>/rt/jobs/b.json is not a regular file (a symlink, directory, FIFO or other special file); it is never opened, and `resume --abandon` handles only regular files -- remove it by hand
+   path: "<ROOT>/rt/jobs/b.json"
+   job_id: "b"
+   clearing_command: "remove <ROOT>/rt/jobs/b.json by hand"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a folder
+refused StaleJobRecordError: job file <ROOT>/rt/jobs/b.json is not a regular file (a symlink, directory, FIFO or other special file); it is never opened, and `resume --abandon` handles only regular files -- remove it by hand
+   path: "<ROOT>/rt/jobs/b.json"
+   job_id: "b"
+   clearing_command: "remove <ROOT>/rt/jobs/b.json by hand"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a pipe
+refused StaleJobRecordError: job file <ROOT>/rt/jobs/b.json is not a regular file (a symlink, directory, FIFO or other special file); it is never opened, and `resume --abandon` handles only regular files -- remove it by hand
+   path: "<ROOT>/rt/jobs/b.json"
+   job_id: "b"
+   clearing_command: "remove <ROOT>/rt/jobs/b.json by hand"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== no right to read
+refused StaleJobRecordError: job file <ROOT>/rt/jobs/b.json cannot be read: [Errno 13] Permission denied: '<ROOT>/rt/jobs/b.json' -- `resume --abandon` cannot set unreadable bytes aside, so it is cleared by hand: make <ROOT>/rt/jobs/b.json readable again, or remove it by hand
+   path: "<ROOT>/rt/jobs/b.json"
+   error: "[Errno 13] Permission denied: '<ROOT>/rt/jobs/b.json'"
+   clearing_command: "make <ROOT>/rt/jobs/b.json readable again, or remove it by hand"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a status that nobody knows
+refused StaleJobRecordError: job 'b' has status 'RUNNING', which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "RUNNING"
+   clearing_command: "workflow-controller resume --abandon b <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== no status
+refused StaleJobRecordError: job 'b' has status None, which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: null
+   clearing_command: "workflow-controller resume --abandon b <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a list as status
+{"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a newer Controller
+refused StaleJobRecordError: job 'b' was written by controller_generation=6, which is newer than this generation's own 5 -- possibly-live work belonging to a generation that supersedes this one -- it belongs to Controller generation 6, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it
+   job_id: "b"
+   record_generation: 6
+   running_generation: 5
+   clearing_command: "it belongs to Controller generation 6, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a newer Controller with a final record
+3 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'b' 'FINISHED' None {"resume_marked": {"outcome": "unreadable", "case": 1, "code": "StaleJobRecordError", "reason": "newer_controller_generation", "message": "job 'b' was written by controller_generation=6, which is newer than this generation's own 5 -- possibly-live work belonging to a generation that supersedes this one"}}
+   'c' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "c", "seq": 4, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c/decision.json", "--work-item", "wi-1"]}
+== another format
+refused StaleJobRecordError: job 'b' declares schema_version=7, which this generation does not recognise (expected 1) -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   schema_version: 7
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== another format of a review
+refused StaleJobRecordError: job 'b' declares schema_version=7, which this generation does not recognise (expected 1) -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   schema_version: 7
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== no controller generation
+3 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'b' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'c' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:09Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": null, "event": "reconciled", "job_id": "c", "seq": 4, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c/decision.json", "--work-item", "wi-1"]}
+== no pre-state
+3 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'b' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'c' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:09Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": null, "event": "reconciled", "job_id": "c", "seq": 4, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c/decision.json", "--work-item", "wi-1"]}
+== a launched job with an outcome
+refused StaleJobRecordError: job 'b' is 'LAUNCHED' but carries a worker_outcome ('SUCCESS') -- LAUNCHED is written before the worker exists and never carries one -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "LAUNCHED"
+   worker_outcome: "SUCCESS"
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a completed job with no outcome
+refused StaleJobRecordError: job 'b' is COMPLETED but its worker_outcome None is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS'] -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "COMPLETED"
+   worker_outcome: null
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a completed job with an unknown outcome
+refused StaleJobRecordError: job 'b' is COMPLETED but its worker_outcome 'FINE' is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS'] -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "COMPLETED"
+   worker_outcome: "FINE"
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a review without its route
+refused StaleJobRecordError: job 'b' is a review record but its worker_route names no harness -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "LAUNCHED"
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a review of no stage
+refused StaleJobRecordError: job 'b' is a review record but its review block is absent or names no known stage -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "LAUNCHED"
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== the Workflow does not answer for b
+3 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'b' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'c' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:07Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_protocol_failed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_PROTOCOL_FAILED", "evidence": {"argv": ["<PYTHON>", "-B", "-E", "-s", "<ROOT>/tmp/<PRIVATE NAME>/scripts/workflow_protocol.py", "--protocol-major", "1", "--repo-root", "<ROOT>/repo", "reconcile", "--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"], "cwd": "<ROOT>/repo", "operation": "reconcile", "reason": "protocol_no_document", "release": null, "returncode": 3, "stderr_tail": "", "stdout_tail": "no\n"}, "message": "protocol reconcile exited 3 and stdout is not exactly one JSON document (Expecting value: line 1 column 1 (char 0)); stderr: (empty)"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "b", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:09Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": null, "event": "reconciled", "job_id": "c", "seq": 4, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c/decision.json", "--work-item", "wi-1"]}
+== an unknown status of a newer Controller
+refused StaleJobRecordError: job 'b' was written by controller_generation=6, which is newer than this generation's own 5 -- possibly-live work belonging to a generation that supersedes this one -- it belongs to Controller generation 6, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it
+   job_id: "b"
+   record_generation: 6
+   running_generation: 5
+   clearing_command: "it belongs to Controller generation 6, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a completed job of a newer Controller
+refused StaleJobRecordError: job 'b' was written by controller_generation=6, which is newer than this generation's own 5 -- possibly-live work belonging to a generation that supersedes this one -- it belongs to Controller generation 6, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it
+   job_id: "b"
+   record_generation: 6
+   running_generation: 5
+   clearing_command: "it belongs to Controller generation 6, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== another format and no status
+refused StaleJobRecordError: job 'b' declares schema_version=7, which this generation does not recognise (expected 1) -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   schema_version: 7
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a launched job that failed
+refused StaleJobRecordError: job 'b' is 'LAUNCHED' but carries a worker_outcome ('FAILURE') -- LAUNCHED is written before the worker exists and never carries one -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "LAUNCHED"
+   worker_outcome: "FAILURE"
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a launched job with an unknown outcome
+refused StaleJobRecordError: job 'b' is 'LAUNCHED' but carries a worker_outcome ('PARTIAL') -- LAUNCHED is written before the worker exists and never carries one -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "LAUNCHED"
+   worker_outcome: "PARTIAL"
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== an action that was declined
+refused StaleJobRecordError: job 'b' carries selected_action.declined=True but its status is 'PLANNED', not DECLINED -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "PLANNED"
+   declined: true
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== an unknown status and a declined action
+refused StaleJobRecordError: job 'b' has status 'RUNNING', which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   status: "RUNNING"
+   clearing_command: "workflow-controller resume --abandon b <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== no work item but a phase
+refused StaleJobRecordError: job 'b' carries work_item_id=null but its expected_transition.from is 'PLANNING', not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   work_item_id: null
+   expected_transition_from: "PLANNING"
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== the work item is gone
+refused StaleJobRecordError: job 'b' names work_item_id 'gone', which is absent from <ROOT>/repo's current Workflow state -- `workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED
+   job_id: "b"
+   work_item_id: "gone"
+   clearing_command: "`workflow-controller resume --abandon b <ROOT>/repo` marks it FAILED"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}

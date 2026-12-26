@@ -1,0 +1,22 @@
+== {"call": "job_gates.review_mode_signal", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}}], "record": false}
+#json {"status":"warn","lowered":["plan_approval.require","technical_approval.require"],"label_clause":false,"other":false}
+   ran ["--protocol-major", "1", "--repo-root", "<ROOT>/repo", "verify"]
+== {"call": "job_gates.review_mode_signal", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}}], "record": false}
+#json null
+   ran ["--protocol-major", "1", "--repo-root", "<ROOT>/repo", "verify"]
+== {"call": "job_gates.review_mode_signal", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}}], "record": false}
+#json null
+   ran ["--protocol-major", "1", "--repo-root", "<ROOT>/repo", "verify"]
+== {"call": "job_gates.review_mode_signal", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0", "digests": {"scripts/workflow_protocol.py": "changed"}}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}}], "record": false}
+#json null
+== {"call": "job_gates.review_mode_signal", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0", "digests": {"scripts/workflow_protocol.py": "075ff2a6e0b79c6f31c75c4a19b180a1a822f1b8952cfd8b5e2bef91c18fd1f9"}}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}}], "record": false}
+#json {"status":"warn","lowered":["plan_approval.require","technical_approval.require"],"label_clause":false,"other":false}
+   ran ["--protocol-major", "1", "--repo-root", "<ROOT>/repo", "verify"]
+== {"call": "job_gates.review_mode_signal", "args": [{"repo": {"root": "$root/other", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}}], "record": false}
+#json null
+== {"call": "job_gates.admitted_digests", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}}], "record": false}
+#json null
+== {"call": "job_gates.admitted_digests", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0", "digests": {}}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}}], "record": false}
+#json {}
+== {"call": "job_gates.admitted_digests", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0", "digests": {"scripts/workflow_protocol.py": "075ff2a6e0b79c6f31c75c4a19b180a1a822f1b8952cfd8b5e2bef91c18fd1f9"}}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}}], "record": false}
+#json {"scripts/workflow_protocol.py":"075ff2a6e0b79c6f31c75c4a19b180a1a822f1b8952cfd8b5e2bef91c18fd1f9"}

@@ -1,0 +1,225 @@
+== nothing is set, and the policy lowers nothing
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"]}
+protocol: {"decision": {"row": "14", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"}, "disposition": "external_gate", "satisfied_by": "plan_review_verdict", "action": {"id": "plan.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_external_review", "remedy": null, "text": "awaiting the external review"}}, "envelope_digest": "0a1333f96eefc9eeb978ca31ad40645e236d63fdcf893e4d8781e89ce02966fb", "action_id": "plan.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: {"phase": "PLANNING", "governing_workflow_version": "2.2", "target_head": "<HEAD>", "state_revision": null, "plan_revision": null, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {"CP1": {"status": "PENDING"}}, "bundle_id": null, "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": {}}
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
+== Codex is the reviewer
+plan: "review"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+review: {"stage": "plan", "kind": "plan_review_verdict", "harness": "codex", "model": "gpt-6.1-sol", "effort": "high", "mode": "auto", "mode_source": "default", "lowered": false}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== and at the implementation
+plan: "review"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW: awaiting_external_review: awaiting the external review", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"]}
+protocol: {"decision": {"row": "14", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"}, "disposition": "external_gate", "satisfied_by": "implementation_review_verdict", "action": {"id": "implementation.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_external_review", "remedy": null, "text": "awaiting the external review"}}, "envelope_digest": "ba44306b77d415e2f06a679030f89947601ab429fa5b018306a1398c6cd093bc", "action_id": "implementation.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+review: {"stage": "implementation", "kind": "implementation_review_verdict", "harness": "codex", "model": "gpt-6.1-sol", "effort": "high", "mode": "auto", "mode_source": "default", "lowered": false}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== a mode in which a person reviews
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"]}
+protocol: {"decision": {"row": "14", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"}, "disposition": "external_gate", "satisfied_by": "plan_review_verdict", "action": {"id": "plan.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_external_review", "remedy": null, "text": "awaiting the external review"}}, "envelope_digest": "0a1333f96eefc9eeb978ca31ad40645e236d63fdcf893e4d8781e89ce02966fb", "action_id": "plan.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: as before
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== two providers, but there is no reviewer
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "review_mode_unavailable: review.mode is cross-model, but reviewer.harness is unset: there is no distinct provider to ask. Set reviewer.harness to a distinct provider's harness (codex), or choose --review-mode manual (or the review.mode setting)", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": "review_mode_unavailable"}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== one provider, and the policy lowers nothing
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "review_mode_unavailable: review.mode is single-provider, but the Workflow does not report the plan stage's plan_approval.require lowered (a same-provider approval is refused at APPROVE unless the policy lowered distinct_reviewer_models). Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": "review_mode_unavailable"}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
+== one provider, and the policy allows it
+plan: "review"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"]}
+protocol: as before
+pre_state: as before
+binding: null
+review: {"stage": "plan", "kind": "plan_review_verdict", "harness": "claude-code", "model": "claude-sonnet-5-5", "effort": "high", "mode": "single-provider", "mode_source": "default", "lowered": true}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
+== the policy allows it at the other stage
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW: awaiting_external_review: awaiting the external review", "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"]}
+protocol: {"decision": {"row": "14", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"}, "disposition": "external_gate", "satisfied_by": "implementation_review_verdict", "action": {"id": "implementation.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_external_review", "remedy": null, "text": "awaiting the external review"}}, "envelope_digest": "ba44306b77d415e2f06a679030f89947601ab429fa5b018306a1398c6cd093bc", "action_id": "implementation.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "what_is_required": "awaiting the external review; action: implementation.review.external; satisfied by: implementation_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "implementation.review.external", "reason_code": "awaiting_external_review", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
+== the policy allows it, but there are no settings for it
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"]}
+protocol: {"decision": {"row": "14", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"}, "disposition": "external_gate", "satisfied_by": "plan_review_verdict", "action": {"id": "plan.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_external_review", "remedy": null, "text": "awaiting the external review"}}, "envelope_digest": "0a1333f96eefc9eeb978ca31ad40645e236d63fdcf893e4d8781e89ce02966fb", "action_id": "plan.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
+== the mode auto with a policy that allows it
+plan: "review"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+review: {"stage": "plan", "kind": "plan_review_verdict", "harness": "claude-code", "model": "claude-sonnet-5-5", "effort": "high", "mode": "auto", "mode_source": "default", "lowered": false}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== the cap of the rounds is reached
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"]}
+protocol: {"decision": {"row": "14", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "review_round": {"plan_local": 1, "plan_external": 4}}, "disposition": "external_gate", "satisfied_by": "plan_review_verdict", "action": {"id": "plan.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_external_review", "remedy": null, "text": "awaiting the external review"}}, "envelope_digest": "9a1187ac23f10108f0e7aaa69ef23141a9a87dd220634a10dd81e80a27641bfd", "action_id": "plan.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "review_round_cap_reached: wi-1 is at plan review local round 1 and external round 4 (given by the Workflow as split counts); plan review external round 4 has reached the external round cap of 4 (review.external_round_cap), so plan.review.external is not launched. The Controller never accepts at the cap itself; you can (1) raise the cap and re-run (`--review-external-round-cap N`, or the review.external_round_cap setting; the cap applies to one command, so the next plain run stops again at the next capped action, and `explain` shows the setting's cap, not a flag's); (2) accept at the cap with /approve-review, where the Workflow's gate is reachable (after a REVISE, with the confirmation it asks for); or (3) withdraw and re-scope with /milestone-plan wi-1", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": "review_round_cap_reached"}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== a higher cap
+plan: "review"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+review: {"stage": "plan", "kind": "plan_review_verdict", "harness": "codex", "model": "gpt-6.1-sol", "effort": "high", "mode": "auto", "mode_source": "default", "lowered": false}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== the cap says nothing where nobody reviews
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
+== the last such review was refused
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"]}
+protocol: {"decision": {"row": "14", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"}, "disposition": "external_gate", "satisfied_by": "plan_review_verdict", "action": {"id": "plan.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_external_review", "remedy": null, "text": "awaiting the external review"}}, "envelope_digest": "0a1333f96eefc9eeb978ca31ad40645e236d63fdcf893e4d8781e89ce02966fb", "action_id": "plan.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "review_mode_unavailable: The last same-provider review of this stage was refused by the Workflow for the distinct-model rule and neither the state nor the policy signal has changed, so no review is paid for twice. Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (2) turn the plan_approval gate human with an uncommitted edit of docs/ai-workflow/GATE_POLICY.json: it takes effect at once and the next step stops at the ordinary gate for a person; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": "review_mode_unavailable"}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
+== it was refused in another state
+plan: "review"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+review: {"stage": "plan", "kind": "plan_review_verdict", "harness": "claude-code", "model": "claude-sonnet-5-5", "effort": "high", "mode": "auto", "mode_source": "default", "lowered": true}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
+== the workers are of two providers
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"]}
+protocol: as before
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "review_mode_unavailable: the worker roles are routed to harnesses of more than one family (anthropic, openai), so there is no single provider to be distinct from: the plan stage's local review role review-plan runs on claude-code (anthropic) and reviewer.harness is codex (openai), so that pair is distinct and the stop comes from the other worker roles. Route every worker role to harnesses of one family (for a collision, route the local review role or reviewer.harness to another family), or choose --review-mode manual", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": "review_mode_unavailable"}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== the check of the policy cannot be read
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
+== the answer names another phase
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: {"decision": {"row": "14", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"phase": "PLANNING"}, "disposition": "external_gate", "satisfied_by": "plan_review_verdict", "action": {"id": "plan.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "reason": {"code": "awaiting_external_review", "remedy": null, "text": "awaiting the external review"}}, "envelope_digest": "8783ebef37a2c15aeb207c165bffe24a7e60a0254f0de1073ce30faea56ef342", "action_id": "plan.review.external", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: as before
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]

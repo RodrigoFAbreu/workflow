@@ -1,0 +1,295 @@
+== jobusage.settle: the job has ended
+#json, a list
+   ["t1", "job-1", "charged"]
+   600 jobs/job-1/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2201 +2201 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -2208 +2208,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 6.0,
+      +    "delta": "measured",
+      @@ -2210,0 +2213,2 @@
+      +    "five_hour": 6.0,
+      +    "five_hour_after_reset": null,
+      @@ -2223,0 +2228,2 @@
+      +    "weekly": 2.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -3 +3,22 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 6.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 6.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t1",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 2.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -6,32 +26,0 @@
+      -    "t1": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "job-1",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      @@ -103 +92,3 @@
+      -  "settled": {},
+      +  "settled": {
+      +    "t1": 1760000000.0
+      +  },
+      @@ -105,2 +96,16 @@
+      -    "repository": {},
+      -    "run": {}
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 6.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      +      }
+      +    },
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 6.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.settle: a week later another job ends
+#json, a list
+   ["t2", "job-2", "charged"]
+   600 jobs/job-2/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-2", "seq": 5, "token": "t2", "v": 1}
+   644 jobs/job-2.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -22,0 +23,20 @@
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760691200.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t2",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      @@ -27,32 +46,0 @@
+      -    "t2": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760777600,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "job-2",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      @@ -74,2 +62,2 @@
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      +        "start": 0.0,
+      +        "window_resets_at": 1760705600
+      @@ -83 +71 @@
+      -      "rolled_over": 0,
+      +      "rolled_over": 1,
+      @@ -87,2 +75,2 @@
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      +        "start": 0.0,
+      +        "window_resets_at": 1761104800
+      @@ -93 +81,2 @@
+      -    "t1": 1760000000.0
+      +    "t1": 1760000000.0,
+      +    "t2": 1760691200.0
+      @@ -97,6 +86 @@
+      -      "claude": {
+      -        "/r": {
+      -          "charged": 6.0,
+      -          "window_resets_at": 1760003600
+      -        }
+      -      }
+      +      "claude": {}
+      @@ -107,2 +91,2 @@
+      -          "charged": 6.0,
+      -          "updated_at": 1760000000.0
+      +          "charged": 11.0,
+      +          "updated_at": 1760691200.0
+== jobusage.settle: and one more
+#json, a list
+   ["t3", "job-3", "charged"]
+   600 jobs/job-3/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-3", "seq": 5, "token": "t3", "v": 1}
+   644 jobs/job-3.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -42,0 +43,20 @@
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760691210.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t3",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      @@ -46,34 +66 @@
+      -  "reservations": {
+      -    "t3": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760777600,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 0.0,
+      -        "window_resets_at": 1760705600
+      -      },
+      -      "job_id": "job-3",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 1,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 0.0,
+      -        "window_resets_at": 1761104800
+      -      }
+      -    }
+      -  },
+      +  "reservations": {},
+      @@ -82 +69,2 @@
+      -    "t2": 1760691200.0
+      +    "t2": 1760691200.0,
+      +    "t3": 1760691210.0
+      @@ -91,2 +79,2 @@
+      -          "charged": 11.0,
+      -          "updated_at": 1760691200.0
+      +          "charged": 16.0,
+      +          "updated_at": 1760691210.0

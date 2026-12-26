@@ -1,0 +1,27 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "a step",
+   "asks": "checkpoint",
+   "given": {
+    "no_protocol": true
+   }
+  },
+  {
+   "note": "a step with a budget and a run",
+   "asks": "checkpoint",
+   "given": {
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "no_protocol": true,
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   }
+  }
+ ]
+}
