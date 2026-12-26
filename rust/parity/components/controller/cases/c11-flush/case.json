@@ -1,0 +1,28 @@
+{
+  "id": "c11-flush",
+  "kind": "cli",
+  "note": "How long a flush waits, by a clock that moves at each look: the shared deadline, the limit after an interrupt, and an interrupt in the wait.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/notify_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "notify_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/notify_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

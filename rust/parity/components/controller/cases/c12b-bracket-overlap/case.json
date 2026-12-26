@@ -1,0 +1,15 @@
+{
+  "id": "c12b-bracket-overlap",
+  "kind": "function",
+  "note": "Overlapping bracket anomalies and open UUIDs follow bracket opening order.",
+  "function": {
+    "python": "usage_wrappers.read_stream",
+    "rust_op": "worker_stream.read_stream",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"z\",\"state\":\"started\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"a\",\"state\":\"started\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"é\",\"state\":\"started\"}\n{\"type\":\"assistant\",\"timestamp\":\"2026-01-01T00:01:00Z\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"a\",\"state\":\"completed\"}\n"
+  ]
+}

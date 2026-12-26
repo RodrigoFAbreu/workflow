@@ -1,0 +1,387 @@
+{
+  "id": "c12c-parse-time",
+  "kind": "function",
+  "note": "UTC time parsing covers the width, whitespace and Unicode rules for each directive.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-2-3T4:5:6Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-2- 3T 4:5:6Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-2-3T \u0664:\u0665:\u0666Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          " 2026-2-3T4:5:6Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-2-3T4:5:6Z "
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-2-3T4: 5:6Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-2-3T4:5: 6Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-2-\t3T4:5:6Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-2-3T04 :05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13t04:05:06z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:60Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:61Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:\u0666Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:5\u0666Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:6\u0666Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T24:00:00Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-29T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2024-02-29T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "0000-1-1T0:0:0Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "0001-1-1T0:0:0Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "9999-12-31T23:59:59Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:06Z\n"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:06Z+0000"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:06.5Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "\u0662\u0660\u0662\u0666-\u0660\u0662-\u0661\u0663T\u0660\u0664:\u0660\u0665:\u0660\u0666Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "\u0662\u0660\u0662\u0666-02-13T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "\ud835\udfda\ud835\udfd8\ud835\udfda\ud835\udfde-02-13T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-3\u0661T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-0\u0661T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02- \u0663T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T2\u0662:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T0\u00b9:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          ""
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "\u0662026-02-13T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2\u066026-02-13T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "20\u06626-02-13T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "202\u0666-02-13T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-\u06602-13T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-0\u0662-13T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-\u06613T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-1\u0663T04:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T\u06604:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T0\u0664:05:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:\u06605:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:0\u0665:06Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:\u06606Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.parse_time",
+        "args": [
+          "2026-02-13T04:05:0\u0666Z"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

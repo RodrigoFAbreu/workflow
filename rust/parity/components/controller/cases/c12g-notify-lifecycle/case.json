@@ -1,0 +1,103 @@
+{
+  "id": "c12g-notify-lifecycle",
+  "kind": "function",
+  "note": "Admission, renewal and a lapse written during job binding precede completion and delivery of the expiry.",
+  "function": {
+    "python": "usage_budget_wrappers.notifications",
+    "rust_op": "usage.notifications",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 100,
+          "fixed_token": "00000000000000000000000000000001",
+          "provider": "claude",
+          "role": "implement",
+          "model": "opus",
+          "repository": "parent/repo",
+          "run_id": "run-a",
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 20,
+              "resets_at": 2000,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "limits": {
+            "reservation_seconds": 60
+          }
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 130,
+          "reservation_seconds": 60
+        }
+      },
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 191
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000001",
+          "job-a"
+        ],
+        "kwargs": {
+          "now": 191
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          {
+            "five_hour": {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 24,
+              "resets_at": 2000,
+              "observed_at": 191,
+              "source": "fixture"
+            }
+          },
+          "ok"
+        ],
+        "kwargs": {
+          "now": 192
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          {},
+          "ok"
+        ],
+        "kwargs": {
+          "now": 193
+        }
+      }
+    ],
+    [],
+    true
+  ]
+}

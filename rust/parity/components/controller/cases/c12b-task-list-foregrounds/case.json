@@ -1,0 +1,46 @@
+{
+  "id": "c12b-task-list-foregrounds",
+  "kind": "function",
+  "note": "Unlisted tasks and tasks removed from the latest list do not hold ownership.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"system\",\"subtype\":\"task_started\",\"task_id\":\"foreground\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"background\"}]}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[]}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"still-open\"}]}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"failed\"}]}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"failed\",\"status\":\"failed\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      }
+    ]
+  ]
+}

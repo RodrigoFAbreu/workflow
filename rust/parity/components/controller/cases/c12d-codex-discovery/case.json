@@ -1,0 +1,187 @@
+{
+  "id": "c12d-codex-discovery",
+  "kind": "function",
+  "note": "Glob depth, hidden names, followed and broken links, FIFO, unreadable subtree, scan count and multiple homes.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "mtimes": {
+            "home/sessions/.a/b/c/rollout-one.jsonl": 1003,
+            "home/sessions/.a/b/c/rollout-two.jsonl": 1002,
+            "home/sessions/.a/b/c/rollout-three.jsonl": 1001,
+            "home/sessions/.a/b/c/rollout-older.jsonl": 1000,
+            "home/sessions/.a/b/c/rollout-file-link.jsonl": 1004,
+            "home/sessions/alias/b/c/rollout-dir-link.jsonl": 1005
+          },
+          "fifo": "home/sessions/.a/b/c/rollout-pipe.jsonl"
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": 0
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": -1
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": -20
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": 1
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": 5
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": 100000000000000000000000000000000000000000000000000000000000000000000000000000000
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": -100000000000000000000000000000000000000000000000000000000000000000000000000000000
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": null
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": true
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": {
+            "__float__": "2.0"
+          }
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "max_files": "3"
+        }
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "not-present"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home/linked-file"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "bad\u0000home"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.read_codex_homes",
+        "args": [
+          [
+            "home",
+            "not-present",
+            "archive"
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.read_codex_homes",
+        "args": [
+          [
+            "archive",
+            "home"
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.read_codex_homes",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "home/sessions/no-read": "0o000"
+  }
+}

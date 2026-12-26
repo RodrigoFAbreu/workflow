@@ -1,0 +1,1125 @@
+{
+  "credentials": {
+    "url": "http://127.0.0.1:9",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 1
+  },
+  "servers": {},
+  "actions": [
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "localhost"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u0"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "//127.0.0.1/"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u1"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "///"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u2"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "127.0.0.1:9"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u3"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "ftp://127.0.0.1:9"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u4"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "mailto:x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u5"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http:"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u6"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http:/x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u7"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u8"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "https://"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u9"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http:///x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u10"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http s://x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u11"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "é://x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u12"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "URL:x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u13"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u14"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "https://x:y"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u15"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:1\\x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u16"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://user:pw@127.0.0.1"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u17"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://user:pw@127.0.0.1:1"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u18"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://user@127.0.0.1:1"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u19"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:-1"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u20"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://a b/"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u21"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:1/a b"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u22"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:1/a\nb"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u23"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1\n:1/"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u24"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:1/a"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u25"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:1/é"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u26"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://a€"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u27"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:١"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u28"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://[::1"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u29"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://[bad]:1"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u30"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://[::1]x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u31"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://x[::1]"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u32"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "ftp://[bad]/"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u33"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "key": "a\nb"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u34"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "key": "a\rb"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u35"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "key": "€"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u36"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:1/a b",
+          "key": "a\nb"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u37"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:1/é",
+          "key": "a\nb"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u38"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "x",
+          "key": "a\nb"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u39"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:1",
+          "key": "€\n"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "u40"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ]
+  ]
+}

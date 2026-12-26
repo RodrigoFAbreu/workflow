@@ -1,0 +1,15 @@
+{
+  "id": "c12b-bracket-malformed",
+  "kind": "function",
+  "note": "Invalid UUIDs and states record anomalies without opening or closing a bracket.",
+  "function": {
+    "python": "usage_wrappers.read_stream",
+    "rust_op": "worker_stream.read_stream",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"command_lifecycle\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"\",\"state\":\"started\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":true,\"state\":\"started\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":[],\"state\":\"completed\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":true}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":[\"started\"]}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"started\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"done\"}\n"
+  ]
+}

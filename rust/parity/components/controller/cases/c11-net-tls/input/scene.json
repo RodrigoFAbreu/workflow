@@ -1,0 +1,137 @@
+{
+  "credentials": {
+    "url": "https://127.0.0.1:@hub@",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 1
+  },
+  "servers": {
+    "hub": [
+      [
+        {
+          "tls": "server"
+        },
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        {
+          "tls": "expired"
+        },
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        {
+          "tls": "self-signed"
+        },
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        {
+          "tls": "wrong-name"
+        },
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ]
+    ]
+  },
+  "env": {
+    "SSL_CERT_FILE": "@certificates@/ca.pem",
+    "SSL_CERT_DIR": "none"
+  },
+  "actions": [
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "server"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "expired"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "self-signed"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "wrong-name"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ]
+  ]
+}

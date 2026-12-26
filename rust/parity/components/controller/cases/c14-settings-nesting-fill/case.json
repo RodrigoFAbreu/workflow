@@ -1,0 +1,29 @@
+{
+  "id": "c14-settings-nesting-fill",
+  "kind": "cli",
+  "note": "D-011: with 600 nested arrays Python's fill ends in a RecursionError and leaves the file; Rust fills it. The answers are digests (the rewrite is large): the lock file removed, an untouched file has the digest of the second snapshot.",
+  "defect": "DIV-CONTROLLER-SETTINGS-JSON",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/settings_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "settings_wrappers.calls"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/settings_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

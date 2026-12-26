@@ -1,0 +1,24 @@
+{
+  "id": "c12d-codex-encoded-lines",
+  "kind": "function",
+  "note": "Codex JSON byte decoding and lone surrogate repair keep later lines readable.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

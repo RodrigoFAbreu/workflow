@@ -16,10 +16,9 @@
 //! is any one character (a multi-byte one included) at byte 7, 8 or 10:
 //! - date: `YYYY-MM-DD`, `YYYYMMDD`, `YYYY-Www`, `YYYYWww`, `YYYY-Www-D`, `YYYYWwwD`
 //!   (ISO week dates; `YYYY` 0001..9999 after conversion);
-//! - time after the separator: `HH`, `HH:MM`, `HH:MM:SS`, `HHMM`, `HHMMSS`, each with an
-//!   optional fraction (`.` or `,` then 1 or more digits; digits past the sixth are dropped,
-//!   and in the compact form a fraction may follow `HHMMSS` without a mark); `24:00[:00]`
-//!   with a zero minute, second and fraction is midnight of the next day;
+//! - time after the separator: `HH`, `HH:MM`, `HH:MM:SS`, `HHMM`, `HHMMSS`. After seconds,
+//!   a fraction follows `.` or `,` (or follows compact `HHMMSS` directly). Digits past the sixth
+//!   are dropped. Hour 24 with zero minutes, seconds and fraction means the next midnight;
 //! - offset: `Z`, or `+`/`-` then the same `HH[:MM[:SS[.f]]]` shapes, strictly within
 //!   ±24 hours (minutes and seconds are not range-checked, `+00:99` is 99 minutes).
 
@@ -331,6 +330,18 @@ fn find_separator(b: &Buf, len: isize) -> isize {
 
 /// `datetime.fromisoformat(text)` for a `str`.
 pub fn fromisoformat(text: &str) -> Parsed {
+    parse_datetime(text, false)
+}
+
+/// Parses an ISO date or time, treating a missing offset as UTC.
+pub fn fromisoformat_utc(text: &str) -> Option<Instant> {
+    match parse_datetime(text, true) {
+        Parsed::Aware(micros) => Some(micros),
+        _ => None,
+    }
+}
+
+fn parse_datetime(text: &str, assume_utc: bool) -> Parsed {
     // `_sanitize_isoformat_str`: fewer than 7 code points is invalid (a Rust string holds no
     // surrogate, so its separator replacement never applies).
     if text.chars().count() < 7 {
@@ -415,8 +426,10 @@ pub fn fromisoformat(text: &str) -> Parsed {
     {
         return Parsed::Invalid;
     }
-    let Some(offset_total) = offset_total else {
-        return Parsed::Naive;
+    let offset_total = match offset_total {
+        Some(offset) => offset,
+        None if assume_utc => 0,
+        None => return Parsed::Naive,
     };
     let local = i128::from(ymd_to_ord(year, month, day) - 1) * US_PER_DAY
         + i128::from(hour * 3600 + minute * 60 + second) * 1_000_000

@@ -1,0 +1,113 @@
+{
+  "id": "c12d-validate-reading-percent",
+  "kind": "function",
+  "note": "Validation identifies the first malformed field.",
+  "function": {
+    "python": "usage_budget_wrappers._validate_record",
+    "rust_op": "usage._validate_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 2,
+      "readings": {
+        "claude": {
+          "five_hour": {
+            "percent": true,
+            "resets_at": 20
+          }
+        }
+      },
+      "reservations": {
+        "reserved": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          },
+          "rolled_over": 0,
+          "role": "test",
+          "job_id": null
+        }
+      },
+      "lapsed": {
+        "late": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          },
+          "lapsed_at": 2,
+          "rolled_over": {
+            "__float__": "-0.0"
+          }
+        }
+      },
+      "ledger": [
+        {
+          "provider": "synthetic",
+          "finished_at": 2,
+          "charged": null,
+          "weekly": {
+            "__float__": "1.0"
+          },
+          "extra": true
+        }
+      ],
+      "settled": {
+        "done": {
+          "__float__": "1.0"
+        }
+      },
+      "spend": {
+        "run": {
+          "codex": {
+            "sample": {
+              "charged": 1,
+              "updated_at": 2
+            }
+          }
+        },
+        "repository": {}
+      }
+    }
+  ]
+}

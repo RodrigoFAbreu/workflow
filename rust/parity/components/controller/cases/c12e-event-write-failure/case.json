@@ -1,0 +1,46 @@
+{
+  "id": "c12e-event-write-failure",
+  "kind": "function",
+  "note": "A failed append still calls the notifier and only warns on the first failure.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.append_event",
+        "args": [
+          "budget",
+          "usage_released"
+        ],
+        "kwargs": {
+          "now": 8,
+          "provider": "claude"
+        }
+      },
+      {
+        "op": "usage.append_event",
+        "args": [
+          "budget",
+          "usage_paused"
+        ],
+        "kwargs": {
+          "now": 8,
+          "provider": "claude",
+          "window": "repository_cap"
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stderr:re:.*"
+    }
+  ]
+}

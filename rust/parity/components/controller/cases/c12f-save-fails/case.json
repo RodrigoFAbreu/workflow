@@ -1,0 +1,86 @@
+{
+  "id": "c12f-save-fails",
+  "kind": "function",
+  "note": "Atomic save failure leaves the record and history untouched and emits no events.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 105
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 105,
+          "reservation_seconds": 1000
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000001",
+          "job"
+        ],
+        "kwargs": {
+          "now": 106
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 107,
+          "fixed_token": "00000000000000000000000000000002",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          null,
+          "ok"
+        ],
+        "kwargs": {
+          "now": 108
+        }
+      },
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 109
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ]
+}

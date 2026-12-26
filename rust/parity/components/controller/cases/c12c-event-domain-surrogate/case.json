@@ -1,0 +1,29 @@
+{
+  "id": "c12c-event-domain-surrogate",
+  "kind": "function",
+  "note": "Lines with a lone surrogate in the event log: the other fields and the other events count.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "created_at": "2026-02-13T04:00:06Z",
+            "worker_streams": {
+              "events_path": "events.jsonl"
+            }
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

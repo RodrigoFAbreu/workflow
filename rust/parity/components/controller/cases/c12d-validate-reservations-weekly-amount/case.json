@@ -1,0 +1,139 @@
+{
+  "id": "c12d-validate-reservations-weekly-amount",
+  "kind": "function",
+  "note": "Validation identifies the first malformed reservation field.",
+  "function": {
+    "python": "usage_budget_wrappers._validate_record",
+    "rust_op": "usage._validate_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 2,
+      "readings": {
+        "codex": {
+          "weekly": {
+            "source": "job-record",
+            "percent": 1,
+            "resets_at": {
+              "__float__": "100.0"
+            },
+            "extra": {
+              "z": 0,
+              "a": 1
+            }
+          }
+        },
+        "custom": {
+          "five_hour": {
+            "window": "previous",
+            "source": "sample",
+            "resets_at": {
+              "__float__": "-0.0"
+            },
+            "percent": {
+              "__float__": "0.0"
+            },
+            "observed_at": 2,
+            "provider": null
+          },
+          "weekly": {
+            "percent": 30,
+            "resets_at": 100,
+            "observed_at": null
+          }
+        }
+      },
+      "reservations": {
+        "b'\"\t\n\u001f\u0085\u2028/caf\u00e9\ud83d\ude03": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": -1
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          },
+          "rolled_over": 0,
+          "role": "test",
+          "job_id": null
+        }
+      },
+      "lapsed": {
+        "late": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          },
+          "lapsed_at": 2,
+          "rolled_over": {
+            "__float__": "-0.0"
+          }
+        }
+      },
+      "ledger": [
+        {
+          "provider": "synthetic",
+          "finished_at": 2,
+          "charged": null,
+          "weekly": {
+            "__float__": "1.0"
+          },
+          "extra": true
+        }
+      ],
+      "settled": {
+        "done": {
+          "__float__": "1.0"
+        }
+      },
+      "spend": {
+        "run": {
+          "codex": {
+            "sample": {
+              "charged": 1,
+              "updated_at": 2
+            }
+          }
+        },
+        "repository": {}
+      }
+    }
+  ]
+}

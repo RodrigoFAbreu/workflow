@@ -1,0 +1,203 @@
+{
+  "id": "c11-credentials-order",
+  "kind": "function",
+  "note": "The order of places for the URL and the key, what was tried, and the kill switch.",
+  "function": {
+    "python": "notify_wrappers.pure",
+    "rust_op": "notify.pure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf"
+        }
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf"
+        },
+        "http://setting"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf",
+          "SIGNALHUB_URL": "http://env"
+        },
+        "http://setting"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf",
+          "SIGNALHUB_URL": ""
+        },
+        ""
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf",
+          "SIGNALHUB_API_KEY": "env-key",
+          "SIGNALHUB_API_KEY_FILE": "keys/env"
+        },
+        null,
+        "keys/setting"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf",
+          "SIGNALHUB_API_KEY": ""
+        },
+        null,
+        ""
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf",
+          "SIGNALHUB_API_KEY_FILE": "keys/env"
+        },
+        null,
+        "keys/setting"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf",
+          "SIGNALHUB_API_KEY_FILE": "keys/missing"
+        },
+        null,
+        "keys/setting"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf",
+          "SIGNALHUB_API_KEY_FILE": "keys/empty"
+        },
+        null,
+        "keys/missing"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none",
+          "SIGNALHUB_API_KEY_FILE": "keys//./missing"
+        },
+        null,
+        "keys/missing/"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        }
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf//./"
+        },
+        null,
+        "./conf/api-key"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "conf"
+        },
+        null,
+        "conf/api-key"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "off",
+          "SIGNALHUB_URL": "http://env",
+          "SIGNALHUB_API_KEY": "env-key"
+        }
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "dirs"
+        }
+      ],
+      [
+        "find_credentials",
+        {},
+        null,
+        null,
+        "home"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": ""
+        },
+        null,
+        null,
+        "home/"
+      ],
+      [
+        "find_credentials",
+        {
+          "HOME": "ignored"
+        }
+      ],
+      [
+        "config_dir",
+        {},
+        null
+      ],
+      [
+        "config_dir",
+        {},
+        "/x//y/"
+      ],
+      [
+        "config_dir",
+        {},
+        ""
+      ],
+      [
+        "config_dir",
+        {
+          "SIGNALHUB_CONFIG_DIR": "~/c"
+        },
+        "/x"
+      ]
+    ]
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "conf/api-key": "0o600",
+    "crlf/api-key": "0o600",
+    "empty/api-key": "0o600",
+    "sep/api-key": "0o600",
+    "sep2/api-key": "0o600",
+    "bom/api-key": "0o600",
+    "home/.config/signalhub/api-key": "0o600",
+    "keys/env": "0o600",
+    "keys/setting": "0o600",
+    "keys/empty": "0o600",
+    "keys/loose": "0o640",
+    "keys/worldly": "0o604",
+    "keys/closed": "0o000",
+    "~/k": "0o600"
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

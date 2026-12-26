@@ -1,0 +1,512 @@
+{
+  "id": "c12d-merge",
+  "kind": "function",
+  "note": "The chosen reading, stable ties, jitter, number types, shallow dict copies and exception order.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.same_window",
+        "args": [
+          0,
+          120
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          {
+            "__float__": "0.0"
+          },
+          120
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          0,
+          {
+            "__float__": "120.00000000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          0,
+          {
+            "__float__": "119.99999999999999"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          253402300799,
+          {
+            "__float__": "253402300679.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          253402300799,
+          {
+            "__float__": "253402300678.9999"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000120
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000121
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          true,
+          121
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          {
+            "__float__": "inf"
+          },
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          {
+            "__float__": "nan"
+          },
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          null,
+          2
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.same_window",
+        "args": [
+          [],
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          null,
+          {
+            "z": 0,
+            "resets_at": 1,
+            "a": 3
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 70,
+            "resets_at": 1,
+            "tag": "old",
+            "observed_at": 4
+          },
+          {
+            "percent": 71,
+            "resets_at": {
+              "__float__": "1.0"
+            },
+            "tag": "new",
+            "observed_at": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": {
+              "__float__": "71.0"
+            },
+            "resets_at": {
+              "__float__": "1.0"
+            },
+            "tag": "old",
+            "observed_at": 1
+          },
+          {
+            "percent": 71,
+            "resets_at": 1,
+            "tag": "new",
+            "observed_at": 2
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": {
+              "__float__": "71.0"
+            },
+            "resets_at": 121,
+            "tag": "old",
+            "observed_at": 3
+          },
+          {
+            "percent": 71,
+            "resets_at": {
+              "__float__": "1.0"
+            },
+            "tag": "new",
+            "observed_at": {
+              "__float__": "3.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 50,
+            "resets_at": 1,
+            "tag": "old",
+            "observed_at": 3
+          },
+          {
+            "percent": 0,
+            "resets_at": {
+              "__float__": "121.0001"
+            },
+            "tag": "new",
+            "observed_at": {
+              "__float__": "1.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 100,
+            "resets_at": 50,
+            "tag": "old",
+            "observed_at": 5
+          },
+          {
+            "percent": 1,
+            "resets_at": 80,
+            "tag": "new",
+            "observed_at": 6
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 50,
+            "resets_at": 80,
+            "tag": "old"
+          },
+          {
+            "percent": 50,
+            "resets_at": 60,
+            "tag": "new",
+            "observed_at": null
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 50,
+            "resets_at": 80,
+            "tag": "old",
+            "observed_at": false
+          },
+          {
+            "percent": 50,
+            "resets_at": 60,
+            "tag": "new",
+            "observed_at": 0
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 50,
+            "resets_at": 80,
+            "tag": "old"
+          },
+          {
+            "percent": 50,
+            "resets_at": 60,
+            "tag": "new",
+            "observed_at": {
+              "__float__": "nan"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 50,
+            "resets_at": 80,
+            "tag": "old",
+            "observed_at": {
+              "__float__": "inf"
+            }
+          },
+          {
+            "percent": 50,
+            "resets_at": 60,
+            "tag": "new",
+            "observed_at": -2
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 50,
+            "resets_at": 121
+          },
+          {
+            "percent": 0,
+            "resets_at": -1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 5,
+            "resets_at": 1
+          },
+          {
+            "percent": 9,
+            "resets_at": {
+              "__float__": "nan"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 5,
+            "resets_at": {
+              "__float__": "nan"
+            }
+          },
+          {
+            "percent": 9,
+            "resets_at": 3
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": {
+              "__float__": "nan"
+            },
+            "resets_at": 1
+          },
+          {
+            "percent": 9,
+            "resets_at": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": 5,
+            "resets_at": 1
+          },
+          {
+            "percent": {
+              "__float__": "nan"
+            },
+            "resets_at": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "resets_at": 121
+          },
+          {
+            "resets_at": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "resets_at": 122
+          },
+          {
+            "resets_at": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {},
+          {
+            "percent": 12
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "resets_at": 1
+          },
+          {
+            "resets_at": 2,
+            "percent": 0
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": [],
+            "resets_at": 1
+          },
+          {
+            "percent": {},
+            "resets_at": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "percent": "b",
+            "resets_at": 1
+          },
+          {
+            "percent": "a",
+            "resets_at": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.merge_reading",
+        "args": [
+          {
+            "source": "x",
+            "percent": 50,
+            "resets_at": 1
+          },
+          {
+            "observed_at": 2,
+            "source": "y",
+            "percent": {
+              "__float__": "50.0"
+            },
+            "resets_at": {
+              "__float__": "1.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

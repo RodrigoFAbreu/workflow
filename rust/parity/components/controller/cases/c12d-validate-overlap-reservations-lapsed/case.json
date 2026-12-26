@@ -1,0 +1,181 @@
+{
+  "id": "c12d-validate-overlap-reservations-lapsed",
+  "kind": "function",
+  "note": "Overlaps are checked in section order and report the lexicographically first token.",
+  "function": {
+    "python": "usage_budget_wrappers._validate_record",
+    "rust_op": "usage._validate_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 2,
+      "readings": {},
+      "reservations": {
+        "z": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          }
+        },
+        "b'\"\t\n\u001f\u0085\u2028/caf\u00e9\ud83d\ude03": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          }
+        },
+        "a": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          }
+        }
+      },
+      "lapsed": {
+        "z": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          },
+          "lapsed_at": 2
+        },
+        "b'\"\t\n\u001f\u0085\u2028/caf\u00e9\ud83d\ude03": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          },
+          "lapsed_at": 2
+        },
+        "a": {
+          "provider": "synthetic",
+          "created_at": 1,
+          "expires_at": 2,
+          "five_hour": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "weekly": {
+            "start": null,
+            "window_resets_at": 1,
+            "amount": 0
+          },
+          "baseline": {
+            "five_hour": {
+              "start": null,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "start": null,
+              "window_resets_at": 1
+            }
+          },
+          "lapsed_at": 2
+        }
+      },
+      "ledger": [],
+      "settled": {},
+      "spend": {
+        "run": {},
+        "repository": {}
+      }
+    }
+  ]
+}

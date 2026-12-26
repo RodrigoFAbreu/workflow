@@ -1,0 +1,32 @@
+{
+  "id": "c12b-byte-offsets",
+  "kind": "function",
+  "note": "Offsets count bytes across non-ASCII text, CRLF, and a final line without a newline.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          "{\"type\":\"é😀\"}\r\n{\"type\":\"assistant\",\"message\":\"₿\"}\r\n{\"type\":\"result\",\"is_error\":false,\"session_id\":\"ä\"}"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          {
+            "hex": "7b2274797065223a22ff227d0d0aff0a7b2274797065223a22726573756c74222c2273657373696f6e5f6964223a2273222c2269735f6572726f72223a66616c73657d"
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

@@ -13,3 +13,10 @@ kind = "divergence"
 description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. A deeper answer of the Workflow's protocol is refused as no document (`protocol_no_document`), where Python takes it when the extra levels are in a field that it does not check. The same holds for the records of the installation, its state and a job's evidence."
 link = "docs/rust-port/DECISIONS.md"
 cases = ["c24j-protocol-nesting"]
+
+[[defect]]
+id = "DIV-NOTIFY-EMPTY-LINE"
+kind = "divergence"
+description = "D-031: an answer of the notification server that starts with an empty line. Python takes the empty line for the status line, and records an internal error (BadStatusLine). The shared HTTPS client skips empty lines before the status line, so the notice counts by the answer that follows."
+link = "rust/crates/workflow-platform/docs/HTTPS.md"
+cases = ["c24j-notify-empty-line"]

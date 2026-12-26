@@ -1,0 +1,56 @@
+{
+  "id": "c12c-permission-errors",
+  "kind": "function",
+  "note": "Stdout permission errors give no stream. Event-log permission errors give a failed block.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.read_worker_stdout",
+        "args": [
+          "locked"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_events",
+        "args": [
+          "locked"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker": {
+              "stdout_path": "locked"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker_streams": {
+              "events_path": "locked"
+            }
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "locked": "0o000"
+  }
+}

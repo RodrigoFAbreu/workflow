@@ -1,0 +1,63 @@
+#json
+{"results":[null,null,true,null,null,true,null,null,true,null,null,true],"sleeps":[],"requests":[],"now":{"__float__":"1000.0"},"logs":{"rt/notifications.jsonl":{"mode":"0o600","lines":["{\"at\": \"2026-10-12T00:00:00Z\", \"detail\": \"internal error: BadStatusLine\", \"event_type\": \"step_done\", \"idempotency_key\": \"wc-step_done-repo-one-line\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"detail\": \"internal error: BadStatusLine\", \"event_type\": \"step_done\", \"idempotency_key\": \"wc-step_done-repo-two-lines\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"detail\": \"internal error: BadStatusLine\", \"event_type\": \"step_done\", \"idempotency_key\": \"wc-step_done-repo-a-bare-line-feed\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"HTTP 200\", \"event_type\": \"step_done\", \"http_status\": 200, \"idempotency_key\": \"wc-step_done-repo-none\", \"status\": \"sent\"}"],"bulk":{}}}}
+{
+ "hub": [
+  "connection",
+  [
+   "POST /api/v1/events HTTP/1.1",
+   {
+    "accept-encoding": "identity",
+    "authorization": "Bearer <KEY>",
+    "connection": "close",
+    "content-length": "189",
+    "content-type": "application/json",
+    "host": "127.0.0.1:@hub@",
+    "idempotency-key": "wc-step_done-repo-one-line"
+   },
+   "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"a title\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}}"
+  ],
+  "connection",
+  [
+   "POST /api/v1/events HTTP/1.1",
+   {
+    "accept-encoding": "identity",
+    "authorization": "Bearer <KEY>",
+    "connection": "close",
+    "content-length": "189",
+    "content-type": "application/json",
+    "host": "127.0.0.1:@hub@",
+    "idempotency-key": "wc-step_done-repo-two-lines"
+   },
+   "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"a title\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}}"
+  ],
+  "connection",
+  [
+   "POST /api/v1/events HTTP/1.1",
+   {
+    "accept-encoding": "identity",
+    "authorization": "Bearer <KEY>",
+    "connection": "close",
+    "content-length": "189",
+    "content-type": "application/json",
+    "host": "127.0.0.1:@hub@",
+    "idempotency-key": "wc-step_done-repo-a-bare-line-feed"
+   },
+   "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"a title\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}}"
+  ],
+  "connection",
+  [
+   "POST /api/v1/events HTTP/1.1",
+   {
+    "accept-encoding": "identity",
+    "authorization": "Bearer <KEY>",
+    "connection": "close",
+    "content-length": "189",
+    "content-type": "application/json",
+    "host": "127.0.0.1:@hub@",
+    "idempotency-key": "wc-step_done-repo-none"
+   },
+   "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"a title\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}}"
+  ]
+ ]
+}
+keys in: []

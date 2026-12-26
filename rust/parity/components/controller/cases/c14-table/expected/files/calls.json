@@ -1,0 +1,11 @@
+{"calls": [
+["settings.table"],
+["review.constants"],
+["settings.empty", "cfg/settings.json"],
+["settings.process_defaults", {}],
+["settings.process_defaults", {"timeouts.git_seconds": 31, "forge.pr_list_limit": 51}],
+["settings.apply", "cfg/settings.json", {}],
+["scene.write", "cfg/settings.json", "{\"timeouts\": {\"git_seconds\": 40, \"release_command_seconds\": 70, \"workflow_query_seconds\": 11}, \"forge\": {\"pr_list_limit\": 999}}"],
+["settings.apply", "cfg/settings.json", {}],
+["settings.apply", "cfg/settings.json", {"timeouts.git_seconds": 7}]
+]}

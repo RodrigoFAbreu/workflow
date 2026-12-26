@@ -15,6 +15,7 @@ mod host;
 mod identity;
 mod managed;
 mod milestone_branch;
+mod notify;
 mod pdecision;
 mod policy;
 mod release_txn;
@@ -23,8 +24,12 @@ mod rounds;
 mod routing;
 mod runtime;
 mod schema;
+mod settings;
+mod stream;
 mod target;
+mod telemetry;
 mod titles;
+mod usage;
 
 use serde_json::Value as Json;
 
@@ -50,6 +55,12 @@ const GROUPS: &[&[(&str, Op)]] = &[
     review_recorder::OPS,
     schema::OPS,
     routing::OPS,
+    usage::OPS,
+    usage::BUDGET_OPS,
+    usage::ACCOUNTING_OPS,
+    usage::CALL_OPS,
+    stream::OPS,
+    telemetry::OPS,
     decision::OPS,
     contract::OPS,
     client::OPS,
@@ -59,6 +70,8 @@ const GROUPS: &[&[(&str, Op)]] = &[
     pdecision::OPS,
     functional::OPS,
     functional_run::OPS,
+    notify::OPS,
+    settings::OPS,
 ];
 
 fn ops() -> impl Iterator<Item = &'static (&'static str, Op)> {

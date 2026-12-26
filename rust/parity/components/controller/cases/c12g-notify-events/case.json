@@ -1,0 +1,107 @@
+{
+  "id": "c12g-notify-events",
+  "kind": "function",
+  "note": "The four notification types and the timed and cap window messages reach the transport.",
+  "function": {
+    "python": "usage_budget_wrappers.notifications",
+    "rust_op": "usage.notifications",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [],
+    [
+      {
+        "event": "usage_paused",
+        "provider": "claude",
+        "window": "five_hour",
+        "repository": "/parent/.répo A/.",
+        "run_id": "run-a",
+        "occurrence": 1700000000
+      },
+      {
+        "event": "usage_paused",
+        "provider": "claude",
+        "window": "weekly",
+        "repository": "/parent/.répo A/.",
+        "run_id": "run-a",
+        "occurrence": 1700000000
+      },
+      {
+        "event": "usage_paused",
+        "provider": "claude",
+        "window": "run_cap",
+        "repository": "/parent/.répo A/.",
+        "run_id": "run-a",
+        "occurrence": 1700000000
+      },
+      {
+        "event": "usage_paused",
+        "provider": "claude",
+        "window": "repository_cap",
+        "repository": "/parent/.répo A/.",
+        "run_id": "run-a",
+        "occurrence": 1700000000
+      },
+      {
+        "event": "usage_paused",
+        "provider": "codex",
+        "window": "run_cap",
+        "repository": "/parent/repo",
+        "run_id": "run-a",
+        "occurrence": 1700000000
+      },
+      {
+        "event": "usage_paused",
+        "provider": "codex",
+        "window": "run_cap",
+        "repository": "/parent/repo",
+        "run_id": "run-b",
+        "occurrence": 1700000000
+      },
+      {
+        "event": "usage_paused",
+        "provider": "codex",
+        "window": "repository_cap",
+        "repository": "/parent/repo",
+        "run_id": "run-a",
+        "occurrence": 1700000000
+      },
+      {
+        "event": "usage_paused",
+        "provider": "codex",
+        "window": "repository_cap",
+        "repository": "/parent/repo",
+        "run_id": "run-b",
+        "occurrence": 1700000000
+      },
+      {
+        "event": "usage_resumed",
+        "provider": "codex",
+        "repository": "parent/repo/",
+        "run_id": "run-b",
+        "token": "token-b",
+        "at": "2026-10-12T00:00:00+00:00"
+      },
+      {
+        "event": "usage_released",
+        "provider": "codex",
+        "repository": "parent/repo/",
+        "run_id": "run-b",
+        "token": "token-b",
+        "at": "2026-10-12T00:00:00+00:00"
+      },
+      {
+        "event": "usage_reservation_expired",
+        "provider": "codex",
+        "repository": "parent/repo/",
+        "run_id": "run-b",
+        "token": "token-b",
+        "at": "2026-10-12T00:00:00+00:00"
+      }
+    ],
+    true
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "c12e-tail-nesting",
+  "kind": "function",
+  "note": "History skips an object deeper than the Rust JSON reader can represent.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "history",
+          {
+            "event": "usage_paused",
+            "at": "fallback",
+            "provider": "claude",
+            "window": "five_hour",
+            "resume_at": 50
+          },
+          0
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "defect": "DIV-USAGE-HISTORY-NESTING"
+}

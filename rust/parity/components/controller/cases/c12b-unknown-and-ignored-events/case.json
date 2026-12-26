@@ -1,0 +1,15 @@
+{
+  "id": "c12b-unknown-and-ignored-events",
+  "kind": "function",
+  "note": "Unknown kinds keep first-seen order and all six nonstructural kinds leave turn timing alone.",
+  "function": {
+    "python": "usage_wrappers.read_stream",
+    "rust_op": "worker_stream.read_stream",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"system\",\"subtype\":\"init\"}\n{\"type\":\"system\",\"subtype\":\"thinking_tokens\",\"timestamp\":\"2026-01-01T00:00:01Z\"}\n{\"type\":\"system\",\"subtype\":\"task_progress\",\"timestamp\":\"2026-01-01T00:00:02Z\"}\n{\"type\":\"system\",\"subtype\":\"commands_changed\",\"timestamp\":\"2026-01-01T00:00:03Z\"}\n{\"type\":\"system\",\"subtype\":\"vcs_state_changed\",\"timestamp\":\"2026-01-01T00:00:04Z\"}\n{\"type\":\"tool_progress\",\"timestamp\":\"2026-01-01T00:00:05Z\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"resetsAt\":null}}\n{\"type\":\"system\",\"subtype\":\"mystery\",\"timestamp\":\"2026-01-01T00:00:06Z\"}\n{\"type\":\"unknown\",\"subtype\":\"discarded\"}\n{}\n{\"type\":4}\n{\"type\":true}\n{\"type\":NaN}\n{\"type\":\"system\",\"subtype\":7}\n{\"type\":\"system\",\"subtype\":true}\n{\"type\":\"system\",\"subtype\":null}\n{\"type\":\"None\"}\n{\"type\":\"system\",\"subtype\":\"mystery\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+  ]
+}

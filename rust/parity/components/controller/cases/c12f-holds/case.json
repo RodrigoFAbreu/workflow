@@ -1,0 +1,164 @@
+{
+  "id": "c12f-holds",
+  "kind": "function",
+  "note": "A dry run and holds save readings and maintenance, with empty text counting as a name for caps.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 100,
+          "fixed_token": "00000000000000000000000000000001",
+          "limits": {
+            "reservation_seconds": 5
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 70,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 10,
+              "resets_at": 605800,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 105,
+          "fixed_token": "00000000000000000000000000000002",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 77,
+              "resets_at": 1000,
+              "observed_at": 105,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 95,
+              "resets_at": 605800,
+              "observed_at": 105,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 106,
+          "fixed_token": "00000000000000000000000000000003",
+          "limits": {
+            "reservation_seconds": 7200,
+            "run_cap_percent": 7
+          },
+          "readings": [],
+          "provider": "codex",
+          "role": "implementer",
+          "model": "default",
+          "repository": null,
+          "run_id": ""
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 107,
+          "fixed_token": "00000000000000000000000000000004",
+          "limits": {
+            "reservation_seconds": 7200,
+            "repository_cap_percent": 7
+          },
+          "readings": [],
+          "provider": "codex",
+          "role": "implementer",
+          "model": "default",
+          "repository": "",
+          "run_id": null
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 108,
+          "fixed_token": "00000000000000000000000000000005",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [
+            {
+              "provider": "codex",
+              "window": "five_hour",
+              "percent": 3,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            },
+            {
+              "provider": "codex",
+              "window": "weekly",
+              "percent": 7,
+              "resets_at": 605800,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "provider": "codex",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared",
+          "reserve": false
+        }
+      },
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 109
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

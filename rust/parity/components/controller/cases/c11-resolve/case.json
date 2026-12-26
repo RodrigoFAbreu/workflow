@@ -1,0 +1,196 @@
+{
+  "id": "c11-resolve",
+  "kind": "function",
+  "note": "Kind default, kind entry, event entry, field by field; and an unknown event type.",
+  "function": {
+    "python": "notify_wrappers.pure",
+    "rust_op": "notify.pure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "resolve",
+        "step_done",
+        {
+          "kinds": {
+            "state": {
+              "severity": "HIGH"
+            },
+            "info": {
+              "enabled": false
+            }
+          },
+          "events": {
+            "step_done": {
+              "category": "COMPLETED"
+            },
+            "milestone_accepted": {
+              "enabled": true,
+              "severity": "CRITICAL"
+            }
+          }
+        }
+      ],
+      [
+        "resolve",
+        "milestone_accepted",
+        {
+          "kinds": {
+            "state": {
+              "severity": "HIGH"
+            },
+            "info": {
+              "enabled": false
+            }
+          },
+          "events": {
+            "step_done": {
+              "category": "COMPLETED"
+            },
+            "milestone_accepted": {
+              "enabled": true,
+              "severity": "CRITICAL"
+            }
+          }
+        }
+      ],
+      [
+        "resolve",
+        "pr_merged",
+        {
+          "kinds": {
+            "state": {
+              "severity": "HIGH"
+            },
+            "info": {
+              "enabled": false
+            }
+          },
+          "events": {
+            "step_done": {
+              "category": "COMPLETED"
+            },
+            "milestone_accepted": {
+              "enabled": true,
+              "severity": "CRITICAL"
+            }
+          }
+        }
+      ],
+      [
+        "resolve",
+        "user_gate",
+        {
+          "kinds": {
+            "state": {
+              "severity": "HIGH"
+            },
+            "info": {
+              "enabled": false
+            }
+          },
+          "events": {
+            "step_done": {
+              "category": "COMPLETED"
+            },
+            "milestone_accepted": {
+              "enabled": true,
+              "severity": "CRITICAL"
+            }
+          }
+        }
+      ],
+      [
+        "resolve",
+        "lane_blocked",
+        {
+          "kinds": {
+            "state": {
+              "severity": "HIGH"
+            },
+            "info": {
+              "enabled": false
+            }
+          },
+          "events": {
+            "step_done": {
+              "category": "COMPLETED"
+            },
+            "milestone_accepted": {
+              "enabled": true,
+              "severity": "CRITICAL"
+            }
+          }
+        }
+      ],
+      [
+        "resolve",
+        "usage_released",
+        {
+          "kinds": {
+            "state": {
+              "severity": "HIGH"
+            },
+            "info": {
+              "enabled": false
+            }
+          },
+          "events": {
+            "step_done": {
+              "category": "COMPLETED"
+            },
+            "milestone_accepted": {
+              "enabled": true,
+              "severity": "CRITICAL"
+            }
+          }
+        }
+      ],
+      [
+        "resolve",
+        "usage_released"
+      ],
+      [
+        "resolve",
+        "usage_released",
+        {
+          "events": {
+            "usage_released": {
+              "enabled": true
+            }
+          }
+        }
+      ],
+      [
+        "resolve",
+        "user_gate",
+        {
+          "kinds": null,
+          "events": {
+            "user_gate": null
+          }
+        }
+      ],
+      [
+        "resolve",
+        "no'such"
+      ],
+      [
+        "resolve",
+        ""
+      ],
+      [
+        "build_event",
+        "no_such",
+        {
+          "repository": "r",
+          "ident": "i",
+          "title": "t"
+        }
+      ]
+    ]
+  ]
+}

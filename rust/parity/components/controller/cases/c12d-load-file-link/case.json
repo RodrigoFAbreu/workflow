@@ -1,0 +1,16 @@
+{
+  "id": "c12d-load-file-link",
+  "kind": "function",
+  "note": "A usage.json symlink to a file is read through the link.",
+  "function": {
+    "python": "controller.usage.load_record",
+    "rust_op": "usage.load_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget"
+  ],
+  "cwd_tree": true
+}

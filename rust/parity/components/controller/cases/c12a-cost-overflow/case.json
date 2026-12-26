@@ -1,0 +1,40 @@
+{
+  "id": "c12a-cost-overflow",
+  "kind": "function",
+  "note": "Multiplying a very large token count by a float raises OverflowError.",
+  "function": {
+    "python": "controller.usage_record.cost_of",
+    "rust_op": "usage_record.cost_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "input": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "cache_read": 5,
+      "cache_write": 2,
+      "output": 7,
+      "reasoning": 1000
+    },
+    "m",
+    {
+      "version": 4,
+      "currency": "EUR",
+      "models": {
+        "m": {
+          "input": {
+            "__float__": "0.123456789012345"
+          },
+          "cache_read": {
+            "__float__": "0.002"
+          },
+          "cache_write": 2,
+          "output": {
+            "__float__": "0.5"
+          }
+        }
+      }
+    }
+  ]
+}

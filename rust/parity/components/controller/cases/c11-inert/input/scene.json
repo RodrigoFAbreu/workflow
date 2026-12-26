@@ -1,0 +1,224 @@
+{
+  "credentials": {
+    "url": "http://127.0.0.1:9",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "script": [],
+  "actions": [
+    [
+      "inert",
+      {}
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "key": null,
+          "key_source": null,
+          "tried": [
+            "$SIGNALHUB_URL",
+            "notifications.url",
+            "conf/url"
+          ]
+        }
+      }
+    ],
+    [
+      "inert",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "a"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "b"
+          }
+        ],
+        "run_id": "run-1"
+      }
+    ],
+    [
+      "note",
+      {
+        "run_id": "run-1"
+      }
+    ],
+    [
+      "flush",
+      {}
+    ],
+    [
+      "counts",
+      {}
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": ""
+        }
+      }
+    ],
+    [
+      "inert",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "a"
+          }
+        ],
+        "run_id": "run-2"
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "b"
+          }
+        ]
+      }
+    ],
+    [
+      "counts",
+      {}
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "key": ""
+        }
+      }
+    ],
+    [
+      "inert",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "a"
+          }
+        ],
+        "run_id": ""
+      }
+    ],
+    [
+      "new",
+      {
+        "config": {
+          "enabled": false
+        }
+      }
+    ],
+    [
+      "inert",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "usage_released",
+          {
+            "ident": "a"
+          }
+        ]
+      }
+    ],
+    [
+      "counts",
+      {}
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "disabled": true,
+          "disabled_path": "conf/disabled"
+        },
+        "config": {
+          "enabled": false
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "a"
+          }
+        ]
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "key": null,
+          "key_source": null,
+          "tried": [
+            "$SIGNALHUB_URL",
+            "notifications.url",
+            "conf/url"
+          ],
+          "disabled": true,
+          "disabled_path": "conf/disabled"
+        }
+      }
+    ],
+    [
+      "inert",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "a"
+          }
+        ]
+      }
+    ],
+    [
+      "note",
+      {
+        "run_id": "run-3"
+      }
+    ],
+    [
+      "counts",
+      {}
+    ]
+  ]
+}

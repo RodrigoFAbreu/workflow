@@ -1,0 +1,59 @@
+{
+  "id": "c12a-telemetry-missing-results",
+  "kind": "function",
+  "note": "Empty and malformed results show how telemetry records absent and invalid contributions in order.",
+  "function": {
+    "python": "usage_wrappers.batch",
+    "rust_op": "usage.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "worker_stream.session_telemetry",
+    [
+      {
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "args": [
+          [
+            17,
+            {
+              "num_turns": false,
+              "duration_ms": null,
+              "duration_api_ms": {
+                "__float__": "inf"
+              },
+              "total_cost_usd": {
+                "__float__": "nan"
+              },
+              "usage": {
+                "input_tokens": true,
+                "output_tokens": null,
+                "cache_read_input_tokens": -2
+              },
+              "modelUsage": {
+                "z": null,
+                "a": {
+                  "inputTokens": true,
+                  "outputTokens": {
+                    "__float__": "-inf"
+                  }
+                }
+              }
+            },
+            {
+              "usage": null,
+              "modelUsage": []
+            }
+          ]
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+# The Controller's defect register, slice C14: settings.py and review_mode.py.
+
+[[defect]]
+id = "DIV-CONTROLLER-SETTINGS-JSON"
+kind = "divergence"
+description = "D-006, D-011: a settings file with a lone surrogate or more than 1000 levels, which Python reads, is refused as not JSON (settings_error) and left as it is. From about 500 to 1,000 levels, Python's fill ends in a RecursionError and leaves the file, where Rust fills it."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c14-settings-surrogate", "c14-settings-nesting", "c14-settings-nesting-fill"]

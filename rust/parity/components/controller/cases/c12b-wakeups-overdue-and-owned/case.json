@@ -1,0 +1,50 @@
+{
+  "id": "c12b-wakeups-overdue-and-owned",
+  "kind": "function",
+  "note": "Pending, matched, and overdue wakeups all keep their separate classification evidence.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"w\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"w\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"w\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"w\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"started\"}\n{\"type\":\"system\",\"subtype\":\"init\"}\n{\"type\":\"assistant\",\"timestamp\":\"2026-01-01T00:01:00Z\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"completed\"}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"w\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"w\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": 0,
+          "facts": {
+            "wakeup_overdue_declared_at": "2026-01-01T00:01:01Z",
+            "ending_offset": 0
+          }
+        }
+      }
+    ]
+  ]
+}

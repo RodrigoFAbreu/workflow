@@ -1,0 +1,106 @@
+{
+  "id": "c12a-codex-unavailable-input",
+  "kind": "function",
+  "note": "Cache writes, inconsistent per-root caches, and missing or null counts all prevent a complete input breakdown.",
+  "function": {
+    "python": "usage_wrappers.batch",
+    "rust_op": "usage.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "usage_record.from_codex_rollouts",
+    [
+      {
+        "args": [
+          [
+            {
+              "usage": {
+                "input_tokens": 10,
+                "cached_input_tokens": 2,
+                "cache_write_input_tokens": 3,
+                "output_tokens": 6,
+                "reasoning_output_tokens": 2
+              }
+            },
+            {
+              "usage": {
+                "input_tokens": 10,
+                "cached_input_tokens": 2,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 6,
+                "reasoning_output_tokens": 2
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "model": "gpt-6.1-sol",
+          "wall_ms": false
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "usage": {
+                "input_tokens": 1,
+                "cached_input_tokens": 2,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 6,
+                "reasoning_output_tokens": 2
+              }
+            },
+            {
+              "usage": {
+                "input_tokens": 10,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 6,
+                "reasoning_output_tokens": 2
+              }
+            },
+            {
+              "usage": {
+                "input_tokens": 10,
+                "cached_input_tokens": 2,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 6,
+                "reasoning_output_tokens": false
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "model": "gpt-6.1-sol"
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "usage": {
+                "input_tokens": 10,
+                "cached_input_tokens": 2,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 6,
+                "reasoning_output_tokens": 2
+              }
+            },
+            {
+              "usage": {
+                "input_tokens": 7,
+                "cached_input_tokens": null,
+                "output_tokens": 1
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "model": "gpt-6.1-sol"
+        }
+      }
+    ]
+  ]
+}

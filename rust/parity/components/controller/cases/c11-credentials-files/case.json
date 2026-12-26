@@ -1,0 +1,176 @@
+{
+  "id": "c11-credentials-files",
+  "kind": "function",
+  "note": "The first line of a file by Python's rules, the warning about its mode, and `~` in the setting only.",
+  "function": {
+    "python": "notify_wrappers.pure",
+    "rust_op": "notify.pure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "crlf"
+        }
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "empty"
+        }
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "sep"
+        }
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "sep2"
+        }
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "bom"
+        }
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        null,
+        "keys/loose"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none",
+          "SIGNALHUB_API_KEY_FILE": "keys/worldly"
+        },
+        null,
+        "keys/loose"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        null,
+        "keys/closed"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        null,
+        "keys"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        null,
+        "~/../cwd/keys/setting"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        null,
+        "~"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        null,
+        "~/"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        null,
+        "~no-such-user/k"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none",
+          "SIGNALHUB_API_KEY_FILE": "~/k"
+        },
+        null,
+        "~/k"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        null,
+        "./~/k"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        null,
+        "keys/a\u0000b"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none",
+          "SIGNALHUB_API_KEY": "env-key"
+        },
+        null,
+        "keys/a\u0000b"
+      ],
+      [
+        "find_credentials",
+        {
+          "SIGNALHUB_CONFIG_DIR": "none"
+        },
+        "http://user:pw@host",
+        null
+      ]
+    ]
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "conf/api-key": "0o600",
+    "crlf/api-key": "0o600",
+    "empty/api-key": "0o600",
+    "sep/api-key": "0o600",
+    "sep2/api-key": "0o600",
+    "bom/api-key": "0o600",
+    "home/.config/signalhub/api-key": "0o600",
+    "keys/env": "0o600",
+    "keys/setting": "0o600",
+    "keys/empty": "0o600",
+    "keys/loose": "0o640",
+    "keys/worldly": "0o604",
+    "keys/closed": "0o000",
+    "~/k": "0o600"
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:."
+    }
+  ]
+}

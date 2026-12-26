@@ -1,0 +1,34 @@
+{
+  "id": "c11-run-log",
+  "kind": "cli",
+  "note": "Outcome lines go to the log of the run, with mode 0600; the opening line shows the URL without user info; a disabled event type; the warnings once.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/notify_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "notify_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/notify_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stderr:re:."
+    }
+  ]
+}

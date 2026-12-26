@@ -1,0 +1,121 @@
+{
+ "credentials": {
+  "url": "http://127.0.0.1:@hub@",
+  "url_source": "notifications.url",
+  "key": "made-up-key",
+  "key_source": "$SIGNALHUB_API_KEY"
+ },
+ "config": {
+  "attempts": 1
+ },
+ "servers": {
+  "hub": [
+   [
+    "\r\nHTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n"
+   ],
+   [
+    "\r\n\r\nHTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n"
+   ],
+   [
+    "\nHTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n"
+   ],
+   [
+    "HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n"
+   ]
+  ]
+ },
+ "actions": [
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "one line"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "two lines"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "a bare line feed"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "none"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ]
+ ]
+}

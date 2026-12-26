@@ -1,0 +1,15 @@
+{
+  "id": "c12b-wakeups-harness-text",
+  "kind": "function",
+  "note": "The first valid stated delay joins text parts and accepts Unicode decimal digits only.",
+  "function": {
+    "python": "usage_wrappers.read_stream",
+    "rust_op": "worker_stream.read_stream",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"0\",\"input\":{\"delaySeconds\":90}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"0\",\"content\":\"(in ٦۰s) and (in 15s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"1\",\"input\":{\"delaySeconds\":90}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"1\",\"content\":\"(in ²s) then (in 𝟘𝟘s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"2\",\"input\":{\"delaySeconds\":90}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"2\",\"content\":\"(in ①s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"3\",\"input\":{\"delaySeconds\":90}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"3\",\"content\":\"(in 10000s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"4\",\"input\":{\"delaySeconds\":90}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"4\",\"content\":\"(in 60s) (in 7s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"5\",\"input\":{\"delaySeconds\":90}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"5\",\"content\":[{\"text\":\"(in ٣\"},{\"text\":\"٥s)\"}],\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+  ]
+}

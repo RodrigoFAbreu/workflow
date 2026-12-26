@@ -1,0 +1,557 @@
+{
+  "id": "c12e-forecast",
+  "kind": "function",
+  "note": "Each window takes its own last 20 measurements, ignores mismatched jobs and falls back independently.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.forecast",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": 10000,
+                "weekly": 0
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": 10000,
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "2.25"
+                },
+                "weekly": 2
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "3.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "4.25"
+                },
+                "weekly": 4
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "5.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "6.25"
+                },
+                "weekly": 6
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "7.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "8.25"
+                },
+                "weekly": 8
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "9.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "10.25"
+                },
+                "weekly": 10
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "11.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "12.25"
+                },
+                "weekly": 12
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "13.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "14.25"
+                },
+                "weekly": 14
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "15.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "16.25"
+                },
+                "weekly": 16
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "17.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "18.25"
+                },
+                "weekly": 18
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "19.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "20.25"
+                },
+                "weekly": 20
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "21.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": null,
+                "five_hour_after_reset": 999,
+                "weekly": null,
+                "delta": "after_reset"
+              },
+              {
+                "provider": "codex",
+                "role": "worker",
+                "model": "m",
+                "five_hour": 900,
+                "weekly": 900
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "x",
+                "five_hour": 800,
+                "weekly": 800
+              },
+              {
+                "provider": "claude",
+                "role": "reviewer",
+                "model": "m",
+                "five_hour": 700,
+                "weekly": 700
+              }
+            ],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          "worker",
+          "m",
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.forecast",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": 10000,
+                "weekly": 0
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": 10000,
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "2.25"
+                },
+                "weekly": 2
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "3.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "4.25"
+                },
+                "weekly": 4
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "5.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "6.25"
+                },
+                "weekly": 6
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "7.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "8.25"
+                },
+                "weekly": 8
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "9.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "10.25"
+                },
+                "weekly": 10
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "11.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "12.25"
+                },
+                "weekly": 12
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "13.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "14.25"
+                },
+                "weekly": 14
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "15.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "16.25"
+                },
+                "weekly": 16
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "17.25"
+                },
+                "weekly": null
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "18.25"
+                },
+                "weekly": 18
+              },
+              {
+                "provider": "claude",
+                "role": "worker",
+                "model": "m",
+                "five_hour": {
+                  "__float__": "19.25"
+                },
+                "weekly": null
+              }
+            ],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          "worker",
+          "m",
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.forecast",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          null,
+          null,
+          {
+            "default_job_percent": 4,
+            "default_job_weekly_percent": {
+              "__float__": "2.5"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.forecast",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [
+              {
+                "provider": "claude",
+                "five_hour": 1
+              }
+            ],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          null,
+          null,
+          {
+            "default_job_weekly_percent": 2
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.forecast",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [
+              {
+                "provider": "claude",
+                "five_hour": {
+                  "__float__": "1e+16"
+                }
+              },
+              {
+                "provider": "claude",
+                "five_hour": 1
+              },
+              {
+                "provider": "claude",
+                "five_hour": {
+                  "__float__": "-1e+16"
+                }
+              }
+            ],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          null,
+          null,
+          {}
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

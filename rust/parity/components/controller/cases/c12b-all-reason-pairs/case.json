@@ -1,0 +1,118 @@
+{
+  "id": "c12b-all-reason-pairs",
+  "kind": "function",
+  "note": "Every compatible pair of reasons appears in classification order across these streams.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n?\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"bad\",\"state\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"owned\"}]}\n{\"type\":\"assistant\",\"timestamp\":null}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": -9,
+          "facts": {
+            "wakeup_overdue_declared_at": "",
+            "command_lifecycle_overdue_declared_at": false,
+            "command_lifecycle_overdue_command_uuid": "lost",
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n?\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"bad\",\"state\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"owned\"}]}\n{\"type\":\"assistant\",\"timestamp\":null}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": -9,
+          "facts": {
+            "wakeup_overdue_declared_at": "",
+            "command_lifecycle_overdue_declared_at": false,
+            "command_lifecycle_overdue_command_uuid": "lost",
+            "timed_out": [
+              1
+            ]
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"is_error\":true,\"api_error_status\":429}\n?\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"bad\",\"state\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"owned\"}]}\n{\"type\":\"assistant\",\"timestamp\":null}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": -9,
+          "facts": {
+            "wakeup_overdue_declared_at": "",
+            "command_lifecycle_overdue_declared_at": false,
+            "command_lifecycle_overdue_command_uuid": "lost",
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"is_error\":true,\"api_error_status\":429}\n?\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"bad\",\"state\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"owned\"}]}\n{\"type\":\"assistant\",\"timestamp\":null}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": -9,
+          "facts": {
+            "wakeup_overdue_declared_at": "",
+            "command_lifecycle_overdue_declared_at": false,
+            "command_lifecycle_overdue_command_uuid": "lost",
+            "timed_out": [
+              1
+            ]
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "?\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"bad\",\"state\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"owned\"}]}\n{\"type\":\"assistant\",\"timestamp\":null}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": -9,
+          "facts": {
+            "wakeup_overdue_declared_at": "",
+            "command_lifecycle_overdue_declared_at": false,
+            "command_lifecycle_overdue_command_uuid": "lost",
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "?\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"bad\",\"state\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"owned\"}]}\n{\"type\":\"assistant\",\"timestamp\":null}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": -9,
+          "facts": {
+            "wakeup_overdue_declared_at": "",
+            "command_lifecycle_overdue_declared_at": false,
+            "command_lifecycle_overdue_command_uuid": "lost",
+            "timed_out": [
+              1
+            ]
+          }
+        }
+      }
+    ]
+  ]
+}

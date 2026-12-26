@@ -1,0 +1,145 @@
+{
+  "credentials": {
+    "url": "http://127.0.0.1:9",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 1
+  },
+  "script": [
+    {
+      "hold": 200
+    }
+  ],
+  "actions": [
+    [
+      "counts",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "first"
+          }
+        ]
+      }
+    ],
+    [
+      "held",
+      {}
+    ],
+    [
+      "flood",
+      {
+        "count": 256
+      }
+    ],
+    [
+      "counts",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "overflow"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "overflow"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "first"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "usage_released",
+          {
+            "ident": "off"
+          }
+        ]
+      }
+    ],
+    [
+      "counts",
+      {}
+    ],
+    [
+      "release",
+      {}
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "counts",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "overflow"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "later"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "counts",
+      {}
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "c11-tables",
+  "kind": "function",
+  "note": "The event table, the limits and what applies to every event type without and with a setting.",
+  "function": {
+    "python": "notify_wrappers.pure",
+    "rust_op": "notify.pure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "tables"
+      ],
+      [
+        "effective_table",
+        null,
+        true
+      ],
+      [
+        "effective_table",
+        {},
+        false
+      ],
+      [
+        "effective_table",
+        {
+          "kinds": {
+            "state": {
+              "enabled": false,
+              "severity": "HIGH"
+            },
+            "gate": {
+              "category": "INFO"
+            }
+          },
+          "events": {
+            "step_done": {
+              "enabled": true
+            },
+            "usage_released": {
+              "enabled": true,
+              "category": "COMPLETED"
+            }
+          }
+        },
+        true
+      ],
+      [
+        "effective_table",
+        {
+          "events": {
+            "step_done": {
+              "enabled": true
+            }
+          }
+        },
+        false
+      ]
+    ]
+  ]
+}

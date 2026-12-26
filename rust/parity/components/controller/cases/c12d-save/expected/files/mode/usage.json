@@ -1,0 +1,113 @@
+{
+  "lapsed": {
+    "late": {
+      "baseline": {
+        "five_hour": {
+          "start": null,
+          "window_resets_at": 1
+        },
+        "weekly": {
+          "start": null,
+          "window_resets_at": 1
+        }
+      },
+      "created_at": 1,
+      "expires_at": 2,
+      "five_hour": {
+        "amount": 0,
+        "start": null,
+        "window_resets_at": 1
+      },
+      "lapsed_at": 2,
+      "provider": "synthetic",
+      "rolled_over": -0.0,
+      "weekly": {
+        "amount": 0,
+        "start": null,
+        "window_resets_at": 1
+      }
+    }
+  },
+  "ledger": [
+    {
+      "charged": null,
+      "extra": true,
+      "finished_at": 2,
+      "provider": "synthetic",
+      "weekly": 1.0
+    }
+  ],
+  "readings": {
+    "codex": {
+      "weekly": {
+        "extra": {
+          "a": 1,
+          "z": 0
+        },
+        "percent": 1,
+        "resets_at": 100.0,
+        "source": "job-record"
+      }
+    },
+    "custom": {
+      "five_hour": {
+        "observed_at": 2,
+        "percent": 0.0,
+        "provider": null,
+        "resets_at": -0.0,
+        "source": "sample",
+        "window": "previous"
+      },
+      "weekly": {
+        "observed_at": null,
+        "percent": 30,
+        "resets_at": 100
+      }
+    }
+  },
+  "reservations": {
+    "reserved": {
+      "baseline": {
+        "five_hour": {
+          "start": null,
+          "window_resets_at": 1
+        },
+        "weekly": {
+          "start": null,
+          "window_resets_at": 1
+        }
+      },
+      "created_at": 1,
+      "expires_at": 2,
+      "five_hour": {
+        "amount": 0,
+        "start": null,
+        "window_resets_at": 1
+      },
+      "job_id": null,
+      "provider": "synthetic",
+      "role": "test",
+      "rolled_over": 0,
+      "weekly": {
+        "amount": 0,
+        "start": null,
+        "window_resets_at": 1
+      }
+    }
+  },
+  "settled": {
+    "done": 1.0
+  },
+  "spend": {
+    "repository": {},
+    "run": {
+      "codex": {
+        "sample": {
+          "charged": 1,
+          "updated_at": 2
+        }
+      }
+    }
+  },
+  "version": 2
+}

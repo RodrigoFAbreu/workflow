@@ -1,0 +1,116 @@
+{
+  "id": "c12e-events",
+  "kind": "function",
+  "note": "The notifier receives every line after the append attempt and sees fields in construction order.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.append_event",
+        "args": [
+          "budget",
+          "usage_paused"
+        ],
+        "kwargs": {
+          "now": {
+            "__float__": "0.9999995"
+          },
+          "provider": "claude",
+          "window": "five_hour",
+          "resume_at": 400,
+          "repository": "project",
+          "percent": 86,
+          "forecast": {
+            "__float__": "2.0"
+          },
+          "custom": {
+            "b": 2,
+            "a": 1
+          }
+        }
+      },
+      {
+        "op": "usage.append_event",
+        "args": [
+          "budget",
+          "usage_paused"
+        ],
+        "kwargs": {
+          "now": 1,
+          "provider": "claude",
+          "window": "five_hour",
+          "resume_at": 519,
+          "repository": "project",
+          "occurrence": "overridden",
+          "at": "override",
+          "reason": "near cap"
+        }
+      },
+      {
+        "op": "usage.append_event",
+        "args": [
+          "budget",
+          "diagnostic"
+        ],
+        "kwargs": {
+          "now": -1,
+          "window": false,
+          "extra": [
+            1,
+            "🙂"
+          ]
+        }
+      },
+      {
+        "op": "usage.append_event",
+        "args": [
+          "budget",
+          "usage_paused"
+        ],
+        "kwargs": {
+          "now": {
+            "__float__": "nan"
+          }
+        }
+      },
+      {
+        "op": "usage._emit",
+        "args": [
+          "emitted",
+          [
+            [
+              "usage_resumed",
+              {
+                "provider": "claude",
+                "repository": "project"
+              }
+            ],
+            [
+              "usage_reservation_expired",
+              {
+                "provider": "codex",
+                "token": "one"
+              }
+            ],
+            [
+              "usage_reservation_abandoned",
+              {
+                "provider": "codex",
+                "token": "two"
+              }
+            ]
+          ],
+          50
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,68 @@
+{
+  "id": "c12e-tail",
+  "kind": "function",
+  "note": "Tail reading counts raw lines, decodes UTF-8 with replacement, and uses Python line separators and byte boundaries.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._tail_lines",
+        "args": [
+          "mixed.log"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._tail_lines",
+        "args": [
+          "missing"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._tail_lines",
+        "args": [
+          "dir"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.tail_probe",
+        "args": [
+          "tail.tmp",
+          "7b2276616c6964223a747275657d0a",
+          131042,
+          "0a7b226c617374223a747275657d0a"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.tail_probe",
+        "args": [
+          "tail.tmp",
+          "207b2276616c6964223a747275657d0a",
+          131042,
+          "0a7b226c617374223a747275657d0a"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.tail_probe",
+        "args": [
+          "tail.tmp",
+          "",
+          0,
+          "7b226f6c64223a317d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a7b226b657074223a327d0a0a6e756c6c0a6d616c666f726d65640a7b226c617374223a317d0a"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}
