@@ -1,0 +1,17 @@
+{
+  "name": "rs-tags-creation",
+  "target": "tag",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": ["refs/tags/rs-*"],
+      "exclude": []
+    }
+  },
+  "bypass_actors": [
+    {"actor_id": 49516641, "actor_type": "User", "bypass_mode": "always"}
+  ],
+  "rules": [
+    {"type": "creation"}
+  ]
+}

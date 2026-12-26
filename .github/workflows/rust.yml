@@ -5,8 +5,9 @@
 #   changes       Selects affected crates and their dependents, discovers the
 #                 parity components (rust/parity/README.md, "Components") and
 #                 lists their shards. Nothing here names a component.
-#   checks        Runs fmt, clippy, tests, the parity, coverage ledger and
-#                 shadow harness unit tests, and recording manifest validation.
+#   checks        Runs fmt, clippy, tests, the parity, release tool, coverage
+#                 ledger and shadow harness unit tests, and recording manifest
+#                 validation.
 #                 The private trailer corpus is not run here: it has its own
 #                 workflow, trailer-corpus.yml (docs/rust-port/GOLDENS.md).
 #   parity-shim   Builds once and uploads the binaries needed by the cases
@@ -219,6 +220,10 @@ jobs:
       - name: Launcher tests
         working-directory: .
         run: python3 -m unittest discover -s rust/launchers -p 'test_*.py'
+      # The release tools' own tests: stand-ins for cargo and rustc, one small C program, no network.
+      - name: Release tool tests
+        working-directory: .
+        run: python3 -m unittest discover -s rust/release -p 'test_*.py'
       - name: Validate recording stamps
         working-directory: .
         env:
