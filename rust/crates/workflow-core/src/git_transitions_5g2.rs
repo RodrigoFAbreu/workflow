@@ -421,7 +421,7 @@ pub fn open_plan_approval_journal(
             "schema_version",
             Value::from(PLAN_APPROVAL_JOURNAL_SCHEMA_VERSION),
         ),
-        ("owner_token", Value::String(ids.next_hex())),
+        ("owner_token", Value::String(ids.next_hex()?)),
         ("takeover_count", Value::from(0)),
         ("previous_owner_tokens", Value::Array(Vec::new())),
         (

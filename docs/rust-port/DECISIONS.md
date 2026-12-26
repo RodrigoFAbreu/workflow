@@ -102,6 +102,9 @@ One entry per decision: id, question, both positions, outcome and who decided. T
     - `DIV-NO-PROCESS-TEXT`, `DIV-FEW-DESCRIPTORS` and `DIV-NO-DESCRIPTOR-TEXT`: the limits depend on the user, the machine and the build.
     - `DIV-MANAGER-GIT-CHILD`: it depends on the installed locales and on time.
     - `DIV-AUDIT-CLOSE`: the harness cannot make the closing of a file fail.
+    - `DIV-UNWRITABLE-STDOUT` of the Manager: its fixture gives no such stdout. The Workflow's entry has a case.
+    - `DIV-NO-PROC`: the harness cannot take `/proc` away.
+    - `DIV-NO-RANDOM`: it needs a kernel or a filter that refuses `getrandom`.
 
 ## D-010: the state reader on a corrupt or non-UTF-8 state file, SUPERSEDED by D-011
 
@@ -205,6 +208,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Added for both programs: `getuid` and `geteuid`, which cannot fail and which `std` does not have.
 - Amendment (both lanes, 2026-12-24): `outlive_file_size_limit` gives SIGXFSZ a handler that does nothing, so that a write beyond the limit on file sizes fails with `EFBIG` as in Python, which ignores the signal. It is a handler because a program started later then gets the default action back, as Python's `subprocess` gives it. The Manager's and the Workflow's `main` call it once, before any command runs.
 - Amendment (both lanes, 2026-12-26): `keep_exit_codes` gives SIGCHLD its default action. A caller can hand on that the signal is ignored; the system then forgets how a program ended, and every wait for one fails with `ECHILD`. It is the first act of the Manager's and the Workflow's `main`.
+- Amendment (both lanes, 2026-12-26): the module also declares `getrandom`, for `entropy::random_bytes`, which gives every program its random bytes. No program needs `/dev/urandom` or `/dev` for them. It asks for at most 256 bytes at a time, which the system never gives in part once its pool is ready, and asks again after `EINTR`. A refusal is an error that names the cause, never a panic and never bytes that were not filled. `std` has no stable function for this, and no crate is added.
 
 ## D-021: step 6 to the Manager lane, AGREED (joint)
 

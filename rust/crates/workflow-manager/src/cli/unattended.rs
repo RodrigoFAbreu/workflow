@@ -62,7 +62,7 @@ impl Cli<'_> {
     ) -> Result<Ending> {
         let target = self.target();
         let json = self.options.json;
-        let run_id = SystemIds.next_hex();
+        let run_id = SystemIds.next_hex()?;
         let sources = Sources {
             clock: &SystemClock,
             run_id: &run_id,

@@ -1,0 +1,31 @@
+{
+  "id": "reg-retention-outside",
+  "kind": "cli",
+  "description": "retention report started outside the repository",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "top=$(pwd -P); scripts=$1; shift\ncp -R \"$scripts\" repo/scripts; cd elsewhere || exit 97\n\"$@\" 2>\"$top/err\"; status=$?\ncd \"$top\" || exit 97\nsed \"s|$top|<top>|g\" err >&2; rm -r err repo/scripts\nexit $status",
+      "sh",
+      "{WF}/scripts",
+      "{PYTHON}",
+      "-c",
+      "import os, sys, traceback\nimport __main__\nscript = sys.argv[1]\nsys.argv = ['workflow protocol'] + sys.argv[2:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\ntry:\n    exec(code, __main__.__dict__)\nexcept Exception as exc:\n    sys.stderr.write('Traceback (most recent call last):\\n' + traceback.format_exception_only(exc)[-1])\n    sys.exit(1)\n",
+      "../repo/scripts/workflow_retention.py",
+      "report"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "top=$(pwd -P); scripts=$1; shift\ncp -R \"$scripts\" repo/scripts; cd elsewhere || exit 97\n\"$@\" 2>\"$top/err\"; status=$?\ncd \"$top\" || exit 97\nsed \"s|$top|<top>|g\" err >&2; rm -r err repo/scripts\nexit $status",
+      "sh",
+      "{WF}/scripts",
+      "{RUST_TARGET}/workflow",
+      "retention",
+      "report"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-RETENTION-DEFAULT-ROOT"
+}
