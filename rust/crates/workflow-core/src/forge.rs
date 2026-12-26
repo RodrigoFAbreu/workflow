@@ -377,10 +377,8 @@ fn realpath_of(text: &std::ffi::OsStr) -> R<PathBuf> {
 /// matter: the caller only asks whether any root holds the path); this keeps the first
 /// occurrence of each in the order above.
 pub fn temp_roots(f: &Forge) -> R<Vec<PathBuf>> {
-    let gettempdir = f.temp.root().map_err(|e| match e.raw_os_error() {
-        Some(_) => Error::Workflow(crate::pyfmt::os::oserror(&e, None, None)),
-        None => Error::builtin("FileNotFoundError", format!("[Errno 2] {e}")),
-    })?;
+    let gettempdir = f.temp.root();
+    let gettempdir = gettempdir.map_err(|e| crate::pyfmt::os::oserror(&e, None, None))?;
     let tmpdir = f
         .environ
         .get("TMPDIR")

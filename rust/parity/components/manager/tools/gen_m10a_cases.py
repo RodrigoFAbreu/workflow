@@ -229,7 +229,8 @@ def targets():
                                     ("t", "{W}/t", "t/../t/.", "alias", "a b")]],
          [*OF_TARGET, ["symlink", "t", "alias"], ["write", f"a b/{NAME}", ""],
           ["write", f"s/{NAME}", seen]])
-    case("script-folder-missing", "fetch", [[{"target": "t", "script": f"none/{NAME}"}]], OF_TARGET)
+    case("script-folder-missing", "fetch", [[{"target": "t", "script": f"none/{NAME}"}]], OF_TARGET,
+         defect="DIV-RETENTION-NOT-STARTED")
     case("launch-folder-missing", "launch", [[{"root": "t", "script": script} for script in
                                               (f"none/{NAME}", "none/./x/../y.py", "file/x.py", "none//it's/x.py")]],
          [*OF_TARGET, ["write", "file", ""]])
@@ -279,7 +280,7 @@ def pythons():
 
 
 def small():
-    case("constants", "constants", [])
+    case("constants", "constants", [], defect="DIV-RETENTION-NOT-STARTED")
     for label, target in (("plain", "/t"), ("quoted", "/it's here"), ("not-utf-8", "b:/n\xe9"), ("empty", "")):
         case(f"notes-{label}", "notes", [target], [])
     keys = ["2.21.0", "02.021.000", "2.21", "2.21.0.1", "2.21.0\n", "2.21.0\n\n", "\n2.21.0", "v2.21.0", "2..0", "", "٢.٢١.٠",

@@ -41,7 +41,7 @@ use std::process::ExitCode;
 
 use dispatch::Command;
 use workflow_core::generator_g1;
-use workflow_core::pyfmt::os::{oserror_class, oserror_text};
+use workflow_core::pyfmt::os::{left_note, oserror_class, oserror_text};
 use workflow_core::sys_access::{keep_exit_codes, keep_open_files, outlive_file_size_limit};
 
 /// What the process writes and exits with. Built whole before anything is written.
@@ -150,6 +150,9 @@ fn emit(out: &generator_g1::Output) -> ExitCode {
     let written = stdout.write_all(&out.stdout).and_then(|()| stdout.flush());
     let mut stderr = std::io::stderr().lock();
     let _ = stderr.write_all(&out.stderr);
+    if let Some(note) = left_note() {
+        let _ = writeln!(stderr, "workflow: {note}");
+    }
     let status = match written {
         Ok(()) => u8::try_from(out.status).unwrap_or(1),
         Err(error) => {

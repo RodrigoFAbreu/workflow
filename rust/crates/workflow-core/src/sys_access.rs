@@ -1,4 +1,4 @@
-//! The port's audited system calls (decision D-020), in four groups:
+//! The port's audited system calls (decision D-020), in five groups:
 //! - files: `access(2)` for `os.access(path, os.F_OK | os.X_OK)` and `linkat(2)` for
 //!   `os.link(src, dst)`;
 //! - processes, for `workflow_platform::process` and the Controller's worker and anchor only:
@@ -6,6 +6,7 @@
 //!   process, a look at a child without reaping it, reaping one child, the child subreaper,
 //!   `execv`, giving up an inherited descriptor, and choosing which ones the next program gets
 //!   ([`keep_open_files`] is for every program);
+//! - random bytes (`getrandom`), for every program;
 //! - the user ids, for the Manager and the Controller;
 //! - the Controller's live display: `localtime_r` for local times, and how full a pipe is.
 //!
@@ -128,6 +129,7 @@ const _: () = assert!(size_of::<SigAction>() == 152 && size_of::<SigInfo>() == 1
 extern "C" {
     fn __errno_location() -> *mut c_int;
     fn write(fd: c_int, data: *const c_void, count: usize) -> isize;
+    fn getrandom(data: *mut c_void, count: usize, flags: c_uint) -> isize;
     fn sigaction(signal: c_int, new: *const SigAction, old: *mut SigAction) -> c_int;
     fn pipe2(fds: *mut c_int, flags: c_int) -> c_int;
     #[link_name = "poll"]
@@ -235,6 +237,25 @@ fn wake(pipes: &[AtomicI32]) {
     }
     // SAFETY: as for the read above.
     unsafe { errno.write(saved) };
+}
+
+/// `os.urandom`: fills `buf` from the kernel's generator, which needs no device file.
+pub(crate) fn random(buf: &mut [u8]) -> io::Result<()> {
+    // The kernel gives up to 256 bytes in one piece.
+    for part in buf.chunks_mut(256) {
+        loop {
+            // SAFETY: `part` is writable for its length, and the call keeps no pointer.
+            let done = unsafe { getrandom(part.as_mut_ptr().cast(), part.len(), 0) };
+            if usize::try_from(done) == Ok(part.len()) {
+                break;
+            }
+            let error = io::Error::last_os_error();
+            if done < 0 && error.kind() != io::ErrorKind::Interrupted {
+                return Err(error);
+            }
+        }
+    }
+    Ok(())
 }
 
 extern "C" fn on_sigint(_signal: c_int) {

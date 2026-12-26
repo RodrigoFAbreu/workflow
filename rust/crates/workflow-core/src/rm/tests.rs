@@ -256,6 +256,21 @@ fn without_proc_no_folder_is_removed() {
     assert!(top.is_dir() && !file.exists());
 }
 
+/// On each read-only mount of this machine, if it has one.
+#[test]
+fn a_missing_folder_is_no_error_where_nothing_can_be_removed() {
+    let mounts = fs::read_to_string("/proc/self/mounts").unwrap();
+    for mount in mounts.lines() {
+        let words: Vec<_> = mount.split(' ').collect();
+        if words[3].split(',').any(|option| option == "ro") {
+            let absent = Path::new(words[1]).join("wc-absent");
+            if matches!(fs::symlink_metadata(&absent), Err(e) if is_not_found(&e)) {
+                assert_eq!(text(&rm_rf(&[&absent], true)), "", "{mount}");
+            }
+        }
+    }
+}
+
 /// The quotes are those of rm 8.32 under `LC_ALL=C.UTF-8` and `LC_ALL=C`.
 #[test]
 fn names_are_quoted_as_coreutils_quotes_them() {

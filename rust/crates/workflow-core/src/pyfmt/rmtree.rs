@@ -8,7 +8,8 @@
 //!
 //! `std` has no `openat` family: `/proc/self/fd/N/name` is the same lookup, relative to the opened
 //! folder `N`. Without `/proc` the removal is refused; it never falls back to a path. Where errors
-//! are ignored that refusal is one of them: nothing is removed and nothing is said.
+//! are ignored that refusal is one of them: only an empty folder is removed, and [`left_note`] names
+//! any other.
 //! `std::fs::remove_dir_all` works through opened folders too, but it stops at the first error,
 //! does not say where, enters a subfolder before the files after it, and unlinks a link.
 //!
@@ -28,6 +29,7 @@ use std::os::fd::AsRawFd;
 use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
+use std::sync::{Mutex, PoisonError};
 
 use crate::errors::WorkflowError;
 use crate::pyfmt::conv::refuse_nul_path;
@@ -60,7 +62,33 @@ pub(super) fn rmtree(path: &Path, argument: Argument) -> Result<(), WorkflowErro
 
 /// `shutil.rmtree(path, ignore_errors=True)`: each failure is skipped and the walk goes on.
 pub(super) fn rmtree_ignore_errors(path: &Path) {
-    let _ = walk(path, Argument::PathObject, &mut |_| Ok(()));
+    let mut left = false;
+    let _ = walk(path, Argument::PathObject, &mut |error| {
+        left |= error.message().ends_with(NO_PROC);
+        Ok(())
+    });
+    // An empty folder needs no walk.
+    if left && fs::remove_dir(path).is_err() {
+        let mut all = LEFT.lock().unwrap_or_else(PoisonError::into_inner);
+        all.push(path.to_owned());
+    }
+}
+
+const NO_PROC: &str = "/proc/self/fd is not available";
+
+/// What [`rmtree_ignore_errors`] left without `/proc`.
+static LEFT: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
+
+/// See [`crate::pyfmt::os::left_note`].
+pub(super) fn left_note() -> Option<String> {
+    let mut left = LEFT.lock().unwrap_or_else(PoisonError::into_inner);
+    let left = std::mem::take(&mut *left);
+    let left: Vec<_> = left.iter().filter(|path| path.is_dir()).collect();
+    let shown: Vec<String> = left.iter().map(|path| py_repr_path(path)).collect();
+    (!shown.is_empty()).then(|| {
+        let shown = shown.join(", ");
+        format!("temporary folders were left, because {NO_PROC}: {shown}")
+    })
 }
 
 type OnExc<'a> = &'a mut dyn FnMut(WorkflowError) -> Result<(), WorkflowError>;
@@ -269,7 +297,7 @@ fn report(
             WorkflowError::builtin("OSError", format!("[Errno None] None: {}", shown()))
         }
         Failure::NoProc => {
-            let message = format!("cannot remove {}: /proc/self/fd is not available", shown());
+            let message = format!("cannot remove {}: {NO_PROC}", shown());
             WorkflowError::builtin("OSError", message)
         }
     })

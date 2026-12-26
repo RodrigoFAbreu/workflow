@@ -65,6 +65,27 @@ cases = [
 ]
 
 [[defect]]
+id = "DIV-UNWRITABLE-STDOUT"
+kind = "divergence"
+description = "D-009: a stdout that is open but cannot be written, because it was opened for reading only. The output is lost in\nboth. Python says so on stderr and ends with 120, the port ends with the exit code of the command. The standard library\nof Rust takes such a stream for a closed one. No case here: the fixture that starts the commands gives no such stdout. The\nWorkflow's register has the same entry with a case."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-NO-PROC"
+kind = "divergence"
+description = "Linux without `/proc`. The port removes a folder only through it: the temporary copies of a release stay, and a line on\nstderr names them. It starts the retention script through it too: there is no report and no clean-up, with that as the\ncause. Python needs no `/proc` (D-009, amendment). No case: the harness cannot take `/proc` away."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-NO-RANDOM"
+kind = "divergence"
+description = "Random bytes come from the system call `getrandom`, as in Python. Where the system refuses that call, Python goes on to\n`/dev/urandom`; the port ends with an error that says so (D-009, amendment). No case: it needs a kernel or a filter that\nrefuses the call."
+link = ""
+cases = []
+
+[[defect]]
 id = "DIV-HELP-WIDTH"
 kind = "divergence"
 description = "Help and usage with COLUMNS unset: Python wraps them at the width of the terminal that stdout is, the port at\n80 columns (D-009, amendment). No case: the harness gives no terminal."
