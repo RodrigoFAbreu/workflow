@@ -1,7 +1,8 @@
 //! The `workflow` binary (step 7): the version line, the pass-through subcommands of the Python
 //! Workflow's command lines, and the step subcommands. `dispatch::WORDS` lists the former.
 //!
-//! - `workflow` and `workflow --version` print the version line.
+//! - `workflow` and `workflow --version` print the version line: `workflow <release version>`, or
+//!   `workflow development build` for a build without one.
 //! - `workflow -h` and `workflow --help` print the usage.
 //! - `workflow protocol <argv...>` is `scripts/workflow_protocol.py <argv...>`: same bytes, exit
 //!   status 0, 1, 2 or 3 ([`protocol`]).
@@ -129,9 +130,19 @@ fn run(
     }
 }
 
-/// `workflow <version>`, the line the placeholder binary printed.
+/// The version line of this build. Only a release build has `WORKFLOW_RELEASE_VERSION`, the variable
+/// that `protocol_constants::WORKFLOW_RELEASE` reads. Without it that constant names the release the
+/// code ports, which is not a version of this build.
 fn version() -> String {
-    workflow_core::version_line(env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"))
+    version_text(option_env!("WORKFLOW_RELEASE_VERSION"))
+}
+
+fn version_text(release: Option<&str>) -> String {
+    let name = env!("CARGO_PKG_NAME");
+    match release {
+        Some(release) => workflow_core::version_line(name, release),
+        None => format!("{name} development build"),
+    }
 }
 
 fn emit(out: &generator_g1::Output) -> ExitCode {
@@ -209,10 +220,16 @@ mod tests {
     }
 
     #[test]
+    fn the_version_line_names_the_release_or_says_there_is_none() {
+        assert_eq!(version_text(Some("2.30.0")), "workflow 2.30.0");
+        assert_eq!(version_text(None), "workflow development build");
+    }
+
+    #[test]
     fn bare_and_version_print_the_version_line() {
         for args in [vec![], vec![OsString::from("--version")]] {
             let out = run(Some("workflow".as_ref()), dispatch::parse(args), None);
-            assert_eq!(out.stdout, b"workflow 0.0.0\n");
+            assert_eq!(out.stdout, format!("{}\n", version()).into_bytes());
             assert!(out.stderr.is_empty());
             assert_eq!(out.status, 0);
         }
