@@ -1,0 +1,13 @@
+{"calls": [
+    ["constants"],
+    ["layout", ["/r", "job1"]],
+    ["layout", ["/r/", "job1"]],
+    ["layout", ["//r/./s//", "job1"]],
+    ["layout", ["/r/../s", "j"]],
+    ["layout", ["rel/x", "j"]],
+    ["layout", [".", "j"]],
+    ["layout", ["/", "j"]],
+    ["layout", [{"hex": "2f722fff61"}, "j"]],
+    ["layout", ["/r", "J-1_2.3"]],
+    ["layout", ["/r \u00e9", "\ud83d\ude00"]]
+]}

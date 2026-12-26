@@ -1,0 +1,60 @@
+== ["digest", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc"
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc", "no verified-codex-builds.json record exists"]
+== ["sh", "ls -A rt"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "0000000000000000000000000000000000000000000000000000000000000000", {"note": "test"}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["sh", "touch -d @1000 rt/*"]
+ok ""
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc", "this build's digest is not recorded"]
+== ["sh", "ls -A rt; stat -c %Y rt/*"]
+ok "verified-codex-builds.json"
+ok "verified-codex-builds.lock"
+ok "1000"
+ok "1000"
+ok ""
+== ["sh", "echo x > a/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d66ff00a4bc73ddd20d4ee44b2f266b85c684bc395438fadb62f6deccf8d5cf5", "this build's digest is not recorded"]
+== ["sh", "rm a/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc", "this build's digest is not recorded"]
+== ["sh", "chmod 660 rt/verified-codex-builds.json"]
+ok ""
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc", "verified-codex-builds.json was ignored: <ROOT>/rt/verified-codex-builds.json is writable by group or others"]
+== ["sh", "chmod 600 rt/verified-codex-builds.json; echo '{' > rt/verified-codex-builds.json"]
+ok ""
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc", "verified-codex-builds.json was ignored: it is not valid JSON (Expecting property name enclosed in double quotes: line 2 column 1 (char 2))"]
+== ["sh", "rm rt/verified-codex-builds.json; ln -s x rt/verified-codex-builds.json"]
+ok ""
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc", "verified-codex-builds.json was ignored: [Errno 40] Too many levels of symbolic links: '<ROOT>/rt/verified-codex-builds.json'"]
+== ["sh", "rm rt/verified-codex-builds.json"]
+ok ""
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc", "no verified-codex-builds.json record exists"]
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc", "this build's digest is not recorded"]
+== ["record_verified", "<ROOT>/rt", "0000000000000000000000000000000000000000000000000000000000000000", {}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc", "this build's digest is not recorded"]
+== ["sh", "rm a/sys/node"]
+ok ""
+== ["is_verified", "<ROOT>/rt", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, null, "the Codex build cannot be bound to a digest"]
+== ["is_verified", "<ROOT>/none", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok [false, null, "the Codex build cannot be bound to a digest"]
+== ["is_verified", "nul\u0000", "<ROOT>/solo", ""]
+raised "ValueError: lstat: embedded null character in path"
+== ["is_verified", "<ROOT>/none", "<ROOT>/solo", ""]
+ok [false, "d4462a1a725aa9641017a03877e6fbe2b0d318c4c94950ac1283e6771aefbd65", "no verified-codex-builds.json record exists"]

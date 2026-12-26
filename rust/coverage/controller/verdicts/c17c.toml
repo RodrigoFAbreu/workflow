@@ -1,0 +1,37 @@
+# The harness model catalog in `controller/model_discovery.py`.
+#
+# LookupTest method | Parity case
+# test_only_listed_models_are_kept_and_cached | c17c-lookup (discovered-then-cache)
+# test_unreadable_answers_are_unavailable | c17c-answers and c17c-json-nesting
+# test_failures_are_unavailable_with_a_reason | c17c-failures and c17c-lookup (absent-cwd)
+# test_a_fresh_cache_runs_nothing | c17c-lookup (fresh)
+# test_a_stale_cache_runs_the_lookup_and_is_rewritten | c17c-lookup (stale-refresh)
+# test_a_failed_lookup_with_a_stale_cache_answers_stale | c17c-lookup (stale-failure)
+# test_a_deeply_nested_answer_with_a_stale_cache_answers_stale | c17c-json-nesting (very-deep-answer-stale)
+# test_an_invalid_cache_counts_as_absent | c17c-cache and c17c-json-nesting (very-deep-cache)
+# test_a_fetched_at_after_now_is_stale | c17c-lookup (future-refresh, future-failure)
+# test_the_environment_is_minimal | c17c-environment (allowlist)
+# test_a_missing_home_variable_is_left_out | c17c-environment (empty-env)
+# test_two_lookups_get_different_tags | c17c-environment (unique-tags)
+# test_allow_run_false_runs_and_writes_nothing | c17c-lookup (allow-false-*)
+# test_an_unwritable_cache_does_not_raise | c17c-blocked-cache, c17c-directory-cache and c17c-outside-cache
+# test_a_harness_without_a_lookup_is_unsupported | c17c-lookup (unsupported) and c17c-files
+#
+# The upstream deep-answer assertions cover the source, models and presence of a reason.
+# The two recordings for c17c-json-nesting preserve the different JSON error strings.
+
+["test_model_discovery.py::LookupTest"]
+verdict = "mirrored"
+reason = "all 15 tests, including the stale fallback, the ownership tags and the observable result of a failed cache write"
+evidence = [
+    "rust/parity/components/controller/cases/c17c-answers",
+    "rust/parity/components/controller/cases/c17c-blocked-cache",
+    "rust/parity/components/controller/cases/c17c-cache",
+    "rust/parity/components/controller/cases/c17c-directory-cache",
+    "rust/parity/components/controller/cases/c17c-environment",
+    "rust/parity/components/controller/cases/c17c-failures",
+    "rust/parity/components/controller/cases/c17c-files",
+    "rust/parity/components/controller/cases/c17c-json-nesting",
+    "rust/parity/components/controller/cases/c17c-lookup",
+    "rust/parity/components/controller/cases/c17c-outside-cache",
+]

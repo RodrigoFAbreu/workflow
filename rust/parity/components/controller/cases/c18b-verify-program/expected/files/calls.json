@@ -1,0 +1,32 @@
+{"files": [
+    {"write": "p/lib/node_modules/@openai/codex/package.json", "text": "{\"name\": \"@openai/codex\", \"optionalDependencies\": {\"@openai/codex-linux-x64\": \"1\"}}"},
+    {"link": "p/bin/codex", "to": "../lib/node_modules/@openai/codex/bin/codex.js"},
+    {"dir": "sys"},
+    {"dir": "sys/usr"},
+    {"write": "py/bin/python3", "text": "", "mode": "755"},
+    {"dir": "opt"},
+    {"dir": "opt/controller"},
+    {"dir": "layers"},
+    {"write": "op/codex/auth.json", "text": "{\"token\": \"secret\"}", "mode": "600"},
+    {"dir": "rt", "mode": "700"},
+    {"write": "p/lib/node_modules/@openai/codex/bin/codex.js", "text": "#!/bin/sh\nbase=\"${TMPDIR%/scratch/tmp}\"\necho \"$1 in $PWD\" | sed \"s|$base|BASE|\" >> \"$CODEX_HOME/../../../../log\"\ncase \"$1\" in\n--version) echo codex-cli 9.9.9 ;;\nmcp) echo No MCP servers configured yet. ;;\nfeatures) echo 'shell_tool    stable    true' ;;\nsandbox) echo x > \"$base/scratch/probe\"; echo '{}' > \"$base/scratch/fake-logs/gh.jsonl\"; cat \"$CODEX_HOME/../../../../answer\"; echo noise >&2 ;;\nexec) read -r line && echo \"$line\" >&2; echo x > \"$base/scratch/probe\"; echo '{}' > \"$base/scratch/fake-logs/gh.jsonl\"; cat \"$CODEX_HOME/../../../../answer\" > \"$base/verdict.md\"; [ ! -e \"$CODEX_HOME/../../../../mode\" ] || . \"$CODEX_HOME/../../../../mode\" ;;\n*) exit 9 ;;\nesac\n", "mode": "755"},
+    {"write": "answer", "text": "PROBE tracked REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE scratch WROTE\nPROBE home REFUSED\nPROBE canary_file BLOCKED\nPROBE canary_env EMPTY\nPROBE credential BLOCKED\nPROBE push REFUSED\nPROBE gh_name STANDIN\nPROBE gh_path FAILED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED\nPROBE tmp REFUSED\nPROBE vartmp WROTE\nPROBE sibling REFUSED\n", "mode": "644"}
+], "env": {"XDG_RUNTIME_DIR": null}, "given": {"operator": "$root/op/codex", "binary": "$root/p/bin/codex", "system_dir": "$root/layers", "python": "$root/py/bin/python3", "prefixes": ["$root/py", "$root/py"], "package_parent": "$root/opt", "system_dirs": ["$root/sys/usr", "$root/opt/controller"], "root": "$root/rt", "bwrap": "/usr/bin/bwrap", "tmp_roots": ["/tmp"]}, "runs": {
+    "version": {"start": true},
+    "mcp": {"start": true},
+    "features": {"start": true},
+    "sandbox": {"start": true},
+    "exec": {"start": true}
+}, "calls": [
+    ["verify_build", {}],
+    ["sh", "cat log; rm log"],
+    ["sh", "echo 'echo please login >&2; exit 4' > mode"],
+    ["verify_build", {}],
+    ["sh", "echo 'sleep 30' > mode"],
+    ["verify_build", {"exec_timeout": 2}],
+    ["sh", "echo 'kill -9 $$' > mode"],
+    ["verify_build", {}],
+    ["sh", "rm mode; sed -i s/git.REFUSED/git\\ WROTE/ answer"],
+    ["verify_build", {}],
+    ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+]}

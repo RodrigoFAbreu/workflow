@@ -1,0 +1,71 @@
+== ["build_home", "<ROOT>/rt", "j", "<ROOT>/op"]
+ok "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"
+== ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "reviews d 755 "
+ok "reviews/j d 755 "
+ok "reviews/j/codex-home d 755 "
+ok "reviews/j/codex-home/auth.json f 600 "
+ok "reviews/j/codex-home/config.toml f 600 "
+ok "reviews/j/codex-home/sessions d 755 "
+ok "reviews/j/home d 755 "
+ok "reviews/j/tmp d 755 "
+ok ""
+== ["sh", "cat rt/reviews/j/codex-home/config.toml"]
+ok "# Written by the Controller for one review job; never edited."
+ok "model_provider = \"openai\""
+ok "project_root_markers = [\".git\"]"
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["build_home", "<ROOT>/rt", "j", "<ROOT>/op"]
+ok "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"
+== ["build_home", "<ROOT>/rt", "k0", "<ROOT>/empty"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the operator's Codex home has no credential file", "evidence": {"check": "credentials", "source": "<ROOT>/empty/auth.json"}}
+== ["build_home", "<ROOT>/rt", "k1", "<ROOT>/dir"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the operator's Codex home has no credential file", "evidence": {"check": "credentials", "source": "<ROOT>/dir/auth.json"}}
+== ["build_home", "<ROOT>/rt", "k2", "<ROOT>/no"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the operator's Codex home has no credential file", "evidence": {"check": "credentials", "source": "<ROOT>/no/auth.json"}}
+== ["build_home", "<ROOT>/rt", "k3", "<ROOT>/ln"]
+ok "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"
+== ["build_home", "<ROOT>/rt", "k4", "<ROOT>/file"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the operator's Codex home has no credential file", "evidence": {"check": "credentials", "source": "<ROOT>/file/auth.json"}}
+== ["build_home", "<ROOT>/rt", "k5", "<ROOT>/none"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the operator's Codex home has no credential file", "evidence": {"check": "credentials", "source": "<ROOT>/none/auth.json"}}
+== ["build_home", "<ROOT>/rt", "k6", "<ROOT>/bin"]
+ok "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8"
+== ["build_home", "<ROOT>/rt", "k7", "<ROOT>/op/"]
+ok "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"
+== ["build_home", "<ROOT>/file", "j", "<ROOT>/op"]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/file/reviews/j/codex-home'"
+== ["build_home", "rel", "j", "op"]
+ok "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"
+== ["sh", "find rel -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "reviews d 755 "
+ok "reviews/j d 755 "
+ok "reviews/j/codex-home d 755 "
+ok "reviews/j/codex-home/auth.json f 600 "
+ok "reviews/j/codex-home/config.toml f 600 "
+ok "reviews/j/codex-home/sessions d 755 "
+ok "reviews/j/home d 755 "
+ok "reviews/j/tmp d 755 "
+ok ""
+== ["sh", "mkdir -p out r2/reviews; ln -s ../../out r2/reviews/j"]
+ok ""
+== ["build_home", "<ROOT>/r2", "j", "<ROOT>/op"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/r2/reviews/j/codex-home/config.toml -- it is outside the permitted root <ROOT>/r2", "evidence": {"path": "<ROOT>/r2/reviews/j/codex-home/config.toml", "root": "<ROOT>/r2"}}
+== ["sh", "find out -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok ""
+== ["sh", "mkdir -p r3/reviews/j; ln -s ../../../out r3/reviews/j/tmp; echo x > r3/reviews/j/home"]
+ok ""
+== ["build_home", "<ROOT>/r3", "j", "<ROOT>/op"]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/r3/reviews/j/home'"
+== ["sh", "find r3 -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "reviews d 755 "
+ok "reviews/j d 755 "
+ok "reviews/j/codex-home d 755 "
+ok "reviews/j/codex-home/auth.json f 600 "
+ok "reviews/j/codex-home/config.toml f 600 "
+ok "reviews/j/codex-home/sessions d 755 "
+ok "reviews/j/home f 644 "
+ok "reviews/j/tmp l 777 ../../../out"
+ok ""

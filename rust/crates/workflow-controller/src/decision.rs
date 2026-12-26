@@ -414,7 +414,18 @@ fn iter_command_files(
             &[("commands_dir", text(&dir))],
         ));
     }
-    // `Path.glob` yields nothing for a directory it cannot list.
+    Ok(command_file_names(commands_dir)
+        .into_iter()
+        .map(|name| {
+            let path = py_path_join(&dir, &name.to_string_lossy());
+            (name, path)
+        })
+        .collect())
+}
+
+/// The names of the `*.md` entries directly under the directory, in `sorted()` order; none for a
+/// directory that cannot be listed.
+pub(crate) fn command_file_names(commands_dir: &Path) -> Vec<std::ffi::OsString> {
     // The path itself, not its text, which is lossy for a name that is not UTF-8.
     let listing = match commands_dir.as_os_str().is_empty() {
         true => Path::new("."),
@@ -425,17 +436,11 @@ fn iter_command_files(
     let mut names = listed.unwrap_or_default();
     names.retain(|name| name.as_bytes().ends_with(b".md"));
     names.sort_by_key(|name| py_path_sort_key(Path::new(name)));
-    Ok(names
-        .into_iter()
-        .map(|name| {
-            let path = py_path_join(&dir, &name.to_string_lossy());
-            (name, path)
-        })
-        .collect())
+    names
 }
 
 /// `PurePath.stem` of a name that ends in `.md`.
-fn stem(name: &str) -> &str {
+pub(crate) fn stem(name: &str) -> &str {
     match name.strip_suffix(".md") {
         Some(stem) if !stem.trim_start_matches('.').is_empty() => stem,
         _ => name,

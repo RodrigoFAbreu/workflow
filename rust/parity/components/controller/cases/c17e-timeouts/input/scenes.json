@@ -1,0 +1,42 @@
+[
+  {
+    "id": "exec-deadline",
+    "providers": [
+      "codex"
+    ],
+    "timeout_ms": 2000,
+    "fake": {
+      "exec": {
+        "hang": true,
+        "reading": false
+      }
+    }
+  },
+  {
+    "id": "fractional-deadline",
+    "providers": [
+      "claude"
+    ],
+    "timeout_ms": 1250,
+    "script": {
+      "-p": {
+        "timed_out": true,
+        "exit": 3,
+        "stderr": "ignored"
+      }
+    }
+  },
+  {
+    "id": "composition-timeout",
+    "providers": [
+      "codex"
+    ],
+    "timeout_ms": 4500,
+    "script": {
+      "app-server": {
+        "exit": null,
+        "timed_out": true
+      }
+    }
+  }
+]

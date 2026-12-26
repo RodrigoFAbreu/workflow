@@ -1,0 +1,27 @@
+{
+  "id": "c17e-failures",
+  "kind": "cli",
+  "note": "Missing programs, unsuccessful exits, no reading, I/O errors and exception propagation.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-failures/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "usage_probe_wrappers.scenes"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-failures/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

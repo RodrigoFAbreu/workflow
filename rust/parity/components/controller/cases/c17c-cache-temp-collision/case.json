@@ -1,0 +1,27 @@
+{
+  "id": "c17c-cache-temp-collision",
+  "kind": "cli",
+  "note": "An occupied temporary filename is left in place after a failed write.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-cache-temp-collision/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "model_discovery_wrappers.lookups"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-cache-temp-collision/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

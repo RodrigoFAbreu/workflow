@@ -1,0 +1,10 @@
+{
+ "umask": "000",
+ "files": [
+  {"write": "op/.credentials.json", "text": "{\"k\": 1}\n", "mode": "644"}
+ ],
+ "calls": [
+  ["build_claude_home", {"runtime_root": "$root/rt", "job_id": "j"}, "$root/op"],
+  ["sh", "cd $root/rt && find . -printf '%y %m %p\\n' | sort"]
+ ]
+}

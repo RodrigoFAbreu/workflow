@@ -1,0 +1,108 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && gi
+ok ""
+== ["sh", "cat > bin/compose <<'END'\necho '{\"id\": 2, \"error\": \"\\ud83d x\"}'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "error", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "\"\\ufffd x\""}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; result \"$(verdict APPROVE)\\\\ud83d\" \"$thought\"\nEND"]
+ok ""
+== ["launch_review", {"job_id": "verdict", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"raised": "UnicodeEncodeError: 'utf-8' codec can't encode the verdict: surrogates not allowed"}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./codex-auth.lock"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./verdict"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/compose <<'END'\nprintf '{\"id\": 1, \"result\": {}}\\n'; sed \"s|@JOB@|$job|g\" \"$here/composed\"\ncat > /dev/null\nEND"]
+ok ""
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "exact", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/exact-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server exec "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./codex-auth.lock"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./exact"
+ok "./exact-verdict-1.md"
+ok "./exact/codex-home"
+ok "./exact/codex-home/sessions"
+ok "./verdict"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "names", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration holds a lone surrogate", "evidence": {"check": "effective", "value": ""}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./codex-auth.lock"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./exact"
+ok "./exact-verdict-1.md"
+ok "./exact/codex-home"
+ok "./exact/codex-home/sessions"
+ok "./names"
+ok "./names/codex-home"
+ok "./names/codex-home/sessions"
+ok "./verdict"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"

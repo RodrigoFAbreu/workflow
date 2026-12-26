@@ -1,0 +1,415 @@
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/app.py; git add -A; git commit -q -m one; git init -q --bar
+ok ""
+== ["launch", {"binary": "<ROOT>/none"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary '<ROOT>/none' cannot be resolved", "evidence": {"cause": "no_binary"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["launch", {"binary": "<ROOT>/plain"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary '<ROOT>/plain' cannot be resolved", "evidence": {"cause": "no_binary"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["launch", {"binary": "<ROOT>/p"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary '<ROOT>/p' cannot be resolved", "evidence": {"cause": "no_binary"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["launch", {"binary": "<ROOT>/loose"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (the Codex build cannot be bound to a digest); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["sh", "echo no > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (verified-codex-builds.json was ignored: it is not valid JSON (Expecting value: line 1 column 1 (char 0))); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["sh", "rm rt/verified-codex-builds.json"]
+ok ""
+== ["sh", "printf '{\"schema_version\": 1, \"builds\": {\"%064d\": {}}}' 0 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (this build's digest is not recorded); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["sh", "chmod 620 rt/verified-codex-builds.json"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (verified-codex-builds.json was ignored: <ROOT>/rt/verified-codex-builds.json is writable by group or others); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["sh", "chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["launch", {"root": "<ROOT>/no-root"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["sh", "mkdir -p rt/functional/job1/scratch/out; mv rt/verified-codex-builds.json rt/functional/job1/scratch/out; rm -rf in; ln -s rt/functional/job1/scratch/out in; mkdir -p in/functional/job1/scratch; ln -s <ROOT>/in in/functional/job1/scratch/out"]
+ok ""
+== ["launch", {"root": "<ROOT>/in"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the runtime root <ROOT>/rt/functional/job1/scratch/out lies inside the tester's out folder, where the record of verified codex builds could be written by the tester", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok ""
+== ["sh", "rm -r in/functional; mkdir -p in/functional/job1; ln -s <ROOT>/in in/functional/job1/tree"]
+ok ""
+== ["launch", {"root": "<ROOT>/in"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the runtime root <ROOT>/rt/functional/job1/scratch/out lies inside the tester's tree folder, where the record of verified codex builds could be written by the tester", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok ""
+== ["sh", "rm in/functional/job1/tree; ln -s <ROOT>/rt in/functional/job1/tree"]
+ok ""
+== ["launch", {"root": "<ROOT>/in"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the runtime root <ROOT>/rt/functional/job1/scratch/out lies inside the tester's tree folder, where the record of verified codex builds could be written by the tester", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok ""
+== ["sh", "rm -r in/functional; mv in/verified-codex-builds.json rt; rm -r rt/functional in; mkdir -p rt/functional/job1; echo mine > rt/functional/job1/marker"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox <ROOT>/rt/functional/job1 already exists", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok ""
+== ["sh", "cat rt/functional/job1/marker; rm -r rt/functional"]
+ok "mine"
+ok ""
+== ["sh", "mv op/codex/auth.json auth"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the operator's Codex home has no credential file", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["sh", "mv auth op/codex/auth.json"]
+ok ""
+== ["launch", {"real_home": "<ROOT>"}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "All flows ran."
+  telemetry: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok ""
+== ["sh", "echo 'x = 1' > layers/config.toml"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the configuration layer <ROOT>/layers/config.toml carries content", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""
+== ["sh", "rm layers/config.toml"]
+ok ""
+== ["launch", {"job": "../job1"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the user layer is not the minimal home's config.toml", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/../job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/../job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["launch", {"launch": {"effort": "none"}}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the composed configuration sets model_reasoning_effort to 'high', expected 'none'", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "All flows ran."
+  telemetry: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok ""

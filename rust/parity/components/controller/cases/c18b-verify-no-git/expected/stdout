@@ -1,0 +1,7 @@
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox job could not be prepared: [Errno 2] No such file or directory: 'git'"}}}}
+ok {"reports": []}
+== ["sh", "find rt"]
+ok "rt"
+ok "rt/functional"
+ok ""

@@ -1,0 +1,75 @@
+== ["verify_codex", {}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["sh", "grep -o '[0-9a-f]\\{64\\}' rt/verified-codex-builds.json > digest"]
+ok ""
+== ["sh", "d=$(cat digest); { printf '{\"schema_version\": 1, \"builds\": {\"%s\": {\"note\": ' \"$d\"; cat lone; printf '}}}'; } > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["selection_error", "<ROOT>/op/codex", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (verified-codex-builds.json was ignored: it is not valid JSON (the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \\ud800 at line 1 column 112 (char 111))); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}
+== ["verify_codex", {}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | note: verified-codex-builds.json was ignored: it is not valid JSON (the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \ud800 at line 1 column 112 (char 111))
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["sh", "grep -c verified_at rt/verified-codex-builds.json || true"]
+ok "1"
+ok ""
+== ["sh", "d=$(cat digest); { printf '{\"schema_version\": 1, \"builds\": {\"%s\": {\"note\": ' \"$d\"; cat deep; printf '}}}'; } > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["selection_error", "<ROOT>/op/codex", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (verified-codex-builds.json was ignored: it is not valid JSON (the document nests deeper than 1000 levels, outside the parity domain (D-011), refused)); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}
+== ["verify_codex", {}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | note: verified-codex-builds.json was ignored: it is not valid JSON (the document nests deeper than 1000 levels, outside the parity domain (D-011), refused)
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["sh", "grep -c verified_at rt/verified-codex-builds.json || true"]
+ok "1"
+ok ""

@@ -1,0 +1,178 @@
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/app.py; git add -A; git commit -q -m one; git init -q --bar
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "cat > fake/run.sh <<'END'\necho 'All  flows\nran.' > \"$say\"; echo '{\"argv\": [\"pr\", \"list\"]}' > \"$TMPDIR/../fake-logs/gh.jsonl\"; echo result > \"$TMPDIR/../out/result.md\"; pwd > \"$here/pwd\"; echo \"$HOME $TMPDIR $CODEX_HOME $PATH\" >> \"$here/pwd\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {"gh": [{"argv": ["pr", "list"]}]}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  first_readings: []
+  subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "All flows ran."
+  telemetry: null
+== ["sh", "cat fake/log fake/pwd; ls rt/functional/job1/codex-home; ls rt/functional/job1/scratch/out; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok "<ROOT>/rt/functional/job1/tree"
+ok "<ROOT>/rt/functional/job1/home <ROOT>/rt/functional/job1/scratch/tmp <ROOT>/rt/functional/job1/codex-home <ROOT>/p/bin:/bin:/usr/local/bin:/usr/bin:/bin"
+ok "config.toml"
+ok "sessions"
+ok "result.md"
+ok "{\"token\": \"secret\"}"
+== ["sh", "cat fake/prompt"]
+ok "You are an independent functional tester. Run each flow of the checklist below against the repository clone, judge it, and report the result of every flow."
+ok ""
+ok "Clone (read-only): <ROOT>/rt/functional/job1/tree"
+ok "Tested head: HEAD"
+ok "Checklist blob: faeee056290f54358f543702356832742a1a4353"
+ok "Output folder (writable): <ROOT>/rt/functional/job1/scratch/out"
+ok "Time limit: 60 seconds for the whole run."
+ok ""
+ok "## Sandbox limits"
+ok ""
+ok "- no network access and no connection to a host socket"
+ok "- no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run"
+ok "- no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs"
+ok "- a `PATH` of the sandbox's `bin/` and the system directories, with no other tool"
+ok "- the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted"
+ok "- reads are limited to the clone, the system and install directories and the sandbox's own files: nothing of the operator's home, environment or credentials is readable"
+ok "- the product clone is read-only: no flow may write inside it, except the writable locations listed"
+ok "- a writable location in the clone is a link to a folder in the scratch area: a tool that deletes and recreates the linked folder (`shutil.rmtree('build')`, `rm -rf build`) or a write through the link that is refused is a sandbox limit (`environment`), not a product `defect`"
+ok "- writes go to the scratch area only, which holds the output folder and `TMPDIR`; `HOME` is not writable and not a readable location, so a flow that needs a writable home sets `HOME` inside `TMPDIR`"
+ok ""
+ok "Writable locations in the clone root, each a link to a folder outside the clone: build/"
+ok "Refused as writable locations (so a flow that writes there is `environment`): `*.pyc` (a glob); `!keep` (a negation)"
+ok ""
+ok "## Rules"
+ok ""
+ok "- Use only the shell. Write `RESULTS.json` and the logs with shell redirection, inside the output folder."
+ok "- Any copy of the clone (for example to build or install) is made from the clone unchanged, with `cp -a`, under your `TMPDIR`. A writable location in the clone is a link, and a copy of it would share the clone's folder: right after `cp -a <clone> <copy>`, replace each of them in the copy with an empty directory that holds what the clone's folder holds, `rm <copy>/<name> && mkdir <copy>/<name> && cp -a <clone>/<name>/. <copy>/<name>/`, so two copies never meet in one folder. No flow edits product source, the checklist or anything under `.git`. A copy that is edited, except by that step, is a tester fault."
+ok "- Never choose flow ids: use exactly the ids below. A flow the sandbox cannot run is `failed` with `reason` `environment`, never `defect`, and its summary names what was missing."
+ok ""
+ok "## Result format"
+ok ""
+ok "Write `RESULTS.json` in the output folder: a JSON list with at most one entry per flow:"
+ok "`{\"flow_id\": \"flow-1\", \"status\": \"passed\" | \"failed\", \"summary\": \"...\", \"log\": \"flow-1.log\"}`."
+ok "`log` is the name of a file you wrote in the output folder, never a symlink. A `failed` entry also carries `reason`: `defect` (the product did not behave as the flow expects) or `environment` (the flow could not be run or judged in the sandbox). A `passed` entry carries no `reason`."
+ok ""
+ok "## Flows"
+ok ""
+ok "### flow-1 (checklist label 1)"
+ok ""
+ok "1. Run it."
+ok ""
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok ""
+== ["settle"]
+ok "settled"
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"; echo '{\"token\": \"new\"}' > \"$CODEX_HOME/auth.json\"\nEND"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "echo started"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "copied"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  first_readings: []
+  subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["sh", "cat op/codex/auth.json; stat -c %a op/codex/auth.json"]
+ok "{\"token\": \"new\"}"
+ok "600"
+ok ""
+== ["settle"]
+ok "settled"
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"; echo '{\"token\": \"newer\"}' > \"$CODEX_HOME/auth.json\"; echo '{\"token\": \"own\"}' > \"$here/../op/codex/auth.json\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "operator-changed"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  first_readings: []
+  subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["sh", "cat op/codex/auth.json"]
+ok "{\"token\": \"own\"}"
+ok ""
+== ["settle"]
+ok "settled"
+== ["sh", "sed -i 's/gpt-6.1-sol/gpt-test/g; s/\"model_reasoning_effort\": \"high\"/\"model_reasoning_effort\": \"low\"/' fake/composed.json; rm fake/main.jsonl fake/sub.jsonl; echo 'printf \"%s\\n\" \"$@\" > \"$here/args\"; echo ok > \"$say\"' > fake/run.sh"]
+ok ""
+== ["launch", {"launch": {"model": "gpt-test", "effort": "low"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["sh", "grep -n 'model\\|effort' fake/args; tail -n 1 fake/args"]
+ok "84:model_provider=\"openai\""
+ok "92:model=\"gpt-test\""
+ok "94:model_reasoning_effort=\"low\""
+ok "-"
+ok ""
+== ["settle"]
+ok "settled"

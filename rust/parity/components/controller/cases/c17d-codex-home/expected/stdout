@@ -1,0 +1,685 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && gi
+ok ""
+== ["sh", "cat > bin/mcp <<'END'\n[ -e $here/done ] || touch $CODEX_HOME/notes.txt; touch $here/done; echo 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "cleared", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: "the first attempt was refused for the transient Codex-home file 'notes.txt'; it was removed and the attempt run again"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/cleared-verdict-1.md"}]
+  subagents: []
+  home_retry: {"entry": "notes.txt", "message": "the minimal Codex home holds the unexpected entry 'notes.txt'", "evidence": {"check": "home", "entry": "notes.txt", "unexpected": true}}
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp mcp features app-server exec "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./cleared"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "rm bin/done"]
+ok ""
+== ["sh", "cat > bin/run.1 <<'END'\nverdict APPROVE '/Reviewed bundle ID/d'\n\nEND"]
+ok ""
+== ["sh", "cat > bin/run.2 <<'END'\nverdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "cleared-header", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: "the first attempt was refused for the transient Codex-home file 'notes.txt'; it was removed and the attempt run again"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "f2ac2bba3880951973758b939a85a2e4c4ae9e23f9b0a56ae5e51061bf279652", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/cleared-header-verdict-1.md"}, {"attempt": 2, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/cleared-header-verdict-2.md"}]
+  subagents: []
+  home_retry: {"entry": "notes.txt", "message": "the minimal Codex home holds the unexpected entry 'notes.txt'", "evidence": {"check": "home", "entry": "notes.txt", "unexpected": true}}
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp mcp features app-server exec mcp features app-server exec "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./cleared"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "rm bin/done"]
+ok ""
+== ["sh", "cat > bin/run <<'END'\nexit 5\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "cleared-fails", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: "the first attempt was refused for the transient Codex-home file 'notes.txt'; it was removed and the attempt run again"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  home_retry: {"entry": "notes.txt", "message": "the minimal Codex home holds the unexpected entry 'notes.txt'", "evidence": {"check": "home", "entry": "notes.txt", "unexpected": true}}
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./cleared"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "rm bin/done"]
+ok ""
+== ["sh", "cat > bin/run <<'END'\nsleep 100\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "cleared-late", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "timeout"
+  credentials: "unchanged"
+  detail: "the first attempt was refused for the transient Codex-home file 'notes.txt'; it was removed and the attempt run again; the review passed its deadline"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  home_retry: {"entry": "notes.txt", "message": "the minimal Codex home holds the unexpected entry 'notes.txt'", "evidence": {"check": "home", "entry": "notes.txt", "unexpected": true}}
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./cleared"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "rm bin/done"]
+ok ""
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE\nEND"]
+ok ""
+== ["sh", "cat > bin/run <<'END'\necho x > $here/../repo/b; verdict APPROVE\nEND"]
+ok ""
+== ["launch_review", {"job_id": "cleared-changed", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "changed"
+  credentials: "unchanged"
+  detail: "changed during the review: status, file:b"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "void: the repository or the state identity changed", "path": "reviews/cleared-changed-verdict-1.md"}]
+  subagents: []
+  home_retry: {"entry": "notes.txt", "message": "the minimal Codex home holds the unexpected entry 'notes.txt'", "evidence": {"check": "home", "entry": "notes.txt", "unexpected": true}}
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "rm bin/done repo/b"]
+ok ""
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE\nEND"]
+ok ""
+== ["sh", "cat > bin/mcp <<'END'\ntouch $CODEX_HOME/again; echo 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "second", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'again'", "evidence": {"check": "home", "entry": "again", "unexpected": true}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  home_retry: {"entry": "again", "message": "the minimal Codex home holds the unexpected entry 'again'", "evidence": {"check": "home", "entry": "again", "unexpected": true}}
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp mcp "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./second"
+ok "./second/codex-home"
+ok "./second/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/mcp <<'END'\necho 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["sh", "cat > bin/run.1 <<'END'\nverdict APPROVE '/Reviewed bundle ID/d'\ntouch $CODEX_HOME/left\nEND"]
+ok ""
+== ["sh", "cat > bin/run.2 <<'END'\nverdict APPROVE\nEND"]
+ok ""
+== ["launch_review", {"job_id": "between", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: "the first attempt was refused for the transient Codex-home file 'left'; it was removed and the attempt run again"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "f2ac2bba3880951973758b939a85a2e4c4ae9e23f9b0a56ae5e51061bf279652", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/between-verdict-1.md"}, {"attempt": 2, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/between-verdict-2.md"}]
+  subagents: []
+  home_retry: {"entry": "left", "message": "the minimal Codex home holds the unexpected entry 'left'", "evidence": {"check": "home", "entry": "left", "unexpected": true}}
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server exec mcp features app-server exec "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./between"
+ok "./between-verdict-1.md"
+ok "./between-verdict-2.md"
+ok "./between/codex-home"
+ok "./between/codex-home/sessions"
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./second"
+ok "./second/codex-home"
+ok "./second/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/mcp <<'END'\nmkdir -p $CODEX_HOME/odd; echo 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "home-folder", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'odd'", "evidence": {"check": "home", "entry": "odd", "unexpected": true}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./between"
+ok "./between-verdict-1.md"
+ok "./between-verdict-2.md"
+ok "./between/codex-home"
+ok "./between/codex-home/sessions"
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./home-folder"
+ok "./home-folder/codex-home"
+ok "./home-folder/codex-home/sessions"
+ok "./second"
+ok "./second/codex-home"
+ok "./second/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/mcp <<'END'\nln -sf auth.json $CODEX_HOME/odd; echo 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "home-link", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'odd'", "evidence": {"check": "home", "entry": "odd", "unexpected": true}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./between"
+ok "./between-verdict-1.md"
+ok "./between-verdict-2.md"
+ok "./between/codex-home"
+ok "./between/codex-home/sessions"
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./home-folder"
+ok "./home-folder/codex-home"
+ok "./home-folder/codex-home/sessions"
+ok "./home-link"
+ok "./home-link/codex-home"
+ok "./home-link/codex-home/sessions"
+ok "./second"
+ok "./second/codex-home"
+ok "./second/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/mcp <<'END'\ntouch $CODEX_HOME/AGENTS.md; echo 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "home-startup", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'AGENTS.md'", "evidence": {"check": "home", "entry": "AGENTS.md"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./between"
+ok "./between-verdict-1.md"
+ok "./between-verdict-2.md"
+ok "./between/codex-home"
+ok "./between/codex-home/sessions"
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./home-folder"
+ok "./home-folder/codex-home"
+ok "./home-folder/codex-home/sessions"
+ok "./home-link"
+ok "./home-link/codex-home"
+ok "./home-link/codex-home/sessions"
+ok "./home-startup"
+ok "./home-startup/codex-home"
+ok "./home-startup/codex-home/sessions"
+ok "./second"
+ok "./second/codex-home"
+ok "./second/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/mcp <<'END'\ntouch $CODEX_HOME/hooks-x; echo 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "home-hooks", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'hooks-x'", "evidence": {"check": "home", "entry": "hooks-x"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./between"
+ok "./between-verdict-1.md"
+ok "./between-verdict-2.md"
+ok "./between/codex-home"
+ok "./between/codex-home/sessions"
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./home-folder"
+ok "./home-folder/codex-home"
+ok "./home-folder/codex-home/sessions"
+ok "./home-hooks"
+ok "./home-hooks/codex-home"
+ok "./home-hooks/codex-home/sessions"
+ok "./home-link"
+ok "./home-link/codex-home"
+ok "./home-link/codex-home/sessions"
+ok "./home-startup"
+ok "./home-startup/codex-home"
+ok "./home-startup/codex-home/sessions"
+ok "./second"
+ok "./second/codex-home"
+ok "./second/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/mcp <<'END'\necho x >> $CODEX_HOME/config.toml; echo 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "home-config", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home's config.toml differs from the pinned file", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/repo/.controller/runtime/reviews/home-config/codex-home/config.toml"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./between"
+ok "./between-verdict-1.md"
+ok "./between-verdict-2.md"
+ok "./between/codex-home"
+ok "./between/codex-home/sessions"
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./home-config"
+ok "./home-config/codex-home"
+ok "./home-config/codex-home/sessions"
+ok "./home-folder"
+ok "./home-folder/codex-home"
+ok "./home-folder/codex-home/sessions"
+ok "./home-hooks"
+ok "./home-hooks/codex-home"
+ok "./home-hooks/codex-home/sessions"
+ok "./home-link"
+ok "./home-link/codex-home"
+ok "./home-link/codex-home/sessions"
+ok "./home-startup"
+ok "./home-startup/codex-home"
+ok "./home-startup/codex-home/sessions"
+ok "./second"
+ok "./second/codex-home"
+ok "./second/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/mcp <<'END'\nmkdir -p $CODEX_HOME/skills/x; echo 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "home-skills", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'skills/x'", "evidence": {"check": "home", "entry": "skills/x"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./between"
+ok "./between-verdict-1.md"
+ok "./between-verdict-2.md"
+ok "./between/codex-home"
+ok "./between/codex-home/sessions"
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./home-config"
+ok "./home-config/codex-home"
+ok "./home-config/codex-home/sessions"
+ok "./home-folder"
+ok "./home-folder/codex-home"
+ok "./home-folder/codex-home/sessions"
+ok "./home-hooks"
+ok "./home-hooks/codex-home"
+ok "./home-hooks/codex-home/sessions"
+ok "./home-link"
+ok "./home-link/codex-home"
+ok "./home-link/codex-home/sessions"
+ok "./home-skills"
+ok "./home-skills/codex-home"
+ok "./home-skills/codex-home/sessions"
+ok "./home-startup"
+ok "./home-startup/codex-home"
+ok "./home-startup/codex-home/sessions"
+ok "./second"
+ok "./second/codex-home"
+ok "./second/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/mcp <<'END'\ntouch \"$CODEX_HOME/it's\"; echo 'No MCP servers configured yet.'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "home-quoted", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry \"it's\"", "evidence": {"check": "home", "entry": "it's", "unexpected": true}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  home_retry: {"entry": "it's", "message": "the minimal Codex home holds the unexpected entry \"it's\"", "evidence": {"check": "home", "entry": "it's", "unexpected": true}}
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp mcp "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./between"
+ok "./between-verdict-1.md"
+ok "./between-verdict-2.md"
+ok "./between/codex-home"
+ok "./between/codex-home/sessions"
+ok "./cleared"
+ok "./cleared-changed"
+ok "./cleared-changed-verdict-1.md"
+ok "./cleared-changed/codex-home"
+ok "./cleared-changed/codex-home/sessions"
+ok "./cleared-fails"
+ok "./cleared-fails/codex-home"
+ok "./cleared-fails/codex-home/sessions"
+ok "./cleared-header"
+ok "./cleared-header-verdict-1.md"
+ok "./cleared-header-verdict-2.md"
+ok "./cleared-header/codex-home"
+ok "./cleared-header/codex-home/sessions"
+ok "./cleared-late"
+ok "./cleared-late/codex-home"
+ok "./cleared-late/codex-home/sessions"
+ok "./cleared-verdict-1.md"
+ok "./cleared/codex-home"
+ok "./cleared/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./home-config"
+ok "./home-config/codex-home"
+ok "./home-config/codex-home/sessions"
+ok "./home-folder"
+ok "./home-folder/codex-home"
+ok "./home-folder/codex-home/sessions"
+ok "./home-hooks"
+ok "./home-hooks/codex-home"
+ok "./home-hooks/codex-home/sessions"
+ok "./home-link"
+ok "./home-link/codex-home"
+ok "./home-link/codex-home/sessions"
+ok "./home-quoted"
+ok "./home-quoted/codex-home"
+ok "./home-quoted/codex-home/sessions"
+ok "./home-skills"
+ok "./home-skills/codex-home"
+ok "./home-skills/codex-home/sessions"
+ok "./home-startup"
+ok "./home-startup/codex-home"
+ok "./home-startup/codex-home/sessions"
+ok "./second"
+ok "./second/codex-home"
+ok "./second/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"

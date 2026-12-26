@@ -1,0 +1,98 @@
+== ["digest", "<ROOT>/hoisted/bin/codex", "<ROOT>/hoisted/sys"]
+ok "33e32e2c7f50a8d4732b06a0fa5a27fef0e75b283d6fc6c9a9ac39b8156c4e2d"
+== ["sh", "echo 2 > hoisted/lib/node_modules/@openai/codex-linux-x64/vendor/codex"]
+ok ""
+== ["digest", "<ROOT>/hoisted/bin/codex", "<ROOT>/hoisted/sys"]
+ok "ddc15a545cd85ed2d683300fb9f7e8905bcd45e0a02e6fa5ebd4be537807f7ec"
+== ["sh", "mkdir -p hoisted/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64; cd hoisted/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64; echo '{}' > package.json; echo near > codex"]
+ok ""
+== ["digest", "<ROOT>/hoisted/bin/codex", "<ROOT>/hoisted/sys"]
+ok "243410cf64004282e3405a73d4b7436c54065a87ffe4e3346082ca5c97cc61d5"
+== ["sh", "echo 3 > hoisted/lib/node_modules/@openai/codex-linux-x64/vendor/codex"]
+ok ""
+== ["digest", "<ROOT>/hoisted/bin/codex", "<ROOT>/hoisted/sys"]
+ok "243410cf64004282e3405a73d4b7436c54065a87ffe4e3346082ca5c97cc61d5"
+== ["digest", "<ROOT>/global/bin/codex", "<ROOT>/global/sys"]
+ok "e29a3c46b575100e5d344b13b2c8664bfa7dbbf7df344bc2599eb0581f7d6d9e"
+== ["sh", "echo 2 > global/prefix/lib/node/@openai/codex-linux-x64/codex"]
+ok ""
+== ["digest", "<ROOT>/global/bin/codex", "<ROOT>/global/sys"]
+ok "b364bde2353b668165fd6c2dde1c7be4ad3dcd50fd9e47e1723b3bb4c7b274d5"
+== ["sh", "rm global/prefix/lib/node/@openai/codex-linux-x64/package.json"]
+ok ""
+== ["digest", "<ROOT>/global/bin/codex", "<ROOT>/global/sys"]
+ok "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45"
+== ["digest", "<ROOT>/pnpm-in/bin/codex", "<ROOT>/pnpm-in/sys"]
+ok "6b931aa2dc2296d6be9556923cb021c75ec2fe556a5c02574ca1f2d911e85a66"
+== ["sh", "echo 2 > pnpm-in/.pnpm/@openai/codex-linux-x64/codex"]
+ok ""
+== ["digest", "<ROOT>/pnpm-in/bin/codex", "<ROOT>/pnpm-in/sys"]
+ok "ad9d888c21838bbe6c2ae21eb095f75086a1c631c77e16e5b50e0dc92c339ea1"
+== ["sh", "ln -s ../../../../.pnpm/@openai/codex-linux-x64 pnpm-in/lib/node_modules/@openai/codex/again"]
+ok ""
+== ["digest", "<ROOT>/pnpm-in/bin/codex", "<ROOT>/pnpm-in/sys"]
+ok "fc5cc0c886b5f33df352e085e3923c69aac9a3852483891b39dcb6edef3fb254"
+== ["sh", "ln -s ../../../../.pnpm/@openai/codex-linux-x64/codex pnpm-in/lib/node_modules/@openai/codex/inside"]
+ok ""
+== ["digest", "<ROOT>/pnpm-in/bin/codex", "<ROOT>/pnpm-in/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/pnpm-out/bin/codex", "<ROOT>/pnpm-out/sys"]
+ok "abf5684ae6c63a76f6b623436bdc97c3fb9d06b0540828a4cde14c62cee5a8d8"
+== ["sh", "echo 2 > pnpm-out/.pnpm/@openai/codex-linux-x64/codex"]
+ok ""
+== ["digest", "<ROOT>/pnpm-out/bin/codex", "<ROOT>/pnpm-out/sys"]
+ok "b364bde2353b668165fd6c2dde1c7be4ad3dcd50fd9e47e1723b3bb4c7b274d5"
+== ["digest", "<ROOT>/stray/bin/codex", "<ROOT>/stray/sys"]
+ok "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc"
+== ["digest", "<ROOT>/twice/bin/codex", "<ROOT>/twice/sys"]
+ok "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45"
+== ["sh", "echo 2 > twice/lib/node_modules/node_modules/@openai/codex-linux-x64/v"]
+ok ""
+== ["digest", "<ROOT>/twice/bin/codex", "<ROOT>/twice/sys"]
+ok "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45"
+== ["digest", "<ROOT>/skipped/bin/codex", "<ROOT>/skipped/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/skipped/bin/codex", "<ROOT>/skipped/first:<ROOT>/skipped/second:<ROOT>/skipped/third"]
+ok "3673874f55c39013e534b785fffad607feb157f58af941e1c3b9abc930b254b2"
+== ["sh", "echo x > skipped/prefix/lib/node/@openai/codex-linux-x64/x"]
+ok ""
+== ["digest", "<ROOT>/skipped/bin/codex", "<ROOT>/skipped/first:<ROOT>/skipped/second:<ROOT>/skipped/third"]
+ok "30482aa8506288995e2c76384f1918041f82d2aba32235a27aaf90c46f9ba3dc"
+== ["sh", "chmod 644 skipped/prefix/bin/node"]
+ok ""
+== ["digest", "<ROOT>/skipped/bin/codex", "<ROOT>/skipped/first:<ROOT>/skipped/second:<ROOT>/skipped/third"]
+ok "no digest"
+== ["digest", "<ROOT>/odd/bin/codex", "<ROOT>/odd/sys"]
+ok "b606b88d663d112ade74b252b0b039948323fae8f6db8f3709404242b8e8c60e"
+== ["sh", "echo '{}' > odd/lib/node_modules/@openai/codex/node_modules/package.json"]
+ok ""
+== ["digest", "<ROOT>/odd/bin/codex", "<ROOT>/odd/sys"]
+ok "a494dd12da2e0c378a6155d35689cfdac92b5e37f6dfb9ecf7c8de0d72435496"
+== ["digest", "<ROOT>/native/bin/codex", "<ROOT>/native/sys"]
+ok "f5333503e686170f3e13710c2637714f03eeea73bad045eb03b2b9217fae68f3"
+== ["digest", "<ROOT>/own/bin/codex", "<ROOT>/own/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/solo/codex", ""]
+ok "846b20b6b24114834be8198c5d83b6ecf48775973d293510979260446984e781"
+== ["digest", "<ROOT>/solo/link", ""]
+ok "846b20b6b24114834be8198c5d83b6ecf48775973d293510979260446984e781"
+== ["digest", "<ROOT>/solo/plain", ""]
+ok "7aaad78c7692819dc026091076cfc55a604fa5bf0b9172f3f21586887dc977ac"
+== ["digest", "<ROOT>/solo/x", ""]
+ok "31aa96b9df803f90b76c6c79a2769ab9ccd3c4bf8e6a1524f80251f254bb384a"
+== ["digest", "<ROOT>/mod/node_modules/codex", ""]
+ok "846b20b6b24114834be8198c5d83b6ecf48775973d293510979260446984e781"
+== ["digest", "<ROOT>/mod/node_modules/bare/codex", ""]
+ok "846b20b6b24114834be8198c5d83b6ecf48775973d293510979260446984e781"
+== ["digest", "<ROOT>/scoped/node_modules/@s/p/codex", ""]
+ok "a3c245fa148e3603579389cde1d9f8c90e5fde7b37ebc91f5ce258a103018db7"
+== ["digest", "<ROOT>/deep/node_modules/a/node_modules/codex", ""]
+ok "8a4a0ee65ed518f50c509a444a122791e80bc28adb35c9911be577f13caaba54"
+== ["digest", "<ROOT>/solo", ""]
+ok "no digest"
+== ["digest", "<ROOT>/solo/none", ""]
+ok "no digest"
+== ["sh", "mv solo/codex \"$(printf 'solo/\\377')\""]
+ok ""
+== ["digest", {"hex": "736f6c6f2fff"}, ""]
+ok "3440905c79225a5ce32ba4cb1a6e2df4f188f044d331129cd3d2fc5833ec741f"

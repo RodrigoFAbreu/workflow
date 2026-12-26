@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-MODEL-DISCOVERY-NESTING"
+kind = "divergence"
+description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. It may discard a cache or reject an answer that Python reads. When a malformed answer exceeds Python's native stack limit, Python reports RecursionError and Rust reports the syntax error."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c17c-json-nesting"]
+
+[[defect]]
+id = "DIV-CONTROLLER-MODEL-DISCOVERY-SURROGATES"
+kind = "divergence"
+description = "D-006: the shared Rust JSON value refuses documents containing lone surrogates. Python accepts and caches them, and shows their escaped repr in an invalid-slug reason."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c17c-json-surrogates"]

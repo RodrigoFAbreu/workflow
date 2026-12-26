@@ -1,0 +1,82 @@
+== ["codex_install_roots", "<ROOT>/p/bin/codex"]
+ok ["<ROOT>/p/bin", "<ROOT>/p/lib/node_modules/@openai/codex/bin", "<ROOT>/p/lib/node_modules/@openai/codex"]
+== ["codex_install_roots", "<ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js"]
+ok ["<ROOT>/p/lib/node_modules/@openai/codex/bin", "<ROOT>/p/lib/node_modules/@openai/codex/bin", "<ROOT>/p/lib/node_modules/@openai/codex"]
+== ["codex_install_roots", "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/inner/vendor/bin/codex"]
+ok ["<ROOT>/p/lib/node_modules/@openai/codex/node_modules/inner/vendor/bin", "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/inner/vendor/bin", "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/inner/vendor/bin"]
+== ["codex_install_roots", "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/named/a/b/codex"]
+ok ["<ROOT>/p/lib/node_modules/@openai/codex/node_modules/named/a/b", "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/named/a/b", "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/named", "/opt/x/bin"]
+== ["codex_install_roots", "<ROOT>/p/lib/node_modules/codex"]
+ok ["<ROOT>/p/lib/node_modules", "<ROOT>/p/lib/node_modules", "<ROOT>/p/lib/node_modules", "/opt/y"]
+== ["codex_install_roots", "<ROOT>/opt/bin/codex"]
+ok ["<ROOT>/opt/bin", "<ROOT>/opt/bin", "<ROOT>/opt/bin", "/bin"]
+== ["codex_install_roots", "<ROOT>/opt/bin/relative"]
+ok ["<ROOT>/opt/bin", "<ROOT>/opt/bin", "<ROOT>/opt/bin", "."]
+== ["codex_install_roots", "<ROOT>/opt/bin/sub"]
+ok ["<ROOT>/opt/bin", "<ROOT>/opt/bin", "<ROOT>/opt/bin", "sub"]
+== ["codex_install_roots", "<ROOT>/opt/bin/env"]
+ok ["<ROOT>/opt/bin", "<ROOT>/opt/bin", "<ROOT>/opt/bin", "/usr/bin"]
+== ["codex_install_roots", "<ROOT>/opt/bin/bare"]
+ok ["<ROOT>/opt/bin", "<ROOT>/opt/bin", "<ROOT>/opt/bin"]
+== ["codex_install_roots", "<ROOT>/opt/bin/empty"]
+ok ["<ROOT>/opt/bin", "<ROOT>/opt/bin", "<ROOT>/opt/bin"]
+== ["codex_install_roots", "<ROOT>/opt/bin/unread"]
+ok ["<ROOT>/opt/bin", "<ROOT>/opt/bin", "<ROOT>/opt/bin"]
+== ["codex_install_roots", "<ROOT>/opt/bin/dangling"]
+ok ["<ROOT>/opt/bin", "<ROOT>/opt/bin/none", "<ROOT>/opt/bin/none"]
+== ["codex_install_roots", "<ROOT>/other/codex"]
+ok ["<ROOT>/other", "<ROOT>/p/lib/node_modules/@openai/codex/bin", "<ROOT>/p/lib/node_modules/@openai/codex"]
+== ["codex_install_roots", "<ROOT>/node_modules/x/codex"]
+ok ["<ROOT>/node_modules/x", "<ROOT>/node_modules/x", "<ROOT>/node_modules/x", "/bin"]
+== ["codex_install_roots", "<ROOT>/opt/bin/dir"]
+ok ["<ROOT>/opt/bin", "<ROOT>/opt/bin", "<ROOT>/opt/bin"]
+== ["codex_install_roots", "<ROOT>/none/codex"]
+ok ["<ROOT>/none", "<ROOT>/none", "<ROOT>/none"]
+== ["codex_install_roots", "p/bin/codex"]
+ok ["p/bin", "<ROOT>/p/lib/node_modules/@openai/codex/bin", "<ROOT>/p/lib/node_modules/@openai/codex"]
+== ["codex_install_roots", "codex"]
+ok [".", "<ROOT>", "<ROOT>"]
+== ["codex_install_roots", "opt//bin/../bin/codex"]
+ok ["opt/bin/../bin", "<ROOT>/opt/bin", "<ROOT>/opt/bin", "/bin"]
+== ["package_root", "<ROOT>/p/bin/codex"]
+ok "<ROOT>/p/bin"
+== ["package_root", "<ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js"]
+ok "<ROOT>/p/lib/node_modules/@openai/codex"
+== ["package_root", "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/inner/vendor/bin/codex"]
+ok "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/inner/vendor/bin"
+== ["package_root", "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/named/a/b/codex"]
+ok "<ROOT>/p/lib/node_modules/@openai/codex/node_modules/named"
+== ["package_root", "<ROOT>/p/lib/node_modules/codex"]
+ok "<ROOT>/p/lib/node_modules"
+== ["package_root", "<ROOT>/opt/bin/codex"]
+ok "<ROOT>/opt/bin"
+== ["package_root", "<ROOT>/opt/bin/relative"]
+ok "<ROOT>/opt/bin"
+== ["package_root", "<ROOT>/opt/bin/sub"]
+ok "<ROOT>/opt/bin"
+== ["package_root", "<ROOT>/opt/bin/env"]
+ok "<ROOT>/opt/bin"
+== ["package_root", "<ROOT>/opt/bin/bare"]
+ok "<ROOT>/opt/bin"
+== ["package_root", "<ROOT>/opt/bin/empty"]
+ok "<ROOT>/opt/bin"
+== ["package_root", "<ROOT>/opt/bin/unread"]
+ok "<ROOT>/opt/bin"
+== ["package_root", "<ROOT>/opt/bin/dangling"]
+ok "<ROOT>/opt/bin"
+== ["package_root", "<ROOT>/other/codex"]
+ok "<ROOT>/other"
+== ["package_root", "<ROOT>/node_modules/x/codex"]
+ok "<ROOT>/node_modules/x"
+== ["package_root", "<ROOT>/opt/bin/dir"]
+ok "<ROOT>/opt/bin"
+== ["package_root", "<ROOT>/none/codex"]
+ok "<ROOT>/none"
+== ["package_root", "/"]
+ok "/"
+== ["package_root", "/codex"]
+ok "/"
+== ["package_root", "/node_modules"]
+ok "/"
+== ["package_root", "/node_modules/codex"]
+ok "/node_modules"

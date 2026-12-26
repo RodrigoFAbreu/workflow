@@ -1,0 +1,65 @@
+== ["run", {"command": ["sh", "-c", "echo out; echo err >&2; exit 3"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": 3, "timed_out": false, "stdout": "out\n", "stderr": "err\n", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "cat; echo end"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "t\u00e9xt\n"}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "t\u00e9xt\nend\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "cat; echo end"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": ""}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "end\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "cat; echo end"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "end\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "kill -TERM $$"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": -15, "timed_out": false, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "kill -KILL $$"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": -9, "timed_out": false, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "printf '\\377\\000x'"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "\ufffd\u0000x", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "env | sort | grep -v ^PWD; pwd | sed 's|.*/||'"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin", "A": "1", "\u00e9": "\u00fc", "E": ""}, "timeout": 20}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "A=1\nE=\nPATH=/usr/bin:/bin\nscene\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["/usr/bin/env"], "cwd": "<ROOT>", "env": {}, "timeout": 20}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "echo /proc/$$/fd/* | tr ' ' '\\n' | sed 's|.*/||' | head -3; readlink /proc/$$/fd/0"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "0\n1\n2\n/dev/null\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "test $(ps -o sid= -p $$) = $$ && test $(ps -o pgid= -p $$) = $$ && echo leads"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "leads\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "head -c 3000000 /dev/zero | tr '\\0' o; head -c 3000000 /dev/zero | tr '\\0' e >&2"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "<3000000 times o>", "stderr": "<3000000 times e>", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "tee /dev/stderr"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "<1000000 times x>"}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "<1000000 times x>", "stderr": "<1000000 times x>", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "exit 2"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "<1000000 times x>"}]
+ok {"exit_code": 2, "timed_out": false, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "exec >&- 2>&-; sleep 0.3; exit 6"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": 6, "timed_out": false, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "echo a; sleep 30"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}}]
+ok {"exit_code": -9, "timed_out": true, "stdout": "a\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "echo a; echo b >&2; exec >&- 2>&-; sleep 30"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}}]
+ok {"exit_code": -9, "timed_out": true, "stdout": "a\n", "stderr": "b\n", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "sleep 30 & echo a; exit 4"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}}]
+ok {"exit_code": 4, "timed_out": true, "stdout": "a\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "trap '' TERM INT HUP; echo a; sleep 30"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}}]
+ok {"exit_code": -9, "timed_out": true, "stdout": "a\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "cat >/dev/null; sleep 30"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}, "stdin": "<200000 times x>"}]
+ok {"exit_code": -9, "timed_out": true, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "sleep 30"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}, "stdin": "<1000000 times x>"}]
+ok {"exit_code": -9, "timed_out": true, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "sleep 30 >/dev/null 2>&1 & echo $! > pid; exit 0"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["sh", "sleep 0.2; p=$(cat <ROOT>/pid); test -d /proc/$p && grep -q '^State:.Z' /proc/$p/status || test ! -d /proc/$p && echo gone"]
+ok "gone"
+ok ""
+== ["run", {"command": ["/no/such"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '/no/such'"
+== ["run", {"command": ["no-such"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}]
+raised "FileNotFoundError: [Errno 2] No such file or directory: 'no-such'"
+== ["run", {"command": ["sh"], "cwd": "<ROOT>/none", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}]
+raised "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<ROOT>/none')"
+== ["run", {"command": ["<ROOT>/plain"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/plain'"
+== ["run", {"command": ["sh", "-c", "a\u0000b"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}]
+raised "ValueError: embedded null byte"
+== ["run", {"command": ["sh"], "cwd": "<ROOT>", "env": {"A": "a\u0000"}, "timeout": 5}]
+raised "ValueError: embedded null byte"
+== ["run", {"command": ["sh"], "cwd": "<ROOT>", "env": {"A=B": "a"}, "timeout": 5}]
+raised "ValueError: illegal environment variable name"
+== ["run", {"command": [""], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}]
+raised "PermissionError: [Errno 13] Permission denied: ''"
+== ["run", {"command": ["<ROOT>"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>'"

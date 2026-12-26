@@ -1,0 +1,40 @@
+{
+ "umask": "022",
+ "files": [
+  {"write": "plain", "text": "x", "mode": "644"}
+ ],
+ "calls": [
+  ["run", {"command": ["sh", "-c", "echo out; echo err >&2; exit 3"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "cat; echo end"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "t\u00e9xt\n"}],
+  ["run", {"command": ["sh", "-c", "cat; echo end"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": ""}],
+  ["run", {"command": ["sh", "-c", "cat; echo end"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "kill -TERM $$"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "kill -KILL $$"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "printf '\\377\\000x'"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "env | sort | grep -v ^PWD; pwd | sed 's|.*/||'"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin", "A": "1", "\u00e9": "\u00fc", "E": ""}, "timeout": 20}],
+  ["run", {"command": ["/usr/bin/env"], "cwd": "$root", "env": {}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "echo /proc/$$/fd/* | tr ' ' '\\n' | sed 's|.*/||' | head -3; readlink /proc/$$/fd/0"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "test $(ps -o sid= -p $$) = $$ && test $(ps -o pgid= -p $$) = $$ && echo leads"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "head -c 3000000 /dev/zero | tr '\\0' o; head -c 3000000 /dev/zero | tr '\\0' e >&2"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "tee /dev/stderr"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": {"repeat": "x", "times": 1000000}}],
+  ["run", {"command": ["sh", "-c", "exit 2"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": {"repeat": "x", "times": 1000000}}],
+  ["run", {"command": ["sh", "-c", "exec >&- 2>&-; sleep 0.3; exit 6"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["run", {"command": ["sh", "-c", "echo a; sleep 30"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}}],
+  ["run", {"command": ["sh", "-c", "echo a; echo b >&2; exec >&- 2>&-; sleep 30"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}}],
+  ["run", {"command": ["sh", "-c", "sleep 30 & echo a; exit 4"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}}],
+  ["run", {"command": ["sh", "-c", "trap '' TERM INT HUP; echo a; sleep 30"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}}],
+  ["run", {"command": ["sh", "-c", "cat >/dev/null; sleep 30"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}, "stdin": {"repeat": "x", "times": 200000}}],
+  ["run", {"command": ["sh", "-c", "sleep 30"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}, "stdin": {"repeat": "x", "times": 1000000}}],
+  ["run", {"command": ["sh", "-c", "sleep 30 >/dev/null 2>&1 & echo $! > pid; exit 0"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20}],
+  ["sh", "sleep 0.2; p=$(cat $root/pid); test -d /proc/$p && grep -q '^State:.Z' /proc/$p/status || test ! -d /proc/$p && echo gone"],
+  ["run", {"command": ["/no/such"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}],
+  ["run", {"command": ["no-such"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}],
+  ["run", {"command": ["sh"], "cwd": "$root/none", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}],
+  ["run", {"command": ["$root/plain"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}],
+  ["run", {"command": ["sh", "-c", "a\u0000b"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}],
+  ["run", {"command": ["sh"], "cwd": "$root", "env": {"A": "a\u0000"}, "timeout": 5}],
+  ["run", {"command": ["sh"], "cwd": "$root", "env": {"A=B": "a"}, "timeout": 5}],
+  ["run", {"command": [""], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}],
+  ["run", {"command": ["$root"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 5}]
+ ]
+}

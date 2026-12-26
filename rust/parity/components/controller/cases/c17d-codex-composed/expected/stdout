@@ -1,0 +1,678 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && gi
+ok ""
+== ["sh", "cat > bin/compose <<'END'\necho ' why ' >&2; exit 2\nEND"]
+ok ""
+== ["launch_review", {"job_id": "exits", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command did not run", "evidence": {"check": "effective", "value": "why"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./exits"
+ok "./exits/codex-home"
+ok "./exits/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/compose <<'END'\necho why >&2; echo '{\"id\": 1}'; echo words; exit 0\nEND"]
+ok ""
+== ["launch_review", {"job_id": "nothing", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command printed no config/read answer", "evidence": {"check": "effective", "value": "why"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./exits"
+ok "./exits/codex-home"
+ok "./exits/codex-home/sessions"
+ok "./nothing"
+ok "./nothing/codex-home"
+ok "./nothing/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/compose <<'END'\necho '{\"id\": 2, \"error\": {\"message\": \"n\\u00e3o\", \"code\": -1}}'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "error", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "{\"message\": \"n\\u00e3o\", \"code\": -1}"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./exits"
+ok "./exits/codex-home"
+ok "./exits/codex-home/sessions"
+ok "./nothing"
+ok "./nothing/codex-home"
+ok "./nothing/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/compose <<'END'\necho '{\"id\": 2}'; exit 0\nEND"]
+ok ""
+== ["launch_review", {"job_id": "no-error", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "null"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./exits"
+ok "./exits/codex-home"
+ok "./exits/codex-home/sessions"
+ok "./no-error"
+ok "./no-error/codex-home"
+ok "./no-error/codex-home/sessions"
+ok "./nothing"
+ok "./nothing/codex-home"
+ok "./nothing/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/compose <<'END'\necho '[2]'; echo '{\"id\": 2, \"result\": [1]}'; exit 0\nEND"]
+ok ""
+== ["launch_review", {"job_id": "list", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "null"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./exits"
+ok "./exits/codex-home"
+ok "./exits/codex-home/sessions"
+ok "./list"
+ok "./list/codex-home"
+ok "./list/codex-home/sessions"
+ok "./no-error"
+ok "./no-error/codex-home"
+ok "./no-error/codex-home/sessions"
+ok "./nothing"
+ok "./nothing/codex-home"
+ok "./nothing/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/compose <<'END'\necho '{\"id\": 2, \"result\": {}}'\nEND"]
+ok ""
+== ["launch_review", {"job_id": "empty", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration is not a config/read result with layers", "evidence": {"check": "effective"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./exits"
+ok "./exits/codex-home"
+ok "./exits/codex-home/sessions"
+ok "./list"
+ok "./list/codex-home"
+ok "./list/codex-home/sessions"
+ok "./no-error"
+ok "./no-error/codex-home"
+ok "./no-error/codex-home/sessions"
+ok "./nothing"
+ok "./nothing/codex-home"
+ok "./nothing/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/compose <<'END'\nprintf '{\"id\": 1, \"result\": {}}\\n'; sed \"s|@JOB@|$job|g\" \"$here/composed\"\n\nEND"]
+ok ""
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"other\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\": {\"
+ok ""
+== ["launch_review", {"job_id": "model", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets model to 'other', expected 'gpt-6.1-sol'", "evidence": {"check": "effective", "key": "model", "value": "other", "source": {"type": "sessionFlags"}}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "network", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets sandbox_workspace_write.network_access to True, expected False", "evidence": {"check": "effective", "key": "sandbox_workspace_write.network_access", "value": true, "source": {"type": "sessionFlags"}}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"on-request\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_w
+ok ""
+== ["launch_review", {"job_id": "approval", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets approval_policy to 'on-request', expected 'never'", "evidence": {"check": "effective", "key": "approval_policy", "value": "on-request", "source": {"type": "sessionFlags"}}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "servers", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets mcp_servers.x.command to 'y', expected '<unset>'", "evidence": {"check": "effective", "key": "mcp_servers.x.command", "value": "y", "source": null}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "notify", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets notify.0 to 'x', expected '<unset>'", "evidence": {"check": "effective", "key": "notify.0", "value": "x", "source": null}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "instructions", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets developer_instructions from no layer the Controller can judge", "evidence": {"check": "effective", "key": "developer_instructions", "value": "x"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "origin", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets approval_policy from a mdm layer", "evidence": {"check": "effective", "key": "approval_policy", "value": "never", "source": {"type": "mdm", "domain": "d", "key": "k"}}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "managed", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the mdm layer sets model, which no managed layer may supply", "evidence": {"check": "effective", "entry": "mdm", "key": "model", "source": {"type": "mdm", "domain": "d", "key": "k"}}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "system-layer", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/etc/codex/config.toml"}}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\
+ok ""
+== ["launch_review", {"job_id": "new-layer", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type 'cloud'", "evidence": {"check": "effective", "entry": "cloud", "source": {"type": "cloud"}}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features app-server "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./approval"
+ok "./approval/codex-home"
+ok "./approval/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./exits"
+ok "./exits/codex-home"
+ok "./exits/codex-home/sessions"
+ok "./instructions"
+ok "./instructions/codex-home"
+ok "./instructions/codex-home/sessions"
+ok "./list"
+ok "./list/codex-home"
+ok "./list/codex-home/sessions"
+ok "./managed"
+ok "./managed/codex-home"
+ok "./managed/codex-home/sessions"
+ok "./model"
+ok "./model/codex-home"
+ok "./model/codex-home/sessions"
+ok "./network"
+ok "./network/codex-home"
+ok "./network/codex-home/sessions"
+ok "./new-layer"
+ok "./new-layer/codex-home"
+ok "./new-layer/codex-home/sessions"
+ok "./no-error"
+ok "./no-error/codex-home"
+ok "./no-error/codex-home/sessions"
+ok "./nothing"
+ok "./nothing/codex-home"
+ok "./nothing/codex-home/sessions"
+ok "./notify"
+ok "./notify/codex-home"
+ok "./notify/codex-home/sessions"
+ok "./origin"
+ok "./origin/codex-home"
+ok "./origin/codex-home/sessions"
+ok "./servers"
+ok "./servers/codex-home"
+ok "./servers/codex-home/sessions"
+ok "./system-layer"
+ok "./system-layer/codex-home"
+ok "./system-layer/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["launch_review", {"job_id": "given", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/given-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features exec "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./approval"
+ok "./approval/codex-home"
+ok "./approval/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./exits"
+ok "./exits/codex-home"
+ok "./exits/codex-home/sessions"
+ok "./given"
+ok "./given-verdict-1.md"
+ok "./given/codex-home"
+ok "./given/codex-home/sessions"
+ok "./instructions"
+ok "./instructions/codex-home"
+ok "./instructions/codex-home/sessions"
+ok "./list"
+ok "./list/codex-home"
+ok "./list/codex-home/sessions"
+ok "./managed"
+ok "./managed/codex-home"
+ok "./managed/codex-home/sessions"
+ok "./model"
+ok "./model/codex-home"
+ok "./model/codex-home/sessions"
+ok "./network"
+ok "./network/codex-home"
+ok "./network/codex-home/sessions"
+ok "./new-layer"
+ok "./new-layer/codex-home"
+ok "./new-layer/codex-home/sessions"
+ok "./no-error"
+ok "./no-error/codex-home"
+ok "./no-error/codex-home/sessions"
+ok "./nothing"
+ok "./nothing/codex-home"
+ok "./nothing/codex-home/sessions"
+ok "./notify"
+ok "./notify/codex-home"
+ok "./notify/codex-home/sessions"
+ok "./origin"
+ok "./origin/codex-home"
+ok "./origin/codex-home/sessions"
+ok "./servers"
+ok "./servers/codex-home"
+ok "./servers/codex-home/sessions"
+ok "./system-layer"
+ok "./system-layer/codex-home"
+ok "./system-layer/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["launch_review", {"job_id": "given-bad", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration is not a config/read result with layers", "evidence": {"check": "effective"}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "tr '\\n' ' ' < bin/kinds; rm -f bin/kinds"]
+ok "mcp features "
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./approval"
+ok "./approval/codex-home"
+ok "./approval/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./error"
+ok "./error/codex-home"
+ok "./error/codex-home/sessions"
+ok "./exits"
+ok "./exits/codex-home"
+ok "./exits/codex-home/sessions"
+ok "./given"
+ok "./given-bad"
+ok "./given-bad/codex-home"
+ok "./given-bad/codex-home/sessions"
+ok "./given-verdict-1.md"
+ok "./given/codex-home"
+ok "./given/codex-home/sessions"
+ok "./instructions"
+ok "./instructions/codex-home"
+ok "./instructions/codex-home/sessions"
+ok "./list"
+ok "./list/codex-home"
+ok "./list/codex-home/sessions"
+ok "./managed"
+ok "./managed/codex-home"
+ok "./managed/codex-home/sessions"
+ok "./model"
+ok "./model/codex-home"
+ok "./model/codex-home/sessions"
+ok "./network"
+ok "./network/codex-home"
+ok "./network/codex-home/sessions"
+ok "./new-layer"
+ok "./new-layer/codex-home"
+ok "./new-layer/codex-home/sessions"
+ok "./no-error"
+ok "./no-error/codex-home"
+ok "./no-error/codex-home/sessions"
+ok "./nothing"
+ok "./nothing/codex-home"
+ok "./nothing/codex-home/sessions"
+ok "./notify"
+ok "./notify/codex-home"
+ok "./notify/codex-home/sessions"
+ok "./origin"
+ok "./origin/codex-home"
+ok "./origin/codex-home/sessions"
+ok "./servers"
+ok "./servers/codex-home"
+ok "./servers/codex-home/sessions"
+ok "./system-layer"
+ok "./system-layer/codex-home"
+ok "./system-layer/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/composed <<'END'\n{\"id\": 2, \"result\": {\"config\": {\"a\": \"@JOB@\"}}}\nEND"]
+ok ""
+== ["sh", "mkdir -p repo/.controller/runtime/reviews/alone/tree"]
+ok ""
+== ["compose_config", {"runtime_root": "<ROOT>/repo/.controller/runtime", "job_id": "alone"}, "<ROOT>/bin/codex", {"CODEX_HOME": "<ROOT>/repo/.controller/runtime/reviews/alone/codex-home", "PATH": "/usr/bin:/bin", "WORKFLOW_CONTROLLER_OWNERSHIP": "<ROOT>:alone"}, "gpt-6.1-sol", "high", 30]
+ok {"config": {"a": "<ROOT>/repo/.controller/runtime/reviews/alone"}}
+== ["sh", "cat bin/log bin/rest"]
+ok "- app-server"
+ok "[app-server]"
+ok "[--strict-config]"
+ok "[--disable]"
+ok "[api_key_cyber_access_programs]"
+ok "[--disable]"
+ok "[apps]"
+ok "[--disable]"
+ok "[browser_annotation_api]"
+ok "[--disable]"
+ok "[browser_use]"
+ok "[--disable]"
+ok "[browser_use_external]"
+ok "[--disable]"
+ok "[browser_use_full_cdp_access]"
+ok "[--disable]"
+ok "[cli_daybreak]"
+ok "[--disable]"
+ok "[code_mode_interrupt]"
+ok "[--disable]"
+ok "[computer_use]"
+ok "[--disable]"
+ok "[daemon_auto_start]"
+ok "[--disable]"
+ok "[fast_mode]"
+ok "[--disable]"
+ok "[goals]"
+ok "[--disable]"
+ok "[guardian_approval]"
+ok "[--disable]"
+ok "[guardian_reuse_parent_compaction]"
+ok "[--disable]"
+ok "[hooks]"
+ok "[--disable]"
+ok "[image_generation]"
+ok "[--disable]"
+ok "[in_app_browser]"
+ok "[--disable]"
+ok "[in_app_chat]"
+ok "[--disable]"
+ok "[in_app_dictation]"
+ok "[--disable]"
+ok "[in_app_local_automation]"
+ok "[--disable]"
+ok "[in_app_updates]"
+ok "[--disable]"
+ok "[in_app_voice]"
+ok "[--disable]"
+ok "[instant_interrupt]"
+ok "[--disable]"
+ok "[multi_agent]"
+ok "[--disable]"
+ok "[plugin_sharing]"
+ok "[--disable]"
+ok "[plugins]"
+ok "[--disable]"
+ok "[realtime_conversation]"
+ok "[--disable]"
+ok "[remote_plugin]"
+ok "[--disable]"
+ok "[shell_snapshot]"
+ok "[--disable]"
+ok "[skill_mcp_dependency_install]"
+ok "[--disable]"
+ok "[skill_search]"
+ok "[--disable]"
+ok "[sleep_tool]"
+ok "[--disable]"
+ok "[system_proxy_fallback]"
+ok "[--disable]"
+ok "[tool_call_mcp_elicitation]"
+ok "[--disable]"
+ok "[tool_suggest]"
+ok "[--disable]"
+ok "[ultrafast_mode]"
+ok "[--disable]"
+ok "[unbounded_connection_retries]"
+ok "[--disable]"
+ok "[workspace_dependencies]"
+ok "[--disable]"
+ok "[worktrees]"
+ok "[--disable]"
+ok "[write_stdin_approval]"
+ok "[-c]"
+ok "[model_provider=\"openai\"]"
+ok "[-c]"
+ok "[notify=[]]"
+ok "[-c]"
+ok "[web_search=\"disabled\"]"
+ok "[-c]"
+ok "[project_root_markers=[\".git\"]]"
+ok "[-c]"
+ok "[model=\"gpt-6.1-sol\"]"
+ok "[-c]"
+ok "[model_reasoning_effort=\"high\"]"
+ok "[-c]"
+ok "[service_tier=\"default\"]"
+ok "[-c]"
+ok "[approval_policy=\"never\"]"
+ok "[-c]"
+ok "[sandbox_mode=\"workspace-write\"]"
+ok "[-c]"
+ok "[sandbox_workspace_write.network_access=false]"
+ok "[-c]"
+ok "[sandbox_workspace_write.exclude_slash_tmp=true]"
+ok "[-c]"
+ok "[sandbox_workspace_write.exclude_tmpdir_env_var=true]"
+ok "[-c]"
+ok "[sandbox_workspace_write.writable_roots=[\"<ROOT>/repo/.controller/runtime/reviews/alone/tmp\"]]"
+ok "[-c]"
+ok "[projects={\"<ROOT>/repo/.controller/runtime/reviews/alone/tree\"={trust_level=\"untrusted\"}}]"
+ok "[-c]"
+ok "[skills.bundled.enabled=false]"
+ok "[--listen]"
+ok "[stdio://]"
+ok "in <ROOT>/repo/.controller/runtime/reviews/alone/tree"
+ok "CODEX_HOME=<ROOT>/repo/.controller/runtime/reviews/alone/codex-home"
+ok "PATH=/usr/bin:/bin"
+ok "WORKFLOW_CONTROLLER_OWNERSHIP=<ROOT>:alone"
+ok ""

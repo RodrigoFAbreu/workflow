@@ -1,0 +1,20 @@
+== ["run", {"command": ["sh", "-c", "read -r a; echo '{\"id\": 1}'; sleep 0.1; printf '{\"id\"'; sleep 0.1; echo ': 2, \"result\": {}}'; cat; echo bye; echo e >&2"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "{\"id\": 1}\n{\"id\": 2, \"result\": {}}\n{\"id\": 2}\nbye\n", "stderr": "e\n", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "if read -r a && read -r b && ! timeout 0.3 cat; then echo open; fi; echo '{\"id\": 2}'; cat; exit 7"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}]
+ok {"exit_code": 7, "timed_out": false, "stdout": "open\n{\"id\": 2}\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "echo no; exec >&- 2>&-; cat >/dev/null; exit 5"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}]
+ok {"exit_code": 5, "timed_out": false, "stdout": "no\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "echo '{\"id\": 1}'; exit 1"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}]
+ok {"exit_code": 1, "timed_out": false, "stdout": "{\"id\": 1}\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "exit 0"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "<1000000 times x>", "until_id": 2}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "exec 0<&-; echo '{\"id\": 2}'; sleep 0.2; echo late"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "{\"id\": 2}\nlate\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "cat"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 2}\n", "until_id": 2}]
+ok {"exit_code": 0, "timed_out": false, "stdout": "{\"id\": 2}\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "echo '{\"id\": 1}'; sleep 30"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}]
+ok {"exit_code": -9, "timed_out": true, "stdout": "", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "echo '{\"id\": 2}'; cat >/dev/null; echo late; sleep 30"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.6"}, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}]
+ok {"exit_code": -9, "timed_out": true, "stdout": "late\n", "stderr": "", "leads_its_group": true}
+== ["run", {"command": ["sh", "-c", "echo '{\"id\": 2}'; sleep 0.2; exit 3"], "cwd": "<ROOT>", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": null, "until_id": 2}]
+ok {"exit_code": 3, "timed_out": false, "stdout": "{\"id\": 2}\n", "stderr": "", "leads_its_group": true}

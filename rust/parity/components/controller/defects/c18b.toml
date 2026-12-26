@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-CODEX-MANIFEST"
+kind = "divergence"
+description = "D-006, D-011: an install whose package.json has a lone surrogate or more than 1000 levels has no digest, so it is never verified. Python reads such a file and gives a digest."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c18b-digest-manifest-domain"]
+
+[[defect]]
+id = "DIV-CONTROLLER-CODEX-RECORD"
+kind = "divergence"
+description = "D-006, D-011: a record of verified Codex builds with a lone surrogate or more than 1000 levels, which Python reads, is ignored: it admits nothing, and the next recording replaces it."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c18b-record-domain"]

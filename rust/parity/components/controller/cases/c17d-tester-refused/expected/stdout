@@ -1,0 +1,264 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n
+ok ""
+== ["sh", "mkdir rt"]
+ok ""
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/none", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inherited_env
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary '<ROOT>/none' cannot be resolved", "evidence": {"cause": "no_binary"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "no-such-program", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inherited
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary 'no-such-program' cannot be resolved", "evidence": {"cause": "no_binary"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "bwrap is missing", "evidence": {"cause": "enforcement", "missing": ["bwrap"]}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "kept", "evidence": {"cause": "clone-mismatch", "detail": 1}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"raised": "ValueError: no"}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"raised": "KeyboardInterrupt: "}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/operator/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc"
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the runtime root <ROOT>/operator/rt lies inside the operator's Claude home <ROOT>/operator, which the tester may not read", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["launch_functional", {"job_id": "functional", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/operator", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the runtime root <ROOT>/operator lies inside the operator's Claude home <ROOT>/operator, which the tester may not read", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/rt/functional", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "i
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the runtime root <ROOT>/rt lies inside the operator's Claude home <ROOT>/rt/functional, which the tester may not read", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/rt/functional/x", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc",
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the runtime root <ROOT>/rt lies inside the operator's Claude home <ROOT>/rt/functional/x, which the tester may not read", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "sonnet", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inherited_env": {
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the functional tester's model 'sonnet' is not a full Claude model id", "evidence": {"check": "model", "entry": "sonnet"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/x/out"
+  sandbox: "<ROOT>/rt/functional/x"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "extreme", "timeout": 60, "system_dir": "<ROOT>/etc", "inher
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "functional.effort 'extreme' is not one of low, medium, high, xhigh, max", "evidence": {"check": "effort", "entry": "extreme"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/x/out"
+  sandbox: "<ROOT>/rt/functional/x"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+== ["sh", "mv operator/.credentials.json c"]
+ok ""
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the operator's Claude home has no credential file", "evidence": {"check": "credentials", "source": "<ROOT>/operator/.credentials.json"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/x/out"
+  sandbox: "<ROOT>/rt/functional/x"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+== ["sh", "mv c operator/.credentials.json; echo x > etc/CLAUDE.md"]
+ok ""
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the managed layer <ROOT>/etc/CLAUDE.md carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/CLAUDE.md"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/x/out"
+  sandbox: "<ROOT>/rt/functional/x"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+== ["sh", "rm etc/CLAUDE.md; ls cbin"]
+ok "claude"
+ok "run"
+ok ""
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ncd repo; printf '*.txt text eol=crlf\\n' > .gitattributes; echo a > t.txt; git add -A; git commit -q -m crl
+ok ""
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the fresh clone does not match the manifest (a checkout conversion?): differs: t.txt", "evidence": {"cause": "clone_mismatch", "differences": ["differs: t.txt"]}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "mkdir -p rt/functional/x"]
+ok ""
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox <ROOT>/rt/functional/x already exists", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["sh", "ls -A rt/functional/x"]
+ok ""

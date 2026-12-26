@@ -3,10 +3,10 @@
 mod reader;
 mod telemetry;
 
-pub(crate) use reader::replace_lone_surrogates;
 pub use reader::{
     classify, read_stream, Bracket, SupervisorFacts, Task, Turn, Wakeup, WorkerStream,
 };
+pub(crate) use reader::{iso, replace_lone_surrogates};
 pub use telemetry::*;
 
 /// The worker reached a terminal result.

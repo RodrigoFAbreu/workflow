@@ -1,0 +1,378 @@
+== ["layers", [{"name": {"type": "sessionFlags"}, "config": {}, "disabledReason": null}, {"name": {"type": "user", "file": "/r/job1/codex-home/config.toml", "profile": null}, "config": {}, "disabledReason": null}, {"name": {"type": "system", "file": "/etc/codex/config.toml"}, "config": {}, "disabledReason": null}], "/r/job1/codex-home"]
+ok null
+== ["layers", [], "/r/job1/codex-home"]
+ok null
+== ["layers", [1], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": null}}
+== ["layers", [null], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": null}}
+== ["layers", ["x"], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": null}}
+== ["layers", [{}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": null}}
+== ["layers", [[]], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": null}}
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": {}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": null, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": [], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": "", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": "text", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": 0, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": 1, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": {"model": "x"}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": {"b": 1, "a": {"c": [{"d": 0}]}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": {"": 1}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": {"": {"a": 2}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": [1, 2], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": {}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": null}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "packagedDefaults"}, "disabledReason": null}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": {}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": null, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": [], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": "", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": "text", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": 0, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": 1, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"model": "x"}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the mdm layer sets model, which no managed layer may supply", "evidence": {"check": "effective", "entry": "mdm", "key": "model", "source": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"b": 1, "a": {"c": [{"d": 0}]}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the mdm layer sets a.c.0.d, which no managed layer may supply", "evidence": {"check": "effective", "entry": "mdm", "key": "a.c.0.d", "source": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"": 1}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"": {"a": 2}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the mdm layer sets a, which no managed layer may supply", "evidence": {"check": "effective", "entry": "mdm", "key": "a", "source": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": [1, 2], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the mdm layer sets 0, which no managed layer may supply", "evidence": {"check": "effective", "entry": "mdm", "key": "0", "source": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": {}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the mdm layer sets a, which no managed layer may supply", "evidence": {"check": "effective", "entry": "mdm", "key": "a", "source": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": null}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the mdm layer sets a, which no managed layer may supply", "evidence": {"check": "effective", "entry": "mdm", "key": "a", "source": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "mdm", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "mdm"}, "disabledReason": null}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": {}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": null, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": [], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": "", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": "text", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": 0, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": 1, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": {"model": "x"}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": {"b": 1, "a": {"c": [{"d": 0}]}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": {"": 1}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": {"": {"a": 2}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": [1, 2], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": {}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": null}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the system layer carries configuration", "evidence": {"check": "effective", "entry": "system", "source": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "system", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "system"}, "disabledReason": null}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": {}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": null, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": [], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": "", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": "text", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": 0, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": 1, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": {"model": "x"}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the enterpriseManaged layer sets model, which no managed layer may supply", "evidence": {"check": "effective", "entry": "enterpriseManaged", "key": "model", "source": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": {"b": 1, "a": {"c": [{"d": 0}]}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the enterpriseManaged layer sets a.c.0.d, which no managed layer may supply", "evidence": {"check": "effective", "entry": "enterpriseManaged", "key": "a.c.0.d", "source": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": {"": 1}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": {"": {"a": 2}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the enterpriseManaged layer sets a, which no managed layer may supply", "evidence": {"check": "effective", "entry": "enterpriseManaged", "key": "a", "source": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": [1, 2], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the enterpriseManaged layer sets 0, which no managed layer may supply", "evidence": {"check": "effective", "entry": "enterpriseManaged", "key": "0", "source": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": {}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the enterpriseManaged layer sets a, which no managed layer may supply", "evidence": {"check": "effective", "entry": "enterpriseManaged", "key": "a", "source": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": null}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the enterpriseManaged layer sets a, which no managed layer may supply", "evidence": {"check": "effective", "entry": "enterpriseManaged", "key": "a", "source": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "enterpriseManaged", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "enterpriseManaged"}, "disabledReason": null}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": {}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": null, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": [], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": "", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": "text", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": 0, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": 1, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": {"model": "x"}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": {"b": 1, "a": {"c": [{"d": 0}]}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": {"": 1}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": {"": {"a": 2}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": [1, 2], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": {}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": null}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user"}, "disabledReason": null}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the user layer is not the minimal home's config.toml", "evidence": {"check": "effective", "entry": "user", "source": {"type": "user"}}}
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": {}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": null, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": [], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": "", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": "text", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": 0, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": 1, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": {"model": "x"}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": {"b": 1, "a": {"c": [{"d": 0}]}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": {"": 1}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": {"": {"a": 2}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": [1, 2], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": {}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": null}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "a project layer is enabled", "evidence": {"check": "effective", "entry": "project", "source": {"type": "project", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "project"}, "disabledReason": null}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "a project layer is enabled", "evidence": {"check": "effective", "entry": "project", "source": {"type": "project"}}}
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": {}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": null, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": [], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": "", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": "text", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": 0, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": 1, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": {"model": "x"}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": {"b": 1, "a": {"c": [{"d": 0}]}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": {"": 1}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": {"": {"a": 2}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": [1, 2], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": {}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": null}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "sessionFlags"}, "disabledReason": null}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": {}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": null, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": [], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": "", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": "text", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromFile layer carries configuration", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromFile", "source": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": 0, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": 1, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromFile layer carries configuration", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromFile", "source": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": {"model": "x"}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromFile layer carries configuration", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromFile", "source": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": {"b": 1, "a": {"c": [{"d": 0}]}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromFile layer carries configuration", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromFile", "source": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": {"": 1}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromFile layer carries configuration", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromFile", "source": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": {"": {"a": 2}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromFile layer carries configuration", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromFile", "source": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": [1, 2], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromFile layer carries configuration", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromFile", "source": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": {}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromFile layer carries configuration", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromFile", "source": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": null}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromFile layer carries configuration", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromFile", "source": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromFile"}, "disabledReason": null}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": {}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": null, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": [], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": "", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": "text", "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": 0, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": 1, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"model": "x"}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromMdm layer sets model, which no managed layer may supply", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromMdm", "key": "model", "source": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"b": 1, "a": {"c": [{"d": 0}]}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromMdm layer sets a.c.0.d, which no managed layer may supply", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromMdm", "key": "a.c.0.d", "source": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"": 1}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"": {"a": 2}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromMdm layer sets a, which no managed layer may supply", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromMdm", "key": "a", "source": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": [1, 2], "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromMdm layer sets 0, which no managed layer may supply", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromMdm", "key": "0", "source": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": {}}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromMdm layer sets a, which no managed layer may supply", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromMdm", "key": "a", "source": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}, "config": {"a": null}, "disabledReason": "untrusted"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the legacyManagedConfigTomlFromMdm layer sets a, which no managed layer may supply", "evidence": {"check": "effective", "entry": "legacyManagedConfigTomlFromMdm", "key": "a", "source": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}}}
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "legacyManagedConfigTomlFromMdm"}, "disabledReason": null}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project"}, "config": {"mcp_servers": {}}, "disabledReason": null}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "a project layer is enabled", "evidence": {"check": "effective", "entry": "project", "source": {"type": "project"}}}
+== ["layers", [{"name": {"type": "project"}, "config": {"mcp_servers": {}}, "disabledReason": ""}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "a project layer is enabled", "evidence": {"check": "effective", "entry": "project", "source": {"type": "project"}}}
+== ["layers", [{"name": {"type": "project"}, "config": {"mcp_servers": {}}, "disabledReason": 0}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "a project layer is enabled", "evidence": {"check": "effective", "entry": "project", "source": {"type": "project"}}}
+== ["layers", [{"name": {"type": "project"}, "config": {"mcp_servers": {}}, "disabledReason": "x"}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project"}, "config": {"mcp_servers": {}}, "disabledReason": []}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "a project layer is enabled", "evidence": {"check": "effective", "entry": "project", "source": {"type": "project"}}}
+== ["layers", [{"name": {"type": "project"}, "config": {"mcp_servers": {}}, "disabledReason": {"a": 1}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "project"}, "config": {"mcp_servers": {}}, "disabledReason": false}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "a project layer is enabled", "evidence": {"check": "effective", "entry": "project", "source": {"type": "project"}}}
+== ["layers", [{"name": {"type": "project"}, "config": {"mcp_servers": {}}, "disabledReason": true}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": null}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the user layer is not the minimal home's config.toml", "evidence": {"check": "effective", "entry": "user", "source": {"type": "user", "file": null}}}
+== ["layers", [{"name": {"type": "user", "file": null}}], null]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}}], "/r/job1/codex-home"]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}}], null]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml/"}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the user layer is not the minimal home's config.toml", "evidence": {"check": "effective", "entry": "user", "source": {"type": "user", "file": "/r/job1/codex-home/config.toml/"}}}
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml/"}}], null]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/home2/op/.codex/config.toml"}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the user layer is not the minimal home's config.toml", "evidence": {"check": "effective", "entry": "user", "source": {"type": "user", "file": "/home2/op/.codex/config.toml"}}}
+== ["layers", [{"name": {"type": "user", "file": "/home2/op/.codex/config.toml"}}], null]
+ok null
+== ["layers", [{"name": {"type": "user", "file": ["/r/job1/codex-home/config.toml"]}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the user layer is not the minimal home's config.toml", "evidence": {"check": "effective", "entry": "user", "source": {"type": "user", "file": ["/r/job1/codex-home/config.toml"]}}}
+== ["layers", [{"name": {"type": "user", "file": ["/r/job1/codex-home/config.toml"]}}], null]
+ok null
+== ["layers", [{"name": {"type": "user", "file": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the user layer is not the minimal home's config.toml", "evidence": {"check": "effective", "entry": "user", "source": {"type": "user", "file": 1}}}
+== ["layers", [{"name": {"type": "user", "file": 1}}], null]
+ok null
+== ["layers", [{"name": {"type": "user", "file": "/r/job1/codex-home/config.toml"}}], "/r//job1/codex-home/"]
+ok null
+== ["layers", [{"name": {"type": null, "id": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": {"type": null, "id": 1}}}
+== ["layers", [{"name": {"type": 1, "id": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type 1", "evidence": {"check": "effective", "entry": "1", "source": {"type": 1, "id": 1}}}
+== ["layers", [{"name": {"type": true, "id": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type True", "evidence": {"check": "effective", "entry": "True", "source": {"type": true, "id": 1}}}
+== ["layers", [{"name": {"type": {"__float__": "nan"}, "id": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type nan", "evidence": {"check": "effective", "entry": "nan", "source": {"type": {"__float__": "nan"}, "id": 1}}}
+== ["layers", [{"name": {"type": {"__float__": "1e+22"}, "id": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type 1e+22", "evidence": {"check": "effective", "entry": "1e+22", "source": {"type": {"__float__": "1e+22"}, "id": 1}}}
+== ["layers", [{"name": {"type": "", "id": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type ''", "evidence": {"check": "effective", "entry": "", "source": {"type": "", "id": 1}}}
+== ["layers", [{"name": {"type": "brandNewLayer", "id": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type 'brandNewLayer'", "evidence": {"check": "effective", "entry": "brandNewLayer", "source": {"type": "brandNewLayer", "id": 1}}}
+== ["layers", [{"name": {"type": "User", "id": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type 'User'", "evidence": {"check": "effective", "entry": "User", "source": {"type": "User", "id": 1}}}
+== ["layers", [{"name": {"type": "it's", "id": 1}}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type \"it's\"", "evidence": {"check": "effective", "entry": "it's", "source": {"type": "it's", "id": 1}}}
+== ["layers", [{"name": {"type": [], "id": 1}}], "/r/job1/codex-home"]
+raised "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"
+== ["layers", [{"name": {"type": ["mdm"], "id": 1}}], "/r/job1/codex-home"]
+raised "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"
+== ["layers", [{"name": {"type": {}, "id": 1}}], "/r/job1/codex-home"]
+raised "TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')"
+== ["layers", [{"name": {"type": {"type": "mdm"}, "id": 1}}], "/r/job1/codex-home"]
+raised "TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')"
+== ["layers", [{"name": "mdm"}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": "mdm"}}
+== ["layers", [{"name": ["mdm"]}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": ["mdm"]}}
+== ["layers", [{"name": null}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": null}}
+== ["layers", [{"name": 3}], "/r/job1/codex-home"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration has a layer of the unknown type None", "evidence": {"check": "effective", "entry": "None", "source": 3}}

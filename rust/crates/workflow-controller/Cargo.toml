@@ -16,6 +16,31 @@ path = "src/main.rs"
 name = "workflow-controller-parity-shim"
 path = "src/bin/workflow-controller-parity-shim.rs"
 
+# These run their tests in PID namespaces, with a main of their own.
+[[test]]
+name = "worker_children"
+harness = false
+
+[[test]]
+name = "worker_launch"
+harness = false
+
+[[test]]
+name = "worker_supervision"
+harness = false
+
+[[test]]
+name = "review_run"
+harness = false
+
+[[test]]
+name = "review_launch"
+harness = false
+
+[[test]]
+name = "codex_tester"
+harness = false
+
 [dependencies]
 workflow-core = { path = "../workflow-core" }
 workflow-platform = { path = "../workflow-platform" }

@@ -1,0 +1,14 @@
+{"calls": [
+    ["sh", "mkdir -p rt/reviews/j0/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"a\":\"\\ud800\"}' > rt/reviews/j0/codex-home/auth.json; "],
+    ["copy_back_credentials", "$root/rt", "j0", "$root/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"],
+    ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"],
+    ["sh", "mkdir -p rt/reviews/j3/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '[\"\\ud800\"]' > rt/reviews/j3/codex-home/auth.json; "],
+    ["copy_back_credentials", "$root/rt", "j3", "$root/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"],
+    ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"],
+    ["sh", "mkdir -p rt/reviews/j6/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"a\":\"\\udc00\",\"a\":1}' > rt/reviews/j6/codex-home/auth.json; "],
+    ["copy_back_credentials", "$root/rt", "j6", "$root/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"],
+    ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"],
+    ["sh", "mkdir -p rt/reviews/n/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; { printf '{\"a\":'; printf '[%.0s' $(seq 1500); printf ']%.0s' $(seq 1500); printf '}'; } > rt/reviews/n/codex-home/auth.json"],
+    ["copy_back_credentials", "$root/rt", "n", "$root/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"],
+    ["sh", "wc -c < op/auth.json"]
+]}

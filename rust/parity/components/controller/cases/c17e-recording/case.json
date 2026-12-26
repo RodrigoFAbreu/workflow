@@ -1,0 +1,27 @@
+{
+  "id": "c17e-recording",
+  "kind": "cli",
+  "note": "Probe commands, private homes, provider order and usage record merging.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-recording/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "usage_probe_wrappers.scenes"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-recording/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

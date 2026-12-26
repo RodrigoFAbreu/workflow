@@ -1,0 +1,21 @@
+{"calls": [
+    ["sh", "mkdir -p rt/reviews/j/codex-home/dir; cd rt/reviews/j/codex-home; : > mystery; ln -s mystery link; : > \"it's\""],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "mystery", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"entry": "mystery", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "argv", "entry": "mystery", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "mystery", "unexpected": 1}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "mystery", "unexpected": false}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "mystery"}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "dir", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "link", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "none", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "a/b", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": ".", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "..", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "it's", "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": null, "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": 1, "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": ["mystery"], "unexpected": true}],
+    ["transient", "$root/rt", "j", {"check": "home", "entry": "../codex-home/mystery", "unexpected": true}]
+]}

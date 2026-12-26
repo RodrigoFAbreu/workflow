@@ -1,0 +1,226 @@
+# The sandbox of the Codex tester in `controller/codex_sandbox.py`.
+#
+# Not proven: test_codex_sandbox_live.py::LiveSandboxTest. Its 3 tests start the real Codex, one of them with its
+# credential, so they are for a run by hand.
+#
+# Test method | Parity case or Rust test (tests/codex_sandbox.rs)
+#
+# OutsideLayerTest
+# test_a_system_layer_with_content_refuses_and_nothing_runs | c18a-launch (the log of the program) and c18a-build-failures (no folder)
+# test_an_empty_or_absent_layer_passes_and_an_unreadable_one_refuses | c18a-launch and c18a-build-failures
+#
+# ListingControlsTest
+# test_clean_listings_pass_in_the_documented_order | c18a-launch and the_lists_run_in_order_and_stop_at_a_refusal; the home is refused before each list and after both
+# test_a_reported_server_a_forbidden_feature_and_a_failed_listing_refuse | c18a-launch
+# test_a_refusal_stops_the_later_controls | c18a-launch (the log) and the_lists_run_in_order_and_stop_at_a_refusal
+# test_the_listings_run_in_the_clone_with_the_testers_environment | the same
+#
+# KnownLimitsTest
+# test_the_composition_window_is_the_only_limit_and_is_named_in_the_profile | c18a-constants, c18a-profile and c18a-build
+#
+# CheckHomeTest
+# test_the_written_home_passes_and_each_change_refuses | c18a-check-home and c18a-build
+# test_the_reviewers_home_and_the_testers_home_are_not_interchangeable | the_two_private_homes_are_not_interchangeable
+#
+# ReadableRootsTest
+# test_the_controller_package_directory_is_accepted_and_its_parent_is_not_listed | c18a-package-folder (the port does not list it) and the_folder_of_the_program_is_all_that_the_stand_ins_make_readable
+# test_roots_equal_to_or_containing_the_job_the_runtime_or_the_codex_home_refuse | c18a-check-roots, c18a-readable-roots and c18a-build-failures
+# test_a_root_inside_the_scratch_area_or_the_codex_home_refuses | c18a-check-roots, c18a-readable-roots and c18a-build-failures
+# test_a_runtime_root_under_the_controller_package_parent_refuses_the_parent_but_not_the_package | c18a-readable-roots (a runtime root in opt)
+# test_root_home_and_ancestors_of_the_home_refuse | c18a-check-roots, c18a-default-home and c18a-default-home-empty
+# test_a_symlink_to_a_container_of_the_job_refuses | c18a-check-roots
+# test_the_install_roots_of_a_fake_nvm_layout_name_the_package_root | c18a-install-roots and c18a-readable-roots
+# test_a_stray_package_json_above_a_non_npm_binary_is_not_reached | c18a-install-roots
+# test_the_stand_in_interpreter_roots_cover_a_venv_under_a_home | c18a-readable-roots
+# test_build_names_the_resolved_interpreter_in_the_launchers | c18a-build
+#
+# ProfileTest
+# test_the_profile_lists_the_clone_read_the_scratch_write_and_nothing_of_the_real_home | c18a-build (config.toml whole) and c18a-profile
+# test_the_same_inputs_give_identical_bytes | c18a-profile (the folders in both orders)
+# test_a_path_with_a_quote_a_newline_or_a_relative_form_refuses | c18a-profile and c18a-quoting
+# test_supplementary_unicode_paths_parse_and_are_preserved | c18a-profile, c18a-argv and c18a-policy (the profile read back); a path that is not UTF-8 stands for the lone surrogate
+#
+# EnvironmentTest
+# test_the_environment_is_exactly_the_allowlist_with_the_scratch_tmpdir | c18a-environment
+# test_the_shell_policy_inherits_nothing_and_puts_the_launchers_first | c18a-environment
+#
+# ArgvTest
+# test_the_argv_carries_the_pinned_set_and_no_sandbox_selection | c18a-argv and c18a-check-argv (no change)
+# test_check_argv_refuses_each_deviation | c18a-check-argv
+#
+# BuildTest
+# test_build_writes_a_private_credential_copy_and_nothing_under_the_clone | c18a-build and c18a-build-umask-*
+# test_build_records_the_credential_digest_model_and_effort | c18a-build
+# test_build_refuses_without_a_credential_file | c18a-build-failures
+#
+# ComposeArgvTest
+# test_the_composing_command_carries_the_execs_flags_and_listens_on_stdio | c18a-argv and c18a-check-compose-argv (no change)
+# test_check_compose_argv_refuses_each_deviation | c18a-check-compose-argv
+# test_another_model_or_effort_is_a_different_command | c18a-check-compose-argv
+#
+# CheckEffectiveTests
+# test_the_expected_policy_follows_the_argv_constructor | c18a-policy and the unit test of the same name in effective.rs
+# the 16 others | c18a-effective, and c18a-effective-seeded for changes that meet
+#
+# CheckComposedTests
+# test_a_clean_answer_passes_and_the_home_is_checked_after_the_command_and_before_the_comparison | c18a-composed and the_home_is_checked_between_the_answer_and_its_comparison
+# test_the_command_is_the_constructors_run_in_the_clone_with_the_testers_environment | c18a-composed (the log, and a program that ends with its input) and the same Rust test
+# test_a_failed_timed_out_empty_or_error_answer_is_a_refusal_with_check_effective | c18a-composed
+# test_a_refusal_by_check_effective_is_not_swallowed | c18a-composed
+# test_a_surprise_entry_in_the_home_after_the_command_is_a_refusal | c18a-composed
+# test_check_launch_never_runs_the_composing_command | c18a-launch (the log) and the_lists_run_in_order_and_stop_at_a_refusal
+#
+# ReviewerUnchangedTest
+# test_the_reviewers_exec_still_selects_workspace_write | c17a-argv
+#
+# ProbeCommandTest
+# test_every_probe_name_appears_once_and_every_path_is_absolute | c18a-probe-command
+# test_the_prompt_carries_the_command_verbatim | c18a-probe-command
+#
+# JudgeTest
+# the 3 tests | c18a-judge
+#
+# SandboxProbeArgvTest
+# test_the_modelless_form_selects_the_profile_and_no_other_sandbox | c18a-argv
+
+["test_codex_sandbox.py::OutsideLayerTest"]
+verdict = "mirrored"
+reason = "both tests: each file of the system with content, blank, absent and unreadable, for the build and for the launch"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-launch",
+    "rust/parity/components/controller/cases/c18a-build-failures",
+    "rust/crates/workflow-controller/tests/codex_sandbox.rs",
+]
+
+["test_codex_sandbox.py::ListingControlsTest"]
+verdict = "mirrored"
+reason = "all 4 tests, with a program that is really run and with a fake run"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-launch",
+    "rust/crates/workflow-controller/tests/codex_sandbox.rs",
+]
+
+["test_codex_sandbox.py::KnownLimitsTest"]
+verdict = "mirrored"
+reason = "the one limit, whole, and its sentence in config.toml"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-constants",
+    "rust/parity/components/controller/cases/c18a-profile",
+    "rust/parity/components/controller/cases/c18a-build",
+]
+
+["test_codex_sandbox.py::CheckHomeTest"]
+verdict = "mirrored"
+reason = "both tests: every entry that is refused or allowed, and the two homes against each other"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-check-home",
+    "rust/parity/components/controller/cases/c18a-build",
+    "rust/crates/workflow-controller/tests/codex_sandbox.rs",
+]
+
+["test_codex_sandbox.py::ReadableRootsTest"]
+verdict = "mirrored"
+reason = "all 10 tests; the package folder is the registered divergence DIV-CONTROLLER-SANDBOX-ROOTS, and the program's own folder takes its place"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-package-folder",
+    "rust/parity/components/controller/cases/c18a-check-roots",
+    "rust/parity/components/controller/cases/c18a-readable-roots",
+    "rust/parity/components/controller/cases/c18a-build-failures",
+    "rust/parity/components/controller/cases/c18a-default-home",
+    "rust/parity/components/controller/cases/c18a-default-home-empty",
+    "rust/parity/components/controller/cases/c18a-install-roots",
+    "rust/parity/components/controller/cases/c18a-build",
+    "rust/crates/workflow-controller/tests/codex_sandbox.rs",
+]
+
+["test_codex_sandbox.py::ProfileTest"]
+verdict = "mirrored"
+reason = "all 4 tests, and each character that is refused"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-profile",
+    "rust/parity/components/controller/cases/c18a-build",
+    "rust/parity/components/controller/cases/c18a-quoting",
+    "rust/parity/components/controller/cases/c18a-argv",
+    "rust/parity/components/controller/cases/c18a-policy",
+]
+
+["test_codex_sandbox.py::EnvironmentTest"]
+verdict = "mirrored"
+reason = "both environments whole"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-environment",
+]
+
+["test_codex_sandbox.py::ArgvTest"]
+verdict = "mirrored"
+reason = "the command line whole, and each deviation"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-argv",
+    "rust/parity/components/controller/cases/c18a-check-argv",
+]
+
+["test_codex_sandbox.py::BuildTest"]
+verdict = "mirrored"
+reason = "all 3 tests: every file with its mode, and what is recorded. A Rust `Built` has no default values, so none are tested"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-build",
+    "rust/parity/components/controller/cases/c18a-build-umask-002",
+    "rust/parity/components/controller/cases/c18a-build-umask-077",
+    "rust/parity/components/controller/cases/c18a-build-failures",
+]
+
+["test_codex_sandbox.py::ComposeArgvTest"]
+verdict = "mirrored"
+reason = "the command line whole, and each deviation"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-argv",
+    "rust/parity/components/controller/cases/c18a-check-compose-argv",
+]
+
+["test_codex_sandbox.py::CheckEffectiveTests"]
+verdict = "mirrored"
+reason = "all 17 tests: each value, origin and layer of the Python tests, others, and random changes"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-effective",
+    "rust/parity/components/controller/cases/c18a-effective-seeded",
+    "rust/parity/components/controller/cases/c18a-policy",
+    "rust/crates/workflow-controller/src/codex_sandbox/effective.rs",
+]
+
+["test_codex_sandbox.py::CheckComposedTests"]
+verdict = "mirrored"
+reason = "all 6 tests, with a program that is really run and with a fake run"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-composed",
+    "rust/parity/components/controller/cases/c18a-launch",
+    "rust/crates/workflow-controller/tests/codex_sandbox.rs",
+]
+
+["test_codex_sandbox.py::ReviewerUnchangedTest"]
+verdict = "mirrored"
+reason = "the reviewer's command line whole"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-argv",
+]
+
+["test_codex_sandbox.py::ProbeCommandTest"]
+verdict = "mirrored"
+reason = "the command and the prompt whole, also for paths that need quotes"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-probe-command",
+    "rust/crates/workflow-controller/tests/codex_sandbox.rs",
+]
+
+["test_codex_sandbox.py::JudgeTest"]
+verdict = "mirrored"
+reason = "each failure mode, and random outputs"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-judge",
+]
+
+["test_codex_sandbox.py::SandboxProbeArgvTest"]
+verdict = "mirrored"
+reason = "the command line whole"
+evidence = [
+    "rust/parity/components/controller/cases/c18a-argv",
+]

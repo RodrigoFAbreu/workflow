@@ -1,0 +1,225 @@
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {"version": "codex-cli 1", "verified_at": "2026-01-01T00:00:00+00:00", "controller_version": "1.2.3", "probes": {"sandbox": "pass", "exec": "pass"}}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["sh", "cat rt/verified-codex-builds.json; find rt -mindepth 1 -printf '%P %y %m %s\\n' | LC_ALL=C sort"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {"
+ok "      \"controller_version\": \"1.2.3\","
+ok "      \"probes\": {"
+ok "        \"exec\": \"pass\","
+ok "        \"sandbox\": \"pass\""
+ok "      },"
+ok "      \"verified_at\": \"2026-01-01T00:00:00+00:00\","
+ok "      \"version\": \"codex-cli 1\""
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json f 600 320"
+ok "verified-codex-builds.lock f 600 0"
+ok ""
+== ["record_verified", "<ROOT>/rt", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", {"z": 1, "a": "\u00e9\n\ud83d\ude00", "f": [null, true, "1.5"]}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["sh", "cat rt/verified-codex-builds.json; find rt -mindepth 1 -printf '%P %y %m %s\\n' | LC_ALL=C sort"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\": {"
+ok "      \"a\": \"\\u00e9\\n\\ud83d\\ude00\","
+ok "      \"f\": ["
+ok "        null,"
+ok "        true,"
+ok "        \"1.5\""
+ok "      ],"
+ok "      \"z\": 1"
+ok "    },"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {"
+ok "      \"controller_version\": \"1.2.3\","
+ok "      \"probes\": {"
+ok "        \"exec\": \"pass\","
+ok "        \"sandbox\": \"pass\""
+ok "      },"
+ok "      \"verified_at\": \"2026-01-01T00:00:00+00:00\","
+ok "      \"version\": \"codex-cli 1\""
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json f 600 513"
+ok "verified-codex-builds.lock f 600 0"
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef": {"a": "\u00e9\n\ud83d\ude00", "f": [null, true, "1.5"], "z": 1}, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"controller_version": "1.2.3", "probes": {"exec": "pass", "sandbox": "pass"}, "verified_at": "2026-01-01T00:00:00+00:00", "version": "codex-cli 1"}}, null]
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["sh", "cat rt/verified-codex-builds.json; find rt -mindepth 1 -printf '%P %y %m %s\\n' | LC_ALL=C sort"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\": {"
+ok "      \"a\": \"\\u00e9\\n\\ud83d\\ude00\","
+ok "      \"f\": ["
+ok "        null,"
+ok "        true,"
+ok "        \"1.5\""
+ok "      ],"
+ok "      \"z\": 1"
+ok "    },"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json f 600 313"
+ok "verified-codex-builds.lock f 600 0"
+ok ""
+== ["record_verified", "<ROOT>/rt", "nope", {}]
+raised "ValueError: not a SHA-256 digest: 'nope'"
+== ["record_verified", "<ROOT>/rt", "", {}]
+raised "ValueError: not a SHA-256 digest: ''"
+== ["record_verified", "<ROOT>/rt", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", {}]
+raised "ValueError: not a SHA-256 digest: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+raised "ValueError: not a SHA-256 digest: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+== ["record_verified", "<ROOT>/rt", "\u00e9'\u00e9'\u00e9'", {}]
+raised "ValueError: not a SHA-256 digest: \"\u00e9'\u00e9'\u00e9'\""
+== ["sh", "cat rt/verified-codex-builds.json; find rt -mindepth 1 -printf '%P %y %m %s\\n' | LC_ALL=C sort"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\": {"
+ok "      \"a\": \"\\u00e9\\n\\ud83d\\ude00\","
+ok "      \"f\": ["
+ok "        null,"
+ok "        true,"
+ok "        \"1.5\""
+ok "      ],"
+ok "      \"z\": 1"
+ok "    },"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json f 600 313"
+ok "verified-codex-builds.lock f 600 0"
+ok ""
+== ["sh", "echo '{' > rt/verified-codex-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", {"v": 1}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["sh", "cat rt/verified-codex-builds.json; find rt -mindepth 1 -printf '%P %y %m %s\\n' | LC_ALL=C sort"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\": {"
+ok "      \"v\": 1"
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json f 600 138"
+ok "verified-codex-builds.lock f 600 0"
+ok ""
+== ["sh", "chmod 666 rt/verified-codex-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["sh", "cat rt/verified-codex-builds.json; find rt -mindepth 1 -printf '%P %y %m %s\\n' | LC_ALL=C sort"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json f 600 120"
+ok "verified-codex-builds.lock f 600 0"
+ok ""
+== ["sh", "mv rt/verified-codex-builds.json keep; ln -s ../keep rt/verified-codex-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+raised "OSError: refusing to write through the symlink <ROOT>/rt/verified-codex-builds.json"
+== ["sh", "cat keep; ls -A rt"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json"
+ok "verified-codex-builds.lock"
+ok ""
+== ["sh", "rm rt/verified-codex-builds.json; ln -s none rt/verified-codex-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+raised "OSError: refusing to write through the symlink <ROOT>/rt/verified-codex-builds.json"
+== ["sh", "ls -A rt"]
+ok "verified-codex-builds.json"
+ok "verified-codex-builds.lock"
+ok ""
+== ["sh", "rm rt/verified-codex-builds.json; mkdir rt/verified-codex-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/.verified-codex-builds.json.<RANDOM>.tmp' -> '<ROOT>/rt/verified-codex-builds.json'"
+== ["sh", "rmdir rt/verified-codex-builds.json; ls -A rt"]
+ok "verified-codex-builds.lock"
+ok ""
+== ["sh", "rm rt/verified-codex-builds.lock; ln -s ../keep rt/verified-codex-builds.lock"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/verified-codex-builds.lock -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/verified-codex-builds.lock", "root": "<ROOT>/rt"}}
+== ["sh", "cat keep; ls -A rt"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.lock"
+ok ""
+== ["sh", "rm rt/verified-codex-builds.lock"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["sh", "cat rt/verified-codex-builds.json; find rt -mindepth 1 -printf '%P %y %m %s\\n' | LC_ALL=C sort"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json f 600 120"
+ok "verified-codex-builds.lock f 600 0"
+ok ""
+== ["record_verified", "rt", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", {}]
+ok "<ROOT>/rt/verified-codex-builds.json"
+== ["sh", "cat rt/verified-codex-builds.json; find rt -mindepth 1 -printf '%P %y %m %s\\n' | LC_ALL=C sort"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\": {},"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json f 600 196"
+ok "verified-codex-builds.lock f 600 0"
+ok ""
+== ["record_verified", "<ROOT>/new/deep", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {}]
+ok "<ROOT>/new/deep/verified-codex-builds.json"
+== ["sh", "find new -printf '%P %y %m\\n' 2>/dev/null | LC_ALL=C sort"]
+ok " d 700"
+ok "deep d 700"
+ok "deep/verified-codex-builds.json f 600"
+ok "deep/verified-codex-builds.lock f 600"
+ok ""
+== ["sh", "chmod 500 rt"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {"n": 1}]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/.verified-codex-builds.json.<RANDOM>.tmp'"
+== ["sh", "chmod 700 rt"]
+ok ""
+== ["sh", "cat rt/verified-codex-builds.json; find rt -mindepth 1 -printf '%P %y %m %s\\n' | LC_ALL=C sort"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\": {},"
+ok "    \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-codex-builds.json f 600 196"
+ok "verified-codex-builds.lock f 600 0"
+ok ""

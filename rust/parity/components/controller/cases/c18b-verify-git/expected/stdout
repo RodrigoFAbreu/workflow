@@ -1,0 +1,95 @@
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass"}, "lines": ["probe sandbox: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["sh", "cat log"]
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 6 init -q --template= /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 fast-import --quiet  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  commit refs/heads/main"
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 read-tree HEAD  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 update-index --refresh  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "/tmp/wcf-<RANDOM>/sandbox.git /tmp/wcf-<RANDOM>/sandbox.git 5 init -q --bare /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok ""
+== ["sh", "printf '%s' 'init-q--template=' > fail; rm -f log"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox job could not be prepared: Command '['git', 'init', '-q', '--template=', '-b', 'main', '<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree']' returned non-zero exit status 7."}}}}
+ok {"reports": []}
+== ["sh", "cat log"]
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 6 init -q --template= /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok ""
+== ["sh", "printf '%s' 'fast-import--quiet' > fail; rm -f log"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox job could not be prepared: Command '['git', 'fast-import', '--quiet']' returned non-zero exit status 7."}}}}
+ok {"reports": []}
+== ["sh", "cat log"]
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 6 init -q --template= /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 fast-import --quiet  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  commit refs/heads/main"
+ok ""
+== ["sh", "printf '%s' 'read-treeHEAD' > fail; rm -f log"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox job could not be prepared: Command '['git', 'read-tree', 'HEAD']' returned non-zero exit status 7."}}}}
+ok {"reports": []}
+== ["sh", "cat log"]
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 6 init -q --template= /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 fast-import --quiet  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  commit refs/heads/main"
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 read-tree HEAD  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok ""
+== ["sh", "printf '%s' 'update-index--refresh' > fail; rm -f log"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox job could not be prepared: Command '['git', 'update-index', '--refresh']' returned non-zero exit status 7."}}}}
+ok {"reports": []}
+== ["sh", "cat log"]
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 6 init -q --template= /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 fast-import --quiet  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  commit refs/heads/main"
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 read-tree HEAD  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 update-index --refresh  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok ""
+== ["sh", "printf '%s' 'init-q--bare' > fail; rm -f log"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox job could not be prepared: Command '['git', 'init', '-q', '--bare', '--template=', '/tmp/wcf-<RANDOM>/sandbox.git']' returned non-zero exit status 7."}}}}
+ok {"reports": []}
+== ["sh", "cat log"]
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 6 init -q --template= /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 fast-import --quiet  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  commit refs/heads/main"
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 read-tree HEAD  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree 2 update-index --refresh  /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok "/tmp/wcf-<RANDOM>/sandbox.git /tmp/wcf-<RANDOM>/sandbox.git 5 init -q --bare /dev/null /dev/null 0 verify verify@example.invalid verify verify@example.invalid  "
+ok "  "
+ok ""
+== ["sh", "touch dead"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox job could not be prepared: Command '['git', 'init', '-q', '--template=', '-b', 'main', '<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree']' died with <Signals.SIGKILL: 9>."}}}}
+ok {"reports": []}
+== ["sh", "find rt"]
+ok "rt"
+ok "rt/functional"
+ok "rt/reviews"
+ok "rt/reviews/codex-auth.lock"
+ok ""

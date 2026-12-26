@@ -1,0 +1,356 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n
+ok ""
+== ["sh", "mkdir rt"]
+ok ""
+== ["sh", "cat > cbin/run <<'END'\nsleep 100\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "late", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 6, "system_dir": "<ROOT>/etc", "inhe
+ok ended {"ok": null}, called back 1
+  outcome: "timeout"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/late/out"
+  sandbox: "<ROOT>/rt/functional/late"
+  keep: false
+  credentials: "unchanged"
+  detail: "the tester passed its deadline"
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour rejected 1900000000; result \"You have hit your limit\" \"\" true; exit 1\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "limit", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "in
+ok ended {"ok": null}, called back 1
+  outcome: "limit"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/limit/out"
+  sandbox: "<ROOT>/rt/functional/limit"
+  keep: false
+  credentials: "unchanged"
+  detail: "Claude reported a limit (five_hour, resets at 1900000000)"
+  readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  first_readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning_unknown: true
+  tester_message: "You have hit your limit"
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; echo \"  went wrong\" >&2; exit 5\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "failed", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "i
+ok ended {"ok": null}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/failed/out"
+  sandbox: "<ROOT>/rt/functional/failed"
+  keep: false
+  credentials: "unchanged"
+  detail: "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\", \"tools\": [\"Bash\"], \"mcp_servers\": [], \"model\": \"claude-sonnet-5-5\", \"permissionMode\": \"dontAsk\", \"slash_commands\": [], \"apiKeySource\": \"none\", \"skills\": [], \"plugins\": []}\n  went wrong"
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\nexit 5\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "failed-result", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/e
+ok ended {"ok": null}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/failed-result/out"
+  sandbox: "<ROOT>/rt/functional/failed-result"
+  keep: false
+  credentials: "unchanged"
+  detail: "\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"result\": \"All flows ran.\", \"total_cost_usd\": 0.5, \"usage\": {\"input_tokens\": 3, \"output_tokens\": 4, \"cache_read_input_tokens\": 5, \"cache_creation_input_tokens\": 6, \"output_tokens_details\": {\"thinking_tokens\": 7}}, \"num_turns\": 2, \"duration_ms\": 10, \"duration_api_ms\": 9, \"modelUsage\": {\"claude-opus-5-5\": {\"inputTokens\": 1, \"costUSD\": 0.1}}}"
+  readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  first_readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+  tester_message: "All flows ran."
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; \n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "no-result", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc",
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/no-result/out"
+  sandbox: "<ROOT>/rt/functional/no-result"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; result \"x\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "tools", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "in
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "Claude's init event reports tools = ['Glob', 'Grep', 'Read'], expected ['Bash']", "evidence": {"check": "init", "entry": "tools"}}}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/tools/out"
+  sandbox: "<ROOT>/rt/functional/tools"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\nresult \"x\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "no-init", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "Claude's stream carries no init event, so its boundary cannot be checked", "evidence": {"check": "init", "entry": "init"}}}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/no-init/out"
+  sandbox: "<ROOT>/rt/functional/no-init"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; result \"Error: sandbox required but unavailable: bwrap is missing\" \"\" true; exit 1\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "no-sandbox", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc"
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "Claude refused to start the tester without its sandbox: Error: sandbox required but unavailable: bwrap is missing", "evidence": {"cause": "enforcement"}}}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/no-sandbox/out"
+  sandbox: "<ROOT>/rt/functional/no-sandbox"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning_unknown: true
+  tester_message: "Error: sandbox required but unavailable: bwrap is missing"
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\nprintf '%s' '{\"claudeAiOauth\": {\"accessToken\": \"new\"}}' > $CLAUDE_CONFIG_DIR/.credentials.json\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "refreshed", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc",
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/refreshed/out"
+  sandbox: "<ROOT>/rt/functional/refreshed"
+  keep: false
+  credentials: "copied"
+  detail: null
+  readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  first_readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+  tester_message: "All flows ran."
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": {\"accessToken\": \"new\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\necho '{\"claudeAiOauth\": 1}' > $here/../operator/.credentials.json; printf '%s' '{\"claudeAiOauth\": {\"accessToken\": \"newer\"}}' > $CLAUDE_CO
+ok ""
+== ["launch_functional", {"job_id": "both", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inh
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/both/out"
+  sandbox: "<ROOT>/rt/functional/both"
+  keep: false
+  credentials: "operator-changed"
+  detail: null
+  readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  first_readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+  tester_message: "All flows ran."
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": 1}"
+ok ""
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; result \"I could not start:\\\\n\\\\n  the   bridge failed xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxy
+ok ""
+== ["launch_functional", {"job_id": "long-message", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/et
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/long-message/out"
+  sandbox: "<ROOT>/rt/functional/long-message"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning_unknown: true
+  tester_message: "I could not start: the bridge failed xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxy..."
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": 1}"
+ok ""
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; result \"  nothing  to\\\\nreport \"\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "short-message", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/e
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/short-message/out"
+  sandbox: "<ROOT>/rt/functional/short-message"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning_unknown: true
+  tester_message: "nothing to report"
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": 1}"
+ok ""
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "spawn-stop", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc"
+ok ended {"raised": "KeyboardInterrupt: "}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/spawn-stop/out"
+  sandbox: "<ROOT>/rt/functional/spawn-stop"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": 1}"
+ok ""
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_functional", {"job_id": "spawn-error", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc
+ok ended {"raised": "ValueError: no record"}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/spawn-error/out"
+  sandbox: "<ROOT>/rt/functional/spawn-error"
+  keep: false
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  head: "HEAD"
+  checklist_blob: "d39ec93efd04bc8e06c9537eab1ccd1b65892839"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "src/", "reason": "names or holds a tracked path"}]
+== ["settle_functional"]
+ok "settled"
+== ["sh", "ls -A rt/functional 2>/dev/null; ls -A rt/functional/*/claude-home 2>/dev/null; cat operator/.credentials.json; rm -f cbin/log cbin/count cbin/prompt.* cbin/run.*"]
+ok "{\"claudeAiOauth\": 1}"
+ok ""

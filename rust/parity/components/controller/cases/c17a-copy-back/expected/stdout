@@ -1,0 +1,333 @@
+== ["sh", "mkdir -p rt/reviews/j0/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > rt/reviews/j0/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j0", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "unchanged"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j3/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j3/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j3", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"rotated\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j6/claude-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/.credentials.json; chmod 640 op/.credentials.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j6/claude-home/.credentials.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j6", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "claude"]
+ok "copied"
+== ["sh", "cat op/.credentials.json 2>/dev/null; echo; stat -c '%A %F' op/.credentials.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"rotated\"}}"
+ok "-rw-r----- regular file"
+ok ".credentials.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j9/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j9/codex-home/auth.json; chmod 600 op/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j9", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"rotated\"}}"
+ok "-rw------- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j12/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j12/codex-home/auth.json; chmod 4755 op/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j12", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"rotated\"}}"
+ok "-rwxr-xr-x regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j15/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j15/codex-home/auth.json; chmod 200 op/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j15", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "operator-changed"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok ""
+ok "--w------- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j18/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j18/codex-home/auth.json; chmod 444 op/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j18", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"rotated\"}}"
+ok "-r--r--r-- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j21/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j21/codex-home/auth.json; printf other > op/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j21", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "operator-changed"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "other"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j24/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j24/codex-home/auth.json; rm op/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j24", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "operator-changed"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok ""
+ok ""
+== ["sh", "mkdir -p rt/reviews/j27/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j27/codex-home/auth.json; rm rt/reviews/j27/codex-home/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j27", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "missing"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j30/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j30/codex-home/auth.json; chmod 000 rt/reviews/j30/codex-home/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j30", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "missing"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j33/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j33/codex-home/auth.json; rm rt/reviews/j33/codex-home/auth.json; mkdir rt/reviews/j33/codex-home/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j33", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "missing"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j36/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' 'not json' > rt/reviews/j36/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j36", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j39/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '' > rt/reviews/j39/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j39", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j42/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '[]' > rt/reviews/j42/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j42", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j45/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{}' > rt/reviews/j45/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j45", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j48/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '[1]' > rt/reviews/j48/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j48", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j51/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' 'null' > rt/reviews/j51/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j51", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j54/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '1' > rt/reviews/j54/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j54", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j57/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '\"x\"' > rt/reviews/j57/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j57", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j60/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' ' {\"a\":1} ' > rt/reviews/j60/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j60", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok " {\"a\":1} "
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j63/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"a\":1}x' > rt/reviews/j63/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j63", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j66/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"a\":NaN}' > rt/reviews/j66/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j66", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"a\":NaN}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j69/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"a\":1,}' > rt/reviews/j69/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j69", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j72/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"a\":1.5}' > rt/reviews/j72/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j72", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"a\":1.5}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j75/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"a\":\"\\ud83d\\ude00\"}' > rt/reviews/j75/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j75", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"a\":\"\\ud83d\\ude00\"}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j78/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j78/codex-home/auth.json; printf '\\357\\273\\277{\"a\":1}' > rt/reviews/j78/codex-home/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j78", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "\ufeff{\"a\":1}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j81/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j81/codex-home/auth.json; printf '\\377' > rt/reviews/j81/codex-home/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j81", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j84/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j84/codex-home/auth.json; printf '{\"a\":\"\\377\"}' > rt/reviews/j84/codex-home/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j84", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j87/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j87/codex-home/auth.json; printf '{\\000\"\\000a\\000\"\\000:\\0001\\000}\\000' > rt/reviews/j87/codex-home/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j87", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\u0000\"\u0000a\u0000\"\u0000:\u00001\u0000}\u0000"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j90/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j90/codex-home/auth.json; mv op/auth.json real; ln -s ../real op/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j90", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"rotated\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "cat real; echo; stat -c %A real; rm real"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r-----"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j94/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j94/codex-home/auth.json; mv rt/reviews/j94/codex-home/auth.json rt/reviews/j94/codex-home/x; ln -s x rt/reviews/j94/codex-home/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j94", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"rotated\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j97/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j97/codex-home/auth.json; chmod 500 op"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j97", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "missing"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j100/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j100/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j100", "<ROOT>/none", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "operator-changed"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j103/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j103/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j103", "<ROOT>/op", "another", "codex"]
+ok "operator-changed"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "ls -A rt/reviews | grep lock; stat -c %a rt/reviews/*.lock"]
+ok "claude-auth.lock"
+ok "codex-auth.lock"
+ok "600"
+ok "600"
+ok ""
+== ["sh", "mkdir -p op r2/reviews/codex-auth.lock"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/r2", "j", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/r2/reviews/codex-auth.lock'"
+== ["sh", "mkdir -p out r3; ln -s ../out r3/reviews"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/r3", "j", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/r3/reviews/codex-auth.lock -- it is outside the permitted root <ROOT>/r3", "evidence": {"path": "<ROOT>/r3/reviews/codex-auth.lock", "root": "<ROOT>/r3"}}
+== ["sh", "ls -A out"]
+ok ""

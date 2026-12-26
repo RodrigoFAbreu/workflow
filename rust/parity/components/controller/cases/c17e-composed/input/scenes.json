@@ -1,0 +1,329 @@
+[
+  {
+    "id": "valid",
+    "composed": {
+      "config": {
+        "model": "test",
+        "notify": [],
+        "hooks": {},
+        "mcp_servers": {}
+      },
+      "origins": {
+        "model": {
+          "name": {
+            "type": "sessionFlags"
+          }
+        }
+      },
+      "layers": [
+        {
+          "name": {
+            "type": "user",
+            "file": "/private/config.toml"
+          }
+        },
+        {
+          "name": {
+            "type": "project"
+          },
+          "disabledReason": "disabled"
+        },
+        {
+          "name": {
+            "type": "mdm"
+          },
+          "config": {}
+        },
+        {
+          "name": {
+            "type": "system"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "wrong-shape",
+    "composed": {
+      "config": {},
+      "origins": {},
+      "layers": {}
+    }
+  },
+  {
+    "id": "not-an-object",
+    "composed": []
+  },
+  {
+    "id": "malformed-layer",
+    "composed": {
+      "config": {},
+      "origins": {},
+      "layers": [
+        false
+      ]
+    }
+  },
+  {
+    "id": "unknown-type",
+    "composed": {
+      "config": {},
+      "origins": {},
+      "layers": [
+        {
+          "name": {
+            "type": "weird"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "unhashable-type",
+    "composed": {
+      "config": {},
+      "origins": {},
+      "layers": [
+        {
+          "name": {
+            "type": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "managed-sorted-leaves",
+    "composed": {
+      "config": {},
+      "origins": {},
+      "layers": [
+        {
+          "name": {
+            "type": "mdm"
+          },
+          "config": {
+            "z": 1,
+            "a": [
+              {}
+            ]
+          }
+        },
+        {
+          "name": {
+            "type": "project"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy-managed",
+    "composed": {
+      "config": {},
+      "origins": {},
+      "layers": [
+        {
+          "name": {
+            "type": "legacyManagedConfigTomlFromMdm"
+          },
+          "config": {
+            "mcp_servers": {
+              "x": {
+                "command": "y"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "absent",
+    "composed": {
+      "config": {},
+      "origins": {},
+      "layers": [
+        {
+          "name": {
+            "type": "system"
+          },
+          "config": {
+            "a": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "project-enabled",
+    "composed": {
+      "config": {},
+      "origins": {},
+      "layers": [
+        {
+          "name": {
+            "type": "project"
+          },
+          "disabledReason": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "wrong-user",
+    "composed": {
+      "config": {},
+      "origins": {},
+      "layers": [
+        {
+          "name": {
+            "type": "user",
+            "file": "/other/config.toml"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "mcp-prefix-origin",
+    "composed": {
+      "config": {
+        "mcp_servers": {
+          "x": {
+            "command": "y"
+          }
+        },
+        "hooks": {
+          "a": true
+        },
+        "notify": [
+          "x"
+        ]
+      },
+      "origins": {
+        "mcp_servers.z": {
+          "type": "mdm"
+        },
+        "mcp_servers.a": {
+          "type": "user",
+          "file": "/private/config.toml"
+        }
+      },
+      "layers": [
+        {
+          "name": {
+            "type": "user",
+            "file": "/private/config.toml"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "hooks-exact-origin",
+    "composed": {
+      "config": {
+        "hooks": {
+          "a": true
+        },
+        "notify": [
+          "x"
+        ]
+      },
+      "origins": {
+        "hooks.a": {
+          "type": "mdm"
+        },
+        "hooks": {
+          "type": "user"
+        }
+      },
+      "layers": [
+        {
+          "name": {
+            "type": "user",
+            "file": "/private/config.toml"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "notify-without-origin",
+    "composed": {
+      "config": {
+        "notify": [
+          "x"
+        ]
+      },
+      "origins": {},
+      "layers": [
+        {
+          "name": {
+            "type": "user",
+            "file": "/private/config.toml"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "origin-sorted",
+    "composed": {
+      "config": {
+        "model": "m",
+        "z": "z"
+      },
+      "origins": {
+        "z": {
+          "type": "weird"
+        },
+        "model": {
+          "name": {
+            "type": "mdm"
+          }
+        }
+      },
+      "layers": [
+        {
+          "name": {
+            "type": "user",
+            "file": "/private/config.toml"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "origin-missing-leaf",
+    "composed": {
+      "config": {
+        "model": "m"
+      },
+      "origins": {
+        "missing": null
+      },
+      "layers": [
+        {
+          "name": {
+            "type": "user",
+            "file": "/private/config.toml"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "unhashable-origin",
+    "composed": {
+      "config": {},
+      "origins": {
+        "model": {
+          "type": {}
+        }
+      },
+      "layers": []
+    }
+  }
+]

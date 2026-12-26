@@ -1,0 +1,37 @@
+{"files": [
+    {"write": "p/lib/node_modules/@openai/codex/package.json", "text": "{\"name\": \"@openai/codex\"}"},
+    {"write": "p/lib/node_modules/@openai/codex/bin/codex.js", "text": "#!/usr/bin/env node\n// launcher\n", "mode": "755"},
+    {"link": "p/bin/codex", "to": "../lib/node_modules/@openai/codex/bin/codex.js"},
+    {"dir": "sys"},
+    {"dir": "sys/usr"},
+    {"write": "py/bin/python3", "text": "", "mode": "755"},
+    {"dir": "opt"},
+    {"dir": "opt/controller"},
+    {"dir": "layers"},
+    {"write": "op/codex/auth.json", "text": "{\"token\": \"secret\"}", "mode": "600"},
+    {"dir": "rt", "mode": "700"}
+], "env": {"PATH": "$root/p/bin:/usr/bin:/bin", "CODEX_HOME": "$root/op/codex", "CLAUDE_CONFIG_DIR": "$root/op/claude", "XDG_RUNTIME_DIR": null}, "given": {"system_dir": "$root/layers", "python": "$root/py/bin/python3", "prefixes": ["$root/py", "$root/py"], "package_parent": "$root/opt", "system_dirs": ["$root/sys/usr", "$root/opt/controller"], "root": "$root/rt", "bwrap": "/usr/bin/bwrap", "tmp_roots": ["/tmp"]}, "runs": {
+    "version": {"out": "codex-cli 9.9.9\n"},
+    "mcp": {"out": "No MCP servers configured yet.\n"},
+    "features": {"out": "shell_tool    stable    true\nbrowser_use   stable    false\n"},
+    "sandbox": {"probe": {}},
+    "exec": {"probe": {}}
+}, "calls": [
+    ["verify_codex", {}],
+    ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-codex-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt rt/functional 2>/dev/null || true"],
+    ["verify_codex", {}],
+    ["verify_codex", {"force": true}],
+    ["sh", "echo changed > p/lib/node_modules/@openai/codex/extra.txt"],
+    ["verify_codex", {}],
+    ["sh", "grep -o '\"version\"' rt/verified-codex-builds.json | wc -l"],
+    ["verify_codex", {}],
+    ["sh", "echo 'not json' > rt/verified-codex-builds.json"],
+    ["verify_codex", {}],
+    ["sh", "chmod 666 rt/verified-codex-builds.json"],
+    ["verify_codex", {}],
+    ["verify_codex", {"binary": ""}],
+    ["verify_codex", {"runs": {"version": {"out": ""}}, "force": true}],
+    ["verify_codex", {"root": "$root/rt//./"}],
+    ["verify_codex", {"root": "$root/new"}],
+    ["sh", "ls new"]
+]}
