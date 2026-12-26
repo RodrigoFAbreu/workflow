@@ -64,6 +64,30 @@ fn credentials_stay_with_their_origin() {
 }
 
 #[test]
+fn an_origin_is_a_scheme_a_host_and_a_port() {
+    let same = |a: &str, b: &str| {
+        let (a, b) = (Url::parse(a).unwrap(), Url::parse(b).unwrap());
+        assert_eq!(a.same_origin(&b), b.same_origin(&a));
+        a.same_origin(&b)
+    };
+    for (a, b) in [
+        ("https://h.test/a", "https://H.test:443/b?c"),
+        ("http://h.test:80/", "http://h.test"),
+        ("http://h.test:8080/", "http://h.test:8080/a"),
+    ] {
+        assert!(same(a, b), "{a} {b}");
+    }
+    for (a, b) in [
+        ("https://h.test:8443/", "http://h.test:8443/"),
+        ("https://h.test/", "http://h.test/"),
+        ("https://h.test/", "https://h.test:8443/"),
+        ("https://h.test/", "https://a.h.test/"),
+    ] {
+        assert!(!same(a, b), "{a} {b}");
+    }
+}
+
+#[test]
 fn credentials_do_not_come_back_with_the_first_origin() {
     // first -> second -> first
     let first_port = std::sync::Arc::new(std::sync::OnceLock::<u16>::new());

@@ -744,6 +744,25 @@ mod tests {
         }
     }
 
+    /// As in OpenSSL: the first second belongs to it, the last one no more.
+    #[test]
+    fn a_certificate_counts_from_its_first_second_to_its_last() {
+        use rustls::pki_types::{pem::PemObject, CertificateDer};
+        let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/tls/server.pem");
+        let der = CertificateDer::from_pem_file(file).unwrap();
+        let cert = Certificate::read(&der).unwrap();
+        // 1 January 2000 and 31 December 2999, 23:59:59
+        let (first, last) = (946_684_800, 32_503_679_999);
+        for (now, period) in [
+            (first - 1, Period::Early),
+            (first, Period::Now),
+            (last - 1, Period::Now),
+            (last, Period::Over),
+        ] {
+            assert_eq!(cert.period(now), period, "{now}");
+        }
+    }
+
     /// Every cut and every changed byte of a certificate is read or refused, without a panic.
     #[test]
     fn no_input_panics() {

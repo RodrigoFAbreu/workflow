@@ -158,6 +158,10 @@ fn bad_input_is_refused_before_anything_is_sent() {
         "Transfer-Encoding",
         "Connection",
         "TE",
+        "Expect",
+        "Keep-Alive",
+        "Proxy-Connection",
+        "Upgrade",
     ] {
         refuse(Request::get(&base).header(name, "evil"));
     }
