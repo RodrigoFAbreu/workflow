@@ -1,0 +1,50 @@
+{
+  "id": "c22a-tools",
+  "kind": "function",
+  "note": "Every compact tool summary, result line endings and limits, and tool names retained across lines.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","id":"t","input":{"command":"git status","description":"x"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","id":"t","input":{"file_path":"/a/b.py"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Edit","id":"t","input":{"file_path":"/a/c.py","old_string":"x"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Write","id":"t","input":{"file_path":"/a/d.py","content":"x"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"NotebookEdit","id":"t","input":{"file_path":"a.ipynb"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Grep","id":"t","input":{"pattern":"def main","path":"."}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Glob","id":"t","input":{"pattern":"**/*.py"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Task","id":"t","input":{"b":1,"a":"🫖"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","id":"t","input":{"command":42}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","id":"t","input":{"command":""}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","id":"t","input":"direct"}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Write","id":"t","input":[1,true]}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","id":"t","input":{"command":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","id":"t","input":{"command":"ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Other","id":"t","input":{"k":"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":null,"id":"t","input":{}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":false,"id":"t","input":5}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","id":"toolu_1","input":{"command":"seq 25"}}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"toolu_1","content":"1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25","is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"toolu_1","content":"x\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx","is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"toolu_1","content":[{"type":"text","text":"boom"}],"is_error":true}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"toolu_1","content":"a\r\nb\rc\u000bd\fe\u001cf\u001dg\u001ehi j ","is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"unknown","content":[{"type":"text","text":"x"},{"type":"text"},{"type":"image"},{},false,3,{"type":[1]}],"is_error":{"err":1}}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"t","content":null,"is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"t","content":{"b":[1],"a":false},"is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"t","content":[],"is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":false,"content":"value","is_error":0}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Mapped","id":"object-name","input":{}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":[1],"id":"object-name","input":[]}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"object-name","content":"name kept","is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":"not saved","id":5,"input":{}}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":5,"content":"bad id","is_error":false}]}}}
+    ]
+  ]
+}

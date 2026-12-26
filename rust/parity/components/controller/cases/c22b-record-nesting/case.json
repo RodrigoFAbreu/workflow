@@ -1,0 +1,48 @@
+{
+  "id": "c22b-record-nesting",
+  "kind": "function",
+  "note": "The shared depth limit skips a deep valid record.",
+  "function": {
+    "python": "observe_records_wrappers.script",
+    "rust_op": "observe.records",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "epoch": 1767232800,
+      "now": "2026-01-01T02:00:00Z",
+      "context": {
+        "boot_id": "boot",
+        "pid_namespace": "namespace",
+        "hostname": "host",
+        "machine_id": "machine"
+      }
+    },
+    [
+      {
+        "op": "read_job",
+        "id": "below",
+        "present_only": true
+      },
+      {
+        "op": "read_job",
+        "id": "at",
+        "present_only": true
+      },
+      {
+        "op": "read_job",
+        "id": "above",
+        "present_only": true
+      },
+      {
+        "op": "read_job",
+        "id": "malformed",
+        "present_only": true
+      }
+    ]
+  ],
+  "defect": "DIV-CONTROLLER-OBSERVE-RECORD-NESTING",
+  "cwd_tree": true
+}

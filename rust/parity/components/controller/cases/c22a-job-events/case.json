@@ -1,0 +1,57 @@
+{
+  "id": "c22a-job-events",
+  "kind": "function",
+  "note": "Job transitions, session telemetry, background tasks, harness commands and worker states.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"planned","command":"/plan wi"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"launched","command":"/plan wi","role":"planner","model":"opus","effort":"high"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_spawned","pid":41,"pgid":42}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_exited","pid":41,"remaining_pids":[2,3,null]}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_exited","pid":41,"remaining_pids":"é猫"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_exited","pid":41,"remaining_pids":{"a":42,"b":43}}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_exited","pid":41,"remaining_pids":false}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"completed","outcome":"SUCCESS","exit_code":0}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"completed","outcome":"FAILURE","exit_code":1,"telemetry":"failed"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"completed","outcome":"SUCCESS","exit_code":0,"telemetry":{"results":1,"cost_usd":{"__float__":"11.66"},"turns":144,"tokens":1234567,"duration_api_ms":1320000,"job_seconds":1400,"worker_seconds":1350}}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"finished","observed_phase":"PLANNING","observed_phase_after":"REVIEW","transition_verified":true}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"failed"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"incomplete","transition_verified":"yes"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"gate_blocked","reason":"a gate","what_is_required":"approve"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"declined","reason":"no","what_is_required":[]}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"handoff_pending","reason":"handoff"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_not_started","error":"an error"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"reconciled","status":"FINISHED","code":"ok"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"abandoned"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"something_else"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":null}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_waiting","state_changed":true,"turns":2,"tasks":["suite"],"wakeups":[{"tool_use_id":"toolu_w","state":"pending"},null],"command_lifecycles":["6ff491e4-test"],"owned_processes":1}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_running","state_changed":false,"turns":2,"tasks":[],"wakeups":[],"command_lifecycles":[],"owned_processes":0}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_starting"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_ending","turns":true,"tasks":"雪a","wakeups":{"k":42},"command_lifecycles":[null,123456789]}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_draining","state_changed":null,"turns":{"__float__":"2.0"},"tasks":{"two":2}}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_ended"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_RUNNING"}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_drain_detached","target_repo":"/repo","remaining":[{"pid":41,"cmdline":"x"},{"pid":42,"cmdline":"y"},42]}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_drain_detached","remaining":{"ignored":{"pid":41}}}},
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"task_started","task_id":"b1","description":"Run the suite"}},
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"task_notification","task_id":"b1","status":"completed"}},
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"task_updated","task_id":"b1","patch":{"status":"killed"}}},
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"task_updated","task_id":"b1","patch":["ignored"]}},
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"background_tasks_changed","tasks":[{"task_id":"b1"},null,{"task_id":"b2"},{}]}},
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"background_tasks_changed","tasks":{"bad":1}}},
+      {"op":"line","source":"worker","object":{"type":"command_lifecycle","command_uuid":"2cde4b9e-test","state":"started"}},
+      {"op":"line","source":"worker","object":{"type":"command_lifecycle","command_uuid":"2cde4b9e-test","state":"completed"}},
+      {"op":"line","source":"worker","object":{"type":"command_lifecycle","state":3}}
+    ]
+  ]
+}

@@ -26,7 +26,7 @@ fn is_lt(c: char) -> bool {
 
 /// `TextWrapper._munge_whitespace`: `str.expandtabs(8)` (the column restarts after `\n` and
 /// `\r`), then every `textwrap._whitespace` character becomes a blank.
-fn munge(text: &str) -> Vec<char> {
+fn munge(text: &str, replace_whitespace: bool) -> Vec<char> {
     let mut out = Vec::with_capacity(text.len());
     let mut col = 0usize;
     for c in text.chars() {
@@ -37,11 +37,15 @@ fn munge(text: &str) -> Vec<char> {
                 col += n;
             }
             '\n' | '\r' => {
-                out.push(' ');
+                out.push(if replace_whitespace { ' ' } else { c });
                 col = 0;
             }
             _ => {
-                out.push(if is_ws(c) { ' ' } else { c });
+                out.push(if replace_whitespace && is_ws(c) {
+                    ' '
+                } else {
+                    c
+                });
                 col += 1;
             }
         }
@@ -155,12 +159,33 @@ fn handle_long_word(
 /// `_wrap_chunks` can loop for ever on an emptied chunk); the help formatter only calls it with
 /// no indent or with a width of at least 11 past it.
 pub fn wrap(text: &str, width: i64, initial_indent: &str, subsequent_indent: &str) -> Vec<String> {
+    wrap_chunks(
+        &munge(text, true),
+        width,
+        initial_indent,
+        subsequent_indent,
+        true,
+    )
+}
+
+/// Wraps with whitespace preserved and tabs expanded to eight-column stops.
+pub fn wrap_preserving_whitespace(text: &str, width: i64) -> Vec<String> {
+    wrap_chunks(&munge(text, false), width, "", "", false)
+}
+
+fn wrap_chunks(
+    text: &[char],
+    width: i64,
+    initial_indent: &str,
+    subsequent_indent: &str,
+    drop_whitespace: bool,
+) -> Vec<String> {
     assert!(
         width > initial_indent.chars().count() as i64
             && width > subsequent_indent.chars().count() as i64,
         "textwrap::wrap needs a width past both indents"
     );
-    let mut chunks = split(&munge(text));
+    let mut chunks = split(text);
     chunks.reverse();
     let mut lines: Vec<String> = Vec::new();
     while !chunks.is_empty() {
@@ -172,7 +197,7 @@ pub fn wrap(text: &str, width: i64, initial_indent: &str, subsequent_indent: &st
             subsequent_indent
         };
         let width = width - indent.chars().count() as i64;
-        if !lines.is_empty() && blank(chunks.last().expect("non-empty")) {
+        if drop_whitespace && !lines.is_empty() && blank(chunks.last().expect("non-empty")) {
             chunks.pop();
         }
         while let Some(last) = chunks.last() {
@@ -188,7 +213,7 @@ pub fn wrap(text: &str, width: i64, initial_indent: &str, subsequent_indent: &st
             handle_long_word(&mut chunks, &mut cur_line, cur_len, width);
         }
         // (`cur_len` is not read again: it only matters to `max_lines`.)
-        if cur_line.last().is_some_and(|c| blank(c)) {
+        if drop_whitespace && cur_line.last().is_some_and(|c| blank(c)) {
             cur_line.pop();
         }
         if !cur_line.is_empty() {
@@ -212,7 +237,7 @@ mod tests {
     use super::*;
 
     fn chunks(text: &str) -> Vec<String> {
-        split(&munge(text))
+        split(&munge(text, true))
             .into_iter()
             .map(|c| c.into_iter().collect())
             .collect()

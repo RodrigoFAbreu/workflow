@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-OBSERVE-NESTING"
+kind = "divergence"
+description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. The observer prints a line as raw when it exceeds that limit, including valid worker objects that Python can still normalize. Such a line is shown whole, with parts that the observer leaves out otherwise."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c22a-json-nesting"]
+
+[[defect]]
+id = "DIV-CONTROLLER-OBSERVE-SURROGATES"
+kind = "divergence"
+description = "D-006: the shared Rust JSON value cannot represent lone surrogates. The line reader replaces them with U+FFFD. Python preserves them as escaped surrogates in JSON rendering."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c22a-json-surrogates"]

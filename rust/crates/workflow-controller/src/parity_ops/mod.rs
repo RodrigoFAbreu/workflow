@@ -42,6 +42,9 @@ mod managed;
 mod milestone_branch;
 mod model_discovery;
 mod notify;
+mod observe;
+mod observe_follow;
+mod observe_records;
 mod pdecision;
 mod policy;
 mod release_txn;
@@ -106,6 +109,9 @@ const GROUPS: &[&[(&str, Op)]] = &[
     functional::OPS,
     functional_run::OPS,
     notify::OPS,
+    observe::OPS,
+    observe_follow::OPS,
+    observe_records::OPS,
     settings::OPS,
     worker::OPS,
     review_run::OPS,

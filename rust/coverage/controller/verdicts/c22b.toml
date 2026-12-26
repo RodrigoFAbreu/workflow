@@ -1,0 +1,49 @@
+# Record observation in `controller/observe.py`.
+#
+# ControllerLivenessTest method | Parity case
+# test_this_process_is_active | c22b-controller-liveness
+# test_a_reaped_process_is_inactive | c22b-controller-liveness
+# test_a_reused_pid_is_inactive | c22b-controller-liveness
+# test_a_zombie_is_inactive | c22b-controller-liveness
+# test_the_process_group_is_not_consulted | c22b-controller-liveness
+# test_other_contexts | c22b-controller-liveness, c22b-missing-context
+#
+# StatusJobSummaryTest method | Parity case
+# test_an_active_job_has_an_age | c22b-summary
+# test_a_finished_job_has_its_wall_time_and_cost | c22b-summary
+# test_without_telemetry_the_wall_time_is_the_records_and_no_cost | c22b-summary
+# test_a_protocol_job_shows_its_reconcile_class_and_invalid_reasons | c22b-summary
+# test_unknown_times | c22b-summary
+# test_age_text | c22a-waiting
+# test_recent_jobs_are_the_newest_ten_newest_first | c22b-recent-jobs
+#
+# Record assertions in tests with broader coverage | Parity case
+# test_observe.py::FollowJobTest.test_a_job_still_owned_by_its_running_controller_is_not_ended_by_its_worker | c22b-discovery
+# test_observe.py::TrackedFollowTest.test_select_active_picks_a_live_tracked_job_whose_worker_has_exited | c22b-discovery
+# test_observe.py::HeartbeatTest.test_a_draining_group_gets_the_drain_heartbeat | c22b-record-display
+# test_job_codex_worker_landing.py::CloneNamedLiveTest.test_status_and_explain_read_a_clone_kept_record_without_failing | c22b-summary
+# test_telemetry.py::GroupingTest, RoundsTest, PresentationTest and test_telemetry_harness.py::HarnessRowTest, HarnessGroupingTest use list_jobs as input to telemetry | c22b-read-records
+#
+# Classes requiring command integration have no verdict here.
+# test_observation_equivalence.py: EquivalenceTest, AttachDetachTest, RendererFailureTest, FinalResultTest, FollowReadOnlyTest
+# test_resume.py: ReattachAfterControllerLossTest, RecognisedDaemonPresentationTest, DrainDetachedReattachTest
+# test_job_codex_worker_landing.py: CloneNamedLiveTest
+# test_telemetry.py: GroupingTest, RoundsTest, PresentationTest, InspectLastJobTest
+# test_telemetry_harness.py: HarnessGroupingTest
+
+["test_observe.py::ControllerLivenessTest"]
+verdict = "mirrored"
+reason = "all six tests for Controller PID identity and liveness across process and host contexts"
+evidence = [
+    "rust/parity/components/controller/cases/c22b-controller-liveness",
+    "rust/parity/components/controller/cases/c22b-missing-context",
+]
+
+["test_observe.py::StatusJobSummaryTest"]
+verdict = "mirrored"
+reason = "all seven tests for active and finished status summaries, protocol reconciliation, unknown times and recent job order"
+evidence = [
+    "rust/parity/components/controller/cases/c22a-waiting",
+    "rust/parity/components/controller/cases/c22b-recent-jobs",
+    "rust/parity/components/controller/cases/c22b-summary",
+]

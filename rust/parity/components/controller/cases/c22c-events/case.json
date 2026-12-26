@@ -1,0 +1,1837 @@
+{
+  "id": "c22c-events",
+  "kind": "function",
+  "note": "What the record of a job adds to its events, and events that are damaged or misplaced.",
+  "function": {
+    "python": "observe_follow_wrappers.script",
+    "rust_op": "observe.follow",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "epoch": 1767232800,
+      "context": {
+        "boot_id": "boot",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host",
+        "machine_id": "machine"
+      },
+      "prepare": [
+        [
+          "write",
+          "proc/locks",
+          ""
+        ],
+        [
+          "write",
+          "proc/4200101/stat",
+          "4200101 (x) S 1 4200101 4200101 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 90"
+        ],
+        [
+          "write",
+          "proc/4200101/cmdline",
+          "claude\u0000"
+        ],
+        [
+          "write",
+          "proc/4200101/environ",
+          "HOME=/x\u0000"
+        ],
+        [
+          "write",
+          "proc/4200102/stat",
+          "4200102 (x) S 1 4200102 4200102 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 91"
+        ],
+        [
+          "write",
+          "proc/4200102/cmdline",
+          "python3\u0000-m\u0000controller\u0000"
+        ],
+        [
+          "write",
+          "proc/4200102/environ",
+          "HOME=/x\u0000"
+        ]
+      ]
+    },
+    [
+      {
+        "note": "a whole record",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-b.json",
+            {
+              "job_id": "c22c-b",
+              "status": "FINISHED"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-c.json",
+            {
+              "job_id": "c22c-c",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "ended",
+              "exit_code": null,
+              "job_ids": [
+                "c22c-a"
+              ],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 2,
+              "at": "2026-01-01T02:01:02Z",
+              "job_id": "c22c-a",
+              "event": "launched",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 3,
+              "at": "2026-01-01T02:01:03Z",
+              "job_id": "c22c-a",
+              "event": "finished",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 4,
+              "at": "2026-01-01T02:01:04Z",
+              "job_id": "c22c-a",
+              "event": "failed",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 5,
+              "at": "2026-01-01T02:01:05Z",
+              "job_id": "c22c-a",
+              "event": "incomplete",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 6,
+              "at": "2026-01-01T02:01:06Z",
+              "job_id": "c22c-a",
+              "event": "worker_drain_detached",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 7,
+              "at": "2026-01-01T02:01:07Z",
+              "job_id": "c22c-a",
+              "event": [
+                "launched"
+              ],
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 8,
+              "at": "2026-01-01T02:01:08Z",
+              "job_id": "c22c-a",
+              "event": null,
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:00:01Z",
+              "run_id": "r1",
+              "event": "run_ended"
+            }
+          ]
+        ],
+        "follow": "run",
+        "id": "r1",
+        "from_start": true,
+        "json_output": false
+      },
+      {
+        "note": "a whole record as JSON",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-b.json",
+            {
+              "job_id": "c22c-b",
+              "status": "FINISHED"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-c.json",
+            {
+              "job_id": "c22c-c",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "ended",
+              "exit_code": null,
+              "job_ids": [
+                "c22c-a"
+              ],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 2,
+              "at": "2026-01-01T02:01:02Z",
+              "job_id": "c22c-a",
+              "event": "launched",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 3,
+              "at": "2026-01-01T02:01:03Z",
+              "job_id": "c22c-a",
+              "event": "finished",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 4,
+              "at": "2026-01-01T02:01:04Z",
+              "job_id": "c22c-a",
+              "event": "failed",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 5,
+              "at": "2026-01-01T02:01:05Z",
+              "job_id": "c22c-a",
+              "event": "incomplete",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 6,
+              "at": "2026-01-01T02:01:06Z",
+              "job_id": "c22c-a",
+              "event": "worker_drain_detached",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 7,
+              "at": "2026-01-01T02:01:07Z",
+              "job_id": "c22c-a",
+              "event": [
+                "launched"
+              ],
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 8,
+              "at": "2026-01-01T02:01:08Z",
+              "job_id": "c22c-a",
+              "event": null,
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:00:01Z",
+              "run_id": "r1",
+              "event": "run_ended"
+            }
+          ]
+        ],
+        "follow": "run",
+        "id": "r1",
+        "from_start": true,
+        "json_output": true
+      },
+      {
+        "note": "a record without its blocks",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-b.json",
+            {
+              "job_id": "c22c-b",
+              "status": "FINISHED"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-c.json",
+            {
+              "job_id": "c22c-c",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "ended",
+              "exit_code": null,
+              "job_ids": [
+                "c22c-a"
+              ],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": null,
+              "status": "FINISHED",
+              "observed_phase_before": null,
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": null,
+              "worker_route": [
+                1
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 2,
+              "at": "2026-01-01T02:01:02Z",
+              "job_id": "c22c-a",
+              "event": "launched",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 3,
+              "at": "2026-01-01T02:01:03Z",
+              "job_id": "c22c-a",
+              "event": "finished",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 4,
+              "at": "2026-01-01T02:01:04Z",
+              "job_id": "c22c-a",
+              "event": "failed",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 5,
+              "at": "2026-01-01T02:01:05Z",
+              "job_id": "c22c-a",
+              "event": "incomplete",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 6,
+              "at": "2026-01-01T02:01:06Z",
+              "job_id": "c22c-a",
+              "event": "worker_drain_detached",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 7,
+              "at": "2026-01-01T02:01:07Z",
+              "job_id": "c22c-a",
+              "event": [
+                "launched"
+              ],
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 8,
+              "at": "2026-01-01T02:01:08Z",
+              "job_id": "c22c-a",
+              "event": null,
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:00:01Z",
+              "run_id": "r1",
+              "event": "run_ended"
+            }
+          ]
+        ],
+        "follow": "run",
+        "id": "r1",
+        "from_start": true,
+        "json_output": false
+      },
+      {
+        "note": "a record without its blocks as JSON",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-b.json",
+            {
+              "job_id": "c22c-b",
+              "status": "FINISHED"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-c.json",
+            {
+              "job_id": "c22c-c",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "ended",
+              "exit_code": null,
+              "job_ids": [
+                "c22c-a"
+              ],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": null,
+              "status": "FINISHED",
+              "observed_phase_before": null,
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": null,
+              "worker_route": [
+                1
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 2,
+              "at": "2026-01-01T02:01:02Z",
+              "job_id": "c22c-a",
+              "event": "launched",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 3,
+              "at": "2026-01-01T02:01:03Z",
+              "job_id": "c22c-a",
+              "event": "finished",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 4,
+              "at": "2026-01-01T02:01:04Z",
+              "job_id": "c22c-a",
+              "event": "failed",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 5,
+              "at": "2026-01-01T02:01:05Z",
+              "job_id": "c22c-a",
+              "event": "incomplete",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 6,
+              "at": "2026-01-01T02:01:06Z",
+              "job_id": "c22c-a",
+              "event": "worker_drain_detached",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 7,
+              "at": "2026-01-01T02:01:07Z",
+              "job_id": "c22c-a",
+              "event": [
+                "launched"
+              ],
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 8,
+              "at": "2026-01-01T02:01:08Z",
+              "job_id": "c22c-a",
+              "event": null,
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:00:01Z",
+              "run_id": "r1",
+              "event": "run_ended"
+            }
+          ]
+        ],
+        "follow": "run",
+        "id": "r1",
+        "from_start": true,
+        "json_output": true
+      },
+      {
+        "note": "a cut record",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-b.json",
+            {
+              "job_id": "c22c-b",
+              "status": "FINISHED"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-c.json",
+            {
+              "job_id": "c22c-c",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "ended",
+              "exit_code": null,
+              "job_ids": [
+                "c22c-a"
+              ],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            "{"
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 2,
+              "at": "2026-01-01T02:01:02Z",
+              "job_id": "c22c-a",
+              "event": "launched",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 3,
+              "at": "2026-01-01T02:01:03Z",
+              "job_id": "c22c-a",
+              "event": "finished",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 4,
+              "at": "2026-01-01T02:01:04Z",
+              "job_id": "c22c-a",
+              "event": "failed",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 5,
+              "at": "2026-01-01T02:01:05Z",
+              "job_id": "c22c-a",
+              "event": "incomplete",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 6,
+              "at": "2026-01-01T02:01:06Z",
+              "job_id": "c22c-a",
+              "event": "worker_drain_detached",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 7,
+              "at": "2026-01-01T02:01:07Z",
+              "job_id": "c22c-a",
+              "event": [
+                "launched"
+              ],
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 8,
+              "at": "2026-01-01T02:01:08Z",
+              "job_id": "c22c-a",
+              "event": null,
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:00:01Z",
+              "run_id": "r1",
+              "event": "run_ended"
+            }
+          ]
+        ],
+        "follow": "run",
+        "id": "r1",
+        "from_start": true,
+        "json_output": false
+      },
+      {
+        "note": "a cut record as JSON",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-b.json",
+            {
+              "job_id": "c22c-b",
+              "status": "FINISHED"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-c.json",
+            {
+              "job_id": "c22c-c",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "ended",
+              "exit_code": null,
+              "job_ids": [
+                "c22c-a"
+              ],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            "{"
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 2,
+              "at": "2026-01-01T02:01:02Z",
+              "job_id": "c22c-a",
+              "event": "launched",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 3,
+              "at": "2026-01-01T02:01:03Z",
+              "job_id": "c22c-a",
+              "event": "finished",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 4,
+              "at": "2026-01-01T02:01:04Z",
+              "job_id": "c22c-a",
+              "event": "failed",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 5,
+              "at": "2026-01-01T02:01:05Z",
+              "job_id": "c22c-a",
+              "event": "incomplete",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 6,
+              "at": "2026-01-01T02:01:06Z",
+              "job_id": "c22c-a",
+              "event": "worker_drain_detached",
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 7,
+              "at": "2026-01-01T02:01:07Z",
+              "job_id": "c22c-a",
+              "event": [
+                "launched"
+              ],
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 8,
+              "at": "2026-01-01T02:01:08Z",
+              "job_id": "c22c-a",
+              "event": null,
+              "remaining": [
+                {
+                  "pid": 5
+                }
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:00:01Z",
+              "run_id": "r1",
+              "event": "run_ended"
+            }
+          ]
+        ],
+        "follow": "run",
+        "id": "r1",
+        "from_start": true,
+        "json_output": true
+      },
+      {
+        "note": "the event's own fields win",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "launched",
+              "command": "own",
+              "role": "r",
+              "model": null,
+              "effort": "e",
+              "observed_phase": "P",
+              "target_repo": "/own"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 2,
+              "at": "2026-01-01T02:01:02Z",
+              "job_id": "c22c-a",
+              "event": "finished",
+              "command": "own",
+              "role": "r",
+              "model": null,
+              "effort": "e",
+              "observed_phase": "P",
+              "target_repo": "/own"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 3,
+              "at": "2026-01-01T02:01:03Z",
+              "job_id": "c22c-a",
+              "event": "worker_drain_detached",
+              "command": "own",
+              "role": "r",
+              "model": null,
+              "effort": "e",
+              "observed_phase": "P",
+              "target_repo": "/own"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "from_start": true,
+        "json_output": false
+      },
+      {
+        "note": "the event's own fields win, as JSON",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "launched",
+              "command": "own",
+              "role": "r",
+              "model": null,
+              "effort": "e",
+              "observed_phase": "P",
+              "target_repo": "/own"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 2,
+              "at": "2026-01-01T02:01:02Z",
+              "job_id": "c22c-a",
+              "event": "finished",
+              "command": "own",
+              "role": "r",
+              "model": null,
+              "effort": "e",
+              "observed_phase": "P",
+              "target_repo": "/own"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 3,
+              "at": "2026-01-01T02:01:03Z",
+              "job_id": "c22c-a",
+              "event": "worker_drain_detached",
+              "command": "own",
+              "role": "r",
+              "model": null,
+              "effort": "e",
+              "observed_phase": "P",
+              "target_repo": "/own"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "from_start": true,
+        "json_output": true
+      },
+      {
+        "note": "an event with an id of another type, another job's id and none",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-b.json",
+            {
+              "job_id": "c22c-b",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/b"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "launched"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": 2,
+              "job_id": 7,
+              "event": "launched"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": 3,
+              "job_id": "c22c-b",
+              "event": "launched"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": 4,
+              "event": "launched"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "from_start": true
+      },
+      {
+        "note": "lines that call themselves something else",
+        "prepare": [
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "ended",
+              "exit_code": null,
+              "job_ids": [
+                "c22c-a"
+              ],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-b.json",
+            {
+              "job_id": "c22c-b",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-b/worker.stdout",
+            {
+              "type": "assistant",
+              "message": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "of b"
+                  }
+                ]
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "kind": "run_event",
+              "event": "job_started",
+              "job_id": "c22c-b",
+              "source": "run"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "kind": "run_event",
+              "event": "run_ended"
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "kind": "job_event",
+              "event": "job_started",
+              "job_id": "c22c-d",
+              "seq": 1
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "kind": "text",
+              "event": "job_ended",
+              "text": "t",
+              "job_id": "c22c-a"
+            }
+          ]
+        ],
+        "follow": "run",
+        "id": "r1",
+        "from_start": true
+      },
+      {
+        "note": "a start without a usable id",
+        "prepare": [
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "ended",
+              "exit_code": null,
+              "job_ids": [],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:00:01Z",
+              "run_id": "r1",
+              "event": "job_started"
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 2,
+              "at": "2026-01-01T02:00:02Z",
+              "run_id": "r1",
+              "event": "job_started",
+              "job_id": 5
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 3,
+              "at": "2026-01-01T02:00:03Z",
+              "run_id": "r1",
+              "event": "job_started",
+              "job_id": [
+                "c22c-a"
+              ]
+            }
+          ],
+          [
+            "append",
+            "runtime/runs/r1/events.jsonl",
+            {
+              "v": 1,
+              "seq": 4,
+              "at": "2026-01-01T02:00:04Z",
+              "run_id": "r1",
+              "event": "run_ended"
+            }
+          ]
+        ],
+        "follow": "run",
+        "id": "r1",
+        "from_start": true
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

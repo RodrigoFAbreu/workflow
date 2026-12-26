@@ -1,0 +1,168 @@
+# The live display of `controller/observe.py`: what a job is doing, and the follow of a run or a job.
+#
+# Left without a verdict, because a part of the class needs the command line or a whole step:
+# - test_cli.py::FollowCommandTest, ::FollowSourceCheckoutTest, ::FollowHintTest, ::FollowAttributeReadTest,
+#   ::StepFollowTest, ::StatusActiveSectionTest, ::StatusJobsTest, ::JobActivitySurfacesTest,
+#   ::ParserTest, ::SettingsWiringTest, ::RunRecordCtrlCTest: the commands `follow`, `status`,
+#   `inspect`, `explain`, `step --follow` and `run --follow`.
+# - test_observation_equivalence.py::EquivalenceTest, ::AttachDetachTest, ::RendererFailureTest,
+#   ::FinalResultTest, ::FollowReadOnlyTest: whole commands with and without a display. What this part
+#   does for them is shown in tests/follow.rs: a follow changes no file, takes no lock and sends no
+#   signal, and a stalled or closed reader ends only the display.
+# - test_resume.py::ReattachAfterControllerLossTest, ::RecognisedDaemonPresentationTest,
+#   ::DrainDetachedReattachTest: a real `resume`. The texts that they check are in activity-waiting,
+#   activity-active and activity-ending.
+# - test_trunk_preflight.py::ObservationTest: the output of the command `follow`.
+# - test_settings.py::ProcessDefaultsTest: the values of the settings reach the commands.
+# - test_telemetry.py::PresentationTest: `status`.
+# - test_job_codex_worker_landing.py::CloneNamedLiveTest: `status` and `explain`.
+#
+# The live tests start the real programs.
+#
+# Test method | Parity case `c22c-...`, or test of tests/follow.rs
+#
+# FollowRunTest
+# test_an_ended_run_is_replayed_and_the_follow_ends | run-replay
+# test_without_from_start_only_the_last_20_events_are_replayed | run-replay
+# test_a_live_run_is_followed_until_it_ends | run-live, a_thread_follows_a_run_until_it_ends
+# test_the_run_ended_event_written_after_the_record_is_still_shown | run-live
+# test_a_gone_controller_ends_the_follow | run-records, a_run_whose_controller_has_ended_ends_the_follow
+# test_an_interrupted_run_with_an_active_worker_hands_over_to_the_job | run-interrupted, an_interrupted_run_hands_over_to_the_job_of_a_real_worker
+# test_an_interrupted_run_whose_worker_is_gone_ends_at_once | run-interrupted
+# test_stop_drains_and_returns | run-live, a_stop_shows_what_was_written_before_it
+# test_json_output_is_one_parseable_object_per_line | run-replay, events
+#
+# FollowJobTest
+# test_a_terminal_job_is_drained_to_its_final_event | job-end
+# test_a_legacy_worker_stdout_without_a_newline_replays | job-end
+# test_a_job_still_owned_by_its_running_controller_is_not_ended_by_its_worker | job-end
+#
+# HeartbeatTest
+# test_a_silent_launched_worker_gets_a_heartbeat | heartbeat
+# test_a_draining_group_gets_the_drain_heartbeat | heartbeat
+#
+# FollowSettingsTest
+# test_the_heartbeat_parameter_beats_the_constant | heartbeat
+# test_the_replay_parameter_bounds_the_replay | run-replay
+#
+# JobActivityTest
+# test_a_record_without_worker_state_has_no_activity | activity-damaged
+# test_a_terminal_record | activity-ending
+# test_active | activity-active, the_activity_names_the_real_holder_of_the_lock_and_changes_nothing
+# test_waiting_on_a_task_and_a_wakeup_with_its_owned_process | activity-waiting
+# test_a_wakeup_due_time_is_the_recorded_one_in_the_controllers_own_format | activity-waiting
+# test_two_owned_processes_are_processes_waiting_and_draining | activity-waiting, activity-ending
+# test_an_unreadable_wakeup_due_time_is_named_never_replaced_by_now | activity-waiting
+# test_an_open_bracket_shows_its_stall_time_only_with_a_controller_attached | activity-waiting
+# test_an_open_bracket_without_a_controller_is_unsupervised_with_no_stall_number | activity-waiting
+# test_a_fire_matched_wakeup_is_presumed_fired_never_quiescent | activity-waiting
+# test_a_fire_matched_wakeup_without_a_controller_has_no_settle_number | activity-waiting
+# test_draining_after_a_detach_lists_owned_pids_and_a_daemon_as_not_owned | activity-ending
+# test_a_recorded_drain_bound_is_printed_not_the_constant | activity-ending, heartbeat
+# test_pending_reconciliation | activity-ending
+# test_presenting_writes_nothing | the_activity_names_the_real_holder_of_the_lock_and_changes_nothing
+#
+# TrackedFollowTest
+# test_a_waiting_worker_keeps_being_followed_with_the_waiting_heartbeat | job-tracked
+# test_an_active_worker_gets_the_presenters_running_heartbeat | heartbeat
+# test_the_heartbeat_follows_worker_state_even_with_the_worker_gone | job-tracked
+# test_an_unsupervised_live_job_is_followed_with_one_notice_naming_resume | job-tracked
+# test_an_unsupervised_job_with_nothing_running_ends_the_follow_naming_resume | job-tracked
+# test_select_active_picks_a_live_tracked_job_whose_worker_has_exited | c22b-discovery
+#
+# FollowerStartsNoProcessTest
+# test_follow_run_renders_a_run_without_starting_a_process | a_follow_starts_no_process, run-replay
+#
+# StreamParseTest
+# test_a_well_formed_stream_returns_its_result_event_and_is_success | stream-table
+# test_is_error_true_is_failure | stream-table
+# test_a_non_zero_exit_is_failure | stream-table
+# test_undecidable_streams_are_ambiguous | stream-table
+# test_several_result_events_are_accepted_and_the_last_one_is_used | stream-table
+# test_crlf_lines_and_a_missing_final_newline_are_accepted | stream-table
+# test_a_signal_is_interrupted | stream-table
+# test_timed_out_is_interrupted_even_for_a_clean_exit_with_a_well_formed_stream | stream-table
+# test_timed_out_false_leaves_the_table_unchanged | stream-table
+# test_the_result_fields_equal_the_former_single_json_bodys | stream-fields; the block of the record, c21b-blocks
+#
+# GoldenTranscriptTest
+# test_the_real_cli_transcript_parses_to_its_result_event_and_is_success | stream-table, stream-fields
+
+["test_observe.py::FollowRunTest"]
+verdict = "mirrored"
+reason = "ended, live, interrupted and abandoned runs, the bound of the replay, a late last event, a stop, and the output as JSON"
+evidence = [
+    "rust/crates/workflow-controller/tests/follow.rs",
+    "rust/parity/components/controller/cases/c22c-run-replay",
+    "rust/parity/components/controller/cases/c22c-run-live",
+    "rust/parity/components/controller/cases/c22c-run-records",
+    "rust/parity/components/controller/cases/c22c-run-interrupted",
+]
+
+["test_observe.py::FollowJobTest"]
+verdict = "mirrored"
+reason = "a late last event, an old stream without a line end, and a job that its running Controller still owns"
+evidence = [
+    "rust/parity/components/controller/cases/c22c-job-end",
+]
+
+["test_observe.py::HeartbeatTest"]
+verdict = "mirrored"
+reason = "the line about a silent worker and the one about its process group"
+evidence = [
+    "rust/parity/components/controller/cases/c22c-heartbeat",
+]
+
+["test_observe.py::FollowSettingsTest"]
+verdict = "mirrored"
+reason = "the interval of the heartbeat and the bound of the replay as parameters, with their defaults"
+evidence = [
+    "rust/parity/components/controller/cases/c22c-heartbeat",
+    "rust/parity/components/controller/cases/c22c-run-replay",
+]
+
+["test_observe.py::JobActivityTest"]
+verdict = "mirrored"
+reason = "what a job is doing in each state of its worker, with and without a Controller, and that asking changes nothing"
+evidence = [
+    "rust/crates/workflow-controller/tests/follow.rs",
+    "rust/parity/components/controller/cases/c22c-activity-active",
+    "rust/parity/components/controller/cases/c22c-activity-waiting",
+    "rust/parity/components/controller/cases/c22c-activity-ending",
+    "rust/parity/components/controller/cases/c22c-activity-damaged",
+    "rust/parity/components/controller/cases/c22c-heartbeat",
+]
+
+["test_observe.py::TrackedFollowTest"]
+verdict = "mirrored"
+reason = "a job with a worker_state is followed over the end of its worker, with its own heartbeats, and the choice of a live one"
+evidence = [
+    "rust/parity/components/controller/cases/c22c-job-tracked",
+    "rust/parity/components/controller/cases/c22c-heartbeat",
+    "rust/parity/components/controller/cases/c22b-discovery",
+]
+
+["test_worker.py::FollowerStartsNoProcessTest"]
+verdict = "mirrored"
+reason = "a follow in a thread leaves no child and no trace of one"
+evidence = [
+    "rust/crates/workflow-controller/tests/follow.rs",
+    "rust/parity/components/controller/cases/c22c-run-replay",
+]
+
+["test_worker.py::StreamParseTest"]
+verdict = "mirrored"
+reason = "every row of the table for a stream in print mode, and the fields of its last event"
+evidence = [
+    "rust/parity/components/controller/cases/c22c-stream-table",
+    "rust/parity/components/controller/cases/c22c-stream-fields",
+    "rust/parity/components/controller/cases/c21b-blocks",
+]
+
+["test_worker.py::GoldenTranscriptTest"]
+verdict = "mirrored"
+reason = "the captured stream of the real program and the fields of its last event"
+evidence = [
+    "rust/parity/components/controller/cases/c22c-stream-table",
+    "rust/parity/components/controller/cases/c22c-stream-fields",
+]
