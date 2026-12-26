@@ -200,10 +200,10 @@ jobs:
           PACKAGES: ${{ needs.changes.outputs.packages }}
         run: |
           if [ "$ALL" = true ]; then
-            cargo test --workspace --locked
+            cargo test --workspace --locked --no-fail-fast -- --show-output
           else
             read -r -a packages <<< "$PACKAGES"
-            cargo test --locked "${packages[@]}"
+            cargo test --locked "${packages[@]}" --no-fail-fast -- --show-output
           fi
       - name: affected_crates.py tests
         working-directory: .
