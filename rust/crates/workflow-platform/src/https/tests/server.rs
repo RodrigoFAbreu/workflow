@@ -10,7 +10,7 @@ use rustls::pki_types::pem::PemObject;
 use rustls::pki_types::{CertificateDer, PrivateKeyDer};
 use rustls::server::{ClientHello, ResolvesServerCert};
 use rustls::sign::CertifiedKey;
-use rustls::{ServerConfig, ServerConnection, StreamOwned};
+use rustls::{ServerConfig, ServerConnection, StreamOwned, SupportedProtocolVersion};
 
 use super::testdata;
 
@@ -80,11 +80,21 @@ impl Server {
         handler: impl Fn(&Got, &mut dyn Peer) + Send + Sync + 'static,
     ) -> Server {
         let key = testdata("tls/test-only-server.key.pem");
-        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
         let key = PrivateKeyDer::from_pem_file(key).unwrap();
+        Server::with_key(chain, key, rustls::DEFAULT_VERSIONS, handler)
+    }
+
+    /// It signs with `key`, whatever the certificate says, and speaks these `versions` only.
+    pub fn with_key(
+        chain: Vec<CertificateDer<'static>>,
+        key: PrivateKeyDer<'static>,
+        versions: &[&'static SupportedProtocolVersion],
+        handler: impl Fn(&Got, &mut dyn Peer) + Send + Sync + 'static,
+    ) -> Server {
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
         let key = provider.key_provider.load_private_key(key).unwrap();
         let config = ServerConfig::builder_with_provider(provider)
-            .with_safe_default_protocol_versions()
+            .with_protocol_versions(versions)
             .unwrap()
             .with_no_client_auth()
             .with_cert_resolver(Arc::new(Always(Arc::new(CertifiedKey::new(chain, key)))));
