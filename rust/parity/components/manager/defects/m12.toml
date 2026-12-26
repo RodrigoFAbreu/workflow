@@ -18,7 +18,7 @@ cases = [
 [[defect]]
 id = "DIV-HOME-NOT-ABSOLUTE"
 kind = "divergence"
-description = "`retention-cleanup` refuses a HOME that is set, not empty and not an absolute path, with status 2 and a next step, before the retention script starts. The preview does so too, and an unattended run writes its line to the audit file. Python starts the script with such a HOME (D-009)."
+description = "`retention-cleanup` refuses a HOME that is set, not empty and not an absolute path, with status 2 and a next step, before the retention script starts. The preview does so too, and an unattended run writes its line to the audit file. Python starts the script with such a HOME (D-009, amendment)."
 link = ""
 cases = ["m12-cleanup-home-relative", "m12-cleanup-home-relative-confirmed"]
 
@@ -32,6 +32,20 @@ cases = ["m12-cleanup-interrupted-at-report"]
 [[defect]]
 id = "DIV-PATH-BYTE-TEXT"
 kind = "divergence"
-description = "When the name of the target, or of a folder on the way to it or to the home folder, is not UTF-8, stdout shows it with its own bytes, as Python does. A text of the retention script that spells such a name with escapes, such as t\\udce9, is shown with those bytes too, where Python prints the escape. Stderr is the same (D-006)."
+description = "A target, or HOME, whose name is not UTF-8. In a strict UTF-8 locale (en_US.UTF-8) Python ends with status 2 and a codec\nerror, and update, bootstrap and uninstall have then changed the repository already. The port works and prints the\nname's own bytes (D-006). A retention script's text that escapes the name (t\\udcff) is shown with the bytes too."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-NO-PROCESS-TEXT"
+kind = "divergence"
+description = "When no further process can start, the cause is another: Python names BlockingIOError, the port PermissionError\n(`Operation not permitted` for python3). The status and the next: line are the same (D-009, amendment).\nNo case: the limit counts every process of the user, and does not hold for root."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-FEW-DESCRIPTORS"
+kind = "divergence"
+description = "With fewer than about 16 open files allowed, the port stops where Python still runs, or earlier: other words, status\n1 or 2, and under --unattended at the lowest limits no audit line. The port archives and removes nothing then\n(D-009, amendment). No case: the limits depend on the machine, the interpreter and the binary."
 link = ""
 cases = []

@@ -1,0 +1,47 @@
+{
+  "id": "m9a-source-url-port",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "{ORACLE}",
+      "--release-version",
+      "90.1.0",
+      "--release-source",
+      "http://127.0.0.1:65537/{version}",
+      "status",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "--manager-version",
+      "1.23.3",
+      "--release-version",
+      "90.1.0",
+      "--release-source",
+      "http://127.0.0.1:65537/{version}",
+      "status",
+      "target"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-URL-PORT"
+}

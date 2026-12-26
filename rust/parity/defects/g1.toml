@@ -19,7 +19,7 @@ cases = [
 [[defect]]
 id = "DIV-G1-REALPATH-LOCALE"
 kind = "divergence"
-description = "D-006. Under a strict UTF-8 stdout locale Python raises UnicodeEncodeError on a non-UTF-8 realpath or preflight ID; Rust writes raw bytes. Under C.UTF-8 both write bytes."
+description = "D-006. Under a strict UTF-8 stdout locale Python raises UnicodeEncodeError on a non-UTF-8 realpath or preflight ID; Rust writes raw bytes. Under C.UTF-8 both write bytes. In a bundle, such a context file is skipped with a traceback by the script and packed into files/ by the port."
 link = "rust/crates/workflow-core/docs/protocol/g1.md"
 cases = [
   "g1-realpath-nonutf8-strict-locale",

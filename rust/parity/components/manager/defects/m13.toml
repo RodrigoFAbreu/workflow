@@ -43,13 +43,13 @@ cases = [
 [[defect]]
 id = "DIV-NO-DESCRIPTOR-TEXT"
 kind = "divergence"
-description = "When the Manager may open no further file, the retention script does not start. Python's cause also names /dev/null, which it opens before its pipes (D-009)."
+description = "When the Manager may open no further file, the retention script does not start. Python's cause also names /dev/null, which it opens before its pipes (D-009, amendment)."
 link = ""
 cases = []
 
 [[defect]]
 id = "DIV-AUDIT-CLOSE"
 kind = "divergence"
-description = "An error of the system when the audit file is closed, after its last line was written. Python prints it and ends with status 1. The port does not see it, and ends as the run did (D-009)."
+description = "An error of the system when the audit file is closed, after its last line was written. Python prints it and ends with status 1. The port does not see it, and ends as the run did (D-009, amendment)."
 link = ""
 cases = []

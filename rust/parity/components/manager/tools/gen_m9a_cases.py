@@ -440,6 +440,40 @@ def stream_cases():
              defect="DIV-CLOSED-STDERR")
     case("status-record-source-text", ["status", "target"], pins=PINS,
          setup=[*INSTALLED, *step("record", {"source": "a text"})])
+    difference_cases()
+
+
+def difference_cases():
+    """Cases of the register's entries about names, streams and URLs."""
+    # A strict UTF-8 locale: Python cannot print a name that is not UTF-8, after it has done the work.
+    strict = ["--scrub", "--strict-locale"]
+    linked = [*INSTALLED, *step("link", "b:t\\xff", "target"), *strict]
+    case("path-bytes-status", ["status", "b:t\\xff"], setup=[*linked, "--listed", "target"], pins=PINS, defect="DIV-PATH-BYTE-TEXT")
+    case("path-bytes-update", ["--release-version", "90.2.0", "update", "b:t\\xff"], pins=PINS,
+         setup=["--cache", "90.2.0", *linked, "--listed", "target"], defect="DIV-PATH-BYTE-TEXT")
+    # More than the 128 KiB that Python holds back for stdout.
+    long = [*CHOICE, *step("items", 10, 20000), "--listed", "target", "--scrub"]
+    for label, command, stream in (("doctor-full", "doctor", "--full-stdout"),
+                                   ("doctor-closed", "doctor", "--closed-stdout"),
+                                   ("status-full", "status", "--full-stdout")):
+        case(f"long-stdout-{label}", [command, "target"], setup=[*long, stream], pins=PINS,
+             defect="DIV-OUTPUT-UNBUFFERED")
+    case("closed-stdout-help", ["status", "--help"], setup=["--env", "COLUMNS=80", "--without-stdout"],
+         defect="DIV-CLOSED-STDERR")
+    latin = [*INSTALLED, *step("link", "caf\u00e9", "target"), "--env", "PYTHONIOENCODING=latin-1", "--scrub",
+             "--listed", "target"]
+    for command in ("status", "verify"):
+        case(f"io-encoding-{command}", [command, "caf\u00e9"], setup=latin, pins=PINS, defect="DIV-IO-ENCODING")
+    # A relative release source in a working folder whose name is not UTF-8.
+    moved = ["--source", "90.1.0", *step("mkdir", "b:w\\xff"), *step("move", "source", "b:w\\xff/src"),
+             "--discard", "b:w\\xff", "--scrub", "--inside", "b:w\\xff"]
+    case("relative-source-nonutf8-folder", ["--release-source", "src", "releases"], setup=moved, pins=NO_PINS,
+         defect="DIV-SOURCE-NOT-UTF-8")
+    case("relative-source-variable-nonutf8-folder", ["releases"], pins=NO_PINS,
+         setup=[*moved, "--env", "WORKFLOW_MANAGER_RELEASE_SOURCE=src"], defect="DIV-SOURCE-NOT-UTF-8")
+    # A port above 65535: 65537 is port 1 to Python, where nothing listens.
+    case("source-url-port", ["--release-version", "90.1.0", "--release-source", "http://127.0.0.1:65537/{version}",
+                             "status", "target"], setup=["--target", "plain"], pins=PINS, defect="DIV-URL-PORT")
 
 
 # ------------------------------------------------------------------- main

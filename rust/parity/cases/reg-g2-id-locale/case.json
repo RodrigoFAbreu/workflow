@@ -1,0 +1,58 @@
+{
+  "id": "reg-g2-id-locale",
+  "kind": "cli",
+  "description": "work item id with a non-ASCII letter under en_US.UTF-8",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "umask 022; chmod -R go-w .; mkdir \"$HOME/locales\" && localedef --no-archive -i en_US -f UTF-8 \"$HOME/locales/en_US.UTF-8\" > \"$HOME/localedef.out\" || exit 99; LOCPATH=\"$HOME/locales\" LC_ALL=en_US.UTF-8 exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "HEAD",
+      "functional-review",
+      "\u00e9"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "umask 022; chmod -R go-w .; mkdir \"$HOME/locales\" && localedef --no-archive -i en_US -f UTF-8 \"$HOME/locales/en_US.UTF-8\" > \"$HOME/localedef.out\" || exit 99; LOCPATH=\"$HOME/locales\" LC_ALL=en_US.UTF-8 exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "HEAD",
+      "functional-review",
+      "\u00e9"
+    ]
+  },
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base",
+        "files": {
+          ".gitignore": "/.ai-review/\n"
+        }
+      },
+      {
+        "id": "tip",
+        "message": "tip",
+        "files": {
+          "README.md": "tip\n"
+        }
+      }
+    ]
+  },
+  "env": {
+    "PARITY_G2_FAULT": "stable-archive"
+  },
+  "defect": "DIV-G2-ID-LOCALE"
+}

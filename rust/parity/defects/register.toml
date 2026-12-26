@@ -1,0 +1,48 @@
+# Differences found by reading the port beside the Workflow (rust/parity/README.md,
+# "Defect register").
+
+[[defect]]
+id = "DIV-C-LOCALE-TEXT"
+kind = "divergence"
+description = "PYTHONUTF8=0 with LC_ALL=C: Python reads files as ASCII and fails with UnicodeDecodeError on other text.\nThe port always reads UTF-8 and answers as under C.UTF-8 (D-009)."
+link = ""
+cases = ["reg-c-locale-text"]
+
+[[defect]]
+id = "DIV-G2-ID-LOCALE"
+kind = "divergence"
+description = "A work item id with a letter such as é, under a locale whose [a-z] holds it (en_US.UTF-8): prepare-ai-review.sh\ntakes it and writes .ai-review/é/. The port refuses it in every locale, as the script does under C.UTF-8 (D-009)."
+link = ""
+cases = ["reg-g2-id-locale"]
+
+[[extend]]
+id = "DIV-G1-REALPATH-LOCALE"
+cases = ["reg-g2-context-nonutf8"]
+
+[[defect]]
+id = "DIV-OUTPUT-LONG"
+kind = "divergence"
+description = "Output longer than Python's stdout buffer (128 KiB) that cannot be written: Python ends with status 1 and the\ntraceback of the OSError. The port ends with 120 and the message of a failed flush, as for short output (D-009)."
+link = ""
+cases = ["reg-state-long-full-stdout"]
+
+[[defect]]
+id = "DIV-HELP-WIDTH"
+kind = "divergence"
+description = "Help and usage with COLUMNS unset: Python wraps them at the width of the terminal that stdout is, the port at\n80 columns (D-009, amendment). No case: the harness gives no terminal."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-CLOSED-STDERR"
+kind = "divergence"
+description = "Without stderr (`2>&-`) Python writes usage and errors to stdout, among what a script reads; the port writes them\nnowhere. The status is the same, but `backlog` ends with 1 in Python, and where stdout takes nothing Python ends with\n120. Help with stdout closed (`>&-`): Python writes it to stderr, the port nowhere. `protocol` without stdout: Python\nends with status 1 and a traceback, the port writes nothing and ends as with a stdout (D-009)."
+link = ""
+cases = ["reg-protocol-closed-stdout", "reg-state-closed-stderr-usage", "reg-state-closed-stdout-help"]
+
+[[defect]]
+id = "DIV-OUTPUT-UNBUFFERED"
+kind = "divergence"
+description = "PYTHONUNBUFFERED is not read. With it, output that a stream does not take fails in Python when it is written: an\nanswer ends with status 1 and a traceback, help with status 0 and no message. The port ends with 120 and the message\nof a failed flush, as both do without it (D-009)."
+link = ""
+cases = ["reg-state-unbuffered-full-stdout", "reg-state-unbuffered-help-full-stdout"]

@@ -11,41 +11,80 @@ cases = ["m9a-version-checkout-dirty", "m9a-version-checkout-tagged"]
 [[defect]]
 id = "DIV-C-LOCALE-RECORD"
 kind = "divergence"
-description = "An installation.json with text beyond ASCII, read under LC_ALL=C with PYTHONUTF8=0. Python decodes it as ASCII and refuses it, the port always reads UTF-8 (D-009)."
+description = "An installation.json with text beyond ASCII, read under LC_ALL=C with PYTHONUTF8=0. Python decodes it as ASCII and refuses it, the port always reads UTF-8 (D-009, amendment)."
 link = ""
 cases = []
 
 [[defect]]
 id = "DIV-INT-DIGITS-SETTING"
 kind = "divergence"
-description = "PYTHONINTMAXSTRDIGITS changes how many digits Python reads in a whole number. The port keeps Python's default of 4300 (D-009)."
+description = "PYTHONINTMAXSTRDIGITS changes how many digits Python reads in a whole number. The port keeps Python's default of 4300 (D-009, amendment)."
 link = ""
 cases = []
 
 [[defect]]
 id = "DIV-ENVIRONMENT-NO-NAME"
 kind = "divergence"
-description = "An environment entry that begins with an equals sign and has no second one, such as `=a`. Python reads it as an empty name with the value `a` and passes it on to the programs it starts, Rust's standard library leaves it out (D-009). No shell makes such an entry."
+description = "An environment entry that begins with an equals sign and has no second one, such as `=a`. Python reads it as an empty name with the value `a` and passes it on to the programs it starts, Rust's standard library leaves it out (D-009, amendment). No shell makes such an entry."
 link = ""
 cases = []
 
 [[defect]]
 id = "DIV-SOURCE-NOT-UTF-8"
 kind = "divergence"
-description = "A release source whose name is not UTF-8, from `--release-source` or WORKFLOW_MANAGER_RELEASE_SOURCE. Python reads it and records its name with lone surrogates. The port can hold no such text in a record, so it refuses the name with status 2 before it opens anything (D-006, D-007)."
+description = "A release source whose name is not UTF-8, given by `--release-source` or WORKFLOW_MANAGER_RELEASE_SOURCE, or relative\nin a working folder with such a name. Python reads it and records the name with lone surrogates. The port can hold no\nsuch text in a record, and refuses with status 2 before it opens anything (D-006, D-007)."
 link = ""
-cases = ["m9a-releases-nonutf8-source", "m9a-releases-nonutf8-source-variable"]
+cases = [
+  "m9a-releases-nonutf8-source",
+  "m9a-releases-nonutf8-source-variable",
+  "m9a-relative-source-nonutf8-folder",
+  "m9a-relative-source-variable-nonutf8-folder",
+]
 
 [[defect]]
 id = "DIV-OUTPUT-UNBUFFERED"
 kind = "divergence"
-description = "PYTHONUNBUFFERED is not read. With it, Python stops at the first line that stdout or stderr does not take, and ends with status 1. The port does as Python does without it: the status is 120, and most commands go on after a lost line on stdout (D-009)."
+description = "PYTHONUNBUFFERED is not read: with it Python stops at the first line that a stream does not take, with status 1.\nOutput longer than Python's stdout buffer (128 KiB) that cannot be written: Python adds `error:` and `next:` lines,\nand doctor ends with 1, status with 120. The port adds none and ends with 120, as both do for short output (D-009)."
 link = ""
-cases = []
+cases = [
+  "m9a-long-stdout-doctor-closed",
+  "m9a-long-stdout-doctor-full",
+  "m9a-long-stdout-status-full",
+]
 
 [[defect]]
 id = "DIV-CLOSED-STDERR"
 kind = "divergence"
-description = "A Manager that starts with stderr closed (`2>&-`). Python then has no `sys.stderr`, and `print` and argparse write the notices and refusals to stdout, among the output that a script reads. The port writes them nowhere (D-009). The exit status is the same, unless stdout does not take what is written to it, as on a full disk: Python then ends with 120, the port with the status of the command where it had nothing of its own to write."
+description = "Without stderr (`2>&-`) Python writes notices and usage to stdout, among what a script reads; the port writes them\nnowhere. Help with stdout closed (`>&-`): Python writes it to stderr, the port nowhere. The status is the same, but\nwhere stdout takes nothing and only Python writes to it: Python then ends with 120 (D-009)."
 link = ""
-cases = ["m9a-closed-stderr-notice", "m9a-closed-stderr-unmanaged", "m9a-closed-stderr-usage"]
+cases = [
+  "m9a-closed-stderr-notice",
+  "m9a-closed-stderr-unmanaged",
+  "m9a-closed-stderr-usage",
+  "m9a-closed-stdout-help",
+]
+
+[[defect]]
+id = "DIV-HELP-WIDTH"
+kind = "divergence"
+description = "Help and usage with COLUMNS unset: Python wraps them at the width of the terminal that stdout is, the port at\n80 columns (D-009, amendment). No case: the harness gives no terminal."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-IO-ENCODING"
+kind = "divergence"
+description = "PYTHONIOENCODING is not read. Python writes in the encoding it names, and ends with status 2 on a character that\nencoding lacks, such as the dash of status under latin-1. The port always writes UTF-8 (D-009)."
+link = ""
+cases = ["m9a-io-encoding-status", "m9a-io-encoding-verify"]
+
+[[defect]]
+id = "DIV-URL-PORT"
+kind = "divergence"
+description = "A source URL with a port above 65535. Python takes the number modulo 65536 and connects to that port; the port says\nthat the port is not valid and connects nowhere. The status and the next: line are the same (D-009)."
+link = ""
+cases = ["m9a-source-url-port"]
+
+[[extend]]
+id = "DIV-PATH-BYTE-TEXT"
+cases = ["m9a-path-bytes-status", "m9a-path-bytes-update"]

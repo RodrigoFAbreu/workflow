@@ -3,7 +3,7 @@
 [[defect]]
 id = "DIV-HTTP-USER-AGENT"
 kind = "divergence"
-description = "The port names itself in User-Agent, where Python sends Python-urllib and its version (D-009). No server that the Manager knows chooses its answer by it."
+description = "The port sends `User-Agent: workflow-platform`, where Python sends `Python-urllib/` and its version (D-009).\nNo server that the Manager knows chooses its answer by it."
 link = ""
 cases = ["m4-answer-good"]
 

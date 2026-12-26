@@ -18,8 +18,9 @@ PATH deletes it after the command, to keep a recording small; --full-stdout and 
 command a stream that takes nothing; --no-room lets it write no byte to any file, so that no folder of any
 machine is usable for temporary files; --file-limit BYTES lets no file grow beyond that; --limited-stdout BYTES
 does so too, with stdout as a file and the default action for the signal of that limit; --without-stderr starts
-the command with its stderr closed. An argument of COMMAND or --env that starts with `b:` holds
-`\\xNN` escapes of bytes.
+the command with its stderr closed, --without-stdout with its stdout closed. An argument of COMMAND,
+--env or --inside that starts with `b:` holds `\\xNN` escapes of bytes. --strict-locale runs the command under
+an en_US.UTF-8 that is made for the case, because not every machine has one.
 
 --inside PATH runs the command in that folder. --path ENTRY puts ENTRY in front of its PATH; {CWD} in
 it is the case's working directory. --served REPOSITORY VERSION[,VERSION...] gives the command no
@@ -325,7 +326,12 @@ def invoke(args, command, env, cwd, still):
     """One run of the Manager, with its output passed on."""
     before = exact(cwd) if still else None
     old = aged(cwd / "target") if args.directories else None
-    place = {"env": env, "cwd": args.inside}
+    inside = args.inside
+    if inside and inside.startswith("b:"):
+        import m9a_steps
+
+        inside = m9a_steps.decoded(inside)
+    place = {"env": env, "cwd": inside}
     sys.stdout.flush()
     if args.full_stdout:
         with open("/dev/full", "wb") as stdout:
@@ -359,6 +365,8 @@ def invoke(args, command, env, cwd, still):
     elif args.full_stderr:
         with open("/dev/full", "wb") as stderr:
             done = subprocess.run(command, **place, stdout=subprocess.PIPE, stderr=stderr)
+    elif args.without_stdout:
+        done = subprocess.run(command, **place, stderr=subprocess.PIPE, preexec_fn=lambda: os.close(1))
     elif args.without_stderr:
         done = subprocess.run(command, **place, stdout=subprocess.PIPE, preexec_fn=lambda: os.close(2))
     else:
@@ -379,6 +387,20 @@ def invoke(args, command, env, cwd, still):
         with open(cwd / "STILL", "a", encoding="utf-8", errors="backslashreplace") as report_file:
             report_file.write("".join(f"changed: {path}\n" for path in changed) or "unchanged\n")
     return done.returncode if done.returncode >= 0 else 128 - done.returncode
+
+
+def strict_locale():
+    """The variables of an en_US.UTF-8 made for this case, under which Python refuses odd bytes."""
+    folder = Path(os.environ["HOME"]) / "locales"
+    folder.mkdir()
+    subprocess.run(["localedef", "--no-archive", "-i", "en_US", "-f", "UTF-8", str(folder / "en_US.UTF-8")],
+                   check=True, stdout=subprocess.DEVNULL)
+    chosen = {"LOCPATH": str(folder), "LC_ALL": "en_US.UTF-8"}
+    probe = subprocess.run([sys.executable, "-I", "-c", "import sys; print(sys.stdout.encoding, sys.stdout.errors)"],
+                           env=os.environ | chosen, check=True, capture_output=True, text=True).stdout.strip()
+    if probe.lower() != "utf-8 strict":
+        raise RuntimeError(f"no strict UTF-8 locale: {probe}")
+    return chosen
 
 
 def run(args):
@@ -411,6 +433,8 @@ def run(args):
         command = [m9a_steps.decoded(argument) for argument in command]
         assignments = [m9a_steps.decoded(assignment) for assignment in assignments]
     env.update(assignment.split("=", 1) for assignment in assignments)
+    if args.strict_locale:
+        env |= strict_locale()
     if args.path is not None:
         env["PATH"] = args.path.replace("{CWD}", str(cwd)) + ":" + env["PATH"]
 
@@ -500,6 +524,8 @@ def main(argv=None):
     parser.add_argument("--file-limit", type=int, metavar="BYTES")
     parser.add_argument("--limited-stdout", type=int, metavar="BYTES")
     parser.add_argument("--without-stderr", action="store_true")
+    parser.add_argument("--without-stdout", action="store_true")
+    parser.add_argument("--strict-locale", action="store_true")
     parser.add_argument("command", nargs="+")
     args = parser.parse_args(argv)
     try:

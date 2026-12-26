@@ -16,6 +16,8 @@ A step is a JSON list. A path is relative to the working directory; one that sta
     ["link", PATH, TO]     ["move", FROM, TO]      ["chmod", PATH, "MODE"]
     ["age", PATH]                   the file was last written in 2001
     ["record", {FIELD: VALUE}]      the installation record with these fields
+    ["items", COUNT, LENGTH]        target/'s state file with COUNT work items in flight, each id
+                                    LENGTH characters long: an output longer than a buffer
     ["manifest", PATH, {...}]       a JSON file with these fields changed
     ["checkout", NAME, KIND]        a Git checkout of the Manager: tagged, dirty or untagged
     ["commit"]
@@ -165,6 +167,13 @@ def stored(folder):
     shutil.rmtree(folder)
 
 
+def items(count, length):
+    entry = {"phase": "IMPLEMENTING", "governing_workflow_version": "2.2", "work_item_type": "process"}
+    found = {f"item-{number:02}".ljust(length, "x"): entry for number in range(count)}
+    state = {"schema_version": 1, "active_work_item_id": None, "work_items": found}
+    write(Path("target/docs/ai-workflow/WORKFLOW_STATE.json"), (json.dumps(state) + "\n").encode())
+
+
 def checkout(name, kind, commit):
     folder = Path(name)
     write(folder / "tracked", b"a file\n")
@@ -190,6 +199,8 @@ def apply(text, commit):
         write(Path(args[0]), json.dumps(manifest | args[1], indent=1).encode())
     elif kind == "record":
         record(args[0])
+    elif kind == "items":
+        items(*args)
     elif kind == "checkout":
         checkout(args[0], args[1], commit)
     elif kind == "commit":
