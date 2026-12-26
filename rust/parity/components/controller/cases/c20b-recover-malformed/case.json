@@ -1,0 +1,28 @@
+{
+  "id": "c20b-recover-malformed",
+  "kind": "cli",
+  "note": "A block whose fields are missing or of another type: each ends as in Python, with the same text, and nothing is written.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_carry_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "codex_carry_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_carry_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

@@ -1,0 +1,330 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init && mkdir -p scripts .workflow-manager .claude .codex docs/ai-workflow notes && echo 'a = 1' > scripts/a.py && echo '{}' > .workflow-manager/installation.jso
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && mkdir -p $(dirname src.txt) && echo 'two' > src.txt && git add -f src.txt && git commit -q -m work && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"
+ok ""
+== ["sh", "cd s1/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s1/m", "s1", "<ROOT>/s1/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "e7d4209c90b7c355d5c6156e21951e15308eb1f0", "commits": ["fbdf777fc5cbc42a7c01d2f2be9ce2075802bcc3", "e7d4209c90b7c355d5c6156e21951e15308eb1f0"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["e7d4209c90b7c355d5c6156e21951e15308eb1f0"]}
+== ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "e7d4209c90b7c355d5c6156e21951e15308eb1f0"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk e7d4209c90b7c355d5c6156e21951e15308eb1f0"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s2/rt/worker/job1/tree && mkdir -p $(dirname scripts/new.py) && echo 'w' > scripts/new.py && git add -f scripts/new.py && git commit -q -m work && git rm -q scripts/new.py && git commit -q -m back"]
+ok ""
+== ["sh", "cd s2/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s2/m", "s2", "<ROOT>/s2/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "40308c11804c8ecf0a3637355898471922e34b89", "commits": ["0d9e5cf1c607c27ce18b4b97246a2dac33f83252", "40308c11804c8ecf0a3637355898471922e34b89"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["40308c11804c8ecf0a3637355898471922e34b89"]}
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s3/rt/worker/job1/tree && echo x > tool && chmod +x tool && git add tool && git commit -q -m x"]
+ok ""
+== ["sh", "cd s3/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s3/m", "s3", "<ROOT>/s3/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "c58a3838e0a42b96b2d1485b925a794c01503539", "commits": ["c58a3838e0a42b96b2d1485b925a794c01503539"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["c58a3838e0a42b96b2d1485b925a794c01503539"]}
+== ["sh", "cp -r t s4"]
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s4/rt/worker/job1/tree && mkdir -p $(dirname AGENTS.md) && echo 'w' > AGENTS.md && git add -f AGENTS.md && git commit -q -m work && mkdir -p $(dirname CLAUDE.md) && echo 'w' > CLAUDE.md && git add -f CLAUDE.md && git commit -q -m work && mkdir -p $(dirname notes/.mcp.json) && echo 'w' > n
+ok ""
+== ["sh", "cd s4/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s4/m", "s4", "<ROOT>/s4/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "bbaf52e94fb87622bb482aa3e6af756691fb5435", "commits": ["c7f544f49bb8145a65412bd722856b2f065ae3b9", "ab41ab90edaadef07ef06d6778c92dc4905b1c05", "d07c64d2d6b8e70c35b032f26ca2d445ad4e4ee0", "01eb165b955bce0ca54dfb79e6c19f5b06473782", "bbaf52e94fb87622bb482aa3e6af756691fb5435"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["bbaf52e94fb87622bb482aa3e6af756691fb5435"]}
+== ["sh", "mkdir none"]
+ok ""
+== ["sh", "cp -r t s5"]
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s5/rt/worker/job1/tree && mkdir -p $(dirname .claude/x/y.md) && echo 'w' > .claude/x/y.md && git add -f .claude/x/y.md && git commit -q -m work"]
+ok ""
+== ["sh", "cd s5/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s5/m", "s5", "<ROOT>/s5/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "3577c344e5e119de57b4ecab3b4333fc066f5780", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A .claude/x/y.md']"}, "intents": []}
+== ["sh", "cp -r t s6"]
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s6/rt/worker/job1/tree && mkdir -p $(dirname .codex/c.toml) && echo 'w' > .codex/c.toml && git add -f .codex/c.toml && git commit -q -m work"]
+ok ""
+== ["sh", "cd s6/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s6/m", "s6", "<ROOT>/s6/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "6d780ffdb6003fd77ff1205dbd883c02d4c50d8a", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A .codex/c.toml']"}, "intents": []}
+== ["sh", "cp -r t s7"]
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s7/rt/worker/job1/tree && mkdir -p $(dirname .workflow-manager/x) && echo 'w' > .workflow-manager/x && git add -f .workflow-manager/x && git commit -q -m work"]
+ok ""
+== ["sh", "cd s7/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s7/m", "s7", "<ROOT>/s7/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "36101659298763369cb08fdf29eb7ac5ab6114e7", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A .workflow-manager/x']"}, "intents": []}
+== ["sh", "cp -r t s8"]
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s8/rt/worker/job1/tree && mkdir -p $(dirname scripts/deep/er/a.sh) && echo 'w' > scripts/deep/er/a.sh && git add -f scripts/deep/er/a.sh && git commit -q -m work"]
+ok ""
+== ["sh", "cd s8/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s8/m", "s8", "<ROOT>/s8/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "97adafdcd881ff51ab43bad4e95d00f45946b2f9", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A scripts/deep/er/a.sh']"}, "intents": []}
+== ["sh", "cp -r t s9"]
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s9/rt/worker/job1/tree && mkdir -p $(dirname .github/workflows/x.yml) && echo 'w' > .github/workflows/x.yml && git add -f .github/workflows/x.yml && git commit -q -m work"]
+ok ""
+== ["sh", "cd s9/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s9/m", "s9", "<ROOT>/s9/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "ff6e13ed44fb7ebeb1440a99a8902e7313c70de5", "commits": ["ff6e13ed44fb7ebeb1440a99a8902e7313c70de5"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["ff6e13ed44fb7ebeb1440a99a8902e7313c70de5"]}
+== ["sh", "cp -r t s10"]
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s10/rt/worker/job1/tree && mkdir -p $(dirname .mcp.json) && echo 'w' > .mcp.json && git add -f .mcp.json && git commit -q -m work"]
+ok ""
+== ["sh", "cd s10/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s10/m", "s10", "<ROOT>/s10/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "df59b88590d97348bb9dcd431c25886662e26869", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['M .mcp.json']"}, "intents": []}
+== ["sh", "cp -r t s11"]
+ok ""
+== ["prepare", "s11", "<ROOT>/s11/m", "<ROOT>/s11/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s11/rt/worker/job1/tree && git rm -q scripts/a.py && git commit -q -m d"]
+ok ""
+== ["sh", "cd s11/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s11/m", "s11", "<ROOT>/s11/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "3c72fc69c8c5d366574b79bd10fa3fde96d2fd33", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['D scripts/a.py']"}, "intents": []}
+== ["sh", "cp -r t s12"]
+ok ""
+== ["prepare", "s12", "<ROOT>/s12/m", "<ROOT>/s12/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s12/rt/worker/job1/tree && git mv scripts/a.py a.py && git commit -q -m m"]
+ok ""
+== ["sh", "cd s12/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s12/m", "s12", "<ROOT>/s12/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "0c67f23b19afbbe0218793d7cd8b529dfb22d3fd", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['D scripts/a.py']"}, "intents": []}
+== ["sh", "cp -r t s13"]
+ok ""
+== ["prepare", "s13", "<ROOT>/s13/m", "<ROOT>/s13/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s13/rt/worker/job1/tree && git mv notes/page.md scripts/page.md && git commit -q -m m"]
+ok ""
+== ["sh", "cd s13/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s13/m", "s13", "<ROOT>/s13/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "3383ad806825dd287aa3baa788a5327e89b42173", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A scripts/page.md']"}, "intents": []}
+== ["sh", "cp -r t s14"]
+ok ""
+== ["prepare", "s14", "<ROOT>/s14/m", "<ROOT>/s14/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s14/rt/worker/job1/tree && git rm -q .mcp.json && git commit -q -m d"]
+ok ""
+== ["sh", "cd s14/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s14/m", "s14", "<ROOT>/s14/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "2621e693dae5d86892a7064c055b339b04996a68", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['D .mcp.json']"}, "intents": []}
+== ["sh", "cp -r t s15"]
+ok ""
+== ["prepare", "s15", "<ROOT>/s15/m", "<ROOT>/s15/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s15/rt/worker/job1/tree && ln -sf notes/page.md .mcp.json && git add .mcp.json && git commit -q -m l"]
+ok ""
+== ["sh", "cd s15/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s15/m", "s15", "<ROOT>/s15/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "ecab987cc8e90072f79f2d8d72ffb03f0c71b5ac", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['T .mcp.json']"}, "intents": []}
+== ["sh", "cp -r t s16"]
+ok ""
+== ["prepare", "s16", "<ROOT>/s16/m", "<ROOT>/s16/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s16/rt/worker/job1/tree && chmod +x scripts/a.py && git add -A && git commit -q -m x"]
+ok ""
+== ["sh", "cd s16/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s16/m", "s16", "<ROOT>/s16/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "bffb4dc915d3e606962998303ae9bb35a7877350", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['M scripts/a.py']"}, "intents": []}
+== ["sh", "cp -r t s17"]
+ok ""
+== ["prepare", "s17", "<ROOT>/s17/m", "<ROOT>/s17/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s17/rt/worker/job1/tree && chmod -x run.sh && git add -A && git commit -q -m x"]
+ok ""
+== ["sh", "cd s17/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s17/m", "s17", "<ROOT>/s17/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "854d65ff6c6f62ad15de3bf4aabc58f6f98cdbab", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['M run.sh']"}, "intents": []}
+== ["sh", "cp -r t s18"]
+ok ""
+== ["prepare", "s18", "<ROOT>/s18/m", "<ROOT>/s18/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s18/rt/worker/job1/tree && ln -s x new && git add new && git commit -q -m l"]
+ok ""
+== ["sh", "cd s18/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s18/m", "s18", "<ROOT>/s18/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "dbb09383f3907002b9c9fe76e471758e3a8f5124", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A new']"}, "intents": []}
+== ["sh", "cp -r t s19"]
+ok ""
+== ["prepare", "s19", "<ROOT>/s19/m", "<ROOT>/s19/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s19/rt/worker/job1/tree && ln -sf page.md src.txt && git add -A && git commit -q -m l"]
+ok ""
+== ["sh", "cd s19/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s19/m", "s19", "<ROOT>/s19/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "f614849eae93dc937141ace07ca467a8782b4051", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['T src.txt']"}, "intents": []}
+== ["sh", "cp -r t s20"]
+ok ""
+== ["prepare", "s20", "<ROOT>/s20/m", "<ROOT>/s20/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s20/rt/worker/job1/tree && ln -sfn other notes/link && git add -A && git commit -q -m l"]
+ok ""
+== ["sh", "cd s20/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s20/m", "s20", "<ROOT>/s20/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "f4f9e870af4287f9e1a408ade8c9b26deec7d422", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['M notes/link']"}, "intents": []}
+== ["sh", "cp -r t s21"]
+ok ""
+== ["prepare", "s21", "<ROOT>/s21/m", "<ROOT>/s21/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s21/rt/worker/job1/tree && git rm -q notes/link && git commit -q -m l"]
+ok ""
+== ["sh", "cd s21/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s21/m", "s21", "<ROOT>/s21/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "8ec09c9b3d526adb13fcf039b85ad26578a836ce", "commits": ["8ec09c9b3d526adb13fcf039b85ad26578a836ce"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["8ec09c9b3d526adb13fcf039b85ad26578a836ce"]}
+== ["sh", "cp -r t s22"]
+ok ""
+== ["prepare", "s22", "<ROOT>/s22/m", "<ROOT>/s22/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s22/rt/worker/job1/tree && rm notes/link && echo f > notes/link && git add -A && git commit -q -m l"]
+ok ""
+== ["sh", "cd s22/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s22/m", "s22", "<ROOT>/s22/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "8f25e1cac2b92572a551eb9d09667128e5da9e8a", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['T notes/link']"}, "intents": []}
+== ["sh", "cp -r t s23"]
+ok ""
+== ["prepare", "s23", "<ROOT>/s23/m", "<ROOT>/s23/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s23/rt/worker/job1/tree && git rm -rq scripts && echo f > scripts && git add scripts && git commit -q -m f"]
+ok ""
+== ["sh", "cd s23/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s23/m", "s23", "<ROOT>/s23/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "e4eaa6d3fb5e06292e15b522467c3f50b139d305", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 2 path(s) outside what a checkpoint may land: ['A scripts', 'D scripts/a.py']"}, "intents": []}
+== ["sh", "cp -r t s24"]
+ok ""
+== ["prepare", "s24", "<ROOT>/s24/m", "<ROOT>/s24/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s24/rt/worker/job1/tree && mkdir -p $(dirname ok.txt) && echo 'w' > ok.txt && git add -f ok.txt && git commit -q -m work && mkdir -p $(dirname scripts/b.py) && echo 'w' > scripts/b.py && git add -f scripts/b.py && git commit -q -m work"]
+ok ""
+== ["sh", "cd s24/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s24/m", "s24", "<ROOT>/s24/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "9ab6728d65787f9886a798763621ed9bc8164f65", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A scripts/b.py']"}, "intents": []}
+== ["sh", "cp -r t s25"]
+ok ""
+== ["prepare", "s25", "<ROOT>/s25/m", "<ROOT>/s25/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s25/rt/worker/job1/tree && for i in $(seq 25); do echo x > scripts/n$i; done && git add -A && git commit -q -m many"]
+ok ""
+== ["sh", "cd s25/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s25/m", "s25", "<ROOT>/s25/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "b2ed4d71d93655d4696054802c14fa57f56d77d7", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 25 path(s) outside what a checkpoint may land: ['A scripts/n1', 'A scripts/n10', 'A scripts/n11', 'A scripts/n12', 'A scripts/n13', 'A scripts/n14', 'A scripts/n15', 'A scripts/n16', 'A scripts/n17', 'A scripts/n18', 'A scripts/n19', 'A scripts/n2', 'A scripts/n20', 'A scripts/n21', 'A scripts/n22', 'A scripts/n23', 'A scripts/n24', 'A scripts/n25', 'A scripts/n3', 'A scripts/n4']"}, "intents": []}
+== ["sh", "cp -r t s26"]
+ok ""
+== ["prepare", "s26", "<ROOT>/s26/m", "<ROOT>/s26/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s26/rt/worker/job1/tree && printf x > \"scripts/$(printf 'n\\377\\n')\" && printf x > 'scripts/a \"b\"' && git add -A && git commit -q -m names"]
+ok ""
+== ["sh", "cd s26/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s26/m", "s26", "<ROOT>/s26/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "fa6c2a845f28dbd5ba33d68c1bb697beeee12411", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 2 path(s) outside what a checkpoint may land: ['A scripts/a \"b\"', 'A scripts/n\ufffd']"}, "intents": []}
+== ["sh", "cp -r t s27"]
+ok ""
+== ["prepare", "s27", "<ROOT>/s27/m", "<ROOT>/s27/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s27/rt/worker/job1/tree && printf x > \"$(printf 'n\\377')\" && git add -A && git commit -q -m names"]
+ok ""
+== ["sh", "cd s27/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s27/m", "s27", "<ROOT>/s27/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "4f8fc483f62508200cde6c85b37a2dce584e9842", "commits": ["4f8fc483f62508200cde6c85b37a2dce584e9842"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["4f8fc483f62508200cde6c85b37a2dce584e9842"]}
+== ["sh", "cp -r t s28"]
+ok ""
+== ["prepare", "s28", "<ROOT>/s28/m", "<ROOT>/s28/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s28/rt/worker/job1/tree && mkdir -p $(dirname ok.txt) && echo 'w' > ok.txt && git add -f ok.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s28/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s28/m", "s28", "<ROOT>/s28/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "diff-tree", "nth": 2, "exit": 128, "stderr": "kept: diff"}]}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "1f2270defb27e76aad2d9dada0f1e3532fb589dd", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range's changes cannot be read: git -c failed (exit 128): kept: diff"}, "intents": []}
+== ["sh", "cp -r t s29"]
+ok ""
+== ["prepare", "s29", "<ROOT>/s29/m", "<ROOT>/s29/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s29/rt/worker/job1/tree && mkdir -p $(dirname ok.txt) && echo 'w' > ok.txt && git add -f ok.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s29/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s29/m", "s29", "<ROOT>/s29/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "diff-tree", "nth": 2, "exit": 0, "stdout": "garbage"}]}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "1f2270defb27e76aad2d9dada0f1e3532fb589dd", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range's changes cannot be read: git diff-tree returned an unexpected record: 'garbage'"}, "intents": []}
+== ["sh", "cp -r t s30"]
+ok ""
+== ["prepare", "s30", "<ROOT>/s30/m", "<ROOT>/s30/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s30/rt/worker/job1/tree && mkdir -p $(dirname ok.txt) && echo 'w' > ok.txt && git add -f ok.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s30/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s30/m", "s30", "<ROOT>/s30/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "/m -c core.fsmonitor=false -c core.commitGraph=false diff-tree", "nth": 2, "exit": 0, "stdout": ":100644 100644 a b M\u0000scripts/a.py\u0000"}]}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "1f2270defb27e76aad2d9dada0f1e3532fb589dd", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['M scripts/a.py']"}, "intents": ["1f2270defb27e76aad2d9dada0f1e3532fb589dd"]}
+== ["sh", "cp -r t s31"]
+ok ""
+== ["prepare", "s31", "<ROOT>/s31/m", "<ROOT>/s31/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s31/rt/worker/job1/tree && mkdir -p $(dirname ok.txt) && echo 'w' > ok.txt && git add -f ok.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s31/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s31/m", "s31", "<ROOT>/s31/rt", "job1", {"work_item": ""}]
+raised "ValueError: a landing surface needs the work item id"
+== ["sh", "cd s31/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "2289d93584f762279bd07a9d096728e316b64689"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 2289d93584f762279bd07a9d096728e316b64689"
+ok "tree"
+ok ""

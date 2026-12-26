@@ -1,0 +1,28 @@
+{
+  "id": "c19b-job-streams-and-usage",
+  "kind": "cli",
+  "note": "The two texts as they were, and the usage record of the session files, unknown without one.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_landing_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "codex_landing_wrappers.run_job"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_landing_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+ "files": [
+  {
+   "write": "stub.sh",
+   "text": "#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(git rev-parse --show-toplevel)\"\nprintf '%s\\n' \"$@\" > .ai-review/args\nif [ -f .ai-review/do.sh ]; then . .ai-review/do.sh; fi\n"
+  },
+  {
+   "write": "record.py",
+   "text": "import hashlib, json, pathlib, sys\nnames = sorted(p.name for p in pathlib.Path('scripts').iterdir() if p.is_file())\nmanaged = {f'scripts/{n}': {'sha256': hashlib.sha256(pathlib.Path('scripts', n).read_bytes()).hexdigest()} for n in names}\nmanaged['docs/x.md'] = {'sha256': 1}\nexec(sys.argv[1] if len(sys.argv) > 1 else '')\npathlib.Path('.workflow-manager/installation.json').write_text(json.dumps({'managed': managed}))\n"
+  },
+  {
+   "write": "new.sh",
+   "text": "set -e\ncd \"$(dirname \"$0\")\"\nchmod -R u+rwX repo 2>/dev/null || true; rm -rf repo real outside; mkdir repo outside; echo CANARY > outside/canary.txt; cd repo\ngit init -q -b main --template= .\nmkdir -p scripts src .workflow-manager .ai-review/wi-1/current .ai-review/wi-1/plan-inputs\ncp ../stub.sh scripts/prepare-ai-review.sh\nchmod 755 scripts/prepare-ai-review.sh\necho 'VALUE = 1' > scripts/workflow_x.py\necho .ai-review/ > .gitignore; echo a > src/a.txt; echo x > .ai-review/keep\npython3 ../record.py\ngit add -A; git commit -q -m base; git tag base\n"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho out; echo boom >&2; exit 3\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho '  only out  '; exit 4\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho out; printf ' \\n' >&2; exit 5\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\nexit 6\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\nkill -9 $$\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\nkill -TERM $$\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\nprintf 'x%.0s' $(seq 5000) >&2; exit 1\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\nprintf '\\303\\251%.0s' $(seq 2100) >&2; printf x >&2; exit 1\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\nprintf 'a\\377\\342\\202b' >&2; exit 1\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho '-----BEGIN OPENSSH PRIVATE KEY-----'; { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo secret; } >&2; exit 3\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho '-----BEGIN OPENSSH PRIVATE KEY-----' >&2; printf 'K%.0s' $(seq 5000) >&2; exit 3\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho '-----END RSA PRIVATE KEY-----' >&2; echo tail; exit 3\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho '-----END RSA PRIVATE KEY-----' >&2; printf 'K%.0s' $(seq 5000) >&2; exit 3\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho '-----BEGIN OPENSSH PRIVATE KEY-----'; printf 'y%.0s' $(seq 5000)\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\nprintf 'y%.0s' $(seq 5000); echo '-----END X-----'\nEND"
+  ],
+  [
+   "run",
+   {}
+  ]
+ ],
+ "given": {
+  "root": "$root/repo",
+  "stage": "post-fix",
+  "base": "base",
+  "work_item": "wi-1"
+ }
+}

@@ -1,0 +1,122 @@
+== ["sh", "rm -rf origin; git init -q -b main --template=  origin; cd origin; git config core.autocrlf false\nprintf 'a\\r\\nb\\r\\n' > crlf.txt; printf 'a\\nb\\n' > lf.crlf; printf n > \"$(printf 'n\\377me')\"; printf t > \"$(printf 'tab\\there')\"\ngit add -A -f; git commit -q --allow-empty -m c\nprintf '*.txt text\\n*.crlf text eol=crlf\\n' > .gitattributes\ngit add -A -f; git commit -q --allow-em
+ok ""
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\n"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok []
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf 'a\\r\\nc\\r\\n' > crlf.txt"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path crlf.txt"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf 'a\\r\\nc\\r\\n' > lf.crlf"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path lf.crlf"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf 'a\\nb\\n' > crlf.txt"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok []
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf 'a\\nb\\r\\n' > lf.crlf"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok []
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf 'a\\r\\n\\r\\nb' > lf.crlf"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path lf.crlf"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm n*; rm tab*"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path n\\udcffme", "changed or new path tab\there"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf x > \"$(printf 'new\\376')\""]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path new\\udcfe"]
+== ["sh", "rm -rf origin; git init -q -b main --template=  origin; cd origin; git config core.autocrlf false\nprintf 'a\\r\\nb\\r\\n' > crlf.txt; printf 'a\\nb\\n' > lf.crlf; printf '/* $Id$ */\\n' > id.c; printf abc > u.enc; printf n > \"$(printf 'n\\377me')\"; printf t > \"$(printf 'tab\\there')\"; printf l > \"$(printf 'l\\nf')\"\ngit add -A -f; git commit -q --allow-empty -m c\nprintf '*.txt text
+ok ""
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\n"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path id.c"]
+== ["sh", "rm -rf origin; git init -q -b main --template=  origin; cd origin; git config core.autocrlf false\nprintf 'abc\\n' > u.enc; printf '*.enc working-tree-encoding=UTF-16LE\\n' > .gitattributes\ngit add -A -f; git commit -q --allow-empty -m c"]
+ok ""
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\n"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path u.enc"]
+== ["sh", "rm -rf origin; git init -q -b main --template=  origin; cd origin; git config core.autocrlf false\ngit init -q --template= m; cd m; echo x > x; git add x; git commit -q -m x; cd ..; git add m 2>/dev/null; git commit -q -m sub"]
+ok ""
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\n"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok []
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrmdir m"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path m"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrmdir m; echo x > m"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path m"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho x > m/x"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok []
+== ["sh", "rm -rf origin; git init -q -b main --template= --object-format=sha256 origin; cd origin; git config core.autocrlf false\necho one > one; ln -s one two; printf 'a\\nb\\n' > lf\ngit add -A -f; git commit -q --allow-empty -m c"]
+ok ""
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\n"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok []
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf 'a\\r\\nb\\r\\n' > lf"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok []
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho two > one; ln -sfn lf two"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path one", "changed or new path two"]
+== ["sh", "rm -rf origin; git init -q -b main --template=  origin; cd origin; git config core.autocrlf false\necho one > README.md; mkdir -p a/b; echo x > a/b/x; printf '#!/bin/sh\\n' > run; chmod 755 run; ln -s README.md link; ln -s none dead; : > empty\nmkdir .ai-review; echo in > .ai-review/tracked\ngit add -A -f; git commit -q --allow-empty -m c"]
+ok ""
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nid=$(git rev-parse HEAD:README.md); f=.git/objects/$(echo $id | cut -c1-2)/$(echo $id | cut -c3-); chmod 644 $f; rm $f; python3 <ROOT>/forge.py $f; echo evil > README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nid=$(git rev-parse HEAD:README.md); f=.git/objects/$(echo $id | cut -c1-2)/$(echo $id | cut -c3-); chmod 644 $f; rm $f; echo evil > README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nid=$(git rev-parse HEAD:README.md); f=.git/objects/$(echo $id | cut -c1-2)/$(echo $id | cut -c3-); chmod 644 $f; rm $f; "]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nid=$(git rev-parse HEAD:a); f=.git/objects/$(echo $id | cut -c1-2)/$(echo $id | cut -c3-); rm -f $f"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["git read-tree d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697 failed: fatal: <GIT>", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\n"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "0000000000000000000000000000000000000000", null]
+ok ["git read-tree 0000000000000000000000000000000000000000 failed: fatal: <GIT>", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]

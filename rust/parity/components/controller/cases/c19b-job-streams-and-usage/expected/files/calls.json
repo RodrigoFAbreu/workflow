@@ -1,0 +1,13 @@
+{"op": "codex_worker_job.run", "calls": [
+    ["stream_texts", {"stdout": "a\nb\u00e9\ufffd", "stderr": "e\r\n", "duration_ms": 1234, "diagnosis": null, "model": "gpt-test"}],
+    ["stream_texts", {"stdout": "", "stderr": "", "duration_ms": 1234, "diagnosis": {"subtype": "timeout"}, "model": "gpt-test"}],
+    ["usage", {"stdout": "", "stderr": "", "duration_ms": 1234, "diagnosis": null, "model": "gpt-test"}],
+    ["usage", {"stdout": "", "stderr": "", "duration_ms": 1234, "diagnosis": {}, "model": "gpt-test"}],
+    ["usage", {"stdout": "", "stderr": "", "duration_ms": 1234, "diagnosis": {"usage_rollouts": null}, "model": "gpt-test"}],
+    ["usage", {"stdout": "", "stderr": "", "duration_ms": 1234, "diagnosis": {"usage_rollouts": []}, "model": "gpt-test"}],
+    ["usage", {"stdout": "", "stderr": "", "duration_ms": 1234, "diagnosis": {"usage_rollouts": []}, "model": null}],
+    ["usage", {"stdout": "", "stderr": "", "duration_ms": null, "diagnosis": {"usage_rollouts": []}, "model": "gpt-test"}],
+    ["usage", {"stdout": "", "stderr": "", "duration_ms": 1234, "diagnosis": {"usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 1000, "cached_input_tokens": 400, "cache_write_input_tokens": 0, "output_tokens": 50, "reasoning_output_tokens": 10, "total_tokens": 1050}}]}, "model": "gpt-test"}],
+    ["usage", {"stdout": "", "stderr": "", "duration_ms": 1234, "diagnosis": {"usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 1000, "cached_input_tokens": 400, "cache_write_input_tokens": 0, "output_tokens": 50, "reasoning_output_tokens": 10, "total_tokens": 1050}}, {"subagent": true, "usage": {"input_tokens": 1000, "cached_input_tokens": 400, "cache_write_input_tokens": 0, "output_tokens": 50, "reasoning_output_tokens": 10, "total_tokens": 1050}}, {"usage": {"input_tokens": 1000, "cached_input_tokens": 400, "cache_write_input_tokens": 0, "output_tokens": 50, "reasoning_output_tokens": 10, "total_tokens": 1050}}, {"bad": 1}, 3]}, "model": "gpt-test"}],
+    ["usage", {"stdout": "", "stderr": "", "duration_ms": {"__float__": "1.5"}, "diagnosis": {"usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 1000, "cached_input_tokens": 400, "cache_write_input_tokens": 0, "output_tokens": 50, "reasoning_output_tokens": 10, "total_tokens": 1050}}]}, "model": null}]
+]}

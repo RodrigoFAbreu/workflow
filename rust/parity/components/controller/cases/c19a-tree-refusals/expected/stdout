@@ -1,0 +1,122 @@
+== ["sh", "rm -rf m rt; git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "0000000000000000000000000000000000000000"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch trunk is at 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61, not at 0000000000000000000000000000000000000000, the commit recorded before the job", "evidence": {"branch": "trunk", "branch_commit": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "base": "0000000000000000000000000000000000000000", "cause": "managed_branch_moved"}}
+== ["prepare", "<ROOT>/m", ["<ROOT>/rt", "job1"], "0000000000000000000000000000000000000000"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch trunk is at 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61, not at 0000000000000000000000000000000000000000, the commit recorded before the job", "evidence": {"branch": "trunk", "branch_commit": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "base": "0000000000000000000000000000000000000000", "cause": "managed_branch_moved"}}
+== ["sh", "cd m; echo n > next.txt; git add next.txt; git commit -q -m next"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch trunk is at fa3651e363ddbd768033fff64b348f04a184de0f, not at 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61, the commit recorded before the job", "evidence": {"branch": "trunk", "branch_commit": "fa3651e363ddbd768033fff64b348f04a184de0f", "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "cause": "managed_branch_moved"}}
+== ["prepare", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch trunk is at fa3651e363ddbd768033fff64b348f04a184de0f, not at 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61, the commit recorded before the job", "evidence": {"branch": "trunk", "branch_commit": "fa3651e363ddbd768033fff64b348f04a184de0f", "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "cause": "managed_branch_moved"}}
+== ["prepare", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {"read_only": true}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch trunk is at fa3651e363ddbd768033fff64b348f04a184de0f, not at 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61, the commit recorded before the job", "evidence": {"branch": "trunk", "branch_commit": "fa3651e363ddbd768033fff64b348f04a184de0f", "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "cause": "managed_branch_moved"}}
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "fa3651e363ddbd768033fff64b348f04a184de0f"]
+ok "trunk"
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "trunk"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch trunk is at fa3651e363ddbd768033fff64b348f04a184de0f, not at trunk, the commit recorded before the job", "evidence": {"branch": "trunk", "branch_commit": "fa3651e363ddbd768033fff64b348f04a184de0f", "base": "trunk", "cause": "managed_branch_moved"}}
+== ["sh", "cd m; echo x > loose; git config hook.a.event post-merge"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch trunk is at fa3651e363ddbd768033fff64b348f04a184de0f, not at 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61, the commit recorded before the job", "evidence": {"branch": "trunk", "branch_commit": "fa3651e363ddbd768033fff64b348f04a184de0f", "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "cause": "managed_branch_moved"}}
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "fa3651e363ddbd768033fff64b348f04a184de0f"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository has uncommitted changes, which a clone cannot receive and a landing could not return", "evidence": {"tracked_changes": [], "untracked": ["loose"], "cause": "managed_tree_not_clean"}}
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "fa3651e363ddbd768033fff64b348f04a184de0f", {"read_only": true}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository defines a config hook, which a landing would have to switch off event by event", "evidence": {"hooks": ["hook.a.event post-merge"], "cause": "managed_hooks_configured"}}
+== ["check_managed", "<ROOT>/m", ["<ROOT>/m/rt", "job1"], "fa3651e363ddbd768033fff64b348f04a184de0f", {"read_only": true}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the Controller's runtime root lies inside the managed repository; a landing could add a file to the Controller's own state", "evidence": {"runtime_root": "<ROOT>/m/rt", "managed_root": "<ROOT>/m", "cause": "runtime_inside_managed"}}
+== ["sh", "rm -rf m rt; git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init"]
+ok ""
+== ["sh", "cd m; git switch -q --orphan empty; rm -f src.txt"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch empty is at None, not at 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61, the commit recorded before the job", "evidence": {"branch": "empty", "branch_commit": null, "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "cause": "managed_branch_moved"}}
+== ["prepare", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch empty is at None, not at 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61, the commit recorded before the job", "evidence": {"branch": "empty", "branch_commit": null, "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "cause": "managed_branch_moved"}}
+== ["sh", "rm -rf m rt; git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init"]
+ok ""
+== ["sh", "cd m; git switch -q -c \"topic/\u00e9\""]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+ok "topic/\u00e9"
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "0000000000000000000000000000000000000000"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed branch topic/\u00e9 is at 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61, not at 0000000000000000000000000000000000000000, the commit recorded before the job", "evidence": {"branch": "topic/\u00e9", "branch_commit": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "base": "0000000000000000000000000000000000000000", "cause": "managed_branch_moved"}}
+== ["prepare", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "branch": "topic/\u00e9", "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "guard": {"git": "dir", "entries": {"config": "file", "same_now": true}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}}
+== ["sh", "rm -rf m rt; git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init"]
+ok ""
+== ["sh", "cd m; git config hook.audit.event post-merge; git config hook.audit.command true; git config hooks.x y; git config HOOK.B.Event \"a  b\"; git config --add hook.audit.event \"\""]
+ok ""
+== ["managed_hooks", "<ROOT>/m"]
+ok ["hook.audit.event post-merge", "hook.audit.command true", "hook.audit.event ", "hook.B.event a  b"]
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository defines a config hook, which a landing would have to switch off event by event", "evidence": {"hooks": ["hook.audit.event post-merge", "hook.audit.command true", "hook.audit.event ", "hook.B.event a  b"], "cause": "managed_hooks_configured"}}
+== ["prepare", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository defines a config hook, which a landing would have to switch off event by event", "evidence": {"hooks": ["hook.audit.event post-merge", "hook.audit.command true", "hook.audit.event ", "hook.B.event a  b"], "cause": "managed_hooks_configured"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok ""
+== ["sh", "rm -rf m rt; git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init"]
+ok ""
+== ["sh", "printf '[hook \"audit\"]\\n\\tevent = post-merge\\n\\tcommand = true\\n' > extra.gitconfig; git -C m config include.path ../../extra.gitconfig"]
+ok ""
+== ["managed_hooks", "<ROOT>/m"]
+ok ["hook.audit.event post-merge", "hook.audit.command true"]
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository defines a config hook, which a landing would have to switch off event by event", "evidence": {"hooks": ["hook.audit.event post-merge", "hook.audit.command true"], "cause": "managed_hooks_configured"}}
+== ["sh", "rm -rf m rt; git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init"]
+ok ""
+== ["sh", "git -C m config hook.a.command \"$(printf 'one\\ntwo\\014three\\n\\nfour')\""]
+ok ""
+== ["managed_hooks", "<ROOT>/m"]
+ok ["hook.a.command one", "two", "three", "four"]
+== ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository defines a config hook, which a landing would have to switch off event by event", "evidence": {"hooks": ["hook.a.command one", "two", "three", "four"], "cause": "managed_hooks_configured"}}
+== ["sh", "ln -sfn m link; git -C m config --remove-section hook.a 2>/dev/null; true"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/m/.controller", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the Controller's runtime root lies inside the managed repository; a landing could add a file to the Controller's own state", "evidence": {"runtime_root": "<ROOT>/m/.controller", "managed_root": "<ROOT>/m", "cause": "runtime_inside_managed"}}
+== ["sh", "ln -sfn m link; git -C m config --remove-section hook.a 2>/dev/null; true"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/m/deep/runtime", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the Controller's runtime root lies inside the managed repository; a landing could add a file to the Controller's own state", "evidence": {"runtime_root": "<ROOT>/m/deep/runtime", "managed_root": "<ROOT>/m", "cause": "runtime_inside_managed"}}
+== ["sh", "ln -sfn m link; git -C m config --remove-section hook.a 2>/dev/null; true"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/m", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the Controller's runtime root lies inside the managed repository; a landing could add a file to the Controller's own state", "evidence": {"runtime_root": "<ROOT>/m", "managed_root": "<ROOT>/m", "cause": "runtime_inside_managed"}}
+== ["sh", "ln -sfn m link; git -C m config --remove-section hook.a 2>/dev/null; true"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/link/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the Controller's runtime root lies inside the managed repository; a landing could add a file to the Controller's own state", "evidence": {"runtime_root": "<ROOT>/link/rt", "managed_root": "<ROOT>/m", "cause": "runtime_inside_managed"}}
+== ["sh", "ln -sfn m link; git -C m config --remove-section hook.a 2>/dev/null; true"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/m/../m/x", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the Controller's runtime root lies inside the managed repository; a landing could add a file to the Controller's own state", "evidence": {"runtime_root": "<ROOT>/m/../m/x", "managed_root": "<ROOT>/m", "cause": "runtime_inside_managed"}}
+== ["sh", "ln -sfn m link; git -C m config --remove-section hook.a 2>/dev/null; true"]
+ok ""
+== ["check_managed", "<ROOT>/m", ["<ROOT>/m-2", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+ok "trunk"
+== ["prepare", "<ROOT>/m", ["<ROOT>/link/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the Controller's runtime root lies inside the managed repository; a landing could add a file to the Controller's own state", "evidence": {"runtime_root": "<ROOT>/link/rt", "managed_root": "<ROOT>/m", "cause": "runtime_inside_managed"}}
+== ["sh", "git -C m rev-parse HEAD; git -C m for-each-ref; git -C m status --porcelain --untracked-files=all"]
+ok "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"
+ok "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61 commit\trefs/heads/trunk"
+ok ""
+== ["runtime_is_inside", "/a", "/a"]
+ok true
+== ["runtime_is_inside", "/a/b", "/a"]
+ok true
+== ["runtime_is_inside", "/a", "/a/b"]
+ok false
+== ["runtime_is_inside", "/ab", "/a"]
+ok false
+== ["runtime_is_inside", "/a/../b", "/a"]
+ok false
+== ["runtime_is_inside", "<ROOT>/link/x", "<ROOT>/m"]
+ok true
+== ["runtime_is_inside", "<ROOT>/m/x", "<ROOT>/link"]
+ok true
+== ["runtime_is_inside", "/x", "/"]
+ok true
+== ["runtime_is_inside", {"hex": "2f61ff2f62"}, {"hex": "2f61ff"}]
+ok true

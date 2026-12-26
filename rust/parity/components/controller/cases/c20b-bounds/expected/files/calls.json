@@ -1,0 +1,14 @@
+{"calls": [
+  ["sh", "managed m; clean m; truncate -s 8388608 m/.ai-review/wi-1/current/big"],
+  ["compute", "impl", "$root/m", "wi-1", "apply-implementation-review", {}],
+  ["collect_in", "$root/m", "impl", "$root/r"],
+  ["sh", "truncate -s 8388609 m/.ai-review/wi-1/current/big"],
+  ["collect_in", "$root/m", "impl", "$root/r"],
+  ["read_member", "$root/m", ".ai-review/wi-1/current/big"],
+  ["sh", "rm m/.ai-review/wi-1/current/big; for n in 1 2 3 4 5 6 7 8; do truncate -s 8388608 m/.ai-review/wi-1/current/big$n; done"],
+  ["collect_in", "$root/m", "impl", "$root/r"],
+  ["sh", "rm m/.ai-review/wi-1/current/big*; mkdir m/.ai-review/wi-1/feedback/many; cd m/.ai-review/wi-1/feedback/many; n=0; while [ $n -lt 1986 ]; do : > $n; n=$((n+1)); done; find ../../feedback ../../plan-inputs ../../current -type f | wc -l"],
+  ["check_dirty", "$root/m", "impl"],
+  ["sh", ": > m/.ai-review/wi-1/feedback/a; : > m/.ai-review/wi-1/feedback/b; : > m/.ai-review/wi-1/feedback/c; : > m/.ai-review/wi-1/feedback/d;: > m/.ai-review/wi-1/feedback/e"],
+  ["collect_in", "$root/m", "impl", "$root/r"]
+]}

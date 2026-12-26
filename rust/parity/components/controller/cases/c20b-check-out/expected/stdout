@@ -1,0 +1,270 @@
+== ["sh", ". ./lib.sh; managed m"]
+ok ""
+== ["compute", "plan", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+ok {"role": "apply-plan-review", "stage": "plan", "work_item_id": "wi-1", "members": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["compute", "impl", "<ROOT>/m", "wi-1", "apply-implementation-review", {}]
+ok {"role": "apply-implementation-review", "stage": "implementation", "work_item_id": "wi-1", "members": [".ai-review/wi-1/current/REVIEW_REQUEST.md", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", ".ai-review/wi-1/current/TEST_RESULTS.md", ".ai-review/wi-1/current/CONTEXT_FILES.txt", ".ai-review/wi-1/current/PLAN.md"], "named": [], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["start_block", "b", "plan", "2510947ba90f6214c1d4231d478f198c7439b990", "2510947ba90f6214c1d4231d478f198c7439b990"]
+ok {"role": "apply-plan-review", "work_item_id": "wi-1", "stage": "preparing", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "base_commit": "2510947ba90f6214c1d4231d478f198c7439b990", "set": {"role": "apply-plan-review", "work_item_id": "wi-1", "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]}, "members": {}, "in_digests": {}, "intent_to_add": [], "managed": {}, "writes": {}}
+== ["carry_in", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"result": {"ok": {"path": "<ROOT>/r/worker/job1/tree", "branch": "trunk", "base": "2510947ba90f6214c1d4231d478f198c7439b990"}}, "block": {"role": "apply-plan-review", "work_item_id": "wi-1", "stage": "carried_in", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "base_commit": "2510947ba90f6214c1d4231d478f198c7439b990", "set": {"role": "apply-plan-review", "work_item_id": "wi-1", "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]}, "members": {}, "in_digests": {"docs/ai-workflow/PLAN.md": "037672af3699380c2f05eab076d4708c0ac81ddf90e6dad004be5900ca203c8b", "docs/ai-workflow/registry/wi-1-registry.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/requirements/wi-1-mapping.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/registry/wi-1-artifacts.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/WORKFLOW_STATE.json": "c5041eeb9ae305f58ba376e7aee0a0c59064c1c491580400e65bf63b264c2b16", ".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md": "bcedf03b59339df1850324da560f73765e307baa975608bda8987c3678ba8c8a", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt": "1ee232df47462fa4a561adbe24ea4a0b67b6d79f9b5f6e15cb8a7ba80f2de117", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": "2432fdd701494917e59cdc4e391267dc2ba8127a4556c05eace9668dd19d4c49", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": "5f10e60dd5f8a5e21a05e6054b0c90183b95739c21a6710c29384113c2e57bb6", ".ai-review/wi-1/current/CONTEXT_FILES.txt": "f067fb4402b403a65b0d1d6ac520888a740ee2863f3f7057f7677d759568948d", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md": "264f1497580860d4381e24d976a63c1dd8965bc48eb729864cd484e9aa0eecc0", ".ai-review/wi-1/current/MANIFEST.md": "7021e610a5f62eefd01830fea68e5fa180e8cf017c08ea0890c326b2854ebc96", ".ai-review/wi-1/current/PLAN.md": "67a2c544798857d2a34c3fc4e6001b0b0f13f9e714fa1ddf75f2f19238c02a29", ".ai-review/wi-1/current/REVIEW_REQUEST.md": "d10a4038da91ef87b4dfd562667afe3ba1218b3ee820f3384d515ff44f632df7", ".ai-review/wi-1/current/TEST_RESULTS.md": "097b7e456ecc108255fb3d76370ccc782a50861655b7ad209907edaff11fb1ac", ".ai-review/wi-1/current/files/a.txt": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"}, "intent_to_add": ["docs/ai-workflow/registry/wi-1-artifacts.json"], "managed": {"docs/ai-workflow/PLAN.md": "037672af3699380c2f05eab076d4708c0ac81ddf90e6dad004be5900ca203c8b", "docs/ai-workflow/registry/wi-1-registry.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/requirements/wi-1-mapping.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/registry/wi-1-artifacts.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/WORKFLOW_STATE.json": "c5041eeb9ae305f58ba376e7aee0a0c59064c1c491580400e65bf63b264c2b16", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": "2432fdd701494917e59cdc4e391267dc2ba8127a4556c05eace9668dd19d4c49", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": "5f10e60dd5f8a5e21a05e6054b0c90183b95739c21a6710c29384113c2e57bb6", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt": "1ee232df47462fa4a561adbe24ea4a0b67b6d79f9b5f6e15cb8a7ba80f2de117"}, "writes": {}, "clone": {"path": "<ROOT>/r/worker/job1/tree", "branch": "trunk", "base": "2510947ba90f6214c1d4231d478f198c7439b990", "guard": ["alternates", "entries", "git", "roots", "special"], "head": "2510947ba90f6214c1d4231d478f198c7439b990", "refs": ["refs/heads/trunk"]}, "state_in_sha256": "c5041eeb9ae305f58ba376e7aee0a0c59064c1c491580400e65bf63b264c2b16", "dirty_at_start": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json", "docs/ai-workflow/registry/wi-1-artifacts.json"], "state_entry_in_sha256": "e9c45e43e6026ad36923e395404e050234ae2934dc8eb51e22928d5f4c1631e4"}, "stored": [{"block": {"role": "apply-plan-review", "work_item_id": "wi-1", "stage": "preparing", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "base_commit": "2510947ba90f6214c1d4231d478f198c7439b990", "set": {"role": "apply-plan-review", "work_item_id": "wi-1", "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]}, "members": {}, "in_digests": {}, "intent_to_add": [], "managed": {}, "writes": {}}}, {"block": {"role": "apply-plan-review", "work_item_id": "wi-1", "stage": "carried_in", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "base_commit": "2510947ba90f6214c1d4231d478f198c7439b990", "set": {"role": "apply-plan-review", "work_item_id": "wi-1", "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]}, "members": {}, "in_digests": {"docs/ai-workflow/PLAN.md": "037672af3699380c2f05eab076d4708c0ac81ddf90e6dad004be5900ca203c8b", "docs/ai-workflow/registry/wi-1-registry.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/requirements/wi-1-mapping.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/registry/wi-1-artifacts.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/WORKFLOW_STATE.json": "c5041eeb9ae305f58ba376e7aee0a0c59064c1c491580400e65bf63b264c2b16", ".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md": "bcedf03b59339df1850324da560f73765e307baa975608bda8987c3678ba8c8a", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt": "1ee232df47462fa4a561adbe24ea4a0b67b6d79f9b5f6e15cb8a7ba80f2de117", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": "2432fdd701494917e59cdc4e391267dc2ba8127a4556c05eace9668dd19d4c49", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": "5f10e60dd5f8a5e21a05e6054b0c90183b95739c21a6710c29384113c2e57bb6", ".ai-review/wi-1/current/CONTEXT_FILES.txt": "f067fb4402b403a65b0d1d6ac520888a740ee2863f3f7057f7677d759568948d", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md": "264f1497580860d4381e24d976a63c1dd8965bc48eb729864cd484e9aa0eecc0", ".ai-review/wi-1/current/MANIFEST.md": "7021e610a5f62eefd01830fea68e5fa180e8cf017c08ea0890c326b2854ebc96", ".ai-review/wi-1/current/PLAN.md": "67a2c544798857d2a34c3fc4e6001b0b0f13f9e714fa1ddf75f2f19238c02a29", ".ai-review/wi-1/current/REVIEW_REQUEST.md": "d10a4038da91ef87b4dfd562667afe3ba1218b3ee820f3384d515ff44f632df7", ".ai-review/wi-1/current/TEST_RESULTS.md": "097b7e456ecc108255fb3d76370ccc782a50861655b7ad209907edaff11fb1ac", ".ai-review/wi-1/current/files/a.txt": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"}, "intent_to_add": ["docs/ai-workflow/registry/wi-1-artifacts.json"], "managed": {"docs/ai-workflow/PLAN.md": "037672af3699380c2f05eab076d4708c0ac81ddf90e6dad004be5900ca203c8b", "docs/ai-workflow/registry/wi-1-registry.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/requirements/wi-1-mapping.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/registry/wi-1-artifacts.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "docs/ai-workflow/WORKFLOW_STATE.json": "c5041eeb9ae305f58ba376e7aee0a0c59064c1c491580400e65bf63b264c2b16", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md": "2432fdd701494917e59cdc4e391267dc2ba8127a4556c05eace9668dd19d4c49", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md": "5f10e60dd5f8a5e21a05e6054b0c90183b95739c21a6710c29384113c2e57bb6", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt": "1ee232df47462fa4a561adbe24ea4a0b67b6d79f9b5f6e15cb8a7ba80f2de117"}, "writes": {}, "clone": {"path": "<ROOT>/r/worker/job1/tree", "branch": "trunk", "base": "2510947ba90f6214c1d4231d478f198c7439b990", "guard": ["alternates", "entries", "git", "roots", "special"], "head": "2510947ba90f6214c1d4231d478f198c7439b990", "refs": ["refs/heads/trunk"]}, "state_in_sha256": "c5041eeb9ae305f58ba376e7aee0a0c59064c1c491580400e65bf63b264c2b16", "dirty_at_start": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json", "docs/ai-workflow/registry/wi-1-artifacts.json"], "state_entry_in_sha256": "e9c45e43e6026ad36923e395404e050234ae2934dc8eb51e22928d5f4c1631e4"}}]}
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan", "commands": true}]
+ok {"writes": [], "state": null, "commands": [["quiet", "git", "-C", "<ROOT>/r/worker/job1/tree", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], ["quiet", "git", "-C", "<ROOT>/r/worker/job1/tree", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"], ["quiet", "git", "-C", "<ROOT>/r/worker/job1/tree", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "for-each-ref", "--format=%(refname)"], ["quiet", "git", "-C", "<ROOT>/r/worker/job1/tree", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], ["quiet", "git", "-C", "<ROOT>/r/worker/job1/tree", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], ["quiet", "git", "-C", "<ROOT>/r/worker/job1/tree", "-c", "core.fsmonitor=false", "ls-files", "--others", "--exclude-standard", "-z"], ["quiet", "git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"]]}
+== ["sh", ". ./lib.sh; cd r/worker/job1/tree && echo w > worker.txt && git add worker.txt && git commit -q -m worker"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the plan role's clone has a commit or a ref it did not have", "evidence": {"head": "2abb904a3639e26425b72db422018a6fe698fbf7", "expected_head": "2510947ba90f6214c1d4231d478f198c7439b990", "refs": ["refs/heads/trunk"], "cause": "carry_unexpected_commit"}}
+== ["sh", ". ./lib.sh; cd r/worker/job1/tree && git reset -q --mixed 2510947ba90f6214c1d4231d478f198c7439b990 && rm worker.txt && git add -N docs/ai-workflow/registry/wi-1-artifacts.json"]
+ok ""
+== ["sh", ". ./lib.sh; git -C r/worker/job1/tree branch extra"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the plan role's clone has a commit or a ref it did not have", "evidence": {"head": "2510947ba90f6214c1d4231d478f198c7439b990", "expected_head": "2510947ba90f6214c1d4231d478f198c7439b990", "refs": ["refs/heads/extra", "refs/heads/trunk"], "cause": "carry_unexpected_commit"}}
+== ["sh", ". ./lib.sh; git -C r/worker/job1/tree branch -q -D extra"]
+ok ""
+== ["sh", ". ./lib.sh; cp r/worker/job1/tree/.git/config cfg; printf '[core]\\n\\tfsmonitor = /bin/true\\n' >> r/worker/job1/tree/.git/config"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone's .git changed: .git/config was changed during the run", "evidence": {"check": "guard", "entry": "config", "cause": "clone_git_changed"}}
+== ["sh", ". ./lib.sh; cp cfg r/worker/job1/tree/.git/config"]
+ok ""
+== ["sh", ". ./lib.sh; mkdir -p r/worker/job1/tree/.git/hooks; echo x > r/worker/job1/tree/.git/hooks/post-merge"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone's .git changed: .git/hooks/post-merge was added during the run", "evidence": {"check": "guard", "entry": "hooks/post-merge", "cause": "clone_git_changed"}}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.git/hooks/post-merge"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [], "state": null}
+== ["sh", ". ./lib.sh; cd r/worker/job1/tree && echo x > extra.txt && git add -N extra.txt"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone's intent-to-add set is not the carried-in one", "evidence": {"intent_to_add": ["docs/ai-workflow/registry/wi-1-artifacts.json", "extra.txt"], "expected": ["docs/ai-workflow/registry/wi-1-artifacts.json"], "cause": "carry_index_changed"}}
+== ["sh", ". ./lib.sh; cd r/worker/job1/tree && git reset -q extra.txt && rm extra.txt"]
+ok ""
+== ["sh", ". ./lib.sh; git -C r/worker/job1/tree add docs/ai-workflow/registry/wi-1-artifacts.json"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone's intent-to-add set is not the carried-in one", "evidence": {"intent_to_add": [], "expected": ["docs/ai-workflow/registry/wi-1-artifacts.json"], "cause": "carry_index_changed"}}
+== ["sh", ". ./lib.sh; git -C r/worker/job1/tree reset -q docs/ai-workflow/registry/wi-1-artifacts.json"]
+ok ""
+== ["sh", ". ./lib.sh; true"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone's intent-to-add set is not the carried-in one", "evidence": {"intent_to_add": [], "expected": ["docs/ai-workflow/registry/wi-1-artifacts.json"], "cause": "carry_index_changed"}}
+== ["sh", ". ./lib.sh; git -C r/worker/job1/tree add -N docs/ai-workflow/registry/wi-1-artifacts.json"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [], "state": null}
+== ["sh", ". ./lib.sh; echo x > r/worker/job1/tree/new.txt"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: new.txt", "evidence": {"paths": ["new.txt"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/new.txt"]
+ok ""
+== ["sh", ". ./lib.sh; echo c > r/worker/job1/tree/src.txt"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: src.txt", "evidence": {"paths": ["src.txt"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; git -C r/worker/job1/tree checkout -q -- src.txt"]
+ok ""
+== ["sh", ". ./lib.sh; echo o > r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "evidence": {"paths": [".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; echo feedback > r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"]
+ok ""
+== ["sh", ". ./lib.sh; echo o > r/worker/job1/tree/.ai-review/wi-1/feedback/EXTRA.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback/EXTRA.md", "evidence": {"paths": [".ai-review/wi-1/feedback/EXTRA.md"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/feedback/EXTRA.md"]
+ok ""
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "evidence": {"paths": [".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; echo feedback > r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"]
+ok ""
+== ["sh", ". ./lib.sh; mv r/worker/job1/tree/.ai-review/wi-1 away; mkdir away2; ln -s ../../../../../away r/worker/job1/tree/.ai-review/wi-1"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "evidence": {"paths": [".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1; mv away r/worker/job1/tree/.ai-review/wi-1"]
+ok ""
+== ["sh", ". ./lib.sh; mv r/worker/job1/tree/.ai-review/wi-1 away"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "evidence": {"paths": [".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; mv away r/worker/job1/tree/.ai-review/wi-1"]
+ok ""
+== ["sh", ". ./lib.sh; mv r/worker/job1/tree/.ai-review/wi-1/feedback away; echo x > r/worker/job1/tree/.ai-review/wi-1/feedback"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback, .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "evidence": {"paths": [".ai-review/wi-1/feedback", ".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"], "count": 2, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/feedback; mv away r/worker/job1/tree/.ai-review/wi-1/feedback"]
+ok ""
+== ["sh", ". ./lib.sh; echo x > r/worker/job1/tree/.ai-review/wi-1/stray.txt; mkdir -p r/worker/job1/tree/.ai-review/wi-1/deep/er; echo y > r/worker/job1/tree/.ai-review/wi-1/deep/er/f; echo z > r/worker/job1/tree/.ai-review/wi-1/feedback/a"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/deep/er/f, .ai-review/wi-1/feedback/a, .ai-review/wi-1/stray.txt", "evidence": {"paths": [".ai-review/wi-1/deep/er/f", ".ai-review/wi-1/feedback/a", ".ai-review/wi-1/stray.txt"], "count": 3, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; rm -r r/worker/job1/tree/.ai-review/wi-1/stray.txt r/worker/job1/tree/.ai-review/wi-1/deep r/worker/job1/tree/.ai-review/wi-1/feedback/a"]
+ok ""
+== ["sh", ". ./lib.sh; echo x > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/EXTRA.md; echo x > \"$(printf 'r/worker/job1/tree/.ai-review/wi-1/plan-inputs/x\\377')\"; mkdir \"$(printf 'r/worker/job1/tree/.ai-review/wi-1/d\\200')\"; echo x > \"$(printf 'r/worker/job1/tree/.ai-review/wi-1/d\\200')/f\""
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/d\\udc80/f, .ai-review/wi-1/plan-inputs/EXTRA.md, .ai-review/wi-1/plan-inputs/x\\udcff", "evidence": {"paths": [".ai-review/wi-1/d\\udc80/f", ".ai-review/wi-1/plan-inputs/EXTRA.md", ".ai-review/wi-1/plan-inputs/x\\udcff"], "count": 3, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; rm -r r/worker/job1/tree/.ai-review/wi-1/plan-inputs/[Ex]* r/worker/job1/tree/.ai-review/wi-1/d*"]
+ok ""
+== ["sh", ". ./lib.sh; ln -s /etc/hostname r/worker/job1/tree/.ai-review/wi-1/feedback/ln; mkfifo r/worker/job1/tree/.ai-review/wi-1/feedback/pipe"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback/ln, .ai-review/wi-1/feedback/pipe", "evidence": {"paths": [".ai-review/wi-1/feedback/ln", ".ai-review/wi-1/feedback/pipe"], "count": 2, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/feedback/ln r/worker/job1/tree/.ai-review/wi-1/feedback/pipe"]
+ok ""
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md; ln -s ../plan-inputs/REVIEW_REQUEST.md r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "evidence": {"paths": [".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md; echo feedback > r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"]
+ok ""
+== ["sh", ". ./lib.sh; truncate -s 8388609 r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "evidence": {"paths": [".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; echo feedback > r/worker/job1/tree/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"]
+ok ""
+== ["sh", ". ./lib.sh; cd r/worker/job1/tree; for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21; do echo > n$n; done"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: n1, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19, n2, n20, n21, n3, n4, n5, n6, n7, n8", "evidence": {"paths": ["n1", "n10", "n11", "n12", "n13", "n14", "n15", "n16", "n17", "n18", "n19", "n2", "n20", "n21", "n3", "n4", "n5", "n6", "n7", "n8"], "count": 21, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/n*"]
+ok ""
+== ["sh", ". ./lib.sh; cd r/worker/job1/tree && git rm -q --cached src.txt"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone differs from the carried-in state outside the carry set: src.txt", "evidence": {"paths": ["src.txt"], "count": 1, "cause": "carry_out_of_set"}}
+== ["sh", ". ./lib.sh; cd r/worker/job1/tree && git reset -q src.txt"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [], "state": null}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; ln -s /etc/hostname r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; rm -rf r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; echo request > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; truncate -s 8388609 r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md' is refused: 8388609 bytes, over 8388608", "evidence": {"detail": "bound", "path": ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "size": 8388609, "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; rm -rf r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; echo request > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; printf -- '-----BEGIN PRIVATE KEY-----\\nzzz' > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md' is refused: it holds a private-key armour line", "evidence": {"detail": "armour", "path": ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; rm -rf r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; echo request > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; mkfifo r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md' is refused: not a regular file", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; rm -rf r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; echo request > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; mkdir r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md' is refused: not a regular file", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; rm -rf r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; echo request > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; true"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md' is refused: a carried member is gone from the clone", "evidence": {"detail": "absent", "path": ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; rm -rf r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; echo request > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["sh", ". ./lib.sh; echo out > secret; rm r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; ln secret r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [[".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "54034ac5c6e9ea95734ec2b729fd6d62abf64af34a9f9ce5d466cb788191a73d", 420]], "state": null}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; echo request > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["sh", ". ./lib.sh; chmod 755 r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [], "state": null}
+== ["sh", ". ./lib.sh; chmod 644 r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md"]
+ok ""
+== ["sh", ". ./lib.sh; echo new > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; chmod 700 r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; echo p > r/worker/job1/tree/docs/ai-workflow/PLAN.md; chmod 640 r/worker/job1/tree/docs/ai-workflow/PLAN.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [["docs/ai-workflow/PLAN.md", "fd6641673e7f3bf6e80e4bc5401fcb2821a1e117206c8e1c65cef23a58dc37ff", 420], [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "7aa7a5359173d05b63cfd682e3c38487f3cb4f7f1d60659fe59fab1505977d4c", 493]], "state": null}
+== ["sh", ". ./lib.sh; echo request > r/worker/job1/tree/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; echo 'plan revised' > r/worker/job1/tree/docs/ai-workflow/PLAN.md"]
+ok ""
+== ["sh", ". ./lib.sh; cd r/worker/job1/tree/.ai-review/wi-1; for d in current.staging-x current.old-y current.rejected-z .pin.staging-1 review-baselines REJECTED; do mkdir $d; echo w > $d/f; done; echo w > current/MANIFEST.md; rm -r current/files; echo w > AMENDMENT_DIFF.patch"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [], "state": null}
+== ["sh", ". ./lib.sh; mv m/docs/ai-workflow/PLAN.md kept; echo op > m/docs/ai-workflow/PLAN.md; echo op > m/docs/ai-workflow/registry/wi-1-registry.json"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository's members changed while the worker ran: docs/ai-workflow/PLAN.md, docs/ai-workflow/registry/wi-1-registry.json", "evidence": {"paths": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json"], "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; mv kept m/docs/ai-workflow/PLAN.md; git -C m checkout -q docs/ai-workflow/registry/wi-1-registry.json"]
+ok ""
+== ["sh", ". ./lib.sh; rm m/docs/ai-workflow/PLAN.md; mkdir m/docs/ai-workflow/PLAN.md"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path 'docs/ai-workflow/PLAN.md' is refused: not a regular file", "evidence": {"detail": "kind", "path": "docs/ai-workflow/PLAN.md", "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; rmdir m/docs/ai-workflow/PLAN.md; echo 'plan revised' > m/docs/ai-workflow/PLAN.md"]
+ok ""
+== ["sh", ". ./lib.sh; git -C m reset -q docs/ai-workflow/registry/wi-1-artifacts.json"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed intent-to-add set changed while the worker ran", "evidence": {"cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; git -C m add -N docs/ai-workflow/registry/wi-1-artifacts.json"]
+ok ""
+== ["sh", ". ./lib.sh; cp m/docs/ai-workflow/WORKFLOW_STATE.json kept; entry m/docs/ai-workflow/WORKFLOW_STATE.json 'i[\"wi-1\"][\"state_revision\"] = 7'"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "this item's entry of the managed state file changed while the worker ran", "evidence": {"paths": ["docs/ai-workflow/WORKFLOW_STATE.json"], "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; entry m/docs/ai-workflow/WORKFLOW_STATE.json 'del i[\"wi-1\"][\"state_revision\"]; i[\"other\"][\"phase\"] = \"DONE\"'"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [], "state": null}
+== ["sh", ". ./lib.sh; rm m/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "this item's entry of the managed state file changed while the worker ran", "evidence": {"paths": ["docs/ai-workflow/WORKFLOW_STATE.json"], "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; echo x > m/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "this item's entry of the managed state file changed while the worker ran", "evidence": {"paths": ["docs/ai-workflow/WORKFLOW_STATE.json"], "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cp kept m/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [], "state": null}
+== ["sh", ". ./lib.sh; rm r/worker/job1/tree/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path 'docs/ai-workflow/WORKFLOW_STATE.json' is refused: a carried member is gone from the clone", "evidence": {"detail": "absent", "path": "docs/ai-workflow/WORKFLOW_STATE.json", "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; cp kept r/worker/job1/tree/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan", "faults": [{"when": "quiet git", "exit": 128, "stderr": "kept: one"}]}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone could not be read: git symbolic-ref failed (exit 128): kept: one", "evidence": {"argv": ["git", "-C", "<ROOT>/r/worker/job1/tree", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "kept: one", "cause": "clone_git_changed"}}
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan", "faults": [{"when": "m/r", "missing": true}, {"when": "ls-files --others", "missing": true}]}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone could not be read: git ls-files could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "-C", "<ROOT>/r/worker/job1/tree", "-c", "core.fsmonitor=false", "ls-files", "--others", "--exclude-standard", "-z"], "cause": "clone_git_changed"}}
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan", "faults": [{"when": "<ROOT>/m ", "exit": 1, "stderr": "kept: managed"}]}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone could not be read: git status failed (exit 1): kept: managed", "evidence": {"argv": ["git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], "exit_code": 1, "stderr": "kept: managed", "cause": "clone_git_changed"}}
+== ["sh", ". ./lib.sh; mv r/worker/job1/tree/.git gone"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone is gone before the carry out finished", "evidence": {"clone": "<ROOT>/r/worker/job1/tree", "not_written": [], "cause": "carry_clone_gone"}}
+== ["sh", ". ./lib.sh; mv gone r/worker/job1/tree/.git"]
+ok ""
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+ok {"writes": [], "state": null}
+== ["remove_carry", "<ROOT>/r"]
+ok null
+== ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the clone is gone before the carry out finished", "evidence": {"clone": "<ROOT>/r/worker/job1/tree", "not_written": [], "cause": "carry_clone_gone"}}

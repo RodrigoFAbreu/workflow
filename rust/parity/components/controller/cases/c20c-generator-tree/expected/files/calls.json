@@ -1,0 +1,478 @@
+{
+ "files": [
+  {
+   "write": "stub.sh",
+   "text": "#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(git rev-parse --show-toplevel)\"\nprintf '%s\\n' \"$@\" > .ai-review/args\nif [ -f .ai-review/do.sh ]; then . .ai-review/do.sh; fi\n"
+  },
+  {
+   "write": "record.py",
+   "text": "import hashlib, json, pathlib, sys\nnames = sorted(p.name for p in pathlib.Path('scripts').iterdir() if p.is_file())\nmanaged = {f'scripts/{n}': {'sha256': hashlib.sha256(pathlib.Path('scripts', n).read_bytes()).hexdigest()} for n in names}\nmanaged['docs/x.md'] = {'sha256': 1}\nexec(sys.argv[1] if len(sys.argv) > 1 else '')\npathlib.Path('.workflow-manager/installation.json').write_text(json.dumps({'managed': managed}))\n"
+  },
+  {
+   "write": "new.sh",
+   "text": "set -e\ncd \"$(dirname \"$0\")\"\nchmod -R u+rwX repo 2>/dev/null || true; rm -rf repo real outside; mkdir repo outside; echo CANARY > outside/canary.txt; cd repo\ngit init -q -b main --template= .\nmkdir -p scripts src .workflow-manager .ai-review/wi-1/current .ai-review/wi-1/plan-inputs\ncp ../stub.sh scripts/prepare-ai-review.sh\nchmod 755 scripts/prepare-ai-review.sh\necho 'VALUE = 1' > scripts/workflow_x.py\necho .ai-review/ > .gitignore; echo a > src/a.txt; echo x > .ai-review/keep\npython3 ../record.py\ngit add -A; git commit -q -m base; git tag base\n"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "sh new.sh; cd repo"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nmkdir scripts/__pycache__ scripts/.hidden; echo x > scripts/__pycache__/x.pyc; echo x > scripts/.hidden/y; ln -s none scripts/.link"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho x >> scripts/workflow_x.py"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm scripts/workflow_x.py"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nln -sfn ../src/a.txt scripts/workflow_x.py"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm scripts/workflow_x.py; mkdir scripts/workflow_x.py"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm scripts/workflow_x.py; mkfifo scripts/workflow_x.py"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nchmod 000 scripts/workflow_x.py"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm scripts/*; echo x > scripts/other"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nmv scripts real; ln -s real scripts"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm -r scripts; echo x > scripts"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm -r scripts"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nchmod 000 scripts"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nchmod 300 scripts"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho x > scripts/sitecustomize.py"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho x > scripts/secrets.py"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho x > scripts/workflow_x.pyc"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho x > scripts/ext.cpython-312-x86_64-linux-gnu.so"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nmkdir scripts/pkg"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nln -s ../src scripts/linked"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\ni=10; while [ $i -lt 40 ]; do echo x > scripts/f$i; i=$((i+1)); done"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho x > \"$(printf 'scripts/n\\377')\"; echo x > \"$(printf 'scripts/n\\356\\200\\200')\"; echo x > \"$(printf 'scripts/n\\360\\237\\230\\200')\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho '{not json' > .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nprintf '\\377' > .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nprintf '\\357\\273\\277{}' > .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nln -sfn ../src/a.txt .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm -r .workflow-manager"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nmv .workflow-manager real; ln -s real .workflow-manager"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm -r .workflow-manager; echo x > .workflow-manager"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nrm .workflow-manager/installation.json; mkdir .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nchmod 000 .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho '[]' > .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho '{}' > .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho '{\"managed\": []}' > .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho '{\"managed\": {}}' > .workflow-manager/installation.json"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"del managed['scripts/prepare-ai-review.sh']\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/pkg/mod.py'] = {'sha256': '0' * 64}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/'] = {'sha256': '0' * 64}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/.'] = {'sha256': '0' * 64}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/..'] = {'sha256': '0' * 64}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x\\\\0y'] = {'sha256': '0' * 64}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/../src/a.txt'] = {'sha256': '0' * 64}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/missing.py'] = {'sha256': '0' * 64}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/it\\'s'] = {'sha256': '0' * 64}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = {'sha256': 'short'}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = {'sha256': 1}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = {}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = None\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = 'x'\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = {'sha256': '\u00e9' * 64}\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\necho x > scripts/new.py; python3 ../record.py \"managed['scripts/workflow_x.py']['sha256'] = managed['scripts/workflow_x.py']['sha256'].upper()\""
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py; rm scripts/workflow; ln -s ../src/a.txt scripts/workflow; echo x > scripts/workflow.bak"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py; echo echo evil >> scripts/workflow"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py; rm scripts/workflow"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py; echo x > scripts/workflow.bak"
+  ],
+  [
+   "tree",
+   "$root/repo"
+  ],
+  [
+   "tree",
+   "$root/nowhere"
+  ]
+ ]
+}

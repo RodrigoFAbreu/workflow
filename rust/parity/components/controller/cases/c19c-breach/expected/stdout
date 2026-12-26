@@ -1,0 +1,676 @@
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; echo x > \"$clone/.git/hooks/pre-commit\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/hooks/pre-commit was added during the run"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; echo x > \"$clone/.git/commondir\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/commondir was added during the run"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; git config core.pager x\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/config was changed during the run"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; ln -s x \"$clone/.git/objects/link\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/objects/link is a symlink or a special file (after the run)"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; mkdir -p \"$clone/.git/objects/info\"; echo x > \"$clone/.git/objects/info/alternates\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/objects/info/alternates (or http-alternates) exists (after the run)"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; mkdir \"$clone/sub\"; echo x > \"$clone/sub/.git\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["nested: the worktree holds a nested git entry (sub/.git)"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; mkdir -p \"$clone/a/b/.git\"; echo x > \"$clone/.git/hooks/post-commit\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/hooks/post-commit was added during the run", "nested: the worktree holds a nested git entry (a/b/.git)"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; rm -r \"$clone/.git\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: the worktree's .git is missing (after the run), not a directory"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; rm -r \"$clone\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: the worktree's .git is missing (after the run), not a directory", "nested: [Errno 2] No such file or directory: '<ROOT>/rt/worker/job1/tree'"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; chmod 000 \"$clone/.git\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: cannot read <ROOT>/rt/worker/job1/tree/.git/objects: [Errno 13] Permission denied: '<ROOT>/rt/worker/job1/tree/.git/objects'"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "chmod -R u+rwX rt/worker"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; mkdir \"$clone/dark\"; chmod 000 \"$clone/dark\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["nested: [Errno 13] Permission denied: '<ROOT>/rt/worker/job1/tree/dark'"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "chmod -R u+rwX rt/worker"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho x > \"$clone/.git/hooks/post-commit\"; sleep 60\nEND"]
+ok ""
+== ["launch", {"timeout": 4}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: -9
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/hooks/post-commit was added during the run"]
+  diagnosis.detail: "the worker did not finish within 4 seconds"
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho x > \"$clone/.git/hooks/post-commit\"; echo bad >&2; exit 4\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 4
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: "bad\n"
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/hooks/post-commit was added during the run"]
+  diagnosis.detail: "bad"
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho x > \"$clone/.git/hooks/post-commit\"; cp \"$here/limit-full.jsonl\" \"$day/rollout-1.jsonl\"; rm \"$day/rollout-2.jsonl\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  diagnosis.subagents: []
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/hooks/post-commit was added during the run"]
+  diagnosis.detail: "\"usage_limit_exceeded\""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho x > \"$clone/.git/hooks/post-commit\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/hooks/post-commit was added during the run"]
+  diagnosis.detail: "codex exec exited 0 but wrote no final message"
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; mkdir -p \"$clone/.git/ai-workflow/checkpoint-claims/x\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/abc.json\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/x/y.json\"; echo 1 > \"$clone/.git/ai-workflow/ab
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/ai-workflow was added during the run"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; mkdir -p \"$clone/.git/ai-workflow/checkpoint-claims/x\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/abc.json\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/x/y.json\"; echo 1 > \"$clone/.git/ai-workflow/ab
+ok ""
+== ["launch", {"workflow_metadata": true}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; mkdir -p \"$clone/.git/ai-workflow/checkpoint-claims/x\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/abc.json\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/x/y.json\"; echo 1 > \"$clone/.git/ai-workflow/ab
+ok ""
+== ["launch", {"workflow_metadata": false}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/ai-workflow was added during the run"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; mkdir -p \"$clone/.git/ai-workflow/checkpoint-claims/x\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/abc.json\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/x/y.json\"; echo 1 > \"$clone/.git/ai-workflow/ab
+ok ""
+== ["launch", {"workflow_metadata": true}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/hooks/pre-commit was added during the run"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; ln -s x \"$clone/.git/ai-workflow\"\nEND"]
+ok ""
+== ["launch", {"workflow_metadata": true}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/ai-workflow is symlink (after the run), not a directory"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; true\nEND"]
+ok ""
+== ["sh", "ln -s nowhere rt/worker/job1/tree/.git/link"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/link is a symlink or a special file (before the run)"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "mkdir -p rt/worker/job1/tree/.git/ai-workflow"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\n. \"$here/git.sh\"; echo ok > \"$say\"; mkdir -p \"$clone/.git/ai-workflow/checkpoint-claims/x\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/abc.json\"; echo 1 > \"$clone/.git/ai-workflow/checkpoint-claims/x/y.json\"; echo 1 > \"$clone/.git/ai-workflow/ab
+ok ""
+== ["launch", {"workflow_metadata": true}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "ls -A rt/worker/job1/codex-home"]
+ok "config.toml"
+ok "sessions"
+ok ""

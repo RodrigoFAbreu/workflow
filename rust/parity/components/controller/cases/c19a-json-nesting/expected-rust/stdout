@@ -1,0 +1,4 @@
+== ["sh", "sed \"s/\\\"@\\\"/$(cat a/deep)/\" a/other > bin/answer.txt; touch bin/quiet"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 10]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command did not run", "evidence": {"check": "effective", "value": ""}}

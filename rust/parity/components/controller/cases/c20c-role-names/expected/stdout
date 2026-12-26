@@ -1,0 +1,29 @@
+== ["constants"]
+ok CAUSES ["special_file", "submodule", "credential_input", "path_escape", "input_over_bound", "verdict_over_bound", "verdict_unparsed", "credential_in_verdict", "read_only_violated"]
+ok MAX_INPUT_PATHS 2000
+ok MAX_INPUT_BYTES 67108864
+ok MAX_INPUT_FILE_BYTES 8388608
+ok MAX_VERDICT_BYTES 1048576
+ok NOT_STARTED "CodexReviewNotStarted"
+ok WORKER_FAILED "CodexReviewWorkerFailed"
+ok REFUSED "CodexReviewRefused"
+ok STATE_IDENTITY_CHANGED "ReviewStateIdentityChanged"
+ok RELEASE_CHANGED "workflow_release_changed"
+ok RECORD_REFUSED "CodexReviewRecordRefused"
+ok RECORD_PENDING "CodexReviewRecordPending"
+ok RECORDED "CodexReviewRecorded"
+ok NOT_RECORDED "CodexReviewNotRecorded"
+ok RECORD_INTERRUPTED "CodexReviewRecordInterrupted"
+ok OPERATOR_ABANDONED "OperatorAbandoned"
+ok STAGES_IN_ORDER ["preparing", "recording", "recorded"]
+ok RECOVERY_PATHS ["resume", "abandon", "drift"]
+ok REVIEW_SCOPES ["changes", "full"]
+ok STATUSES ["APPROVE", "REVISE", "BLOCK"]
+== ["credential_names", ["a/auth.json", ".env", "x/.env.local", ".env.", "k.pem", "k.key", "a/.pem", "id_rsa", "id_ed25519", ".claude.json", ".credentials.json", ".claude/settings.json", "a/.claude/settings.local.json", "d/.ssh/x", "d/.aws/x/y", ".codex/x", {"hex": "2e7373682fff"}, {"hex": "ff2e6b6579"}]]
+ok [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+== ["credential_names", ["docs/notes.md", "", "/", "auth.json/x", "AUTH.JSON", ".envrc", "id_rsa.pub", "k.pem.txt", ".ssh", "x/.codex", "a.ssh/x", "settings.json", ".claude/x/settings.json", ".claude/settings", ".claude/my-settings.json", "key"]]
+ok [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+== ["armour", ["-----BEGIN OPENSSH PRIVATE KEY-----", "x\n-----BEGIN PRIVATE KEY-----\n", "-----BEGIN RSA PRIVATE KEY-----x", "--------BEGIN OPENSSH PRIVATE KEY--------", "-----BEGIN A B 2 PRIVATE KEY-----", "-----BEGIN PRIVATE KEY PRIVATE KEY-----", "-----BEGIN x-----BEGIN OPENSSH PRIVATE KEY-----", "-----BEGIN-----BEGIN OPENSSH PRIVATE KEY-----", {"hex": "ff2d2d2d2d2d424547494e204f50454e53534820505
+ok [true, true, true, true, true, true, true, true, true]
+== ["armour", ["", "-", "-----BEGIN", "-----BEGIN PRIVATE KEY", "-----BEGIN PRIVATE KEY----", "----BEGIN PRIVATE KEY-----", "-----BEGINPRIVATE KEY-----", "-----BEGINRSA PRIVATE KEY-----", "-----BEGIN  PRIVATE KEY-----", "-----BEGIN RSA  PRIVATE KEY-----", "-----BEGIN rsa PRIVATE KEY-----", "-----BEGIN PUBLIC KEY-----", "-----BEGIN RSA\nPRIVATE KEY-----", "-----BEGIN RSA-1 PRIVATE KEY-----", "-----BEG
+ok [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]

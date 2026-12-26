@@ -1,0 +1,9 @@
+{"commands": "commands", "files": [
+    {"write": "commands/ok.md", "text": "---\ndescription: Plain.\nargument-hint: \"[id]\"\nstate_writer: false\nreview-subject: none\n---\nBody $ARGUMENTS and again $ARGUMENTS.\n"}
+], "calls": [
+    ["render_each", ["", "SENTINEL-ARG"]],
+    ["render_spelled", "ok", ["accept-milestone", "adopt-gate-policy", "approve-review", "archive-finished-item", "prune-archives", "recover-implementation-provenance", "release-checkpoint-start", "request-plan-amendment", "resume-implementation", "retire-legacy-work-item", "satisfy-gate"], ["{n}", "/{n}", "`/{n}`", "/{n},", "/{n}.", "/{n};", "/{n}:", "/{n})", "/{n}...", "run /{n}\nnext", "/{n}!", "/{n}?", "/{n}>", "/{n}/", "/{n}&", "/{n}\\", "/{n}\u2014", "(/{n})", "\"/{n}\"", "'/{n}'", "[/{n}]", "{/{n}}", "(`/{n}`)", "\u201c/{n}\u201d", "--x=/{n}", "x=/{n}", "/{n}=x", "<{n}>", "<{n}/>", "*/{n}*", "**/{n}**", "_/{n}_", "!/{n}", "?/{n}", "-/{n}", "|/{n}|", "@/{n}", "#/{n}", "$/{n}", "run /{n}!", "~/{n}", "--{n}", "see {n}.", "foo/{n}-bar", "docs/ai-workflow/{n}.md", "{n}.md", "x{n}", "{n}er", "pre-{n}-notes", "./{n}", "../{n}", "../../{n}", "a/{n}", "./a/{n}", "\u00e9{n}"]],
+    ["render_spelled", "milestone-plan", ["accept-milestone", "adopt-gate-policy", "approve-review", "archive-finished-item", "prune-archives", "recover-implementation-provenance", "release-checkpoint-start", "request-plan-amendment", "resume-implementation", "retire-legacy-work-item", "satisfy-gate"], ["/{n}", "see {n}."]],
+    ["sh", "sed 's/^disable-model-invocation: true$/disable-model-invocation: \"true\"/; /workflow_state[.].*confirmation/d' commands/prune-archives.md > commands/prune-copy.md; diff commands/prune-archives.md commands/prune-copy.md | wc -l"],
+    ["render", "prune-copy", "", "$root/commands"]
+]}

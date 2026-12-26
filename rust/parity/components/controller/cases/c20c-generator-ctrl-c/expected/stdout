@@ -1,0 +1,32 @@
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho ran > .ai-review/ran\nEND"]
+ok ""
+== ["run", {"ctrl_c": true, "progress": {"started": {"sh": "kill -INT $PPID"}}}]
+ended raised "KeyboardInterrupt: "
+event "checked"
+event "started"
+== ["sh", "cd repo; ls .ai-review; git status --porcelain"]
+ok "do.sh"
+ok "keep"
+ok "wi-1"
+ok ""
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho x > scripts/new; kill -INT $PPID; sleep 5\nEND"]
+ok ""
+== ["run", {"ctrl_c": true}]
+ended raised "KeyboardInterrupt: "
+event "checked"
+event "started"
+== ["sh", "cd repo; ls .ai-review; git status --porcelain"]
+ok "args"
+ok "do.sh"
+ok "keep"
+ok "wi-1"
+ok "?? scripts/new"
+ok ""
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho again\nEND"]
+ok ""
+== ["run", {"ctrl_c": true}]
+ended ok returncode 0
+ended ok stdout_tail "again\n"
+ended ok stderr_tail ""
+event "checked"
+event "started"

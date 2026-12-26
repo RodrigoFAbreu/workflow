@@ -1,0 +1,147 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s1/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s1/m", "s1", "<ROOT>/s1/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s2/rt/worker/job1/tree && mkdir -p $(dirname f0.txt) && echo '0' > f0.txt && git add -f f0.txt && git commit -q -m c0 && mkdir -p $(dirname f1.txt) && echo '1' > f1.txt && git add -f f1.txt && git commit -q -m c1 && mkdir -p $(dirname f2.txt) && echo '2' > f2.txt && git add -f f2.txt && g
+ok ""
+== ["sh", "cd s2/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s2/m", "s2", "<ROOT>/s2/rt", "job1", {"clone_kept": true}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c3898a6a17719f8851909b836aea4fd0a484bc01", "commits": ["7c590a95dc99a5584092dee829a5e600166155a4", "c1f5ed80aa9a0abf239c19074342c547a3bd724e", "c3898a6a17719f8851909b836aea4fd0a484bc01"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": []}, "intents": ["c3898a6a17719f8851909b836aea4fd0a484bc01"]}
+== ["sh", "cd s2/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "c3898a6a17719f8851909b836aea4fd0a484bc01"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c3898a6a17719f8851909b836aea4fd0a484bc01"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s3/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s3/m", "s3", "<ROOT>/s3/rt", "job1", {}]
+ok {"landing": {"outcome": "nothing", "cause": "nothing_to_land", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": []}, "intents": []}
+== ["sh", "cd s3/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s4"]
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s4/rt/worker/job1/tree && ln -s ../../nowhere link && git add link && git commit -q -m link"]
+ok ""
+== ["sh", "cd s4/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s4/m", "s4", "<ROOT>/s4/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "b3ec498f3b8fb66d643aa28cc2d54a48a7fc9d3a", "commits": ["b3ec498f3b8fb66d643aa28cc2d54a48a7fc9d3a"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["b3ec498f3b8fb66d643aa28cc2d54a48a7fc9d3a"]}
+== ["sh", "cd s4/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "b3ec498f3b8fb66d643aa28cc2d54a48a7fc9d3a"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk b3ec498f3b8fb66d643aa28cc2d54a48a7fc9d3a"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s5"]
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s5/rt/worker/job1/tree && echo p > plain.txt && git add plain.txt && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git commit -q -m plain"]
+ok ""
+== ["sh", "cd s5/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s5/m", "s5", "<ROOT>/s5/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "83e5d5929c5f34346d58eff967b1e952eed7fe20", "commits": ["83e5d5929c5f34346d58eff967b1e952eed7fe20"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["83e5d5929c5f34346d58eff967b1e952eed7fe20"]}
+== ["sh", "cd s5/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "83e5d5929c5f34346d58eff967b1e952eed7fe20"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 83e5d5929c5f34346d58eff967b1e952eed7fe20"
+ok "tree"
+ok ""
+== ["sh", "git -C s5/m log -1 --format='%an <%ae>, %cn <%ce>'"]
+ok "Codex worker <codex-worker@controller.invalid>, Codex worker <codex-worker@controller.invalid>"
+ok ""
+== ["sh", "cp -r t s6"]
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s6/rt/worker/job1/tree && git commit -q --allow-empty -m empty"]
+ok ""
+== ["sh", "cd s6/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s6/m", "s6", "<ROOT>/s6/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "755db295c508b3affb0b499bdcc50d8228cdff15", "commits": ["755db295c508b3affb0b499bdcc50d8228cdff15"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["755db295c508b3affb0b499bdcc50d8228cdff15"]}
+== ["sh", "cd s6/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "755db295c508b3affb0b499bdcc50d8228cdff15"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 755db295c508b3affb0b499bdcc50d8228cdff15"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s7"]
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s7/rt/worker/job1/tree && mkdir -p $(dirname scripts/evil.py) && echo 'w' > scripts/evil.py && git add -f scripts/evil.py && git commit -q -m work && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo 'no state' > docs/ai-workflow/WORKFLOW_STATE.json && git add -f docs/ai-wo
+ok ""
+== ["sh", "cd s7/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s7/m", "s7", "<ROOT>/s7/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "1213f04d49b503f37187e0b69e8bd5584d149dee", "commits": ["f301f4d02269025d6fdd4a5df891bae078c54d75", "1213f04d49b503f37187e0b69e8bd5584d149dee"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["1213f04d49b503f37187e0b69e8bd5584d149dee"]}
+== ["sh", "cd s7/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "1213f04d49b503f37187e0b69e8bd5584d149dee"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 1213f04d49b503f37187e0b69e8bd5584d149dee"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s8"]
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s8/rt/worker/job1/tree && echo x > 'a \"b\".txt' && printf y > \"$(printf 'c\\nd\\377')\" && git add -A && git commit -q -m names"]
+ok ""
+== ["sh", "cd s8/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s8/m", "s8", "<ROOT>/s8/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "ae5cfe3f15be0e76cb30fc7a1c7f208a24da2af2", "commits": ["ae5cfe3f15be0e76cb30fc7a1c7f208a24da2af2"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["ae5cfe3f15be0e76cb30fc7a1c7f208a24da2af2"]}
+== ["sh", "cd s8/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "ae5cfe3f15be0e76cb30fc7a1c7f208a24da2af2"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk ae5cfe3f15be0e76cb30fc7a1c7f208a24da2af2"
+ok "tree"
+ok ""

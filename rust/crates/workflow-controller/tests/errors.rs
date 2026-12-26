@@ -267,7 +267,15 @@ const EXPECTED: &[(&str, &str, Option<&str>)] = &[
         "COMMAND_RENDER_REFUSED",
         Some("ControllerError"),
     ),
+    (
+        "CodexReviewRecoveryError",
+        "CodexReviewRecoveryError",
+        Some("ControllerError"),
+    ),
 ];
+/// The last one is not of `errors.py`.
+const OF_ERRORS_PY: usize = EXPECTED.len() - 1;
+
 #[test]
 fn plain_table() {
     let actual: Vec<_> = ALL
@@ -316,7 +324,7 @@ for n in p.body:
         String::from_utf8_lossy(&output.stderr)
     );
     let actual = String::from_utf8(output.stdout).expect("Python output is UTF-8");
-    let expected: String = EXPECTED
+    let expected: String = EXPECTED[..OF_ERRORS_PY]
         .iter()
         .map(|(name, code, parent)| format!("{name}\t{code}\t{}\n", parent.unwrap_or("")))
         .collect();

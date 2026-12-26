@@ -1,0 +1,13 @@
+{"calls": [
+  ["sh", "managed m; clean m; mv m m0"],
+  ["sh", "rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\necho pending > src.txt; git commit -q -am 'pending entry'; git rev-parse HEAD\nEOF"],
+  ["commit_pending", "$root/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}],
+  ["compute", "impl", "$root/m", "wi-1", "apply-implementation-review", {}],
+  ["start_block", "b", "impl", "2510947ba90f6214c1d4231d478f198c7439b990", "2d2bdc198f01f63a6469fbd7f161c4d9a3735df0"],
+  ["carry_in", "b", {"root": "$root/m", "runtime": "$root/r", "set": "impl"}],
+  ["sh", "git -C r/worker/job1/tree rev-parse HEAD"],
+  ["remove_carry", "$root/r"],
+  ["sh", "git -C m -c core.hooksPath=/dev/null commit -q --allow-empty -m moved"],
+  ["start_block", "c", "impl", "2510947ba90f6214c1d4231d478f198c7439b990", "2d2bdc198f01f63a6469fbd7f161c4d9a3735df0"],
+  ["carry_in", "c", {"root": "$root/m", "runtime": "$root/r", "set": "impl"}]
+]}

@@ -1,0 +1,6 @@
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/op"], null]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/op contains the operator's home (<ROOT>/op)", "evidence": {"check": "roots", "entry": "<ROOT>/op"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/op/tools"], null]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/usr"], null]
+ok null

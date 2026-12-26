@@ -586,6 +586,8 @@ pub enum GitError {
     /// (a NUL in an argument, the working directory or an environment name or value) and
     /// `illegal environment variable name` (a name with `=`).
     Value(&'static str),
+    /// `KeyboardInterrupt`: a Ctrl-C ended the wait for the child, which was then killed.
+    Interrupted,
 }
 
 impl GitError {
@@ -618,6 +620,7 @@ impl GitError {
             GitError::Decode(..) => "UnicodeDecodeError",
             GitError::Runtime(_) => "RuntimeError",
             GitError::Value(_) => "ValueError",
+            GitError::Interrupted => "KeyboardInterrupt",
         }
     }
 }
@@ -655,6 +658,7 @@ impl std::fmt::Display for GitError {
             GitError::Decode(e, _) => e.fmt(f),
             GitError::Runtime(m) => f.write_str(m),
             GitError::Value(m) => f.write_str(m),
+            GitError::Interrupted => Ok(()),
         }
     }
 }

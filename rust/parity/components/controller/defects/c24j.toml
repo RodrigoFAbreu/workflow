@@ -20,3 +20,10 @@ kind = "divergence"
 description = "D-031: an answer of the notification server that starts with an empty line. Python takes the empty line for the status line, and records an internal error (BadStatusLine). The shared HTTPS client skips empty lines before the status line, so the notice counts by the answer that follows."
 link = "rust/crates/workflow-platform/docs/HTTPS.md"
 cases = ["c24j-notify-empty-line"]
+
+[[defect]]
+id = "DIV-CONTROLLER-GENERATOR-CHILDREN"
+kind = "divergence"
+description = "D-034: the generator of a bundle runs in a session of its own, which a Ctrl-C ends as a whole. Python ends the generator itself."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c24j-generator-child"]

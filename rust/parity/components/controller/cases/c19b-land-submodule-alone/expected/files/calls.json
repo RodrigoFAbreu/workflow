@@ -1,0 +1,9 @@
+{"op": "codex_worker_landing.run", "calls": [
+    ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init && git init -q --initial-branch=trunk ../up && (cd ../up && echo u > u.txt && git add u.txt && git commit -q -m u1) && git clone -q ../up sub && printf '[submodule \"sub\"]\\n\\tpath = sub\\n\\turl = ../up\\n' > .gitmodules && git add .gitmodules sub 2>/dev/null && git config submodule.sub.url \"$PWD/../up\" && git config submodule.sub.active true && git commit -q -m sub"],
+    ["sh", "cp -r t s1"],
+    ["prepare", "s1", "$root/s1/m", "$root/s1/rt", "job1", "fda3930a96d276927f513aad46e49fcdf431919f", false],
+    ["sh", "cd s1/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"],
+    ["sh", "cd s1/m && git config fetch.recurseSubmodules true && git config submodule.recurse true && (cd ../up && echo u2 > u.txt && git commit -q -a -m u2) && cp .git/index .git/config .."],
+    ["land", "$root/s1/m", "s1", "$root/s1/rt", "job1", {}],
+    ["sh", "cd s1/m && git rev-parse HEAD && git status --porcelain && cd sub && git rev-parse HEAD && git for-each-ref && git cat-file -e $(git -C ../../up rev-parse HEAD) 2>/dev/null || echo the new commit is not here"]
+]}

@@ -1,0 +1,148 @@
+== ["sh", ". ./lib.sh; managed m"]
+ok ""
+== ["compute", "plan", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+ok {"role": "apply-plan-review", "stage": "plan", "work_item_id": "wi-1", "members": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["compute", "impl", "<ROOT>/m", "wi-1", "apply-implementation-review", {}]
+ok {"role": "apply-implementation-review", "stage": "implementation", "work_item_id": "wi-1", "members": [".ai-review/wi-1/current/REVIEW_REQUEST.md", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", ".ai-review/wi-1/current/TEST_RESULTS.md", ".ai-review/wi-1/current/CONTEXT_FILES.txt", ".ai-review/wi-1/current/PLAN.md"], "named": [], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["compute", "self", "<ROOT>/m", "wi-1", "milestone-implement-self-review", {}]
+ok {"role": "milestone-implement-self-review", "stage": "implementation", "work_item_id": "wi-1", "members": [".ai-review/wi-1/current/REVIEW_REQUEST.md", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", ".ai-review/wi-1/current/TEST_RESULTS.md", ".ai-review/wi-1/current/CONTEXT_FILES.txt", ".ai-review/wi-1/current/PLAN.md"], "named": [], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-nothing", {}]
+raised "ValueError: role must be one of ('apply-plan-review', 'apply-implementation-review', 'milestone-implement-self-review'), not 'apply-nothing'"
+== ["compute", "x", "<ROOT>/m", "wi-1", "it's", {}]
+raised "ValueError: role must be one of ('apply-plan-review', 'apply-implementation-review', 'milestone-implement-self-review'), not \"it's\""
+== ["compute", "x", "<ROOT>/m", "none", "apply-implementation-review", {}]
+ok {"role": "apply-implementation-review", "stage": "implementation", "work_item_id": "none", "members": [".ai-review/none/current/REVIEW_REQUEST.md", ".ai-review/none/current/IMPLEMENTATION_SUMMARY.md", ".ai-review/none/current/TEST_RESULTS.md", ".ai-review/none/current/CONTEXT_FILES.txt", ".ai-review/none/current/PLAN.md"], "named": [], "item_root": ".ai-review/none", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["compute", "x", "<ROOT>/m", "none", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'none''s carry paths: 'none'", "evidence": {"work_item_id": "none", "cause": "carry_managed_changed"}}
+== ["compute", "x", "<ROOT>/m", "it's", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give \"it's\"'s carry paths: \"it's\"", "evidence": {"work_item_id": "it's", "cause": "carry_managed_changed"}}
+== ["is_derived", "plan", [".pin/x", ".pin.staging-1/x", ".pin.tmp", ".pinx", "current.staging-a/x", "current.old-b", "current.rejected-c", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "REJECTED/x", "review-baselines/X", "current/any
+ok [true, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false]
+== ["is_derived", "impl", ["current/MANIFEST.md", "current/CHANGED_FILES.txt", "current/DIFF.patch", "current/COMMITS.txt", "current/files/a.txt", ".pin/x", "current.staging-a", "current/REVIEW_REQUEST.md", "current/PLAN.md", "current", "current/", "feedback/REVIEW_FEEDBACK.md", "plan-inputs/TEST_RESUL
+ok [true, true, true, true, true, true, true, false, false, false, false, false, false, false]
+== ["verified_sources", "<ROOT>/m"]
+ok [["scripts/workflow_fingerprint.py", "_LEFTOVER_STAGING_PREFIXES: tuple[str, ...] = (\"current.staging-\", \"zz.staging-\")\nCHANGES_SINCE_REVIEW_FILE = \"NEW_NAME.md\"\nSTAGE_BASELINE_DIR = \"review-baselines\"\n\n\ndef assert_bundle_not_rejected(repo_root, work_item_id): ...\ndef assert_feedback_not_owned_by_other_work_item(existing_content, *, work_item_id, state): ...\ndef assert_local_generation_matches(repo_root, manifest_path, *, require_metadata=False): ...\ndef assert_verdict_well_formed(content): ...\ndef compute_bundle_id(bundle_dir, manifest_content_override=None): ...\ndef compute_review_content_id_plan_stage_for_work_item(repo_root, work_item_id, base=None): ...\ndef ensure_feedback_dir(repo_root, work_item_id): ...\ndef read_plan_stage_manifest_fields(manifest_path): ...\ndef resolve_bundle_dir(repo_root, work_item_id, *, stage=None): ...\ndef resolve_feedback_dir(repo_root, work_item_id): ...\n"], ["scripts/workflow_protocol.py", ""], ["scripts/workflow_state.py", "import json\nimport subprocess\nfrom pathlib import Path\n\n\ndef _write_review_feedback_atomically(path, text): ...\ndef local_review_audit(repo_root, state, work_item_id, stage, *, feedback_text, feedback_path): ...\ndef record_local_implementation_review(state, work_item_id, *, verdict, bundle_id, review_content_id, round, now, audit,\n                                       verdict_text): ...\ndef record_local_plan_review(state, work_item_id, *, verdict, bundle_id, review_content_id, round, now, audit,\n                             verdict_text): ...\ndef review_stage_gate_context(repo_root, state, work_item_id, stage): ...\ndef validate_local_implementation_review_preconditions(work_item): ...\ndef validate_local_plan_review_preconditions(work_item): ...\ndef validate_local_plan_review_preconditions_bound(repo_root, work_item): ...\ndef verify_implementation_review_bundle(repo_root, work_item_id, state=None): ...\n\n\ndef commit_pending_applying_review_feedback_entry(repo_root, work_item_id, *, attribution):\n    pending = Path(repo_root) / \".git/pending.sh\"\n    if not pending.exists():\n        return None\n    done = subprocess.run([\"/bin/sh\", str(pending), work_item_id], cwd=repo_root, capture_output=True, text=True)\n    if done.returncode:\n        raise RuntimeError(done.stderr.strip())\n    return done.stdout.strip()\n\n\ndef state_transaction(repo_root, mutator, *, path=Path(\"docs/ai-workflow/WORKFLOW_STATE.json\"), before_publish=None,\n                      on_failure=None):\n    target = Path(repo_root) / path\n    state = mutator(json.loads(target.read_text(\"utf-8\")))\n    target.write_text(json.dumps(state, indent=2) + \"\\n\", \"utf-8\")\n    return state\n"]]
+== ["compute", "v", "<ROOT>/m", "wi-1", "apply-plan-review", {"verified": true}]
+ok {"role": "apply-plan-review", "stage": "plan", "work_item_id": "wi-1", "members": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines", "NEW_NAME.md"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin.", "zz.staging-"]}
+== ["is_derived", "v", ["zz.staging-1/x", "NEW_NAME.md", "review-baselines"]]
+ok [true, true, true]
+== ["compute", "v", "<ROOT>/m", "wi-1", "apply-implementation-review", {"sources": {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR = 'REJECTED'\n_LEFTOVER_STAGING_PREFIXES = ('.pin.', 'q')"}}]
+ok {"role": "apply-implementation-review", "stage": "implementation", "work_item_id": "wi-1", "members": [".ai-review/wi-1/current/REVIEW_REQUEST.md", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", ".ai-review/wi-1/current/TEST_RESULTS.md", ".ai-review/wi-1/current/CONTEXT_FILES.txt", ".ai-review/wi-1/current/PLAN.md"], "named": [], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin.", "q"]}
+== ["sh", ". ./lib.sh; rm m/scripts/workflow_state.py"]
+ok ""
+== ["verified_sources", "<ROOT>/m"]
+ok null
+== ["compute", "v", "<ROOT>/m", "wi-1", "apply-implementation-review", {"verified": true}]
+ok {"role": "apply-implementation-review", "stage": "implementation", "work_item_id": "wi-1", "members": [".ai-review/wi-1/current/REVIEW_REQUEST.md", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", ".ai-review/wi-1/current/TEST_RESULTS.md", ".ai-review/wi-1/current/CONTEXT_FILES.txt", ".ai-review/wi-1/current/PLAN.md"], "named": [], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["sh", ". ./lib.sh; echo not json > m/.workflow-manager/installation.json"]
+ok ""
+== ["verified_sources", "<ROOT>/m"]
+ok null
+== ["sh", ". ./lib.sh; rm m/.workflow-manager/installation.json"]
+ok ""
+== ["verified_sources", "<ROOT>/m"]
+ok []
+== ["sh", ". ./lib.sh; mkdir -p m/scripts; printf '#!/bin/sh\\necho edited\\n' > m/scripts/workflow; printf '{\"managed\": {\"scripts/workflow\": {\"sha256\": \"%064d\", \"executable\": true}}}' 0 > m/.workflow-manager/installation.json"]
+ok ""
+== ["verified_sources", "<ROOT>/m"]
+ok [["scripts/workflow", "#!/bin/sh\necho edited\n"]]
+== ["sh", ". ./lib.sh; rm m/scripts/workflow; ln -s /etc/hostname m/scripts/workflow"]
+ok ""
+== ["verified_sources", "<ROOT>/m"]
+ok null
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": \"registry.json\", \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+ok {"role": "apply-plan-review", "stage": "plan", "work_item_id": "wi-1", "members": ["docs/ai-workflow/PLAN.md", "registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "named": ["docs/ai-workflow/PLAN.md", "registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/WORKFLOW_STATE.json\", \"registry_path\": \"docs/ai-workflow/PLAN.md\", \"mapping_path\": \"docs/ai-workflow/PLAN.md\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+ok {"role": "apply-plan-review", "stage": "plan", "work_item_id": "wi-1", "members": ["docs/ai-workflow/WORKFLOW_STATE.json", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/wi-1-artifacts.json", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "named": ["docs/ai-workflow/WORKFLOW_STATE.json", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/wi-1-artifacts.json"], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: 'plan_path'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: 'registry_path'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: 'mapping_path'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": null, \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: argument of type 'NoneType' is not a container or iterable", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": null, \"registry_path\": 5, \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: argument of type 'int' is not a container or iterable", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": 1.5, \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: argument of type 'float' is not a container or iterable", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": true, \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: argument of type 'bool' is not a container or iterable", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": null}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: 'NoneType' object is not subscriptable", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": \"text\"}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: string indices must be integers, not 'str'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": []}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: list indices must be integers or slices, not str", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": 3}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: 'int' object is not subscriptable", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: 'work_items'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n[]\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: list indices must be integers or slices, not str", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n\"x\"\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: string indices must be integers, not 'str'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\nnull\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: 'NoneType' object is not subscriptable", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"a\": }\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: Expecting value: line 1 column 7 (char 6)", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: Expecting value: line 2 column 1 (char 1)", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; printf '\\377' > m/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; printf '\\357\\273\\277{}' > m/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; rm m/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: [Errno 2] No such file or directory: '<ROOT>/m/docs/ai-workflow/WORKFLOW_STATE.json'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; mkdir m/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: [Errno 21] Is a directory: '<ROOT>/m/docs/ai-workflow/WORKFLOW_STATE.json'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; rm -r m/docs; echo x > m/docs"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: [Errno 20] Not a directory: '<ROOT>/m/docs/ai-workflow/WORKFLOW_STATE.json'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}

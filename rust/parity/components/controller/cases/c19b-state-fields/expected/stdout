@@ -1,0 +1,618 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init && mkdir -p scripts .workflow-manager .claude .codex docs/ai-workflow notes && echo 'a = 1' > scripts/a.py && echo '{}' > .workflow-manager/installation.jso
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"REVIEW\", \"plan_ap
+ok ""
+== ["sh", "cd s1/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s1/m", "s1", "<ROOT>/s1/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "c15a7cbcf7ba957f38c58abbb771d9f53878ae6a", "commits": ["c15a7cbcf7ba957f38c58abbb771d9f53878ae6a"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["c15a7cbcf7ba957f38c58abbb771d9f53878ae6a"]}
+== ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "c15a7cbcf7ba957f38c58abbb771d9f53878ae6a"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c15a7cbcf7ba957f38c58abbb771d9f53878ae6a"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s2/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"other\", \"plan_app
+ok ""
+== ["sh", "cd s2/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s2/m", "s2", "<ROOT>/s2/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "3d91d9ce7f346bbb01bf1b153b1623f7de37d8d6", "commits": ["3d91d9ce7f346bbb01bf1b153b1623f7de37d8d6"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["3d91d9ce7f346bbb01bf1b153b1623f7de37d8d6"]}
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s3/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"other\", \"plan_app
+ok ""
+== ["sh", "cd s3/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s3/m", "s3", "<ROOT>/s3/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "3d91d9ce7f346bbb01bf1b153b1623f7de37d8d6", "commits": ["3d91d9ce7f346bbb01bf1b153b1623f7de37d8d6"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["3d91d9ce7f346bbb01bf1b153b1623f7de37d8d6"]}
+== ["sh", "cp -r t s4"]
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s4/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"p
+ok ""
+== ["sh", "cd s4/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s4/m", "s4", "<ROOT>/s4/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "93650b2e9994648b708092a14f726a55171b6e81", "commits": ["93650b2e9994648b708092a14f726a55171b6e81"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["93650b2e9994648b708092a14f726a55171b6e81"]}
+== ["sh", "cp -r t s5"]
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s5/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"p
+ok ""
+== ["sh", "cd s5/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s5/m", "s5", "<ROOT>/s5/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "93650b2e9994648b708092a14f726a55171b6e81", "commits": ["93650b2e9994648b708092a14f726a55171b6e81"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["93650b2e9994648b708092a14f726a55171b6e81"]}
+== ["sh", "cp -r t s6"]
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s6/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"p
+ok ""
+== ["sh", "cd s6/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s6/m", "s6", "<ROOT>/s6/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "4f85921fbf69f6f328c763f1b053d5f11954d3ec", "commits": ["4f85921fbf69f6f328c763f1b053d5f11954d3ec"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["4f85921fbf69f6f328c763f1b053d5f11954d3ec"]}
+== ["sh", "cp -r t s7"]
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s7/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"p
+ok ""
+== ["sh", "cd s7/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s7/m", "s7", "<ROOT>/s7/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "4f85921fbf69f6f328c763f1b053d5f11954d3ec", "commits": ["4f85921fbf69f6f328c763f1b053d5f11954d3ec"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["4f85921fbf69f6f328c763f1b053d5f11954d3ec"]}
+== ["sh", "cp -r t s8"]
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s8/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"p
+ok ""
+== ["sh", "cd s8/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s8/m", "s8", "<ROOT>/s8/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "d709d2b6e484c8b739aff5a6bc05bd4d0d778729", "commits": ["d709d2b6e484c8b739aff5a6bc05bd4d0d778729"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["d709d2b6e484c8b739aff5a6bc05bd4d0d778729"]}
+== ["sh", "cp -r t s9"]
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s9/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"p
+ok ""
+== ["sh", "cd s9/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s9/m", "s9", "<ROOT>/s9/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "d709d2b6e484c8b739aff5a6bc05bd4d0d778729", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.checkpoints']"}, "intents": []}
+== ["sh", "cp -r t s10"]
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s10/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s10/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s10/m", "s10", "<ROOT>/s10/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "577cd3b40f1299a218a090eb3e3fea3ea272b13a", "commits": ["577cd3b40f1299a218a090eb3e3fea3ea272b13a"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["577cd3b40f1299a218a090eb3e3fea3ea272b13a"]}
+== ["sh", "cp -r t s11"]
+ok ""
+== ["prepare", "s11", "<ROOT>/s11/m", "<ROOT>/s11/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s11/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s11/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s11/m", "s11", "<ROOT>/s11/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "577cd3b40f1299a218a090eb3e3fea3ea272b13a", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.current_checkpoint_id']"}, "intents": []}
+== ["sh", "cp -r t s12"]
+ok ""
+== ["prepare", "s12", "<ROOT>/s12/m", "<ROOT>/s12/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s12/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s12/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s12/m", "s12", "<ROOT>/s12/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "a74f1aef2a9c6860aa2ee70b039aa187208dcf47", "commits": ["a74f1aef2a9c6860aa2ee70b039aa187208dcf47"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["a74f1aef2a9c6860aa2ee70b039aa187208dcf47"]}
+== ["sh", "cp -r t s13"]
+ok ""
+== ["prepare", "s13", "<ROOT>/s13/m", "<ROOT>/s13/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s13/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s13/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s13/m", "s13", "<ROOT>/s13/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "a74f1aef2a9c6860aa2ee70b039aa187208dcf47", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.last_completed_checkpoint_id']"}, "intents": []}
+== ["sh", "cp -r t s14"]
+ok ""
+== ["prepare", "s14", "<ROOT>/s14/m", "<ROOT>/s14/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s14/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s14/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s14/m", "s14", "<ROOT>/s14/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "cb192cf21c98d681ecf6fd1030f7575c066b35cc", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.gate_policy_adoption']"}, "intents": []}
+== ["sh", "cp -r t s15"]
+ok ""
+== ["prepare", "s15", "<ROOT>/s15/m", "<ROOT>/s15/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s15/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s15/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s15/m", "s15", "<ROOT>/s15/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "cb192cf21c98d681ecf6fd1030f7575c066b35cc", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.gate_policy_adoption']"}, "intents": []}
+== ["sh", "cp -r t s16"]
+ok ""
+== ["prepare", "s16", "<ROOT>/s16/m", "<ROOT>/s16/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s16/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s16/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s16/m", "s16", "<ROOT>/s16/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "b4b92eb5dc3bc144c764d2aabe80b9b3c600c364", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.plan_approval']"}, "intents": []}
+== ["sh", "cp -r t s17"]
+ok ""
+== ["prepare", "s17", "<ROOT>/s17/m", "<ROOT>/s17/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s17/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s17/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s17/m", "s17", "<ROOT>/s17/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "b4b92eb5dc3bc144c764d2aabe80b9b3c600c364", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.plan_approval']"}, "intents": []}
+== ["sh", "cp -r t s18"]
+ok ""
+== ["prepare", "s18", "<ROOT>/s18/m", "<ROOT>/s18/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s18/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s18/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s18/m", "s18", "<ROOT>/s18/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "a65fdbbdfafae59edc4cc38e60a9a1226d194fd8", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.technical_approval']"}, "intents": []}
+== ["sh", "cp -r t s19"]
+ok ""
+== ["prepare", "s19", "<ROOT>/s19/m", "<ROOT>/s19/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s19/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s19/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s19/m", "s19", "<ROOT>/s19/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "a65fdbbdfafae59edc4cc38e60a9a1226d194fd8", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.technical_approval']"}, "intents": []}
+== ["sh", "cp -r t s20"]
+ok ""
+== ["prepare", "s20", "<ROOT>/s20/m", "<ROOT>/s20/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s20/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s20/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s20/m", "s20", "<ROOT>/s20/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "603a086e8ac1ecfe5472921b656e352f7cbf3790", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.functional_review']"}, "intents": []}
+== ["sh", "cp -r t s21"]
+ok ""
+== ["prepare", "s21", "<ROOT>/s21/m", "<ROOT>/s21/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s21/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s21/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s21/m", "s21", "<ROOT>/s21/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "603a086e8ac1ecfe5472921b656e352f7cbf3790", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.functional_review']"}, "intents": []}
+== ["sh", "cp -r t s22"]
+ok ""
+== ["prepare", "s22", "<ROOT>/s22/m", "<ROOT>/s22/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s22/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s22/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s22/m", "s22", "<ROOT>/s22/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "42c32bbb0decd53d7f2d2ab4cd86288c7a874b44", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.self_review']"}, "intents": []}
+== ["sh", "cp -r t s23"]
+ok ""
+== ["prepare", "s23", "<ROOT>/s23/m", "<ROOT>/s23/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s23/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s23/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s23/m", "s23", "<ROOT>/s23/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "42c32bbb0decd53d7f2d2ab4cd86288c7a874b44", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.self_review']"}, "intents": []}
+== ["sh", "cp -r t s24"]
+ok ""
+== ["prepare", "s24", "<ROOT>/s24/m", "<ROOT>/s24/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s24/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s24/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s24/m", "s24", "<ROOT>/s24/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "660fdb879cf0ba2bbdf95ad6e83fbc1251432b25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.self_reviews']"}, "intents": []}
+== ["sh", "cp -r t s25"]
+ok ""
+== ["prepare", "s25", "<ROOT>/s25/m", "<ROOT>/s25/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s25/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s25/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s25/m", "s25", "<ROOT>/s25/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "660fdb879cf0ba2bbdf95ad6e83fbc1251432b25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.self_reviews']"}, "intents": []}
+== ["sh", "cp -r t s26"]
+ok ""
+== ["prepare", "s26", "<ROOT>/s26/m", "<ROOT>/s26/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s26/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s26/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s26/m", "s26", "<ROOT>/s26/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "31be27a5d46283c49e90982ea24c2754278bbb65", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.review_binding']"}, "intents": []}
+== ["sh", "cp -r t s27"]
+ok ""
+== ["prepare", "s27", "<ROOT>/s27/m", "<ROOT>/s27/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s27/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s27/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s27/m", "s27", "<ROOT>/s27/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "31be27a5d46283c49e90982ea24c2754278bbb65", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.review_binding']"}, "intents": []}
+== ["sh", "cp -r t s28"]
+ok ""
+== ["prepare", "s28", "<ROOT>/s28/m", "<ROOT>/s28/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s28/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s28/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s28/m", "s28", "<ROOT>/s28/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "5bdce97b17c7575068d0fb75e80a29394b6820a5", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.generation']"}, "intents": []}
+== ["sh", "cp -r t s29"]
+ok ""
+== ["prepare", "s29", "<ROOT>/s29/m", "<ROOT>/s29/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s29/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s29/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s29/m", "s29", "<ROOT>/s29/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "5bdce97b17c7575068d0fb75e80a29394b6820a5", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.generation']"}, "intents": []}
+== ["sh", "cp -r t s30"]
+ok ""
+== ["prepare", "s30", "<ROOT>/s30/m", "<ROOT>/s30/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s30/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"other\", \"phase\": \"IMPLEMENTING\", \
+ok ""
+== ["sh", "cd s30/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s30/m", "s30", "<ROOT>/s30/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "6dc8c8959107dc1b5593799cec3fdecd116c8590", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.work_item_id']"}, "intents": []}
+== ["sh", "cp -r t s31"]
+ok ""
+== ["prepare", "s31", "<ROOT>/s31/m", "<ROOT>/s31/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s31/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"other\", \"phase\": \"IMPLEMENTING\", \
+ok ""
+== ["sh", "cd s31/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s31/m", "s31", "<ROOT>/s31/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "6dc8c8959107dc1b5593799cec3fdecd116c8590", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.work_item_id']"}, "intents": []}
+== ["sh", "cp -r t s32"]
+ok ""
+== ["prepare", "s32", "<ROOT>/s32/m", "<ROOT>/s32/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s32/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s32/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s32/m", "s32", "<ROOT>/s32/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "969775910b257367366e33fef5e60be3f7d00fc4", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.technical_review']"}, "intents": []}
+== ["sh", "cp -r t s33"]
+ok ""
+== ["prepare", "s33", "<ROOT>/s33/m", "<ROOT>/s33/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s33/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s33/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s33/m", "s33", "<ROOT>/s33/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "969775910b257367366e33fef5e60be3f7d00fc4", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.technical_review']"}, "intents": []}
+== ["sh", "cp -r t s34"]
+ok ""
+== ["prepare", "s34", "<ROOT>/s34/m", "<ROOT>/s34/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s34/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s34/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s34/m", "s34", "<ROOT>/s34/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "e3ecd2aeecd266c9569c261a69edf6379f461e31", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.technical_reviews']"}, "intents": []}
+== ["sh", "cp -r t s35"]
+ok ""
+== ["prepare", "s35", "<ROOT>/s35/m", "<ROOT>/s35/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s35/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s35/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s35/m", "s35", "<ROOT>/s35/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "e3ecd2aeecd266c9569c261a69edf6379f461e31", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.technical_reviews']"}, "intents": []}
+== ["sh", "cp -r t s36"]
+ok ""
+== ["prepare", "s36", "<ROOT>/s36/m", "<ROOT>/s36/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s36/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s36/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s36/m", "s36", "<ROOT>/s36/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "ce46b5067b2fe08031ece50e569f896bfd7b3b85", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.technical_review_state']"}, "intents": []}
+== ["sh", "cp -r t s37"]
+ok ""
+== ["prepare", "s37", "<ROOT>/s37/m", "<ROOT>/s37/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s37/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s37/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s37/m", "s37", "<ROOT>/s37/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "ce46b5067b2fe08031ece50e569f896bfd7b3b85", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.technical_review_state']"}, "intents": []}
+== ["sh", "cp -r t s38"]
+ok ""
+== ["prepare", "s38", "<ROOT>/s38/m", "<ROOT>/s38/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s38/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s38/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s38/m", "s38", "<ROOT>/s38/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "dcd50d3532cf35582b3ab5cdd64f49e71b425746", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.title']"}, "intents": []}
+== ["sh", "cp -r t s39"]
+ok ""
+== ["prepare", "s39", "<ROOT>/s39/m", "<ROOT>/s39/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s39/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s39/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s39/m", "s39", "<ROOT>/s39/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "dcd50d3532cf35582b3ab5cdd64f49e71b425746", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.title']"}, "intents": []}
+== ["sh", "cp -r t s40"]
+ok ""
+== ["prepare", "s40", "<ROOT>/s40/m", "<ROOT>/s40/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s40/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s40/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s40/m", "s40", "<ROOT>/s40/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "97e7fa20fdd336ac861866ea221205b1a96e6d71", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.implementation_revision']"}, "intents": []}
+== ["sh", "cp -r t s41"]
+ok ""
+== ["prepare", "s41", "<ROOT>/s41/m", "<ROOT>/s41/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s41/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s41/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s41/m", "s41", "<ROOT>/s41/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "97e7fa20fdd336ac861866ea221205b1a96e6d71", "commits": ["97e7fa20fdd336ac861866ea221205b1a96e6d71"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["97e7fa20fdd336ac861866ea221205b1a96e6d71"]}
+== ["sh", "cp -r t s42"]
+ok ""
+== ["prepare", "s42", "<ROOT>/s42/m", "<ROOT>/s42/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s42/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s42/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s42/m", "s42", "<ROOT>/s42/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "776bd2995834004ed1186a52c25b73e4ec907c87", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.reviewed_implementation_head']"}, "intents": []}
+== ["sh", "cp -r t s43"]
+ok ""
+== ["prepare", "s43", "<ROOT>/s43/m", "<ROOT>/s43/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s43/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s43/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s43/m", "s43", "<ROOT>/s43/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "776bd2995834004ed1186a52c25b73e4ec907c87", "commits": ["776bd2995834004ed1186a52c25b73e4ec907c87"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["776bd2995834004ed1186a52c25b73e4ec907c87"]}
+== ["sh", "cp -r t s44"]
+ok ""
+== ["prepare", "s44", "<ROOT>/s44/m", "<ROOT>/s44/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s44/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s44/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s44/m", "s44", "<ROOT>/s44/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "9d03f5ebc3957e50839d3ec41648bc8ef3eec327", "commits": ["9d03f5ebc3957e50839d3ec41648bc8ef3eec327"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["9d03f5ebc3957e50839d3ec41648bc8ef3eec327"]}
+== ["sh", "cp -r t s45"]
+ok ""
+== ["prepare", "s45", "<ROOT>/s45/m", "<ROOT>/s45/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s45/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s45/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s45/m", "s45", "<ROOT>/s45/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "59e9bc5dd8380fe7fffe309d272311078f8bfb4c", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.plan_approval']"}, "intents": []}
+== ["sh", "cp -r t s46"]
+ok ""
+== ["prepare", "s46", "<ROOT>/s46/m", "<ROOT>/s46/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s46/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"x\", \"plan_approv
+ok ""
+== ["sh", "cd s46/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s46/m", "s46", "<ROOT>/s46/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "95c9ef3ecdd4736077f7594cc8e299ef33961e9c", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1.aaa', 'work_items.wi-1.zzz']"}, "intents": []}
+== ["sh", "cp -r t s47"]
+ok ""
+== ["prepare", "s47", "<ROOT>/s47/m", "<ROOT>/s47/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s47/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 3, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s47/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s47/m", "s47", "<ROOT>/s47/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "aa123bde7eaf44366ff0eee031901e8ead6d70da", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['schema_version']"}, "intents": []}
+== ["sh", "cp -r t s48"]
+ok ""
+== ["prepare", "s48", "<ROOT>/s48/m", "<ROOT>/s48/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s48/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"sta
+ok ""
+== ["sh", "cd s48/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s48/m", "s48", "<ROOT>/s48/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "a4804e0fef416448894dc3c628ee75f64f3e99db", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['gate_policy_floor', 'work_items.wi-1.x']"}, "intents": []}
+== ["sh", "cp -r t s49"]
+ok ""
+== ["prepare", "s49", "<ROOT>/s49/m", "<ROOT>/s49/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s49/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CUR
+ok ""
+== ["sh", "cd s49/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s49/m", "s49", "<ROOT>/s49/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "6b2adb08d61a30aa27a89d86fd67db3d52107776", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['active_work_item_id']"}, "intents": []}
+== ["sh", "cp -r t s50"]
+ok ""
+== ["prepare", "s50", "<ROOT>/s50/m", "<ROOT>/s50/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s50/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s50/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s50/m", "s50", "<ROOT>/s50/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "62791adfd4b4c7b01de625dbd380f687bd9e2fa5", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['new']"}, "intents": []}
+== ["sh", "cp -r t s51"]
+ok ""
+== ["prepare", "s51", "<ROOT>/s51/m", "<ROOT>/s51/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s51/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"other\": {\"phase\": \"ACCEPTED\"}}}' > docs/ai-workflow/WORKFLOW_ST
+ok ""
+== ["sh", "cd s51/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s51/m", "s51", "<ROOT>/s51/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "acd3e9f35882e60e2ed1d30aa35a7681a585f214", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1']"}, "intents": []}
+== ["sh", "cp -r t s52"]
+ok ""
+== ["prepare", "s52", "<ROOT>/s52/m", "<ROOT>/s52/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s52/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s52/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s52/m", "s52", "<ROOT>/s52/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "0a981edbeff9fb7e27a4fe908e36ea810c8087ca", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.other']"}, "intents": []}
+== ["sh", "cp -r t s53"]
+ok ""
+== ["prepare", "s53", "<ROOT>/s53/m", "<ROOT>/s53/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s53/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s53/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s53/m", "s53", "<ROOT>/s53/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "81ee93727fc13875d67d86172cdefe58d9d719dc", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.a', 'work_items.b']"}, "intents": []}
+== ["sh", "cp -r t s54"]
+ok ""
+== ["prepare", "s54", "<ROOT>/s54/m", "<ROOT>/s54/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s54/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s54/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s54/m", "s54", "<ROOT>/s54/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "b0ddf8c19756d9301bd050e0386f413071f5f86b", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.other']"}, "intents": []}
+== ["sh", "cp -r t s55"]
+ok ""
+== ["prepare", "s55", "<ROOT>/s55/m", "<ROOT>/s55/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s55/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": [], \"other\": {\"phase\": \"ACCEPTED\"}}}' > docs/ai-workfl
+ok ""
+== ["sh", "cd s55/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s55/m", "s55", "<ROOT>/s55/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "11e9bcaf9e149c52d93b152251351d7158e7221a", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1']"}, "intents": []}
+== ["sh", "cp -r t s56"]
+ok ""
+== ["prepare", "s56", "<ROOT>/s56/m", "<ROOT>/s56/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s56/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": null, \"other\": {\"phase\": \"ACCEPTED\"}}}' > docs/ai-work
+ok ""
+== ["sh", "cd s56/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s56/m", "s56", "<ROOT>/s56/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "9b7855eeec2bf0995d0a9fb7c567c3876afeff27", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1']"}, "intents": []}
+== ["sh", "cp -r t s57"]
+ok ""
+== ["prepare", "s57", "<ROOT>/s57/m", "<ROOT>/s57/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s57/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"y\", \"plan_approv
+ok ""
+== ["sh", "cd s57/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s57/m", "s57", "<ROOT>/s57/rt", "job1", {"work_item": "none"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "461efa3282f0de3c0df6076a7bba3b1503499469", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.none', 'work_items.wi-1']"}, "intents": []}
+== ["sh", "cp -r t s58"]
+ok ""
+== ["prepare", "s58", "<ROOT>/s58/m", "<ROOT>/s58/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s58/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"y\", \"plan_approv
+ok ""
+== ["sh", "cd s58/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s58/m", "s58", "<ROOT>/s58/rt", "job1", {"work_item": "other"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "461efa3282f0de3c0df6076a7bba3b1503499469", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.wi-1']"}, "intents": []}
+== ["sh", "cp -r t s59"]
+ok ""
+== ["prepare", "s59", "<ROOT>/s59/m", "<ROOT>/s59/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s59/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"
+ok ""
+== ["sh", "cd s59/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s59/m", "s59", "<ROOT>/s59/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "a88e9c87281bea7f645dd2f49829ee36b7c5d104", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['k00', 'k01', 'k02', 'k03', 'k04', 'k05', 'k06', 'k07', 'k08', 'k09', 'k10', 'k11', 'k12', 'k13', 'k14', 'k15', 'k16', 'k17', 'k18', 'k19']"}, "intents": []}
+== ["sh", "cp -r t s60"]
+ok ""
+== ["prepare", "s60", "<ROOT>/s60/m", "<ROOT>/s60/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s60/rt/worker/job1/tree && git rm -q docs/ai-workflow/WORKFLOW_STATE.json && git commit -q -m gone"]
+ok ""
+== ["sh", "cd s60/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s60/m", "s60", "<ROOT>/s60/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "8f9bbe6f81ea9f7fcffda54f674e6d46b0d2cd85", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file is absent at the tip"}, "intents": []}
+== ["sh", "cd s60/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "2289d93584f762279bd07a9d096728e316b64689"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 2289d93584f762279bd07a9d096728e316b64689"
+ok "tree"
+ok ""

@@ -8,24 +8,32 @@
 //! this process inherited without close-on-exec reach the child (Python passes `close_fds=True`),
 //! and after a timeout the pipes stay open until the child's own children close them.
 
+use std::cell::Cell;
 use std::collections::BTreeMap;
 use std::ffi::{OsStr, OsString};
 use std::io::{self, Read, Write};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::{Path, PathBuf};
-use std::process::{Child, Command, ExitStatus, Stdio};
-use std::sync::mpsc::{channel, RecvTimeoutError, Sender};
+use std::process::{Child, ChildStderr, ChildStdin, ChildStdout, Command, ExitStatus, Stdio};
+use std::sync::atomic::Ordering;
+use std::sync::mpsc::{channel, Receiver, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
 use workflow_core::git::{
     GitCommand, GitError, GitOutput, GitRunner, RunFailure, SpawnError, SystemGit, Timeout,
 };
 use workflow_core::pyfmt::py_repr_str;
+use workflow_core::sys_access::interrupt_flag;
 use workflow_platform::process::coerced_ctype;
 
 use super::environment::{added, is_kept, Work};
 use super::target::{path_for, program_for, trusted};
+
+/// How long a child may take to end by the Ctrl-C that it got too, before it is killed.
+const INTERRUPT_GRACE: Duration = Duration::from_millis(250);
+/// The longest wait before the next look for a Ctrl-C and for the end of the child.
+const LOOK: Duration = Duration::from_millis(50);
 
 /// The environment of a child process.
 pub type Environment = BTreeMap<OsString, OsString>;
@@ -129,12 +137,49 @@ pub(crate) fn shown(arg: &OsStr) -> String {
     arg.to_string_lossy().into_owned()
 }
 
+thread_local! {
+    static STARTS_ANYWAY: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Runs `work`, whose commands also start when a Ctrl-C is pending, and which does not end them. For
+/// what must not be left out after an action: to look what it did, to tell it, and to clean up. The
+/// Ctrl-C stays pending for the next check. One that comes while a command runs ends that command.
+pub(crate) fn also_when_interrupted<T>(work: impl FnOnce() -> T) -> T {
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            STARTS_ANYWAY.set(self.0);
+        }
+    }
+    let _restore = Restore(STARTS_ANYWAY.replace(true));
+    work()
+}
+
+/// Whether a Ctrl-C waits to be taken. It is only looked at, so that the caller's next check of its
+/// `Interrupts` takes it. Only the main thread ever does that.
+fn is_interrupted() -> bool {
+    interrupt_flag().load(Ordering::SeqCst) && std::thread::current().name() == Some("main")
+}
+
 /// Runs the call. The errors are Python's: `OSError` when it cannot start, `TimeoutExpired` after
-/// the child was killed and reaped, and `ValueError` before anything starts.
+/// the child was killed and reaped, and `ValueError` before anything starts. A Ctrl-C ends the wait
+/// for the child as a `KeyboardInterrupt`; a child that succeeded first counts. One that failed does
+/// not: it may have died of the same Ctrl-C.
 pub(crate) fn run(call: &Call) -> Result<GitOutput, GitError> {
+    run_with(call, &start_thread)
+}
+
+fn run_with(call: &Call, start: &dyn Fn(Job) -> io::Result<()>) -> Result<GitOutput, GitError> {
     check(call)?;
+    let was_interrupted = is_interrupted();
+    if was_interrupted && !STARTS_ANYWAY.get() {
+        return Err(GitError::Interrupted);
+    }
+    let pipes = Pipes::new(call, start)?;
     let mut child = spawn(call)?;
-    match communicate(&mut child, call) {
+    let is_interrupted = || !was_interrupted && is_interrupted();
+    match communicate(&mut child, call, pipes, &is_interrupted) {
+        Ok(output) if output.status != 0 && is_interrupted() => Err(GitError::Interrupted),
         Ok(output) => Ok(output),
         Err(error) => {
             // `process.kill()`, then the `wait()` of `Popen.__exit__`.
@@ -239,55 +284,112 @@ enum Done {
     Error(Vec<u8>),
 }
 
-fn read_all(
-    mut pipe: impl Read + Send + 'static,
+type Job = Box<dyn FnOnce() + Send>;
+
+/// Starts a thread, or says why there is none.
+fn start_thread(job: Job) -> io::Result<()> {
+    std::thread::Builder::new().spawn(job).map(drop)
+}
+
+/// The threads for the pipes of a child, each of which waits for its pipe. They stand ready before the
+/// child starts, so that a child never runs without them.
+struct Pipes {
+    input: Option<Sender<ChildStdin>>,
+    output: Sender<ChildStdout>,
+    error: Sender<ChildStderr>,
+    done: Receiver<io::Result<Done>>,
+}
+
+impl Pipes {
+    fn new(call: &Call, start: &dyn Fn(Job) -> io::Result<()>) -> Result<Self, GitError> {
+        let (sender, done) = channel();
+        let input = match call.input {
+            Input::Data(input) => {
+                let (input, sender) = (input.to_vec(), sender.clone());
+                Some(with_pipe(start, move |mut pipe: ChildStdin| {
+                    // A child that does not read all of it closes the pipe; Python ignores EPIPE too.
+                    let _ = pipe.write_all(&input);
+                    drop(pipe);
+                    let _ = sender.send(Ok(Done::Input));
+                })?)
+            }
+            Input::Null | Input::Inherit => None,
+        };
+        Ok(Self {
+            input,
+            output: read_all(start, sender.clone(), Done::Output)?,
+            error: read_all(start, sender, Done::Error)?,
+            done,
+        })
+    }
+}
+
+/// A thread that does `work` with the pipe that it is sent, or ends when none comes.
+fn with_pipe<P: Send + 'static>(
+    start: &dyn Fn(Job) -> io::Result<()>,
+    work: impl FnOnce(P) + Send + 'static,
+) -> Result<Sender<P>, GitError> {
+    let (sender, pipe) = channel();
+    let job = move || {
+        if let Ok(pipe) = pipe.recv() {
+            work(pipe);
+        }
+    };
+    start(Box::new(job)).map_err(|error| os_error(&error, ""))?;
+    Ok(sender)
+}
+
+fn read_all<P: Read + Send + 'static>(
+    start: &dyn Fn(Job) -> io::Result<()>,
     done: Sender<io::Result<Done>>,
     wrap: fn(Vec<u8>) -> Done,
-) {
-    std::thread::spawn(move || {
+) -> Result<Sender<P>, GitError> {
+    with_pipe(start, move |mut pipe: P| {
         let mut data = Vec::new();
         let result = pipe.read_to_end(&mut data).map(|_| wrap(data));
         let _ = done.send(result);
-    });
+    })
 }
 
 /// `Popen.communicate(input, timeout)`: the pipes first, then the exit, under one deadline.
-fn communicate(child: &mut Child, call: &Call) -> Result<GitOutput, GitError> {
+fn communicate(
+    child: &mut Child,
+    call: &Call,
+    pipes: Pipes,
+    is_interrupted: &dyn Fn() -> bool,
+) -> Result<GitOutput, GitError> {
     let deadline = deadline(call.timeout);
-    let (sender, receiver) = channel();
     let mut open = 0;
-    if let (Some(mut pipe), Input::Data(input)) = (child.stdin.take(), call.input) {
-        let (input, sender) = (input.to_vec(), sender.clone());
-        open += 1;
-        std::thread::spawn(move || {
-            // A child that does not read all of it closes the pipe; Python ignores EPIPE too.
-            let _ = pipe.write_all(&input);
-            drop(pipe);
-            let _ = sender.send(Ok(Done::Input));
-        });
+    if let (Some(pipe), Some(thread)) = (child.stdin.take(), pipes.input) {
+        open += usize::from(thread.send(pipe).is_ok());
     }
     if let Some(pipe) = child.stdout.take() {
-        open += 1;
-        read_all(pipe, sender.clone(), Done::Output);
+        open += usize::from(pipes.output.send(pipe).is_ok());
     }
     if let Some(pipe) = child.stderr.take() {
-        open += 1;
-        read_all(pipe, sender.clone(), Done::Error);
+        open += usize::from(pipes.error.send(pipe).is_ok());
     }
-    drop(sender);
+    let receiver = pipes.done;
 
     let (mut stdout, mut stderr) = (Vec::new(), Vec::new());
-    for _ in 0..open {
-        let done = receiver
-            .recv_timeout(remaining(deadline))
-            .map_err(|error| match error {
-                RecvTimeoutError::Timeout => expired(call),
-                // Only a panic in a pipe's thread: never report the output as complete.
-                RecvTimeoutError::Disconnected => GitError::Spawn(SpawnError {
+    while open > 0 {
+        let left = remaining(deadline);
+        let done = match receiver.recv_timeout(left.min(LOOK)) {
+            Ok(done) => done,
+            Err(RecvTimeoutError::Timeout) if is_interrupted() => {
+                return Err(interrupted(child));
+            }
+            Err(RecvTimeoutError::Timeout) if left > LOOK => continue,
+            Err(RecvTimeoutError::Timeout) => return Err(expired(call)),
+            // Only a panic in a pipe's thread: never report the output as complete.
+            Err(RecvTimeoutError::Disconnected) => {
+                return Err(GitError::Spawn(SpawnError {
                     errno: 5,
                     filename_repr: String::new(),
-                }),
-            })?;
+                }))
+            }
+        };
+        open -= 1;
         match done.map_err(|error| os_error(&error, ""))? {
             Done::Input => {}
             Done::Output(data) => stdout = data,
@@ -295,25 +397,42 @@ fn communicate(child: &mut Child, call: &Call) -> Result<GitOutput, GitError> {
         }
     }
     Ok(GitOutput {
-        status: returncode(wait(child, deadline, call)?),
+        status: returncode(wait(child, deadline, call, is_interrupted)?),
         stdout,
         stderr,
     })
 }
 
+/// Gives the child its time to end by itself. The caller then kills it.
+fn interrupted(child: &mut Child) -> GitError {
+    let end = Instant::now() + INTERRUPT_GRACE;
+    while matches!(child.try_wait(), Ok(None)) && !remaining(end).is_zero() {
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    GitError::Interrupted
+}
+
 /// `Popen.wait(timeout)`, with its polling interval.
-fn wait(child: &mut Child, deadline: Instant, call: &Call) -> Result<ExitStatus, GitError> {
+fn wait(
+    child: &mut Child,
+    deadline: Instant,
+    call: &Call,
+    is_interrupted: &dyn Fn() -> bool,
+) -> Result<ExitStatus, GitError> {
     let mut delay = Duration::from_micros(500);
     loop {
         if let Some(status) = child.try_wait().map_err(|error| os_error(&error, ""))? {
             return Ok(status);
+        }
+        if is_interrupted() {
+            return Err(interrupted(child));
         }
         let left = remaining(deadline);
         if left.is_zero() {
             return Err(expired(call));
         }
         std::thread::sleep(delay.min(left));
-        delay = (delay * 2).min(Duration::from_millis(50));
+        delay = (delay * 2).min(LOOK);
     }
 }
 
@@ -349,6 +468,39 @@ fn expired(call: &Call) -> GitError {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use workflow_core::temp::{SystemTempRoot, TempRoot};
+
+    #[test]
+    fn nothing_starts_when_a_thread_for_its_pipes_is_refused() {
+        let folder = super::super::Scratch(SystemTempRoot.make_dir("threads-").unwrap());
+        let ran = folder.0.join("ran");
+        let argv = ["/bin/sh", "-c", "cat > ran; echo done"].map(OsString::from);
+        let env = BTreeMap::new();
+        let call = Call {
+            argv: &argv,
+            cwd: Some(&folder.0),
+            env: &env,
+            input: Input::Data(b"text"),
+            timeout: Timeout::Int(10),
+            is_the_users: false,
+        };
+        for allowed in 0..3 {
+            let started = Cell::new(0);
+            let done = run_with(&call, &|job| {
+                if started.replace(started.get() + 1) == allowed {
+                    return Err(io::Error::from_raw_os_error(11));
+                }
+                start_thread(job)
+            });
+            assert!(
+                matches!(&done, Err(GitError::Spawn(error)) if error.errno == 11),
+                "{allowed}: {done:?}"
+            );
+            assert!(!ran.exists(), "{allowed}");
+        }
+        assert_eq!(run(&call).unwrap().stdout, b"done\n");
+        assert_eq!(std::fs::read(&ran).unwrap(), b"text");
+    }
 
     #[test]
     fn a_name_that_begins_with_an_equals_sign_is_empty() {
@@ -358,5 +510,49 @@ mod tests {
         };
         assert_eq!(made("=a", "b"), ["", "a=b"]);
         assert_eq!(made("a", "=b"), ["a", "=b"]);
+    }
+
+    /// Only this test's thread has the name that makes a thread look at the flag.
+    #[test]
+    fn a_pending_interrupt_stops_a_command_unless_it_must_run() {
+        let look = || {
+            let call = |word: &str| {
+                let argv = ["sh", "-c", word].map(OsString::from).to_vec();
+                run(&Call {
+                    argv: &argv,
+                    env: &environ(),
+                    cwd: None,
+                    input: Input::Null,
+                    timeout: Timeout::Int(20),
+                    is_the_users: false,
+                })
+            };
+            interrupt_flag().store(true, Ordering::SeqCst);
+            assert!(matches!(call("exit 3"), Err(GitError::Interrupted)));
+            let done = also_when_interrupted(|| call("sleep 0.2; exit 3"));
+            assert_eq!(done.map(|output| output.status).ok(), Some(3));
+            assert!(interrupt_flag().load(Ordering::SeqCst), "it stays pending");
+            assert!(matches!(call("exit 3"), Err(GitError::Interrupted)));
+
+            // One that comes while a command runs, which then fails by it at once.
+            interrupt_flag().store(false, Ordering::SeqCst);
+            let folder = super::super::Scratch(SystemTempRoot.make_dir("interrupt-").unwrap());
+            let go = folder.0.join("go");
+            let done = std::thread::scope(|scope| {
+                scope.spawn(|| {
+                    std::thread::sleep(Duration::from_millis(100));
+                    interrupt_flag().store(true, Ordering::SeqCst);
+                    std::fs::write(&go, "").unwrap();
+                });
+                call(&format!(
+                    "until [ -e '{}' ]; do :; done; exit 3",
+                    go.display()
+                ))
+            });
+            assert!(matches!(done, Err(GitError::Interrupted)));
+            interrupt_flag().store(false, Ordering::SeqCst);
+        };
+        let thread = std::thread::Builder::new().name("main".to_owned());
+        thread.spawn(look).unwrap().join().unwrap();
     }
 }

@@ -1,0 +1,248 @@
+# The review by a Codex worker, in `controller/codex_review_role.py`, and the guarded run of the Workflow's bundle
+# generator, in `controller/generator_run.py`.
+#
+# Not proven:
+# test_codex_review_role.py::ModuleTests reads the source of the Python module, compares two codes with `controller/job.py`,
+#   which is not part of this slice, and the sections with a document of the Controller. Its other tests are in c20c-role-names,
+#   role-parse and role-recover.
+# test_codex_review_live.py starts the true Codex (LivePlanReviewTests, LiveImplementationReviewTests, LiveFlowTests).
+# test_codex_review_safety.py, test_job_codex_review.py, test_job_codex_apply.py, test_codex_apply_regeneration.py,
+#   test_codex_apply_safety.py, test_codex_selfreview_job.py, test_codex_selfreview_safety.py and test_job.py reach these
+#   modules only through `controller/job.py`. test_codex_carry.py and test_package_structure.py only name them.
+#
+# Test method | Parity case (c20c-*) or, after R:, Rust test of the module
+#
+# test_codex_review_role.py
+#
+# PlanRoleTests, and the same tests of ImplementationRoleTests (what the stage changes is in role-implementation-recorded and
+# role-implementation-refused; the rest of the run is the same code for both stages)
+# test_an_approve_is_recorded_with_the_header_the_controller_wrote | role-plan-recorded, role-implementation-recorded, role-codex
+# test_the_prompt_names_the_local_role_and_the_bundle_and_asks_for_no_file | role-plan-recorded, role-implementation-recorded; role-codex gives it to the stand-in
+# test_the_composed_header_passes_the_workflows_parser_with_the_model_exactly_when_required | role-plan-recorded, role-implementation-recorded, role-compose
+# test_the_workflows_validator_and_next_action_accept_the_recorded_state | role-plan-recorded, role-implementation-recorded: the validator, then a second run that asks for the next action
+# test_the_inputs_include_a_previous_feedback_and_a_verified_changes_file | role-plan-recorded, role-implementation-recorded
+# test_a_changes_file_naming_another_content_id_is_not_copied_or_named | role-plan-recorded, role-implementation-recorded
+# test_the_clone_holds_exactly_the_inputs_and_a_dirty_managed_tree_is_still_reviewed | role-plan-recorded, role-implementation-recorded
+# test_each_input_refusal_ends_before_the_launch | role-inputs, role-input-bounds; role-plan-not-started for the ending of a run
+# test_a_path_under_the_runtime_root_is_a_path_escape | role-inputs
+# test_too_many_paths_and_too_many_bytes_are_over_bound | role-input-bounds, with the true limits
+# test_credential_names_are_refused | role-names, role-inputs
+# test_a_message_the_result_would_have_repaired_is_unparsed | role-worker-result, role-parse
+# test_every_malformed_message_is_unparsed | role-parse; role-worker-result for the ending of a run
+# test_a_message_over_a_mebibyte_is_over_bound | role-worker-result
+# test_prose_naming_the_markers_is_recorded_and_real_armour_is_refused | role-plan-recorded, role-names
+# test_the_recorders_advisory_reaches_the_ending_evidence | role-plan-recorded
+# test_armour_in_the_message_is_refused_and_leaves_no_text | role-worker-result
+# test_armour_on_stderr_of_a_failed_worker_is_refused_not_failed | role-worker-result, role-codex
+# test_a_write_a_new_ref_and_a_changed_input_each_violate_the_read_only_run | role-tracked, role-refs, role-kept-inputs; role-worker-clone and role-codex for the ending of a run
+# test_not_started_endings_start_no_codex | role-plan-not-started, role-plan-faults
+# test_an_unverified_build_is_a_launcher_refusal_before_any_codex | role-codex
+# test_each_worker_failure_subtype_is_named | role-codex
+# test_a_sandbox_breach_after_a_non_zero_exit_keeps_no_piece_of_the_message_in_detail | role-streams
+# test_a_usage_limit_keeps_its_fact | role-codex
+# test_a_changed_state_identity_discards_the_verdict | role-plan-faults, role-implementation-refused
+# test_a_script_changed_during_the_run_is_a_release_change | role-plan-faults, role-implementation-refused
+# test_a_runner_error_during_record_names_the_state_as_the_truth | role-plan-faults, role-implementation-refused
+# test_an_exception_after_the_spawn_propagates_with_the_clone_gone | role-worker-errors
+# test_an_exception_from_a_step_propagates_with_the_clone_gone | role-worker-errors, role-worker-clone, role-ctrl-c
+# test_a_removal_failure_is_named_and_never_raised | role-worker-clone, role-recover
+# test_a_failed_deletion_of_the_last_message_is_named_on_every_ending | role-worker-clone
+# test_a_symlink_replacing_an_input_is_reported_non_regular | role-kept-inputs
+# test_a_changed_input_mode_is_refused | role-kept-inputs
+# test_a_symlinked_ai_review_is_refused | role-kept-inputs
+# test_a_tracked_symlink_in_an_unchanged_clone_passes | role-tracked
+# test_a_chmod_of_a_tracked_file_is_refused | role-tracked
+# test_a_tracked_file_replaced_by_a_symlink_to_identical_content_is_refused | role-tracked
+# test_a_deleted_tracked_path_is_refused | role-tracked
+# test_ignored_files_are_listed | role-refs
+# test_a_line_ending_normalised_clone_is_unchanged | role-conversions
+# test_a_one_byte_edit_under_those_attributes_is_refused | role-conversions
+# test_a_tracked_file_grown_past_twice_its_blob_is_refused_unread | role-tracked (a file of 1 TiB)
+# test_a_forged_loose_blob_with_the_workers_matching_edit_is_refused | role-conversions
+# test_a_deleted_loose_blob_is_a_problem_not_an_exception | role-conversions
+# test_an_unchanged_clone_with_a_non_utf8_tracked_name_passes | role-conversions
+# test_ident_and_working_tree_encoding_paths_are_a_declared_false_refusal | role-conversions
+#
+# ImplementationRoleTests
+# test_a_revise_is_recorded_and_committed_with_a_clean_index | role-implementation-recorded
+# test_a_file_staged_between_check_and_record_is_a_record_refusal | role-implementation-refused
+# test_a_staged_file_before_the_run_starts_no_codex | role-implementation-refused
+# test_a_revise_whose_commit_refuses_is_pending_and_offers_no_by_hand_record | role-pending
+#
+# RecoverTests
+# test_abandon_and_drift_end_every_stage_the_same_way | role-recover
+# test_resume_ends_each_stage_with_its_own_code | role-recover
+# test_an_unknown_stage_and_an_unknown_path_raise_after_the_clone_is_removed | role-recover (the type RecoveryPath has no other path)
+#
+# test_generator_run.py
+#
+# CheckLandingTest
+# test_a_clean_range_none_and_the_base_itself_pass | generator-landing
+# test_each_status_letter_on_the_surface_is_refused | generator-landing
+# test_the_installation_record_and_a_rename_are_on_the_surface | generator-landing
+# test_a_head_that_is_not_a_descendant_and_an_unreadable_range_are_refused | generator-landing
+#
+# CheckTreeTest
+# test_the_installed_tree_passes_with_pycache_and_hidden_names | generator-tree
+# test_a_modified_missing_or_linked_managed_file_is_refused | generator-tree
+# test_every_foreign_kind_of_entry_is_refused_by_name | generator-tree
+# test_an_unreadable_or_odd_record_is_refused | generator-tree
+# test_a_record_that_does_not_manage_the_generator_is_refused | generator-tree
+# test_a_scripts_directory_that_is_a_link_is_refused | generator-tree
+#
+# NativeExecutableTest
+# test_the_installed_tree_with_the_executable_passes | generator-tree
+# test_changed_bytes_a_symlink_a_missing_file_and_a_foreign_file_beside_it_each_refuse | generator-tree
+# test_the_guarded_run_hands_the_launchers_the_in_place_executable | generator-run
+# test_an_inherited_handoff_never_reaches_a_python_only_release | generator-run
+#
+# CheckCopySourcesTest
+# test_a_clean_tree_and_a_clean_list_pass | generator-copies
+# test_each_reason_for_a_list_line | generator-copies
+# test_escapes_is_a_path_whose_real_location_is_outside | R:a_file_whose_real_place_is_elsewhere_escapes
+# test_a_missing_file_a_source_proposal_and_a_directory_are_accepted | generator-copies
+# test_the_plan_stage_reads_the_plan_inputs_list_and_the_live_one | generator-copies
+# test_the_implementation_stage_is_a_stage_and_reads_the_live_list_alone | generator-copies
+# test_the_guarded_run_passes_the_implementation_stage_to_the_generator | generator-run
+# test_a_changed_link_tracked_or_untracked_is_refused_and_an_ignored_one_is_not_a_candidate | generator-copies
+# test_a_parent_component_that_is_a_link_is_refused_for_a_changed_path | generator-copies
+# test_a_deleted_path_is_not_a_copy_source | generator-copies
+# test_a_list_that_is_itself_a_link_is_refused | generator-copies
+#
+# RunTest
+# test_a_clean_run_reports_progress_and_runs_the_generator_with_the_interpreter_pins | generator-run
+# test_an_exported_function_and_shell_options_of_the_controllers_environment_run_nothing | generator-bash
+# test_a_refusal_before_the_run_does_not_start_the_generator | generator-refused
+# test_the_landing_is_checked_when_a_base_is_given | generator-refused, generator-run
+# test_a_non_zero_exit_is_generator_failed_with_the_bounded_tail | generator-failed
+# test_key_armour_in_the_output_is_withheld | generator-failed
+# test_key_armour_cut_off_by_the_tail_bound_is_still_withheld | generator-failed
+# test_key_armour_before_a_timeout_is_withheld | generator-late
+# test_a_long_output_is_cut_to_the_last_four_kibibytes | generator-failed, R:long_output_is_cut
+# test_a_run_past_its_bound_is_generator_timed_out | generator-late
+# test_a_tree_change_during_the_run_is_reported_whatever_the_exit_status | generator-refused
+# test_a_context_list_rewritten_during_the_run_is_reported | generator-refused
+# test_a_git_that_cannot_be_isolated_is_git_not_isolated | generator-refused
+# test_an_unknown_stage_is_a_programming_error | the type Stage has no other stage (generator-constants)
+#
+# CausesCoveredTest
+# test_every_cause_has_a_case | generator-constants has the causes, and the cases above have each of them
+
+["test_codex_review_role.py::PlanRoleTests"]
+verdict = "mirrored"
+reason = "the review of a plan: inputs, worker, checks after the run, record and every ending"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-role-codex",
+    "rust/parity/components/controller/cases/c20c-role-compose",
+    "rust/parity/components/controller/cases/c20c-role-conversions",
+    "rust/parity/components/controller/cases/c20c-role-ctrl-c",
+    "rust/parity/components/controller/cases/c20c-role-implementation-recorded",
+    "rust/parity/components/controller/cases/c20c-role-implementation-refused",
+    "rust/parity/components/controller/cases/c20c-role-input-bounds",
+    "rust/parity/components/controller/cases/c20c-role-inputs",
+    "rust/parity/components/controller/cases/c20c-role-kept-inputs",
+    "rust/parity/components/controller/cases/c20c-role-names",
+    "rust/parity/components/controller/cases/c20c-role-parse",
+    "rust/parity/components/controller/cases/c20c-role-plan-faults",
+    "rust/parity/components/controller/cases/c20c-role-plan-not-started",
+    "rust/parity/components/controller/cases/c20c-role-plan-recorded",
+    "rust/parity/components/controller/cases/c20c-role-recover",
+    "rust/parity/components/controller/cases/c20c-role-refs",
+    "rust/parity/components/controller/cases/c20c-role-streams",
+    "rust/parity/components/controller/cases/c20c-role-tracked",
+    "rust/parity/components/controller/cases/c20c-role-worker-clone",
+    "rust/parity/components/controller/cases/c20c-role-worker-errors",
+    "rust/parity/components/controller/cases/c20c-role-worker-result",
+]
+
+["test_codex_review_role.py::ImplementationRoleTests"]
+verdict = "mirrored"
+reason = "the review of an implementation, with the commit of the feedback entry"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-role-codex",
+    "rust/parity/components/controller/cases/c20c-role-compose",
+    "rust/parity/components/controller/cases/c20c-role-conversions",
+    "rust/parity/components/controller/cases/c20c-role-ctrl-c",
+    "rust/parity/components/controller/cases/c20c-role-implementation-recorded",
+    "rust/parity/components/controller/cases/c20c-role-implementation-refused",
+    "rust/parity/components/controller/cases/c20c-role-input-bounds",
+    "rust/parity/components/controller/cases/c20c-role-inputs",
+    "rust/parity/components/controller/cases/c20c-role-kept-inputs",
+    "rust/parity/components/controller/cases/c20c-role-names",
+    "rust/parity/components/controller/cases/c20c-role-parse",
+    "rust/parity/components/controller/cases/c20c-role-pending",
+    "rust/parity/components/controller/cases/c20c-role-plan-faults",
+    "rust/parity/components/controller/cases/c20c-role-plan-not-started",
+    "rust/parity/components/controller/cases/c20c-role-plan-recorded",
+    "rust/parity/components/controller/cases/c20c-role-recover",
+    "rust/parity/components/controller/cases/c20c-role-refs",
+    "rust/parity/components/controller/cases/c20c-role-streams",
+    "rust/parity/components/controller/cases/c20c-role-tracked",
+    "rust/parity/components/controller/cases/c20c-role-worker-clone",
+    "rust/parity/components/controller/cases/c20c-role-worker-errors",
+    "rust/parity/components/controller/cases/c20c-role-worker-result",
+]
+
+["test_codex_review_role.py::RecoverTests"]
+verdict = "mirrored"
+reason = "the ending of an interrupted review for each stage and way"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-role-recover",
+]
+
+["test_generator_run.py::CheckLandingTest"]
+verdict = "mirrored"
+reason = "which landed commits are refused"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-generator-landing",
+]
+
+["test_generator_run.py::CheckTreeTest"]
+verdict = "mirrored"
+reason = "the files of scripts/ against the installation record"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-generator-tree",
+]
+
+["test_generator_run.py::NativeExecutableTest"]
+verdict = "mirrored"
+reason = "the native executable is checked as every other file and handed to the launchers"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-generator-run",
+    "rust/parity/components/controller/cases/c20c-generator-tree",
+]
+
+["test_generator_run.py::CheckCopySourcesTest"]
+verdict = "mirrored"
+reason = "each path that the generator would copy"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-generator-copies",
+    "rust/parity/components/controller/cases/c20c-generator-run",
+    "rust/crates/workflow-controller/src/generator_run/checks.rs",
+]
+
+["test_generator_run.py::RunTest"]
+verdict = "mirrored"
+reason = "the run: order, environment, limits, streams and the second check"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-generator-bash",
+    "rust/parity/components/controller/cases/c20c-generator-constants",
+    "rust/parity/components/controller/cases/c20c-generator-failed",
+    "rust/parity/components/controller/cases/c20c-generator-late",
+    "rust/parity/components/controller/cases/c20c-generator-refused",
+    "rust/parity/components/controller/cases/c20c-generator-run",
+    "rust/crates/workflow-controller/src/generator_run.rs",
+]
+
+["test_generator_run.py::CausesCoveredTest"]
+verdict = "mirrored"
+reason = "every cause is raised in a case"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-generator-constants",
+    "rust/parity/components/controller/cases/c20c-generator-copies",
+    "rust/parity/components/controller/cases/c20c-generator-failed",
+    "rust/parity/components/controller/cases/c20c-generator-landing",
+    "rust/parity/components/controller/cases/c20c-generator-late",
+    "rust/parity/components/controller/cases/c20c-generator-refused",
+    "rust/parity/components/controller/cases/c20c-generator-tree",
+]
