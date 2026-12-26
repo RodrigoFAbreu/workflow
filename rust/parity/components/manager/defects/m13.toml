@@ -1,10 +1,12 @@
 # Differences between the Manager's retention_prune.py and retention_unattended.py and their port
 # (rust/parity/README.md, "Defect register").
 
-# Of the retention script's document too: it is refused, also when Python would ignore the field.
+# Of the document of `prune` too, unless it is a byte of a file name (m12.toml). Where a refusal quotes such a
+# byte as a part of an id, which the script never prints, its backslash is doubled.
 [[extend]]
 id = "DIV-LONE-SURROGATE"
 cases = [
+  "m13-phase-file-name-as-an-id",
   "m13-phase-apply-lone-surrogate",
   "m13-phase-dry-run-lone-surrogate",
   "m13-phase-second-apply-lone-surrogate",

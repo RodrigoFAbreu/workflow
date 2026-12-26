@@ -6,7 +6,7 @@
 
 It never touches expected/: record a new case with `parity.py record`. A function case has the world of
 `fixtures/m13_world.py`; a command case runs through `fixtures/run_case.py`. In both the retention script is
-`fixtures/m13_engine.py`, which logs each start and deletes only in the case's own folder.
+`fixtures/m13_engine.py`, which logs each start and deletes only in the case's own folder; the `real` cases are as in m12.
 """
 import argparse
 import json
@@ -202,11 +202,17 @@ def phase_cases():
         good = document() if name == "dry-run" else document(["a"], "apply", [call[-1]])
         lone = json.dumps(good)[:-1] + ', "x": "\\ud800"}'
         phases(f"{label}lone-surrogate", (two, {call: {"stdout": lone}}, {}), defect="DIV-LONE-SURROGATE")
+        named = json.dumps(good | {"x": {"\udcff": ["/s\udce9/a.tar.zst", "/s\\udce9/a.tar.zst"]}})
+        phases(f"{label}file-names", (two, {call: {"stdout": named}}, {}))
         phases(f"{label}spelt-oddly", *((two, {call: {"stdout": text}}, {}) for text in (
             json.dumps(good, indent=3) + "\r\n", json.dumps(good)[:-1] + ', "x": NaN, "y": -Infinity, "z": 1e999}',
             json.dumps(good)[:-1] + ', "result": {"removed": ["z"]}}', '{"kind": "x", ' + json.dumps(good)[1:],
             json.dumps(good).replace('"ttl_days": 30', '"ttl_days": 30.0'),
             json.dumps(good).replace('"ttl_days": 30', '"ttl_days": 3e1'))))
+
+    # Never printed by the script: no id has such a byte.
+    phases("file-name-as-an-id", (two, {"apply a": {"stdout": json.dumps(document(["a"], "apply", ["a\udce9"]))}}, {}),
+           defect="DIV-LONE-SURROGATE")
 
     adoption, policy = "t/.workflow-manager/retention-adoption.json", "t/.workflow-manager/retention-policy.json"
     off = json.dumps(m12.ITEMS | {"unattended": authority(prune=False)})
@@ -472,6 +478,16 @@ def no_room_cases():
         ["no-room"], ["remove", m12.POLICY]]}}), *marks])
 
 
+# ------------------------------------------------------------------- the published script
+
+def real_cases():
+    """An unattended run with it, the document of the same run, and a second one, whose prune phase finds nothing old."""
+    home = ["--env", "HOME={CWD}/user", *m12.step("mkdir", "user")]
+    for label, arguments in (("", TEXT), ("-json", JSON)):
+        run = m12.later("run", "retention-cleanup", *arguments)
+        command(f"real-names{label}", arguments, [*m12.real(authority()), *home, *run, *m12.later("stored", STORE)])
+
+
 # ------------------------------------------------------------------- what is outside the run
 
 def lost(label, setup, name="stdout"):
@@ -512,7 +528,7 @@ def outside_cases():
 def build():
     FOUND.clear()
     for make in (selection_cases, difference_cases, phase_cases, place_cases, run_cases, stop_cases, authority_cases,
-                 audit_cases, no_room_cases, outside_cases):
+                 audit_cases, no_room_cases, outside_cases, real_cases):
         make()
     return {name: json.dumps(spec, indent=1) + "\n" for name, spec in FOUND.items()}
 

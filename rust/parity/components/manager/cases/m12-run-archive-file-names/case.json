@@ -1,0 +1,123 @@
+{
+ "id": "m12-run-archive-file-names",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.runs",
+  "rust_op": "retention_cleanup.runs",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/c00/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/c01/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c02/t",
+    "script": "{W}/c02/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ]
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "archive a": {
+        "stdout": "{\"work_item_id\": \"a\", \"kind\": \"retention-archive\", \"result\": {\"archived\": true}, \"x\": {\"\\udcff\": [\"caf\\udce9.md\", \"caf\\\\udce9.md\"]}}"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "archive a": {
+        "stdout": "{\"work_item_id\": \"a\\udce9\", \"kind\": \"retention-archive\", \"result\": {\"archived\": true}, \"x\": {\"\\udcff\": [\"caf\\udce9.md\", \"caf\\\\udce9.md\"]}}"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c02",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "archive a": {
+        "stdout": "{\"work_item_id\": \"\\udc80a\", \"kind\": \"retention-archive\", \"result\": {\"archived\": true}, \"x\": {\"\\udcff\": [\"caf\\udce9.md\", \"caf\\\\udce9.md\"]}}"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ]
+  ]
+ }
+}

@@ -4,7 +4,7 @@
 [[defect]]
 id = "DIV-LONE-SURROGATE"
 kind = "divergence"
-description = "A manifest or an installation record that holds a lone surrogate, such as the escape \\ud800, is refused at read with a ValueError (D-006). Python reads it and fails only when it writes or prints the text. No Manager writes one."
+description = "A manifest or an installation record that holds a lone surrogate, such as the escape \\ud800, is refused at read with a ValueError (D-006). Python reads it and fails only when it writes or prints the text. No Manager writes one. In what the retention script prints for `archive`, `remove` and `prune`, an escape from \\udc80 to \\udcff stands for one byte of a file name that is not UTF-8 and is read as in Python; any other lone surrogate there, and every one in its report, is refused."
 link = ""
 cases = [
   "m1-manifest-lone-surrogate",

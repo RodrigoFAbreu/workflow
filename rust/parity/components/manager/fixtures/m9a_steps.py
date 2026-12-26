@@ -5,7 +5,8 @@ A step is a JSON list. A path is relative to the working directory; one that sta
 
     ["release", VERSION, {...}]     a synthetic release with the retention scripts in source/; with
                                     "engine" the script is m12_engine.py, or that of m13_engine.py
-                                    when it is "prune"
+                                    when it is "prune", or the published one behind m12_real.py when it is
+                                    "real"
     ["unpack", VERSION, FOLDER]     that release's directory, for --release-dir
     ["install", ORACLE, VERSION]    the published Manager bootstraps target/ from source/, committed
     ["policy", ORACLE, MODE, {...}, {...}]
@@ -20,9 +21,13 @@ A step is a JSON list. A path is relative to the working directory; one that sta
     ["commit"]
     ["git", ARGUMENT, ...]  Git in target/
     ["fifo", PATH]          ["umask", "MODE"]  of all that follows, the command included
+    ["stored", PATH]                PATH.txt names what each archive of an archive store holds, with a digest, and
+                                    PATH, which holds the time of the run, is deleted; a byte that is not UTF-8
+                                    is shown as \\xNN
 """
 import codecs
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -63,6 +68,10 @@ def release(version, options):
     script = SCRIPT
     if options.get("engine") == "prune":
         script = m13_engine.text()
+    elif options.get("engine") == "real":
+        script = (HERE / "m12_real.py").read_text("utf-8")
+        for path in sorted((HERE / "workflow-2.29.22").glob("*.py")):
+            files[f"scripts/published/{path.name}"] = (generate.DIST, False, path.read_text("utf-8"))
     elif options.get("engine"):
         script = (HERE / "m12_engine.py").read_text("utf-8")
     files["scripts/workflow_retention.py"] = (generate.DIST, False, script)
@@ -142,6 +151,20 @@ def policy(oracle, mode, thresholds, unattended, commit):
     commit(Path("target"))
 
 
+def stored(folder):
+    """The members of each archive, from the program and the format that the script itself uses."""
+    lines = []
+    for path in sorted(folder.rglob("*.tar.zst")):
+        data = subprocess.run(["zstd", "-dcq", str(path)], check=True, stdout=subprocess.PIPE).stdout
+        with tarfile.open(fileobj=io.BytesIO(data), encoding="utf-8", errors="surrogateescape") as tar:
+            for member in tar:
+                name = os.fsencode(member.name).decode("utf-8", "backslashreplace")
+                held = hashlib.sha256(tar.extractfile(member).read()).hexdigest()[:16] if member.isfile() else "-"
+                lines.append(f"{path.relative_to(folder).as_posix()}: {held} {name}\n")
+    write(folder.with_name(f"{folder.name}.txt"), "".join(lines).encode())
+    shutil.rmtree(folder)
+
+
 def checkout(name, kind, commit):
     folder = Path(name)
     write(folder / "tracked", b"a file\n")
@@ -171,6 +194,8 @@ def apply(text, commit):
         checkout(args[0], args[1], commit)
     elif kind == "commit":
         commit(Path("target"))
+    elif kind == "stored":
+        stored(Path(decoded(args[0])))
     elif kind == "umask":
         os.umask(int(args[0], 8))
     elif kind == "git":

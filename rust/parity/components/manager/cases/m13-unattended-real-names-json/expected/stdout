@@ -1,0 +1,113 @@
+{
+  "kind": "retention_cleanup_run",
+  "schema_version": 1,
+  "repository": "/cwd/target",
+  "run_id": "<run-1>",
+  "policy_digest": "25c7e91eda00ad271a7bbfe5563abce0cd47ca4fcfc97eba26c33cca040a8428",
+  "plan_digest": "c447e93af29a06f08072ad2d21343661394980c2ae3a15a7dde495a4ecd4d2de",
+  "outcome": "done",
+  "items": [
+    {
+      "id": "item-1",
+      "action": "archive then remove",
+      "result": "done",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "item-2",
+      "action": "archive then remove",
+      "result": "done",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "done": 2,
+  "total": 2,
+  "stopped": null,
+  "thresholds_reached": [],
+  "exit_code": 0,
+  "audit": {
+    "path": "/cwd/user/.local/state/workflow-manager/retention-audit.jsonl",
+    "lines_written": 7,
+    "error": null
+  },
+  "prune": {
+    "enabled": true,
+    "outcome": "nothing-to-prune",
+    "ttl_days": 30,
+    "max_per_run": 5,
+    "plan_digest": null,
+    "ids": [],
+    "results": [],
+    "skipped": []
+  }
+}
+$ retention-cleanup target --unattended --json
+{
+  "kind": "retention_cleanup_run",
+  "schema_version": 1,
+  "repository": "/cwd/target",
+  "run_id": "<run-2>",
+  "policy_digest": "25c7e91eda00ad271a7bbfe5563abce0cd47ca4fcfc97eba26c33cca040a8428",
+  "plan_digest": null,
+  "outcome": "nothing-to-do",
+  "items": [],
+  "done": 0,
+  "total": 0,
+  "stopped": null,
+  "thresholds_reached": [],
+  "exit_code": 0,
+  "audit": {
+    "path": "/cwd/user/.local/state/workflow-manager/retention-audit.jsonl",
+    "lines_written": 0,
+    "error": null
+  },
+  "prune": {
+    "enabled": true,
+    "outcome": "nothing-to-prune",
+    "ttl_days": 30,
+    "max_per_run": 5,
+    "plan_digest": null,
+    "ids": [],
+    "results": [],
+    "skipped": []
+  }
+}
+exit 0

@@ -1,10 +1,15 @@
 # Differences between the Manager's retention_cleanup.py and retention_run.py and their port
 # (rust/parity/README.md, "Defect register").
 
-# Of the retention script's document too: it is refused, also when Python would ignore the field.
+# Of what the retention script prints too, also when Python would ignore the field. In the document of
+# `archive`, `remove` and `prune` the escapes \udc80 to \udcff are read as Python does: each is one byte
+# of a file name that is not UTF-8. Every other lone surrogate there is refused, and in the report
+# every one: Python refuses it only in a field that it reads.
 [[extend]]
 id = "DIV-LONE-SURROGATE"
 cases = [
+  "m12-cleanup-real-home-not-utf-8",
+  "m12-cleanup-real-other-file-in-the-store",
   "m12-run-archive-lone-surrogate",
   "m12-run-remove-lone-surrogate",
   "m12-run-verify-lone-surrogate",
