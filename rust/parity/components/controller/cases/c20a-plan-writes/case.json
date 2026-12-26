@@ -1,0 +1,30 @@
+{
+  "id": "c20a-plan-writes",
+  "kind": "cli",
+  "note": "Check and all three plan verdicts against the Workflow's in-place command, with the feedback and state bytes and Git history.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/review_recorder_wrappers.py",
+      "calls.json",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "review_recorder_wrappers.recorder"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/review_recorder_wrappers.py",
+      "calls.json",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

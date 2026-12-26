@@ -1,0 +1,137 @@
+{
+  "kind": "scripted",
+  "calls": [
+    {
+      "driver": {
+        "out": {
+          "z": 1,
+          "digests": "overridden",
+          "ok": true,
+          "cause": "kept",
+          "a": []
+        }
+      }
+    },
+    {
+      "driver": {
+        "out": {
+          "ok": false,
+          "cause": "workflow_refused",
+          "class": "DriverError",
+          "message": "refused",
+          "ignored": 2
+        }
+      }
+    },
+    {
+      "driver": {
+        "out": {
+          "ok": false,
+          "cause": [
+            1
+          ],
+          "class": false,
+          "message": {
+            "a": 2
+          }
+        }
+      }
+    },
+    {
+      "driver": {
+        "out": {
+          "ok": false
+        }
+      }
+    },
+    {
+      "driver": {
+        "exit": 7,
+        "out_hex": "ff",
+        "err": "the driver failed\n"
+      },
+      "wid": "wi'with\nquotes"
+    },
+    {
+      "driver": {
+        "out_hex": "61e282"
+      }
+    },
+    {
+      "driver": {
+        "out": ""
+      }
+    },
+    {
+      "driver": {
+        "out": "{\"ok\": tru}"
+      }
+    },
+    {
+      "driver": {
+        "out": "﻿{\"ok\":true}"
+      }
+    },
+    {
+      "driver": {
+        "out": []
+      }
+    },
+    {
+      "driver": {
+        "out": "null"
+      }
+    },
+    {
+      "driver": {
+        "out": {
+          "ok": 1
+        }
+      }
+    },
+    {
+      "driver": {
+        "out": {
+          "ok": "true"
+        }
+      }
+    },
+    {
+      "driver": {
+        "out": {
+          "ok": null
+        }
+      }
+    },
+    {
+      "driver": {
+        "out": {
+          "missing": true
+        }
+      }
+    },
+    {
+      "driver": {
+        "out": " \n {\"ok\":false,\"ok\":true,\"x\":1e-12,\"z\":null} \n "
+      }
+    },
+    {
+      "call": "carry_state"
+    },
+    {
+      "call": "commit_pending"
+    },
+    {
+      "call": "record"
+    },
+    {
+      "stage": "bad-stage",
+      "no_protocol": true
+    },
+    {
+      "call": "record",
+      "stage": "bad-stage",
+      "no_protocol": true
+    }
+  ]
+}

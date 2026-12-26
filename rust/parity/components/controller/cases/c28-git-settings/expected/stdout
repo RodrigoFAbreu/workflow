@@ -1,0 +1,25 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== head_state ["repo"]
+#json {"branch":"main","commit":"4a4e43ab05a2d6712ee75f46a592e617fa85e497","detached":false}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== head_state ["repo"]
+   {"no_optional_locks": true}
+#json {"branch":"main","commit":"4a4e43ab05a2d6712ee75f46a592e617fa85e497","detached":false}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== create_and_switch ["repo", "next"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/next^{commit}"] stdin=null
+   git ["-C", "repo", "switch", "-c", "next"] stdin=null
+   -repo: HEAD refs/heads/main
+   +repo: HEAD refs/heads/next
+   +repo: ref refs/heads/next 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== fetch_branch ["repo", "origin", "main"]
+#str 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null

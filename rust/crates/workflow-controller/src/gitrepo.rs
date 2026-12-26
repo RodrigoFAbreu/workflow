@@ -15,14 +15,18 @@
 //! command is the first argument after `git -C <root>`, so a call that starts with an option
 //! reads "git -c failed", as in Python.
 
+mod environment;
 pub(crate) mod subprocess;
+pub(crate) mod target;
+mod unseen;
+mod view;
 
 use std::collections::{BTreeSet, HashMap};
 use std::ffi::{OsStr, OsString};
 use std::fmt;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
-use std::sync::{LazyLock, PoisonError, RwLock};
+use std::sync::{PoisonError, RwLock};
 
 use workflow_core::errors::WorkflowError;
 use workflow_core::git::{GitError, GitOutput, Timeout};
@@ -37,8 +41,12 @@ use workflow_core::wferr;
 use crate::errors::{ControllerError, ErrorKind};
 use crate::value::Value;
 
-pub use subprocess::{environ, Environment};
+pub(crate) use environment::script_environ;
+pub use environment::{git_environ, settle, Work, NO_REPLACE_OBJECTS, READ_CONFIG};
+pub use subprocess::{environ, inherited_environ, Environment};
 use subprocess::{shown, Call, Input};
+pub use unseen::{newly_ignored_paths, other_refs, unwatched_paths};
+pub use view::{run_in_clone, Basis, View};
 
 /// Runs an argv and returns its exit status and output bytes, or the exception `subprocess.run`
 /// raises. The seam for tests and for callers with an environment of their own.
@@ -121,31 +129,46 @@ pub fn subprocess_runner(
             cwd: None,
             input: Input::Null,
             timeout: timeout.unwrap_or_else(timeout_seconds),
+            is_the_users: false,
         })
     }
 }
 
-/// The environment of `_DEFAULT_RUNNER`: the process's own at the first use (Python: at import).
-static DEFAULT_ENVIRONMENT: LazyLock<Environment> = LazyLock::new(environ);
+/// How a command is run.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum Mode {
+    /// It only reads.
+    Read,
+    /// It only reads, and its arguments start with [`QUIET_READ_OPTIONS`].
+    Quiet,
+    Change,
+}
 
-/// Runs an argv with the caller's runner, else with the default one; `quiet` is the default one
-/// with `GIT_OPTIONAL_LOCKS=0` (no opportunistic index refresh).
+impl Mode {
+    fn reads(is_quiet: bool) -> Self {
+        if is_quiet {
+            Mode::Quiet
+        } else {
+            Mode::Read
+        }
+    }
+}
+
+/// Runs an argv with the caller's runner, which has an environment of its own, else with the default
+/// one and the environment of [`git_environ`].
 fn call_runner(
     argv: &[OsString],
     runner: Option<&Runner>,
-    quiet: bool,
+    mode: Mode,
 ) -> Result<GitOutput, GitError> {
     if let Some(runner) = runner {
         return runner(argv);
     }
-    let environment = if quiet {
-        let mut environment = environ();
-        environment.insert("GIT_OPTIONAL_LOCKS".into(), "0".into());
-        environment
-    } else {
-        DEFAULT_ENVIRONMENT.clone()
+    let work = match mode {
+        Mode::Read | Mode::Quiet => Work::Read,
+        Mode::Change => Work::Change,
     };
-    subprocess_runner(Some(environment), None)(argv)
+    subprocess_runner(Some(git_environ(work)), None)(argv)
 }
 
 /// `bytes.decode("utf-8", "replace")`.
@@ -223,13 +246,13 @@ fn run_with(
     options: &[&str],
     args: &[impl AsRef<OsStr>],
     runner: Option<&Runner>,
-    quiet: bool,
+    mode: Mode,
 ) -> Res<(Vec<OsString>, GitOutput)> {
     let mut argv: Vec<OsString> = vec!["git".into(), "-C".into()];
     argv.push(py_normalize(repo_root).into());
     argv.extend(options.iter().map(OsString::from));
     argv.extend(args.iter().map(OsString::from));
-    match call_runner(&argv, runner, quiet) {
+    match call_runner(&argv, runner, mode) {
         Ok(result) => Ok((argv, result)),
         Err(error) => Err(could_not_run(&shown(args[0].as_ref()), &argv, error)),
     }
@@ -251,10 +274,13 @@ fn run(
     repo_root: &Path,
     args: &[&str],
     runner: Option<&Runner>,
-    quiet: bool,
+    mode: Mode,
 ) -> Res<(Vec<OsString>, GitOutput)> {
-    let options = if quiet { QUIET_READ_OPTIONS } else { &[] };
-    run_with(repo_root, options, args, runner, quiet)
+    let options = match mode {
+        Mode::Quiet => QUIET_READ_OPTIONS,
+        Mode::Read | Mode::Change => &[],
+    };
+    run_with(repo_root, options, args, runner, mode)
 }
 
 /// The standard output of `git -C <repo_root> <args>`; any non-zero exit refuses.
@@ -262,9 +288,9 @@ pub(crate) fn git(
     repo_root: &Path,
     args: &[&str],
     runner: Option<&Runner>,
-    quiet: bool,
+    mode: Mode,
 ) -> Res<String> {
-    let (argv, result) = run(repo_root, args, runner, quiet)?;
+    let (argv, result) = run(repo_root, args, runner, mode)?;
     if result.status != 0 {
         return Err(failed(args[0], &argv, &result));
     }
@@ -276,9 +302,9 @@ fn probe(
     repo_root: &Path,
     args: &[&str],
     runner: Option<&Runner>,
-    quiet: bool,
+    mode: Mode,
 ) -> Res<Option<String>> {
-    probe_absent(repo_root, args, runner, 1, None, quiet)
+    probe_absent(repo_root, args, runner, 1, None, mode)
 }
 
 /// [`probe`] for another exit status, or for an error output that contains `absent_stderr`.
@@ -288,9 +314,9 @@ fn probe_absent(
     runner: Option<&Runner>,
     absent: i32,
     absent_stderr: Option<&str>,
-    quiet: bool,
+    mode: Mode,
 ) -> Res<Option<String>> {
-    let (argv, result) = run(repo_root, args, runner, quiet)?;
+    let (argv, result) = run(repo_root, args, runner, mode)?;
     if result.status == 0 {
         return Ok(Some(text(&result.stdout)));
     }
@@ -405,7 +431,7 @@ pub fn head_state(
         repo_root,
         &["symbolic-ref", "-q", "HEAD"],
         runner,
-        no_optional_locks,
+        Mode::reads(no_optional_locks),
     )?;
     let mut branch = None;
     if let Some(symbolic) = symbolic {
@@ -433,7 +459,7 @@ pub fn ref_commit(
 ) -> Res<Option<String>> {
     let revision = format!("{name}^{{commit}}");
     let args = ["rev-parse", "-q", "--verify", "--end-of-options", &revision];
-    match probe(repo_root, &args, runner, no_optional_locks)? {
+    match probe(repo_root, &args, runner, Mode::reads(no_optional_locks))? {
         None => Ok(None),
         Some(out) => single_line(&out, &format!("git rev-parse {name}")).map(Some),
     }
@@ -466,7 +492,7 @@ pub fn is_ancestor(
     runner: Option<&Runner>,
 ) -> Res<bool> {
     let args = ["merge-base", "--is-ancestor", ancestor, descendant];
-    let (argv, result) = run(repo_root, &args, runner, false)?;
+    let (argv, result) = run(repo_root, &args, runner, Mode::Read)?;
     ancestor_answer(ancestor, descendant, &argv, &result)
 }
 
@@ -486,7 +512,7 @@ pub fn ahead_behind(
 ) -> Res<(u64, u64)> {
     let range = format!("{a}...{b}");
     let args = ["rev-list", "--left-right", "--count", &range];
-    let out = git(repo_root, &args, runner, false)?;
+    let out = git(repo_root, &args, runner, Mode::Read)?;
     let line = single_line(&out, "git rev-list --count")?;
     match py_split_ws(&line)[..] {
         [ahead, behind] if ahead.chars().chain(behind.chars()).all(is_digit) => {
@@ -506,7 +532,7 @@ pub fn merge_base(
     b: &str,
     runner: Option<&Runner>,
 ) -> Res<Option<String>> {
-    match probe(repo_root, &["merge-base", a, b], runner, false)? {
+    match probe(repo_root, &["merge-base", a, b], runner, Mode::Read)? {
         None => Ok(None),
         Some(out) => single_line(&out, "git merge-base").map(Some),
     }
@@ -521,7 +547,7 @@ pub fn first_parent_log(
 ) -> Res<Vec<String>> {
     let range = format!("{a}..{b}");
     let args = ["rev-list", "--first-parent", "--reverse", &range];
-    let out = git(repo_root, &args, runner, false)?;
+    let out = git(repo_root, &args, runner, Mode::Read)?;
     Ok(py_split_ws(&out).into_iter().map(str::to_owned).collect())
 }
 
@@ -542,7 +568,7 @@ pub fn first_parent_subjects(
         "--end-of-options",
         &revisions,
     ];
-    let out = git(repo_root, &args, runner, false)?;
+    let out = git(repo_root, &args, runner, Mode::Read)?;
     let mut lines: Vec<&str> = out.split('\n').collect();
     lines.pop_if(|line| line.is_empty());
     if !lines.len().is_multiple_of(2) {
@@ -583,10 +609,10 @@ pub fn first_parent_subjects(
 fn status_records(
     repo_root: &Path,
     runner: Option<&Runner>,
-    no_optional_locks: bool,
+    mode: Mode,
 ) -> Res<Vec<(String, Option<String>)>> {
     let args = ["status", "--porcelain", "--untracked-files=no", "-z"];
-    let out = git(repo_root, &args, runner, no_optional_locks)?;
+    let out = git(repo_root, &args, runner, mode)?;
     let mut records = Vec::new();
     let mut fields = out.split('\0');
     while let Some(entry) = fields.next() {
@@ -601,14 +627,14 @@ fn status_records(
 }
 
 /// `git status --porcelain --untracked-files=no` entries, one per changed tracked path; empty for
-/// a clean tracked tree. `no_optional_locks` reads with `GIT_OPTIONAL_LOCKS=0` and
-/// `core.fsmonitor` off.
+/// a clean tracked tree. With `no_optional_locks` the arguments also say that `core.fsmonitor` is off,
+/// for a runner of the caller.
 pub fn tracked_changes(
     repo_root: &Path,
     runner: Option<&Runner>,
     no_optional_locks: bool,
 ) -> Res<Vec<String>> {
-    let records = status_records(repo_root, runner, no_optional_locks)?;
+    let records = status_records(repo_root, runner, Mode::reads(no_optional_locks))?;
     Ok(records.into_iter().map(|(entry, _)| entry).collect())
 }
 
@@ -620,7 +646,7 @@ pub fn tracked_change_paths(
     no_optional_locks: bool,
 ) -> Res<Vec<String>> {
     let mut found = BTreeSet::new();
-    for (entry, source) in status_records(repo_root, runner, no_optional_locks)? {
+    for (entry, source) in status_records(repo_root, runner, Mode::reads(no_optional_locks))? {
         found.insert(status_path(&entry).to_owned());
         found.extend(source.filter(|source| !source.is_empty()));
     }
@@ -634,7 +660,7 @@ pub fn untracked_files(
     no_optional_locks: bool,
 ) -> Res<Vec<String>> {
     let args = ["ls-files", "--others", "--exclude-standard", "-z"];
-    git(repo_root, &args, runner, no_optional_locks).map(|out| nul_fields(&out))
+    git(repo_root, &args, runner, Mode::reads(no_optional_locks)).map(|out| nul_fields(&out))
 }
 
 /// The path of a `git status --porcelain` entry (the two status letters and a space come first).
@@ -648,7 +674,7 @@ pub fn intent_to_add_paths(
     runner: Option<&Runner>,
     no_optional_locks: bool,
 ) -> Res<Vec<String>> {
-    let mut paths: Vec<String> = status_records(repo_root, runner, no_optional_locks)?
+    let mut paths: Vec<String> = status_records(repo_root, runner, Mode::reads(no_optional_locks))?
         .iter()
         .filter(|(entry, _)| first(entry, 2) == " A")
         .map(|(entry, _)| status_path(entry).to_owned())
@@ -674,7 +700,7 @@ fn as_strs(args: &[String]) -> Vec<&str> {
 pub fn add_intent_to_add(repo_root: &Path, paths: &[String], runner: Option<&Runner>) -> Res<()> {
     if !paths.is_empty() {
         let args = with_literals(&["add", "-N", "--"], paths);
-        git(repo_root, &as_strs(&args), runner, false)?;
+        git(repo_root, &as_strs(&args), runner, Mode::Change)?;
     }
     Ok(())
 }
@@ -697,7 +723,7 @@ fn staged_identities(
         return Ok(found);
     }
     let args = with_literals(&["ls-files", "--stage", "-z", "--"], paths);
-    let out = git(repo_root, &as_strs(&args), runner, false)?;
+    let out = git(repo_root, &as_strs(&args), runner, Mode::Read)?;
     for item in out.split('\0') {
         let Some((head, path)) = item.split_once('\t') else {
             continue;
@@ -742,7 +768,7 @@ pub fn tracked_change_digests(repo_root: &Path, runner: Option<&Runner>) -> Res<
     // Two names that decode to the same text are one path here: the last entry stands for it.
     let mut entries: Dict<String> = Dict::new();
     let mut sources: HashMap<String, String> = HashMap::new();
-    for (entry, source) in status_records(repo_root, runner, false)? {
+    for (entry, source) in status_records(repo_root, runner, Mode::Read)? {
         let path = status_path(&entry).to_owned();
         if let Some(source) = source {
             sources.insert(path.clone(), source);
@@ -812,7 +838,7 @@ pub fn commit_parents(repo_root: &Path, commit: &str, runner: Option<&Runner>) -
         "--end-of-options",
         commit,
     ];
-    let out = git(repo_root, &args, runner, false)?;
+    let out = git(repo_root, &args, runner, Mode::Read)?;
     let line = single_line(&out, "git rev-list --parents")?;
     let fields = py_split_ws(&line).into_iter().skip(1);
     Ok(fields.map(str::to_owned).collect())
@@ -822,14 +848,14 @@ pub fn commit_parents(repo_root: &Path, commit: &str, runner: Option<&Runner>) -
 pub fn tree_of(repo_root: &Path, commit: &str, runner: Option<&Runner>) -> Res<String> {
     let revision = format!("{commit}^{{tree}}");
     let args = ["rev-parse", "--verify", "--end-of-options", &revision];
-    let out = git(repo_root, &args, runner, false)?;
+    let out = git(repo_root, &args, runner, Mode::Read)?;
     single_line(&out, "git rev-parse ^{tree}")
 }
 
 /// Git's subject of `commit` (`%s`).
 pub fn commit_subject(repo_root: &Path, commit: &str, runner: Option<&Runner>) -> Res<String> {
     let args = ["show", "-s", "--format=%s", "--end-of-options", commit];
-    let mut out = git(repo_root, &args, runner, false)?;
+    let mut out = git(repo_root, &args, runner, Mode::Read)?;
     if out.ends_with('\n') {
         out.pop();
     }
@@ -847,7 +873,7 @@ pub fn commit_identity(repo_root: &Path, commit: &str, runner: Option<&Runner>) 
         "--end-of-options",
         commit,
     ];
-    git(repo_root, &args, runner, false)
+    git(repo_root, &args, runner, Mode::Read)
 }
 
 /// `^git version ([0-9]+)\.([0-9]+)(?:\.([0-9]+))?`, the missing patch as 0.
@@ -866,7 +892,7 @@ fn parse_git_version(out: &str) -> Option<[&str; 3]> {
 
 /// The running Git's `(major, minor, patch)`; unparsable output refuses.
 pub fn git_version(repo_root: &Path, runner: Option<&Runner>) -> Res<(u64, u64, u64)> {
-    let out = git(repo_root, &["version"], runner, false)?;
+    let out = git(repo_root, &["version"], runner, Mode::Read)?;
     let Some([major, minor, patch]) = parse_git_version(&out) else {
         return Err(refused(
             format!("git version returned {}", py_repr_str(&out)),
@@ -879,7 +905,7 @@ pub fn git_version(repo_root: &Path, runner: Option<&Runner>) -> Res<(u64, u64, 
 /// Every configured `merge.<name>.driver` key, from every scope.
 pub fn merge_drivers(repo_root: &Path, runner: Option<&Runner>) -> Res<Vec<String>> {
     let args = ["config", "--get-regexp", r"^merge\..*\.driver$"];
-    let out = probe(repo_root, &args, runner, false)?.unwrap_or_default();
+    let out = probe(repo_root, &args, runner, Mode::Read)?.unwrap_or_default();
     let lines = splitlines(&out, false).into_iter();
     Ok(lines
         .filter(|line| !line.is_empty())
@@ -903,7 +929,7 @@ pub fn merge_tree(
         a,
         b,
     ];
-    let (argv, result) = run(repo_root, &args, runner, false)?;
+    let (argv, result) = run(repo_root, &args, runner, Mode::Read)?;
     let (out, stderr) = (text(&result.stdout), stripped(&result.stderr));
     let lines = splitlines(&out, false);
     let tree = lines.first().copied().unwrap_or("");
@@ -933,7 +959,7 @@ pub fn merge_tree(
 /// The absolute Git common directory, shared by every linked worktree.
 pub fn common_dir(repo_root: &Path, runner: Option<&Runner>) -> Res<PathBuf> {
     let args = ["rev-parse", "--path-format=absolute", "--git-common-dir"];
-    let out = git(repo_root, &args, runner, false)?;
+    let out = git(repo_root, &args, runner, Mode::Read)?;
     let line = single_line(&out, "git rev-parse --git-common-dir")?;
     Ok(py_normalize(Path::new(&line)))
 }
@@ -942,14 +968,19 @@ pub fn common_dir(repo_root: &Path, runner: Option<&Runner>) -> Res<PathBuf> {
 /// reads) lists nothing. Any other outcome refuses.
 pub fn head_tree_has(repo_root: &Path, path: &str, runner: Option<&Runner>) -> Res<bool> {
     let args = ["ls-tree", "-z", "HEAD", "--", path];
-    let (argv, result) = run(repo_root, &args, runner, false)?;
+    let (argv, result) = run(repo_root, &args, runner, Mode::Read)?;
     if result.status == 0 {
         return Ok(!result.stdout.is_empty());
     }
     if result.status == 128 {
         let args = ["rev-parse", "--verify", "-q", "HEAD"];
-        let (_, verify) = run(repo_root, &args, runner, false)?;
-        let (_, symbolic) = run(repo_root, &["symbolic-ref", "-q", "HEAD"], runner, false)?;
+        let (_, verify) = run(repo_root, &args, runner, Mode::Read)?;
+        let (_, symbolic) = run(
+            repo_root,
+            &["symbolic-ref", "-q", "HEAD"],
+            runner,
+            Mode::Read,
+        )?;
         if verify.status == 1 && verify.stdout.is_empty() && symbolic.status == 0 {
             return Ok(false);
         }
@@ -965,7 +996,14 @@ pub fn head_tree_has(repo_root: &Path, path: &str, runner: Option<&Runner>) -> R
 /// `remote`'s fetch URL, or `None` when no such remote exists.
 pub fn remote_url(repo_root: &Path, remote: &str, runner: Option<&Runner>) -> Res<Option<String>> {
     let args = ["remote", "get-url", "--", remote];
-    match probe_absent(repo_root, &args, runner, 2, Some("No such remote"), false)? {
+    match probe_absent(
+        repo_root,
+        &args,
+        runner,
+        2,
+        Some("No such remote"),
+        Mode::Read,
+    )? {
         None => Ok(None),
         Some(out) => single_line(&out, "git remote get-url").map(Some),
     }
@@ -992,7 +1030,7 @@ pub fn ls_remote(
         // A pattern does not match its own peeled `^{}` line; ask for both.
         args.extend([(*name).clone(), format!("{name}^{{}}")]);
     }
-    let out = git(repo_root, &as_strs(&args), runner, false)?;
+    let out = git(repo_root, &as_strs(&args), runner, Mode::Read)?;
     // Pattern matching is by trailing path components; keep exact names only.
     let mut listing = peeled_listing(&out)?;
     listing.retain(|(name, _)| wanted.contains(name));
@@ -1007,7 +1045,7 @@ pub fn ls_remote_tags(
     runner: Option<&Runner>,
 ) -> Res<Vec<(String, String)>> {
     let args = ["ls-remote", "--tags", "--", remote];
-    let out = git(repo_root, &args, runner, false)?;
+    let out = git(repo_root, &args, runner, Mode::Read)?;
     let mut tags = Vec::new();
     for (name, oid) in peeled_listing(&out)? {
         let Some(tag) = name.strip_prefix("refs/tags/") else {
@@ -1062,7 +1100,7 @@ pub fn show(
     runner: Option<&Runner>,
 ) -> Res<Option<Vec<u8>>> {
     let args = ["ls-tree", "-z", "--end-of-options", rev, "--", path];
-    let listing = git(repo_root, &args, runner, false)?;
+    let listing = git(repo_root, &args, runner, Mode::Read)?;
     if listing.is_empty() {
         return Ok(None);
     }
@@ -1096,7 +1134,7 @@ pub fn show(
             ],
         ));
     }
-    let (argv, result) = run(repo_root, &["cat-file", "blob", oid], runner, false)?;
+    let (argv, result) = run(repo_root, &["cat-file", "blob", oid], runner, Mode::Read)?;
     if result.status != 0 {
         let message = format!("cannot read {path} ({oid}) at {rev}");
         return Err(failure(message, &argv, Some(&result), &[]));
@@ -1113,7 +1151,7 @@ pub fn commit_trailers(
 ) -> Res<Vec<(String, String)>> {
     let format = "--format=%(trailers:only=true,unfold=true)";
     let args = ["show", "-s", format, "--end-of-options", commit];
-    let out = git(repo_root, &args, runner, false)?;
+    let out = git(repo_root, &args, runner, Mode::Read)?;
     let mut trailers = Vec::new();
     for line in splitlines(&out, false) {
         if line.is_empty() {
@@ -1145,7 +1183,7 @@ fn read_object_message(
     runner: Option<&Runner>,
     evidence: &[(&str, Value)],
 ) -> Res<Vec<u8>> {
-    let (argv, result) = run(repo_root, &["cat-file", kind, rev], runner, false)?;
+    let (argv, result) = run(repo_root, &["cat-file", kind, rev], runner, Mode::Read)?;
     if result.status != 0 {
         let message = format!(
             "git cat-file {kind} {rev} failed (exit {}): {}",
@@ -1186,7 +1224,7 @@ pub fn remote_tag_message(
         repo_root,
         &["ls-remote", "--", remote, &name],
         runner,
-        false,
+        Mode::Read,
     )?;
     let direct: Vec<&str> = splitlines(&out, false)
         .into_iter()
@@ -1212,7 +1250,7 @@ pub fn remote_tag_message(
         remote,
         &name,
     ];
-    git(repo_root, &args, runner, false)?;
+    git(repo_root, &args, runner, Mode::Change)?;
     let evidence = [("tag", string(tag)), ("remote", string(remote))];
     tag_object_message(repo_root, oid, runner, &evidence)
 }
@@ -1223,7 +1261,7 @@ fn tag_object_message(
     runner: Option<&Runner>,
     evidence: &[(&str, Value)],
 ) -> Res<Option<Vec<u8>>> {
-    let out = git(repo_root, &["cat-file", "-t", rev], runner, false)?;
+    let out = git(repo_root, &["cat-file", "-t", rev], runner, Mode::Read)?;
     if single_line(&out, &format!("git cat-file -t {rev}"))? != "tag" {
         return Ok(None);
     }
@@ -1244,11 +1282,12 @@ impl Drop for Scratch {
 /// when the paragraph is no trailer block.
 ///
 /// No Git configuration is read, since `trailer.separators` and `trailer.<token>.*` change what
-/// parses: every `GIT_*` variable is removed, the system and global files are disabled, and Git
+/// parses: the caller's settings do not reach Git, the system and global files are disabled, and Git
 /// runs in a private empty directory whose parent is a ceiling.
 pub fn parse_trailers(paragraph: &str) -> Res<String> {
     let mut env = environ();
     env.retain(|name, _| !name.as_encoded_bytes().starts_with(b"GIT_"));
+    settle(&mut env, Work::Read);
     let scratch = SystemTempRoot
         .make_dir("trailer-parse-")
         .map_err(|error| temp_error(&error))?;
@@ -1274,6 +1313,7 @@ pub fn parse_trailers(paragraph: &str) -> Res<String> {
         cwd: Some(&scratch.0),
         input: Input::Data(format!("\n{paragraph}\n").as_bytes()),
         timeout: timeout_seconds(),
+        is_the_users: false,
     })
     .map_err(|error| could_not_run("interpret-trailers", &argv, error))?;
     if result.status != 0 {
@@ -1298,7 +1338,7 @@ pub fn worktree_branches(
     runner: Option<&Runner>,
 ) -> Res<Vec<(String, Option<String>)>> {
     let args = ["worktree", "list", "--porcelain", "-z"];
-    let out = git(repo_root, &args, runner, false)?;
+    let out = git(repo_root, &args, runner, Mode::Read)?;
     let mut result: Dict<Option<String>> = Dict::new();
     let mut record: Dict<Value> = Dict::new();
     // The end of the output closes the last record, as an empty field does.
@@ -1387,7 +1427,7 @@ pub fn fetch(
     }
     let mut args = vec!["fetch", "--no-tags", "--no-write-fetch-head", "--", remote];
     args.extend(refspecs.iter().map(String::as_str));
-    git(repo_root, &args, runner, false).map(drop)
+    git(repo_root, &args, runner, Mode::Change).map(drop)
 }
 
 /// Fetch `branch` into `refs/remotes/<remote>/<branch>` and return the commit it now names.
@@ -1432,7 +1472,7 @@ pub fn create_and_switch(repo_root: &Path, branch: &str, runner: Option<&Runner>
             &[("branch", string(branch))],
         ));
     }
-    git(repo_root, &["switch", "-c", branch], runner, false).map(drop)
+    git(repo_root, &["switch", "-c", branch], runner, Mode::Change).map(drop)
 }
 
 /// `git switch <branch>` where `branch` points at `HEAD`'s own commit (adopting a
@@ -1456,13 +1496,25 @@ pub fn switch_at_head(repo_root: &Path, branch: &str, runner: Option<&Runner>) -
             ],
         ));
     }
-    git(repo_root, &["switch", "--no-guess", branch], runner, false).map(drop)
+    git(
+        repo_root,
+        &["switch", "--no-guess", branch],
+        runner,
+        Mode::Change,
+    )
+    .map(drop)
 }
 
 /// `git switch <branch>` (close-out only). Requires a clean tracked tree; never discards changes.
 pub fn switch(repo_root: &Path, branch: &str, runner: Option<&Runner>) -> Res<()> {
     require_clean(repo_root, &format!("switch to {branch}"), runner)?;
-    git(repo_root, &["switch", "--no-guess", branch], runner, false).map(drop)
+    git(
+        repo_root,
+        &["switch", "--no-guess", branch],
+        runner,
+        Mode::Change,
+    )
+    .map(drop)
 }
 
 /// Fast-forward `branch` (which must be checked out) to `onto` (`merge --ff-only`) and return the
@@ -1488,7 +1540,7 @@ pub fn fast_forward(
         ));
     }
     let args = ["merge", "--ff-only", "--no-edit", onto];
-    git(repo_root, &args, runner, false)?;
+    git(repo_root, &args, runner, Mode::Change)?;
     Ok(head_state(repo_root, runner, false)?.commit)
 }
 
@@ -1499,7 +1551,7 @@ pub fn config_probe(
     runner: Option<&Runner>,
 ) -> Res<Option<String>> {
     let args: Vec<&str> = [&["config"], args].concat();
-    probe(repo_root, &args, runner, true)
+    probe(repo_root, &args, runner, Mode::Quiet)
 }
 
 /// `git checkout -q -B <branch> <base>` with hooks, automatic gc and maintenance off. Only ever
@@ -1525,7 +1577,7 @@ pub fn checkout_branch_at(
         base,
         "--",
     ];
-    git(repo_root, &args, runner, false).map(drop)
+    git(repo_root, &args, runner, Mode::Change).map(drop)
 }
 
 // ---------------------------------------------------------------------------
@@ -1647,7 +1699,7 @@ fn landing_git(
 ) -> Res<()> {
     let added = if fetch { LANDING_FETCH_CONFIG } else { &[] };
     let options = [LANDING_CONFIG, added].concat();
-    let (argv, result) = run_with(repo_root, &options, args, runner, false)?;
+    let (argv, result) = run_with(repo_root, &options, args, runner, Mode::Change)?;
     if result.status != 0 {
         return Err(failed(&shown(args[0].as_ref()), &argv, &result));
     }
@@ -1712,7 +1764,12 @@ pub const NO_COMMIT_GRAPH: &[&str] = &["-c", "core.commitGraph=false"];
 
 /// [`git`] with [`NO_COMMIT_GRAPH`] and the quiet options.
 fn clone_git(repo_root: &Path, args: &[&str], runner: Option<&Runner>) -> Res<String> {
-    git(repo_root, &[NO_COMMIT_GRAPH, args].concat(), runner, true)
+    git(
+        repo_root,
+        &[NO_COMMIT_GRAPH, args].concat(),
+        runner,
+        Mode::Quiet,
+    )
 }
 
 fn require_full_id(rev: &str) -> Res<()> {
@@ -1791,7 +1848,12 @@ pub fn clone_refs(repo_root: &Path, runner: Option<&Runner>) -> Res<Vec<String>>
 
 /// The ref `HEAD` is a symbolic ref to, or `None` for a detached `HEAD`.
 pub fn head_symref(repo_root: &Path, runner: Option<&Runner>) -> Res<Option<String>> {
-    match probe(repo_root, &["symbolic-ref", "-q", "HEAD"], runner, true)? {
+    match probe(
+        repo_root,
+        &["symbolic-ref", "-q", "HEAD"],
+        runner,
+        Mode::Quiet,
+    )? {
         None => Ok(None),
         Some(out) => single_line(&out, "git symbolic-ref HEAD").map(Some),
     }
@@ -1808,7 +1870,7 @@ pub fn strict_descendant(
         return Ok(false);
     }
     let args = [NO_COMMIT_GRAPH, &["merge-base", "--is-ancestor", base, tip]].concat();
-    let (argv, result) = run(repo_root, &args, runner, true)?;
+    let (argv, result) = run(repo_root, &args, runner, Mode::Quiet)?;
     ancestor_answer(base, tip, &argv, &result)
 }
 
@@ -1937,13 +1999,12 @@ fn filter_name(key: &str) -> Option<&str> {
 
 /// The `-c` options that switch off every filter driver the configuration that `repo_root` is read
 /// in names: each driver's `process`, `clean` and `smudge` set empty, which Git reads as no
-/// filter, and `required` false, so a status runs no program of the tree's configuration. One
-/// read, in the combined context `git status` itself uses; any
+/// filter, and `required` false. One read, in the combined context `git status` itself uses; any
 /// failure refuses. The names are the clone's, so every one is passed as an argument, never
-/// through a shell.
+/// through a shell. The Controller itself reads a clone through a [`View`], which has no driver at all.
 pub fn filter_disabling_config(repo_root: &Path, runner: Option<&Runner>) -> Res<Vec<String>> {
     let args = ["config", "--includes", "--name-only", "--list", "-z"];
-    let out = git(repo_root, &args, runner, true)?;
+    let out = git(repo_root, &args, runner, Mode::Quiet)?;
     let names: BTreeSet<&str> = out.split('\0').filter_map(filter_name).collect();
     let mut options = Vec::with_capacity(names.len() * 8);
     for name in names {
@@ -1970,7 +2031,7 @@ pub fn status_counts(
         "--untracked-files=all",
         "--no-renames",
     ]);
-    let out = git(repo_root, &args, runner, true)?;
+    let out = git(repo_root, &args, runner, Mode::Quiet)?;
     let (mut tracked, mut untracked) = (0, 0);
     for entry in out.split('\0').filter(|entry| !entry.is_empty()) {
         if status_path(entry).is_empty() || !after(entry, 2).starts_with(' ') {
@@ -2028,7 +2089,7 @@ pub fn push_branch(
     }
     let refspec = format!("{name}:{name}");
     let args = ["push", "--porcelain", "--", remote, &refspec];
-    git(repo_root, &args, runner, false)?;
+    git(repo_root, &args, runner, Mode::Change)?;
     Ok(local)
 }
 
@@ -2077,7 +2138,7 @@ pub fn create_annotated_tag(
         tag,
         commit,
     ]);
-    git(repo_root, &args, runner, false).map(drop)
+    git(repo_root, &args, runner, Mode::Change).map(drop)
 }
 
 /// The commit `remote`'s tag `tag` points at (peeled), or `None`.
@@ -2115,7 +2176,7 @@ pub fn push_tag(repo_root: &Path, remote: &str, tag: &str, runner: Option<&Runne
     }
     let refspec = format!("refs/tags/{tag}:refs/tags/{tag}");
     let args = ["push", "--porcelain", "--", remote, &refspec];
-    let (argv, result) = run(repo_root, &args, runner, false)?;
+    let (argv, result) = run(repo_root, &args, runner, Mode::Change)?;
     if result.status != 0 {
         let after = remote_tag_commit(repo_root, remote, tag, runner)?;
         let (place, reason) = match &after {
@@ -2156,16 +2217,16 @@ pub fn merge_trunk(
     require_clean(repo_root, &format!("merge {remote}/{trunk}"), runner)?;
     let target = format!("refs/remotes/{remote}/{trunk}");
     let args = ["merge", "--no-ff", "--no-edit", &target];
-    let (argv, result) = run(repo_root, &args, runner, false)?;
+    let (argv, result) = run(repo_root, &args, runner, Mode::Change)?;
     if result.status == 0 {
         return Ok(head_state(repo_root, runner, false)?.commit);
     }
     let args = ["diff", "--name-only", "--diff-filter=U", "-z"];
-    let paths = nul_fields(&git(repo_root, &args, runner, false)?);
+    let paths = nul_fields(&git(repo_root, &args, runner, Mode::Read)?);
     let args = ["rev-parse", "-q", "--verify", "MERGE_HEAD"];
-    let in_merge = probe(repo_root, &args, runner, false)?.is_some();
+    let in_merge = probe(repo_root, &args, runner, Mode::Read)?.is_some();
     if in_merge {
-        git(repo_root, &["merge", "--abort"], runner, false)?;
+        git(repo_root, &["merge", "--abort"], runner, Mode::Change)?;
     }
     let mut message = format!("merging {remote}/{trunk} failed");
     if !paths.is_empty() {

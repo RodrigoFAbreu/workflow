@@ -1,0 +1,8 @@
+# The Controller's defect register: what the port reads with Git.
+
+[[defect]]
+id = "DIV-CONTROLLER-GIT-SETTINGS"
+kind = "divergence"
+description = "D-009: the environment of a Git call. The port gives each call that reads one set of settings and each call that changes a repository another. Of the caller's `GIT_*` variables those reach Git that say who commits, how the network and a login work, which files hold the configuration and where the search for a repository ends; the folder that a call names decides the rest. A read takes no optional lock and starts no hook and no `core.fsmonitor` program, and an object is read as itself; a read does not write the index. The logs of the other cases leave the two sets out where they are complete."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c28-git-settings"]

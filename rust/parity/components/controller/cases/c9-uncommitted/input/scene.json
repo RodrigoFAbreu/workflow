@@ -1,0 +1,34 @@
+{
+  "setup": [
+    ["git", ".", "init", "-q", "--initial-branch=main", "unborn"],
+    {"state": "repo", "as": "first", "json": {"schema_version": 1, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "IMPLEMENTING", "checkpoints": {"CP1": {"status": "COMPLETE"}, "CP2": {"status": "IN_PROGRESS"}, "CP3": {"status": "it's \"\n"}}}, "wi-2": {"work_item_id": "wi-1", "phase": "IMPLEMENTING", "checkpoints": {"CP8": {"status": "COMPLETE"}}}}}}
+  ],
+  "calls": [
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "IMPLEMENTING", {"CP1": {"status": "COMPLETE"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "IMPLEMENTING", {"CP1": {"status": "COMPLETE"}, "CP2": {"status": "IN_PROGRESS"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "IMPLEMENTING", {"CP2": {"status": "COMPLETE"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "IMPLEMENTING", {"CP3": {"status": "COMPLETE"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "IMPLEMENTING", {"CP8": {"status": "COMPLETE"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-2", "IMPLEMENTING", {"CP8": {"status": "COMPLETE"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-9", "IMPLEMENTING", {"CP1": {"status": "COMPLETE"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "IMPLEMENTING", {"CP9": {"status": "COMPLETE"}, "it's": {"status": "COMPLETE"}, "a\"b'c": {"status": "COMPLETE"}, "tab\té ​\\": {"status": "COMPLETE"}, "": {"status": "COMPLETE"}, "CP1": {"status": "COMPLETE"}, "CP2": {"status": "IN_PROGRESS"}, "CP3": "COMPLETE", "CP4": {"status": ["COMPLETE"]}, "CP5": {}, "CP6": {"status": "complete"}, "CP7": null}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP2": {"status": "COMPLETE"}, "CP1": {"status": "COMPLETE"}, "CP9": {"status": "COMPLETE"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-9", "SELF_REVIEWING_IMPLEMENTATION", {}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "PLANNING", {"CP2": {"status": "COMPLETE"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "self_reviewing_implementation", {}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", null]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", []]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", ["CP2"]]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", "COMPLETE"]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", 0]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/unborn", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}, "CP2": {"status": "PENDING"}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "before": [{"state": "repo", "as": "second", "json": {"schema_version": 1, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "SELF_REVIEWING_IMPLEMENTATION", "checkpoints": {"CP1": {"status": "COMPLETE"}}}}}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "before": [{"state": "repo", "as": "third", "json": {"schema_version": 1, "work_items": {"wi-1": {"phase": ["SELF_REVIEWING_IMPLEMENTATION"], "checkpoints": [{"status": "COMPLETE"}]}}}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "before": [{"state": "repo", "as": "fourth", "json": {"schema_version": 1, "work_items": {"wi-1": ["SELF_REVIEWING_IMPLEMENTATION"]}}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "before": [{"state": "repo", "as": "fifth", "json": {"schema_version": 1, "work_items": {"wi-1": {"phase": "it's", "checkpoints": {"CP1": {"status": "é​"}}}}}}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "before": [{"state": "repo", "as": "sixth", "raw": "{torn"}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "before": [["git", "repo", "rm", "-q", "docs/ai-workflow/WORKFLOW_STATE.json"], {"commit": "repo", "as": "seventh"}]}
+  ]
+}

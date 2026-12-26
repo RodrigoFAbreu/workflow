@@ -1,0 +1,16 @@
+{"setup": [
+  {"install": "repo", "scripts": {"scripts/workflow_protocol.py": "$fake"}}
+],"calls": [
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": null, "record": false},
+  {"call": "contract.run_in_place", "args": ["$root/repo", ["true"]], "python": null, "record": false},
+  {"call": "protocol.describe", "args": ["$root/repo"], "python": null, "record": false, "answer": {"out": {"document": "describe"}}},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/bin/sh\necho 3 11\nprintf /x/python3\n", "record": false},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/bin/sh\necho 2 7\n", "record": false},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/bin/sh\necho broken >&2\nexit 3\n", "record": false},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/bin/sh\necho 3 14\nprintf python3\n", "record": false},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/no/such/file\n", "record": false},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": null, "record": false, "folders": ["repo/venv"], "before": [{"write": "repo/venv/python3", "text": "#!/bin/sh\necho ran > planted\n", "mode": "755"}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": null, "record": false, "folders": ["elsewhere"], "before": [{"mkdir": "elsewhere"}, {"link": "elsewhere/python3", "to": "../repo/venv/python3"}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": null, "record": false, "folders": ["linked"], "before": [{"link": "linked", "to": "repo/venv"}]},
+  {"call": "contract.run_in_place", "args": ["$root/repo", ["ls"]], "record": false}
+]}

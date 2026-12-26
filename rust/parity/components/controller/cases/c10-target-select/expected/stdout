@@ -1,0 +1,26 @@
+== {"call": "target.select_work_item", "args": ["$root/repo", "b"], "record": false}
+#str b
+== {"call": "target.select_work_item", "args": ["$root/repo", null], "record": false}
+#str a
+== {"call": "target.select_work_item", "args": ["$root/repo", "a"], "record": false}
+#str a
+== {"call": "target.select_work_item", "args": ["$root/repo", null], "record": false}
+#refusal {"class":"AmbiguousWorkItemError","code":"AMBIGUOUS_WORK_ITEM","message":"no active_work_item_id is set and the target repository's Workflow state does not resolve to exactly one non-terminal work item (2 found)","evidence":{"requested":null,"candidates":["a","b"]}}
+== {"call": "target.select_work_item", "args": ["$root/repo", "c"], "record": false}
+#refusal {"class":"AmbiguousWorkItemError","code":"AMBIGUOUS_WORK_ITEM","message":"requested work item 'c' is not present in the target repository's Workflow state","evidence":{"requested":"c","candidates":["a","b"]}}
+== {"call": "target.select_work_item", "args": ["$root/repo", ""], "record": false}
+#refusal {"class":"AmbiguousWorkItemError","code":"AMBIGUOUS_WORK_ITEM","message":"requested work item '' is not present in the target repository's Workflow state","evidence":{"requested":"","candidates":["a","b"]}}
+== {"call": "target.select_work_item", "args": ["$root/repo", null], "record": false}
+#str b
+== {"call": "target.select_work_item", "args": ["$root/repo", null], "record": false}
+#str NoWorkItemYet
+== {"call": "target.select_work_item", "args": ["$root/repo", null], "record": false}
+#str NoWorkItemYet
+== {"call": "target.select_work_item", "args": ["$root/repo", "x"], "record": false}
+#refusal {"class":"AmbiguousWorkItemError","code":"AMBIGUOUS_WORK_ITEM","message":"requested work item 'x' is not present in the target repository's Workflow state","evidence":{"requested":"x","candidates":[]}}
+== {"call": "target.select_work_item", "args": ["$root/repo", null], "record": false}
+#str a
+== {"call": "target.select_work_item", "args": ["$root/repo", null], "record": false}
+#refusal {"class":"UnknownPhaseError","code":"UNKNOWN_PHASE","message":"'z' has phase 'BLOCKED', which is not in the Controller's known set of 20 Workflow phases","evidence":{"work_item_id":"z","phase":"BLOCKED","known_phases":["AMENDING_PLAN","APPLYING_REVIEW_FEEDBACK","AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW","AWAITING_EXTERNAL_PLAN_REVIEW","AWAITING_FUNCTIONAL_REVIEW","AWAITING_LOCAL_IMPLEMENTATION_REVIEW","AWAITING_LOCAL_PLAN_REVIEW","AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW","AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW","AWAITING_PLAN_APPROVAL","AWAITING_TECHNICAL_APPROVAL","AWAITING_USER_ACCEPTANCE","FIXING_FUNCTIONAL_FINDINGS","IMPLEMENTING","LEGACY_READY","MILESTONE_COMPLETE","PLANNING","REVISING_PLAN","SELF_REVIEWING_IMPLEMENTATION","SELF_REVIEWING_PLAN"]}}
+== {"call": "target.select_work_item", "args": ["$root/repo", ""], "record": false}
+#str b''

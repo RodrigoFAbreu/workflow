@@ -20,7 +20,8 @@ fn for_child(mut env: Environment, target: &Path) -> Environment {
         env.insert("LC_CTYPE".into(), value.into());
     }
     let path = env.get(OsStr::new("PATH"));
-    if let Some(path) = trusted_path(path.map(|path| path.as_os_str()), Some(target)) {
+    let roots = [target.to_path_buf()];
+    if let Some(path) = trusted_path(path.map(|path| path.as_os_str()), &roots) {
         env.insert("PATH".into(), path);
     }
     env

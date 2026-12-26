@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-SEARCH-PATH"
+kind = "divergence"
+description = "D-009: Git, `gh`, the Manager, the reviewers' programs and the tools of the host are looked up in the absolute folders of `PATH` outside the target repository and its worktrees, and get that `PATH`; a file that leads into them is not used either, and when nothing is left, no program is found. A command without `--repo` leaves out the repository that it runs in. The worker, the commands of a policy and those of a functional checklist keep the whole `PATH`."
+link = "docs/rust-port/DECISIONS.md"
+cases = []
+
+[[defect]]
+id = "DIV-CONTROLLER-UNKNOWN-LOCALE"
+kind = "divergence"
+description = "D-009, D-020: a `LANG` or `LC_CTYPE` that names a locale that is not installed. For Python that is the C locale, so it sets LC_CTYPE=C.UTF-8 for itself and its children. The port cannot ask the C library without unsafe code and passes the variables on as they are."
+link = "docs/rust-port/DECISIONS.md"
+cases = []

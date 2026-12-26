@@ -1,0 +1,828 @@
+{
+ "setup": [
+  {
+   "write": "repo/registry.json",
+   "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": [{\"id\": \"CP1\"}, {\"id\": \"CP2\"}]}"
+  },
+  {
+   "write": "outside.json",
+   "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": [{\"id\": \"CP1\"}, {\"id\": \"CP2\"}]}"
+  },
+  {
+   "mkdir": "repo/dir"
+  },
+  {
+   "link": "repo/out.json",
+   "to": "$root/outside.json"
+  },
+  {
+   "link": "repo/in.json",
+   "to": "registry.json"
+  },
+  {
+   "link": "repo/loop.json",
+   "to": "loop.json"
+  },
+  {
+   "link": "repo/up",
+   "to": ".."
+  },
+  {
+   "link": "alias",
+   "to": "repo"
+  }
+ ],
+ "calls": [
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": null, \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"in.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"$root/repo/registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"$root/alias/registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"dir/../registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json/\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {}, \"CP2\": \"junk\"}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": \"junk\"}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": null}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": [1]}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": []}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": null}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": 0}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": 7}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": true}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": []}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": {\"a\": 1}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"nothing.json\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"dir\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \".\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"..\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"../outside.json\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"$root/outside.json\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"out.json\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"up/outside.json\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"loop.json\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"a\\u0000b\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"é/'q'.json\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\\n\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"/dev/null\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"up/repo/registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "[]"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "﻿{}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"other\"}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": 1}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"wi-1\"}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": []}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": {}}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": \"CP1\"}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": [1]}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": [{}]}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": [{\"id\": \"\"}]}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": [{\"id\": \"CP1\"}, {\"id\": 2}]}"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "text": "[11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111]"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"registry_path\": \"registry.json\"}}}"
+    },
+    {
+     "write": "repo/registry.json",
+     "hex": "ff"
+    }
+   ]
+  },
+  {
+   "call": "target.read",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/registry.json",
+     "text": "{\"work_item_id\": \"wi-1\", \"checkpoints\": [{\"id\": \"CP1\"}, {\"id\": \"CP2\"}]}"
+    },
+    {
+     "chmod": "repo/registry.json",
+     "mode": "000"
+    }
+   ]
+  }
+ ]
+}

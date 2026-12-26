@@ -26,7 +26,7 @@ lone = bbf54a1f73072feae8b46d276f686ba4b55fb5a7
 == ref_commit ["repo", "HEAD"]
    {"no_optional_locks": true}
 #str 876076637bc05ab13efa3e5318d1cdcc2044ec3a
-   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
 == tag_commit ["repo", "v1"]
 #str f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f

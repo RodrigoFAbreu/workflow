@@ -40,7 +40,7 @@ use crate::conventional_commit;
 use crate::errors::{ControllerError, ErrorKind};
 use crate::forge::{Forge, Release};
 use crate::gitrepo::subprocess::{run, Call, Input};
-use crate::gitrepo::{self, environ, GitRepoError, Runner};
+use crate::gitrepo::{self, inherited_environ, GitRepoError, Runner};
 use crate::release_notes::{self, Refusal, Resolution};
 use crate::repo_policy::{
     self, Command, RepositoryPolicy, Table, VersionKey, POLICY_PATH, TRIGGER_CONVENTIONAL_COMMIT,
@@ -126,7 +126,7 @@ pub type CommandRunner<'a> = dyn Fn(&[String], &Table, &Path) -> Result<GitOutpu
 /// standard input closed.
 pub fn run_command(argv: &[String], env: &Table, cwd: &Path) -> Result<GitOutput, GitError> {
     let argv: Vec<OsString> = argv.iter().map(OsString::from).collect();
-    let mut environment = environ();
+    let mut environment = inherited_environ();
     for (name, value) in env {
         environment.insert(name.into(), value.into());
     }
@@ -136,6 +136,7 @@ pub fn run_command(argv: &[String], env: &Table, cwd: &Path) -> Result<GitOutput
         cwd: Some(cwd),
         input: Input::Null,
         timeout: command_timeout_seconds(),
+        is_the_users: true,
     });
     match result {
         // A directory that cannot be entered is the file that Python names.

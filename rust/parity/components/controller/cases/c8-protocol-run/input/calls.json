@@ -1,0 +1,15 @@
+{"setup": [
+  {"install": "repo", "scripts": {"scripts/workflow_protocol.py": "$fake", "scripts/helper.py": "x = 1\n", "scripts/extra.py": "never\n", "scripts/helper_test.py": "never\n"}, "unlisted": ["scripts/extra.py"]},
+  {"commit": "repo", "as": "wf", "files": {}}
+],"calls": [
+  {"call": "protocol.run", "args": ["$root/repo", "describe", ["--work-item", "a b", "é"]]},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "options": {"timeout": 30}, "answer": {"out": {"document": "describe"}}},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "options": {"timeout": {"__float__": "45.5"}}, "answer": {"out": {"document": "describe"}}, "env": {"WORKFLOW_PRIVATE_EXECUTABLE": "/elsewhere", "PYTHONPATH": "$root", "GIT_ALLOW_PROTOCOL": "file", "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "user.name", "GIT_CONFIG_VALUE_0": "someone"}},
+  {"call": "protocol.run", "args": ["$root/repo", "describe", ["a\u0000b"]], "record": false},
+  {"call": "protocol.run", "args": ["$root/none", "describe"]},
+  {"call": "protocol.run", "args": ["$root/origin.git", "describe"]},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "options": {"expected_digests": {"scripts/workflow_protocol.py": "0000000000000000000000000000000000000000000000000000000000000000", "scripts/gone.py": "1"}}, "answer": {"out": {"document": "describe"}}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": {"document": "describe"}}, "record": false, "before": [{"remove": "repo/scripts/helper.py"}, {"link": "repo/scripts/helper.py", "to": "extra.py"}]},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "before": [{"remove": "repo/scripts/helper.py"}, {"install": "repo", "scripts": {"scripts/workflow_protocol.py": "$fake", "scripts/workflow": "#!/bin/sh\necho native\n"}}], "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "before": [{"install": "repo", "scripts": {"scripts/workflow_protocol.py": "$fake", "scripts/workflow": "x"}, "managed": {"scripts/workflow": {"sha256": "0000000000000000000000000000000000000000000000000000000000000000"}}}]}
+]}

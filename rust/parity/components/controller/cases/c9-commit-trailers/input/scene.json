@@ -1,0 +1,40 @@
+{
+  "setup": [
+
+  ],
+  "calls": [
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "ordinary", "text": "subject\n\nbody\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "recovered", "text": "subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "repeated", "text": "subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\nWorkflow-Work-Item: wi-2\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "spaced", "text": "subject\n\nWorkflow-Bundle-Generation-Record :   wi-1/2  \nWorkflow-Work-Item:wi-1\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "folded", "text": "subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n  and more\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "notlast", "text": "subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\nlast words\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "mixed", "text": "subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\nsome prose\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "mostlyprose", "text": "subject\n\nprose\nprose\nprose\nprose\nprose\nWorkflow-Work-Item: wi-1\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "signed", "text": "subject\n\nprose\nSigned-off-by: a <a@b.invalid>\nWorkflow-Work-Item: wi-1\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "subjectonly", "text": "Workflow-Work-Item: wi-1\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "divider", "text": "subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n---\nnot read\n\nOther: x\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "novalue", "text": "subject\n\nWorkflow-Bundle-Generation-Record:\nWorkflow-Work-Item:\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "colons", "text": "subject\n\nA: b: c\nB:: d\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "breaks", "text": "subject\n\nA: x Workflow-Work-Item: wi-1B: y\u000bC: z\u001cD\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "returns", "text": "subject\r\n\r\nWorkflow-Bundle-Generation-Record: wi-1/2\r\nWorkflow-Work-Item: wi-1\r\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "unicode", "text": "subject\n\nClé: é \n A: 　x\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "wide", "text": "subject\n\nA: 　x  \nB:\t y \u001f\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "cases", "text": "subject\n\nworkflow-work-item: wi-1\nWorkflow-Work-Item: wi-2\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "comment", "text": "subject\n\n# Workflow-Work-Item: wi-3\nWorkflow-Work-Item: wi-1\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "nothing", "text": ""}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "none", "text": "subject\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "latin", "hex": "7375626a6563740a0a4e616d653a20e90a"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "before": [{"message": "repo", "as": "declared", "hex": "7375626a6563740a0a4e616d653a20e90a", "encoding": "ISO-8859-1"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "$ordinary"]},
+    {"call": "commit_trailers", "args": ["$root/repo", "$ordinary^"]},
+    {"call": "commit_trailers", "args": ["$root/repo", "no-such-rev"]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD^{tree}"]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD:README.md"]},
+    {"call": "commit_trailers", "args": ["$root/repo", ""]},
+    {"call": "commit_trailers", "args": ["$root/repo", "$base..HEAD"]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HE\u0000AD"]},
+    {"call": "commit_trailers", "args": ["$root/repo", "--max-count=0"]},
+    {"call": "commit_trailers", "args": ["$root/absent", "HEAD"]}
+  ]
+}

@@ -1,0 +1,18 @@
+== committed_checkpoint_statuses ["$root/repo", "$first"]
+#json [["wi-1","CP1","COMPLETE"],["wi-1","CP2","IN_PROGRESS"],["wi-2","CP1","PENDING"]]
+   git ["-C", "<ROOT>/repo", "show", "<first>:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_checkpoint_statuses ["$root/repo", "$second"]
+#json [["wi-1","CP3","COMPLETE"],["wi-1","CP8",""],["wi-6","CP1","IN_PROGRESS"]]
+   git ["-C", "<ROOT>/repo", "show", "<second>:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_checkpoint_statuses ["$root/repo", "$third"]
+#json []
+   git ["-C", "<ROOT>/repo", "show", "<third>:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_checkpoint_statuses ["$root/repo", "$fourth"]
+#json [["a","CP1","PENDING"],["b","1","y"],["b","2","z"]]
+   git ["-C", "<ROOT>/repo", "show", "<fourth>:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_checkpoint_statuses ["$root/repo", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_checkpoint_statuses ["$root/repo", "$base"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "<base>:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''

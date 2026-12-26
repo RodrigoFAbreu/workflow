@@ -1,0 +1,18 @@
+{"setup": [
+
+],"calls": [
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": true, "before": [["git", "repo", "config", "core.fsmonitor", ""]]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": true, "replies": [null, null, null, null, {"out": "git version 2.36.0\n"}], "before": [["git", "repo", "config", "core.fsmonitor", "true"]]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, null, {"out": "git version 2.35.9\n"}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, null, {"out": "git version 3.0.rc1\n"}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, null, {"out": "git version 2.40.1 (Apple Git-1)\n"}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, null, {"out": "version two\n"}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, null, {"out": "git version 2.x\n"}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, null, {"exit": 1, "err": "no\n"}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, {"exit": 128, "err": "\nfatal: bad boolean config value\n\n"}], "before": [["git", "repo", "config", "core.fsmonitor", ".git/hooks/it's a monitor"]]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, {"exit": 128}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, null, {"out": "git version 2.35.0\n"}], "before": [{"write": "repo/extra.cfg", "text": "[core]\n\tfsmonitor\n"}, ["git", "repo", "config", "--unset", "core.fsmonitor"], ["git", "repo", "config", "include.path", "../extra.cfg"]]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "replies": [null, null, null, null, {"out": "git version 2.36.0\n"}]},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "before": [{"remove": "repo/extra.cfg"}], "env": {"GIT_TEST_FSMONITOR": "$root/mon"}},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "record": false, "env": {"GIT_TEST_FSMONITOR": ""}}
+]}

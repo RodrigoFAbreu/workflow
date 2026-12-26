@@ -1,0 +1,67 @@
+== _committed_state ["$root/repo", "HEAD"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 22: invalid continuation byte
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-1", "HEAD"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 22: invalid continuation byte
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_checkpoint_statuses ["$root/repo", "HEAD"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 22: invalid continuation byte
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 22: invalid continuation byte
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#json {"work_items":{},"n":<4300 times 7>}
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#exception ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "IMPLEMENTING", {}]
+#exception ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#exception ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#json {"work_items":{"a":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}}
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HE\u0000AD"]
+#exception ValueError: embedded null byte
+== _committed_state ["$root/repo", "--stat"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "--stat:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "-p HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "-p HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", ""]
+#json {"work_items":{"a":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}}
+   git ["-C", "<ROOT>/repo", "show", ":docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "no-such-rev"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "no-such-rev:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD:docs"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "é"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "é:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/absent", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/absent", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/message", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/message", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/tmp", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/tmp", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/re\u0000po", "HEAD"]
+#exception ValueError: embedded null byte
+== _committed_state ["", "HEAD"]
+#json null
+   git ["-C", ".", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root//repo/./", "$deep"]
+#json {"work_items":{"a":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}}
+   git ["-C", "<ROOT>/repo", "show", "<deep>:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/origin.git", "$base"]
+#json null
+   git ["-C", "<ROOT>/origin.git", "show", "<base>:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''

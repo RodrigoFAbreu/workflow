@@ -1,0 +1,30 @@
+{
+  "setup": [
+    {"state": "repo", "as": "latin", "hex": "7b22776f726b5f6974656d73223a207b2261223a2022e9227d7d"}
+  ],
+  "calls": [
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-1", "HEAD"]},
+    {"call": "committed_checkpoint_statuses", "args": ["$root/repo", "HEAD"]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "limit", "raw": ["{\"work_items\": {}, \"n\": ", {"repeat": "7", "times": 4300}, "}"]}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "long", "raw": ["{\"work_items\": {}, \"n\": ", {"repeat": "7", "times": 4301}, "}"]}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "IMPLEMENTING", {}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "longtorn", "raw": ["{\"work_items\": {}, \"n\": ", {"repeat": "7", "times": 4301}]}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "deep", "raw": ["{\"work_items\": {\"a\": ", {"repeat": "[", "times": 200}, {"repeat": "]", "times": 200}, "}}"]}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HE\u0000AD"]},
+    {"call": "_committed_state", "args": ["$root/repo", "--stat"]},
+    {"call": "_committed_state", "args": ["$root/repo", "-p HEAD"]},
+    {"call": "_committed_state", "args": ["$root/repo", ""]},
+    {"call": "_committed_state", "args": ["$root/repo", "no-such-rev"]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD:docs"]},
+    {"call": "_committed_state", "args": ["$root/repo", "é"]},
+    {"call": "_committed_state", "args": ["$root/absent", "HEAD"]},
+    {"call": "_committed_state", "args": ["$root/message", "HEAD"]},
+    {"call": "_committed_state", "args": ["$root/tmp", "HEAD"]},
+    {"call": "_committed_state", "args": ["$root/re\u0000po", "HEAD"]},
+    {"call": "_committed_state", "args": ["", "HEAD"]},
+    {"call": "_committed_state", "args": ["$root//repo/./", "$deep"]},
+    {"call": "_committed_state", "args": ["$root/origin.git", "$base"]}
+  ]
+}

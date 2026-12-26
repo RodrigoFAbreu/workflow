@@ -1,0 +1,34 @@
+{
+  "setup": [
+
+  ],
+  "calls": [
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2", "Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2", "Workflow-Work-Item": "wi-1", "Workflow-Supersedes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2", "Workflow-Work-Item": "wi-1", "Workflow-Supersedes": ""}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Work-Item": "wi-1", "Workflow-Bundle-Generation-Record": "wi-1/2"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [null, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Supersedes": "a"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2", "Workflow-Work-Item": "wi-1", "Co-Authored-By": "x"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2", "Workflow-Work-Item": "wi-1", "Workflow-Checkpoint": "CP1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2", "Workflow-Work-Item": "wi-1", "Workflow-Supersedes": "a", "X": "y"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2", "Workflow-Work-Item": "wi-1", "workflow-supersedes": "a"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-2/2", "Workflow-Work-Item": "wi-2"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-2/2", "Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2", "Workflow-Work-Item": "wi-2"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1", "Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-10/2", "Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/", "Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/2/3", "Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "a/b/2", "Workflow-Work-Item": "a/b"}, "a/b"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "", "Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "/2", "Workflow-Work-Item": ""}, ""]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "/", "Workflow-Work-Item": ""}, ""]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1/x y", "Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"Workflow-Bundle-Generation-Record": "wi-1 /2", "Workflow-Work-Item": "wi-1"}, "wi-1"]},
+    {"call": "bundle_generation_record_role", "args": [{"workflow-bundle-generation-record": "wi-1/2", "Workflow-Work-Item": "wi-1"}, "wi-1"]}
+  ]
+}
