@@ -26,6 +26,10 @@ path = "src/bin/workflow-manager-parity-cli.rs"
 name = "retention"
 harness = false
 
+[[test]]
+name = "retention_run"
+harness = false
+
 [dependencies]
 workflow-core = { path = "../workflow-core" }
 workflow-platform = { path = "../workflow-platform" }

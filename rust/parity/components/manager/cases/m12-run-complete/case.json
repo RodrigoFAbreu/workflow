@@ -1,0 +1,225 @@
+{
+ "id": "m12-run-complete",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.runs",
+  "rust_op": "retention_cleanup.runs",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/c00/engine.py",
+    "items": []
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/c01/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c02/t",
+    "script": "{W}/c02/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c03/t",
+    "script": "{W}/c03/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ],
+     [
+      "c",
+      false,
+      3145728
+     ],
+     [
+      "d",
+      false,
+      3145728
+     ],
+     [
+      "e",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c04/t",
+    "script": "{W}/c04/engine.py",
+    "items": [
+     [
+      "a",
+      true,
+      1
+     ],
+     [
+      "b",
+      false,
+      1048575
+     ],
+     [
+      "c",
+      false,
+      9223372036854775807
+     ]
+    ]
+   },
+   {
+    "target": "c05/t",
+    "script": "{W}/c05/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ],
+    "closing": ""
+   },
+   {
+    "target": "c06/t",
+    "script": "{W}/c06/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ],
+    "closing": "; and more"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "items": [],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c02",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c03",
+    {
+     "items": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c04",
+    {
+     "items": [
+      "a",
+      "b",
+      "c"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c05",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c06",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ]
+  ]
+ }
+}

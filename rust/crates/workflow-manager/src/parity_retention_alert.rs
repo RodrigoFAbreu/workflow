@@ -53,20 +53,20 @@ pub(crate) const OPS: &[(&str, Op)] = &[
     }),
 ];
 
-fn listed(results: impl Iterator<Item = Checked<Value>>) -> Checked<Outcome> {
+pub(crate) fn listed(results: impl Iterator<Item = Checked<Value>>) -> Checked<Outcome> {
     Ok(Outcome::Value(Value::List(
         results.collect::<Checked<_>>()?,
     )))
 }
 
-fn items<'a>(args: &'a Args, name: &str) -> Checked<&'a [Value]> {
+pub(crate) fn items<'a>(args: &'a Args, name: &str) -> Checked<&'a [Value]> {
     match args.required(0, name)? {
         Value::List(items) => Ok(items),
         _ => Err(BadRequest(format!("{name} must be a list"))),
     }
 }
 
-fn text(value: &Value) -> Checked<&str> {
+pub(crate) fn text(value: &Value) -> Checked<&str> {
     match value {
         Value::Str(text) => Ok(text),
         _ => Err(BadRequest("expected a string".to_owned())),
@@ -74,7 +74,7 @@ fn text(value: &Value) -> Checked<&str> {
 }
 
 /// `call.get(key)`, `None` for a missing key.
-fn of<'a>(call: &'a Value, key: &str) -> &'a Value {
+pub(crate) fn of<'a>(call: &'a Value, key: &str) -> &'a Value {
     call.get(key).unwrap_or(&Value::None)
 }
 
@@ -86,7 +86,7 @@ fn target(call: &Value) -> Checked<PathBuf> {
 }
 
 /// The exceptions that a case makes.
-fn class(name: &str) -> Checked<&'static str> {
+pub(crate) fn class(name: &str) -> Checked<&'static str> {
     [
         "KeyError",
         "OSError",
@@ -99,7 +99,7 @@ fn class(name: &str) -> Checked<&'static str> {
     .ok_or_else(|| BadRequest(format!("no such exception {name:?}")))
 }
 
-fn raised(error: &WorkflowError) -> Value {
+pub(crate) fn raised(error: &WorkflowError) -> Value {
     encoded(Outcome::Exception {
         class: error.class().to_owned(),
         message: error.message().to_owned(),
@@ -107,7 +107,7 @@ fn raised(error: &WorkflowError) -> Value {
 }
 
 /// A failure that passes the boundaries. A case makes none with a message.
-fn passed(failure: Failure) -> Value {
+pub(crate) fn passed(failure: Failure) -> Value {
     let class = match failure {
         Failure::Interrupted => "KeyboardInterrupt".to_owned(),
         Failure::Exception(class) => class.to_owned(),
@@ -119,7 +119,7 @@ fn passed(failure: Failure) -> Value {
     })
 }
 
-fn value(value: Value) -> Value {
+pub(crate) fn value(value: Value) -> Value {
     encoded(Outcome::Value(value))
 }
 
@@ -130,7 +130,7 @@ fn lines(found: Result<Vec<String>, WorkflowError>) -> Value {
     }
 }
 
-fn refusal(call: &Value) -> Checked<NotAvailable> {
+pub(crate) fn refusal(call: &Value) -> Checked<NotAvailable> {
     match of(call, "refusal") {
         Value::List(parts) => match parts.as_slice() {
             [cause, step] => Ok(NotAvailable {
@@ -254,7 +254,7 @@ fn helpers(args: &Args) -> Checked<Outcome> {
 }
 
 /// What the case's `script_state` gives.
-fn given_state(call: &Value) -> Checked<Result<ScriptState, Failure>> {
+pub(crate) fn given_state(call: &Value) -> Checked<Result<ScriptState, Failure>> {
     Ok(match of(call, "script_state") {
         Value::None => Ok(ScriptState::Ok),
         Value::Str(flag) => Ok(match flag.as_str() {

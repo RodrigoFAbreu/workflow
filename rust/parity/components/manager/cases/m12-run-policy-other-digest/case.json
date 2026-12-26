@@ -1,0 +1,77 @@
+{
+ "id": "m12-run-policy-other-digest",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.runs",
+  "rust_op": "retention_cleanup.runs",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/c00/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ],
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/c01/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "digest": ""
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ]
+  ]
+ }
+}

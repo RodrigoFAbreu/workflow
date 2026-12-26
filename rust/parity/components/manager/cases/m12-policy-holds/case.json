@@ -1,0 +1,363 @@
+{
+ "id": "m12-policy-holds",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.holds",
+  "rust_op": "retention_cleanup.holds",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "r/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": false,
+    "extra": null
+   },
+   {
+    "target": "r/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": false,
+    "extra": true
+   },
+   {
+    "target": "r/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": false,
+    "extra": false
+   },
+   {
+    "target": "r/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": true,
+    "extra": null
+   },
+   {
+    "target": "r/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": true,
+    "extra": true
+   },
+   {
+    "target": "r/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": true,
+    "extra": false
+   },
+   {
+    "target": "r/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": null
+   },
+   {
+    "target": "r/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": true
+   },
+   {
+    "target": "r/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": false
+   },
+   {
+    "target": "r/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": null
+   },
+   {
+    "target": "r/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": true
+   },
+   {
+    "target": "r/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": false
+   },
+   {
+    "target": "k/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": false,
+    "extra": null
+   },
+   {
+    "target": "k/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": false,
+    "extra": true
+   },
+   {
+    "target": "k/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": false,
+    "extra": false
+   },
+   {
+    "target": "k/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": true,
+    "extra": null
+   },
+   {
+    "target": "k/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": true,
+    "extra": true
+   },
+   {
+    "target": "k/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": true,
+    "extra": false
+   },
+   {
+    "target": "k/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": null
+   },
+   {
+    "target": "k/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": true
+   },
+   {
+    "target": "k/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": false
+   },
+   {
+    "target": "k/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": null
+   },
+   {
+    "target": "k/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": true
+   },
+   {
+    "target": "k/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": false
+   },
+   {
+    "target": "o/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": false,
+    "extra": null
+   },
+   {
+    "target": "o/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": false,
+    "extra": true
+   },
+   {
+    "target": "o/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": false,
+    "extra": false
+   },
+   {
+    "target": "o/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": true,
+    "extra": null
+   },
+   {
+    "target": "o/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": true,
+    "extra": true
+   },
+   {
+    "target": "o/t",
+    "digest": "1a59cd34f603c040ccc0d414aa083c78578cb5c38581ec5234de93fa780995c5",
+    "unattended": true,
+    "extra": false
+   },
+   {
+    "target": "o/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": null
+   },
+   {
+    "target": "o/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": true
+   },
+   {
+    "target": "o/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": false
+   },
+   {
+    "target": "o/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": null
+   },
+   {
+    "target": "o/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": true
+   },
+   {
+    "target": "o/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": false
+   },
+   {
+    "target": "n/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": false,
+    "extra": null
+   },
+   {
+    "target": "n/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": false,
+    "extra": true
+   },
+   {
+    "target": "n/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": false,
+    "extra": false
+   },
+   {
+    "target": "n/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": true,
+    "extra": null
+   },
+   {
+    "target": "n/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": true,
+    "extra": true
+   },
+   {
+    "target": "n/t",
+    "digest": "9be26bd4207fe70748889297ceeda16c39e9d6f3c0917a78aec4768afe58fbee",
+    "unattended": true,
+    "extra": false
+   },
+   {
+    "target": "n/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": null
+   },
+   {
+    "target": "n/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": true
+   },
+   {
+    "target": "n/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": false,
+    "extra": false
+   },
+   {
+    "target": "n/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": null
+   },
+   {
+    "target": "n/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": true
+   },
+   {
+    "target": "n/t",
+    "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "unattended": true,
+    "extra": false
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "r",
+    {}
+   ],
+   [
+    "repository",
+    "k",
+    {
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": false,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 1
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "o",
+    {
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": false,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 1
+      }
+     }
+    }
+   ],
+   [
+    "repository",
+    "n",
+    {
+     "policy": null,
+     "adopted": null
+    }
+   ]
+  ]
+ }
+}

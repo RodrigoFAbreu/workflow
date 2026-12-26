@@ -1,0 +1,4 @@
+retention cleanup: running plan f7b30b683e2e (mode cleanup, policy 9be26bd4207f), 2 items
+  1. item-1: archived 2 MiB, verified, removed
+  2. item-2: stopped at remove: interrupted
+retention cleanup: stopped after 1 of 2 items; item-2 was archived and verified, but its folder's state is unknown and may be partly removed: finish it with the user-only `python3 -I scripts/workflow_retention.py remove item-2 --apply` in the repository; nothing was committed or needs committing

@@ -1,0 +1,5 @@
+warning: re-init: ignored --initial-branch=main
+warning: re-init: ignored --initial-branch=main
+warning: re-init: ignored --initial-branch=main
+error: target is not a managed repository (no .workflow-manager/installation.json)
+next: to install the Workflow there run `workflow-manager bootstrap target`; a bootstrap with no --release-version installs the newest release over state an older release wrote: to stay on the release the repository was on, run `workflow-manager --release-version V bootstrap target` with V that release (`env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager log --oneline --no-show-signature -- docs/ai-workflow/WORKFLOW_STATE.json` lists the history)

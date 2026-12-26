@@ -1,0 +1,13 @@
+retention cleanup: preview (nothing was written; mode cleanup, policy 2401bdaa2f81, plan 68c8636724b2)
+  thresholds reached: finished items 6 (limit 1)
+  would clean 4 of 6 finished items with a review folder, oldest first, at most 5 per run:
+    1. item-1: 2 MiB, archive then remove
+    2. item-2: 2 MiB, archive then remove
+    3. item-3: 2 MiB, archive then remove
+    4. item-4: 2 MiB, archive then remove
+  keep: the 5 newest finished items stay (the policy's unattended keep_recent; the engine keeps 3, so 2 more here)
+  after this run: finished items 2: finished items still reached; no further item is eligible; running it again will not help
+  unattended retention: adopted with the unattended sentence: cleanup on, prune off, keep 5 recent, ttl 30 days, at most 1 prunes per run
+  enforced by retention-cleanup --unattended for the cleanup part (archive and remove); unattended.prune is false, so no archive is pruned
+  next: workflow-manager retention-cleanup target --confirm "Run the retention cleanup 68c8636724b2."
+  by hand, one item at a time: the Workflow's user-only `/archive-finished-item ID`; for an item that is already archived, `python3 -I scripts/workflow_retention.py remove ID --apply` alone

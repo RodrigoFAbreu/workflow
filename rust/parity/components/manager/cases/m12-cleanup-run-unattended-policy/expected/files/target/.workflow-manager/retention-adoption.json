@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "sha256": "543a6d16032e9eb624d09c31dc649ed84b313859eb35ef96c555923442b63669",
+  "adopted_at": "2000-01-01T00:00:00Z",
+  "confirmation": "Adopt the unattended retention policy 543a6d16032e.",
+  "policy": {
+    "schema_version": 1,
+    "mode": "cleanup",
+    "thresholds": {
+      "finished_items": 1
+    },
+    "unattended": {
+      "cleanup": true,
+      "prune": false,
+      "keep_recent": 4,
+      "ttl_days": 30,
+      "prune_max_per_run": 1
+    }
+  }
+}

@@ -1,0 +1,7 @@
+retention cleanup: preview (nothing was written; mode cleanup, policy 9be26bd4207f, plan 1081251e01fa)
+  thresholds reached: finished items 1 (limit 1)
+  would clean 0 of 1 finished items with a review folder, oldest first, at most 5 per run:
+  skipped: trk: Git tracks files under its review folder (the engine archives untracked folders only)
+  after this run: finished items 1: finished items still reached; no further item is eligible (skipped: trk); running it again will not help
+  next: workflow-manager retention-cleanup target --confirm "Run the retention cleanup 1081251e01fa."
+  by hand, one item at a time: the Workflow's user-only `/archive-finished-item ID`; for an item that is already archived, `python3 -I scripts/workflow_retention.py remove ID --apply` alone

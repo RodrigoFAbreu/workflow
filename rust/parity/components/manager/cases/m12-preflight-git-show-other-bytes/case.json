@@ -1,0 +1,47 @@
+{
+ "id": "m12-preflight-git-show-other-bytes",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.preflights",
+  "rust_op": "retention_cleanup.preflights",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "r",
+    {}
+   ],
+   [
+    "standin",
+    [
+     {
+      "when": [
+       "show"
+      ],
+      "stdout": "{}\n"
+     }
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "id": "m12-run-unattended",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.runs",
+  "rust_op": "retention_cleanup.runs",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/c00/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "unattended": true
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/c01/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "unattended": true
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "unattended",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": false,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 1
+      }
+     }
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "remove a": {
+        "before": [
+         [
+          "write",
+          "t/.workflow-manager/retention-adoption.json",
+          "{\"schema_version\": 1}"
+         ]
+        ]
+       }
+      }
+     },
+     "adopted": "unattended",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": false,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 1
+      }
+     }
+    }
+   ]
+  ]
+ }
+}

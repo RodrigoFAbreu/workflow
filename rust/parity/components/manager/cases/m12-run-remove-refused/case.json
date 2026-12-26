@@ -1,0 +1,144 @@
+{
+ "id": "m12-run-remove-refused",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.runs",
+  "rust_op": "retention_cleanup.runs",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/c00/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ],
+     [
+      "c",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/c01/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ],
+     [
+      "c",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c02/t",
+    "script": "{W}/c02/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ],
+     [
+      "c",
+      false,
+      3145728
+     ]
+    ]
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "items": [
+      "a",
+      "b",
+      "c"
+     ],
+     "engine": {
+      "answers": {
+       "remove a": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "items": [
+      "a",
+      "b",
+      "c"
+     ],
+     "engine": {
+      "answers": {
+       "remove b": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c02",
+    {
+     "items": [
+      "a",
+      "b",
+      "c"
+     ],
+     "engine": {
+      "answers": {
+       "remove c": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ]
+  ]
+ }
+}

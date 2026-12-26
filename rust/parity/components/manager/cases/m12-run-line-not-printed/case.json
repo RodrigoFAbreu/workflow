@@ -1,0 +1,289 @@
+{
+ "id": "m12-run-line-not-printed",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.runs",
+  "rust_op": "retention_cleanup.runs",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/c00/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "stops_at": 1
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/c01/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "stops_at": 2
+   },
+   {
+    "target": "c02/t",
+    "script": "{W}/c02/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "stops_at": 3
+   },
+   {
+    "target": "c03/t",
+    "script": "{W}/c03/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "stops_at": 4
+   },
+   {
+    "target": "c04/t",
+    "script": "{W}/c04/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "stops_at": 2
+   },
+   {
+    "target": "c05/t",
+    "script": "{W}/c05/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "stops_at": 3
+   },
+   {
+    "target": "c06/t",
+    "script": "{W}/c06/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "stops_at": 4
+   },
+   {
+    "target": "c07/t",
+    "script": "{W}/c07/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ],
+    "stops_at": 5
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c02",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c03",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c04",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c05",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c06",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c07",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ]
+  ]
+ }
+}

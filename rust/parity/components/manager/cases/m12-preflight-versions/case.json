@@ -1,0 +1,406 @@
+{
+ "id": "m12-preflight-versions",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.preflights",
+  "rust_op": "retention_cleanup.preflights",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "2.25.4",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "2.25.4",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "2.25.10",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "2.25.10",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "2.26.0",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "2.26.0",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "3.0.0",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "3.0.0",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "2.9.9",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "2.9.9",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "02.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "02.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "2.25.5\n",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "2.25.5\n",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "2.25",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "2.25",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "v2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "v2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": null,
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": null,
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": 2,
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": 2,
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "2.25.5-rc1",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "2.25.5-rc1",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   },
+   {
+    "version": "2.25.9999999999999999999999999999999999999999",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": null
+   },
+   {
+    "version": "2.25.9999999999999999999999999999999999999999",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t",
+    "record_refusal": [
+     "unreadable",
+     "read it"
+    ]
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "r",
+    {}
+   ],
+   [
+    "repository",
+    "it's",
+    {}
+   ]
+  ]
+ }
+}

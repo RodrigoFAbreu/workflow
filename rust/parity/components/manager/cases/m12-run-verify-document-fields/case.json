@@ -1,0 +1,804 @@
+{
+ "id": "m12-run-verify-document-fields",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.runs",
+  "rust_op": "retention_cleanup.runs",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/c00/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/c01/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c02/t",
+    "script": "{W}/c02/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c03/t",
+    "script": "{W}/c03/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c04/t",
+    "script": "{W}/c04/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c05/t",
+    "script": "{W}/c05/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c06/t",
+    "script": "{W}/c06/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c07/t",
+    "script": "{W}/c07/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c08/t",
+    "script": "{W}/c08/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c09/t",
+    "script": "{W}/c09/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c10/t",
+    "script": "{W}/c10/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c11/t",
+    "script": "{W}/c11/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c12/t",
+    "script": "{W}/c12/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c13/t",
+    "script": "{W}/c13/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c14/t",
+    "script": "{W}/c14/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c15/t",
+    "script": "{W}/c15/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c16/t",
+    "script": "{W}/c16/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c17/t",
+    "script": "{W}/c17/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c18/t",
+    "script": "{W}/c18/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c19/t",
+    "script": "{W}/c19/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c20/t",
+    "script": "{W}/c20/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c21/t",
+    "script": "{W}/c21/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c22/t",
+    "script": "{W}/c22/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c23/t",
+    "script": "{W}/c23/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c24/t",
+    "script": "{W}/c24/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ]
+    ]
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "work_item_id": "b"
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "work_item_id": null
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c02",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "work_item_id": "A"
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c03",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "kind": "other"
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c04",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "mode": "other"
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c05",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "mode": null
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c06",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "schema_version": 9,
+         "new": [
+          15
+         ]
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c07",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": {
+          "archived": 1
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c08",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": {
+          "archived": "true"
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c09",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": {
+          "archived": false
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c10",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": {
+          "archived": null
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c11",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": null
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c12",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": [
+          true
+         ]
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c13",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": {
+          "removed": 1
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c14",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": {
+          "removed": "true"
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c15",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": {
+          "removed": false
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c16",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": {
+          "removed": null
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c17",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": null
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c18",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "result": [
+          true
+         ]
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c19",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "verify": {
+          "matches": 1
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c20",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "verify": {
+          "matches": "true"
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c21",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "verify": {
+          "matches": false
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c22",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "verify": {
+          "matches": null
+         }
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c23",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "verify": null
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c24",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {
+       "verify a": {
+        "change": {
+         "verify": [
+          true
+         ]
+        }
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ]
+  ]
+ }
+}

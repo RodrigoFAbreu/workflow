@@ -1,0 +1,115 @@
+{
+ "id": "m12-plans-numbers-largest",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.plans",
+  "rust_op": "retention_cleanup.plans",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "cleanup",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_folder_mib": 1048576
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "big-0",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 9223372036854775807
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "removing": [],
+     "generated_at": "2026-06-30T12:00:00Z",
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 9223372036854775807,
+      "archives": 0,
+      "prunable": 0
+     }
+    }
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "cleanup",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_folder_mib": 1
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "big-0",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 9223372036854775807
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "removing": [],
+     "generated_at": "2026-06-30T12:00:00Z",
+     "totals": {
+      "finished": 1,
+      "finished_folder_bytes": 9223372036854775807,
+      "archives": 0,
+      "prunable": 0
+     }
+    }
+   }
+  ]
+ ]
+}

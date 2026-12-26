@@ -1,0 +1,123 @@
+# The retention cleanup: its plan, its checks and the confirmed run.
+
+["test_retention_cleanup.py::TestSelect"]
+verdict = "mirrored"
+reason = "the order, the cap, each skip reason, the limits to the byte and every combination of the thresholds over 0 to 14 items"
+evidence = ["rust/parity/components/manager/cases/m12-plans-many-ifa", "rust/parity/components/manager/cases/m12-plans-settled", "rust/parity/components/manager/cases/m12-plans-cap", "rust/parity/components/manager/cases/m12-plans-exhausted", "rust/parity/components/manager/cases/m12-plans-around-a-limit", "rust/parity/components/manager/cases/m12-plans-folder-gone", "rust/parity/components/manager/cases/m12-plans-ids-not-accepted"]
+
+["test_retention_cleanup.py::TestPlanDigest"]
+verdict = "mirrored"
+reason = "the digest is part of every compared plan: ids, actions, policies and repositories"
+evidence = ["rust/parity/components/manager/cases/m12-plans-many-if", "rust/parity/components/manager/cases/m12-plans-ids-of-any-character", "rust/parity/components/manager/cases/m12-plans-repository-names"]
+
+["test_retention_cleanup.py::TestExample"]
+verdict = "mirrored"
+reason = "the whole preview for each outcome, and targets that a shell must have quoted"
+evidence = ["rust/parity/components/manager/cases/m12-plans-settled", "rust/parity/components/manager/cases/m12-plans-target-quoted", "rust/parity/components/manager/cases/m12-cleanup-preview-of-a-quoted-name"]
+
+["test_retention_cleanup.py::TestPreflight"]
+verdict = "mirrored"
+reason = "each refusal alone and before a later one, with and without a sentence, the start of no hook, filter or script, and that nothing changed: the m12-cleanup-refused-*, m12-cleanup-starts-no-* and m12-preflight-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m12_cases.py"]
+
+["test_retention_cleanup.py::TestPreview"]
+verdict = "mirrored"
+reason = "the preview through the command in both modes, one report call in the log and an unchanged repository"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-preview-both-mode", "rust/parity/components/manager/cases/m12-cleanup-preview-cap", "rust/parity/components/manager/cases/m12-cleanup-preview-nothing-to-do"]
+
+["test_retention_cleanup.py::TestAgeRule"]
+verdict = "mirrored"
+reason = "old, young, future and unknown ages alone and with the counting rules"
+evidence = ["rust/parity/components/manager/cases/m12-plans-many-a", "rust/parity/components/manager/cases/m12-plans-many-ifa", "rust/parity/components/manager/cases/m12-plans-age-only-passes-over", "rust/parity/components/manager/cases/m12-plans-age-then-count", "rust/parity/components/manager/cases/m12-plans-kept-by-the-script"]
+
+["test_retention_cleanup.py::TestAgePreview"]
+verdict = "mirrored"
+reason = "the preview of an age limit, and a sentence that is old after an item aged"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-preview-aged", "rust/parity/components/manager/cases/m12-plans-age-note-before-more-lines", "rust/parity/components/manager/cases/m12-cleanup-sentence-old-after-an-item-aged"]
+
+["test_retention_cleanup.py::TestOtherCommandsUnchanged"]
+verdict = "function-covered"
+reason = "verify and doctor with each mode, and the one script call in their log, are compared; status with a cleanup policy is not"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-cleanup", "rust/parity/components/manager/cases/m9a-retention-verify-policy-both", "rust/parity/components/manager/cases/m9a-retention-verify-policy-off"]
+
+["test_retention_cleanup.py::TestRealRules"]
+verdict = "mirrored"
+reason = "a changed script, a release before 2.25.5, and the frozen script without an origin"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-refused-script", "rust/parity/components/manager/cases/m12-cleanup-refused-old-release", "rust/crates/workflow-manager/tests/retention_engine.rs"]
+
+["test_retention_cleanup.py::TestDocs"]
+verdict = "not-ported"
+reason = "the help is covered by the m9a-help-retention-cleanup-* cases; two tests read the pages docs/retention.md and docs/exit-codes.md, which have no Rust side yet"
+
+["test_retention_run.py::TestSentence"]
+verdict = "mirrored"
+reason = "right, wrong, empty, doubled, mixed, old and other sentences, an empty plan and a refusal before the sentence is looked at: the m12-cleanup-sentence-* cases"
+evidence = ["rust/parity/components/manager/cases/m12-confirmations", "rust/parity/components/manager/cases/m12-cleanup-sentence-double", "rust/parity/components/manager/cases/m12-cleanup-sentence-mixed", "rust/parity/components/manager/cases/m12-cleanup-sentence-nothing-planned", "rust/parity/components/manager/cases/m12-cleanup-refused-changed-file-confirmed"]
+
+["test_retention_run.py::TestAgeOnlyConfirmedRun"]
+verdict = "mirrored"
+reason = "a run of five of seven old items, with its call log"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-run-by-age"]
+
+["test_retention_run.py::TestOrder"]
+verdict = "mirrored"
+reason = "the call log of whole runs, with and without an archived item"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-run-five", "rust/parity/components/manager/cases/m12-cleanup-run-archived"]
+
+["test_retention_run.py::TestNoRemovalWithoutVerification"]
+verdict = "mirrored"
+reason = "every failure of the verification, its document field by field, and the call log after it"
+evidence = ["rust/parity/components/manager/cases/m12-run-verify-refusals", "rust/parity/components/manager/cases/m12-run-verify-document-fields", "rust/parity/components/manager/cases/m12-run-verify-not-its-document", "rust/parity/components/manager/cases/m12-cleanup-run-stops-at-verify-2"]
+
+["test_retention_run.py::TestStop"]
+verdict = "mirrored"
+reason = "each failure at each call with the closing text for each known state, a policy that changes, and in Rust tests a call that takes too long and a Ctrl-C at each point, with no process left"
+evidence = ["rust/parity/components/manager/cases/m12-run-archive-refusals", "rust/parity/components/manager/cases/m12-run-archive-other-failures", "rust/parity/components/manager/cases/m12-run-remove-refusals", "rust/parity/components/manager/cases/m12-run-policy-changes-during", "rust/parity/components/manager/cases/m12-run-script-not-started", "rust/parity/components/manager/cases/m12-cleanup-interrupted-at-remove-item-1", "rust/crates/workflow-manager/tests/retention_run.rs"]
+
+["test_retention_run.py::TestNeverPrune"]
+verdict = "mirrored"
+reason = "the three argument lists, which are a closed type, and every case's call log"
+evidence = ["rust/parity/components/manager/cases/m12-forms", "rust/parity/components/manager/cases/m12-cleanup-run-five", "rust/crates/workflow-manager/src/retention_run.rs"]
+
+["test_retention_run.py::TestRefusalsWriteNothing"]
+verdict = "mirrored"
+reason = "every refusal with a sentence, with the bytes, modes and times of the repository, .git included, before and after"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-refused-uncommitted-confirmed", "rust/parity/components/manager/cases/m12-cleanup-refused-script-confirmed", "rust/parity/components/manager/cases/m12-cleanup-refused-removing-confirmed", "rust/parity/components/manager/cases/m12-cleanup-sentence-wrong"]
+
+["test_retention_run.py::TestReport"]
+verdict = "mirrored"
+reason = "the lines, the exit codes, that a line is out before the next call, and an untouched .git"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-run-five", "rust/parity/components/manager/cases/m12-cleanup-run-stops-at-verify-2", "rust/parity/components/manager/cases/m12-run-script-not-started", "rust/parity/components/manager/cases/m12-cleanup-run-stdout-closes-at-archive-item-2", "rust/crates/workflow-manager/tests/retention_run.rs"]
+
+["test_retention_run.py::TestEndToEnd"]
+verdict = "not-ported"
+reason = "the confirmed run with the frozen script is a Rust test (retention_engine.rs); the unattended run waits for its port"
+
+["test_retention_unattended.py::TestCleanupPreview"]
+verdict = "mirrored"
+reason = "the unattended lines in the preview, with an ordinary record, without the key and with nothing to do"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-preview-unattended", "rust/parity/components/manager/cases/m12-cleanup-preview-unattended-ordinary-record", "rust/parity/components/manager/cases/m12-cleanup-preview-unattended-nothing-to-do", "rust/parity/components/manager/cases/m12-cleanup-preview-cap"]
+
+["test_retention_unattended.py::TestText"]
+verdict = "mirrored"
+reason = "the lines, the block and the adoption preview (m11-lines-*, m9b-adopt-*), and where the cleanup preview puts them"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-preview-unattended", "rust/parity/components/manager/cases/m12-plans-nothing-to-do-with-more-lines", "rust/parity/components/manager/cases/m12-plans-age-note-before-more-lines", "rust/parity/components/manager/cases/m12-plans-many-ifa"]
+
+["test_retention_unattended_run.py::TestRefusalFunction"]
+verdict = "mirrored"
+reason = "the refusal for each adopted policy with and without the key, the sentence and the cleanup"
+evidence = ["rust/parity/components/manager/cases/m12-preflight-policies"]
+
+["test_retention_unattended_run.py::TestPreflightAuthority"]
+verdict = "function-covered"
+reason = "each refusal and its place in the order are compared below the command; the one report call waits for the unattended run"
+evidence = ["rust/parity/components/manager/cases/m12-preflight-policies", "rust/parity/components/manager/cases/m12-preflight-order"]
+
+["test_retention_unattended_run.py::TestKeepRecent"]
+verdict = "mirrored"
+reason = "the kept items for several numbers and engines, with the age rule and without the authority"
+evidence = ["rust/parity/components/manager/cases/m12-plans-keep-recent", "rust/parity/components/manager/cases/m12-plans-keep-recent-not-for-cleanup", "rust/parity/components/manager/cases/m12-plans-many-ifa"]
+
+["test_retention_unattended_run.py::TestArgumentRefusals"]
+verdict = "not-ported"
+reason = "the two refused combinations are covered (m12-arguments, m12-cleanup-refused-json*, m12-cleanup-refused-confirm-and-unattended*); the other tests are about the unattended run"

@@ -19,6 +19,6 @@ cases = [
 [[defect]]
 id = "DIV-SNAPSHOT-LEFT"
 kind = "divergence"
-description = "When a local release directory has a manifest whose record lacks a field that only the last check reads, such as sha256, Python raises a KeyError and leaves its private copy in the temporary directory. The same happens when the line about a local copy of a published release cannot be written to stderr (the case m9b-bootstrap-full-stderr-release-dir-pinned compares the rest of that run). The port raises the same error and removes the copy, as both do after every other failure (D-009)."
+description = "When a local release directory has a manifest whose record lacks a field that only the last check reads, such as sha256, Python raises a KeyError and leaves its private copy in the temporary directory. The same happens when the line about a local copy of a published release, or about a release without a pin, cannot be written to stderr (the cases m9b-bootstrap-full-stderr-release-dir-pinned and m12-cleanup-run-full-stderr-notice compare the rest of such runs). The port raises the same error and removes the copy, as both do after every other failure (D-009)."
 link = ""
 cases = ["m3-local-no-digest"]

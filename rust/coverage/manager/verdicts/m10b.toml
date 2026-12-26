@@ -18,5 +18,5 @@ evidence = ["rust/parity/components/manager/cases/m10b-evaluate-finished-max-age
 
 ["test_retention_alert.py::TestAgeStep"]
 verdict = "function-covered"
-reason = "aged, evaluate and render are compared over the same kinds of items; the comparison with retention_cleanup.select and the sentence of the page are not ported"
+reason = "aged, evaluate and render are compared over the same kinds of items; the plans of retention_cleanup.select are compared in the m12-plans-* cases, not beside the step; the sentence of the page has no Rust side yet"
 evidence = ["rust/parity/components/manager/cases/m10b-evaluate-age-step", "rust/parity/components/manager/cases/m10b-evaluate-age"]

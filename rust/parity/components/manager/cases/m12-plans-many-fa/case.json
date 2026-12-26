@@ -1,0 +1,18 @@
+{
+ "id": "m12-plans-many-fa",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.plans",
+  "rust_op": "retention_cleanup.plans",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  {
+   "generate": "fa"
+  }
+ ]
+}
