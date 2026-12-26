@@ -165,6 +165,9 @@ rust/crates/workflow-core/docs/PROTOCOL.md
   11 DIVERGED (the pins). The decisions reached: rows 1a, 3, 5, 6a, 7, 8, 9, 10, 12, 13, 14, 14a,
   14b, 15, 17, 18, 19, 23, 24, 26, 27, 28, 28a, 28b, 29, 30, 31, 32, 35, 36, 37, 38, 38b, 38c,
   38d, 38e, 38h, 38i and 39, and `state_invalid` (the probes).
+- **Added later.** The `next-action` cases of `update` that the trim dropped (12 without a policy
+  file, 3 with the human file), so that each of the 15 items is recorded in both configurations.
+  `trim.py` would drop them again; they are kept by hand.
 - **Size and time.** The 154 kept cases add 28 MB on disk (`du`; the full set was 81 MB). The
   baseline is not small: main's full parity shards ran 58:06 (shard 1, at 4e45f06) and 54:48
   (shard 2, at bacd930). The shard timeout was 60 minutes then; #395 raised it to 120. P9b's cases cost about 2.2 times an average

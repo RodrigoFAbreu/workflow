@@ -88,21 +88,21 @@ a computed verdict is not an owner decision.
 
 ## Optimism
 
-Read `function-covered`'s total (401 / 2919 classes / tests) as an upper bound. Each
+Read `function-covered`'s total (403 / 2932 classes / tests) as an upper bound. Each
 row names the tier it rests on; the counts (classes / tests, a class can be in more than
 one):
 
 | tier | classes / tests |
 |---|---|
-| rests partly on a function ported with no case of its own ("ported, no own case") | 88 / 807 |
-| references one function only | 92 / 471 |
+| rests partly on a function ported with no case of its own ("ported, no own case") | 89 / 812 |
+| references one function only | 93 / 479 |
 | credited only through the command-line rule (`main`, `run`) | 1 / 6 |
 
 - Command-line rule only: `workflow_protocol_test.py::TestSchema`.
 - 93 / 617 classes / tests call a helper identified as running the bundle generator.
   Helpers are matched by name, so this can miss calls or include unrelated helpers.
-  28 / 177 of those classes / tests are `mirrored`.
-- Partly mirrored (a manual verdict): 1 / 5 classes / tests; the reason names
+  26 / 164 of those classes / tests are `mirrored`.
+- Partly mirrored (a manual verdict): 3 / 15 classes / tests; the reason names
   the part that waits.
 
 ## Summary by module
@@ -114,13 +114,13 @@ one):
 | fingerprint_generalization | 19 / 154 | 1 / 3 | 18 / 151 | - | - | - | - |
 | fingerprint | 44 / 283 | 5 / 10 | 38 / 272 | - | 1 / 1 | - | - |
 | gate_policy | 55 / 443 | 1 / 31 | 52 / 405 | - | 2 / 7 | - | - |
-| integration | 65 / 399 | 2 / 15 | 21 / 168 | - | 42 / 216 | - | - |
-| protocol | 55 / 344 | 41 / 244 | 12 / 95 | - | 2 / 5 | - | - |
+| integration | 65 / 399 | - | 21 / 168 | - | 42 / 216 | 2 / 15 | - |
+| protocol | 55 / 344 | 39 / 231 | 14 / 108 | - | 2 / 5 | - | - |
 | state_completion_obligations | 31 / 322 | 4 / 59 | 26 / 260 | - | 1 / 3 | - | - |
 | state_demo | 7 / 47 | - | 7 / 47 | - | - | - | - |
 | state | 187 / 1252 | 4 / 24 | 178 / 1202 | - | 5 / 26 | - | - |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - | - |
-| **total** | 525 / 3631 | 63 / 425 | 401 / 2919 | - | 61 / 287 | - | - |
+| **total** | 525 / 3631 | 59 / 397 | 403 / 2932 | - | 61 / 287 | 2 / 15 | - |
 
 ## Summary by category
 
@@ -128,11 +128,11 @@ one):
 |---|---|---|---|---|---|---|---|
 | behaviour | 336 / 2235 | 28 / 143 | 284 / 1992 | - | 24 / 100 | - | - |
 | doc-text | 45 / 296 | 1 / 31 | 14 / 114 | - | 30 / 151 | - | - |
-| generator | 109 / 775 | 29 / 191 | 73 / 548 | - | 7 / 36 | - | - |
+| generator | 109 / 775 | 25 / 163 | 75 / 561 | - | 7 / 36 | 2 / 15 | - |
 | backlog | 16 / 121 | 2 / 4 | 14 / 117 | - | - | - | - |
 | retention | 10 / 142 | 3 / 56 | 7 / 86 | - | - | - | - |
 | live-repo | 9 / 62 | - | 9 / 62 | - | - | - | - |
-| **total** | 525 / 3631 | 63 / 425 | 401 / 2919 | - | 61 / 287 | - | - |
+| **total** | 525 / 3631 | 59 / 397 | 403 / 2932 | - | 61 / 287 | 2 / 15 | - |
 
 ## Needs a verdict
 
@@ -335,7 +335,7 @@ None.
 | `TestSatisfyAcceptanceCommand` | 13 | doc-text | function-covered | case: `clear_caches`, `_acceptance_reachability_blocker`, `acceptance_gate_report`, `acceptance_satisfied_by_trailer`, `finding_dispositions_report`, `finding_dispositions_skeleton`, `plan_review_publication_status`, `satisfy_acceptance_gate`; ported, no own case: `_satisfy_acceptance_cli`, `_utc_now_stamp`, `state_transaction` [tier: ported, no own case] |
 | `TestCompletionPhaseGuard` | 10 | behaviour | function-covered | case: `_acceptance_reachability_blocker`, `complete_work_item`, `satisfy_acceptance_gate`; ported, no own case: `_acceptance_gate_cli`, `_satisfy_acceptance_cli`, `state_transaction` [tier: ported, no own case] |
 | `TestWriteFindingsRecordCommand` | 14 | doc-text | function-covered | case: `_acceptance_reachability_blocker`, `_finding_dispositions_cli`, `acceptance_gate_report`, `finding_dispositions_path`, `plan_review_publication_status`, `write_finding_dispositions_record`; ported, no own case: `_plan_review_publication_status_cli`, `_write_findings_record_cli` [tier: ported, no own case] |
-| `TestCommitFloorCommand` | 31 | doc-text | mirrored | manual: git_transitions_5f_policy::tests::a_waiting_floor_looser_than_heads_is_refused_before_anything_is_staged; no public input reaches the refusal, so it replaces virtual_floor as the Python test does (computed: mirrored, named in `rust/crates/workflow-core/src/git_transitions_5f_policy.rs`) |
+| `TestCommitFloorCommand` | 31 | doc-text | mirrored | manual: the git5f-floor-cli-* cases (what is committed, what is refused with which code, with and without a foreign path in the index), git5f-floor-pending-* (the floor against the computed one) and git5g3-cli-floor-* (its flag beside each other flag of the group); a_waiting_floor_looser_than_heads_is_refused_before_anything_is_staged (git_transitions_5f_policy::tests) for the one refusal no input reaches, where virtual_floor is replaced as in the Python test; not covered: its tests of the command text (D-033 keeps them) (computed: mirrored, named in `rust/crates/workflow-core/src/git_transitions_5f_policy.rs`) |
 | `TestPlainCommandMalformedState` | 10 | doc-text | function-covered | case: `_acceptance_reachability_blocker` [tier: one function] |
 
 ### `workflow_integration_test.py`
@@ -359,8 +359,8 @@ None.
 | `TestGoldenCommandFileHashes` | 1 | doc-text | exempt | manual: command and document text: the command files in the test's list match their recorded SHA-256 (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files; calls no ported function) |
 | `TestUserOnlyCommandLineWidth` | 1 | doc-text | exempt | manual: command and document text: no prose line of the nine user-only command files is longer than 90 columns (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `accept-milestone.md`, `adopt-gate-policy.md`, `approve-review.md` (+6 more); calls no ported function) |
 | `TestCheckpointAnchorsEarlyCommandConformance` | 8 | doc-text | exempt | manual: command and document text: the plan commands check the checkpoint anchors before they publish and bind, and name each refusal (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `apply-plan-review.md`, `milestone-plan.md`, `request-plan-amendment.md`; calls no ported function) |
-| `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | mirrored | manual: the generator's checks: cases g2-plan-anchors-missing, g2-plan-sweep and g2-plan-anchors-before-sweep (the order); its other methods check command and document text, which no case covers (computed: needs-verdict, references no function of a ported module) |
-| `TestDeclarationCoverageEarlyCommandConformance` | 8 | generator | mirrored | manual: the generator's checks: cases g2-plan-declaration and g2-plan-sweep-before-declaration (the order); its other methods check command and document text, which no case covers (computed: needs-verdict, references no function of a ported module) |
+| `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | exempt-candidate | manual: command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-anchors-missing, g2-plan-sweep and g2-plan-anchors-before-sweep (computed: needs-verdict, references no function of a ported module) |
+| `TestDeclarationCoverageEarlyCommandConformance` | 8 | generator | exempt-candidate | manual: command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-declaration and g2-plan-sweep-before-declaration (computed: needs-verdict, references no function of a ported module) |
 | `TestRetiredDefaultCommandConformance` | 3 | doc-text | exempt | manual: command and document text: milestone-plan.md, apply-functional-review.md and apply-pr-review.md refuse a retired default version before they write (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `apply-functional-review.md`, `apply-pr-review.md`, `milestone-plan.md`; calls no ported function) |
 | `TestFunctionalFixCommitOrderConformance` | 4 | generator | exempt | manual: command text: the order of the commits apply-functional-review.md states (computed: needs-verdict, references no function of a ported module) |
 | `TestReviewStageWriteCommitRuleConformance` | 3 | doc-text | exempt | manual: command and document text: the review commands say which review-stage writes are committed and which stay uncommitted (computed: exempt-candidate, command or document text (the name contains `Conformance`): reads the command files, `apply-implementation-review.md`, `apply-plan-review.md`, `record-manual-implementation-review.md` (+3 more); calls no ported function) |
@@ -433,7 +433,7 @@ None.
 | `TestFunctionalRows` | 8 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5f.md` |
 | `TestRaisingConditions` | 5 | generator | mirrored | manual: partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (docs/protocol/p5a.md and p5f.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (docs/protocol/p5e.md, its Waiting list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`; runs `prepare-ai-review.sh` through helpers `assert_acceptance`, `generate_plan_bundle`, `plan_item_at`) |
 | `TestDeclaredCalls` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` (+1 more); runs `prepare-ai-review.sh` through helpers `_scenarios`, `plan_item_at` |
-| `TestCommandAgreement` | 4 | generator | mirrored | manual: the w4b-guards-automatic-rows cases walk each automatic row and run its command guard; the other three tests check the test's own table and the command text (computed: needs-verdict, references no function of a ported module; named only negatively in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`; runs `prepare-ai-review.sh` through helpers `_automatic_scenarios`) |
+| `TestCommandAgreement` | 4 | generator | mirrored | manual: partly mirrored: the w4b-guards-automatic-rows-* cases walk each automatic row and run its command guard; not covered: two tests of the command text (D-033 keeps them) and one of the test's own table (computed: needs-verdict, references no function of a ported module; named only negatively in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`; runs `prepare-ai-review.sh` through helpers `_automatic_scenarios`) |
 | `TestRemedyCommands` | 4 | doc-text | function-covered | case: `resolve_own_registry_completion_status`, `transition_checkpoint_in_progress`; named only negatively in `rust/crates/workflow-core/docs/protocol/p5f.md` |
 | `TestWriterSequencesEndOnLegalEdges` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/crates/workflow-core/docs/protocol/p9a.md`, `rust/parity/tools/protocol_p9a/gen_cases.py`; runs `prepare-ai-review.sh` through helpers `implementation_item_at`, `plan_item_at`, `publish_and_bind_plan_bundle` |
 | `TestStaleDecision` | 1 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md` |
@@ -449,7 +449,7 @@ None.
 | `TestOperatorDocuments` | 3 | doc-text | exempt | manual: command and document text: accept-milestone.md step 2a, the operator reference and MILESTONE_WORKFLOW.md agree with the protocol (computed: exempt-candidate, command or document text (the name contains `Document`): reads the command files, `MILESTONE_WORKFLOW.md`, `ORCHESTRATION_PROTOCOL.md`, `WORKFLOW_V2_1_OPERATOR_REFERENCE.md`; calls no ported function) |
 | `TestLifecycleEndToEnd2_2` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
 | `TestLifecycleEndToEndV1` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py`; runs `prepare-ai-review.sh` through helpers `generate_implementation_bundle`, `generate_plan_bundle` |
-| `TestAllHumanEquivalence` | 8 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side (docs/protocol/p9b.md, P9b's matrix and describe families); its comparison with the 2.7.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p5f.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py` (the name is shared with `workflow_gate_policy_test.py`); runs `prepare-ai-review.sh` through helpers `_scenarios`, `equivalence_scenarios`, `implementation_at_manual`, `plan_item_at`) |
+| `TestAllHumanEquivalence` | 8 | generator | function-covered | manual: for the current version, a case for each decision its scenarios reach (slice P9b's matrix, verifyfile and describe families, and P7's cases); not covered: what the class is named for, that the 2.7.0 module answers the same, since that compares two versions of the Python (P9b's Not mirrored list); case: `adopt_gate_policy` (computed: mirrored by a name shared with `workflow_gate_policy_test.py`) [tier: one function] |
 | `TestPlanAndTechnicalGateRows` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/parity/tools/external_review_p5d/gen_cases.py`; runs `prepare-ai-review.sh` through helpers `at_approval`, `generate_plan_bundle`, `implementation_item_at`, `publish_and_bind_plan_bundle` |
 | `TestAcceptanceRows` | 13 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5f.md` |
 | `TestTriggerAndRemedyRuns` | 6 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/parity/tools/protocol_p5c/gen_cases.py`, `rust/parity/tools/protocol_p9d/fuzz.py` (+2 more); runs `prepare-ai-review.sh` through helpers `at_approval`, `publish_and_bind_plan_bundle` |
@@ -458,8 +458,8 @@ None.
 | `TestUnaware1_1Consumer` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`, `rust/crates/workflow-core/docs/protocol/p8.md`, `rust/crates/workflow-core/tests/protocol_next.rs` |
 | `TestEvidenceResultKinds` | 7 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md`, `rust/parity/tools/protocol_p7/build_fixtures.py` |
 | `TestProtocolSchemaAndDescribe` | 6 | generator | function-covered | case: `code_for_workflow_exception`, `is_workflow_exception`; runs `prepare-ai-review.sh` through helpers `at_approval` |
-| `TestEquivalenceAgainstV280` | 6 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side; its comparison with the 2.8.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `equivalence_scenarios`) |
-| `TestUpdateSimulation27To28` | 5 | generator | mirrored | manual: slice P9b's update family mirrors both configurations after the update; the 2.7.0 module's own reads are Python against older Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `equivalence_scenarios`, `scenarios`) |
+| `TestEquivalenceAgainstV280` | 6 | generator | mirrored | manual: partly mirrored: for the current version, a case for each decision its scenarios reach (slice P9b's matrix and v280 families); not covered: that the 2.8.0 module answers the same, since that compares two versions of the Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `equivalence_scenarios`) |
+| `TestUpdateSimulation27To28` | 5 | generator | function-covered | manual: after the update, next-action for the 15 items without a policy file (the protocol-p9b-update-nofile-*-next cases) and with the all-human file (protocol-p9b-update-human-*-next), and the item that waits for its flows (protocol-p9b-update-acceptance-38e-next); not covered: what the published 2.7.0 does with the new state (test_2_7_0_reads_the_new_state_and_takes_a_policy_satisfied_gate and its neighbour), which runs an older version of the Python; case: `apply_plan_approval`, `build_policy_approval_record`; ported, no own case: `exit_code_for`, `state_transaction` (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `equivalence_scenarios`, `scenarios`) [tier: ported, no own case] |
 | `TestUpdateSimulationLegacyDeclaration` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `generate_implementation_bundle`, `implementation_at_external_2_2`, `plan_item_at`, `publish_and_bind_plan_bundle` |
 | `TestUpdateSimulationInFlightDefault` | 4 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`; runs `prepare-ai-review.sh` through helpers `build`, `generate_implementation_bundle`, `implementation_at_external_2_2`, `plan_item_at` and more |
 | `TestAutomaticLifecycle` | 2 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/parity/tools/protocol_p9c/selfcheck.py`, `rust/parity/tools/protocol_p9d/histories.py` (+1 more) |

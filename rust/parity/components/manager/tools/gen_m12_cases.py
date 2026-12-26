@@ -383,11 +383,15 @@ def installed(finished, answers=None, thresholds=None, version=OWN, mode="cleanu
             "--discard", "source", "--discard", "cache"]
 
 
-def right(items, thresholds=None, mode="cleanup", repository="o/r", policy=None):
-    """The sentence for a plan of (id, already archived)."""
+def policy_digest(thresholds=None, mode="cleanup", policy=None):
     policy = policy or {"schema_version": 1, "mode": mode, "thresholds": thresholds or {"finished_items": 1}}
     text = json.dumps(policy, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    body = {"repository": repository, "policy": hashlib.sha256(text.encode()).hexdigest(),
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def right(items, thresholds=None, mode="cleanup", repository="o/r", policy=None):
+    """The sentence for a plan of (id, already archived)."""
+    body = {"repository": repository, "policy": policy_digest(thresholds, mode, policy),
             "items": [[item, "remove only" if archived else "archive then remove"] for item, archived in items]}
     found = json.dumps(body, sort_keys=True, separators=(",", ":"))
     return f"Run the retention cleanup {hashlib.sha256(found.encode()).hexdigest()[:12]}."
@@ -588,6 +592,7 @@ def confirmed_cases():
         "of-another-policy": right([("item-1", False), ("item-2", False)], {"finished_items": 2}),
         "of-another-repository": right([("item-1", False), ("item-2", False)], repository="o/other"),
         "mixed": f"{OF_TWO} Run the retention cleanup 000000000000.",
+        "of-the-policy": f"Run the retention cleanup {policy_digest({'finished_items': 1})[:12]}.",
         "adoption": OF_TWO.replace("Run the retention cleanup", "Adopt the retention policy"),
         "not-utf-8": f"b:\\xff {OF_TWO[:-1]}",
     }

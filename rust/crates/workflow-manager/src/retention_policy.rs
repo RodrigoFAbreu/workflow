@@ -1122,6 +1122,12 @@ mod tests {
     const GOOD: &str = r#"{"schema_version": 1, "mode": "off"}"#;
     const EIO: i32 = 5;
 
+    /// Both programs must look for the archives in the same folder.
+    #[test]
+    fn the_archive_store_is_the_engines_own() {
+        assert_eq!(ARCHIVE_ROOT, workflow_core::retention::DEFAULT_ARCHIVE_ROOT);
+    }
+
     /// A managed repository with a valid policy file, removed when it goes out of scope.
     struct Target(PathBuf);
 
