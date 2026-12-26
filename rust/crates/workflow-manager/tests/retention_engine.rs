@@ -25,6 +25,8 @@ import time
 from pathlib import Path
 
 HOME = Path(os.environ["HOME"])
+with open(HOME / "started", "a") as started:
+    print(os.path.realpath(__file__), sys.argv[1], file=started)
 
 
 def ending(*_):
@@ -87,8 +89,17 @@ fn sh(script: &str, folder: &Path) -> String {
     String::from_utf8(done.stdout).unwrap()
 }
 
-/// Why this machine cannot run the script, if it cannot.
+/// Why this machine cannot run the script, if it cannot; under CI that is a failure.
 fn missing() -> Option<&'static str> {
+    let why = lacks();
+    let ci = ["CI", "GITHUB_ACTIONS"]
+        .iter()
+        .any(|key| std::env::var(key).as_deref() == Ok("true"));
+    assert!(!ci || why.is_none(), "{why:?}");
+    why
+}
+
+fn lacks() -> Option<&'static str> {
     let works = |program: &str, arguments: &[&str]| {
         let done = Command::new(program).args(arguments).output();
         done.is_ok_and(|done| done.status.success())
@@ -255,6 +266,29 @@ impl Scratch {
         text.lines().map(line).collect()
     }
 
+    /// The calls since the last look were `verbs`, all of one copy of the script, which was
+    /// outside the repository and is gone.
+    fn one_copy(&self, verbs: &[&str]) {
+        let log = self.0.join("home/started");
+        let text = fs::read_to_string(&log).unwrap();
+        fs::remove_file(log).unwrap();
+        let mut copies = Vec::new();
+        let mut made = Vec::new();
+        for line in text.lines() {
+            let (copy, verb) = line.rsplit_once(' ').unwrap();
+            copies.push(copy);
+            made.push(verb);
+        }
+        copies.dedup();
+        made.sort_unstable();
+        made.dedup();
+        assert_eq!(made, verbs);
+        assert_eq!(copies.len(), 1, "{copies:?}");
+        let target = fs::canonicalize(self.0.join("target")).unwrap();
+        assert!(!Path::new(copies[0]).starts_with(target), "{copies:?}");
+        assert!(!Path::new(copies[0]).exists(), "{copies:?}");
+    }
+
     fn good(&self, arguments: &[&str]) -> String {
         let done = self.manager(arguments);
         assert!(done.status.success(), "{arguments:?}: {done:?}");
@@ -395,6 +429,7 @@ fn it_cleans_and_prunes_unattended() {
     scratch.put(argparse, own);
     let before = scratch.git();
     let done = scratch.good(&RUN);
+    scratch.one_copy(&["archive", "remove", "report"]);
     let stored = scratch.stored();
     assert!(stored.len() > 2, "{done}");
     let total = format!("done, {0} of {0} items", stored.len());
@@ -421,6 +456,7 @@ fn it_cleans_and_prunes_unattended() {
     let ids = ["item-1", "item-2"].map(|id| Value::Str(id.into()));
     assert_eq!(pruned.get("ids"), Some(&Value::List(ids.to_vec())));
     assert_eq!(scratch.stored(), &stored[2..]);
+    scratch.one_copy(&["prune", "report"]);
     told.extend(["prune started -", "prune ok item-1", "prune ok item-2"].map(str::to_owned));
     assert_eq!(lines(&scratch.audit()), told);
     assert_eq!(scratch.names(REVIEWS), left);
