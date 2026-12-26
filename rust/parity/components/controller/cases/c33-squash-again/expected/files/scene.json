@@ -1,0 +1,373 @@
+{
+ "setup": [
+  {
+   "land": "Policy",
+   "as": "policy",
+   "edit": [
+    [
+     [
+      "milestone_branches",
+      "pull_request",
+      "merge_method"
+     ],
+     "squash"
+    ]
+   ]
+  },
+  {
+   "bind": "m1"
+  },
+  {
+   "items": {
+    "m1": {
+     "phase": "IMPLEMENTING",
+     "plan_path": "plans/m1.md"
+    }
+   },
+   "active": "m1"
+  },
+  {
+   "commit": "repo",
+   "as": "work",
+   "files": {
+    "plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+   },
+   "message": "Plan m1\n"
+  },
+  [
+   "git",
+   "repo",
+   "push",
+   "-q",
+   "origin",
+   "milestone/m1"
+  ],
+  {
+   "pr": {
+    "title": "feat: add the thing",
+    "checks": [
+     [
+      "ci",
+      "pass"
+     ]
+    ],
+    "body": "The body.\n"
+   }
+  },
+  {
+   "change": "m1",
+   "more": {
+    "state": "PR_OPEN",
+    "pr": {
+     "number": 1,
+     "url": "https://github.com/owner/name/pull/1",
+     "is_draft": true,
+     "head_oid": "$work"
+    },
+    "last_observation": {
+     "tip": "$work",
+     "remote_branch": "$work",
+     "remote_trunk": "$policy",
+     "fresh": true,
+     "behind": 0,
+     "observed_at": "SCENE"
+    }
+   }
+  }
+ ],
+ "variants": {
+  "the conflict resolved on the server": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "merge": 1,
+      "as": "first",
+      "method": "squash"
+     }
+    ]
+   },
+   {
+    "call": "acknowledge",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     "m1",
+     "new-pr"
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "edit": 2,
+      "checks": [
+       [
+        "ci",
+        "pass"
+       ]
+      ]
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "-c",
+      "resolve"
+     ],
+     [
+      "git",
+      "repo",
+      "fetch",
+      "-q",
+      "origin"
+     ],
+     [
+      "git",
+      "repo",
+      "merge",
+      "-q",
+      "-X",
+      "ours",
+      "--no-edit",
+      "origin/main"
+     ],
+     {
+      "name": "resolved",
+      "of": [
+       "repo",
+       "HEAD"
+      ]
+     },
+     [
+      "git",
+      "repo",
+      "push",
+      "-q",
+      "origin",
+      "resolve:milestone/m1"
+     ],
+     [
+      "git",
+      "origin.git",
+      "update-ref",
+      "refs/pull/2/head",
+      "$resolved"
+     ],
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "milestone/m1"
+     ],
+     {
+      "merge": 2,
+      "as": "second",
+      "method": "squash"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "merge",
+      "-q",
+      "--ff-only",
+      "$resolved"
+     ]
+    ]
+   }
+  ],
+  "no conflict": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "merge": 1,
+      "as": "first",
+      "method": "squash"
+     }
+    ]
+   },
+   {
+    "call": "acknowledge",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     "m1",
+     "new-pr"
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "edit": 2,
+      "checks": [
+       [
+        "ci",
+        "pass"
+       ]
+      ]
+     },
+     {
+      "commit": "repo",
+      "as": "next",
+      "files": {
+       "next.txt": "next\n"
+      },
+      "message": "Change next\n"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "fetch",
+      "-q",
+      "origin"
+     ],
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "-c",
+      "settle",
+      "origin/main"
+     ],
+     [
+      "git",
+      "repo",
+      "checkout",
+      "-q",
+      "milestone/m1",
+      "--",
+      "docs/ai-workflow/WORKFLOW_STATE.json"
+     ],
+     {
+      "commit": "repo",
+      "as": "settled",
+      "files": {},
+      "message": "Change settled\n"
+     },
+     [
+      "git",
+      "repo",
+      "push",
+      "-q",
+      "origin",
+      "settle:main"
+     ],
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "milestone/m1"
+     ],
+     {
+      "merge": 2,
+      "as": "second",
+      "method": "squash"
+     },
+     {
+      "name": "joined",
+      "of": [
+       "origin.git",
+       "main^{tree}"
+      ]
+     }
+    ],
+    "on": [
+     {
+      "at": [
+       "git",
+       "version"
+      ],
+      "out": "git version 2.45.1\n"
+     },
+     {
+      "at": [
+       "git",
+       "merge-tree"
+      ],
+      "out": "$joined\n"
+     }
+    ]
+   }
+  ]
+ }
+}

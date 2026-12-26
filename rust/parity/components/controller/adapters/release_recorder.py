@@ -29,12 +29,14 @@ def read_log(path):
 
 
 def real_git(real, argv):
-    """Runs Git. When it fails, its own error text, which changes between releases, is hidden."""
+    """Runs Git. When it fails, its own error text, which changes between releases, is hidden. Only the paragraph of
+    `git interpret-trailers` reaches it."""
     readable, writable = os.pipe()
     child = os.fork()
     if not child:
         os.dup2(writable, 2)
-        os.dup2(os.open(os.devnull, os.O_RDONLY), 0)
+        if subcommand(argv) != "interpret-trailers":
+            os.dup2(os.open(os.devnull, os.O_RDONLY), 0)
         os.execv(real, ["git", *argv])
     os.close(writable)
     with os.fdopen(readable, "rb") as handle:

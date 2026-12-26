@@ -1,0 +1,198 @@
+{
+  "id": "c12f-window-moves",
+  "kind": "function",
+  "note": "What a call takes from a window that has just moved on: an admission brings the first reading of it for the reservation before, a reservation that lapsed before the reset is based on it when it is revived, and a first reading of the stream above the baseline changes nothing.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 100,
+          "fixed_token": "00000000000000000000000000000001",
+          "limits": {
+            "reservation_seconds": 100000
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 20,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 10,
+              "resets_at": 605800,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "a"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 1100,
+          "fixed_token": "00000000000000000000000000000002",
+          "limits": {
+            "reservation_seconds": 100000
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 33,
+              "resets_at": 19000,
+              "observed_at": 1095,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "b"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 1101,
+          "fixed_token": "00000000000000000000000000000003",
+          "limits": {
+            "reservation_seconds": 10
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "c"
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000009"
+        ],
+        "kwargs": {
+          "now": 1200,
+          "reservation_seconds": 60
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000003"
+        ],
+        "kwargs": {
+          "now": 1200
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 1200
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000009"
+        ],
+        "kwargs": {
+          "now": 1200
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 19100,
+          "fixed_token": "00000000000000000000000000000004",
+          "limits": {
+            "reservation_seconds": 100000
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 4,
+              "resets_at": 37000,
+              "observed_at": 19095,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "d"
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000003"
+        ],
+        "kwargs": {
+          "now": 19101,
+          "reservation_seconds": 60
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000004",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 16,
+              "resets_at": 37000,
+              "observed_at": 19300,
+              "source": "fixture"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 19301,
+          "stream_start": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 9,
+              "resets_at": 37000,
+              "observed_at": 19110,
+              "source": "fixture"
+            }
+          ]
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

@@ -46,7 +46,7 @@ evidence = [
 
 ["test_managed_repo.py::UnsupportedWorkflowVersionTest"]
 verdict = "mirrored"
-reason = "both refusals of a release without a protocol script; the two admitted releases are refused by name (D-031)"
+reason = "both refusals of a release without a protocol script; the two admitted releases are refused by name (D-031). Not ported (D-031): test_reference_release_2_5_1_is_admitted and test_2_6_0_is_admitted; of test_supported_lines_and_validated_releases the lists are what the refusals name, and the admission of their releases is left out"
 evidence = [
     "rust/parity/components/controller/cases/c10-managed-versions",
     "rust/parity/components/controller/cases/c10-managed-dropped",
@@ -59,7 +59,7 @@ evidence = [
 
 ["test_target_state.py::ReadHappyPathTest"]
 verdict = "mirrored"
-reason = "every field of a snapshot, the configuration's two values and this repository's own state"
+reason = "every field of a snapshot, the configuration's two values and a copy of three work items of this repository"
 evidence = [
     "rust/parity/components/controller/cases/c10-target-read",
     "rust/crates/workflow-controller/tests/target_state.rs",
@@ -115,7 +115,7 @@ evidence = [
 
 ["test_target_state.py::ImplementationReviewFieldsTest"]
 verdict = "mirrored"
-reason = "the ledger and the block pins read verbatim, and malformed pins refused"
+reason = "the ledger and the block pins read verbatim, and malformed pins refused; the defaults of the Python fixture have no Rust behaviour"
 evidence = [
     "rust/parity/components/controller/cases/c10-target-read",
     "rust/parity/components/controller/cases/c10-target-refusals",

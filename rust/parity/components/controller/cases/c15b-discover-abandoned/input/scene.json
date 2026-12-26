@@ -1,0 +1,17 @@
+{
+ "setup": [
+  {"land": "Policy", "as": "policy", "edit": []},
+  {"bind": "m1"},
+  {"items": {"m1": {"phase": "IMPLEMENTING", "plan_path": "plans/m1.md"}}, "active": "m1"},
+  {"commit": "repo", "as": "work", "files": {"plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"}, "message": "Plan m1\n"},
+  ["git", "repo", "push", "-q", "origin", "milestone/m1"],
+  {"change": "m1", "more": {"state": "PR_PLANNED", "last_observation": {"tip": "$work", "remote_branch": "$work", "remote_trunk": "$policy", "fresh": true, "behind": 0, "observed_at": "SCENE"}}}],
+ "variants": {
+  "it is open": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work"}}, {"record": "m1.abandoned-2.json", "json": {"schema_version": 1, "state": "ABANDONED", "work_item_id": "m1", "branch": "b", "trunk": "main", "pr": {"number": 1}, "superseded_prs": []}}]},
+   {"call": "excluded_prs", "args": ["$root/repo", "$root/runtime", "m1"]}],
+  "it is merged": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work"}}, {"merge": 1, "as": "merge"}, {"record": "m1.abandoned-2.json", "json": {"schema_version": 1, "state": "ABANDONED", "work_item_id": "m1", "branch": "b", "trunk": "main", "pr": {"number": 1}, "superseded_prs": []}}]}],
+  "it is closed": [
+   {"call": "step", "args": ["$root/repo", "$root/runtime", "m1"], "before": [{"pr": {"headRefOid": "$work", "state": "CLOSED"}}, {"record": "m1.abandoned-2.json", "json": {"schema_version": 1, "state": "ABANDONED", "work_item_id": "m1", "branch": "b", "trunk": "main", "pr": {"number": 1}, "superseded_prs": []}}]}]}
+}

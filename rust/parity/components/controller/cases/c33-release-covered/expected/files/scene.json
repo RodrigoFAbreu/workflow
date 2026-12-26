@@ -1,0 +1,466 @@
+{
+ "setup": [
+  {
+   "land": "Policy",
+   "as": "policy",
+   "edit": [
+    [
+     [
+      "milestone_branches",
+      "pull_request",
+      "merge_method"
+     ],
+     "squash"
+    ],
+    [
+     [
+      "milestone_branches",
+      "pull_request",
+      "auto_merge"
+     ],
+     true
+    ],
+    [
+     [
+      "release",
+      "enabled"
+     ],
+     true
+    ]
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "bind": "m1"
+  },
+  {
+   "items": {
+    "m1": {
+     "phase": "IMPLEMENTING",
+     "plan_path": "plans/m1.md"
+    }
+   },
+   "active": "m1"
+  },
+  {
+   "commit": "repo",
+   "as": "work",
+   "message": "Plan m1\n",
+   "files": {
+    "plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n",
+    "pyproject.toml": "[project]\nname = \"pkg\"\nversion = \"1.1.0\"\n"
+   }
+  },
+  {
+   "accept": "m1",
+   "as": "accepted"
+  },
+  [
+   "git",
+   "repo",
+   "push",
+   "-q",
+   "origin",
+   "milestone/m1"
+  ],
+  {
+   "pr": {
+    "title": "feat: add the thing",
+    "checks": [
+     [
+      "ci",
+      "pass"
+     ]
+    ],
+    "isDraft": false,
+    "body": "The body.\n"
+   }
+  },
+  {
+   "change": "m1",
+   "more": {
+    "state": "READY",
+    "pr": {
+     "number": 1,
+     "url": "https://github.com/owner/name/pull/1",
+     "is_draft": false,
+     "head_oid": "$accepted"
+    },
+    "last_observation": {
+     "tip": "$accepted",
+     "remote_branch": "$accepted",
+     "remote_trunk": "$policy",
+     "fresh": true,
+     "behind": 0,
+     "observed_at": "SCENE"
+    },
+    "accepted_head": "$accepted"
+   }
+  },
+  {
+   "merge": 1,
+   "as": "squash",
+   "method": "squash"
+  },
+  {
+   "change": "m1",
+   "more": {
+    "state": "MERGED_SQUASHED",
+    "merged_head": "$accepted",
+    "merge_commit": "$squash"
+   }
+  },
+  [
+   "git",
+   "repo",
+   "fetch",
+   "-q",
+   "origin"
+  ]
+ ],
+ "variants": {
+  "the same version at a later commit": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "run": "$squash",
+      "status": "queued"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "origin": "main",
+      "as": "later",
+      "files": {
+       "later.txt": "later\n"
+      }
+     },
+     [
+      "git",
+      "repo",
+      "fetch",
+      "-q",
+      "origin"
+     ],
+     {
+      "run": "$squash",
+      "id": 100,
+      "conclusion": "cancelled"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "run": "$later",
+      "status": "in_progress"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "tag": "v1.1.0",
+      "at": "$later"
+     },
+     {
+      "release": "v1.1.0",
+      "at": "$later"
+     },
+     {
+      "run": "$later",
+      "id": 101,
+      "conclusion": "success"
+     }
+    ]
+   }
+  ],
+  "no run of the squash commit": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "origin": "main",
+      "as": "later",
+      "files": {
+       "later.txt": "later\n"
+      }
+     },
+     [
+      "git",
+      "repo",
+      "fetch",
+      "-q",
+      "origin"
+     ],
+     {
+      "run": "$later",
+      "conclusion": "success"
+     },
+     {
+      "tag": "v1.1.0",
+      "at": "$later"
+     },
+     {
+      "release": "v1.1.0",
+      "at": "$later"
+     }
+    ]
+   }
+  ],
+  "its own tag, published later": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "tag": "v1.1.0",
+      "at": "$squash"
+     },
+     {
+      "run": "$squash",
+      "conclusion": "failure"
+     },
+     {
+      "origin": "main",
+      "as": "later",
+      "files": {
+       "later.txt": "later\n"
+      }
+     },
+     [
+      "git",
+      "repo",
+      "fetch",
+      "-q",
+      "origin"
+     ],
+     {
+      "run": "$later",
+      "status": "in_progress"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "release": "v1.1.0",
+      "at": "$squash"
+     },
+     {
+      "run": "$later",
+      "id": 101,
+      "conclusion": "success"
+     }
+    ]
+   }
+  ],
+  "a failed tag, published by a newer run": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "run": "$squash",
+      "conclusion": "failure"
+     },
+     {
+      "origin": "main",
+      "as": "later",
+      "files": {
+       "later.txt": "later\n"
+      }
+     },
+     [
+      "git",
+      "repo",
+      "fetch",
+      "-q",
+      "origin"
+     ],
+     {
+      "tag": "v1.1.0",
+      "at": "$later"
+     },
+     {
+      "run": "$later",
+      "conclusion": "failure"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "origin": "main",
+      "as": "last",
+      "files": {
+       "last.txt": "last\n"
+      }
+     },
+     [
+      "git",
+      "repo",
+      "fetch",
+      "-q",
+      "origin"
+     ],
+     {
+      "run": "$last",
+      "status": "in_progress"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "release": "v1.1.0",
+      "at": "$later"
+     },
+     {
+      "run": "$last",
+      "id": 102,
+      "conclusion": "success"
+     }
+    ]
+   }
+  ],
+  "a failed tag, nothing by a newer run": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "run": "$squash",
+      "conclusion": "failure"
+     },
+     {
+      "origin": "main",
+      "as": "later",
+      "files": {
+       "later.txt": "later\n"
+      }
+     },
+     [
+      "git",
+      "repo",
+      "fetch",
+      "-q",
+      "origin"
+     ],
+     {
+      "tag": "v1.1.0",
+      "at": "$later"
+     },
+     {
+      "run": "$later",
+      "conclusion": "failure"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "origin": "main",
+      "as": "last",
+      "files": {
+       "last.txt": "last\n"
+      }
+     },
+     [
+      "git",
+      "repo",
+      "fetch",
+      "-q",
+      "origin"
+     ],
+     {
+      "run": "$last",
+      "status": "in_progress"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "run": "$last",
+      "id": 102,
+      "conclusion": "success"
+     }
+    ]
+   }
+  ]
+ }
+}

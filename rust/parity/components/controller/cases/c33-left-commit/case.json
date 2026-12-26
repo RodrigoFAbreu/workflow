@@ -1,0 +1,29 @@
+{
+ "id": "c33-left-commit",
+ "kind": "cli",
+ "note": "A merged milestone that is not closed out while a file is changed or a commit is not merged, and that is once the commit is moved away.",
+ "cwd_tree": true,
+ "timeout": 300,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/trunk_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "branch_wrappers.call"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/trunk_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

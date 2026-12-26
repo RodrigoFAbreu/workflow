@@ -1,0 +1,29 @@
+{
+ "id": "c33-squash-again",
+ "kind": "cli",
+ "note": "Squashed before its acceptance, then a second pull request: its squash is verified, with the trunk merged into the branch on the server, and against the tree of both.",
+ "cwd_tree": true,
+ "timeout": 300,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/trunk_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "branch_wrappers.call"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/trunk_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

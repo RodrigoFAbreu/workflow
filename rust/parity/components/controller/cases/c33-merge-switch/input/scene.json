@@ -1,0 +1,216 @@
+{
+ "setup": [
+  {
+   "land": "Policy",
+   "as": "policy",
+   "edit": [
+    [
+     [
+      "milestone_branches",
+      "pull_request",
+      "merge_method"
+     ],
+     "squash"
+    ],
+    [
+     [
+      "milestone_branches",
+      "pull_request",
+      "auto_merge"
+     ],
+     true
+    ]
+   ]
+  },
+  {
+   "bind": "m1"
+  },
+  {
+   "items": {
+    "m1": {
+     "phase": "IMPLEMENTING",
+     "plan_path": "plans/m1.md"
+    }
+   },
+   "active": "m1"
+  },
+  {
+   "commit": "repo",
+   "as": "work",
+   "message": "Plan m1\n",
+   "files": {
+    "plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+   }
+  },
+  {
+   "accept": "m1",
+   "as": "accepted"
+  },
+  [
+   "git",
+   "repo",
+   "push",
+   "-q",
+   "origin",
+   "milestone/m1"
+  ],
+  {
+   "pr": {
+    "title": "feat: add the thing",
+    "checks": [
+     [
+      "ci",
+      "pass"
+     ]
+    ],
+    "isDraft": true,
+    "body": "The body.\n"
+   }
+  },
+  {
+   "change": "m1",
+   "more": {
+    "state": "PR_OPEN",
+    "pr": {
+     "number": 1,
+     "url": "https://github.com/owner/name/pull/1",
+     "is_draft": true,
+     "head_oid": "$accepted"
+    },
+    "last_observation": {
+     "tip": "$accepted",
+     "remote_branch": "$accepted",
+     "remote_trunk": "$policy",
+     "fresh": true,
+     "behind": 0,
+     "observed_at": "SCENE"
+    }
+   }
+  }
+ ],
+ "variants": {
+  "off, then on": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "edit": 1,
+      "checks": [
+       [
+        "ci",
+        "pending"
+       ]
+      ]
+     }
+    ],
+    "options": {
+     "auto_merge": false
+    }
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "options": {
+     "auto_merge": false
+    }
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "edit": 1,
+      "checks": [
+       [
+        "ci",
+        "pass"
+       ]
+      ]
+     }
+    ],
+    "options": {
+     "auto_merge": false
+    }
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   }
+  ],
+  "off with a merge in the record": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "options": {
+     "auto_merge": false
+    }
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "options": {
+     "auto_merge": false
+    }
+   },
+   {
+    "call": "predict",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "options": {
+     "auto_merge": false
+    }
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "change": "m1",
+      "more": {
+       "merge": {
+        "state": "accepted",
+        "head": "$accepted",
+        "attempts": 1
+       }
+      }
+     }
+    ],
+    "options": {
+     "auto_merge": false
+    }
+   }
+  ]
+ }
+}

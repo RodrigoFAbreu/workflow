@@ -366,6 +366,54 @@ fn an_answer_with_a_lone_surrogate_is_undecidable() {
     assert_eq!(fake.calls().len(), 8);
 }
 
+/// `PullRequestTest.test_the_merge_state_is_read_and_passed_through`: each state, by both readers.
+#[test]
+fn every_merge_state_is_passed_through_by_both_readers() {
+    for status in [
+        "BLOCKED",
+        "BEHIND",
+        "DIRTY",
+        "UNSTABLE",
+        "HAS_HOOKS",
+        "UNKNOWN",
+        "SOMETHING_NEW",
+    ] {
+        let one = record("CLEAN", status);
+        let fake = Fake::new([ok(&one), ok(&format!("[{one}]"))]);
+        let forge = fake.forge();
+        assert_eq!(forge.view_pr(&seven()).unwrap().merge_state, status);
+        let listed = forge.list_prs("head").unwrap();
+        assert_eq!(listed.len(), 1);
+        assert_eq!(listed[0].merge_state, status);
+    }
+}
+
+/// `PullRequestTest.test_a_malformed_pull_request_record_is_undecidable`: each wrong field, in a list.
+#[test]
+fn a_list_with_a_malformed_record_is_undecidable() {
+    for (from, to) in [
+        (r#""OPEN""#, r#""WEIRD""#),
+        (OID, "not-an-oid"),
+        (r#""isDraft":false"#, r#""isDraft":"yes""#),
+        (
+            r#""isCrossRepository":false"#,
+            r#""isCrossRepository":null"#,
+        ),
+        (r#""mergeCommit":null"#, r#""mergeCommit":{"oid":5}"#),
+        (r#""CLEAN""#, "null"),
+        (r#""CLEAN""#, "3"),
+    ] {
+        let fake = Fake::new([
+            ok(&format!("[{}]", record("a title", "a title"))),
+            ok(&format!("[{}]", record(from, to))),
+        ]);
+        let forge = fake.forge();
+        assert_eq!(forge.list_prs("head").unwrap().len(), 1);
+        undecidable(forge.list_prs("head"));
+        assert_eq!(fake.calls().len(), 2, "{to}");
+    }
+}
+
 /// Only an empty output with the documented text is "no checks".
 #[test]
 fn no_checks_needs_the_documented_answer() {

@@ -34,6 +34,7 @@ SCENE is {"common": RUN, "runs": [RUN, ...]}. A run is put over the common one, 
     look       a script whose output is shown at the end
     stops      true: the side is lost at each reading of the clock. For each different state that this leaves, a second side
                makes the same calls, and what is then on disk is shown
+    lost       N: before the calls, a side that only resumes is lost at reading N of its clock
 A text can hold `$root`, the scene's directory. The Workflow is a script in `repo`. Its log also says which locks of the
 Controller were held when it was asked.
 """
@@ -343,9 +344,9 @@ class Scene:
         subprocess.run(["/bin/chmod", "-R", "u+rwX", str(self.root)], check=True)
         shutil.rmtree(self.root)
 
-    def call(self, command, stop_at=None):
+    def call(self, command, stop_at=None, stated=None):
         given = {"root": str(self.repo), "runtime_root": str(self.runtime), "generation": 5, "calls": [["resume"]],
-                 **(self.run.get("given") or {})}
+                 **((self.run.get("given") or {}) if stated is None else stated)}
         request = {"op": "jobresume.run", "args": [{**self.fill(given), "stop_at": stop_at}], "kwargs": {}}
         env = {**os.environ, "TMPDIR": str(self.root / "tmp")}
         # The modules of the Controller are compiled once in a case, not once in a run.
@@ -559,6 +560,11 @@ def perform(root, common, stated, command):
         for process in scene.processes.values():
             process.ticks = _ticks(process)
         before = files_of(scene.runtime)
+        if "lost" in scene.run:
+            if scene.call(command, scene.run["lost"], {}) is not None:
+                raise SystemExit(f"{stated['note']}: the first side was not lost")
+            out += [f"-- lost at reading {scene.run['lost']}", *scene.left(before), "-- then"]
+            before = files_of(scene.runtime)
         answers, errors = scene.call(command)
         for call in answers:
             out += shown_answer(call["answer"])

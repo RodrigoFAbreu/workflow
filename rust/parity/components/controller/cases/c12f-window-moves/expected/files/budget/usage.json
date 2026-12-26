@@ -1,0 +1,180 @@
+{
+  "lapsed": {
+    "00000000000000000000000000000003": {
+      "baseline": {
+        "five_hour": {
+          "start": 33,
+          "window_resets_at": 19000
+        },
+        "weekly": {
+          "start": 10,
+          "window_resets_at": 605800
+        }
+      },
+      "created_at": 1101,
+      "expires_at": 19161,
+      "five_hour": {
+        "amount": 8.0,
+        "start": 4,
+        "window_resets_at": 37000
+      },
+      "job_id": null,
+      "lapsed_at": 19161,
+      "model": "default",
+      "provider": "claude",
+      "reason": "expired",
+      "renewed_at": 19101,
+      "repository": "one/repo",
+      "role": "implementer",
+      "rolled_over": 1,
+      "run_id": "c",
+      "weekly": {
+        "amount": 1.0,
+        "start": 10,
+        "window_resets_at": 605800
+      }
+    }
+  },
+  "ledger": [
+    {
+      "charged": 12,
+      "delta": "measured",
+      "end_window_resets_at": 37000,
+      "finished_at": 19301,
+      "five_hour": 12,
+      "five_hour_after_reset": null,
+      "id": "00000000000000000000000000000004",
+      "model": "default",
+      "provider": "claude",
+      "repository": "one/repo",
+      "reserved_five_hour": 8.0,
+      "reserved_weekly": 1.0,
+      "role": "implementer",
+      "run_id": "d",
+      "start_window_resets_at": 37000,
+      "started_at": 19100,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {
+    "claude": {
+      "five_hour": {
+        "observed_at": 19300,
+        "percent": 16,
+        "provider": "claude",
+        "resets_at": 37000,
+        "source": "fixture",
+        "window": "five_hour"
+      },
+      "weekly": {
+        "observed_at": 90,
+        "percent": 10,
+        "provider": "claude",
+        "resets_at": 605800,
+        "source": "fixture",
+        "window": "weekly"
+      }
+    }
+  },
+  "reservations": {
+    "00000000000000000000000000000001": {
+      "baseline": {
+        "five_hour": {
+          "start": 20,
+          "window_resets_at": 1000
+        },
+        "weekly": {
+          "start": 10,
+          "window_resets_at": 605800
+        }
+      },
+      "created_at": 100,
+      "expires_at": 100100,
+      "five_hour": {
+        "amount": 8.0,
+        "start": 4,
+        "window_resets_at": 37000
+      },
+      "job_id": null,
+      "model": "default",
+      "provider": "claude",
+      "renewed_at": 100,
+      "repository": "one/repo",
+      "role": "implementer",
+      "rolled_over": 2,
+      "run_id": "a",
+      "weekly": {
+        "amount": 1.0,
+        "start": 10,
+        "window_resets_at": 605800
+      }
+    },
+    "00000000000000000000000000000002": {
+      "baseline": {
+        "five_hour": {
+          "start": 33,
+          "window_resets_at": 19000
+        },
+        "weekly": {
+          "start": 10,
+          "window_resets_at": 605800
+        }
+      },
+      "created_at": 1100,
+      "expires_at": 101100,
+      "five_hour": {
+        "amount": 8.0,
+        "start": 4,
+        "window_resets_at": 37000
+      },
+      "job_id": null,
+      "model": "default",
+      "provider": "claude",
+      "renewed_at": 1100,
+      "repository": "one/repo",
+      "role": "implementer",
+      "rolled_over": 1,
+      "run_id": "b",
+      "weekly": {
+        "amount": 1.0,
+        "start": 10,
+        "window_resets_at": 605800
+      }
+    }
+  },
+  "settled": {
+    "00000000000000000000000000000004": 19301
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "one/repo": {
+          "charged": 12,
+          "window_resets_at": 37000
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "a": {
+          "charged": 0.0,
+          "updated_at": 100
+        },
+        "b": {
+          "charged": 0.0,
+          "updated_at": 1100
+        },
+        "c": {
+          "charged": 0.0,
+          "updated_at": 19101
+        },
+        "d": {
+          "charged": 12.0,
+          "updated_at": 19301
+        }
+      }
+    }
+  },
+  "version": 2
+}

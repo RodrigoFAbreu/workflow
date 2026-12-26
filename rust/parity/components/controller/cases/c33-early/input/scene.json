@@ -1,0 +1,302 @@
+{
+ "setup": [
+  {
+   "land": "Policy",
+   "as": "policy",
+   "edit": []
+  },
+  {
+   "bind": "m1"
+  },
+  {
+   "items": {
+    "m1": {
+     "phase": "IMPLEMENTING",
+     "plan_path": "plans/m1.md"
+    }
+   },
+   "active": "m1"
+  },
+  {
+   "commit": "repo",
+   "as": "work",
+   "files": {
+    "plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+   },
+   "message": "Plan m1\n"
+  },
+  [
+   "git",
+   "repo",
+   "push",
+   "-q",
+   "origin",
+   "milestone/m1"
+  ],
+  {
+   "pr": {
+    "title": "feat: add the thing",
+    "checks": [
+     [
+      "ci",
+      "pass"
+     ]
+    ],
+    "body": "The body.\n"
+   }
+  },
+  {
+   "change": "m1",
+   "more": {
+    "state": "PR_OPEN",
+    "pr": {
+     "number": 1,
+     "url": "https://github.com/owner/name/pull/1",
+     "is_draft": true,
+     "head_oid": "$work"
+    },
+    "last_observation": {
+     "tip": "$work",
+     "remote_branch": "$work",
+     "remote_trunk": "$policy",
+     "fresh": true,
+     "behind": 0,
+     "observed_at": "SCENE"
+    }
+   }
+  }
+ ],
+ "variants": {
+  "completed on the server, from the branch": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "origin": "milestone/m1",
+      "as": "hand",
+      "message": "Set it complete by hand\n",
+      "files": {
+       "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"m1\": {\"phase\": \"MILESTONE_COMPLETE\", \"plan_path\": \"plans/m1.md\"}}, \"active_work_item_id\": null}\n"
+      }
+     },
+     {
+      "merge": 1,
+      "as": "merge"
+     },
+     [
+      "git",
+      "origin.git",
+      "update-ref",
+      "refs/pull/1/head",
+      "$hand"
+     ],
+     [
+      "git",
+      "origin.git",
+      "update-ref",
+      "-d",
+      "refs/heads/milestone/m1"
+     ]
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   }
+  ],
+  "completed on the server, from the trunk": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "origin": "milestone/m1",
+      "as": "hand",
+      "message": "Set it complete by hand\n",
+      "files": {
+       "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"m1\": {\"phase\": \"MILESTONE_COMPLETE\", \"plan_path\": \"plans/m1.md\"}}, \"active_work_item_id\": null}\n"
+      }
+     },
+     {
+      "merge": 1,
+      "as": "merge"
+     },
+     [
+      "git",
+      "origin.git",
+      "update-ref",
+      "refs/pull/1/head",
+      "$hand"
+     ],
+     [
+      "git",
+      "origin.git",
+      "update-ref",
+      "-d",
+      "refs/heads/milestone/m1"
+     ],
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ]
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   }
+  ],
+  "a commit after the gate": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "merge": 1,
+      "as": "merge"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "commit": "repo",
+      "as": "more",
+      "files": {
+       "more.txt": "more\n"
+      },
+      "message": "Change more\n"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   }
+  ],
+  "no pull request, from the branch": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "edit": 1,
+      "state": "CLOSED"
+     },
+     {
+      "change": "m1",
+      "more": {
+       "state": "BRANCH_BOUND",
+       "pr": null,
+       "superseded_prs": [
+        1
+       ]
+      }
+     },
+     {
+      "accept": "m1",
+      "as": "plain",
+      "trailer": false
+     },
+     [
+      "git",
+      "repo",
+      "push",
+      "-q",
+      "origin",
+      "milestone/m1"
+     ],
+     [
+      "git",
+      "repo",
+      "push",
+      "-q",
+      "origin",
+      "milestone/m1:main"
+     ]
+    ]
+   },
+   {
+    "call": "acknowledge",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     "m1",
+     "abandon"
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     [
+      "git",
+      "repo",
+      "pull",
+      "-q",
+      "--ff-only",
+      "origin",
+      "main"
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -10,12 +10,12 @@ evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/comp
 ["test_notify.py::BodyTest"]
 verdict = "mirrored"
 reason = "The body with its limits and its JSON text, the context rule, the key and every identity."
-evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/components/controller/cases/c11-body", "rust/parity/components/controller/cases/c11-context", "rust/parity/components/controller/cases/c11-key", "rust/parity/components/controller/cases/c11-identity"]
+evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/components/controller/cases/c11-body", "rust/parity/components/controller/cases/c11-context", "rust/parity/components/controller/cases/c11-key", "rust/parity/components/controller/cases/c11-identity", "rust/parity/components/controller/cases/c11-body-link"]
 
 ["test_notify.py::SenderTest"]
 verdict = "mirrored"
 reason = "All scenarios. An event that is not one cannot be written in Rust; a panic of the sender and of the clock takes its place."
-evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/components/controller/cases/c11-send", "rust/parity/components/controller/cases/c11-retry", "rust/parity/components/controller/cases/c11-breaker", "rust/parity/components/controller/cases/c11-queue", "rust/parity/components/controller/cases/c11-flush", "rust/parity/components/controller/cases/c11-net-hub", "rust/parity/components/controller/cases/c11-net-redirects", "rust/parity/components/controller/cases/c11-net-timeout"]
+evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/components/controller/cases/c11-send", "rust/parity/components/controller/cases/c11-retry", "rust/parity/components/controller/cases/c11-breaker", "rust/parity/components/controller/cases/c11-queue", "rust/parity/components/controller/cases/c11-flush", "rust/parity/components/controller/cases/c11-net-hub", "rust/parity/components/controller/cases/c11-net-redirects", "rust/parity/components/controller/cases/c11-net-timeout", "rust/parity/components/controller/cases/c11-send-off"]
 
 ["test_notify.py::InertAndRunLogTest"]
 verdict = "mirrored"
