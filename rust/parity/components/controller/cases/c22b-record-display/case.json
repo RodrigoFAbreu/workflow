@@ -1,0 +1,220 @@
+{
+  "id": "c22b-record-display",
+  "kind": "function",
+  "note": "Drain text, the resume hint, and the fields copied into a structured activity.",
+  "function": {
+    "python": "observe_records_wrappers.script",
+    "rust_op": "observe.records",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "epoch": 1767232800,
+      "now": "2026-01-01T02:00:00Z",
+      "context": {
+        "boot_id": "boot",
+        "pid_namespace": "namespace",
+        "hostname": "host",
+        "machine_id": "machine"
+      }
+    },
+    [
+      {
+        "op": "drain_text",
+        "value": {}
+      },
+      {
+        "op": "drain_text",
+        "value": {
+          "status": "FINISHED",
+          "worker_group_drain": {}
+        }
+      },
+      {
+        "op": "drain_text",
+        "value": {
+          "status": "LAUNCHED",
+          "worker_group_drain": []
+        }
+      },
+      {
+        "op": "drain_text",
+        "value": {
+          "status": "LAUNCHED",
+          "worker_group_drain": {
+            "remaining_pids": null
+          }
+        }
+      },
+      {
+        "op": "drain_text",
+        "value": {
+          "status": "LAUNCHED",
+          "worker_group_drain": {
+            "remaining_pids": [
+              42,
+              true,
+              null,
+              {
+                "a": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "drain_text",
+        "value": {
+          "status": "LAUNCHED",
+          "worker_group_drain": {
+            "remaining_pids": "Aé"
+          }
+        }
+      },
+      {
+        "op": "drain_text",
+        "value": {
+          "status": "LAUNCHED",
+          "worker_group_drain": {
+            "remaining_pids": {
+              "z": 0,
+              "a": 1
+            }
+          }
+        }
+      },
+      {
+        "op": "drain_text",
+        "value": {
+          "status": "LAUNCHED",
+          "worker_group_drain": {
+            "remaining_pids": 0
+          }
+        }
+      },
+      {
+        "op": "drain_text",
+        "value": {
+          "status": "LAUNCHED",
+          "worker_group_drain": {
+            "remaining_pids": 3
+          }
+        }
+      },
+      {
+        "op": "drain_text",
+        "value": {
+          "status": "LAUNCHED",
+          "worker_group_drain": {
+            "remaining_pids": true
+          }
+        }
+      },
+      {
+        "op": "resume_command",
+        "value": {},
+        "root": "./a//runtime"
+      },
+      {
+        "op": "resume_command",
+        "value": {
+          "target_repo": "a//./b c"
+        },
+        "root": "./a//runtime"
+      },
+      {
+        "op": "resume_command",
+        "value": {
+          "target_repo": ""
+        },
+        "root": "./a//runtime"
+      },
+      {
+        "op": "resume_command",
+        "value": {
+          "target_repo": []
+        },
+        "root": "./a//runtime"
+      },
+      {
+        "op": "resume_command",
+        "value": {
+          "target_repo": true
+        },
+        "root": "./a//runtime"
+      },
+      {
+        "op": "activity_fields",
+        "value": {
+          "activity": "waiting",
+          "worker_state": "WAITING",
+          "waiting_on": {
+            "tasks": []
+          },
+          "owned_processes": [
+            {
+              "pid": 123
+            }
+          ],
+          "not_owned": [],
+          "supervisor": {
+            "state": "attached",
+            "pids": [
+              456
+            ]
+          },
+          "resume_command": "workflow-controller --runtime-dir runtime resume repo",
+          "text": "extra"
+        }
+      },
+      {
+        "op": "activity_fields",
+        "value": {
+          "activity": "waiting",
+          "worker_state": null,
+          "waiting_on": {
+            "tasks": []
+          },
+          "owned_processes": [
+            {
+              "pid": 123
+            }
+          ],
+          "not_owned": [],
+          "supervisor": null,
+          "resume_command": "workflow-controller --runtime-dir runtime resume repo",
+          "text": "extra"
+        }
+      },
+      {
+        "op": "activity_fields",
+        "value": {
+          "activity": "waiting",
+          "worker_state": "WAITING",
+          "waiting_on": {
+            "tasks": []
+          },
+          "owned_processes": [
+            {
+              "pid": 123
+            }
+          ],
+          "supervisor": {
+            "state": "attached",
+            "pids": [
+              456
+            ]
+          },
+          "resume_command": "workflow-controller --runtime-dir runtime resume repo",
+          "text": "extra"
+        }
+      },
+      {
+        "op": "activity_fields",
+        "value": {}
+      }
+    ]
+  ]
+}

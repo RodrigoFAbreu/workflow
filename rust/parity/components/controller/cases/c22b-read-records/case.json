@@ -1,0 +1,166 @@
+{
+  "id": "c22b-read-records",
+  "kind": "function",
+  "note": "Byte decoding, glob filtering, missing records, symlinks, and both stable sort keys.",
+  "function": {
+    "python": "observe_records_wrappers.script",
+    "rust_op": "observe.records",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "epoch": 1767232800,
+      "now": "2026-01-01T02:00:00Z",
+      "context": {
+        "boot_id": "boot",
+        "pid_namespace": "namespace",
+        "hostname": "host",
+        "machine_id": "machine"
+      }
+    },
+    [
+      {
+        "op": "run_record_path",
+        "root": "./runtime//.",
+        "id": "part//r"
+      },
+      {
+        "op": "run_record_path",
+        "root": "runtime",
+        "id": "/fixture//absolute"
+      },
+      {
+        "op": "job_record_path",
+        "root": "//fixture//.",
+        "id": "../j"
+      },
+      {
+        "op": "job_record_path",
+        "root": ".",
+        "id": ""
+      },
+      {
+        "op": "read_record",
+        "root": "runtime/runs/a.json"
+      },
+      {
+        "op": "records",
+        "root": "runtime/runs"
+      },
+      {
+        "op": "records",
+        "root": "not-a-directory"
+      },
+      {
+        "op": "records",
+        "root": "missing"
+      },
+      {
+        "op": "records",
+        "root": "runtime\u0000"
+      },
+      {
+        "op": "list_runs"
+      },
+      {
+        "op": "list_jobs"
+      },
+      {
+        "op": "list_jobs",
+        "root": "missing"
+      },
+      {
+        "op": "list_jobs",
+        "root": "not-a-directory"
+      },
+      {
+        "op": "read_run",
+        "id": "linked"
+      },
+      {
+        "op": "read_run",
+        "id": "bad"
+      },
+      {
+        "op": "read_run",
+        "id": "array"
+      },
+      {
+        "op": "read_run",
+        "id": "dir"
+      },
+      {
+        "op": "read_run",
+        "id": "link-dir"
+      },
+      {
+        "op": "read_run",
+        "id": "dangling"
+      },
+      {
+        "op": "read_run",
+        "id": "cycle"
+      },
+      {
+        "op": "read_run",
+        "id": "missing"
+      },
+      {
+        "op": "read_run",
+        "id": "invalid-utf8"
+      },
+      {
+        "op": "read_run",
+        "id": "utf16"
+      },
+      {
+        "op": "read_run",
+        "id": "utf32"
+      },
+      {
+        "op": "read_run",
+        "id": "utf8bom"
+      },
+      {
+        "op": "read_run",
+        "id": "x\u0000"
+      },
+      {
+        "op": "read_job",
+        "id": "a"
+      },
+      {
+        "op": "read_job",
+        "id": "link"
+      },
+      {
+        "op": "read_job",
+        "id": "bad"
+      },
+      {
+        "op": "read_job",
+        "id": "missing"
+      },
+      {
+        "op": "read_job",
+        "root": "not-a-directory",
+        "id": "a"
+      },
+      {
+        "op": "read_record",
+        "root": "runtime/jobs-dir.json/b.json"
+      },
+      {
+        "op": "list_runs",
+        "root": "runtime\u0000data"
+      },
+      {
+        "op": "list_jobs",
+        "root": "runtime\u0000data"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

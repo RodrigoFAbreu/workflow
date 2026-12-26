@@ -1,0 +1,22 @@
+{
+  "id": "c22a-json-nesting",
+  "kind": "function",
+  "note": "A valid worker object exceeds the depth accepted by the shared Rust reader.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"line","source":"worker","depth":980,"kind_only":true},
+      {"op":"line","source":"worker","depth":1001,"kind_only":true},
+      {"op":"line","source":"worker","depth":100000,"kind_only":true}
+    ]
+  ],
+  "defect": "DIV-CONTROLLER-OBSERVE-NESTING"
+}

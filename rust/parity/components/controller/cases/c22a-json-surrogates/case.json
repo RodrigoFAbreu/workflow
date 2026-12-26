@@ -1,0 +1,22 @@
+{
+  "id": "c22a-json-surrogates",
+  "kind": "function",
+  "note": "Lone UTF-16 surrogate escapes are repaired by Rust's shared line reader.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"line","source":"worker","line":"{\"type\":\"assistant\",\"message\":{\"content\":\"\\ud800\"}}"},
+      {"op":"line","source":"worker","line":"{\"type\":\"system\",\"subtype\":\"init\",\"model\":{\"\\ud800\":\"\\udc00\"}}"},
+      {"op":"line","source":"worker","line":"{\"type\":\"assistant\",\"message\":{\"content\":\"\\ud83c\\udf75\"}}"}
+    ]
+  ],
+  "defect": "DIV-CONTROLLER-OBSERVE-SURROGATES"
+}

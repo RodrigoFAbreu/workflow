@@ -1,0 +1,41 @@
+{
+  "id": "c22a-parse-time",
+  "kind": "function",
+  "note": "Exact UTC seconds and fractions, the worker timestamp format, and rejected spellings.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"parse_at","value":"2026-09-26T01:40:10Z"},
+      {"op":"parse_at","value":"2026-09-26T01:40:10.201Z"},
+      {"op":"parse_at","value":"2026-09-26T01:40:10.123456Z"},
+      {"op":"parse_at","value":"2024-2-29t1:2:3.1z"},
+      {"op":"parse_at","value":"2024-02- 5T 1:٢:3Z"},
+      {"op":"parse_at","value":"２０２６-09-26T01:40:10Z"},
+      {"op":"parse_at","value":"2025-02-29T01:40:10Z"},
+      {"op":"parse_at","value":"2026-09-26T24:00:00Z"},
+      {"op":"parse_at","value":"2026-09-26T01:40:60Z"},
+      {"op":"parse_at","value":null},
+      {"op":"parse_at","value":17},
+      {"op":"parse_at","value":""},
+      {"op":"parse_at","value":"soon"},
+      {"op":"parse_at","value":"2026-09-26T01:40:10"},
+      {"op":"parse_at","value":"2026-09-26T01:40:10+01:00"},
+      {"op":"parse_at","value":"2026-09-26T01:40:10.Z"},
+      {"op":"parse_at","value":"2026-09-26 01:40:10Z"},
+      {"op":"parse_at","value":"2026-09-26T01:40:10.1234567Z"},
+      {"op":"parse_at","value":"2026-09-26T01:40:10.١Z"},
+      {"op":"parse_at","value":"2026-09-26T01:40:10Z\n"},
+      {"op":"parse_at","value":"0000-1-1T0:0:0Z"},
+      {"op":"parse_at","value":"0001-1-1T0:0:0Z"},
+      {"op":"parse_worker_iso","value":{"__float__":"1790386810.201"}}
+    ]
+  ]
+}

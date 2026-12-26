@@ -1,0 +1,1771 @@
+{
+  "id": "c22c-job-end",
+  "kind": "function",
+  "note": "How the follow of a job ends: with its last event, with its worker, or not while its Controller runs.",
+  "function": {
+    "python": "observe_follow_wrappers.script",
+    "rust_op": "observe.follow",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "epoch": 1767232800,
+      "context": {
+        "boot_id": "boot",
+        "pid_namespace": "pid:[4026531836]",
+        "hostname": "host",
+        "machine_id": "machine"
+      },
+      "prepare": [
+        [
+          "write",
+          "proc/locks",
+          ""
+        ],
+        [
+          "write",
+          "proc/4200101/stat",
+          "4200101 (x) S 1 4200101 4200101 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 90"
+        ],
+        [
+          "write",
+          "proc/4200101/cmdline",
+          "claude\u0000"
+        ],
+        [
+          "write",
+          "proc/4200101/environ",
+          "HOME=/x\u0000"
+        ],
+        [
+          "write",
+          "proc/4200102/stat",
+          "4200102 (x) S 1 4200102 4200102 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 91"
+        ],
+        [
+          "write",
+          "proc/4200102/cmdline",
+          "python3\u0000-m\u0000controller\u0000"
+        ],
+        [
+          "write",
+          "proc/4200102/environ",
+          "HOME=/x\u0000"
+        ]
+      ]
+    },
+    [
+      {
+        "note": "the last event comes late",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FAILED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 2
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "3": [
+            [
+              "append",
+              "runtime/jobs/c22c-a/events.jsonl",
+              {
+                "v": 1,
+                "seq": 2,
+                "at": "2026-01-01T02:01:02Z",
+                "job_id": "c22c-a",
+                "event": "failed",
+                "observed_phase_after": "PLANNING",
+                "transition_verified": false
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "the last event never comes",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FAILED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 2
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "event_seq null",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": null
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "event_seq 0",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 0
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "event_seq -3",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": -3
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "event_seq true",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": true
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "event_seq false",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": false
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "event_seq 1.5",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": {
+                "__float__": "1.5"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "event_seq \"9\"",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": "9"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "event_seq 1000000000000000000000000000000",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 1000000000000000000000000000000
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "seq true",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 1
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": true,
+              "job_id": "c22c-a",
+              "event": "planned"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "seq -1",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 1
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": -1,
+              "job_id": "c22c-a",
+              "event": "planned"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "seq 1.0",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 1
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": {
+                "__float__": "1.0"
+              },
+              "job_id": "c22c-a",
+              "event": "planned"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "seq \"1\"",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 1
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": "1",
+              "job_id": "c22c-a",
+              "event": "planned"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "seq 1000000000000000000000000000000",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 1
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": 1000000000000000000000000000000,
+              "job_id": "c22c-a",
+              "event": "planned"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "the event of another job in its log",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "event_seq": 1
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": 4,
+              "job_id": "c22c-b",
+              "event": "planned"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": 4,
+              "event": "planned"
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "seq": 4,
+              "job_id": null,
+              "event": "planned"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "json_output": true
+      },
+      {
+        "note": "an old stream of one result without a line end",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "FINISHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/worker.stdout",
+            "{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"num_turns\": 1, \"total_cost_usd\": 0, \"duration_ms\": 1000}"
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "an unknown job",
+        "prepare": [],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "no worker is recorded",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/events.jsonl",
+            {
+              "v": 1,
+              "seq": 1,
+              "at": "2026-01-01T02:01:01Z",
+              "job_id": "c22c-a",
+              "event": "planned",
+              "command": "/c"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "the worker ends",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 90,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/worker.stdout",
+            {
+              "type": "assistant",
+              "message": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "a"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "2": [
+            [
+              "append",
+              "runtime/jobs/c22c-a/worker.stdout",
+              {
+                "type": "assistant",
+                "message": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "b"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "4": [
+            [
+              "remove",
+              "proc/4200101"
+            ],
+            [
+              "append",
+              "runtime/jobs/c22c-a/worker.stdout",
+              "no line end"
+            ]
+          ]
+        }
+      },
+      {
+        "note": "the worker cannot be verified, which is said once",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 90,
+                "boot_id": null,
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "4": [
+            [
+              "write",
+              "runtime/jobs/c22c-a.json",
+              {
+                "job_id": "c22c-a",
+                "target_repo": "/repo",
+                "status": "FINISHED",
+                "observed_phase_before": "PLANNING",
+                "created_at": "2026-01-01T01:59:00Z",
+                "updated_at": "2026-01-01T01:59:00Z",
+                "ownership_tag": "c22c-tag",
+                "selected_action": {
+                  "command": "/milestone-plan wi"
+                },
+                "worker_route": {
+                  "role": "planner",
+                  "model": "opus",
+                  "effort": "high"
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "a worker that is no object",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "worker_process": "x"
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "2": [
+            [
+              "stop"
+            ]
+          ]
+        }
+      },
+      {
+        "note": "its Controller runs on when the worker is gone",
+        "prepare": [
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "running",
+              "exit_code": null,
+              "job_ids": [],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "run_id": "r1",
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 17,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "5": [
+            [
+              "write",
+              "runtime/jobs/c22c-a.json",
+              {
+                "job_id": "c22c-a",
+                "target_repo": "/repo",
+                "status": "FINISHED",
+                "observed_phase_before": "PLANNING",
+                "created_at": "2026-01-01T01:59:00Z",
+                "updated_at": "2026-01-01T01:59:00Z",
+                "ownership_tag": "c22c-tag",
+                "selected_action": {
+                  "command": "/milestone-plan wi"
+                },
+                "worker_route": {
+                  "role": "planner",
+                  "model": "opus",
+                  "effort": "high"
+                },
+                "run_id": "r1",
+                "event_seq": 1
+              }
+            ],
+            [
+              "append",
+              "runtime/jobs/c22c-a/events.jsonl",
+              {
+                "v": 1,
+                "seq": 1,
+                "at": "2026-01-01T02:01:01Z",
+                "job_id": "c22c-a",
+                "event": "finished",
+                "observed_phase_after": "IMPLEMENTING",
+                "transition_verified": true
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "its Controller goes too",
+        "prepare": [
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "running",
+              "exit_code": null,
+              "job_ids": [],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "run_id": "r1",
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 17,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "5": [
+            [
+              "remove",
+              "proc/4200102"
+            ]
+          ]
+        }
+      },
+      {
+        "note": "its Controller cannot be verified",
+        "prepare": [
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": null,
+              "state": "running",
+              "exit_code": null,
+              "job_ids": [],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "run_id": "r1",
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 17,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "2": [
+            [
+              "stop"
+            ]
+          ]
+        }
+      },
+      {
+        "note": "its run has ended",
+        "prepare": [
+          [
+            "write",
+            "runtime/runs/r1.json",
+            {
+              "schema_version": 1,
+              "run_id": "r1",
+              "command": "run",
+              "target_repo": "/repo",
+              "controller_process": {
+                "pid": 4200102,
+                "pgid": 4200102,
+                "start_ticks": 91,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              },
+              "state": "ended",
+              "exit_code": null,
+              "job_ids": [],
+              "current_job_id": null,
+              "started_at": "2026-01-01T01:59:00Z"
+            }
+          ],
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "run_id": "r1",
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 17,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "its run has no record",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "run_id": "r1",
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 17,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "the record disappears and comes back cut",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 90,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "1": [
+            [
+              "remove",
+              "runtime/jobs/c22c-a.json"
+            ]
+          ],
+          "3": [
+            [
+              "write",
+              "runtime/jobs/c22c-a.json",
+              "{"
+            ]
+          ],
+          "5": [
+            [
+              "write",
+              "runtime/jobs/c22c-a.json",
+              {}
+            ]
+          ],
+          "7": [
+            [
+              "write",
+              "runtime/jobs/c22c-a.json",
+              {
+                "job_id": "c22c-a",
+                "target_repo": "/repo",
+                "status": "FINISHED",
+                "observed_phase_before": "PLANNING",
+                "created_at": "2026-01-01T01:59:00Z",
+                "updated_at": "2026-01-01T01:59:00Z",
+                "ownership_tag": "c22c-tag",
+                "selected_action": {
+                  "command": "/milestone-plan wi"
+                },
+                "worker_route": {
+                  "role": "planner",
+                  "model": "opus",
+                  "effort": "high"
+                }
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "stopped",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "LAUNCHED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 90,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "2": [
+            [
+              "append",
+              "runtime/jobs/c22c-a/worker.stdout",
+              {
+                "type": "assistant",
+                "message": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "x"
+                    }
+                  ]
+                }
+              }
+            ],
+            [
+              "stop"
+            ]
+          ]
+        }
+      },
+      {
+        "note": "a status of another type",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": [
+                "FINISHED"
+              ],
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 90,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "a status that nobody knows",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "NEW",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              },
+              "worker_process": {
+                "pid": 4200101,
+                "pgid": 4200101,
+                "start_ticks": 90,
+                "boot_id": "boot",
+                "pid_namespace": "pid:[4026531836]",
+                "hostname": "host",
+                "machine_id": "machine"
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a",
+        "pauses": {
+          "2": [
+            [
+              "stop"
+            ]
+          ]
+        }
+      },
+      {
+        "note": "status INTERRUPTED",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "INTERRUPTED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/worker.stdout",
+            {
+              "type": "assistant",
+              "message": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "x"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "status INCOMPLETE",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "INCOMPLETE",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/worker.stdout",
+            {
+              "type": "assistant",
+              "message": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "x"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "status GATE_BLOCKED",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "GATE_BLOCKED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/worker.stdout",
+            {
+              "type": "assistant",
+              "message": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "x"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "status DECLINED",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "DECLINED",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/worker.stdout",
+            {
+              "type": "assistant",
+              "message": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "x"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      },
+      {
+        "note": "status HANDOFF_PENDING",
+        "prepare": [
+          [
+            "write",
+            "runtime/jobs/c22c-a.json",
+            {
+              "job_id": "c22c-a",
+              "target_repo": "/repo",
+              "status": "HANDOFF_PENDING",
+              "observed_phase_before": "PLANNING",
+              "created_at": "2026-01-01T01:59:00Z",
+              "updated_at": "2026-01-01T01:59:00Z",
+              "ownership_tag": "c22c-tag",
+              "selected_action": {
+                "command": "/milestone-plan wi"
+              },
+              "worker_route": {
+                "role": "planner",
+                "model": "opus",
+                "effort": "high"
+              }
+            }
+          ],
+          [
+            "append",
+            "runtime/jobs/c22c-a/worker.stdout",
+            {
+              "type": "assistant",
+              "message": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "x"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "follow": "job",
+        "id": "c22c-a"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}
