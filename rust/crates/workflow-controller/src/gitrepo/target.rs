@@ -276,11 +276,12 @@ mod tests {
         std::fs::create_dir_all(scene.at("repository")).unwrap();
         std::fs::create_dir_all(scene.at("links")).unwrap();
         symlink(scene.at("main/sub/bin"), scene.at("link")).unwrap();
-        // Copied by a program, so that no other test's child has the file open. A shell works under any
-        // name and ends at once without input; `true` may be part of a program that looks at its name.
+        // Written by a program, so that no other test's child has the file open. A script and no copied
+        // program: security software takes a shell with another name in a temporary folder for an attack.
         let tool = |name: &str| {
-            let mut copy = std::process::Command::new("cp");
-            let done = copy.arg("/bin/sh").arg(scene.at(name)).status();
+            let script = r#"printf '#!/bin/sh\n' > "$0" && chmod 755 "$0""#;
+            let mut write = std::process::Command::new("/bin/sh");
+            let done = write.args(["-c", script]).arg(scene.at(name)).status();
             assert!(done.unwrap().success());
         };
         tool("one/bin/tool");

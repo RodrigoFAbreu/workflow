@@ -1,0 +1,20 @@
+{
+  "id": "c22a-tail",
+  "kind": "function",
+  "note": "A late file, read errors, a trailing line, a shrink, raw LF splitting, UTF-8 repair and polling iteration.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"tail","actions":[{"op":"read"},{"op":"directory"},{"op":"read"},{"op":"remove_directory"},{"op":"write","text":"first\none\ntw"},{"op":"read"},{"op":"read"},{"op":"append","text":"o\nthree"},{"op":"read"},{"op":"flush"},{"op":"flush"},{"op":"write","text":"a\n"},{"op":"read"},{"op":"append","text":"xxxxxxxxxxxxxxxxxresumed\r\nbare\rnot split \n\n"},{"op":"read"},{"op":"append","hex":"74656120f09f"},{"op":"read"},{"op":"append","hex":"ab96ff0ae1800aeda0800a"},{"op":"iterate","count":3},{"op":"flush"},{"op":"append","hex":"20090b0c0d"},{"op":"read"},{"op":"flush"},{"op":"append","hex":"c2a0"},{"op":"read"},{"op":"flush"},{"op":"append","hex":"ff"},{"op":"read"},{"op":"flush"},{"op":"append","text":"legacy"},{"op":"read"},{"op":"flush"},{"op":"append","text":"\n"},{"op":"read"}]}
+    ]
+  ],
+  "cwd_tree": true
+}

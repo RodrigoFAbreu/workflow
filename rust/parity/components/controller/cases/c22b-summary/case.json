@@ -1,0 +1,959 @@
+{
+  "id": "c22b-summary",
+  "kind": "function",
+  "note": "Active age, terminal wall and cost, protocol reconcile fields, legacy and malformed values.",
+  "function": {
+    "python": "observe_records_wrappers.script",
+    "rust_op": "observe.records",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "epoch": 1767232800,
+      "now": "2026-01-01T02:00:00Z",
+      "context": {
+        "boot_id": "boot",
+        "pid_namespace": "namespace",
+        "hostname": "host",
+        "machine_id": "machine"
+      }
+    },
+    [
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": "FINISHED"
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": "FAILED"
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": "INTERRUPTED"
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": "INCOMPLETE"
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": "GATE_BLOCKED"
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": "DECLINED"
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": "HANDOFF_PENDING"
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": "LAUNCHED"
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": "NEW"
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": 7
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": []
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {
+          "status": {}
+        }
+      },
+      {
+        "op": "is_terminal",
+        "value": {}
+      },
+      {
+        "op": "job_command",
+        "value": {
+          "selected_action": null
+        }
+      },
+      {
+        "op": "job_command",
+        "value": {
+          "selected_action": []
+        }
+      },
+      {
+        "op": "job_command",
+        "value": {
+          "selected_action": {}
+        }
+      },
+      {
+        "op": "job_command",
+        "value": {
+          "selected_action": {
+            "command": false
+          }
+        }
+      },
+      {
+        "op": "job_command",
+        "value": {
+          "selected_action": {
+            "command": [
+              0,
+              "cmd"
+            ]
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "results": 1,
+            "cost_usd": {
+              "__float__": "11.66"
+            },
+            "job_seconds": 1400
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "results": 1,
+            "cost_usd": {
+              "__float__": "11.66"
+            },
+            "job_seconds": 1400
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "GATE_BLOCKED",
+          "work_item_id": null,
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": null
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "GATE_BLOCKED",
+          "work_item_id": null,
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": null
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "GATE_BLOCKED",
+          "work_item_id": null,
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": null,
+          "telemetry": {
+            "failed": true,
+            "cost_usd": {
+              "__float__": "3.0"
+            }
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "GATE_BLOCKED",
+          "work_item_id": null,
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": null,
+          "telemetry": {
+            "failed": true,
+            "cost_usd": {
+              "__float__": "3.0"
+            }
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FAILED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": {
+              "class": "invalid",
+              "invalid_reasons": [
+                {
+                  "code": "phase_regressed",
+                  "text": "the phase went back"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FAILED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": {
+              "class": "invalid",
+              "invalid_reasons": [
+                {
+                  "code": "phase_regressed",
+                  "text": "the phase went back"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-2",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": {
+              "class": "progress",
+              "invalid_reasons": []
+            }
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-2",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": {
+              "class": "progress",
+              "invalid_reasons": []
+            }
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-3",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": null
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-3",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": null
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-4",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-4",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-5",
+          "status": "FAILED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": {
+              "class": false,
+              "invalid_reasons": [
+                1,
+                {},
+                {
+                  "text": true,
+                  "code": {}
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-5",
+          "status": "FAILED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": {
+              "class": false,
+              "invalid_reasons": [
+                1,
+                {},
+                {
+                  "text": true,
+                  "code": {}
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FAILED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "job_seconds": true,
+            "cost_usd": {},
+            "results": true
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FAILED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "job_seconds": true,
+            "cost_usd": {},
+            "results": true
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "codex_worker": {
+            "clone_kept": {
+              "reason": "tree_left"
+            }
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "codex_worker": {
+            "clone_kept": {
+              "reason": "tree_left"
+            }
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": null,
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": null,
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FAILED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "x",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FAILED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "x",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": {
+              "class": "x",
+              "invalid_reasons": "ignored"
+            }
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": {
+            "reconcile": {
+              "class": "x",
+              "invalid_reasons": "ignored"
+            }
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": [],
+          "telemetry": []
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "protocol": [],
+          "telemetry": []
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "job_seconds": {
+              "__float__": "1.5"
+            },
+            "cost_usd": 0,
+            "results": -3
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "job_seconds": {
+              "__float__": "1.5"
+            },
+            "cost_usd": 0,
+            "results": -3
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "job_seconds": 0,
+            "cost_usd": 2,
+            "results": 0
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "job_seconds": 0,
+            "cost_usd": 2,
+            "results": 0
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "cost_usd": 5,
+            "results": {
+              "__float__": "1.0"
+            }
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "FINISHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "cost_usd": 5,
+            "results": {
+              "__float__": "1.0"
+            }
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "cost_usd": 2,
+            "job_seconds": 70,
+            "results": 1
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          },
+          "telemetry": {
+            "cost_usd": 2,
+            "job_seconds": 70,
+            "results": 1
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-02T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "LAUNCHED",
+          "work_item_id": "wi-1",
+          "created_at": "2026-01-02T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": "/milestone-implement wi-1"
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "job_id": "j-1",
+          "status": "COMPLETED",
+          "work_item_id": {
+            "arbitrary": 1
+          },
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": [
+              "x"
+            ]
+          }
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "job_id": "j-1",
+          "status": "COMPLETED",
+          "work_item_id": {
+            "arbitrary": 1
+          },
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:20:00Z",
+          "selected_action": {
+            "command": [
+              "x"
+            ]
+          }
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {
+          "status": {}
+        }
+      },
+      {
+        "op": "summary_line",
+        "value": {
+          "status": {}
+        }
+      },
+      {
+        "op": "job_summary",
+        "value": {}
+      },
+      {
+        "op": "summary_line",
+        "value": {}
+      },
+      {
+        "op": "job_summary_text",
+        "value": {}
+      },
+      {
+        "op": "job_summary_text",
+        "value": {
+          "job_id": "j",
+          "status": "FAILED",
+          "command": null,
+          "work_item_id": null,
+          "reconcile_class": "invalid",
+          "finished": true,
+          "cost_usd": null,
+          "wall_seconds": null,
+          "invalid_reasons": [
+            {}
+          ]
+        }
+      },
+      {
+        "op": "job_summary_text",
+        "value": {
+          "job_id": "j",
+          "status": "FAILED",
+          "command": null,
+          "work_item_id": null,
+          "reconcile_class": "invalid",
+          "finished": true,
+          "cost_usd": null,
+          "wall_seconds": null,
+          "invalid_reasons": [
+            []
+          ]
+        }
+      },
+      {
+        "op": "job_summary_text",
+        "value": {
+          "job_id": "j",
+          "status": "FAILED",
+          "command": null,
+          "work_item_id": null,
+          "reconcile_class": "invalid",
+          "finished": true,
+          "cost_usd": null,
+          "wall_seconds": null,
+          "invalid_reasons": [
+            12
+          ]
+        }
+      },
+      {
+        "op": "job_summary_text",
+        "value": {
+          "job_id": "j",
+          "status": "FAILED",
+          "command": null,
+          "work_item_id": null,
+          "reconcile_class": "invalid",
+          "finished": true,
+          "cost_usd": null,
+          "wall_seconds": null,
+          "invalid_reasons": "x"
+        }
+      },
+      {
+        "op": "job_summary_text",
+        "value": {
+          "job_id": "j",
+          "status": "FAILED",
+          "command": null,
+          "work_item_id": null,
+          "reconcile_class": "invalid",
+          "finished": true,
+          "cost_usd": null,
+          "wall_seconds": null,
+          "invalid_reasons": 4
+        }
+      }
+    ]
+  ]
+}

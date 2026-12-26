@@ -1,0 +1,30 @@
+{
+  "id": "c22a-diagnosis",
+  "kind": "function",
+  "note": "Harness lifecycle reasons, malformed fields, deduplicated command IDs, anomalies and all wakeup outcomes.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"diagnosis","value":{}},
+      {"op":"diagnosis","value":{"worker":[]}},
+      {"op":"diagnosis","value":{"worker":{"stream_diagnosis":4}}},
+      {"op":"diagnosis","value":{"status":"FAILED","worker_outcome":"AMBIGUOUS","worker":{"stream_diagnosis":{"reason":"quiescent_terminal_turn","secondary_reasons":[],"command_lifecycle_anomalies":[],"wakeups_seen":[],"supervisor_facts":{}}}}},
+      {"op":"diagnosis","value":{"status":"FAILED","worker_outcome":"AMBIGUOUS","worker":{"stream_diagnosis":{"reason":"exit_status","secondary_reasons":["no_result"],"command_lifecycle_anomalies":[],"wakeups_seen":[],"supervisor_facts":{}}}}},
+      {"op":"diagnosis","value":{"status":"FAILED","worker_outcome":"AMBIGUOUS","worker":{"stream_diagnosis":{"reason":[],"secondary_reasons":[],"command_lifecycle_anomalies":[],"wakeups_seen":[],"supervisor_facts":{}}}}},
+      {"op":"diagnosis","value":{"status":"FAILED","worker_outcome":"AMBIGUOUS","worker":{"stream_diagnosis":{"reason":[],"secondary_reasons":[],"command_lifecycle_anomalies":[],"wakeups_seen":[{"state":"new"}],"supervisor_facts":{}}}}},
+      {"op":"diagnosis","value":{"status":"FAILED","worker_outcome":"AMBIGUOUS","worker":{"stream_diagnosis":{"reason":"quiescent_terminal_turn","secondary_reasons":[],"command_lifecycle_anomalies":[],"wakeups_seen":5,"supervisor_facts":{}}}}},
+      {"op":"diagnosis","value":{"status":"FAILED","worker_outcome":"AMBIGUOUS","worker":{"stream_diagnosis":{"reason":"command_lifecycle_irregular","secondary_reasons":[],"command_lifecycle_anomalies":[{"kind":"unmatched_bracket","command_uuid":"6ff491e4-test","offset":120},{"kind":"wakeup_count_mismatch","command_uuid":null,"offset":300,"expected_count":1,"cancelled_wakeups":0}],"wakeups_seen":[],"supervisor_facts":{}}}}},
+      {"op":"diagnosis","value":{"status":"FAILED","worker_outcome":"AMBIGUOUS","worker":{"stream_diagnosis":{"reason":"command_lifecycle_unterminated","secondary_reasons":["owned_work_killed_at_exit"],"command_lifecycle_anomalies":[],"wakeups_seen":[{"tool_use_id":"w1","state":"settled","settled_by":"settle_window","command_uuid":"2cde4b9e-test"},{"tool_use_id":"w2","state":"settled","settled_by":"stop","cancelled_wakeups":0,"expected_count":0,"command_uuid":"2cde4b9e-test"},{"tool_use_id":"w3","state":"settled","settled_by":"stop","cancelled_wakeups":1,"expected_count":1},{"tool_use_id":"w4","state":"fire_matched","matched_by":"2cde4b9e-test"},{"tool_use_id":"w5","state":"pending"},{"tool_use_id":"w6","state":"settled","settled_by":"some other way"},3],"supervisor_facts":{"command_lifecycle_overdue_command_uuid":"6ff491e4-test"}}}}},
+      {"op":"diagnosis","value":{"status":"FAILED","worker_outcome":"AMBIGUOUS","worker":{"stream_diagnosis":{"reason":"exit_status","secondary_reasons":[4,"command_lifecycle_irregular","command_lifecycle_unterminated"],"command_lifecycle_anomalies":[],"wakeups_seen":[],"supervisor_facts":"invalid"}},"command_lifecycle_overdue_command_uuid":"fallback"}},
+      {"op":"diagnosis","value":{"status":"FAILED","worker_outcome":"AMBIGUOUS","worker":{"stream_diagnosis":{"reason":"wakeup_not_delivered","secondary_reasons":["command_lifecycle_irregular"],"command_lifecycle_anomalies":[{"command_uuid":"2cde4b9e-test"},null,{"command_uuid":"2cde4b9e-test"},{"command_uuid":"6ff491e4-test"}],"wakeups_seen":[],"supervisor_facts":{}}}}}
+    ]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "c22a-run-clock",
+  "kind": "function",
+  "note": "All run lines, including pause epochs and the local clock in a fixed POSIX time zone.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "EST5EDT,M3.2.0,M11.1.0",
+    [
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"run_started"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"step_started","n":2}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"job_started","job_id":"j1"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"job_ended","job_id":"j1","status":"FINISHED"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"handoff_detected"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"no_action","observed_phase":"PLANNING","reason":"empty"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"waiting","gate":"checks_pending","deadline":"2026-10-02T13:00:00Z"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","provider":"claude","window":"five_hour","reason":"usage 80%","waiting_until":1790343600,"at":"2026-09-26T01:40:10.201Z"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","provider":"claude","window":"run_cap","reason":"a cap","waiting_until":null}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":"soon"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":false}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":-62135596800}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":-62000000000}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":253402300800}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":{"__float__":"-5.00000001e-07"}}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":{"__float__":"0.9999995"}}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":{"__float__":"1e+100"}}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_resumed","provider":"claude"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"run_ended","exit_code":10}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"run_interrupted"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"other"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":["odd"]}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"waiting","at":"invalid"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"waiting","at":"2026-01-26T01:40:10Z"}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"waiting","at":"0001-01-01T00:00:00Z"}}
+    ]
+  ]
+}

@@ -42,6 +42,7 @@ pub mod managed_repo;
 pub mod milestone_branch;
 pub mod model_discovery;
 pub mod notify;
+pub mod observe;
 pub mod parity_ops;
 pub mod pr_report;
 pub mod protocol;

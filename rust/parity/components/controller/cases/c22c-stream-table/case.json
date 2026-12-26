@@ -1,0 +1,328 @@
+{
+  "id": "c22c-stream-table",
+  "kind": "function",
+  "note": "How a stream in print mode is judged, with every row of the table and a stream of the real program.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n{\"type\": \"assistant\", \"session_id\": \"c22c-session\", \"parent_tool_use_id\": null, \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"Working on it.\"}]}}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": true, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 1,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\nnot json\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n[1, 2]\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          ""
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"one\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"two\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\r\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\r\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"c22c-session\", \"cwd\": \"/work\", \"model\": \"fake-model\", \"tools\": [\"Bash\", \"Read\"]}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": -9,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": true
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 1,
+          "facts": {
+            "timed_out": true
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 2,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"result\", \"is_error\": false}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          ""
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": -15,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          ""
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": null,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"c22c-session\", \"terminal_reason\": null, \"stop_reason\": null, \"result\": \"ok\", \"num_turns\": 1, \"permission_denials\": [], \"total_cost_usd\": 0.0, \"duration_ms\": 1}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": null,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"system\",\"subtype\":\"thinking_tokens\",\"estimated_tokens\":50,\"estimated_tokens_delta\":50,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000003\"}\n{\"type\":\"system\",\"subtype\":\"thinking_tokens\",\"estimated_tokens\":144,\"estimated_tokens_delta\":94,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000004\"}\n{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_PLACEHOLDER\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"SIGNATURE_PLACEHOLDER\"}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":7919,\"cache_read_input_tokens\":13689,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7919},\"output_tokens\":3,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000005\",\"timestamp\":\"2026-09-24T09:13:47.729Z\",\"request_id\":\"req_PLACEHOLDER\"}\n{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_PLACEHOLDER\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ok\"}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":7919,\"cache_read_input_tokens\":13689,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7919},\"output_tokens\":3,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000006\",\"timestamp\":\"2026-09-24T09:13:47.731Z\",\"request_id\":\"req_PLACEHOLDER\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"resetsAt\":1790256000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"org_level_disabled\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1790256000},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1790823600}}},\"uuid\":\"00000000-0000-4000-8000-000000000007\",\"session_id\":\"00000000-0000-4000-8000-000000000001\"}\n{\"duration_api_ms\":1494,\"stop_reason\":\"end_turn\",\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"total_cost_usd\":0.017576900000000003,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":7919,\"cache_read_input_tokens\":13689,\"output_tokens\":72,\"output_tokens_details\":{\"thinking_tokens\":65},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":7919,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"not_available\",\"iterations\":[{\"input_tokens\":10,\"output_tokens\":72,\"cache_read_input_tokens\":13689,\"cache_creation_input_tokens\":7919,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":7919},\"type\":\"message\"}],\"speed\":\"standard\"},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":10,\"outputTokens\":72,\"cacheReadInputTokens\":13689,\"cacheCreationInputTokens\":7919,\"webSearchRequests\":0,\"costUSD\":0.017576900000000003,\"contextWindow\":200000,\"maxOutputTokens\":32000,\"thinkingTokens\":65,\"canonicalModel\":\"claude-haiku-4-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"ok\",\"ttft_ms\":1499,\"type\":\"result\",\"duration_ms\":1520,\"uuid\":\"00000000-0000-4000-8000-000000000008\",\"ttft_stream_ms\":644,\"time_to_request_ms\":26,\"first_content_frame_ms\":644,\"queued_turn_count\":0,\"result_index\":0}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "timed_out": false
+          }
+        }
+      }
+    ]
+  ]
+}

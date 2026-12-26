@@ -1,0 +1,88 @@
+# Text observation in `controller/observe.py`.
+#
+# NormaliseRenderTest method | Parity case
+# test_system_init | c22a-worker-text
+# test_assistant_text_is_verbatim_and_wrapped | c22a-worker-text
+# test_tool_use_summaries | c22a-tools
+# test_tool_use_summary_truncates_at_200_characters | c22a-tools
+# test_tool_result_names_its_tool_and_keeps_the_first_20_lines | c22a-tools
+# test_thinking_blocks_produce_no_output_at_all | c22a-worker-text
+# test_result_event | c22a-worker-text
+# test_stderr_lines | c22a-worker-text
+# test_job_and_run_events | c22a-job-events, c22a-run-clock
+# test_usage_pause_and_resume_run_events | c22a-run-clock
+# test_an_unknown_event_type | c22a-worker-text
+# test_a_non_json_line | c22a-worker-text
+# test_a_legacy_single_json_worker_stdout | c22a-worker-text
+# test_normalise_never_raises | c22a-worker-text, c22a-malformed
+# test_render_text_prefix_and_render_json | c22a-worker-text
+#
+# TailTest method | Parity case or Rust integration test in tests/observe.rs
+# test_a_partial_trailing_line_is_held_back_until_its_newline | c22a-tail
+# test_a_file_appearing_late | c22a-tail
+# test_the_file_is_only_opened_for_reading | the_tail_opens_the_file_for_reading
+#
+# ParseAtTest method | Parity case
+# test_whole_and_fractional_seconds_parse_to_the_exact_utc_moment | c22a-parse-time
+# test_the_controllers_own_millisecond_format_round_trips | c22a-parse-time
+# test_malformed_times_do_not_parse | c22a-parse-time
+#
+# PluralTest method | Parity case
+# test_nouns_ending_in_s_take_es | c22a-waiting
+#
+# TrackedRenderingTest method | Parity case
+# test_background_task_events_are_compact_lines | c22a-job-events
+# test_command_lifecycle_events | c22a-job-events
+# test_worker_state_and_drain_detached_job_events | c22a-job-events
+#
+# StreamDiagnosisPresentationTest method | Parity case
+# test_a_quiescent_success_with_nothing_to_explain_is_none | c22a-diagnosis
+# test_irregular_lines_name_every_anomaly_and_both_counts | c22a-diagnosis
+# test_unterminated_names_the_stalled_command_and_each_wakeup_says_how_it_ended | c22a-diagnosis
+#
+# StatusJobSummaryTest.test_age_text | c22a-waiting
+# AppendJsonlTest and BestEffortTest exercise log writers.
+
+["test_observe.py::NormaliseRenderTest"]
+verdict = "mirrored"
+reason = "all fifteen tests for normalized worker, job and run lines and their text and JSON rendering"
+evidence = [
+    "rust/parity/components/controller/cases/c22a-job-events",
+    "rust/parity/components/controller/cases/c22a-malformed",
+    "rust/parity/components/controller/cases/c22a-run-clock",
+    "rust/parity/components/controller/cases/c22a-tools",
+    "rust/parity/components/controller/cases/c22a-worker-text",
+]
+
+["test_observe.py::ParseAtTest"]
+verdict = "mirrored"
+reason = "whole and fractional UTC timestamps, a worker stream timestamp and malformed forms"
+evidence = ["rust/parity/components/controller/cases/c22a-parse-time"]
+
+["test_observe.py::PluralTest"]
+verdict = "mirrored"
+reason = "singular and plural counts, including nouns ending in s"
+evidence = ["rust/parity/components/controller/cases/c22a-waiting"]
+
+["test_observe.py::StreamDiagnosisPresentationTest"]
+verdict = "mirrored"
+reason = "all three tests for the diagnosis selection and the text of anomalies and wakeups"
+evidence = ["rust/parity/components/controller/cases/c22a-diagnosis"]
+
+["test_observe.py::TailTest"]
+verdict = "mirrored"
+reason = "late creation, an incomplete trailing line and read-only access"
+evidence = [
+    "rust/crates/workflow-controller/tests/observe.rs",
+    "rust/parity/components/controller/cases/c22a-tail",
+]
+
+["test_observe.py::TrackedRenderingTest"]
+verdict = "mirrored"
+reason = "background task, command lifecycle, worker state and detached drain lines"
+evidence = ["rust/parity/components/controller/cases/c22a-job-events"]
+
+["test_observe.py::FdSinkTest"]
+verdict = "mirrored"
+reason = "whole lines, a stalled pipe that keeps its reserve free, and a closed reader"
+evidence = ["rust/crates/workflow-controller/tests/observe.rs"]
