@@ -187,6 +187,10 @@ def preflight_cases():
         "keyed-no-cleanup": {"policy": ITEMS | {"unattended": keeping(3, False)}, "adopted": "unattended"}}
     preflights("policies", policies, [{"target": f"{name}/t", "unattended": unattended}
                                       for name in policies for unattended in (False, True)])
+    # Git's log names the repositories that it was asked about.
+    asked = [["repository", name, options] for name, options in policies.items()] + [["standin", [], True]]
+    function("preflight-policies-git-asked", "preflights", [[
+        {"version": "2.25.5", "script": SCRIPT, "target": f"{name}/t", "unattended": True} for name in policies]], asked)
     good = {"r": {}, "it's": {}}
     versions = ["2.25.5", "2.25.4", "2.25.10", "2.26.0", "3.0.0", "2.9.9", "02.25.5", "2.25.5\n", "2.25", "v2.25.5", "",
                 None, 2, "2.25.5-rc1", "2.25." + "9" * 40]
@@ -320,6 +324,8 @@ def run_cases():
     runs("observed", (["a", "b"], {}, watched), ([("a", True, 1)], {}, watched),
          (["a"], {"verify a": refused()}, watched), (["a"], {"verify a": {"exit": 1}}, watched),
          (["a"], {}, watched | {"digest": DIGEST}))
+    runs("too-long-observed", *((["a", "b"], {f"{step} a": {"before": [["sleep", 60]]}}, watched | {"timeout": 1})
+                                for step in steps))
     runs("observer-fails", *((["a", "b", "c"], {}, {"observer": given, "audit_where": "/the/file"}) for given in failing),
          ([("a", True, 1)], {}, {"observer": failing[0]}),
          (["a"], {}, {"observer": {"at": 1, "cause": "no space"}, "audit_where": "/the/file"}),
@@ -442,6 +448,14 @@ def refusal_cases():
         "forge-changed": [*base, *step("append", "target/scripts/workflow_forge.py", "# mine\n"), *step("commit")],
         "policy-changed": [*base, *write(POLICY, {"schema_version": 1, "mode": "both", "thresholds": {}}), *step("commit")],
         "policy-broken": [*base, *write(POLICY, "{"), *step("commit")],
+        "policy-unknown-key": [*base, *write(POLICY, {"schema_version": 1, "mode": "off", "thresholds": {}, "x": 1}),
+                               *step("commit")],
+        "policy-not-adopted": [*base, *step("remove", ADOPTION)],
+        "policy-gone": [*base, *step("remove", POLICY)],
+        "adoption-empty": [*base, *write(ADOPTION, "{}")],
+        "mode-off": [*base, *step("policy", ORACLE, "off", {"finished_items": 1})],
+        "policy-adopted-again": [*base, *step("policy", ORACLE, "cleanup", {"finished_items": 2}),
+                                 *step("git", "reset", "-q", "--soft", "HEAD~1")],
         "policy-not-committed": [*base, *step("git", "rm", "-q", "--cached", POLICY.removeprefix("target/")),
                                  *step("git", "commit", "-q", "-m", "without the policy")],
         "policy-staged-only": [*base, *step("policy", ORACLE, "both", {"finished_items": 1}),
@@ -617,6 +631,10 @@ def confirmed_cases():
     command("run-one", ["target", "--confirm", right([("item-1", False)])], installed(one))
     command("run-first-release", ["target", "--confirm", OF_TWO], installed(TWO, version="2.25.5"))
     command("run-five", ["target", "--confirm", of_five], installed(five))
+    whole = [json.dumps(["release", OWN, {"engine": True, "whole_calls": True}]) if '"release"' in word else word
+             for word in installed(TWO)]
+    command("run-whole-calls", ["target", "--confirm", OF_TWO], whole)
+    command("preview-whole-calls", ["target"], whole)
     command("run-five-of-seven", ["target", "--confirm", of_five], installed(ordered(7)))
     command("run-archived", ["target", "--confirm", right([("item-1", True), ("item-2", False)])],
             installed([entry("item-2"), entry("item-1", archived=True)]))

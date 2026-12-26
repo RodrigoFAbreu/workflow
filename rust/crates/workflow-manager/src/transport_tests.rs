@@ -259,11 +259,11 @@ fn a_redirect_to_an_odd_host_asks_nobody() {
 /// `OSError`: none may come out of a listing.
 #[test]
 fn every_failure_of_the_network_is_the_managers_own() {
-    let refused = TcpListener::bind("127.0.0.1:0")
+    // No server of another test takes the port that is free again: they all use 127.0.0.1.
+    let refused = TcpListener::bind("127.0.0.2:0")
         .unwrap()
         .local_addr()
-        .unwrap()
-        .port();
+        .unwrap();
     let answers = [
         "",
         "HTTP/1.1 500 x\r\nContent-Length: 0\r\n\r\n",
@@ -277,7 +277,7 @@ fn every_failure_of_the_network_is_the_managers_own() {
         .map(|server| format!("http://127.0.0.1:{}", server.port))
         .collect();
     proxies.extend([
-        format!("http://127.0.0.1:{refused}"),
+        format!("http://{refused}"),
         "socks5://127.0.0.1:1".into(),
         "http:/x".into(),
     ]);

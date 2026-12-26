@@ -8,6 +8,7 @@ It never touches expected/: record a new case with `parity.py record`. A case's 
 `fixtures/m5_world.py`; the state that they are left in is the recorded file TREE.
 """
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -66,6 +67,10 @@ def plain(*steps, target="t"):
 
 def installed(*steps, target="t"):
     return [R1, R2, ["target", target, "installed-90.1.0"], *steps]
+
+
+def digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
 
 
 def sh(script):
@@ -475,6 +480,61 @@ def records():
     calls("stopped-update-record-cut", installed(["limit", 1000]), update(), do("status", release="r1"))
 
 
+def left_as_they_are():
+    """Links, Git data and files of the repository's own through whole sequences, and what is left of them."""
+    out = [["mkdir", "out"], ["write", "out/file", "kept\n"]]
+    calls("update-record-links", installed(*out, ["symlink", "../../out/file", f"t/{RECORD}.tmp"], ["trees", "t", "out"]),
+          update(), do("drift", release="r2"))
+    calls("update-record-folder-link", installed(["mkdir", "out"], ["move", "t/.workflow-manager", "out/record"],
+                                                 ["symlink", "../out/record", "t/.workflow-manager"], ["trees", "t", "out"]),
+          plan(), update(), update(force=True))
+    calls("refused-claude-link-existing", plain(*out, ["rm", "t/CLAUDE.md"], ["symlink", "../out/file", "t/CLAUDE.md"],
+                                                ["trees", "t", "out"]), bootstrap(), bootstrap(force=True))
+    # The digest is that of the file, so nothing was edited and only the path speaks against the removal.
+    paths = {"a": "../out/file", "b": "{W}/out/file", "c": "link/file"}
+    calls("recorded-outside-unedited", [R1, R2, *out, *(["target", name, "installed-90.1.0"] for name in paths),
+                                        ["symlink", "../out", "c/link"],
+                                        *(["record", name, [[["managed", path], dict(ENTRY, sha256=digest("kept\n"))]]]
+                                          for name, path in paths.items()), ["trees", *paths, "out"]],
+          *(dict(call, target=name) for name in paths
+            for call in (do("drift", release="r1"), plan(), update(), update(force=True), do("uninstall"))))
+    calls("update-through-links", plain(["mkdir", "t/tools"], ["symlink", "tools", "t/scripts"], ["rm", "t/CLAUDE.md"],
+                                        ["write", "t/AGENTS.md", "# Mine\n"], ["symlink", "AGENTS.md", "t/CLAUDE.md"], R2),
+          bootstrap(), update(), do("drift", release="r2"), do("verify", release="r2"), sh("cat t/AGENTS.md"),
+          do("uninstall"))
+    head = dict(ENTRY, sha256=digest("ref: refs/heads/main\n"))
+    names = (".git/HEAD", "x/../.git/HEAD", "into/HEAD", "into/hooks/absent")
+    calls("git-folder-unchanged", [*installed(target="i"), ["target", "t", "plain"], ["mkdir", "t/.git/hooks"],
+                                   ["symlink", "config", "t/.git/config-link"], ["rm", "t/.gitignore"], ["rm", "t/CLAUDE.md"],
+                                   ["symlink", ".git/config", "t/.gitignore"], ["symlink", ".git/config-link", "t/CLAUDE.md"],
+                                   ["symlink", ".git/hooks", "t/scripts"], ["mkdir", "i/x"], ["symlink", ".git", "i/into"],
+                                   ["record", "i", [[["managed", name], head] for name in names]], ["trees", "t", "i"]],
+          sh("cp -a t/.git t.before; cp -a i/.git i.before"), bootstrap(), bootstrap(force=True),
+          *(dict(call, target="i") for call in (do("drift", release="r1"), update(), update(force=True), do("uninstall"))),
+          sh("diff -r t.before t/.git && diff -r i.before i/.git && echo same"))
+    calls("git-folder-no-git-changes", [*installed(), ["target", "f", "installed-90.1.0"], ["move", "f/.git", "f/data"],
+                                        ["write", "f/.git", "gitdir: data\n"], ["trees", "t", "f"], ["mkdir", "empty"],
+                                        ["env", "PATH", "{W}/empty"]],
+          update(), do("drift", release="r2"), do("uninstall"), bootstrap(force=True), do("uninstall", target="f"),
+          update(target="f"), update(target="f", force=True))
+    calls("update-state-link", plain(*out, R2, ["mkdir", "t/docs"], ["symlink", "../../out/file", f"t/{MILESTONE}"],
+                                     ["trees", "t", "out"]), bootstrap(), update(), do("uninstall"))
+    calls("uninstall-link-out", installed(*out, ["rm", f"t/{TOOL}"], ["symlink", "../../out/file", f"t/{TOOL}"],
+                                          ["rm", f"t/{PLAN}"], ["write", f"t/{PLAN}/mine.txt", "mine\n"],
+                                          ["trees", "t", "out"]), do("uninstall"))
+    own = [["write", f"t/{STATE}", '{"schema_version": 1, "work_items": {"live": {}}}\n'],
+           ["write", f"t/{MILESTONE}", "# My milestone\n"], ["write", "t/.ai-review/runtime/x.json", '{"live": true}\n'],
+           ["write", "t/CLAUDE.md", f"x{MARKER}\n\n# Mine\n"]]
+    calls("update-own-state", installed(*own, ["write", f"t/{STATE_PY}", "VERSION = \"90.2.0\"\n"], ["release", "r3", "90.3.0", {
+        "like": "90.1.0", "templates": {MILESTONE: "Another text.\n"}}]),
+        update(), update("r3"), do("drift", release="r3"), update("r1"), *health("r1"), do("uninstall"))
+    calls("plan-variants", installed(["target", "s", "installed-90.1.0"], ["rm", f"s/{STATE}"], ["write", "s/CLAUDE.md", "# mine\n"],
+                                     ["write", "s/.gitignore", "build/\n"], ["trees", "t", "s"]),
+          plan("r1"), plan(), plan(profile="runtime"), plan(target="s"), update(target="s"))
+    calls("plan-refused", installed(["rm", f"t/{OLD}"], ["mkdir", f"t/{OLD}"], ["target", "p", "plain"], ["trees", "t", "p"]),
+          plan(), plan(force=True), update(force=True), plan(target="p"), plan(target="none"), plan(profile="bogus"))
+
+
 def uninstalls():
     calls("uninstall", installed(), do("uninstall"), do("uninstall"), do("status"))
     calls("uninstall-after-changes", installed(["write", f"t/{PLAN}", "mine"], ["rm", f"t/{OLD}"], ["write", "t/scripts/mine", ""],
@@ -488,6 +548,10 @@ def uninstalls():
     calls("uninstall-folder-links", installed(["move", "t/scripts", "t/real"], ["symlink", "real", "t/scripts"]),
           do("uninstall"))
     calls("uninstall-bootstrap-again", plain(), bootstrap(), do("uninstall"), bootstrap(), *health("r1"))
+    # Nothing is left beside the record, which it names itself: the folder of the repository stays.
+    calls("uninstall-leaves-the-empty-folder", installed(["record", "t", [[["managed"], {RECORD: ENTRY}]]]),
+          sh("mv t/.workflow-manager kept && rm -r t && mkdir t && mv kept t/.workflow-manager"), do("uninstall"),
+          sh("ls -d t && ls -A t"))
     calls("uninstall-not-a-repository", installed(["rm", "t/.git"]), update(), do("uninstall"))
     name = "b:caf\u00e9"
     calls("target-not-utf8", [R1, R2, ["mkdir", f"{name}/.git"], ["trees", name]], bootstrap(target=name),
@@ -545,7 +609,7 @@ def advice():
 def generate():
     if not FOUND:
         for group in (bootstraps, collisions, merges, damaged_releases, refused_paths, git_folders, recorded_paths, updates, failures, rerun, records,
-                      uninstalls, environments, advice):
+                      uninstalls, left_as_they_are, environments, advice):
             group()
     return {name: json.dumps(spec, indent=1) + "\n" for name, spec in FOUND.items()}
 

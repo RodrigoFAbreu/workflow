@@ -17,13 +17,13 @@ evidence = ["rust/parity/components/manager/cases/m12-plans-settled", "rust/pari
 
 ["test_retention_cleanup.py::TestPreflight"]
 verdict = "mirrored"
-reason = "each refusal alone and before a later one, with and without a sentence, the start of no hook, filter or script, and that nothing changed: the m12-cleanup-refused-*, m12-cleanup-starts-no-* and m12-preflight-* cases"
-evidence = ["rust/parity/components/manager/tools/gen_m12_cases.py"]
+reason = "each refusal alone and before a later one, with and without a sentence, the start of no hook, filter or script, and that nothing changed: the m12-cleanup-refused-* (a policy with an unknown key, not adopted, gone, adopted again after the commit, with an empty record or the mode off), m12-cleanup-starts-no-* and m12-preflight-* cases; Git is asked about no repository that was refused before (m12-preflight-policies-git-asked); a Git that takes too long gives TimeoutExpired (compatibility.rs) and its name is written as in m12-preflight-git-missing"
+evidence = ["rust/parity/components/manager/tools/gen_m12_cases.py", "rust/parity/components/manager/cases/m12-cleanup-refused-policy-unknown-key", "rust/parity/components/manager/cases/m12-cleanup-refused-policy-adopted-again", "rust/parity/components/manager/cases/m12-preflight-policies-git-asked", "rust/parity/components/manager/cases/m12-preflight-git-missing", "rust/crates/workflow-manager/src/compatibility.rs"]
 
 ["test_retention_cleanup.py::TestPreview"]
 verdict = "mirrored"
-reason = "the preview through the command in both modes, one report call in the log and an unchanged repository"
-evidence = ["rust/parity/components/manager/cases/m12-cleanup-preview-both-mode", "rust/parity/components/manager/cases/m12-cleanup-preview-cap", "rust/parity/components/manager/cases/m12-cleanup-preview-nothing-to-do"]
+reason = "the preview through the command in both modes, one report call in the log and an unchanged repository; that call to its last word is in m12-cleanup-preview-whole-calls"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-preview-both-mode", "rust/parity/components/manager/cases/m12-cleanup-preview-cap", "rust/parity/components/manager/cases/m12-cleanup-preview-nothing-to-do", "rust/parity/components/manager/cases/m12-cleanup-preview-whole-calls"]
 
 ["test_retention_cleanup.py::TestAgeRule"]
 verdict = "mirrored"
@@ -42,7 +42,7 @@ evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-cl
 
 ["test_retention_cleanup.py::TestRealRules"]
 verdict = "mirrored"
-reason = "a changed script, a release before 2.25.5, and the frozen script without an origin"
+reason = "a changed script, a release before 2.25.5, and the frozen script without an origin; the Rust test fails in CI where zstd, Python or the frozen script is missing"
 evidence = ["rust/parity/components/manager/cases/m12-cleanup-refused-script", "rust/parity/components/manager/cases/m12-cleanup-refused-old-release", "rust/crates/workflow-manager/tests/retention_engine.rs"]
 
 ["test_retention_cleanup.py::TestDocs"]
@@ -77,8 +77,8 @@ evidence = ["rust/parity/components/manager/cases/m12-run-archive-refusals", "ru
 
 ["test_retention_run.py::TestNeverPrune"]
 verdict = "mirrored"
-reason = "the three argument lists, which are a closed type, and every case's call log"
-evidence = ["rust/parity/components/manager/cases/m12-forms", "rust/parity/components/manager/cases/m12-cleanup-run-five", "rust/crates/workflow-manager/src/retention_run.rs"]
+reason = "the three argument lists, which are a closed type, every case's call log, and each call of a run to its last word, with no other option (m12-cleanup-run-whole-calls); a confirmed run whose policy allows the prune makes no prune call"
+evidence = ["rust/parity/components/manager/cases/m12-forms", "rust/parity/components/manager/cases/m12-cleanup-run-five", "rust/crates/workflow-manager/src/retention_run.rs", "rust/parity/components/manager/cases/m13-unattended-confirmed-never-prunes", "rust/parity/components/manager/cases/m13-unattended-preview-never-prunes", "rust/parity/components/manager/cases/m12-cleanup-run-whole-calls", "rust/parity/components/manager/cases/m13-unattended-run-whole-calls"]
 
 ["test_retention_run.py::TestRefusalsWriteNothing"]
 verdict = "mirrored"
@@ -97,8 +97,8 @@ evidence = ["rust/parity/components/manager/cases/m12-cleanup-preview-unattended
 
 ["test_retention_unattended.py::TestText"]
 verdict = "mirrored"
-reason = "the lines, the block and the adoption preview (m11-lines-*, m9b-adopt-*), and where the cleanup preview puts them"
-evidence = ["rust/parity/components/manager/cases/m12-cleanup-preview-unattended", "rust/parity/components/manager/cases/m12-plans-nothing-to-do-with-more-lines", "rust/parity/components/manager/cases/m12-plans-age-note-before-more-lines", "rust/parity/components/manager/cases/m12-plans-many-ifa"]
+reason = "the lines, the block and the adoption preview (m11-lines-*, also for a policy without prune that is not adopted, changed or adopted with the ordinary sentence, and m9b-adopt-*), and where status and the cleanup preview put them"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-preview-unattended", "rust/parity/components/manager/cases/m12-plans-nothing-to-do-with-more-lines", "rust/parity/components/manager/cases/m12-plans-age-note-before-more-lines", "rust/parity/components/manager/cases/m12-plans-many-ifa", "rust/parity/components/manager/cases/m11-lines-not-adopted-without-prune", "rust/parity/components/manager/cases/m11-lines-changed-without-prune", "rust/parity/components/manager/cases/m11-lines-adopted-without-prune", "rust/parity/components/manager/cases/m9a-retention-status-policy-unattended"]
 
 ["test_retention_unattended_run.py::TestRefusalFunction"]
 verdict = "mirrored"

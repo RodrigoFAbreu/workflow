@@ -1,0 +1,199 @@
+{
+ "id": "m5-recorded-outside-unedited",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "drift",
+    "release": "r1",
+    "target": "a"
+   },
+   {
+    "do": "plan",
+    "release": "r2",
+    "report": true,
+    "target": "a"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "a"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "force": true,
+    "target": "a"
+   },
+   {
+    "do": "uninstall",
+    "target": "a"
+   },
+   {
+    "do": "drift",
+    "release": "r1",
+    "target": "b"
+   },
+   {
+    "do": "plan",
+    "release": "r2",
+    "report": true,
+    "target": "b"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "b"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "force": true,
+    "target": "b"
+   },
+   {
+    "do": "uninstall",
+    "target": "b"
+   },
+   {
+    "do": "drift",
+    "release": "r1",
+    "target": "c"
+   },
+   {
+    "do": "plan",
+    "release": "r2",
+    "report": true,
+    "target": "c"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "c"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "force": true,
+    "target": "c"
+   },
+   {
+    "do": "uninstall",
+    "target": "c"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "mkdir",
+    "out"
+   ],
+   [
+    "write",
+    "out/file",
+    "kept\n"
+   ],
+   [
+    "target",
+    "a",
+    "installed-90.1.0"
+   ],
+   [
+    "target",
+    "b",
+    "installed-90.1.0"
+   ],
+   [
+    "target",
+    "c",
+    "installed-90.1.0"
+   ],
+   [
+    "symlink",
+    "../out",
+    "c/link"
+   ],
+   [
+    "record",
+    "a",
+    [
+     [
+      [
+       "managed",
+       "../out/file"
+      ],
+      {
+       "sha256": "78051faade059d70866df6a3fb83ef348721fd74a87e93ef95c493f87d0d236b",
+       "executable": false
+      }
+     ]
+    ]
+   ],
+   [
+    "record",
+    "b",
+    [
+     [
+      [
+       "managed",
+       "{W}/out/file"
+      ],
+      {
+       "sha256": "78051faade059d70866df6a3fb83ef348721fd74a87e93ef95c493f87d0d236b",
+       "executable": false
+      }
+     ]
+    ]
+   ],
+   [
+    "record",
+    "c",
+    [
+     [
+      [
+       "managed",
+       "link/file"
+      ],
+      {
+       "sha256": "78051faade059d70866df6a3fb83ef348721fd74a87e93ef95c493f87d0d236b",
+       "executable": false
+      }
+     ]
+    ]
+   ],
+   [
+    "trees",
+    "a",
+    "b",
+    "c",
+    "out"
+   ]
+  ]
+ }
+}
