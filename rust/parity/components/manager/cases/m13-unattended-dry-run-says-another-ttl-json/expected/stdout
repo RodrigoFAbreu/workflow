@@ -1,0 +1,78 @@
+{
+  "kind": "retention_cleanup_run",
+  "schema_version": 1,
+  "repository": "/cwd/target",
+  "run_id": "<run-1>",
+  "policy_digest": "a3893dbe0ef923110cf8f771a575c9ddad44e68ebea353ec710933403f4f0a98",
+  "plan_digest": "6781beb81dbf85060295a9e825c5a54cdbc0a608092320a27e533e100cf9111f",
+  "outcome": "stopped",
+  "items": [
+    {
+      "id": "item-1",
+      "action": "archive then remove",
+      "result": "done",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "done": 1,
+  "total": 1,
+  "stopped": {
+    "step": "prune",
+    "item_id": null,
+    "engine_code": null,
+    "error": "retention prune: the engine's ttl_days is 31, not 30",
+    "next_step": "read the report above, fix what it names, then run workflow-manager retention-cleanup --unattended again"
+  },
+  "thresholds_reached": [],
+  "exit_code": 1,
+  "audit": {
+    "path": "/cwd/user/.local/state/workflow-manager/retention-audit.jsonl",
+    "lines_written": 6,
+    "error": null
+  },
+  "prune": {
+    "enabled": true,
+    "outcome": "stopped",
+    "ttl_days": 30,
+    "max_per_run": 5,
+    "plan_digest": "abff0f2f8f335e251cf7794e35782577a9a108c68bf3af4dd22363e55be2bb19",
+    "ids": [
+      "old-1",
+      "old-2"
+    ],
+    "results": [
+      {
+        "id": "old-1",
+        "result": "not-attempted",
+        "engine_code": null,
+        "error": null
+      },
+      {
+        "id": "old-2",
+        "result": "not-attempted",
+        "engine_code": null,
+        "error": null
+      }
+    ],
+    "skipped": []
+  }
+}

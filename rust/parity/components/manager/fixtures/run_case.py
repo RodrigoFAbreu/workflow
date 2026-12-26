@@ -13,11 +13,12 @@ directory it makes:
     home/ tmp/ HOME and TMPDIR
 
 --step runs one of `m9a_steps.py`'s changes after all of that, in the order given; --env
-NAME=VALUE adds to the command's environment; --discard PATH deletes it after the command, to keep
-a recording small; --full-stdout and --full-stderr give the command a stream that takes nothing;
---no-room lets it write no byte to any file, so that no folder of any machine is usable for temporary files;
---file-limit BYTES lets no file grow beyond that; --without-stderr starts the command with its stderr closed.
-An argument of COMMAND or --env that starts with `b:` holds `\\xNN` escapes of bytes.
+NAME=VALUE adds to the command's environment, where {CWD} is the case's working directory; --discard
+PATH deletes it after the command, to keep a recording small; --full-stdout and --full-stderr give the
+command a stream that takes nothing; --no-room lets it write no byte to any file, so that no folder of any
+machine is usable for temporary files; --file-limit BYTES lets no file grow beyond that; --without-stderr starts
+the command with its stderr closed. An argument of COMMAND or --env that starts with `b:` holds
+`\\xNN` escapes of bytes.
 
 A file of the case's own `input/` wins over the same file of a state, and --remove PATH deletes
 one: the target has drifted from its commit then. --committed puts that into the commit, and
@@ -43,12 +44,14 @@ before, to the bytes, the modes, the links and the modification times of the fil
 
 --scrub replaces what differs between two runs, in the output and in the files the command left:
 the working directory by /cwd, the random part of a temporary file's name by <random> and every
-time stamp of today's form, but the fixtures' own, by <utc-now>. Of Python's traceback only the last
+time stamp of today's form, but the fixtures' own, by <utc-now>, and the run ids of retention-cleanup by <run-1>,
+<run-2>, ... in the order they are met. Of Python's traceback only the last
 line stays, and the `.git` file of a worktree is named `git-file`, because a commit cannot hold it. --closed-stdout gives the command a pipe that nobody reads.
 --closing-stdout gives it one whose reader goes away when the file `close-stdout` appears; the file
-`closed-stdout` says that it is gone. --interruptible writes the command's process id to the file `pid`, for
+`closed-stdout` says that it is gone. --closing-stderr is the same for its stderr. --interruptible writes the command's process id to the file `pid`, for
 a script that sends it a Ctrl-C. --restore PATH makes a
-folder writable again after MODES has named it, so that it can be deleted.
+folder writable again after MODES has named it, so that it can be deleted. --listed PATH replaces a folder by
+PATH.tree, which names each file and folder in it but .git, with its mode and a digest.
 """
 import argparse
 import hashlib
@@ -78,6 +81,9 @@ TEMPORARY = re.compile(rb"(?<=\.json\.)[a-z0-9_]{8}(?=\.tmp)")
 #: Python's frames of an exception nothing caught: they name its own files. The last line stays.
 FRAMES = re.compile(rb"(?m)^Traceback \(most recent call last\):\n(?:[ \t].*\n)+")
 STAMP = re.compile(rb"(?!2000-01-01T00:00:00Z)\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
+#: A run id has the form of uuid4().hex; one of another form stays and shows.
+RUN_ID = re.compile(rb'(?<="run_id":)( ?)"([0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15})"')
+RUNS = []
 
 
 class SetupError(Exception):
@@ -186,7 +192,7 @@ def digests(root):
 
 def report(cwd, name, lines):
     if lines:
-        (cwd / name).write_text("".join(f"{line}\n" for line in sorted(lines)), "utf-8")
+        (cwd / name).write_text("".join(f"{line}\n" for line in sorted(lines)), "utf-8", "backslashreplace")
 
 
 def odd_modes(cwd):
@@ -221,9 +227,15 @@ def exact(cwd):
     return found
 
 
+def numbered(match):
+    if match[2] not in RUNS:
+        RUNS.append(match[2])
+    return b'%s"<run-%d>"' % (match[1], RUNS.index(match[2]) + 1)
+
+
 def scrubbed(data, cwd):
     data = TEMPORARY.sub(b"<random>", data.replace(os.fsencode(cwd), b"/cwd"))
-    data = FRAMES.sub(b"", data)
+    data = RUN_ID.sub(numbered, FRAMES.sub(b"", data))
     return STAMP.sub(b"<utc-now>", data)
 
 
@@ -251,25 +263,36 @@ def limit_files(size):
     resource.setrlimit(resource.RLIMIT_FSIZE, (size, size))
 
 
-def read_until_closed(command, env, cwd):
-    """The run with a reader of its stdout that stops when it is told."""
-    with tempfile.TemporaryFile() as stderr:
-        process = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, stderr=stderr)
-        stdout, data = process.stdout, b""
-        os.set_blocking(stdout.fileno(), False)
+def read_until_closed(command, env, cwd, name):
+    """The run with a reader of its stdout or stderr that stops when it is told."""
+    other = "stderr" if name == "stdout" else "stdout"
+    with tempfile.TemporaryFile() as whole:
+        process = subprocess.Popen(command, env=env, **{name: subprocess.PIPE, other: whole})
+        stream, data = getattr(process, name), b""
+        os.set_blocking(stream.fileno(), False)
         while process.poll() is None:
-            closing = (cwd / "close-stdout").exists()  # asked first: what was printed before it is read
-            data += stdout.read() or b""
+            closing = (cwd / f"close-{name}").exists()  # asked first: what was printed before it is read
+            data += stream.read() or b""
             if closing:
-                stdout.close()
-                (cwd / "closed-stdout").touch()
+                stream.close()
+                (cwd / f"closed-{name}").touch()
                 process.wait()
                 break
             time.sleep(0.01)
         else:
-            data += stdout.read() or b""
-        stderr.seek(0)
-        return subprocess.CompletedProcess(command, process.returncode, data, stderr.read())
+            data += stream.read() or b""
+        whole.seek(0)
+        return subprocess.CompletedProcess(command, process.returncode, **{name: data, other: whole.read()})
+
+
+def list_folder(root):
+    lines = []
+    for path, (mode, held) in sorted(digests(root).items()):
+        inside = path.relative_to(root)
+        if ".git" not in inside.parts[:1]:
+            lines.append(f"{stat.S_IFMT(mode):o} {stat.S_IMODE(mode):o} {held[:16] or '-'} {inside.as_posix()}\n")
+    root.with_name(f"{root.name}.tree").write_text("".join(lines), "utf-8", "backslashreplace")
+    shutil.rmtree(root)
 
 
 def invoke(args, command, env, cwd, still):
@@ -287,7 +310,9 @@ def invoke(args, command, env, cwd, still):
         finally:
             os.close(writer)
     elif args.closing_stdout:
-        done = read_until_closed(command, env, cwd)
+        done = read_until_closed(command, env, cwd, "stdout")
+    elif args.closing_stderr:
+        done = read_until_closed(command, env, cwd, "stderr")
     elif args.interruptible:
         # Whatever started this program may ignore the signal.
         process = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -341,7 +366,8 @@ def run(args):
 
         for step in args.step:
             m9a_steps.apply(step, commit)
-    command, assignments = args.command, args.env
+    command = args.command
+    assignments = [assignment.replace("{CWD}", str(cwd)) for assignment in args.env]
     if any(argument.startswith("b:") for argument in [*command, *assignments]):
         import m9a_steps
 
@@ -389,6 +415,8 @@ def run(args):
             (cwd / path).chmod(0o644)
     if args.scrub:
         scrub(cwd)
+    for path in args.listed:
+        list_folder(cwd / path)
     return status
 
 
@@ -412,6 +440,8 @@ def main(argv=None):
     parser.add_argument("--scrub", action="store_true")
     parser.add_argument("--closed-stdout", action="store_true")
     parser.add_argument("--closing-stdout", action="store_true")
+    parser.add_argument("--closing-stderr", action="store_true")
+    parser.add_argument("--listed", action="append", default=[], metavar="PATH")
     parser.add_argument("--interruptible", action="store_true")
     parser.add_argument("--restore", action="append", default=[], metavar="PATH")
     parser.add_argument("--full-stderr", action="store_true")

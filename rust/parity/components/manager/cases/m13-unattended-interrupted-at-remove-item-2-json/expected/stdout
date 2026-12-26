@@ -1,0 +1,87 @@
+{
+  "kind": "retention_cleanup_run",
+  "schema_version": 1,
+  "repository": "/cwd/target",
+  "run_id": "<run-1>",
+  "policy_digest": "a3893dbe0ef923110cf8f771a575c9ddad44e68ebea353ec710933403f4f0a98",
+  "plan_digest": "891c213422d21112637c92d73b40a6771e46c347c2ff334f64c8cebf4ecfdd1b",
+  "outcome": "stopped",
+  "items": [
+    {
+      "id": "item-1",
+      "action": "archive then remove",
+      "result": "done",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "item-2",
+      "action": "archive then remove",
+      "result": "stopped",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "interrupted",
+          "engine_code": null,
+          "error": "retention cleanup: item-2: stopped at remove: interrupted"
+        }
+      ]
+    }
+  ],
+  "done": 1,
+  "total": 2,
+  "stopped": {
+    "step": "remove",
+    "item_id": "item-2",
+    "engine_code": null,
+    "error": "retention cleanup: item-2: stopped at remove: interrupted",
+    "next_step": "read the report above, fix what it names, then run workflow-manager retention-cleanup again to see the current plan"
+  },
+  "thresholds_reached": [],
+  "exit_code": 1,
+  "audit": {
+    "path": "/cwd/user/.local/state/workflow-manager/retention-audit.jsonl",
+    "lines_written": 7,
+    "error": null
+  },
+  "prune": {
+    "enabled": true,
+    "outcome": "not-attempted",
+    "ttl_days": 30,
+    "max_per_run": 5,
+    "plan_digest": null,
+    "ids": [],
+    "results": [],
+    "skipped": []
+  }
+}

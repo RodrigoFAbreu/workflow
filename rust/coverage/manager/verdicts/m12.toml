@@ -89,10 +89,6 @@ verdict = "mirrored"
 reason = "the lines, the exit codes, that a line is out before the next call, and an untouched .git"
 evidence = ["rust/parity/components/manager/cases/m12-cleanup-run-five", "rust/parity/components/manager/cases/m12-cleanup-run-stops-at-verify-2", "rust/parity/components/manager/cases/m12-run-script-not-started", "rust/parity/components/manager/cases/m12-cleanup-run-stdout-closes-at-archive-item-2", "rust/crates/workflow-manager/tests/retention_run.rs"]
 
-["test_retention_run.py::TestEndToEnd"]
-verdict = "not-ported"
-reason = "the confirmed run with the frozen script is a Rust test (retention_engine.rs); the unattended run waits for its port"
-
 ["test_retention_unattended.py::TestCleanupPreview"]
 verdict = "mirrored"
 reason = "the unattended lines in the preview, with an ordinary record, without the key and with nothing to do"
@@ -108,16 +104,7 @@ verdict = "mirrored"
 reason = "the refusal for each adopted policy with and without the key, the sentence and the cleanup"
 evidence = ["rust/parity/components/manager/cases/m12-preflight-policies"]
 
-["test_retention_unattended_run.py::TestPreflightAuthority"]
-verdict = "function-covered"
-reason = "each refusal and its place in the order are compared below the command; the one report call waits for the unattended run"
-evidence = ["rust/parity/components/manager/cases/m12-preflight-policies", "rust/parity/components/manager/cases/m12-preflight-order"]
-
 ["test_retention_unattended_run.py::TestKeepRecent"]
 verdict = "mirrored"
 reason = "the kept items for several numbers and engines, with the age rule and without the authority"
 evidence = ["rust/parity/components/manager/cases/m12-plans-keep-recent", "rust/parity/components/manager/cases/m12-plans-keep-recent-not-for-cleanup", "rust/parity/components/manager/cases/m12-plans-many-ifa"]
-
-["test_retention_unattended_run.py::TestArgumentRefusals"]
-verdict = "not-ported"
-reason = "the two refused combinations are covered (m12-arguments, m12-cleanup-refused-json*, m12-cleanup-refused-confirm-and-unattended*); the other tests are about the unattended run"

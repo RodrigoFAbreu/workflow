@@ -1,14 +1,15 @@
 //! `cli.py`: the command line. It reads the pins and the program's version from its caller.
 //!
 //! The commands that only read are here; [`write`] has those that change something and
-//! [`cleanup`] has `retention-cleanup`. `package build` and `retention-cleanup --unattended` parse
-//! and are refused with [`NOT_PORTED`].
+//! [`cleanup`] and [`unattended`] have `retention-cleanup`. `package build` parses and is refused
+//! with [`NOT_PORTED`].
 
 mod cleanup;
 mod failure;
 mod io;
 mod parser;
 mod resolve;
+mod unattended;
 mod write;
 
 use std::cell::RefCell;
@@ -22,6 +23,7 @@ use workflow_core::pyargparse::{
     can_colorize_stdout, os_args, ArgValue, FormatEnv, Namespace, ParseError,
 };
 use workflow_core::pyfmt::os;
+use workflow_core::sys_access::outlive_file_size_limit;
 use workflow_platform::process::{end_unhandled, Interrupted, Interrupts};
 use workflow_pyvalue::value::Value;
 
@@ -63,7 +65,7 @@ const MANAGER_ROOT_DEPRECATION: &str =
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Ending {
     Status(u8),
-    /// The status of a command that handled a Ctrl-C and reported it: no other one replaces it.
+    /// The status that a finished report has told: a Ctrl-C does not replace it.
     Reported(u8),
     /// A Ctrl-C nothing handled.
     Interrupted,
@@ -79,6 +81,10 @@ pub fn main_with(argv: Vec<OsString>, pins: &Pins, version: Option<&str>) -> Exi
             return ExitCode::from(1);
         }
     };
+    if let Err(error) = outlive_file_size_limit() {
+        io::error_line(&format!("error: {error}"));
+        return ExitCode::from(1);
+    }
     match run(argv, pins, version, &interrupts) {
         Ending::Status(status) | Ending::Reported(status) => ExitCode::from(status),
         // Every snapshot is gone: `run` has returned.
@@ -93,7 +99,13 @@ pub fn run(
     version: Option<&str>,
     interrupts: &Interrupts,
 ) -> Ending {
-    let mut output = Output::new(&argv);
+    let variables = ["XDG_STATE_HOME", "HOME"].map(std::env::var_os);
+    let given: Vec<OsString> = argv
+        .iter()
+        .cloned()
+        .chain(variables.into_iter().flatten())
+        .collect();
+    let mut output = Output::new(&given);
     let ending = invoke(&argv, pins, version, interrupts, &mut output);
     // A Ctrl-C that nothing saw still ends the run: it never becomes a success.
     let ending = match (ending, interrupts.check()) {
@@ -108,7 +120,9 @@ pub fn run(
         _ => ending,
     };
     match ending {
-        Ending::Status(_) if stderr_lost() => Ending::Status(UNWRITTEN_STATUS),
+        Ending::Status(_) | Ending::Reported(_) if stderr_lost() => {
+            Ending::Status(UNWRITTEN_STATUS)
+        }
         _ => ending,
     }
 }

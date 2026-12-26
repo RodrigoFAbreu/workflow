@@ -1097,7 +1097,7 @@ pub fn cache_root(
 }
 
 /// `Path.home()`. An empty `variable` is the root directory; `home_dir` would ignore it.
-fn home(variable: Option<OsString>) -> std::result::Result<PathBuf, WorkflowError> {
+pub(crate) fn home(variable: Option<OsString>) -> std::result::Result<PathBuf, WorkflowError> {
     let found = variable.or_else(|| std::env::home_dir().map(PathBuf::into_os_string));
     let mut home = found.unwrap_or_else(|| "~".into()).into_encoded_bytes();
     while home.last() == Some(&b'/') {

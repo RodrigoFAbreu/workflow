@@ -104,13 +104,49 @@ pub struct Report {
     pub interrupted: bool,
 }
 
+/// What became of a step, in the words of the audit file.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Verdict {
+    Ok,
+    Failed,
+    Interrupted,
+    NothingEligible,
+    Started,
+    Refused,
+    Stopped,
+}
+
+impl Verdict {
+    pub const ALL: [Verdict; 7] = [
+        Verdict::Ok,
+        Verdict::Failed,
+        Verdict::Interrupted,
+        Verdict::NothingEligible,
+        Verdict::Started,
+        Verdict::Refused,
+        Verdict::Stopped,
+    ];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Verdict::Ok => "ok",
+            Verdict::Failed => "failed",
+            Verdict::Interrupted => "interrupted",
+            Verdict::NothingEligible => "nothing-eligible",
+            Verdict::Started => "started",
+            Verdict::Refused => "refused",
+            Verdict::Stopped => "stopped",
+        }
+    }
+}
+
 /// What an [`Observer`] is told after each step.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Event<'a> {
     pub step: Step,
     pub item_id: &'a str,
-    /// `ok`, `failed`, `interrupted`, or `stopped` for a changed policy.
-    pub result: &'static str,
+    /// `Stopped` is a changed policy.
+    pub result: Verdict,
     pub engine_code: Option<&'a str>,
     pub text: Option<&'a str>,
 }
@@ -171,11 +207,11 @@ pub fn policy_holds(
 
 /// The refusal that the engine printed.
 #[derive(Clone, Debug, PartialEq, Eq)]
-struct Engine {
-    code: String,
-    message: String,
+pub(crate) struct Engine {
+    pub(crate) code: String,
+    pub(crate) message: String,
     /// Empty when it named none.
-    step: String,
+    pub(crate) step: String,
 }
 
 /// Why an item was not finished.
@@ -224,7 +260,7 @@ impl From<Interrupted> for Halt {
 }
 
 /// The engine's text on one printable line, cut to [`MESSAGE_LIMIT`].
-fn clean(text: &str) -> String {
+pub(crate) fn clean(text: &str) -> String {
     let mut line = String::new();
     for c in py_split_ws(text).join(" ").chars() {
         if printable(c) {
@@ -240,7 +276,7 @@ fn clean(text: &str) -> String {
     line
 }
 
-fn engine_refusal(lines: &[&str]) -> Option<Engine> {
+pub(crate) fn engine_refusal(lines: &[&str]) -> Option<Engine> {
     let cause = lines.iter().find_map(|line| refusal_cause(line))?;
     let (code, message) = cause.split_once(": ")?;
     let step = lines
@@ -278,7 +314,7 @@ fn expected(call: Call, item_id: &str, document: &Value) -> bool {
 }
 
 /// The script's JSON document, or what its output is instead.
-fn document(stdout: &[u8]) -> Result<Value, &'static str> {
+pub(crate) fn document(stdout: &[u8]) -> Result<Value, &'static str> {
     const NOT_JSON: &str = "is not one JSON object";
     let text = std::str::from_utf8(stdout).map_err(|_| NOT_JSON)?;
     loads(text).map_err(|error| match error {
@@ -379,7 +415,7 @@ impl Runner<'_, '_> {
         self.tell(&Event {
             step: Step::Call(call),
             item_id,
-            result: "ok",
+            result: Verdict::Ok,
             engine_code: None,
             text: None,
         })
@@ -628,9 +664,9 @@ pub fn run(
             step: at,
             item_id: id,
             result: match (result.interrupted, changed) {
-                (true, _) => "interrupted",
-                (_, true) => "stopped",
-                _ => "failed",
+                (true, _) => Verdict::Interrupted,
+                (_, true) => Verdict::Stopped,
+                _ => Verdict::Failed,
             },
             engine_code: engine_code.as_deref(),
             text: Some(&error),

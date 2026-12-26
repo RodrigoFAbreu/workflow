@@ -91,6 +91,39 @@ fn contains(value: &Value, c: char) -> bool {
     }
 }
 
+/// `json.dumps(value)` with these options, where `value` may name `paths` as [`path_text`]
+/// spells them. In Python each byte of a path that is not UTF-8 is a surrogate.
+pub(crate) fn dumps_naming(
+    mut value: Value,
+    paths: &[&Path],
+    options: &DumpOptions,
+) -> Result<String, WorkflowError> {
+    let mut odd: Vec<&&Path> = paths.iter().filter(|p| p.to_str().is_none()).collect();
+    if odd.is_empty() {
+        return dumps_with(&value, options);
+    }
+    // The longest first, so that none is cut by another.
+    odd.sort_by_key(|path| std::cmp::Reverse(path.as_os_str().len()));
+    let used = |c: char| odd.iter().any(|p| path_text(p).contains(c)) || contains(&value, c);
+    let mark = ('\u{fdd0}'..='\u{fffd}').find(|c| !used(*c));
+    let mark = mark.unwrap_or('\u{10fffd}');
+    for path in odd {
+        rename(&mut value, &path_text(path), &marked(path, mark));
+    }
+    Ok(spelled_out(&dumps_with(&value, options)?, mark))
+}
+
+fn rename(value: &mut Value, from: &str, to: &str) {
+    match value {
+        Value::Str(text) if text.contains(from) => *text = text.replace(from, to),
+        Value::List(items) => items.iter_mut().for_each(|item| rename(item, from, to)),
+        Value::Dict(items) => items
+            .iter_mut()
+            .for_each(|(_, item)| rename(item, from, to)),
+        _ => {}
+    }
+}
+
 /// The paths as the document holds them.
 struct Paths {
     /// `str(Path(target).resolve())`

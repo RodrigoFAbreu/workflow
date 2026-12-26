@@ -1,0 +1,45 @@
+# Differences between the Manager's retention_prune.py and retention_unattended.py and their port
+# (rust/parity/README.md, "Defect register").
+
+# Of the retention script's document too: it is refused, also when Python would ignore the field.
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = [
+  "m13-phase-apply-lone-surrogate",
+  "m13-phase-dry-run-lone-surrogate",
+  "m13-phase-second-apply-lone-surrogate",
+]
+
+[[extend]]
+id = "DIV-INTERRUPT-TRACEBACK"
+cases = ["m13-unattended-interrupted-at-report", "m13-unattended-interrupted-at-report-json"]
+
+[[extend]]
+id = "DIV-OUTPUT-UNBUFFERED"
+cases = ["m13-unattended-full-stdout-unbuffered"]
+
+[[defect]]
+id = "DIV-PRUNE-LOST-LINE"
+kind = "divergence"
+description = "When a line on stdout was lost before the prune phase, the port stops there and deletes no archive. Python, with a buffered stdout, sees the loss only when it prints the first line of the prune phase, after the first archive was deleted (D-009)."
+link = ""
+cases = [
+  "m13-unattended-closed-stdout-and-nothing-to-clean",
+  "m13-unattended-full-stdout-and-nothing-to-clean",
+  "m13-unattended-stdout-closes-and-nothing-eligible",
+  "m13-unattended-stdout-closes-and-nothing-to-clean",
+]
+
+[[defect]]
+id = "DIV-NO-DESCRIPTOR-TEXT"
+kind = "divergence"
+description = "When the Manager may open no further file, the retention script does not start. Python's cause also names /dev/null, which it opens before its pipes (D-009)."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-AUDIT-CLOSE"
+kind = "divergence"
+description = "An error of the system when the audit file is closed, after its last line was written. Python prints it and ends with status 1. The port does not see it, and ends as the run did (D-009)."
+link = ""
+cases = []

@@ -1,0 +1,62 @@
+{
+  "kind": "retention_cleanup_run",
+  "schema_version": 1,
+  "repository": "/cwd/target",
+  "run_id": "<run-1>",
+  "policy_digest": "a3893dbe0ef923110cf8f771a575c9ddad44e68ebea353ec710933403f4f0a98",
+  "plan_digest": "891c213422d21112637c92d73b40a6771e46c347c2ff334f64c8cebf4ecfdd1b",
+  "outcome": "stopped",
+  "items": [
+    {
+      "id": "item-1",
+      "action": "archive then remove",
+      "result": "stopped",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "failed",
+          "engine_code": null,
+          "error": "retention cleanup: item-1: stopped at verify: the script exited with status 1 (Traceback)"
+        }
+      ]
+    },
+    {
+      "id": "item-2",
+      "action": "archive then remove",
+      "result": "not-attempted",
+      "steps": []
+    }
+  ],
+  "done": 0,
+  "total": 2,
+  "stopped": {
+    "step": "verify",
+    "item_id": "item-1",
+    "engine_code": null,
+    "error": "retention cleanup: item-1: stopped at verify: the script exited with status 1 (Traceback)",
+    "next_step": "read the report above, fix what it names, then run workflow-manager retention-cleanup again to see the current plan"
+  },
+  "thresholds_reached": [],
+  "exit_code": 1,
+  "audit": {
+    "path": "/cwd/user/.local/state/workflow-manager/retention-audit.jsonl",
+    "lines_written": 3,
+    "error": null
+  },
+  "prune": {
+    "enabled": true,
+    "outcome": "not-attempted",
+    "ttl_days": 30,
+    "max_per_run": 5,
+    "plan_digest": null,
+    "ids": [],
+    "results": [],
+    "skipped": []
+  }
+}

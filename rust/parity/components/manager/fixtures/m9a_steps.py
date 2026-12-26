@@ -4,7 +4,8 @@ A step is a JSON list. A path is relative to the working directory; one that sta
 `\\xNN` escapes of bytes.
 
     ["release", VERSION, {...}]     a synthetic release with the retention scripts in source/; with
-                                    "engine" the script is m12_engine.py
+                                    "engine" the script is m12_engine.py, or that of m13_engine.py
+                                    when it is "prune"
     ["unpack", VERSION, FOLDER]     that release's directory, for --release-dir
     ["install", ORACLE, VERSION]    the published Manager bootstraps target/ from source/, committed
     ["policy", ORACLE, MODE, {...}, {...}]
@@ -18,6 +19,7 @@ A step is a JSON list. A path is relative to the working directory; one that sta
     ["checkout", NAME, KIND]        a Git checkout of the Manager: tagged, dirty or untagged
     ["commit"]
     ["git", ARGUMENT, ...]  Git in target/
+    ["fifo", PATH]          ["umask", "MODE"]  of all that follows, the command included
 """
 import codecs
 import hashlib
@@ -31,6 +33,7 @@ import tempfile
 from pathlib import Path
 
 import generate
+import m13_engine
 
 HERE = Path(__file__).resolve().parent
 ADAPTER = HERE.parent / "adapters/manager_cli.py"
@@ -57,8 +60,12 @@ def decoded(text):
 def release(version, options):
     like = "90.1.0"
     files = dict(generate.FILES[like])
-    files["scripts/workflow_retention.py"] = (
-        generate.DIST, False, (HERE / "m12_engine.py").read_text("utf-8") if options.get("engine") else SCRIPT)
+    script = SCRIPT
+    if options.get("engine") == "prune":
+        script = m13_engine.text()
+    elif options.get("engine"):
+        script = (HERE / "m12_engine.py").read_text("utf-8")
+    files["scripts/workflow_retention.py"] = (generate.DIST, False, script)
     files["scripts/workflow_forge.py"] = (generate.DIST, False, "# the forge\n")
     generate.FILES[version], generate.TEMPLATES[version] = files, generate.TEMPLATES[like]
     generate.BLOCKS[version] = generate.BLOCKS[like]
@@ -164,6 +171,8 @@ def apply(text, commit):
         checkout(args[0], args[1], commit)
     elif kind == "commit":
         commit(Path("target"))
+    elif kind == "umask":
+        os.umask(int(args[0], 8))
     elif kind == "git":
         # Quiet as in run_case.py: no tidying in the background.
         quiet = ("-c", "maintenance.auto=false", "-c", "gc.auto=0")
@@ -176,6 +185,8 @@ def apply(text, commit):
             write(path, path.read_bytes() + args[1].encode())
         elif kind == "remove":
             shutil.rmtree(path) if path.is_dir() and not path.is_symlink() else path.unlink()
+        elif kind == "fifo":
+            os.mkfifo(path)
         elif kind == "mkdir":
             path.mkdir(parents=True)
         elif kind == "link":

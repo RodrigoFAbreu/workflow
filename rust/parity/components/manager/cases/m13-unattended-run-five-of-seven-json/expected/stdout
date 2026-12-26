@@ -1,0 +1,193 @@
+{
+  "kind": "retention_cleanup_run",
+  "schema_version": 1,
+  "repository": "/cwd/target",
+  "run_id": "<run-1>",
+  "policy_digest": "a3893dbe0ef923110cf8f771a575c9ddad44e68ebea353ec710933403f4f0a98",
+  "plan_digest": "b2b05cfe73d2855531b719847984a4be0c67abdd9af35655dcbfdbb1964b5ea6",
+  "outcome": "done",
+  "items": [
+    {
+      "id": "item-1",
+      "action": "archive then remove",
+      "result": "done",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "item-2",
+      "action": "archive then remove",
+      "result": "done",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "item-3",
+      "action": "archive then remove",
+      "result": "done",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "item-4",
+      "action": "archive then remove",
+      "result": "done",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "item-5",
+      "action": "archive then remove",
+      "result": "done",
+      "steps": [
+        {
+          "step": "archive",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "verify",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        },
+        {
+          "step": "remove",
+          "result": "ok",
+          "engine_code": null,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "done": 5,
+  "total": 5,
+  "stopped": null,
+  "thresholds_reached": [],
+  "exit_code": 0,
+  "audit": {
+    "path": "/cwd/user/.local/state/workflow-manager/retention-audit.jsonl",
+    "lines_written": 22,
+    "error": null
+  },
+  "prune": {
+    "enabled": true,
+    "outcome": "done",
+    "ttl_days": 30,
+    "max_per_run": 5,
+    "plan_digest": "52b27fa7e62c9936d88a4fd273e2f25bba8aff7e9848fa7f20f6669c5068dab3",
+    "ids": [
+      "old-0",
+      "old-1",
+      "old-2",
+      "old-3",
+      "old-4"
+    ],
+    "results": [
+      {
+        "id": "old-0",
+        "result": "done",
+        "engine_code": null,
+        "error": null
+      },
+      {
+        "id": "old-1",
+        "result": "done",
+        "engine_code": null,
+        "error": null
+      },
+      {
+        "id": "old-2",
+        "result": "done",
+        "engine_code": null,
+        "error": null
+      },
+      {
+        "id": "old-3",
+        "result": "done",
+        "engine_code": null,
+        "error": null
+      },
+      {
+        "id": "old-4",
+        "result": "done",
+        "engine_code": null,
+        "error": null
+      }
+    ],
+    "skipped": []
+  }
+}

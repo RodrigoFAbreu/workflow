@@ -1,0 +1,36 @@
+=== c00
+report --json (in c00)
+=== c01
+report --json (in c01)
+prune a b c --json --ttl-days 30 (in c01)
+prune a --apply --json --ttl-days 30 (in c01)
+=== c02
+report --json (in c02)
+prune a b c --json --ttl-days 30 (in c02)
+prune a --apply --json --ttl-days 30 (in c02)
+prune b --apply --json --ttl-days 30 (in c02)
+=== c03
+report --json (in c03)
+prune a b c --json --ttl-days 30 (in c03)
+prune a --apply --json --ttl-days 30 (in c03)
+prune b --apply --json --ttl-days 30 (in c03)
+prune c --apply --json --ttl-days 30 (in c03)
+=== c04
+report --json (in c04)
+prune a b c --json --ttl-days 30 (in c04)
+prune a --apply --json --ttl-days 30 (in c04)
+prune b --apply --json --ttl-days 30 (in c04)
+prune c --apply --json --ttl-days 30 (in c04)
+=== c05
+report --json (in c05)
+=== c06
+report --json (in c06)
+=== c07
+report --json (in c07)
+prune a b --json --ttl-days 30 (in c07)
+prune a --apply --json --ttl-days 30 (in c07)
+=== c08
+report --json (in c08)
+prune a b --json --ttl-days 30 (in c08)
+prune a --apply --json --ttl-days 30 (in c08)
+prune b --apply --json --ttl-days 30 (in c08)

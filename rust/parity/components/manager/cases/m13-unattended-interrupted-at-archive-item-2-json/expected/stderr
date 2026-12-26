@@ -1,0 +1,9 @@
+warning: re-init: ignored --initial-branch=main
+warning: re-init: ignored --initial-branch=main
+workflow-manager: using release 91.0.0, discovered from dir:/cwd/source: this Manager has no pin for it
+retention cleanup: running plan 891c213422d2 (mode cleanup, policy a3893dbe0ef9), 2 items
+  1. item-1: archived 2 MiB, verified, removed
+  2. item-2: stopped at archive: interrupted
+retention cleanup: stopped after 1 of 2 items; item-2 may or may not be archived (the next preview shows which) and its folder is untouched (a `.item-2.partial` may remain in the archive store if the script was stopped); nothing was committed or needs committing
+error: retention cleanup: item-2: stopped at archive: interrupted
+next: read the report above, fix what it names, then run workflow-manager retention-cleanup again to see the current plan

@@ -1,0 +1,5 @@
+retention cleanup: running plan 891c213422d2 (mode cleanup, policy a3893dbe0ef9), 2 items
+  1. item-1: stopped at remove: interrupted
+  2. item-2: not attempted
+retention cleanup: stopped after 0 of 2 items; item-1 was archived and verified, but its folder's state is unknown and may be partly removed: finish it with the user-only `python3 -I scripts/workflow_retention.py remove item-1 --apply` in the repository; nothing was committed or needs committing
+  audit: /cwd/user/.local/state/workflow-manager/retention-audit.jsonl

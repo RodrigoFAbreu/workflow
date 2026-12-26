@@ -1,0 +1,34 @@
+=== c00
+report --json (in c00)
+prune a --json --ttl-days 30 (in c00)
+prune a --apply --json --ttl-days 30 (in c00)
+=== c01
+report --json (in c01)
+prune a b --json --ttl-days 30 (in c01)
+prune a --apply --json --ttl-days 30 (in c01)
+prune b --apply --json --ttl-days 30 (in c01)
+=== c02
+report --json (in c02)
+prune e d c b a --json --ttl-days 30 (in c02)
+prune e --apply --json --ttl-days 30 (in c02)
+prune d --apply --json --ttl-days 30 (in c02)
+prune c --apply --json --ttl-days 30 (in c02)
+prune b --apply --json --ttl-days 30 (in c02)
+prune a --apply --json --ttl-days 30 (in c02)
+=== c03
+report --json (in c03)
+prune a b c d e --json --ttl-days 30 (in c03)
+prune a --apply --json --ttl-days 30 (in c03)
+prune b --apply --json --ttl-days 30 (in c03)
+prune c --apply --json --ttl-days 30 (in c03)
+prune d --apply --json --ttl-days 30 (in c03)
+prune e --apply --json --ttl-days 30 (in c03)
+=== c04
+report --json (in c04)
+prune a --json --ttl-days 30 (in c04)
+prune a --apply --json --ttl-days 30 (in c04)
+=== c05
+report --json (in c05)
+prune a b --json --ttl-days 30 (in c05)
+prune a --apply --json --ttl-days 30 (in c05)
+prune b --apply --json --ttl-days 30 (in c05)

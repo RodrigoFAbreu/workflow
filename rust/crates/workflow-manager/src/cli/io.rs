@@ -24,17 +24,19 @@ pub(super) fn note(text: &str) -> Result<(), WorkflowError> {
     print_stderr(&os_args::escaped(&format!("{text}\n")))
 }
 
-/// Stdout. Python writes a byte of an argument that is not UTF-8 back to it as it was.
+/// Stdout. Python writes a byte of an argument or a variable that is not UTF-8 back to it as it
+/// was.
 pub(super) struct Output {
-    /// Each spelling such an argument has here, with its bytes.
+    /// Each spelling such text has here, with its bytes.
     raw: Vec<(String, Vec<u8>)>,
     failed: Option<std::io::Error>,
 }
 
 impl Output {
-    pub(super) fn new(argv: &[OsString]) -> Self {
+    /// `given` is what the user gave of what is printed: the arguments, and variables with a path.
+    pub(super) fn new(given: &[OsString]) -> Self {
         let mut raw = Vec::new();
-        for argument in argv.iter().filter(|a| a.to_str().is_none()) {
+        for argument in given.iter().filter(|a| a.to_str().is_none()) {
             raw.push((os_args::encode(argument), argument.as_bytes().to_vec()));
             for part in argument.as_bytes().split(|b| *b == b'/') {
                 if std::str::from_utf8(part).is_err() {
@@ -89,6 +91,14 @@ impl Output {
     /// `print(text, flush=True)`, which raises at once.
     pub(super) fn flushed_line(&mut self, text: &str) -> Result<(), WorkflowError> {
         self.put(&self.bytes(&format!("{text}\n")))
+    }
+
+    /// Fails like [`Output::flushed_line`] when anything written before was lost.
+    pub(super) fn refuse_lost(&self) -> Result<(), WorkflowError> {
+        match &self.failed {
+            Some(error) => Err(oserror(error, None, None)),
+            None => Ok(()),
+        }
     }
 
     pub(super) fn line(&mut self, text: &str) {

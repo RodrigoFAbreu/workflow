@@ -344,6 +344,23 @@ pub fn default_action(signal: Signal) -> io::Result<()> {
     checked(unsafe { sigaction(signal as c_int, &action, std::ptr::null_mut()) }).map(drop)
 }
 
+extern "C" fn on_file_size(_signal: c_int) {}
+
+/// Let a write beyond the limit on file sizes fail with `EFBIG`, as Python does, instead of ending
+/// this process. A handler, because a program started later gets the default action back.
+pub fn outlive_file_size_limit() -> io::Result<()> {
+    let action = SigAction {
+        handler: on_file_size as extern "C" fn(c_int) as usize,
+        mask: [0; 16],
+        flags: SA_RESTART,
+        restorer: 0,
+    };
+    // SAFETY: `action` has the C layout and outlives the call; the handler has the signature
+    // that flags without SA_SIGINFO ask for, and does nothing.
+    checked(unsafe { sigaction(Signal::FileSize as c_int, &action, std::ptr::null_mut()) })
+        .map(drop)
+}
+
 /// End this process as SIGINT ends one that does not handle it. It returns only if the signal
 /// did not end the process, because it is blocked for instance.
 pub fn end_by_sigint() -> io::Result<()> {

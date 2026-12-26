@@ -1,0 +1,52 @@
+{
+  "kind": "retention_cleanup_run",
+  "schema_version": 1,
+  "repository": "/cwd/target",
+  "run_id": "<run-1>",
+  "policy_digest": "8b31a93ae64c07d30813aa0c1f72116b8352f4c2ce2a0038edfaecf6f4c943df",
+  "plan_digest": null,
+  "outcome": "stopped",
+  "items": [],
+  "done": 0,
+  "total": 0,
+  "stopped": {
+    "step": "prune",
+    "item_id": "old-2",
+    "engine_code": "busy",
+    "error": "retention prune: old-2: the engine refused the apply for old-2 (busy): it is busy",
+    "next_step": "wait"
+  },
+  "thresholds_reached": [],
+  "exit_code": 1,
+  "audit": {
+    "path": "/cwd/user/.local/state/workflow-manager/retention-audit.jsonl",
+    "lines_written": 3,
+    "error": null
+  },
+  "prune": {
+    "enabled": true,
+    "outcome": "stopped",
+    "ttl_days": 30,
+    "max_per_run": 5,
+    "plan_digest": "b6d7fbb2172968faf869ad207a7848e825914181bce956fbfd7cab9a4ba6b16b",
+    "ids": [
+      "old-1",
+      "old-2"
+    ],
+    "results": [
+      {
+        "id": "old-1",
+        "result": "done",
+        "engine_code": null,
+        "error": null
+      },
+      {
+        "id": "old-2",
+        "result": "stopped",
+        "engine_code": "busy",
+        "error": "retention prune: old-2: the engine refused the apply for old-2 (busy): it is busy"
+      }
+    ],
+    "skipped": []
+  }
+}

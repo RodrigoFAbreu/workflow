@@ -66,11 +66,11 @@ pub(crate) const OPS: &[(&str, Op)] = &[
     }),
 ];
 
-fn int(number: impl ToString) -> Value {
+pub(crate) fn int(number: impl ToString) -> Value {
     Value::Int(number.to_string())
 }
 
-fn number(given: &Value) -> Checked<u64> {
+pub(crate) fn number(given: &Value) -> Checked<u64> {
     match given {
         Value::Int(digits) => digits.parse().map_err(|_| BadRequest(digits.clone())),
         _ => Err(BadRequest("expected a number".to_owned())),
@@ -81,7 +81,7 @@ fn is_true(call: &Value, key: &str) -> bool {
     matches!(of(call, key), Value::Bool(true))
 }
 
-fn path(call: &Value, key: &str) -> Checked<PathBuf> {
+pub(crate) fn path(call: &Value, key: &str) -> Checked<PathBuf> {
     text(of(call, key)).map(bytes_path)
 }
 
@@ -308,7 +308,7 @@ fn runs(call: &Value) -> Checked<Value> {
         events.push(Value::List(vec![
             str(event.step.as_str()),
             str(event.item_id),
-            str(event.result),
+            str(event.result.as_str()),
             optional(event.engine_code),
             optional(event.text),
         ]));

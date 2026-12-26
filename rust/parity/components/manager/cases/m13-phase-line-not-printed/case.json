@@ -1,0 +1,1108 @@
+{
+ "id": "m13-phase-line-not-printed",
+ "kind": "function",
+ "function": {
+  "python": "retention_prune_wrappers.phases",
+  "rust_op": "retention_prune.phases",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m13_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/c00/engine.py",
+    "limits": {
+     "cleanup": true,
+     "prune": true,
+     "keep_recent": 3,
+     "ttl_days": 30,
+     "prune_max_per_run": 5
+    },
+    "observer": {},
+    "audit_where": "/the/file",
+    "stops_at": 1
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/c01/engine.py",
+    "limits": {
+     "cleanup": true,
+     "prune": true,
+     "keep_recent": 3,
+     "ttl_days": 30,
+     "prune_max_per_run": 5
+    },
+    "observer": {},
+    "audit_where": "/the/file",
+    "stops_at": 2
+   },
+   {
+    "target": "c02/t",
+    "script": "{W}/c02/engine.py",
+    "limits": {
+     "cleanup": true,
+     "prune": true,
+     "keep_recent": 3,
+     "ttl_days": 30,
+     "prune_max_per_run": 5
+    },
+    "observer": {},
+    "audit_where": "/the/file",
+    "stops_at": 3
+   },
+   {
+    "target": "c03/t",
+    "script": "{W}/c03/engine.py",
+    "limits": {
+     "cleanup": true,
+     "prune": true,
+     "keep_recent": 3,
+     "ttl_days": 30,
+     "prune_max_per_run": 5
+    },
+    "observer": {},
+    "audit_where": "/the/file",
+    "stops_at": 1
+   },
+   {
+    "target": "c04/t",
+    "script": "{W}/c04/engine.py",
+    "limits": {
+     "cleanup": true,
+     "prune": true,
+     "keep_recent": 3,
+     "ttl_days": 30,
+     "prune_max_per_run": 5
+    },
+    "observer": {},
+    "audit_where": "/the/file",
+    "stops_at": 1
+   },
+   {
+    "target": "c05/t",
+    "script": "{W}/c05/engine.py",
+    "limits": {
+     "cleanup": true,
+     "prune": true,
+     "keep_recent": 3,
+     "ttl_days": 30,
+     "prune_max_per_run": 5
+    },
+    "observer": {},
+    "audit_where": "/the/file",
+    "stops_at": 1
+   },
+   {
+    "target": "c06/t",
+    "script": "{W}/c06/engine.py",
+    "limits": {
+     "cleanup": true,
+     "prune": true,
+     "keep_recent": 3,
+     "ttl_days": 30,
+     "prune_max_per_run": 5
+    },
+    "observer": {},
+    "audit_where": "/the/file",
+    "stops_at": 2
+   },
+   {
+    "target": "c07/t",
+    "script": "{W}/c07/engine.py",
+    "limits": {
+     "cleanup": true,
+     "prune": true,
+     "keep_recent": 3,
+     "ttl_days": 30,
+     "prune_max_per_run": 5
+    },
+    "observer": {
+     "at": 2,
+     "cause": "no space",
+     "step": "make room"
+    },
+    "audit_where": "/the/file",
+    "stops_at": 1
+   },
+   {
+    "target": "c08/t",
+    "script": "{W}/c08/engine.py",
+    "limits": {
+     "cleanup": true,
+     "prune": true,
+     "keep_recent": 3,
+     "ttl_days": 30,
+     "prune_max_per_run": 5
+    },
+    "observer": {
+     "at": 2,
+     "cause": "no space",
+     "step": "make room"
+    },
+    "audit_where": "/the/file",
+    "stops_at": 2
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "archives": [
+      "a",
+      "b",
+      "c"
+     ],
+     "engine": {
+      "report": {
+       "schema_version": 1,
+       "kind": "retention-report",
+       "complete": true,
+       "read_errors": [],
+       "repository": "o/r",
+       "archive_dir": "/a",
+       "ttl_days": 30,
+       "keep_recent": 3,
+       "finished": [
+        {
+         "work_item_id": "a",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "b",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "c",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        }
+       ],
+       "kept_recent": [],
+       "not_finished": [],
+       "removing": [],
+       "generated_at": "2026-06-30T12:00:00Z",
+       "totals": {
+        "finished": 3,
+        "finished_folder_bytes": 0,
+        "archives": 0,
+        "prunable": 0
+       },
+       "archives": [
+        {
+         "work_item_id": "a",
+         "name": "a.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-01T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "b",
+         "name": "b.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-02T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "c",
+         "name": "c.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-03T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        }
+       ]
+      },
+      "answers": {}
+     },
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": true,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 5
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "archives": [
+      "a",
+      "b",
+      "c"
+     ],
+     "engine": {
+      "report": {
+       "schema_version": 1,
+       "kind": "retention-report",
+       "complete": true,
+       "read_errors": [],
+       "repository": "o/r",
+       "archive_dir": "/a",
+       "ttl_days": 30,
+       "keep_recent": 3,
+       "finished": [
+        {
+         "work_item_id": "a",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "b",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "c",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        }
+       ],
+       "kept_recent": [],
+       "not_finished": [],
+       "removing": [],
+       "generated_at": "2026-06-30T12:00:00Z",
+       "totals": {
+        "finished": 3,
+        "finished_folder_bytes": 0,
+        "archives": 0,
+        "prunable": 0
+       },
+       "archives": [
+        {
+         "work_item_id": "a",
+         "name": "a.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-01T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "b",
+         "name": "b.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-02T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "c",
+         "name": "c.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-03T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        }
+       ]
+      },
+      "answers": {}
+     },
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": true,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 5
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "c02",
+    {
+     "archives": [
+      "a",
+      "b",
+      "c"
+     ],
+     "engine": {
+      "report": {
+       "schema_version": 1,
+       "kind": "retention-report",
+       "complete": true,
+       "read_errors": [],
+       "repository": "o/r",
+       "archive_dir": "/a",
+       "ttl_days": 30,
+       "keep_recent": 3,
+       "finished": [
+        {
+         "work_item_id": "a",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "b",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "c",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        }
+       ],
+       "kept_recent": [],
+       "not_finished": [],
+       "removing": [],
+       "generated_at": "2026-06-30T12:00:00Z",
+       "totals": {
+        "finished": 3,
+        "finished_folder_bytes": 0,
+        "archives": 0,
+        "prunable": 0
+       },
+       "archives": [
+        {
+         "work_item_id": "a",
+         "name": "a.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-01T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "b",
+         "name": "b.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-02T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "c",
+         "name": "c.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-03T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        }
+       ]
+      },
+      "answers": {}
+     },
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": true,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 5
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "c03",
+    {
+     "archives": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "report": {
+       "schema_version": 1,
+       "kind": "retention-report",
+       "complete": true,
+       "read_errors": [],
+       "repository": "o/r",
+       "archive_dir": "/a",
+       "ttl_days": 30,
+       "keep_recent": 3,
+       "finished": [
+        {
+         "work_item_id": "a",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "b",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        }
+       ],
+       "kept_recent": [],
+       "not_finished": [],
+       "removing": [],
+       "generated_at": "2026-06-30T12:00:00Z",
+       "totals": {
+        "finished": 2,
+        "finished_folder_bytes": 0,
+        "archives": 0,
+        "prunable": 0
+       },
+       "archives": [
+        {
+         "work_item_id": "a",
+         "name": "a.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-01T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "b",
+         "name": "b.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-02T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        }
+       ]
+      },
+      "answers": {
+       "report": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": true,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 5
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "c04",
+    {
+     "archives": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "report": {
+       "schema_version": 1,
+       "kind": "retention-report",
+       "complete": true,
+       "read_errors": [],
+       "repository": "o/r",
+       "archive_dir": "/a",
+       "ttl_days": 30,
+       "keep_recent": 3,
+       "finished": [
+        {
+         "work_item_id": "a",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "b",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        }
+       ],
+       "kept_recent": [],
+       "not_finished": [],
+       "removing": [],
+       "generated_at": "2026-06-30T12:00:00Z",
+       "totals": {
+        "finished": 2,
+        "finished_folder_bytes": 0,
+        "archives": 0,
+        "prunable": 0
+       },
+       "archives": [
+        {
+         "work_item_id": "a",
+         "name": "a.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-01T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "b",
+         "name": "b.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-02T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        }
+       ]
+      },
+      "answers": {
+       "dry-run": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": true,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 5
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "c05",
+    {
+     "archives": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "report": {
+       "schema_version": 1,
+       "kind": "retention-report",
+       "complete": true,
+       "read_errors": [],
+       "repository": "o/r",
+       "archive_dir": "/a",
+       "ttl_days": 30,
+       "keep_recent": 3,
+       "finished": [
+        {
+         "work_item_id": "a",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "b",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        }
+       ],
+       "kept_recent": [],
+       "not_finished": [],
+       "removing": [],
+       "generated_at": "2026-06-30T12:00:00Z",
+       "totals": {
+        "finished": 2,
+        "finished_folder_bytes": 0,
+        "archives": 0,
+        "prunable": 0
+       },
+       "archives": [
+        {
+         "work_item_id": "a",
+         "name": "a.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-01T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "b",
+         "name": "b.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-02T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        }
+       ]
+      },
+      "answers": {
+       "apply b": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": true,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 5
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "c06",
+    {
+     "archives": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "report": {
+       "schema_version": 1,
+       "kind": "retention-report",
+       "complete": true,
+       "read_errors": [],
+       "repository": "o/r",
+       "archive_dir": "/a",
+       "ttl_days": 30,
+       "keep_recent": 3,
+       "finished": [
+        {
+         "work_item_id": "a",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "b",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        }
+       ],
+       "kept_recent": [],
+       "not_finished": [],
+       "removing": [],
+       "generated_at": "2026-06-30T12:00:00Z",
+       "totals": {
+        "finished": 2,
+        "finished_folder_bytes": 0,
+        "archives": 0,
+        "prunable": 0
+       },
+       "archives": [
+        {
+         "work_item_id": "a",
+         "name": "a.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-01T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "b",
+         "name": "b.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-02T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        }
+       ]
+      },
+      "answers": {
+       "apply b": {
+        "exit": 2,
+        "stderr": "error: busy: it is busy\nnext step: wait\n"
+       }
+      }
+     },
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": true,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 5
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "c07",
+    {
+     "archives": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "report": {
+       "schema_version": 1,
+       "kind": "retention-report",
+       "complete": true,
+       "read_errors": [],
+       "repository": "o/r",
+       "archive_dir": "/a",
+       "ttl_days": 30,
+       "keep_recent": 3,
+       "finished": [
+        {
+         "work_item_id": "a",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "b",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        }
+       ],
+       "kept_recent": [],
+       "not_finished": [],
+       "removing": [],
+       "generated_at": "2026-06-30T12:00:00Z",
+       "totals": {
+        "finished": 2,
+        "finished_folder_bytes": 0,
+        "archives": 0,
+        "prunable": 0
+       },
+       "archives": [
+        {
+         "work_item_id": "a",
+         "name": "a.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-01T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "b",
+         "name": "b.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-02T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        }
+       ]
+      },
+      "answers": {}
+     },
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": true,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 5
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "c08",
+    {
+     "archives": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "report": {
+       "schema_version": 1,
+       "kind": "retention-report",
+       "complete": true,
+       "read_errors": [],
+       "repository": "o/r",
+       "archive_dir": "/a",
+       "ttl_days": 30,
+       "keep_recent": 3,
+       "finished": [
+        {
+         "work_item_id": "a",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        },
+        {
+         "work_item_id": "b",
+         "review_folder": {
+          "present": false,
+          "tracked_files": 0,
+          "bytes": 0
+         },
+         "archive": {
+          "present": true,
+          "readable": true
+         },
+         "last_transition": "2026-01-01T00:00:00Z"
+        }
+       ],
+       "kept_recent": [],
+       "not_finished": [],
+       "removing": [],
+       "generated_at": "2026-06-30T12:00:00Z",
+       "totals": {
+        "finished": 2,
+        "finished_folder_bytes": 0,
+        "archives": 0,
+        "prunable": 0
+       },
+       "archives": [
+        {
+         "work_item_id": "a",
+         "name": "a.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-01T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        },
+        {
+         "work_item_id": "b",
+         "name": "b.tar.zst",
+         "bytes": 5242880,
+         "modified": "2026-01-02T00:00:00Z",
+         "age_days": 90,
+         "item": "finished",
+         "prunable": true
+        }
+       ]
+      },
+      "answers": {}
+     },
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": true,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 5
+      }
+     },
+     "adopted": "unattended"
+    }
+   ]
+  ]
+ }
+}

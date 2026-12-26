@@ -27,6 +27,7 @@ mod parity_retention;
 mod parity_retention_alert;
 mod parity_retention_cleanup;
 mod parity_retention_policy;
+mod parity_retention_prune;
 mod parity_source;
 mod parity_transport;
 mod pyops;
