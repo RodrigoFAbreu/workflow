@@ -40,6 +40,14 @@ MUTANTS = [
      "} else if !review.bundle.join(MANIFEST).is_file() {", "paired:p7-functional-inherited-manifest"),
     ("wrong-stage-finalize", SOURCE, '                review.stage,\n            ];',
      '                "implementation",\n            ];', "finalize-plan-damaged-archive"),
+    ("output-only-at-the-end", SOURCE, "        self.flush().map_err(|error| {\n            self.out\n",
+     "        Ok(()).map_err(|error: io::Error| {\n            self.out\n", "output-plan-closed-pipe"),
+    ("output-only-at-the-end-in-place", SOURCE, "        self.flush().map_err(|error| {\n            self.out\n",
+     "        Ok(()).map_err(|error: io::Error| {\n            self.out\n", "output-implementation-full"),
+    ("closing-words-end-like-python", SOURCE, "Some(EPIPE) => 128 + 13,",
+     "Some(EPIPE) => i32::from(crate::UNWRITTEN_STATUS),", "output-flat-closed-pipe"),
+    ("every-start-failure-is-a-missing-git", SOURCE, "RunFailure::Spawn(error) if error.errno != SpawnError::ENOENT =>",
+     "RunFailure::Spawn(error) if error.errno < 0 =>", "copy-intent-too-many-functional-review"),
 ]
 
 

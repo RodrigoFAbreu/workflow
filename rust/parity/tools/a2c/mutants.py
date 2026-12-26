@@ -51,6 +51,13 @@ MUTANTS = (
         'Some(ctx.opts.get("--superseded").expect("required option"))',
         "a2c-recover-superseded-mismatch",
     ),
+    (
+        "generation-answers-with-an-older-record",
+        "step_a2c/generation.rs",
+        'Err(error) if error.class_name() == "MissingWorkItemArtifactsDeclarationError" => {',
+        "Err(_) => {",
+        "a2c-generation-recorded-then-protected",
+    ),
 )
 
 

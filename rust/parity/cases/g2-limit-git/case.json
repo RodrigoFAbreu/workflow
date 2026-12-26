@@ -1,0 +1,49 @@
+{
+  "id": "g2-limit-git",
+  "description": "the output of git diff exceeds the limit: Bash names git, 153",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "HEAD",
+      "functional-review"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "HEAD",
+      "functional-review"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "message": "base",
+        "files": {
+          ".gitignore": "/.ai-review/\n",
+          "old.txt": "old\n"
+        }
+      }
+    ],
+    "untracked": {
+      "new.txt": "new\n",
+      "large": "a line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\na line of the new file\n"
+    }
+  },
+  "normalize": [
+    {
+      "name": "utc-now",
+      "where": "file:.ai-review/current/CHANGED_FILES.txt:re:^generated:"
+    }
+  ],
+  "env": {
+    "PARITY_G2_FILE_LIMIT": "1024"
+  }
+}

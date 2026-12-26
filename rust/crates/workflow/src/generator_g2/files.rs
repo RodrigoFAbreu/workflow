@@ -1,8 +1,8 @@
 //! File operations and archive assembly in shell execution order.
 
 use super::{
-    io_message, is_link, nul_fields, status, substitution, Review, Shell, Step, AMENDMENT, ARCHIVE,
-    CHANGES, CONFLICTING_PATHSPEC_ENV,
+    io_message, is_link, nul_fields, status, substitution, Review, Shell, Step, Written, AMENDMENT,
+    ARCHIVE, CHANGES, CONFLICTING_PATHSPEC_ENV, COPY_CHANGED, COPY_CONTEXT, EFBIG, SIGXFSZ,
 };
 use std::ffi::{OsStr, OsString};
 use std::fs::{self, DirBuilder, File, OpenOptions};
@@ -27,12 +27,16 @@ impl Shell<'_> {
         )
     }
 
+    /// What `echo` writes into a file. The limit on file sizes ends the script by a signal, silently.
     pub(super) fn write(
         &mut self,
         out: &mut File,
         body: impl FnOnce(&mut File) -> io::Result<()>,
     ) -> Step {
-        body(out).map_err(|error| self.error(format!("write error: {}", io_message(&error))))
+        body(out).map_err(|error| match error.raw_os_error() {
+            Some(EFBIG) => 128 + SIGXFSZ,
+            _ => self.error(format!("write error: {}", io_message(&error))),
+        })
     }
 
     pub(super) fn mkdir(&mut self, path: &Path, line: usize) -> Step {
@@ -114,7 +118,13 @@ impl Shell<'_> {
         }
     }
 
-    pub(super) fn copy(&mut self, src: &Path, dest: &Path, no_follow: bool) -> Step {
+    pub(super) fn copy(
+        &mut self,
+        src: &Path,
+        dest: &Path,
+        no_follow: bool,
+        command: &Written,
+    ) -> Step {
         let target;
         let dest = if dest.is_dir() {
             target = dest.join(src.file_name().expect("copy source has a name"));
@@ -159,9 +169,11 @@ impl Shell<'_> {
             .truncate(true)
             .open(dest)
             .map_err(|error| self.utility_error("cp: cannot create regular file ", dest, &error))?;
-        io::copy(&mut source, &mut output)
-            .map_err(|error| self.utility_error("cp: error writing ", dest, &error))?;
-        Ok(())
+        match io::copy(&mut source, &mut output) {
+            Ok(_) => Ok(()),
+            Err(error) if error.raw_os_error() == Some(EFBIG) => Err(self.over_limit(command)),
+            Err(error) => Err(self.utility_error("cp: error writing ", dest, &error)),
+        }
     }
 
     pub(super) fn copy_changed(&mut self, review: &Review<'_>) -> Step {
@@ -196,7 +208,7 @@ impl Shell<'_> {
                 }
             }
             if path.is_file() {
-                self.copy_into_files(&review.files, path, false, 622)?;
+                self.copy_into_files(&review.files, path, false, 622, &COPY_CHANGED)?;
             }
         }
         Ok(())
@@ -257,7 +269,7 @@ impl Shell<'_> {
                 self.warn_context(&substitution(real.stdout), path);
                 continue;
             }
-            self.copy_into_files(&review.files, path, true, 697)?;
+            self.copy_into_files(&review.files, path, true, 697, &COPY_CONTEXT)?;
         }
         Ok(())
     }
@@ -312,7 +324,14 @@ impl Shell<'_> {
         self.error(path.as_os_str().as_bytes());
     }
 
-    fn copy_into_files(&mut self, files: &Path, src: &Path, no_follow: bool, line: usize) -> Step {
+    fn copy_into_files(
+        &mut self,
+        files: &Path,
+        src: &Path,
+        no_follow: bool,
+        line: usize,
+        command: &Written,
+    ) -> Step {
         let bytes = src.as_os_str().as_bytes();
         let base = bytes
             .iter()
@@ -322,7 +341,7 @@ impl Shell<'_> {
         // in a directory name is removed before mkdir, but not from the cp path.
         let parent = OsString::from_vec(substitution(base.to_vec()));
         self.mkdir(&files.join(parent), line)?;
-        self.copy(src, &files.join(src), no_follow)
+        self.copy(src, &files.join(src), no_follow, command)
     }
 
     pub(super) fn write_archive(&mut self, review: &Review<'_>) -> Step<PathBuf> {
@@ -494,6 +513,7 @@ mod mkdir_tests {
         let mut shell = Shell {
             git: &git,
             out: Output::default(),
+            sink: &mut |_| unreachable!(),
             cwd: None,
             prog: OsStr::new("script"),
         };
@@ -508,6 +528,7 @@ mod mkdir_tests {
         let mut shell = Shell {
             git: &git,
             out: Output::default(),
+            sink: &mut |_| unreachable!(),
             cwd: None,
             prog: OsStr::new("script"),
         };
@@ -523,6 +544,7 @@ mod mkdir_tests {
         let mut shell = Shell {
             git: &git,
             out: Output::default(),
+            sink: &mut |_| unreachable!(),
             cwd: None,
             prog: OsStr::new("script"),
         };

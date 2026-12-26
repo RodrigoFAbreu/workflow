@@ -57,13 +57,13 @@ temporary paths and freshly minted identifiers.
 | `a2c-observe-*` | 9 | Entry, baseline, already released, live guard, and conflicting state and claim observations. |
 | `a2c-release-*` | 10 | Both baselines, repeated release, missing and stale confirmations, live guard, foreign claim, and a commit after start. |
 | `a2c-self-review-*` | 10 | Transition, no-op, pending transition, outstanding checkpoint, wrong phase, commit and validator failures, a missing `last_transition`, and a committed state that is not JSON. |
-| `a2c-generation-*` | 25 | Both stages, legacy version, PR key, ordinary and same-content rounds, scoped staging, source and interval refusals, both retry windows, a committed state that is not JSON, a missing base commit, and a duplicated record trailer. |
+| `a2c-generation-*` | 31 | Both stages, legacy version, PR key, ordinary and same-content rounds, scoped staging, source and interval refusals, both retry windows, a committed state that is not JSON, a missing base commit, a duplicated record trailer, and a repeated call after a recorded round, with and without later commits (`tools/a2c/gen_cases.py`). |
 | `a2c-resume-*` | 18 | Confirmations, lifecycle and registry refusals, stale approval, scoped commit, pending resume, and rollback. |
 | `a2c-diagnose-*` | 17 | Reachable phases, excluded history, missing record, protected content, merge, ambiguous record, stale recovered bundle, and a recovery commit that changes another path. |
 | `a2c-recover-*` | 12 | Confirmations, scoped supersession, pending state, commit and staging failures, and superseded record values. |
 
-Both parity modes match 141 cases byte for byte after fixture normalization and match the pinned
-outputs for 14 registered divergences.
+Both parity modes match 145 cases byte for byte after fixture normalization and match the pinned
+outputs for 16 registered divergences.
 
 ## Registered differences
 
@@ -73,11 +73,11 @@ outputs for 14 registered divergences.
 | `DIV-OQ2-PENDING-CHECKPOINT-COMPLETION` | 2 | The step commits the recognized pending completion. Python bumps the revision again. |
 | `DIV-OQ2-PENDING-SELF-REVIEW` | 1 | The step commits the pending phase change. Python returns a no-op. |
 | `DIV-OQ2-PENDING-BUNDLE-GENERATION` | 1 | The step commits the pending generation record. Python refuses the advanced phase. |
-| `DIV-OQ2-ALREADY-RECORDED-GENERATION` | 1 | The step returns the durable generation record. Python refuses the advanced phase. |
+| `DIV-OQ2-ALREADY-RECORDED-GENERATION` | 3 | The step returns the durable generation record while it is `HEAD`, by the rule of `verify_implementation_provenance_interval`. Python refuses the advanced phase, as the step does once another commit follows the record. |
 | `DIV-OQ2-PENDING-IMPLEMENTATION-RESUME` | 1 | The step commits the pending resume with the supplied confirmation. Python refuses the advanced phase. |
 | `DIV-OQ2-RECOVERED-BUNDLE-STALE` | 1 | Diagnosis reports the need to regenerate the bundle. Python reports that there is nothing to recover. |
 
-The mutation check builds in a temporary scratch copy. Five cases reject five independent changes
+The mutation check builds in a temporary scratch copy. Six cases reject six independent changes
 to release confirmation, checkpoint durability, the supersession trailer, the resume confirmation
-body, and provenance recovery. Run it with
+body, provenance recovery, and the place of a recorded generation. Run it with
 `python3 rust/parity/tools/a2c/mutants.py <scratch-directory>`.

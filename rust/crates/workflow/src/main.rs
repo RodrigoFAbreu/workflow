@@ -62,6 +62,13 @@ const PANIC_STATUS: i32 = 1;
 /// Python's exit status when it cannot flush stdout at exit.
 const UNWRITTEN_STATUS: u8 = 120;
 
+/// What Python says on stderr when it cannot flush stdout at exit.
+pub(crate) fn unwritten(error: &std::io::Error) -> String {
+    let class = oserror_class(error.raw_os_error().unwrap_or(0));
+    let text = oserror_text(error, None, None);
+    format!("Exception ignored while flushing sys.stdout:\n{class}: {text}\n")
+}
+
 /// Run `body` and map a panic to [`PANIC_STATUS`] with empty stdout and stderr (the default
 /// panic hook has already written its message to stderr).
 fn guard(body: impl FnOnce() -> generator_g1::Output) -> generator_g1::Output {
@@ -136,12 +143,7 @@ fn emit(out: &generator_g1::Output) -> ExitCode {
     let status = match written {
         Ok(()) => u8::try_from(out.status).unwrap_or(1),
         Err(error) => {
-            let class = oserror_class(error.raw_os_error().unwrap_or(0));
-            let text = oserror_text(&error, None, None);
-            let _ = writeln!(
-                stderr,
-                "Exception ignored while flushing sys.stdout:\n{class}: {text}"
-            );
+            let _ = stderr.write_all(unwritten(&error).as_bytes());
             UNWRITTEN_STATUS
         }
     };
