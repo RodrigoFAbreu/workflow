@@ -370,7 +370,7 @@ def generator_cases():
     cli("generate-gen-inherited-fd", "generate",
         files=files_for({"file": FILE, "generator": ["./fds.py"]}) | {
             "fds.py": "#!/usr/bin/env python3\nimport os\nprint(sorted(os.listdir('/proc/self/fd')))\nraise SystemExit(4)\n"},
-        prelude="chmod +x fds.py; exec 7>/dev/null", defect="DIV-SPAWN-INHERITED-FDS")
+        prelude="chmod +x fds.py; exec 7>/dev/null")
     for command in ("generate", "accept"):
         args = [command] if command == "generate" else [command, "alpha"]
         cli(command + "-gen-sigint", *args,

@@ -200,6 +200,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
     - `kill` and `waitpid(WNOHANG)` for one process id; an id below 1 is refused before the call;
     - `fcntl` with `F_SETFD` and `F_DUPFD`, with which the launcher (D-034) keeps descriptors from the program that it becomes, or gives it one;
     - `prctl`, only to ask whether the process is a child subreaper and to change that.
+  - Added for every program (both lanes, 2026-12-26): `fcntl` with `F_GETFD` and `F_SETFD` also serves `keep_open_files`, which a program calls before it starts another one, so that inherited files stay out of it as with Python's `close_fds`, and `sysconf` gives the limit of open files for where `/proc` is missing.
   - Added for the Controller's live display (slice C22): `localtime_r`, because the time zone rules are the C library's and Python shows local times with it; `fcntl(F_GETPIPE_SZ)` and `ioctl(FIONREAD)`, which tell how full a pipe is, so that a slow reader never blocks the Controller.
   - Added for both programs: `getuid` and `geteuid`, which cannot fail and which `std` does not have.
 - Amendment (both lanes, 2026-12-24): `outlive_file_size_limit` gives SIGXFSZ a handler that does nothing, so that a write beyond the limit on file sizes fails with `EFBIG` as in Python, which ignores the signal. It is a handler because a program started later then gets the default action back, as Python's `subprocess` gives it. The Manager's and the Workflow's `main` call it once, before any command runs.
