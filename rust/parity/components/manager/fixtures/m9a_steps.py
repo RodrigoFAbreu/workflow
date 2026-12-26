@@ -3,12 +3,16 @@
 A step is a JSON list. A path is relative to the working directory; one that starts with `b:` holds
 `\\xNN` escapes of bytes.
 
-    ["release", VERSION, {...}]     a synthetic release with the retention scripts in source/
+    ["release", VERSION, {...}]     a synthetic release with the retention scripts in source/; with
+                                    "engine" the script is m12_engine.py
     ["unpack", VERSION, FOLDER]     that release's directory, for --release-dir
     ["install", ORACLE, VERSION]    the published Manager bootstraps target/ from source/, committed
-    ["policy", ORACLE, MODE, {...}] an adopted retention policy with these thresholds, committed
+    ["policy", ORACLE, MODE, {...}, {...}]
+                                    an adopted retention policy with these thresholds, committed; the
+                                    last object, optional, is its unattended part
     ["write", PATH, TEXT]  ["append", PATH, TEXT]  ["remove", PATH]  ["mkdir", PATH]
     ["link", PATH, TO]     ["move", FROM, TO]      ["chmod", PATH, "MODE"]
+    ["age", PATH]                   the file was last written in 2001
     ["record", {FIELD: VALUE}]      the installation record with these fields
     ["manifest", PATH, {...}]       a JSON file with these fields changed
     ["checkout", NAME, KIND]        a Git checkout of the Manager: tagged, dirty or untagged
@@ -53,7 +57,8 @@ def decoded(text):
 def release(version, options):
     like = "90.1.0"
     files = dict(generate.FILES[like])
-    files["scripts/workflow_retention.py"] = (generate.DIST, False, SCRIPT)
+    files["scripts/workflow_retention.py"] = (
+        generate.DIST, False, (HERE / "m12_engine.py").read_text("utf-8") if options.get("engine") else SCRIPT)
     files["scripts/workflow_forge.py"] = (generate.DIST, False, "# the forge\n")
     generate.FILES[version], generate.TEMPLATES[version] = files, generate.TEMPLATES[like]
     generate.BLOCKS[version] = generate.BLOCKS[like]
@@ -111,12 +116,15 @@ from workflow_manager import retention_policy as policy
 
 target = Path("target")
 state = policy.usable_policy(target)
-policy.apply(target, state, policy.sentence(state.digest))
+sentence = policy.unattended_sentence if "unattended" in state.policy else policy.sentence
+policy.apply(target, state, sentence(state.digest))
 """
 
 
-def policy(oracle, mode, thresholds, commit):
+def policy(oracle, mode, thresholds, unattended, commit):
     found = {"schema_version": 1, "mode": mode, "thresholds": thresholds}
+    if unattended:
+        found["unattended"] = unattended
     write(Path("target/.workflow-manager/retention-policy.json"), (json.dumps(found) + "\n").encode())
     with tempfile.TemporaryDirectory() as temporary:
         oracle_run(oracle, ["-c", ADOPT, oracle], temporary)
@@ -146,7 +154,7 @@ def apply(text, commit):
     elif kind == "install":
         install(args[0], args[1], commit)
     elif kind == "policy":
-        policy(args[0], args[1], args[2], commit)
+        policy(args[0], args[1], args[2], args[3] if len(args) > 3 else None, commit)
     elif kind == "manifest":
         manifest = json.loads(Path(args[0]).read_bytes())
         write(Path(args[0]), json.dumps(manifest | args[1], indent=1).encode())
@@ -157,7 +165,9 @@ def apply(text, commit):
     elif kind == "commit":
         commit(Path("target"))
     elif kind == "git":
-        subprocess.run(["git", "-C", "target", *args], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # Quiet as in run_case.py: no tidying in the background.
+        quiet = ("-c", "maintenance.auto=false", "-c", "gc.auto=0")
+        subprocess.run(["git", *quiet, "-C", "target", *args], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
         path = Path(decoded(args[0]))
         if kind == "write":
@@ -174,5 +184,7 @@ def apply(text, commit):
             path.rename(decoded(args[1]))
         elif kind == "chmod":
             path.chmod(int(args[1], 8))
+        elif kind == "age":
+            os.utime(path, (1_000_000_000, 1_000_000_000))
         else:
             raise ValueError(f"no step {kind!r}")

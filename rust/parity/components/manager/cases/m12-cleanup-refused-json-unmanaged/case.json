@@ -1,0 +1,46 @@
+{
+ "id": "m12-cleanup-refused-json-unmanaged",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "plain",
+   "--still",
+   "--discard",
+   "target",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "retention-cleanup",
+   "target",
+   "--json"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "plain",
+   "--still",
+   "--discard",
+   "target",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "retention-cleanup",
+   "target",
+   "--json"
+  ]
+ }
+}

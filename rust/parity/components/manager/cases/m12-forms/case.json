@@ -1,0 +1,20 @@
+{
+ "id": "m12-forms",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.forms",
+  "rust_op": "retention_cleanup.forms",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   "item",
+   "a b",
+   "--apply",
+   "",
+   "\u00e9"
+  ]
+ ]
+}

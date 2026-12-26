@@ -44,7 +44,10 @@ before, to the bytes, the modes, the links and the modification times of the fil
 --scrub replaces what differs between two runs, in the output and in the files the command left:
 the working directory by /cwd, the random part of a temporary file's name by <random> and every
 time stamp of today's form, but the fixtures' own, by <utc-now>. Of Python's traceback only the last
-line stays, and the `.git` file of a worktree is named `git-file`, because a commit cannot hold it. --closed-stdout gives the command a pipe that nobody reads. --restore PATH makes a
+line stays, and the `.git` file of a worktree is named `git-file`, because a commit cannot hold it. --closed-stdout gives the command a pipe that nobody reads.
+--closing-stdout gives it one whose reader goes away when the file `close-stdout` appears; the file
+`closed-stdout` says that it is gone. --interruptible writes the command's process id to the file `pid`, for
+a script that sends it a Ctrl-C. --restore PATH makes a
 folder writable again after MODES has named it, so that it can be deleted.
 """
 import argparse
@@ -59,6 +62,8 @@ import stat
 import subprocess
 import sys
 import tarfile
+import tempfile
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -246,6 +251,27 @@ def limit_files(size):
     resource.setrlimit(resource.RLIMIT_FSIZE, (size, size))
 
 
+def read_until_closed(command, env, cwd):
+    """The run with a reader of its stdout that stops when it is told."""
+    with tempfile.TemporaryFile() as stderr:
+        process = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, stderr=stderr)
+        stdout, data = process.stdout, b""
+        os.set_blocking(stdout.fileno(), False)
+        while process.poll() is None:
+            closing = (cwd / "close-stdout").exists()  # asked first: what was printed before it is read
+            data += stdout.read() or b""
+            if closing:
+                stdout.close()
+                (cwd / "closed-stdout").touch()
+                process.wait()
+                break
+            time.sleep(0.01)
+        else:
+            data += stdout.read() or b""
+        stderr.seek(0)
+        return subprocess.CompletedProcess(command, process.returncode, data, stderr.read())
+
+
 def invoke(args, command, env, cwd, still):
     """One run of the Manager, with its output passed on."""
     before = exact(cwd) if still else None
@@ -260,6 +286,17 @@ def invoke(args, command, env, cwd, still):
             done = subprocess.run(command, env=env, stdout=writer, stderr=subprocess.PIPE)
         finally:
             os.close(writer)
+    elif args.closing_stdout:
+        done = read_until_closed(command, env, cwd)
+    elif args.interruptible:
+        # Whatever started this program may ignore the signal.
+        process = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL))
+        put(cwd / "pid.new", str(process.pid).encode(), 0o644)
+        (cwd / "pid.new").rename(cwd / "pid")
+        done = subprocess.CompletedProcess(command, None, *process.communicate())
+        done.returncode = process.returncode
+        (cwd / "pid").unlink()
     elif args.full_stderr:
         with open("/dev/full", "wb") as stderr:
             done = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=stderr)
@@ -338,6 +375,10 @@ def run(args):
         if now == was and root.name != ".git":
             shutil.rmtree(root, ignore_errors=True)
     for path in args.discard:
+        if path.startswith("b:"):
+            import m9a_steps
+
+            path = m9a_steps.decoded(path)
         shutil.rmtree(cwd / path, ignore_errors=True)
     report(cwd, "MODES", list(odd_modes(cwd)))
     report(cwd, "CHANGED", changed)
@@ -370,6 +411,8 @@ def main(argv=None):
     parser.add_argument("--still", action="store_true")
     parser.add_argument("--scrub", action="store_true")
     parser.add_argument("--closed-stdout", action="store_true")
+    parser.add_argument("--closing-stdout", action="store_true")
+    parser.add_argument("--interruptible", action="store_true")
     parser.add_argument("--restore", action="append", default=[], metavar="PATH")
     parser.add_argument("--full-stderr", action="store_true")
     parser.add_argument("--no-room", action="store_true")

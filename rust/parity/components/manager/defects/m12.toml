@@ -1,0 +1,25 @@
+# Differences between the Manager's retention_cleanup.py and retention_run.py and their port
+# (rust/parity/README.md, "Defect register").
+
+# Of the retention script's document too: it is refused, also when Python would ignore the field.
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = [
+  "m12-run-archive-lone-surrogate",
+  "m12-run-remove-lone-surrogate",
+  "m12-run-verify-lone-surrogate",
+]
+
+[[defect]]
+id = "DIV-INTERRUPT-TRACEBACK"
+kind = "divergence"
+description = "A Ctrl-C that no code handles ends both programs by SIGINT. Python prints its traceback first, the port prints nothing (D-034)."
+link = ""
+cases = ["m12-cleanup-interrupted-at-report"]
+
+[[defect]]
+id = "DIV-PATH-BYTE-TEXT"
+kind = "divergence"
+description = "When the name of the target, or of a folder on the way to it or to the home folder, is not UTF-8, stdout shows it with its own bytes, as Python does. A text of the retention script that spells such a name with escapes, such as t\\udce9, is shown with those bytes too, where Python prints the escape. Stderr is the same (D-006)."
+link = ""
+cases = []

@@ -1,0 +1,18 @@
+{
+ "id": "m12-confirmations-of-a-short-digest",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.confirmations",
+  "rust_op": "retention_cleanup.confirmations",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   "Run the retention cleanup 0123456789ab.",
+   "Run the retention cleanup abc."
+  ],
+  "abc"
+ ]
+}

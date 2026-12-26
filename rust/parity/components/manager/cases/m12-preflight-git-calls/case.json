@@ -1,0 +1,46 @@
+{
+ "id": "m12-preflight-git-calls",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.preflights",
+  "rust_op": "retention_cleanup.preflights",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "r",
+    {}
+   ],
+   [
+    "latin1",
+    "gitconfig",
+    "[filter \"b\"]\n\tclean = false\n[filter \"a\"]\n\tclean = false\n[filter \"B\"]\n\tclean = false\n[filter \"a.b\"]\n\tclean = false\n[filter \"a=b\"]\n\tclean = false\n[filter \"with space\"]\n\tclean = false\n[filter \"\u00c3\u00a9\"]\n\tclean = false\n[filter \"z\"]\n\tclean = false\n[filter \"\u00ef\u00bf\u00bf\"]\n\tclean = false\n[filter \"\u00f0\u0090\u0080\u0080\"]\n\tclean = false\n[filter \"\u00e9\"]\n\tsmudge = false\n[filter]\n\tplain = 1\n[filter \"\u00f0\u009f\"]\n\tx = 1\n"
+   ],
+   [
+    "standin",
+    [],
+    true
+   ]
+  ]
+ }
+}

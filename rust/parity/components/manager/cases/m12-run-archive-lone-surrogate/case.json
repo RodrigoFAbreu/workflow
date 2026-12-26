@@ -1,0 +1,90 @@
+{
+ "id": "m12-run-archive-lone-surrogate",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.runs",
+  "rust_op": "retention_cleanup.runs",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/c00/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/c01/engine.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ]
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "archive a": {
+        "stdout": "{\"work_item_id\": \"a\", \"kind\": \"retention-archive\", \"result\": {\"archived\": true}, \"x\": \"\\ud800\"}"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {
+       "archive a": {
+        "stdout": "{\"work_item_id\": \"\\udfff\"}"
+       }
+      }
+     },
+     "adopted": "ordinary"
+    }
+   ]
+  ]
+ },
+ "defect": "DIV-LONE-SURROGATE"
+}

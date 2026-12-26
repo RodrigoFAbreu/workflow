@@ -1,8 +1,10 @@
 //! `cli.py`: the command line. It reads the pins and the program's version from its caller.
 //!
-//! The commands that only read are here; [`write`] has those that change something.
-//! `retention-cleanup` and `package build` parse and are refused with [`NOT_PORTED`].
+//! The commands that only read are here; [`write`] has those that change something and
+//! [`cleanup`] has `retention-cleanup`. `package build` and `retention-cleanup --unattended` parse
+//! and are refused with [`NOT_PORTED`].
 
+mod cleanup;
 mod failure;
 mod io;
 mod parser;
@@ -61,6 +63,8 @@ const MANAGER_ROOT_DEPRECATION: &str =
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Ending {
     Status(u8),
+    /// The status of a command that handled a Ctrl-C and reported it: no other one replaces it.
+    Reported(u8),
     /// A Ctrl-C nothing handled.
     Interrupted,
 }
@@ -76,7 +80,7 @@ pub fn main_with(argv: Vec<OsString>, pins: &Pins, version: Option<&str>) -> Exi
         }
     };
     match run(argv, pins, version, &interrupts) {
-        Ending::Status(status) => ExitCode::from(status),
+        Ending::Status(status) | Ending::Reported(status) => ExitCode::from(status),
         // Every snapshot is gone: `run` has returned.
         Ending::Interrupted => end_unhandled(),
     }
@@ -92,9 +96,9 @@ pub fn run(
     let mut output = Output::new(&argv);
     let ending = invoke(&argv, pins, version, interrupts, &mut output);
     // A Ctrl-C that nothing saw still ends the run: it never becomes a success.
-    let ending = match interrupts.check() {
-        Ok(()) => ending,
-        Err(Interrupted) => Ending::Interrupted,
+    let ending = match (ending, interrupts.check()) {
+        (Ending::Reported(_), _) | (_, Ok(())) => ending,
+        (_, Err(Interrupted)) => Ending::Interrupted,
     };
     let ending = match output.flush_failure() {
         Some(failure) if ending != Ending::Interrupted => {
@@ -141,13 +145,8 @@ fn invoke(
         let message = "--json is only valid with --retention";
         return leave(parser.usage_error(message, &env).with_hint(hint), output);
     }
-    let unported = match options.command.as_str() {
-        "retention-cleanup" => Some("retention-cleanup"),
-        "package" if options.package_command != "verify" => Some("package build"),
-        _ => None,
-    };
-    if let Some(command) = unported {
-        io::error_line(&format!("workflow-manager: `{command}` is not ported yet"));
+    if options.command == "package" && options.package_command != "verify" {
+        io::error_line("workflow-manager: `package build` is not ported yet");
         return Ending::Status(NOT_PORTED);
     }
     crate::source::reset_logged_once();
@@ -175,6 +174,13 @@ fn invoke(
         "update" => cli.update(output),
         "uninstall" => cli.uninstall(output),
         "adopt-retention-policy" => cli.adopt_retention_policy(output),
+        "retention-cleanup" => {
+            return match cli.retention_cleanup(output) {
+                Ok(ending) => ending,
+                Err(Raised::Interrupted) => Ending::Interrupted,
+                Err(error) => cli.fail(error),
+            }
+        }
         _ => cli.package_verify(output),
     };
     match done {
@@ -260,7 +266,8 @@ struct Options {
     retention: bool,
     json: bool,
     force: bool,
-    /// `--confirm` of `adopt-retention-policy`.
+    unattended: bool,
+    /// `--confirm` of `adopt-retention-policy` and `retention-cleanup`.
     confirm: Option<String>,
     package_command: String,
     archive: PathBuf,
@@ -293,6 +300,7 @@ impl Options {
             retention: flag("retention"),
             json: flag("json"),
             force: flag("force"),
+            unattended: flag("unattended"),
             confirm: text("confirm"),
             package_command: text("package_command").unwrap_or_default(),
             archive: path("archive").unwrap_or_default(),

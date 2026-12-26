@@ -353,7 +353,7 @@ pub type Environment = BTreeMap<OsString, OsString>;
 /// The hermetic environment made from `inherited`.
 fn hermetic(
     mut env: Environment,
-    extra_config: &[(String, String)],
+    extra_config: &[(OsString, OsString)],
     drop_config_parameters: bool,
 ) -> Environment {
     for name in REPOSITORY_SELECTORS {
@@ -391,37 +391,48 @@ fn hermetic(
 /// another repository, plus the fixed settings and `extra_config`.
 pub fn git_env(
     target: &Path,
-    extra_config: &[(String, String)],
+    extra_config: &[(OsString, OsString)],
     drop_config_parameters: bool,
 ) -> Environment {
     hermetic(child_env(target), extra_config, drop_config_parameters)
 }
 
 /// A finished child's status, stdout and stderr.
-type Communicated = (i32, Vec<u8>, Vec<u8>);
+pub(crate) type Communicated = (i32, Vec<u8>, Vec<u8>);
+
+/// Why [`communicate`] has no result.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum NotRun {
+    Interrupted,
+    /// The program did not run or ran too long: the class of the exception Python raises.
+    Exception(&'static str),
+}
 
 /// `subprocess.run(..., capture_output=True, timeout=...)`: `Popen.returncode`, standard output
-/// and standard error. `None` when the program did not run or ran too long.
-fn communicate(
+/// and standard error.
+pub(crate) fn communicate(
     argv: &[OsString],
     env: &Environment,
     input: Option<Vec<u8>>,
     timeout: Duration,
     interrupts: &Interrupts,
-) -> Result<Option<Communicated>, Interrupted> {
+) -> Result<Communicated, NotRun> {
     let done = Process::new(&argv[0])
         .args(&argv[1..])
         .env(env)
         .input(input.map_or(Input::Inherit, Input::Bytes))
         .timeout(timeout)
         .run(interrupts);
-    let done = match done {
-        Err(Error::Interrupted) => return Err(Interrupted),
-        done => done.ok(),
+    let error = match done {
+        Ok(done) if done.timed_out => return Err(NotRun::Exception("TimeoutExpired")),
+        Ok(done) => return Ok((returncode(done.status), done.stdout, done.stderr)),
+        Err(Error::Interrupted) => return Err(NotRun::Interrupted),
+        Err(Error::Start(error)) => error.error,
+        Err(Error::Os(error)) => error,
     };
-    Ok(done
-        .filter(|done| !done.timed_out)
-        .map(|done| (returncode(done.status), done.stdout, done.stderr)))
+    // Only what Popen refuses before it starts anything has no number.
+    let class = error.raw_os_error().map_or("ValueError", os::oserror_class);
+    Err(NotRun::Exception(class))
 }
 
 /// The one Git entry point of the read-only paths. `raw` is for `-z` output that carries
@@ -454,8 +465,10 @@ pub fn run_git(
     };
     let timeout = Duration::from_secs(GIT_TIMEOUT_SECONDS);
     let argv = git_argv(repo, args);
-    let Some((code, stdout, stderr)) = communicate(&argv, &env, input, timeout, interrupts)? else {
-        return Ok(failed);
+    let (code, stdout, stderr) = match communicate(&argv, &env, input, timeout, interrupts) {
+        Ok(done) => done,
+        Err(NotRun::Interrupted) => return Err(Interrupted),
+        Err(NotRun::Exception(_)) => return Ok(failed),
     };
     let stdout = if raw {
         stdout.into_iter().map(char::from).collect()
@@ -1624,7 +1637,7 @@ mod tests {
         let started = Instant::now();
         let never = Interrupts::never();
         let run = communicate(&argv, &env, None, Duration::from_millis(100), &never);
-        assert_eq!(run, Ok(None));
+        assert_eq!(run, Err(NotRun::Exception("TimeoutExpired")));
         assert!(started.elapsed() < Duration::from_secs(4));
     }
 
@@ -1634,6 +1647,6 @@ mod tests {
         let env = environment(&[("PATH", "/bin")]);
         let never = Interrupts::never();
         let run = communicate(&argv, &env, None, Duration::from_secs(5), &never).unwrap();
-        assert_eq!(run.map(|(code, ..)| code), Some(-9));
+        assert_eq!(run.0, -9);
     }
 }

@@ -1,0 +1,101 @@
+{
+ "id": "m12-preflight-targets",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.preflights",
+  "rust_op": "retention_cleanup.preflights",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t/"
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "./r/../r/t"
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "{W}/r/t"
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "it's/t"
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "absent"
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r"
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "r/t/tracked"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "r",
+    {}
+   ],
+   [
+    "repository",
+    "it's",
+    {}
+   ]
+  ]
+ }
+}

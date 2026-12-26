@@ -6,6 +6,7 @@ use std::os::unix::ffi::OsStrExt;
 
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyargparse::os_args;
+use workflow_core::pyfmt::os::oserror;
 
 use crate::source::print_stderr;
 
@@ -61,20 +62,33 @@ impl Output {
         Output { raw, failed: None }
     }
 
-    fn put(&mut self, bytes: &[u8]) {
+    fn put(&mut self, bytes: &[u8]) -> Result<(), WorkflowError> {
         let mut out = std::io::stdout().lock();
-        if let Err(error) = out.write_all(bytes).and_then(|()| out.flush()) {
-            self.failed.get_or_insert(error);
-        }
+        out.write_all(bytes)
+            .and_then(|()| out.flush())
+            .map_err(|error| {
+                let raised = oserror(&error, None, None);
+                self.failed.get_or_insert(error);
+                raised
+            })
     }
 
-    /// `print(text, end="")`.
-    pub(super) fn write(&mut self, text: &str) {
+    fn bytes(&self, text: &str) -> Vec<u8> {
         let mut bytes = text.as_bytes().to_vec();
         for (spelt, original) in &self.raw {
             bytes = replaced(&bytes, spelt.as_bytes(), original);
         }
-        self.put(&bytes);
+        bytes
+    }
+
+    /// `print(text, end="")`. A failure is told at the end ([`Output::flush_failure`]).
+    pub(super) fn write(&mut self, text: &str) {
+        let _ = self.put(&self.bytes(text));
+    }
+
+    /// `print(text, flush=True)`, which raises at once.
+    pub(super) fn flushed_line(&mut self, text: &str) -> Result<(), WorkflowError> {
+        self.put(&self.bytes(&format!("{text}\n")))
     }
 
     pub(super) fn line(&mut self, text: &str) {
@@ -89,7 +103,7 @@ impl Output {
 
     /// A JSON document, which spells such a byte as Python's `json.dumps` does.
     pub(super) fn document(&mut self, text: &str) {
-        self.put(text.as_bytes());
+        let _ = self.put(text.as_bytes());
     }
 
     /// What Python says when it cannot flush stdout at exit.

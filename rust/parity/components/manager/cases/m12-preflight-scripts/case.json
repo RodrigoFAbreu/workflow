@@ -1,0 +1,55 @@
+{
+ "id": "m12-preflight-scripts",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.preflights",
+  "rust_op": "retention_cleanup.preflights",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "a cause",
+      "a step"
+     ]
+    },
+    "target": "r/t"
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "raise": "OSError"
+    },
+    "target": "r/t"
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "raise": "ValueError"
+    },
+    "target": "r/t"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "r",
+    {}
+   ],
+   [
+    "repository",
+    "it's",
+    {}
+   ]
+  ]
+ }
+}

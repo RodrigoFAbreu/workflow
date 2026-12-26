@@ -57,7 +57,3 @@ evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parit
 ["test_retention_policy.py::TestFollowUps"]
 verdict = "not-ported"
 reason = "the help, the invalid step, the record's time and the folder's fsync are covered; the last test also reads the page docs/retention.md, which has no Rust side yet"
-
-["test_retention_unattended.py::TestText"]
-verdict = "not-ported"
-reason = "the lines and the adoption preview are covered (m11-lines-*, m9b-adopt-*); the cleanup preview that prints them waits for retention-cleanup"

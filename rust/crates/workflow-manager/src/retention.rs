@@ -470,7 +470,7 @@ fn query_failed_note(report: &Value) -> Option<NotAvailable> {
 }
 
 /// `^error: ([A-Za-z0-9_]+): (.*)$` on one line, as the text of the cause.
-fn refusal_cause(line: &str) -> Option<&str> {
+pub(crate) fn refusal_cause(line: &str) -> Option<&str> {
     let cause = line.strip_prefix("error: ")?;
     let (code, _) = cause.split_once(": ")?;
     let word = |b: u8| b.is_ascii_alphanumeric() || b == b'_';

@@ -119,7 +119,11 @@ pub(crate) const OPS: &[(&str, Op)] = &[
         Ok(Outcome::Value(Value::List(argv.collect())))
     }),
     ("compatibility.git_env", |args| {
-        let env = facts::git_env(&path(args, 0)?, &pairs(args, 1)?, flag(args, 2)?);
+        let config = pairs(args, 1)?.into_iter();
+        let config: Vec<_> = config
+            .map(|(key, value)| (key.into(), value.into()))
+            .collect();
+        let env = facts::git_env(&path(args, 0)?, &config, flag(args, 2)?);
         let env = env
             .iter()
             .map(|(k, v)| (surrogates(k), str(&surrogates(v))));

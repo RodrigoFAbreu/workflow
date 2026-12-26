@@ -1,0 +1,75 @@
+{
+ "id": "m12-run-script-not-started",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.runs",
+  "rust_op": "retention_cleanup.runs",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "target": "c00/t",
+    "script": "{W}/none/x.py",
+    "items": [
+     [
+      "a",
+      false,
+      3145728
+     ],
+     [
+      "b",
+      false,
+      3145728
+     ]
+    ]
+   },
+   {
+    "target": "c01/t",
+    "script": "{W}/none/x.py",
+    "items": [
+     [
+      "a",
+      true,
+      1
+     ]
+    ]
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "c00",
+    {
+     "items": [
+      "a",
+      "b"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ],
+   [
+    "repository",
+    "c01",
+    {
+     "items": [
+      "a"
+     ],
+     "engine": {
+      "answers": {}
+     },
+     "adopted": "ordinary"
+    }
+   ]
+  ]
+ }
+}

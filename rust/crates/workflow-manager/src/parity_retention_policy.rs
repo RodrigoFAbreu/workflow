@@ -179,9 +179,12 @@ fn named_state(name: &str) -> Result<State, BadRequest> {
     found.ok_or_else(|| BadRequest(format!("no such state {name:?}")))
 }
 
-/// `PolicyState(**fields)`
 fn state(args: &Args, index: usize) -> Result<PolicyState, BadRequest> {
-    let given = args.required(index, "fields")?;
+    state_of(args.required(index, "fields")?)
+}
+
+/// `PolicyState(**given)`
+pub(crate) fn state_of(given: &Value) -> Result<PolicyState, BadRequest> {
     let string = |key: &str| match given.get(key) {
         Some(Value::Str(text)) => Some(text.clone()),
         _ => None,
@@ -200,7 +203,10 @@ fn state(args: &Args, index: usize) -> Result<PolicyState, BadRequest> {
     state.policy = given.get("policy").cloned();
     state.digest = string("digest");
     state.adopted_at = string("adopted_at");
-    state.unattended = given.get("unattended").cloned();
+    state.unattended = given
+        .get("unattended")
+        .cloned()
+        .filter(|u| *u != Value::None);
     Ok(state)
 }
 

@@ -1,0 +1,400 @@
+{
+ "id": "m12-preflight-policies",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.preflights",
+  "rust_op": "retention_cleanup.preflights",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "none/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "none/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "bare/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "bare/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "good/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "good/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "broken/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "broken/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "empty/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "empty/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "notify/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "notify/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "off/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "off/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "both/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "both/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "keyed/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "keyed/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "keyed-ordinary/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "keyed-ordinary/t",
+    "unattended": true
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "keyed-no-cleanup/t",
+    "unattended": false
+   },
+   {
+    "version": "2.25.5",
+    "script": {
+     "refusal": [
+      "the checks passed",
+      "none"
+     ]
+    },
+    "target": "keyed-no-cleanup/t",
+    "unattended": true
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "repository",
+    "none",
+    {
+     "policy": null,
+     "adopted": null
+    }
+   ],
+   [
+    "repository",
+    "bare",
+    {
+     "adopted": null
+    }
+   ],
+   [
+    "repository",
+    "good",
+    {}
+   ],
+   [
+    "repository",
+    "broken",
+    {
+     "policy": "{",
+     "adopted": null
+    }
+   ],
+   [
+    "repository",
+    "empty",
+    {
+     "policy": {},
+     "adopted": null
+    }
+   ],
+   [
+    "repository",
+    "notify",
+    {
+     "policy": {
+      "schema_version": 1,
+      "mode": "notify",
+      "thresholds": {
+       "finished_items": 1
+      }
+     }
+    }
+   ],
+   [
+    "repository",
+    "off",
+    {
+     "policy": {
+      "schema_version": 1,
+      "mode": "off",
+      "thresholds": {
+       "finished_items": 1
+      }
+     }
+    }
+   ],
+   [
+    "repository",
+    "both",
+    {
+     "policy": {
+      "schema_version": 1,
+      "mode": "both",
+      "thresholds": {
+       "finished_items": 1
+      }
+     }
+    }
+   ],
+   [
+    "repository",
+    "keyed",
+    {
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": false,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 1
+      }
+     },
+     "adopted": "unattended"
+    }
+   ],
+   [
+    "repository",
+    "keyed-ordinary",
+    {
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": true,
+       "prune": false,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 1
+      }
+     }
+    }
+   ],
+   [
+    "repository",
+    "keyed-no-cleanup",
+    {
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      },
+      "unattended": {
+       "cleanup": false,
+       "prune": false,
+       "keep_recent": 3,
+       "ttl_days": 30,
+       "prune_max_per_run": 1
+      }
+     },
+     "adopted": "unattended"
+    }
+   ]
+  ]
+ }
+}

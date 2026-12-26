@@ -1,0 +1,183 @@
+{
+ "id": "m12-plans-ids-of-any-character",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.plans",
+  "rust_op": "retention_cleanup.plans",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "cleanup",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "\u00e9",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "\u6f22\u5b57",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "\ud83d\ude00",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "a\u2028b",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "a\u001b[31mb",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "say \"x\"",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "it's",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "\\",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "a\u007fb",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "ok",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "removing": [],
+     "generated_at": "2026-06-30T12:00:00Z",
+     "totals": {
+      "finished": 10,
+      "finished_folder_bytes": 20971520,
+      "archives": 0,
+      "prunable": 0
+     }
+    }
+   }
+  ]
+ ]
+}

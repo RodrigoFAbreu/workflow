@@ -1,0 +1,364 @@
+{
+ "id": "m12-plans-nothing-to-do",
+ "kind": "function",
+ "function": {
+  "python": "retention_cleanup_wrappers.plans",
+  "rust_op": "retention_cleanup.plans",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m12_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "cleanup",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {}
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "item-3",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "item-2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "item-1",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "removing": [],
+     "generated_at": "2026-06-30T12:00:00Z",
+     "totals": {
+      "finished": 3,
+      "finished_folder_bytes": 6291456,
+      "archives": 0,
+      "prunable": 0
+     }
+    }
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "cleanup",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "archives": 1
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "item-3",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "item-2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "item-1",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "removing": [],
+     "generated_at": "2026-06-30T12:00:00Z",
+     "totals": {
+      "finished": 3,
+      "finished_folder_bytes": 6291456,
+      "archives": 0,
+      "prunable": 0
+     }
+    }
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "cleanup",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 4
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "item-3",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "item-2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "item-1",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "removing": [],
+     "generated_at": "2026-06-30T12:00:00Z",
+     "totals": {
+      "finished": 3,
+      "finished_folder_bytes": 6291456,
+      "archives": 0,
+      "prunable": 0
+     }
+    }
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "cleanup",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 1
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [],
+     "kept_recent": [],
+     "not_finished": [],
+     "removing": [],
+     "generated_at": "2026-06-30T12:00:00Z",
+     "totals": {
+      "finished": 0,
+      "finished_folder_bytes": 0,
+      "archives": 0,
+      "prunable": 0
+     }
+    }
+   },
+   {
+    "state": {
+     "state": "adopted",
+     "mode": "cleanup",
+     "policy": {
+      "schema_version": 1,
+      "mode": "cleanup",
+      "thresholds": {
+       "finished_items": 9,
+       "finished_folder_mib": 9,
+       "finished_max_age_days": 365
+      }
+     },
+     "digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "report": {
+     "schema_version": 1,
+     "kind": "retention-report",
+     "complete": true,
+     "read_errors": [],
+     "repository": "o/r",
+     "archive_dir": "/a",
+     "ttl_days": 30,
+     "keep_recent": 3,
+     "finished": [
+      {
+       "work_item_id": "x",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       }
+      },
+      {
+       "work_item_id": "item-3",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "item-2",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      },
+      {
+       "work_item_id": "item-1",
+       "review_folder": {
+        "present": true,
+        "tracked_files": 0,
+        "bytes": 2097152
+       },
+       "archive": {
+        "present": false,
+        "readable": true
+       },
+       "last_transition": "2026-01-01T00:00:00Z"
+      }
+     ],
+     "kept_recent": [],
+     "not_finished": [],
+     "removing": [],
+     "generated_at": "2026-06-30T12:00:00Z",
+     "totals": {
+      "finished": 4,
+      "finished_folder_bytes": 8388608,
+      "archives": 0,
+      "prunable": 0
+     }
+    }
+   }
+  ]
+ ]
+}

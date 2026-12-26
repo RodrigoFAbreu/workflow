@@ -532,7 +532,7 @@ fn found(opening: &str, text: &str) -> Vec<String> {
     folded.split(opening).skip(1).filter_map(prefix).collect()
 }
 
-fn found_in(opening: &str, value: &Value) -> Vec<String> {
+pub(crate) fn found_in(opening: &str, value: &Value) -> Vec<String> {
     match value {
         Value::Str(text) => found(opening, text),
         _ => Vec::new(),
@@ -540,7 +540,7 @@ fn found_in(opening: &str, value: &Value) -> Vec<String> {
 }
 
 /// At least one sentence, and every one names the digest.
-fn names(found: &[String], digest: &str) -> bool {
+pub(crate) fn names(found: &[String], digest: &str) -> bool {
     !found.is_empty() && found.iter().all(|prefix| prefix == digest_shown(digest))
 }
 
