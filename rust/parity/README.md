@@ -753,7 +753,8 @@ the published assets on a cache miss. An existing entry is verified offline,
 including the three assets, the checksum entries and the extracted scripts.
 The cache lives at `$RUNNER_TEMP/workflow-parity-oracle/<archive-sha256>/` when
 `RUNNER_TEMP` is set and at `~/.cache/workflow-parity-oracle/<archive-sha256>/`
-otherwise. A cache entry that fails verification is evicted with a warning on
+otherwise. So with a new, empty `HOME` the cases and some Rust tests download the release from
+GitHub: copy the cache folder there first to avoid that. A cache entry that fails verification is evicted with a warning on
 stderr and rebuilt from source; a rebuilt entry that still fails, a missing or
 invalid pin or a digest mismatch is an error. Downloads are capped at 64 MiB
 per asset, and the archive extractor refuses `..`, links, special files and

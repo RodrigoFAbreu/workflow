@@ -1120,8 +1120,9 @@ mod tests {
     #[test]
     fn hardened_text_mode_decodes_and_translates() {
         let g = FakeGit::new();
-        g.push(Ok(GitOutput::ok(b"a\r\nb")));
-        assert_eq!(hardened_run(&g, &["show", "x"], &cwd()).unwrap(), "a\nb");
+        g.push(Ok(GitOutput::ok(b"a\r\nb\n\r\n")));
+        let text = hardened_run(&g, &["show", "x"], &cwd()).unwrap();
+        assert_eq!(text, "a\nb\n\n");
         g.push(Ok(GitOutput::ok(b"\xff")));
         let e = hardened_run(&g, &["show", "x"], &cwd()).unwrap_err();
         assert_eq!(e.class_name(), "UnicodeDecodeError");
@@ -1172,6 +1173,56 @@ mod tests {
         .unwrap();
         assert_eq!(s, "deadbeef\n");
         assert_eq!(g.calls()[0].stdin.as_deref(), Some(&b"data"[..]));
+        g.push(Ok(GitOutput::ok(b"dead\xff\n")));
+        let e = run_with_input(&g, &["git", "hash-object"], &cwd(), b"").unwrap_err();
+        assert_eq!(e.class_name(), "UnicodeDecodeError");
+    }
+
+    /// `returncode not in (0, 1) or (returncode == 1 and not stdout)` is a failure.
+    #[test]
+    fn a_pinned_diff_exits_with_0_or_with_1_and_a_difference() {
+        for (status, stdout, fails) in [
+            (0, "", false),
+            (0, "diff", false),
+            (1, "diff", false),
+            (1, "", true),
+            (2, "diff", true),
+            (128, "diff", true),
+            (-9, "diff", true),
+        ] {
+            let g = FakeGit::new();
+            g.push(Ok(GitOutput {
+                status,
+                stdout: stdout.into(),
+                stderr: b" wh\xff \n".to_vec(),
+            }));
+            match pinned_git_diff(&g, &["c"], &cwd(), ("a/", "b/")) {
+                Ok(diff) => assert_eq!((diff, fails), (stdout.into(), false), "{status}"),
+                Err(e) => {
+                    let text = format!("git diff failed ({status}): wh\u{fffd}");
+                    assert_eq!((e.to_string(), fails), (text, true));
+                }
+            }
+        }
+    }
+
+    /// More than a pipe holds, on both pipes at once.
+    #[test]
+    fn a_long_output_is_read_to_its_end() {
+        let script = "head -c 3000000 /dev/zero; head -c 3000001 /dev/zero >&2";
+        let mut cmd = command(
+            vec!["-c".into(), script.into()],
+            Path::new("/"),
+            CwdRepr::Path,
+            GitEnv::Inherit,
+            None,
+        );
+        for timeout in [None, Some(Timeout::Int(60))] {
+            cmd.timeout = timeout;
+            let out = SystemGit::with_program("/bin/sh").run(&cmd).unwrap();
+            let lengths = (out.status, out.stdout.len(), out.stderr.len());
+            assert_eq!(lengths, (0, 3_000_000, 3_000_001));
+        }
     }
 
     #[test]
@@ -1391,15 +1442,19 @@ mod tests {
             assert!(own.wait().unwrap().success());
             return;
         }
-        let cmd = GitCommand {
+        let mut cmd = GitCommand {
             args: vec!["-c".into(), "cat".into()],
             cwd: None,
             cwd_repr: CwdRepr::Str,
             env_remove: vec![],
             env_set: vec![],
-            stdin: None,
+            stdin: Some(vec![]),
             timeout: None,
         };
+        // An empty input is an input.
+        let out = SystemGit::with_program("/bin/sh").run(&cmd).unwrap();
+        assert_eq!(out.stdout, b"");
+        cmd.stdin = None;
         let out = SystemGit::with_program("/bin/sh").run(&cmd).unwrap();
         assert_eq!(out.stdout, b"ours");
     }
@@ -1455,7 +1510,17 @@ mod tests {
         };
         let git = SystemGit::with_program("tool");
         assert_eq!(git.run(&cmd).unwrap().stdout, b"set\n");
-        for (names, errno) in [(["folder", "loop"], 13), (["loop", "folder"], 40)] {
+        // An empty entry is the folder in which the program is started.
+        cmd.cwd = Some(dir.join("shell"));
+        cmd.env_set = vec![("PATH".into(), String::new())];
+        assert_eq!(git.run(&cmd).unwrap().stdout, b"\n");
+        for (names, errno) in [
+            (["folder", "loop"], 13),
+            (["loop", "folder"], 40),
+            // An entry that is a file counts only when it is the last one.
+            (["shell/tool", "missing"], 2),
+            (["missing", "shell/tool"], 20),
+        ] {
             cmd.env_set = vec![path(&names)];
             match git.run(&cmd) {
                 Err(RunFailure::Spawn(e)) => assert_eq!(e.errno, errno),

@@ -207,6 +207,12 @@ fn resolve_gh_refusals_outside_the_temporary_directories_equal_python() {
     let (rust, python) = both(&repo, &link_dir);
     assert!(python.contains("ww-file/gh"), "{python}");
     assert_eq!(rust, python);
+    // a symlink in a private directory to an executable in a world-writable one
+    std::fs::remove_file(link_dir.join("gh")).unwrap();
+    std::os::unix::fs::symlink(ww_dir.join("gh"), link_dir.join("gh")).unwrap();
+    let (rust, python) = both(&repo, &link_dir);
+    assert!(python.contains("world-writable"), "{python}");
+    assert_eq!(rust, python);
     // a clean location: the path and the sha256
     let clean = s.0.join("clean");
     write_gh(&clean, 0o755);

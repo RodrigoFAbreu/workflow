@@ -516,3 +516,19 @@ pub fn call(
         _ => Ok(None),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Else a case could run a `git` or `gh` that is not its own.
+    #[test]
+    fn a_program_runs_only_with_a_path_of_the_case() {
+        for op in NEEDS_PATH {
+            for env in [json!(null), json!({}), json!({"PATH": "/bin"})] {
+                let refused = prepare(op, None, Some(&env)).unwrap_err();
+                assert!(refused.ends_with("needs an explicit env PATH list"));
+            }
+        }
+    }
+}

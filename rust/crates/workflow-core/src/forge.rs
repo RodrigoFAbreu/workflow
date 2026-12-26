@@ -292,14 +292,7 @@ pub fn git_text(f: &Forge, repo_root: &Path, args: &[&str]) -> R<String> {
     };
     let done = match git::subprocess_run(f.git, &call) {
         Ok(d) => d,
-        Err(GitError::Spawn(e)) => {
-            return Err(unavailable(format!(
-                "git could not run: [Errno {}] {}: {}",
-                e.errno,
-                strerror(e.errno),
-                e.filename_repr
-            )))
-        }
+        Err(GitError::Spawn(e)) => return Err(unavailable(format!("git could not run: {e}"))),
         Err(e) => return Err(Error::Git(e)),
     };
     let text = |c: git::Captured| match c {
@@ -1293,6 +1286,29 @@ mod tests {
                     assert!(text.starts_with("[Errno 11] "), "{text}");
                 }
             }
+        }
+    }
+
+    /// No file is named where the system could not make a process at all.
+    #[test]
+    fn a_git_that_cannot_be_started_is_told_as_python_tells_it() {
+        for (errno, filename, text) in [
+            (11, "", "Resource temporarily unavailable"),
+            (2, "'git'", "No such file or directory: 'git'"),
+        ] {
+            let git = crate::git::FakeGit::new();
+            git.push(Err(crate::git::RunFailure::Spawn(crate::git::SpawnError {
+                errno,
+                filename_repr: filename.into(),
+            })));
+            let forge = Forge {
+                git: &git,
+                temp: &crate::temp::SystemTempRoot,
+                environ: &SystemEnviron,
+            };
+            let e = git_text(&forge, Path::new("/"), &["status"]).unwrap_err();
+            let expected = format!("git could not run: [Errno {errno}] {text}");
+            assert_eq!(e.to_string(), expected);
         }
     }
 
