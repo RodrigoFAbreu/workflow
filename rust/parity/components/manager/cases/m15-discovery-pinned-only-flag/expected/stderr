@@ -1,0 +1,4 @@
+$ --pinned-only --release-version 90.3.0 bootstrap target
+error: release 90.3.0 is not published: this Manager has no pin for it (pinned: 90.1.0, 90.2.0)
+next: a published release needs a newer Manager that pins it, or a run without --pinned-only: upgrade the Manager (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), then run the command again. An unpublished release directory installs with `workflow-manager --release-version 90.3.0 --release-dir DIR bootstrap target`
+$ --pinned-only bootstrap target

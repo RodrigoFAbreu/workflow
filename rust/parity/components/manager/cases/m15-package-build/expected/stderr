@@ -1,0 +1,4 @@
+$ package build release --out out
+$ package build nothing --out out
+error: nothing is not a release: no manifest at nothing/manifest.json
+next: give a Workflow release directory, the one holding manifest.json: `workflow-manager package build DIR --out OUT`

@@ -7,5 +7,5 @@ evidence = ["rust/parity/components/manager/tools/gen_m2_cases.py", "rust/crates
 
 ["test_release_source.py::TestRoundTrip"]
 verdict = "mirrored"
-reason = "what the class says about extraction: the files, modes and version of the release, no staging directory, a carried manifest of another version, an existing destination. The archive is written by the case generator, since building a package is not ported. The m2-extract, m2-version-other and m2-dest-* cases"
+reason = "what the class says about extraction: the files, modes and version of the release, no staging directory, a carried manifest of another version, an existing destination. The archive is written by the case generator, since the Rust Manager does not build packages (D-035). The m2-extract, m2-version-other and m2-dest-* cases"
 evidence = ["rust/parity/components/manager/tools/gen_m2_cases.py", "rust/crates/workflow-manager/src/package.rs"]

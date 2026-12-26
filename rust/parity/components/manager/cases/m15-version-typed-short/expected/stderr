@@ -1,0 +1,9 @@
+$ --release-version 2.12 status target
+error: release '2.12' is not a version: a release is named X.Y.Z
+next: name a release as X.Y.Z, for example `--release-version 2.12.0` (without a leading v); `workflow-manager releases` lists the names
+$ --release-version 2.12 verify target
+error: release '2.12' is not a version: a release is named X.Y.Z
+next: name a release as X.Y.Z, for example `--release-version 2.12.0` (without a leading v); `workflow-manager releases` lists the names
+$ --release-version 2.12 update target --dry-run
+error: release '2.12' is not a version: a release is named X.Y.Z
+next: name a release as X.Y.Z, for example `--release-version 2.12.0` (without a leading v); `workflow-manager releases` lists the names

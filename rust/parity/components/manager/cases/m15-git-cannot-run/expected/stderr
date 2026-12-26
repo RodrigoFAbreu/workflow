@@ -1,0 +1,11 @@
+$ status target
+error: could not check containment: `git rev-parse --absolute-git-dir` failed in target
+next: make sure Git runs here (`env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks rev-parse --git-dir`), then run the command again
+$ verify target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ doctor target
+error: could not check containment: `git rev-parse --absolute-git-dir` failed in target
+next: make sure Git runs here (`env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks rev-parse --git-dir`), then run the command again
+$ update target --dry-run
+error: could not check containment: `git rev-parse --absolute-git-dir` failed in target
+next: make sure Git runs here (`env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks rev-parse --git-dir`), then run the command again

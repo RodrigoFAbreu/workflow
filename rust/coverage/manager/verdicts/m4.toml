@@ -21,5 +21,6 @@ reason = "a trickling reply to CONNECT ends at the deadline with the connection 
 evidence = ["rust/parity/components/manager/tools/gen_m4_cases.py", "rust/crates/workflow-manager/src/transport_tests.rs"]
 
 ["test_discovery.py::TestTheBoundedPieces"]
-verdict = "not-ported"
-reason = "it tests Python's own connection classes with fake sockets. The tests of workflow-platform cover the deadline in every phase and a lookup that hangs; that a second address is tried after a refusal has no test of its own"
+verdict = "function-covered"
+reason = "the next address after a refusal, the deadline over connect, lookup, handshake and tunnel, and the proxy tunnel: tests of workflow-platform. Python's audit event, its socket wrapper's reader count and a refused TCP_NODELAY have nothing like them in Rust"
+evidence = ["rust/crates/workflow-platform/src/https/tests/requests.rs", "rust/crates/workflow-platform/src/https/tests/limits.rs", "rust/crates/workflow-platform/src/https/tests/proxies.rs"]

@@ -1,0 +1,17 @@
+$ update target --dry-run
+error: target is not a managed repository (no .workflow-manager/installation.json)
+next: to install the Workflow there run `workflow-manager bootstrap target`
+$ update target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+error: target is not a managed repository (no .workflow-manager/installation.json)
+next: to install the Workflow there run `workflow-manager bootstrap target`
+$ verify target
+error: target is not a managed repository (no .workflow-manager/installation.json)
+next: to install the Workflow there run `workflow-manager bootstrap target`
+$ doctor target
+error: target is not a managed repository (no .workflow-manager/installation.json)
+next: to install the Workflow there run `workflow-manager bootstrap target`
+$ uninstall target
+error: target is not a managed repository (no .workflow-manager/installation.json)
+next: there is nothing to uninstall; check the path, or run `workflow-manager status target` to see whether the Manager manages it
+$ status target

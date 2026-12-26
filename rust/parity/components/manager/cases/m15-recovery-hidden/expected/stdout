@@ -1,0 +1,81 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ verify target
+target: installation matches workflow 90.2.0
+exit 0
+$ status target
+workflow 90.2.0 (full profile) — clean
+  source: package workflow-90.2.0.tar.gz from RodrigoFAbreu/workflow (sha256 918ac01cae644c15ae0f7c53d25bd3e54863b85fc4a1d2c624881571e4ca6abb) (discovered from dir:/cwd/source; no pin, verified by its SHA256SUMS)
+  work in flight: could not be read (workflow-manager doctor target says why)
+next: `workflow-manager doctor target` reports what an update would meet
+exit 0
+$ doctor target
+Repository          target
+Installed release   90.2.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.2.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: the inspection could not be completed
+      docs/ai-workflow/WORKFLOW_STATE.json cannot be read as JSON (Expecting property name enclosed in double quotes: line 1 column 3 (char 2))
+        What to do: Workflow data is missing or damaged (docs/ai-workflow/WORKFLOW_STATE.json): save a copy of docs/ai-workflow/WORKFLOW_STATE.json first: `cp -p -- target/docs/ai-workflow/WORKFLOW_STATE.json target/docs/ai-workflow/WORKFLOW_STATE.json.bak`; see where a good copy of docs/ai-workflow/WORKFLOW_STATE.json is with `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager log --oneline --no-show-signature -- docs/ai-workflow/WORKFLOW_STATE.json` and `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager show --no-textconv HEAD:docs/ai-workflow/WORKFLOW_STATE.json`; this Manager prints no command that writes it, and an update is not a repair for it, so decide which copy is good and put it back yourself (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand)
+      This report is not a clean bill of health.
+
+Fixes that apply only to new work
+  none
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).
+exit 1
+$ update target --dry-run
+would update target from workflow 90.2.0 to workflow 90.2.0     (dry run: nothing written)
+  (no change)
+left alone:
+  .claude/commands/parity-plan.md   already identical to the release
+  .claude/commands/parity-review.md   already identical to the release
+  .github/workflows/workflow-conformance.yml   already identical to the release
+  docs/ai-workflow/PARITY_LEDGER.md   already identical to the release
+  docs/ai-workflow/parity.schema.json   already identical to the release
+  scripts/parity-tool.sh   already identical to the release
+  scripts/parity_state.py   already identical to the release
+  docs/ai-workflow/WORKFLOW_STATE.json   repository-local state
+  docs/ai-workflow/WORKFLOW_CONFIG.json   repository-local state
+  docs/ACTIVE_MILESTONE.md   repository-local state
+  .gitignore   the repository's own text outside the managed entries
+  CLAUDE.md   the repository's own text outside the managed entries
+  .ai-review/   the Workflow's runtime workspace
+
+Repository          target
+Installed release   90.2.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.2.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: the inspection could not be completed
+      docs/ai-workflow/WORKFLOW_STATE.json cannot be read as JSON (Expecting property name enclosed in double quotes: line 1 column 3 (char 2))
+        What to do: Workflow data is missing or damaged (docs/ai-workflow/WORKFLOW_STATE.json): save a copy of docs/ai-workflow/WORKFLOW_STATE.json first: `cp -p -- target/docs/ai-workflow/WORKFLOW_STATE.json target/docs/ai-workflow/WORKFLOW_STATE.json.bak`; see where a good copy of docs/ai-workflow/WORKFLOW_STATE.json is with `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager log --oneline --no-show-signature -- docs/ai-workflow/WORKFLOW_STATE.json` and `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager show --no-textconv HEAD:docs/ai-workflow/WORKFLOW_STATE.json`; this Manager prints no command that writes it, and an update is not a repair for it, so decide which copy is good and put it back yourself (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand)
+      This report is not a clean bill of health.
+
+Fixes that apply only to new work
+  none
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).
+exit 0
+$ update target
+updated target to workflow 90.2.0
+  (no change)
+next: run `workflow-manager verify target`, then review and commit what changed (`git -C target status`)
+exit 0
+$ bootstrap target
+exit 2

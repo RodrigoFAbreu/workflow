@@ -1,0 +1,26 @@
+Repository          target
+Installed release   90.2.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.2.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  ID   PHASE         TYPE      GOVERNING
+  old  LEGACY_READY  product   1
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: declarations could not be fully read
+      old: docs/ai-workflow/registry/old-artifacts.json is missing or unreadable, so the paths the update rewrites could not be classified
+        What to do: a legacy item has no declarations: finish it, or retire it (`/retire-legacy-work-item old`, a Workflow command, not a Manager one)
+  [warning] legacy-active: old is an active legacy work item (LEGACY_READY)
+      The update does not retire or migrate it. /retire-legacy-work-item after the update, if it was finished long ago.
+      /retire-legacy-work-item old
+
+Fixes that apply only to new work
+  none
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).
+  3. old is an active legacy work item (LEGACY_READY):
+       /retire-legacy-work-item old

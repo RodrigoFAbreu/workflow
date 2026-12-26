@@ -1,0 +1,4 @@
+$ --release-source source-empty --release-cache other --release-dir release doctor target
+$ --release-source source-empty --release-cache other verify target
+error: cannot fetch source-empty/2.9.0/SHA256SUMS: [Errno 2] No such file or directory: 'source-empty/2.9.0/SHA256SUMS'
+next: the source directory source-empty has no 2.9.0/ with SHA256SUMS, the archive and the manifest asset: fix --release-source (or $WORKFLOW_MANAGER_RELEASE_SOURCE), or leave it unset to download

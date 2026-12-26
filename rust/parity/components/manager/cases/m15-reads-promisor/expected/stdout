@@ -1,0 +1,124 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ doctor target
+Repository          target
+Installed release   90.1.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.1.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: the inspection could not be completed
+      this is a partial clone: the tree state and history trailers were not read, because reading them could fetch objects
+        What to do: make sure `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks rev-parse --git-dir` works here, or review the named parts by hand
+      This report is not a clean bill of health.
+  [warning] gates-change: gates become automatic by default (90.2.0)
+      Synthetic: a new default gate.. With no GATE_POLICY.json the gates are satisfied by their evidence, for existing work items as well as new ones.
+      To keep human gates, commit docs/ai-workflow/GATE_POLICY.json with {"schema_version": 1, "human_approval": true} before the update; decide the policy first.
+
+Fixes that apply only to new work
+  90.2.0: Synthetic: only new items get titles.
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).
+exit 1
+$ update target --dry-run
+would update target from workflow 90.1.0 to workflow 90.2.0     (dry run: nothing written)
+  would remove .claude/commands/parity-old.md
+  would add .claude/commands/parity-review.md
+  would update docs/ai-workflow/parity.schema.json
+  would update scripts/parity_state.py
+  would append .gitignore workflow entries
+  would replace managed CLAUDE.md section
+left alone:
+  .claude/commands/parity-plan.md   already identical to the release
+  .github/workflows/workflow-conformance.yml   already identical to the release
+  docs/ai-workflow/PARITY_LEDGER.md   already identical to the release
+  scripts/parity-tool.sh   already identical to the release
+  docs/ai-workflow/WORKFLOW_STATE.json   repository-local state
+  docs/ai-workflow/WORKFLOW_CONFIG.json   repository-local state
+  docs/ACTIVE_MILESTONE.md   repository-local state
+  .gitignore   the repository's own text outside the managed entries
+  CLAUDE.md   the repository's own text outside the managed entries
+  .ai-review/   the Workflow's runtime workspace
+
+Repository          target
+Installed release   90.1.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.1.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: the inspection could not be completed
+      this is a partial clone: the tree state and history trailers were not read, because reading them could fetch objects
+        What to do: make sure `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks rev-parse --git-dir` works here, or review the named parts by hand
+      This report is not a clean bill of health.
+  [warning] gates-change: gates become automatic by default (90.2.0)
+      Synthetic: a new default gate.. With no GATE_POLICY.json the gates are satisfied by their evidence, for existing work items as well as new ones.
+      To keep human gates, commit docs/ai-workflow/GATE_POLICY.json with {"schema_version": 1, "human_approval": true} before the update; decide the policy first.
+
+Fixes that apply only to new work
+  90.2.0: Synthetic: only new items get titles.
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).
+exit 0
+$ update target --dry-run --force
+would update target from workflow 90.1.0 to workflow 90.2.0     (dry run: nothing written)
+  would remove .claude/commands/parity-old.md
+  would add .claude/commands/parity-review.md
+  would update docs/ai-workflow/parity.schema.json
+  would update scripts/parity_state.py
+  would append .gitignore workflow entries
+  would replace managed CLAUDE.md section
+left alone:
+  .claude/commands/parity-plan.md   already identical to the release
+  .github/workflows/workflow-conformance.yml   already identical to the release
+  docs/ai-workflow/PARITY_LEDGER.md   already identical to the release
+  scripts/parity-tool.sh   already identical to the release
+  docs/ai-workflow/WORKFLOW_STATE.json   repository-local state
+  docs/ai-workflow/WORKFLOW_CONFIG.json   repository-local state
+  docs/ACTIVE_MILESTONE.md   repository-local state
+  .gitignore   the repository's own text outside the managed entries
+  CLAUDE.md   the repository's own text outside the managed entries
+  .ai-review/   the Workflow's runtime workspace
+
+Repository          target
+Installed release   90.1.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.1.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: the inspection could not be completed
+      this is a partial clone: the tree state and history trailers were not read, because reading them could fetch objects
+        What to do: make sure `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks rev-parse --git-dir` works here, or review the named parts by hand
+      This report is not a clean bill of health.
+  [warning] gates-change: gates become automatic by default (90.2.0)
+      Synthetic: a new default gate.. With no GATE_POLICY.json the gates are satisfied by their evidence, for existing work items as well as new ones.
+      To keep human gates, commit docs/ai-workflow/GATE_POLICY.json with {"schema_version": 1, "human_approval": true} before the update; decide the policy first.
+
+Fixes that apply only to new work
+  90.2.0: Synthetic: only new items get titles.
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).
+exit 0
+$ status target
+workflow 90.1.0 (full profile) — clean
+  source: package workflow-90.1.0.tar.gz from RodrigoFAbreu/workflow (sha256 e10c26cd444ee280f33bd88acc84c05972d3532b9438086cf00995d65f4702af) (discovered from dir:/cwd/source; no pin, verified by its SHA256SUMS)
+  work in flight: none
+next: `workflow-manager doctor target` reports what an update would meet
+exit 0

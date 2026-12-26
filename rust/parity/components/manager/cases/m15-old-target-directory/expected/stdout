@@ -1,0 +1,50 @@
+Repository          target
+Installed release   90.1.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.1.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0
+Target of this check 2.5.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  ID      PHASE         TYPE      GOVERNING
+  item-a  IMPLEMENTING  process   2.2
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] v2.4.0-001: item-a (IMPLEMENTING): the update rewrites paths the item protects
+      implementation stage, 2 path(s) protected by its declarations: scripts/workflow_forge.py, scripts/workflow_retention.py. They enter the item's implementation diff and review content, and from AWAITING_TECHNICAL_APPROVAL on its technical approval goes stale.
+      What to do: finish the item (it reaches its final phase), or run the update before the item starts implementing; https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#check-before-you-update
+  [warning] unclassified-paths: item-a (IMPLEMENTING): the update writes paths its declarations leave unclassified
+      plan stage: scripts/workflow_forge.py, scripts/workflow_retention.py. The Workflow would refuse with UnclassifiedPathError at that stage (plan-bundle generation, implementing_entry_reachable, or implementation review); the item's declarations need review or amendment. What to do: see the installed docs/ai-workflow/REVIEW_PROTOCOL.md, "Repairing an artifact declaration after an approval".
+  [warning] v2.4.0-001-old: item-a (IMPLEMENTING): a target before 2.6.0 does not repair v2.4.0-001
+      Committing .workflow-manager/installation.json then makes implementing_entry_reachable raise for declarations that predate the 2.4.0 fix. The repair reaches earlier items only through a release of 2.6.0 or later.
+      What to do: check a target of 2.6.0 or later: `workflow-manager --release-version 2.6.0 doctor target`
+  [warning] downgrade: target 2.5.0 is older than the installed release 90.1.0
+      A downgrade is unsupported.
+      Crossing 90.1.0: Synthetic: nothing to lose.
+        Found in the current state: no signal
+      Crossing 2.9.0: 2.9.0 keeps a retired legacy work item closed; an older release has no retired-item guard, so a red pull-request fact can reopen it, silently.
+        Found in the current state: no signal
+      Crossing 2.8.0: 2.8.0 made gates automatic by default; an older release refuses the POLICY_SATISFIED approval basis, and accepts the other keys 2.8.0 adds without acting on them.
+        Found in the current state: no signal
+      Crossing 2.7.0: 2.7.0 added consumed_plan_review_content_ids and the Orchestration Protocol; an older release ignores the key, shrinking the never-re-bind guarantee silently.
+        Found in the current state: no signal
+        This boundary has a hazard the report cannot detect: a repository driven by an orchestrator through the Orchestration Protocol.
+      Crossing 2.6.0: 2.6.0 added persisted keys an older release ignores rather than rejects, so a downgraded repository silently loses 2.6.0's guarantees.
+        Found in the current state: no signal
+      Crossing 2.5.1: 2.5.1 widened the amendment checkpoint-id grammar to letter-suffixed ids; an older release wedges an amended item that carries one, with no in-band exit.
+        Found in the current state: no signal
+      Only the current state, the retirement and activation trailer searches of HEAD's history, the amendment witnesses and plan-inputs directories were searched; the rest of Git history was not. This is not a statement that the downgrade is safe.
+      What to do: to check the update to the newest release instead, leave --release-version out: `workflow-manager doctor target`
+  [warning] incomplete-inspection: a release carries no compatibility data
+      Workflow 90.1.0 was published after this Manager and its `manager` block lacks gate_default_change; its downgrade guarantees and notes are not assessed.
+      What to do: read the release notes at https://github.com/RodrigoFAbreu/workflow/releases, then decide; `update` itself is not refused. A newer Manager may carry the data (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager)
+
+Fixes that apply only to new work
+  none
+
+Recovery
+  1. Before the update: make sure the tree is clean, or the edits are committed, and update on a branch.
+       git -C target status --short
+  2. No update command is offered: the target is older than the installed release, and a downgrade is unsupported.
+  3. To undo an update that has not been committed: this is an undo only if the tree was clean before the update; it discards ALL uncommitted changes, not only the update's. Review untracked leftovers with the preview; a committed update is undone by reverting its commit. Not `update --release-version <older>`: that is the unsupported downgrade.
+       git -C target restore --source=HEAD --staged --worktree -- .
+       git -C target clean -n -d

@@ -1,0 +1,9 @@
+$ --release-version 90.3.0 update target
+error: Workflow 90.3.0 needs workflow-manager 99.0.0 or newer; this is 1.23.3
+next: upgrade the Manager to 99.0.0 or newer (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), then run the same command again
+$ --release-version 90.3.0 update target --dry-run
+error: Workflow 90.3.0 needs workflow-manager 99.0.0 or newer; this is 1.23.3
+next: upgrade the Manager to 99.0.0 or newer (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), then run the same command again
+$ --release-version 90.3.0 doctor target
+error: could not resolve the target release: Workflow 90.3.0 needs workflow-manager 99.0.0 or newer; this is 1.23.3
+next: upgrade the Manager to 99.0.0 or newer (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), then run the same command again

@@ -1,0 +1,12 @@
+$ doctor target
+error: a temporary directory named in the environment (target/.git) lies inside /cwd/target; unset it or point it outside the repository
+next: point the temporary-directory variable (TMPDIR, TEMP or TMP) at a directory outside the repository, or unset it, then run the command again
+$ update target --dry-run
+error: a temporary directory named in the environment (target/.git) lies inside /cwd/target; unset it or point it outside the repository
+next: point the temporary-directory variable (TMPDIR, TEMP or TMP) at a directory outside the repository, or unset it, then run the command again
+$ update target --dry-run --force
+error: a temporary directory named in the environment (target/.git) lies inside /cwd/target; unset it or point it outside the repository
+next: point the temporary-directory variable (TMPDIR, TEMP or TMP) at a directory outside the repository, or unset it, then run the command again
+$ status target
+error: a temporary directory named in the environment (target/.git) lies inside /cwd/target; unset it or point it outside the repository
+next: point the temporary-directory variable (TMPDIR, TEMP or TMP) at a directory outside the repository, or unset it, then run the command again

@@ -1,8 +1,8 @@
 //! `cli.py`: the command line. It reads the pins and the program's version from its caller.
 //!
 //! The commands that only read are here; [`write`] has those that change something and
-//! [`cleanup`] and [`unattended`] have `retention-cleanup`. `package build` parses and is refused
-//! with [`NOT_PORTED`].
+//! [`cleanup`] and [`unattended`] have `retention-cleanup`. `package build` parses and is refused:
+//! the Workflow repository's own release tool builds the packages (D-035).
 
 mod cleanup;
 mod failure;
@@ -51,8 +51,10 @@ use crate::transport::UrlTransport;
 use failure::{Raised, Result};
 use io::Output;
 
-/// The exit status of a command that is not ported.
-pub const NOT_PORTED: u8 = 70;
+/// `package build` is no part of this Manager (D-035).
+const NO_PACKAGE_BUILD: &str = "error: this Manager does not build packages\n\
+     next: build a release's package in the Workflow repository: \
+     `python3 tools/release/release.py build --commit COMMIT --out OUT`";
 
 /// Python's exit status when it cannot flush stdout at exit.
 const UNWRITTEN_STATUS: u8 = 120;
@@ -160,8 +162,8 @@ fn invoke(
         return leave(parser.usage_error(message, &env).with_hint(hint), output);
     }
     if options.command == "package" && options.package_command != "verify" {
-        io::error_line("workflow-manager: `package build` is not ported yet");
-        return Ending::Status(NOT_PORTED);
+        io::error_line(NO_PACKAGE_BUILD);
+        return Ending::Status(2);
     }
     crate::source::reset_logged_once();
     if options.args.manager_root.is_some() {

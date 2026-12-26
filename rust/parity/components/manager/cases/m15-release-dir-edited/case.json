@@ -1,0 +1,52 @@
+{
+ "id": "m15-release-dir-edited",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--unpack",
+   "90.2.0",
+   "--target",
+   "plain",
+   "--step",
+   "[\"append\", \"release/payload/scripts/parity_state.py\", \"# x\\n\"]",
+   "--still",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "--release-dir",
+   "release",
+   "bootstrap",
+   "target"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--unpack",
+   "90.2.0",
+   "--target",
+   "plain",
+   "--step",
+   "[\"append\", \"release/payload/scripts/parity_state.py\", \"# x\\n\"]",
+   "--still",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "--release-dir",
+   "release",
+   "bootstrap",
+   "target"
+  ]
+ }
+}

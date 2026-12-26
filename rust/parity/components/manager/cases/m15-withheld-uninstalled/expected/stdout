@@ -1,0 +1,15 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ uninstall target
+removed 7 managed files from target
+repository-local state (WORKFLOW_STATE.json, ACTIVE_MILESTONE.md) was kept
+exit 0
+$ status target
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap target` to install the Workflow; a bootstrap with no --release-version installs the newest release over state an older release wrote: to stay on the release the repository was on, run `workflow-manager --release-version V bootstrap target` with V that release (`env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager log --oneline --no-show-signature -- docs/ai-workflow/WORKFLOW_STATE.json` lists the history)
+exit 0
+$ bootstrap target
+bootstrapped workflow 90.2.0 (full) into target
+  7 managed files, 3 state files, 2 merged files
+next: run `workflow-manager verify target`, then review and commit what changed (`git -C target status`)
+exit 0

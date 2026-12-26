@@ -1,0 +1,12 @@
+$ --release-version 90.3.0 update target
+error: manifest `manager` block: has schema_version 2, which needs a newer Manager than this one (it reads 1)
+next: Workflow 90.3.0's release metadata (its manifest's `manager` block) needs a newer Manager than this one: upgrade the Manager (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), or install an earlier usable release: `workflow-manager --release-version VERSION update target`
+$ update target
+error: manifest `manager` block: has schema_version 2, which needs a newer Manager than this one (it reads 1)
+next: Workflow 90.3.0's release metadata (its manifest's `manager` block) needs a newer Manager than this one: upgrade the Manager (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), or install an earlier usable release: `workflow-manager --release-version VERSION update target`
+$ --release-version 90.3.0 update target --dry-run
+error: manifest `manager` block: has schema_version 2, which needs a newer Manager than this one (it reads 1)
+next: Workflow 90.3.0's release metadata (its manifest's `manager` block) needs a newer Manager than this one: upgrade the Manager (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), or install an earlier usable release: `workflow-manager --release-version VERSION update --dry-run target`
+$ --release-version 90.3.0 doctor target
+error: could not resolve the target release: manifest `manager` block: has schema_version 2, which needs a newer Manager than this one (it reads 1)
+next: Workflow 90.3.0's release metadata (its manifest's `manager` block) needs a newer Manager than this one: upgrade the Manager (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), or install an earlier usable release: `workflow-manager --release-version VERSION doctor target`

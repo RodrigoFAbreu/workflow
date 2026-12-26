@@ -1,0 +1,159 @@
+{
+ "schema_version": 1,
+ "workflow_version": "90.4.0",
+ "upstream": {
+  "repository": "parity-synthetic",
+  "tag": "workflow-v90.4.0",
+  "commit": "0000000000000000000000000000000000000000"
+ },
+ "provenance": {
+  "origin": "authored",
+  "base_release": "2.12.0"
+ },
+ "categories": {
+  "distribution": "synthetic",
+  "conformance": "synthetic",
+  "host-evidence": "synthetic"
+ },
+ "counts": {
+  "artifacts": 7,
+  "templates": 6,
+  "by_category": {
+   "conformance": 1,
+   "distribution": 5,
+   "host-evidence": 1
+  }
+ },
+ "artifacts": [
+  {
+   "target_path": ".claude/commands/parity-old.md",
+   "location": "payload/.claude/commands/parity-old.md",
+   "category": "distribution",
+   "rule": "synthetic",
+   "rationale": "synthetic",
+   "sha256": "de65b89dc1d8edc9505cd82871d1c5ce34028b661f007fd2478d7c0cfc977540",
+   "size": 27,
+   "executable": false
+  },
+  {
+   "target_path": ".claude/commands/parity-plan.md",
+   "location": "payload/.claude/commands/parity-plan.md",
+   "category": "distribution",
+   "rule": "synthetic",
+   "rationale": "synthetic",
+   "sha256": "7757186389e8ee9ed726589811bd305c78637bcad3043edb3f3ad86d8c926d88",
+   "size": 38,
+   "executable": false
+  },
+  {
+   "target_path": "CLAUDE.md",
+   "location": "fixtures/CLAUDE.md",
+   "category": "host-evidence",
+   "rule": "synthetic",
+   "rationale": "synthetic",
+   "sha256": "0cace782c9fe5c2d2c175a566cc8a3d88d6f83c912ecf1e65cb82ec7e05d778f",
+   "size": 17,
+   "executable": false
+  },
+  {
+   "target_path": "docs/ai-workflow/PARITY_LEDGER.md",
+   "location": "payload/docs/ai-workflow/PARITY_LEDGER.md",
+   "category": "conformance",
+   "rule": "synthetic",
+   "rationale": "synthetic",
+   "sha256": "b62aa0c5885ecee82eafa1d63a62b8871033caed154f85a57b589230a746e5f9",
+   "size": 37,
+   "executable": false
+  },
+  {
+   "target_path": "docs/ai-workflow/parity.schema.json",
+   "location": "payload/docs/ai-workflow/parity.schema.json",
+   "category": "distribution",
+   "rule": "synthetic",
+   "rationale": "synthetic",
+   "sha256": "1d809db887d21409986f15af482c4f998c707e0c8452cc0896d68dd3ef290174",
+   "size": 53,
+   "executable": false
+  },
+  {
+   "target_path": "scripts/parity-tool.sh",
+   "location": "payload/scripts/parity-tool.sh",
+   "category": "distribution",
+   "rule": "synthetic",
+   "rationale": "synthetic",
+   "sha256": "f9ceb4e2a39b88fdcd6eee8c991d08688858b4578153b6c270cff40acd2dfde7",
+   "size": 22,
+   "executable": true
+  },
+  {
+   "target_path": "scripts/parity_state.py",
+   "location": "payload/scripts/parity_state.py",
+   "category": "distribution",
+   "rule": "synthetic",
+   "rationale": "synthetic",
+   "sha256": "93f7a1a4c5f3bbf8f86af3c518f4b7692f75ce9d77b42122b2c113c9a1b5f76d",
+   "size": 19,
+   "executable": false
+  }
+ ],
+ "templates": [
+  {
+   "target_path": ".github/workflows/workflow-conformance.yml",
+   "location": "templates/.github/workflows/workflow-conformance.yml",
+   "sha256": "70f5e3c7392b19bd6af2acb650485ad826b8bb396cde227323da8eb325e3214b",
+   "size": 58,
+   "derivation": "synthetic"
+  },
+  {
+   "target_path": ".gitignore.workflow-fragment",
+   "location": "templates/.gitignore.workflow-fragment",
+   "sha256": "3a75c70c78d399496388c2ff881ead3a30751ad645056147c1bb42e8160b0b2e",
+   "size": 64,
+   "derivation": "synthetic"
+  },
+  {
+   "target_path": "CLAUDE.md",
+   "location": "templates/CLAUDE.md",
+   "sha256": "ac10a9ccaaea397ee557f9d7799ba871b6447691810b339fa39e411f85d1e08f",
+   "size": 64,
+   "derivation": "synthetic"
+  },
+  {
+   "target_path": "docs/ACTIVE_MILESTONE.md",
+   "location": "templates/docs/ACTIVE_MILESTONE.md",
+   "sha256": "6a6328741f8f83d202ddfe528c2eef97aa119d77f90c7126e61cd094a968f1fe",
+   "size": 26,
+   "derivation": "synthetic"
+  },
+  {
+   "target_path": "docs/ai-workflow/WORKFLOW_CONFIG.json",
+   "location": "templates/docs/ai-workflow/WORKFLOW_CONFIG.json",
+   "sha256": "9dd817295e552879ce34262c96f1d463e62088a63bbd885ee794b0197a25ba05",
+   "size": 124,
+   "derivation": "synthetic"
+  },
+  {
+   "target_path": "docs/ai-workflow/WORKFLOW_STATE.json",
+   "location": "templates/docs/ai-workflow/WORKFLOW_STATE.json",
+   "sha256": "96067f314db85bc732594120938b5fa67a95c95afd9d7659f5d5b5edca549303",
+   "size": 77,
+   "derivation": "synthetic"
+  }
+ ],
+ "exclusions": [],
+ "manager": {
+  "schema_version": 1,
+  "min_manager_version": "1.13.0",
+  "downgrade_boundary": {
+   "posture": "Synthetic: nothing to lose.",
+   "signals": []
+  },
+  "new_work_only": [],
+  "gate_default_change": null,
+  "conformance": {
+   "suites": {},
+   "portability_exceptions": []
+  }
+ }
+}
+ 

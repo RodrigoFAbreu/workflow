@@ -1,0 +1,6 @@
+$ --release-source no-source --pinned-only verify target
+error: release 90.2.0 is not published: this Manager has no pin for it (pinned: none)
+next: a published release needs a newer Manager that pins it, or a run without --pinned-only: upgrade the Manager (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), then run the command again. An unpublished release directory installs with `workflow-manager --release-source no-source --release-dir DIR verify target`
+$ --release-source no-source --pinned-only status target
+error: release 90.2.0 is not published: this Manager has no pin for it (pinned: none)
+next: a published release needs a newer Manager that pins it, or a run without --pinned-only: upgrade the Manager (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager), then run the command again. An unpublished release directory installs with `workflow-manager --release-source no-source --release-dir DIR status target`

@@ -1,0 +1,27 @@
+$ doctor target 
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ update target  --dry-run
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ doctor target /component
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ update target /component --dry-run
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ doctor target -linked
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ update target -linked --dry-run
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ --release-cache target /.git/mgr-cache doctor target 
+error: the release cache /cwd/target /.git/mgr-cache lies inside /cwd/target : the repository is never written by this command; choose another with --release-cache or $WORKFLOW_MANAGER_RELEASE_CACHE
+next: choose another cache: `workflow-manager --release-cache DIR doctor 'target '`
+$ --release-cache target /.git/mgr-cache doctor target /component
+error: the release cache /cwd/target /.git/mgr-cache lies inside /cwd/target /.git: the repository is never written by this command; choose another with --release-cache or $WORKFLOW_MANAGER_RELEASE_CACHE
+next: choose another cache: `workflow-manager --release-cache DIR doctor 'target /component'`
+$ --release-cache target /.git/mgr-cache doctor target -linked
+error: the release cache /cwd/target /.git/mgr-cache lies inside /cwd/target /.git: the repository is never written by this command; choose another with --release-cache or $WORKFLOW_MANAGER_RELEASE_CACHE
+next: choose another cache: `workflow-manager --release-cache DIR doctor 'target -linked'`

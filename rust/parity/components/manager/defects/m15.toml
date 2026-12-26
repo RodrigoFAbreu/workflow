@@ -1,0 +1,13 @@
+# Differences between the Manager and its port that only the cases of m15 show
+# (rust/parity/README.md, "Defect register").
+
+[[defect]]
+id = "DIV-PACKAGE-BUILD"
+kind = "divergence"
+description = "`package build` writes a release's package, its manifest and SHA256SUMS in Python. The port refuses it with status 2, writes nothing and names the Workflow repository's tools/release/release.py, which builds the published packages (D-035). The help still lists it, and a command line that does not parse gets Python's answer."
+link = ""
+cases = ["m15-package-build"]
+
+[[extend]]
+id = "DIV-INTERRUPT-TRACEBACK"
+cases = ["m15-copy-status-interrupted"]

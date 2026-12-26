@@ -1,0 +1,21 @@
+warning: re-init: ignored --initial-branch=main
+$ verify target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ status target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ doctor target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ update target --dry-run
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+refusing to update: these release files were modified locally and would be overwritten:
+  modified: scripts/parity_state.py
+next: Workflow data is missing or damaged (docs/ai-workflow/registry/item-a-artifacts.json): save a copy of docs/ai-workflow/registry/item-a-artifacts.json first: `cp -p -- target/docs/ai-workflow/registry/item-a-artifacts.json target/docs/ai-workflow/registry/item-a-artifacts.json.bak`; see where a good copy of docs/ai-workflow/registry/item-a-artifacts.json is with `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager log --oneline --no-show-signature -- docs/ai-workflow/registry/item-a-artifacts.json` and `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager show --no-textconv HEAD:docs/ai-workflow/registry/item-a-artifacts.json`; this Manager prints no command that writes it, and an update is not a repair for it, so decide which copy is good and put it back yourself (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand); `workflow-manager update --dry-run target` previews what an update would do
+$ update target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+refusing to update: these release files were modified locally and would be overwritten:
+  modified: scripts/parity_state.py
+next: Workflow data is missing or damaged (docs/ai-workflow/registry/item-a-artifacts.json): save a copy of docs/ai-workflow/registry/item-a-artifacts.json first: `cp -p -- target/docs/ai-workflow/registry/item-a-artifacts.json target/docs/ai-workflow/registry/item-a-artifacts.json.bak`; see where a good copy of docs/ai-workflow/registry/item-a-artifacts.json is with `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager log --oneline --no-show-signature -- docs/ai-workflow/registry/item-a-artifacts.json` and `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager show --no-textconv HEAD:docs/ai-workflow/registry/item-a-artifacts.json`; this Manager prints no command that writes it, and an update is not a repair for it, so decide which copy is good and put it back yourself (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand); `workflow-manager update --dry-run target` previews what an update would do
+$ bootstrap target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+error: target is already managed (workflow 90.2.0 is installed)
+next: Workflow data is missing or damaged (docs/ai-workflow/registry/item-a-artifacts.json): save a copy of docs/ai-workflow/registry/item-a-artifacts.json first: `cp -p -- target/docs/ai-workflow/registry/item-a-artifacts.json target/docs/ai-workflow/registry/item-a-artifacts.json.bak`; see where a good copy of docs/ai-workflow/registry/item-a-artifacts.json is with `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager log --oneline --no-show-signature -- docs/ai-workflow/registry/item-a-artifacts.json` and `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks --no-pager show --no-textconv HEAD:docs/ai-workflow/registry/item-a-artifacts.json`; this Manager prints no command that writes it, and an update is not a repair for it, so decide which copy is good and put it back yourself (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand); `workflow-manager doctor target` shows what an update would do

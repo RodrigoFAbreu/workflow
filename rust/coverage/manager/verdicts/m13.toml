@@ -151,13 +151,15 @@ reason = "the document of each end of the prune phase"
 evidence = ["rust/parity/components/manager/cases/m13-unattended-run-2-json", "rust/parity/components/manager/cases/m13-unattended-refused-at-apply-old-1-json", "rust/parity/components/manager/cases/m13-unattended-refused-at-verify-item-1-json", "rust/parity/components/manager/cases/m13-unattended-skips-archives-json", "rust/parity/components/manager/cases/m13-unattended-only-prune-refused-at-dry-run-json"]
 
 ["test_retention_unattended_prune.py::TestHelpAndWording"]
-verdict = "not-ported"
-reason = "the help is covered by the m9a-help-retention-cleanup-* cases; two tests read the page docs/retention.md, which has no Rust side yet"
+verdict = "exempt"
+reason = "every sentence it asks of the help is in the recorded help of retention-cleanup; the rest reads docs/retention.md; the checks of the pages go on in Python's tests (D-033, condition 2)"
+evidence = ["rust/parity/components/manager/cases/m9a-help-retention-cleanup-200"]
 
 ["test_retention_unattended.py::TestPage"]
-verdict = "not-ported"
-reason = "it reads the pages docs/retention.md and docs/exit-codes.md, which have no Rust side yet"
+verdict = "exempt"
+reason = "the unattended sentence, the enforced and last lines of the block and the help of adopt-retention-policy are in recorded output, and a Rust test finds none of the old wordings in the sources; the rest reads docs/retention.md and docs/exit-codes.md; the checks of the pages go on in Python's tests (D-033, condition 2)"
+evidence = ["rust/parity/components/manager/cases/m11-adopt-keyed-refused-ordinary", "rust/parity/components/manager/cases/m11-block-adopted-unattended-prune", "rust/parity/components/manager/cases/m11-block-adopted-unattended-both", "rust/parity/components/manager/cases/m9a-help-adopt-retention-policy-200", "rust/crates/workflow-manager/tests/wording.rs"]
 
 ["test_retention_unattended.py::TestFailSafe"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "it checks that an older Python release refuses the unattended key; the port does not replace that release"

@@ -1,0 +1,11 @@
+$ --release-dir release status target
+error: release holds release , not the requested 90.2.0
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release verify target
+error: release holds release , not the requested 90.2.0
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release doctor target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ --release-dir release update target --dry-run
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ --release-dir release update target

@@ -1,0 +1,46 @@
+{
+ "id": "m15-adopt-global-after-release-version",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--still",
+   "--program",
+   "8",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "--pins",
+   "{COMPONENT}/fixtures/m9a_no_pins.json",
+   "{ORACLE}",
+   "adopt-retention-policy",
+   "target",
+   "--release-version",
+   "90.1.0"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--still",
+   "--program",
+   "5",
+   "--",
+   "{RUST_TARGET}/workflow-manager-parity-cli",
+   "--pins",
+   "{COMPONENT}/fixtures/m9a_no_pins.json",
+   "--manager-version",
+   "1.23.3",
+   "adopt-retention-policy",
+   "target",
+   "--release-version",
+   "90.1.0"
+  ]
+ }
+}

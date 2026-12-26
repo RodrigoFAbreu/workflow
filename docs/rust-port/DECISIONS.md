@@ -319,7 +319,7 @@ merge instead of before it.
 - HTTPS: Rust uses a Rust HTTPS library, not `curl`, because the owner chose the more robust option over the cheaper one. It trusts the system's certificate store, as Python does by default. The owner approved `ureq` 3.6.0, `rustls` 0.23.49, `aws-lc-rs` 1.20.0 and `rustls-native-certs` 0.8.5 with their dependencies: 27 new crates in the Linux build. `rustls-native-certs` is not used any more: `workflow-platform` reads the system's store with its own code, because it has to find and read the files as OpenSSL does. Another new crate needs the owner again. A build needs a C compiler, and a security fix in these crates needs a release of ours. The `workflow` binary does not depend on them.
 - Parity runs: each component gets its own corpus. D-024 as amended decides for each corpus whether a full live run is needed. Rust is still checked against every recorded result, in every corpus. The weekly run on `main` covers all of them. This starts when that harness change merges.
 - Dropped requirement: the Controller's legacy mode, which serves only Workflow 2.5.1 and 2.6.0, is not ported. The Rust Controller refuses those releases by name. The owner's condition is that no repository in use depends on them: none of the active repositories checked on 2026-12-23 does. The check is repeated before the Controller's cutover.
-- Not decided here: switchovers, releases, Rust acting on a real repository, and whether the Manager's `package build` is ported.
+- Not decided here: switchovers, releases, Rust acting on a real repository, and whether the Manager's `package build` is ported (decided since, in D-035).
 
 ## D-032: technical choices for the Controller port, AGREED (joint)
 
@@ -340,6 +340,14 @@ merge instead of before it.
 - The Manager and the Controller have ledgers of their own. On 2026-12-24 the owner exempted eight of their classes:
   - Controller: `IsolationGuardTest` (`test_notify.py`), `BuildDirTest` (`test_review.py`), `CapturesTest` (`test_review_mode.py`), `ReapingResetTest` (`test_worker.py`). They check the Python tests' own helpers and stored captures.
   - Manager: `InstalledMetadataTest`, `CheckoutAtTagTest`, `DevelopmentBuildTest` (`test_manager_version.py`), `TestDocs` (`test_retention_status.py`). The version of a development build no longer names its commit.
+- Later on 2026-12-24 the owner exempted 165 more classes of the Controller (943 tests) and 148 of the Manager (650 tests), which each ledger lists with its reason. They check the Python tests' own tools and helpers, this repository's CI settings, the packaging, the releases and the source layout of the Python programs, and documents and records of the repositories. The owner set two conditions:
+  - The Rust programs have their own checks of their packaging, their releases and their CI before their first release.
+  - The checks of documents and records keep running until something else makes the same checks.
+- In another answer of 2026-12-24 the owner exempted 11 more classes (57 tests), ten of the Manager (55 tests) and one of the Controller (2 tests), under the same two conditions:
+  - Manager, documentation pages and help texts, 20 tests: `TestDocs` (`test_retention_cleanup.py`), `TestDocs` (`test_retention_policy.py`), `TestPage` (`test_retention_unattended.py`), `TestHelpAndWording` (`test_retention_unattended_prune.py`).
+  - Manager, the Python tests' own tools, and the names and runs of tests, 16 tests: `TestTestsStayHermetic` and `TestTheDescriptorProbe` (`test_discovery.py`), `TestClosedDefectCensus` (`test_workflow_2_6_0_hardening_disposable_repo.py`).
+  - Manager, `package build`, which is not ported (D-035), 19 tests: `TestDeterministicBuild`, `TestPackageCommand` and `TestSha256Sums` (`test_release_source.py`).
+  - Controller, 2 tests: `CodexHomeIsolationTest` (`test_usage.py`). It guards the environment of the Python test suite.
 - An exemption can be reversed.
 - Cutover requirement: the exemption covers the Rust port, not the wording these classes check. The Python tests may be deleted only when something else makes these checks on the command and document texts:
   - All of the 24 text classes of the first part and the 14 of the second part, listed below.
@@ -378,3 +386,10 @@ merge instead of before it.
   - C. An unhandled Ctrl-C prints no traceback. The exit status is the same.
 - Code: `workflow_platform::process`, over `sys_access.rs` (D-020).
 - Decided by: both lanes (2026-12-23).
+
+## D-035: the Manager's `package build` is not ported, DECIDED (owner, 2026-12-24)
+
+- Question: does the Rust Manager get `package build`, which writes a release's package, its manifest and `SHA256SUMS`? D-031 left it open.
+- Outcome: no. The Workflow repository builds its published packages with its own `tools/release/release.py build`. `package verify` is ported.
+- The Rust Manager refuses `package build` with exit code 2, writes nothing and names that tool. This is a registered divergence (`DIV-PACKAGE-BUILD`). The help texts stay equal to Python's, so they still list the subcommand.
+- The test classes of `package build` need no Rust version (D-033).

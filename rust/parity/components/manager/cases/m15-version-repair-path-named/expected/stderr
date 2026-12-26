@@ -1,0 +1,9 @@
+$ --release-version 90.2.0 update target --dry-run
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ --release-version 90.2.0 doctor target
+error: could not resolve the target release: the installation record names '../escaped', which is not a version: a release is named X.Y.Z
+next: repair or re-bootstrap the installation record (.workflow-manager/installation.json), or fix it with `workflow-manager --release-version X.Y.Z update target`
+$ --release-version 90.2.0 update target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ status target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it

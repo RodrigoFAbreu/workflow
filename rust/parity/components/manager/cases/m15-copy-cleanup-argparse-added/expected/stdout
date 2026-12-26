@@ -1,0 +1,10 @@
+retention cleanup: preview (nothing was written; mode both, policy e7f29198e0ac, plan 75b1cd45cd39)
+  thresholds reached: finished items 5 (limit 2)
+  would clean 4 of 5 finished items with a review folder, oldest first, at most 5 per run:
+    1. e: 0 MiB, archive then remove
+    2. d: 0 MiB, archive then remove
+    3. c: 0 MiB, archive then remove
+    4. b: 0 MiB, archive then remove
+  after this run: finished items 1: below every limit
+  next: workflow-manager retention-cleanup target --confirm "Run the retention cleanup 75b1cd45cd39."
+  by hand, one item at a time: the Workflow's user-only `/archive-finished-item ID`; for an item that is already archived, `python3 -I scripts/workflow_retention.py remove ID --apply` alone

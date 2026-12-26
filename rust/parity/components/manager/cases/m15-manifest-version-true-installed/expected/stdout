@@ -1,0 +1,36 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ --release-dir release status target
+workflow 90.2.0 (full profile)
+  source: package workflow-90.2.0.tar.gz from RodrigoFAbreu/workflow (sha256 918ac01cae644c15ae0f7c53d25bd3e54863b85fc4a1d2c624881571e4ca6abb) (discovered from dir:/cwd/source; no pin, verified by its SHA256SUMS)
+  installed at 2000-01-01T00:00:00Z, updated at 2000-01-01T00:00:00Z
+  work in flight: none
+exit 1
+$ --release-dir release verify target
+exit 1
+$ --release-dir release doctor target
+exit 2
+$ --release-dir release update target --dry-run
+would update target from workflow 90.2.0 to workflow True     (dry run: nothing written)
+  (no change)
+left alone:
+  .claude/commands/parity-plan.md   already identical to the release
+  .claude/commands/parity-review.md   already identical to the release
+  .github/workflows/workflow-conformance.yml   already identical to the release
+  docs/ai-workflow/PARITY_LEDGER.md   already identical to the release
+  docs/ai-workflow/parity.schema.json   already identical to the release
+  scripts/parity-tool.sh   already identical to the release
+  scripts/parity_state.py   already identical to the release
+  docs/ai-workflow/WORKFLOW_STATE.json   repository-local state
+  docs/ai-workflow/WORKFLOW_CONFIG.json   repository-local state
+  docs/ACTIVE_MILESTONE.md   repository-local state
+  .gitignore   the repository's own text outside the managed entries
+  CLAUDE.md   the repository's own text outside the managed entries
+  .ai-review/   the Workflow's runtime workspace
+
+exit 2
+$ --release-dir release update target
+updated target to workflow True
+  (no change)
+next: run `workflow-manager --release-dir release verify target`, then review and commit what changed (`git -C target status`)
+exit 0

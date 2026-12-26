@@ -1,0 +1,10 @@
+$ --release-cache other status target
+error: the release cache entry /cwd/other/90.2.0 resolves to /cwd/target/elsewhere, inside /cwd/target: the repository is never written by this command
+next: choose another cache: `workflow-manager --release-cache DIR status target`
+$ --release-cache other verify target
+workflow-manager: discarding cache entry other/90.2.0: it does not match its recorded checksums or source
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ --release-cache other doctor target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ --release-cache other update target --dry-run
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it

@@ -1,0 +1,9 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ package build release --out out
+out/workflow-90.1.0.tar.gz
+out/workflow-90.1.0.manifest.json
+out/SHA256SUMS
+exit 0
+$ package build nothing --out out
+exit 1

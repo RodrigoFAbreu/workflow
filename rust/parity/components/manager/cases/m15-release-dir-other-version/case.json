@@ -1,0 +1,52 @@
+{
+ "id": "m15-release-dir-other-version",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--unpack",
+   "90.2.0",
+   "--target",
+   "plain",
+   "--still",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "--release-version",
+   "7.7.7",
+   "--release-dir",
+   "release",
+   "bootstrap",
+   "target"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--unpack",
+   "90.2.0",
+   "--target",
+   "plain",
+   "--still",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "--release-version",
+   "7.7.7",
+   "--release-dir",
+   "release",
+   "bootstrap",
+   "target"
+  ]
+ }
+}

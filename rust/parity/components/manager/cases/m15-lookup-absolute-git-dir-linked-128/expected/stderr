@@ -1,0 +1,6 @@
+$ --release-cache target/.git/mgr-cache doctor linked
+error: could not check containment: `git rev-parse --absolute-git-dir` failed in linked
+next: make sure Git runs here (`env GIT_NO_LAZY_FETCH=1 git -C linked --no-optional-locks rev-parse --git-dir`), then run the command again
+$ --release-cache target/.git/mgr-cache update linked --dry-run
+error: could not check containment: `git rev-parse --absolute-git-dir` failed in linked
+next: make sure Git runs here (`env GIT_NO_LAZY_FETCH=1 git -C linked --no-optional-locks rev-parse --git-dir`), then run the command again

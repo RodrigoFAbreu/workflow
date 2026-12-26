@@ -1,0 +1,6 @@
+$ releases
+$ --release-version 90.4.0 bootstrap target
+workflow-manager: using release 90.4.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: note: workflow 90.4.0 carries no complete `manager` block, so its downgrade guarantees and notes are not assessed; `doctor` reports an incomplete inspection
+$ releases
+$ --pinned-only releases

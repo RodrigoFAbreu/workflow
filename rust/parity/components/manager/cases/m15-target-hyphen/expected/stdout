@@ -1,0 +1,14 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ status -- -repo
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap -- -repo` to install the Workflow
+exit 0
+$ bootstrap -- -repo
+bootstrapped workflow 90.2.0 (full) into -repo
+  7 managed files, 3 state files, 2 merged files
+next: run `workflow-manager verify -- -repo`, then review and commit what changed (`git -C -repo status`)
+exit 0
+$ verify -- -repo
+-repo: installation matches workflow 90.2.0
+exit 0

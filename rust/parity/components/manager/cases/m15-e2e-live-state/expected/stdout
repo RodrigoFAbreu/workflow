@@ -1,0 +1,22 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ update target --force
+updated target to workflow 90.2.0
+  removed .claude/commands/parity-old.md
+  added .claude/commands/parity-review.md
+  updated docs/ai-workflow/parity.schema.json
+  updated scripts/parity_state.py
+  appended .gitignore workflow entries
+  replaced managed CLAUDE.md section
+next: run `workflow-manager verify target`, then review and commit what changed (`git -C target status`)
+exit 0
+$ verify target
+target: installation matches workflow 90.2.0
+exit 0
+$ status target
+workflow 90.2.0 (full profile) — clean
+  source: package workflow-90.2.0.tar.gz from RodrigoFAbreu/workflow (sha256 918ac01cae644c15ae0f7c53d25bd3e54863b85fc4a1d2c624881571e4ca6abb) (discovered from dir:/cwd/source; no pin, verified by its SHA256SUMS)
+  work in flight: 1 active work item
+    my-item  PLANNING  process   governing 2.1  (active)
+next: `workflow-manager doctor target` reports what an update would meet
+exit 0

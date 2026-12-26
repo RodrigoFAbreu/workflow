@@ -3,104 +3,596 @@
 
 # -- The Manager repository's own test runner.
 
-["test_parallel_runner.py"]
-verdict = "exempt-candidate"
+["test_parallel_runner.py::TestAScratchRunTestsItsOwnLock"]
+verdict = "exempt"
 reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
 
-["test_orphan_processes.py"]
-verdict = "exempt-candidate"
+["test_parallel_runner.py::TestChunkDescriptorContract"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestChunking"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestCiAggregateRefusals"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestCiConcurrentJobs"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestCiGuardsInAFreshCheckout"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestCiTreeIdentity"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestCiWorkflowStructure"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestConfig"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestDirectEntryPoints"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestEndGroup"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestEvidenceIdentity"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestEvidenceIdentityThroughTheCli"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestExclusivePlacement"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestExclusiveWaitUnderLoad"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestExecutorLevelFaults"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestExecutorPieces"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestExitCodeContract"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestFrozenInventory"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestFrozenInventoryCountRefusal"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestFrozenInvocation"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestFrozenMerge"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestFrozenSelection"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestFullStateSnapshot"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestGatePreflight"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestHostAssertionsOverTheMergedView"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestHostInventoryIsDeterministic"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestHostInventoryMatchesUnittest"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestHostUnitExecution"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestLockAndRecoveryThroughTheCli"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestLongestProcessingTimeFirst"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestManagedWorkflowUntouched"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestMergeContextIsIndependentProvenance"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestMultiWorkerShard"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestOneRequiredCheck"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestPathFlagsStayOutsideTheRepository"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestPhaseAOrder"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestPlanIsDeterministic"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestPlanPartitionsTheSelection"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestPlanProvenance"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestPlannerRefusesABrokenAssignment"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestPostReportCleanupFailure"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestRefusalsAreDistinguishable"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestReport"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestResourcesContract"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestRunChunk"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestRunLockAndRecovery"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestRunShardProvenance"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestScratchCheckout"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestScratchReleaseIsolation"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestSelectionGrammar"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestSelectionIgnoresTiming"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestSelectionRefusals"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestSerialAndParallelAgree"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestSerialEvidencePolicyIsDocumented"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestShardCount"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestShardWorkerQueue"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestSignalHandlerInstallation"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestStaticLint"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestTestTreeHygiene"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestTheRealCheckoutPlans"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestTimingKeysAreVersionFree"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestTimingLifecycle"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestTreeIdentity"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_parallel_runner.py::TestWriteBarrier"]
+verdict = "exempt"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_orphan_processes.py::TestBadOrphanReports"]
+verdict = "exempt"
 reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
 
-["test_tested_releases.py"]
-verdict = "exempt-candidate"
+["test_orphan_processes.py::TestChunkEnvGhTelemetry"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestChunkEnvGitConfig"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestEnvironmentLayerUnderTheWrapper"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestFrozenCloneUnderTheWrapper"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestFrozenDeclarationThroughTheModes"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestFrozenEvidenceClone"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestIsGitLabel"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestKilledChunks"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestOrphanSourcesSchema"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestOrphansThroughTheExecutor"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestReaperDirect"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestRoutingCheck"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestThrowawayRepositories"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_orphan_processes.py::TestVerdictOfOrphans"]
+verdict = "exempt"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_tested_releases.py::TestANonEmptyLockKeepsTheRunnerAndTheHostTestsGreen"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestCliEnvFollowsTheLock"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestLockShape"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestLockedReleaseEnvironment"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestPrimingAndTheEndToEndRun"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestSelfVerifyOfAnUnpinnedInstallation"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestTheLockTool"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestThePackageProofIsDeterministic"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestTheScratchCheckoutsCarryTheLock"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestTheTestedSetFromALock"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestTheVerifyWorkflow"]
+verdict = "exempt"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_tested_releases.py::TestUnfilledCacheNamesTheRelease"]
+verdict = "exempt"
 reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
 
 ["test_read_only.py::TestTheAuditHookSeesWhatItExcludes"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "tests tests/audit_hook.py, the Python audit hook the read-only tests observe writes with"
 
 ["test_update_path.py::TestTheRealPinsDefineAnUpdatePath"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "checks that the Python test matrix has two pinned releases and an updated class"
 
 # -- fixture.py: in the package, but only tests import it.
 
-["test_disposable_repo_fixtures.py"]
-verdict = "exempt-candidate"
+["test_disposable_repo_fixtures.py::TestDriveToImplementing"]
+verdict = "exempt"
+reason = "tests workflow_manager/fixture.py, which only tests import; the port plan does not port it"
+
+["test_disposable_repo_fixtures.py::TestDriveToSelfReviewingImplementation"]
+verdict = "exempt"
 reason = "tests workflow_manager/fixture.py, which only tests import; the port plan does not port it"
 
 ["test_conformance_suite.py::TestConformanceFixture"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "runs a published Workflow release's own suites in a repository that fixture.py assembles, without the Manager's install code"
 
 ["test_conformance_suite.py::TestAuthoredReleaseCiTemplateSuiteNames"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "compares published Workflow releases with the suite counts recorded in tests/support.py"
 
 ["test_conformance_suite.py::TestPinnedVersionsCarryTheirRecords"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "checks that the pins, the suite counts and tests/portability_exceptions.json name the same releases"
 
 ["test_conformance_suite.py::TestPortabilityExceptions250RequiredEmptyEntry"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "checks entries of tests/portability_exceptions.json, a record of the Python tests"
 
 # -- Releasing the Manager itself (tools/release/, its GitHub workflows).
 
-["test_release_versioning.py"]
-verdict = "exempt-candidate"
+["test_release_versioning.py::TestAssertFullPlanRefusesTheStopgap"]
+verdict = "exempt"
 reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
 
-["test_release_workflows.py"]
-verdict = "exempt-candidate"
+["test_release_versioning.py::TestAssertNotSuperseded"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_versioning.py::TestCheckTitleCli"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_versioning.py::TestNextVersionFromBaseline"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_versioning.py::TestNextVersionFromTags"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_versioning.py::TestPyprojectHoldsOnlyThePlaceholder"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_versioning.py::TestResolveTarget"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_versioning.py::TestSetVersion"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_versioning.py::TestStrictTags"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_versioning.py::TestTitleImpactTable"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_versioning.py::TestTitleRejections"]
+verdict = "exempt"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_workflows.py::TestAssertFullPlan"]
+verdict = "exempt"
+reason = "checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool"
+
+["test_release_workflows.py::TestCalledAndDispatchedModes"]
+verdict = "exempt"
+reason = "checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool"
+
+["test_release_workflows.py::TestCheckFullPlan"]
+verdict = "exempt"
+reason = "checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool"
+
+["test_release_workflows.py::TestEnvExpressionContexts"]
+verdict = "exempt"
+reason = "checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool"
+
+["test_release_workflows.py::TestLockDigest"]
+verdict = "exempt"
+reason = "checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool"
+
+["test_release_workflows.py::TestReleaseWorkflow"]
+verdict = "exempt"
+reason = "checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool"
+
+["test_release_workflows.py::TestRepositorySettings"]
+verdict = "exempt"
+reason = "checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool"
+
+["test_release_workflows.py::TestTitleWorkflow"]
+verdict = "exempt"
 reason = "checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool"
 
 ["test_manager_version.py::PackageCopySetTest"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "tests which files tools/release/package.py copies into the wheel and the sdist"
 
 ["test_manager_version.py::Sha256SumsTest"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "tests the SHA256SUMS that tools/release/package.py writes for the Manager's own assets; the product's writer has its own class, TestSha256Sums"
 
 ["test_manager_version.py::VersionOutputCheckTest"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "tests the smoke check that tools/release/package.py runs on a built wheel's --version and releases output"
 
 ["test_manager_version.py::PackageCliTest"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "tests the command line of tools/release/package.py"
 
 # -- Documentation and source text.
 
-["test_docs.py"]
-verdict = "exempt-candidate"
+["test_docs.py::BacklogPageTest"]
+verdict = "exempt"
 reason = "tests tools/check_docs.py and runs it over the documentation; something must still run it if the Python tests go"
 
-["test_operator_ux_docs.py"]
-verdict = "exempt-candidate"
+["test_docs.py::CommandRuleTest"]
+verdict = "exempt"
+reason = "tests tools/check_docs.py and runs it over the documentation; something must still run it if the Python tests go"
+
+["test_docs.py::LinkRuleTest"]
+verdict = "exempt"
+reason = "tests tools/check_docs.py and runs it over the documentation; something must still run it if the Python tests go"
+
+["test_docs.py::LiveRepositoryTest"]
+verdict = "exempt"
+reason = "tests tools/check_docs.py and runs it over the documentation; something must still run it if the Python tests go"
+
+["test_docs.py::PageRuleTest"]
+verdict = "exempt"
+reason = "tests tools/check_docs.py and runs it over the documentation; something must still run it if the Python tests go"
+
+["test_docs.py::ReleaseAgnosticDocsTest"]
+verdict = "exempt"
+reason = "tests tools/check_docs.py and runs it over the documentation; something must still run it if the Python tests go"
+
+["test_docs.py::SlugTest"]
+verdict = "exempt"
+reason = "tests tools/check_docs.py and runs it over the documentation; something must still run it if the Python tests go"
+
+["test_operator_ux_docs.py::Docs"]
+verdict = "exempt"
 reason = "compares the documentation pages with the messages the Manager prints; needed at the switchover against the Rust binary, not as a Rust test"
 
-["test_internal_references.py"]
-verdict = "exempt-candidate"
+["test_internal_references.py::TestAuthoredReleaseMigrationRecordMatchesShippedEvidence"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestCommandFilesResolve"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestCommandInventoryAndGoldenHashes"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestMigrationEvidenceCountsMatchCiSuites"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestMigrationEvidenceManifestFieldsMatchShippedManifest"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestNoLiteralCliEnvironment"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestNoTestNamesARetiredModule"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestNoTestResolvesAReleaseThroughTheLayout"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestPythonModulesResolve"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestReadmeStatusTableMatchesCiSuites"]
+verdict = "exempt"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_internal_references.py::TestWorkflowDocsResolve"]
+verdict = "exempt"
 reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
 
 ["test_retention_alert.py::TestDocs"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "checks the wording of the documentation pages about the retention alert"
 
 ["test_retention_alert_json.py::TestPages"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "checks that the documentation pages describe every key and rule of the JSON alert"
 
 ["test_retention_run.py::TestDocsSayExitCodes"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "checks the wording of the documentation and of Python source text about one exit-code rule; the rule has behaviour tests of its own"
 
 ["test_retention_cleanup.py::TestCommandNameIsNotAnInternalId"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "tests one rule of tools/check_docs.py"
 
 ["test_retention_cleanup.py::TestNoPrivateCrossUse"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "scans the Python source for the use of another module's private names; Rust's visibility rules replace it"

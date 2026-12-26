@@ -1,0 +1,20 @@
+$ status target
+error: the installation record at target/.workflow-manager/installation.json was written by a newer Manager (schema_version 2; this one understands 1)
+next: upgrade the Manager: https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager
+$ verify target
+error: the installation record at target/.workflow-manager/installation.json was written by a newer Manager (schema_version 2; this one understands 1)
+next: upgrade the Manager: https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager
+$ update target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+error: the installation record at target/.workflow-manager/installation.json was written by a newer Manager (schema_version 2; this one understands 1)
+next: upgrade the Manager: https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager
+$ uninstall target
+error: the installation record at target/.workflow-manager/installation.json was written by a newer Manager (schema_version 2; this one understands 1)
+next: upgrade the Manager: https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager
+$ doctor target
+error: the installation record at target/.workflow-manager/installation.json was written by a newer Manager (schema_version 2; this one understands 1)
+next: upgrade the Manager: https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager
+$ bootstrap target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+error: the installation record at target/.workflow-manager/installation.json was written by a newer Manager (schema_version 2; this one understands 1)
+next: upgrade the Manager: https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager

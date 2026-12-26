@@ -1,0 +1,7 @@
+$ status target
+$ bootstrap target
+$ verify target
+$ bootstrap target
+error: target is already managed (workflow 90.2.0 is installed)
+next: to move it to another release run `workflow-manager update target`; `workflow-manager doctor target` shows what that would do first
+$ uninstall target

@@ -1,0 +1,102 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ doctor target
+Repository          target
+Installed release   90.1.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.1.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  ID        PHASE         TYPE      GOVERNING
+  old-item  LEGACY_READY  product   1
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: declarations could not be fully read
+      old-item: docs/ai-workflow/registry/old-item-artifacts.json is missing or unreadable, so the paths the update rewrites could not be classified
+        What to do: a legacy item has no declarations: finish it, or retire it (`/retire-legacy-work-item old-item`, a Workflow command, not a Manager one)
+  [warning] legacy-active: old-item is an active legacy work item (LEGACY_READY)
+      The update does not retire or migrate it. /retire-legacy-work-item after the update, if it was finished long ago.
+      /retire-legacy-work-item old-item
+  [warning] gates-change: gates become automatic by default (90.2.0)
+      Synthetic: a new default gate.. With no GATE_POLICY.json the gates are satisfied by their evidence, for existing work items as well as new ones.
+      old-item (governing 1): becomes automatic: acceptance; stays human: plan_approval, technical_approval
+      To keep human gates, commit docs/ai-workflow/GATE_POLICY.json with {"schema_version": 1, "human_approval": true} before the update; decide the policy first.
+
+Fixes that apply only to new work
+  90.2.0: Synthetic: only new items get titles.
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).
+  3. old-item is an active legacy work item (LEGACY_READY):
+       /retire-legacy-work-item old-item
+exit 1
+$ update target --dry-run
+would update target from workflow 90.1.0 to workflow 90.2.0     (dry run: nothing written)
+  would remove .claude/commands/parity-old.md
+  would add .claude/commands/parity-review.md
+  would update docs/ai-workflow/parity.schema.json
+  would update scripts/parity_state.py
+  would append .gitignore workflow entries
+  would replace managed CLAUDE.md section
+left alone:
+  .claude/commands/parity-plan.md   already identical to the release
+  .github/workflows/workflow-conformance.yml   already identical to the release
+  docs/ai-workflow/PARITY_LEDGER.md   already identical to the release
+  scripts/parity-tool.sh   already identical to the release
+  docs/ai-workflow/WORKFLOW_STATE.json   repository-local state
+  docs/ai-workflow/WORKFLOW_CONFIG.json   repository-local state
+  docs/ACTIVE_MILESTONE.md   repository-local state
+  .gitignore   the repository's own text outside the managed entries
+  CLAUDE.md   the repository's own text outside the managed entries
+  .ai-review/   the Workflow's runtime workspace
+
+Repository          target
+Installed release   90.1.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.1.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  ID        PHASE         TYPE      GOVERNING
+  old-item  LEGACY_READY  product   1
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: declarations could not be fully read
+      old-item: docs/ai-workflow/registry/old-item-artifacts.json is missing or unreadable, so the paths the update rewrites could not be classified
+        What to do: a legacy item has no declarations: finish it, or retire it (`/retire-legacy-work-item old-item`, a Workflow command, not a Manager one)
+  [warning] legacy-active: old-item is an active legacy work item (LEGACY_READY)
+      The update does not retire or migrate it. /retire-legacy-work-item after the update, if it was finished long ago.
+      /retire-legacy-work-item old-item
+  [warning] gates-change: gates become automatic by default (90.2.0)
+      Synthetic: a new default gate.. With no GATE_POLICY.json the gates are satisfied by their evidence, for existing work items as well as new ones.
+      old-item (governing 1): becomes automatic: acceptance; stays human: plan_approval, technical_approval
+      To keep human gates, commit docs/ai-workflow/GATE_POLICY.json with {"schema_version": 1, "human_approval": true} before the update; decide the policy first.
+
+Fixes that apply only to new work
+  90.2.0: Synthetic: only new items get titles.
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).
+  3. old-item is an active legacy work item (LEGACY_READY):
+       /retire-legacy-work-item old-item
+exit 0
+$ update target
+updated target to workflow 90.2.0
+  removed .claude/commands/parity-old.md
+  added .claude/commands/parity-review.md
+  updated docs/ai-workflow/parity.schema.json
+  updated scripts/parity_state.py
+  appended .gitignore workflow entries
+  replaced managed CLAUDE.md section
+next: run `workflow-manager verify target`, then review and commit what changed (`git -C target status`)
+exit 0
+$ status target
+workflow 90.2.0 (full profile) — clean
+  source: package workflow-90.2.0.tar.gz from RodrigoFAbreu/workflow (sha256 918ac01cae644c15ae0f7c53d25bd3e54863b85fc4a1d2c624881571e4ca6abb) (discovered from dir:/cwd/source; no pin, verified by its SHA256SUMS)
+  work in flight: 1 active work item
+    old-item  LEGACY_READY  product   governing 1
+next: `workflow-manager doctor target` reports what an update would meet
+exit 0
