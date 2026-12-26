@@ -1,0 +1,20 @@
+{
+  "id": "c22a-thinking",
+  "kind": "function",
+  "note": "The worker stream can carry thinking blocks in unusual locations or beside a malformed block.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": ["{RUST_TARGET}/workflow-controller-parity-shim"]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"thinking","thinking":"private"},{"type":"redacted_thinking","data":"opaque"}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","content":[{"type":"thinking","thinking":"private"},{"type":"redacted_thinking","data":"opaque"},{"type":"text","text":"visible"}]}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"thinking","thinking":"private"},{"type":[]}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","content":[{"type":"redacted_thinking","data":"opaque"},{"type":"text","text":17}]}]}}}
+    ]
+  ]
+}

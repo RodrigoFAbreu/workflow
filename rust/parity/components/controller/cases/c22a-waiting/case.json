@@ -1,0 +1,61 @@
+{
+  "id": "c22a-waiting",
+  "kind": "function",
+  "note": "Task and wakeup clauses, due times, bracket stall and settle bounds, and recorded process identities.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "NST3:30",
+    [
+      {"op":"plural","value":"process","count":1},
+      {"op":"plural","value":"process","count":2},
+      {"op":"plural","value":"owned process","count":0},
+      {"op":"plural","value":"background task","count":1},
+      {"op":"plural","value":"wakeup","count":2},
+      {"op":"plural","value":"harness command","count":3},
+      {"op":"age_text","value":0},
+      {"op":"age_text","value":119},
+      {"op":"age_text","value":120},
+      {"op":"age_text","value":7199},
+      {"op":"age_text","value":7200},
+      {"op":"age_text","value":172799},
+      {"op":"age_text","value":172800},
+      {"op":"age_text","value":-17},
+      {"op":"age_text","value":null},
+      {"op":"age_text","value":true},
+      {"op":"age_text","value":{"__float__":"120.0"}},
+      {"op":"seconds_text","value":-1},
+      {"op":"seconds_text","value":0},
+      {"op":"seconds_text","value":5},
+      {"op":"seconds_text","value":null},
+      {"op":"seconds_text","value":false},
+      {"op":"seconds_text","value":{"__float__":"10.0"}},
+      {"op":"minutes","value":-500},
+      {"op":"minutes","value":{"__float__":"-0.4"}},
+      {"op":"minutes","value":0},
+      {"op":"minutes","value":59},
+      {"op":"minutes","value":60},
+      {"op":"minutes","value":{"__float__":"61.9"}},
+      {"op":"minutes","value":{"__float__":"nan"}},
+      {"op":"minutes","value":{"__float__":"inf"}},
+      {"op":"minutes","value":{"__float__":"1e+100"}},
+      {"op":"waiting_text","value":{},"pid":12,"attached":true,"age":10},
+      {"op":"waiting_text","value":{"tasks":[{"task_id":"suite","description":"tests"},false,{"task_id":"other"}],"wakeups":[{"due_at":"2026-09-26T01:40:10.201Z"},{"due_at":"soon"},{"due_at":{"bogus":1}},{"due_at":false},null,{"state":"fire_matched","command_uuid":"2cde4b9e-test","settle_seconds_left":70},{"state":"fire_matched","settle_seconds_left":2},{"state":"fire_matched","settle_seconds_left":"invalid"}],"command_lifecycles":[{"command_uuid":"6ff491e4-test","stalled_seconds":295,"turn_seen":"yes"},{"stalled_seconds":true},{"stalled_seconds":"invalid"},false]},"pid":41,"attached":true,"age":10},
+      {"op":"waiting_text","value":{"wakeups":[{"state":"fire_matched","command_uuid":"2cde4b9e-test","settle_seconds_left":70}],"command_lifecycles":[{"command_uuid":"6ff491e4-test","stalled_seconds":100}]},"pid":41,"attached":false,"age":10},
+      {"op":"waiting_text","value":{"tasks":true},"pid":41,"attached":true,"age":0},
+      {"op":"waiting_text","value":{"command_lifecycles":[{"stalled_seconds":{"__float__":"nan"}}]},"pid":41,"attached":true,"age":0},
+      {"op":"waiting_text","value":{"wakeups":[{"state":"fire_matched","settle_seconds_left":{"__float__":"nan"}}]},"pid":41,"attached":true,"age":0},
+      {"op":"pids_text","value":[{"pid":41},{"pid":42},{}]},
+      {"op":"pids_text","value":[]},
+      {"op":"live_not_owned","value":{"excluded_processes":"not a list"}},
+      {"op":"live_not_owned","value":{"excluded_processes":[{"pid":41,"start_ticks":900,"cmdline":"daemon"},{"pid":41},{"pid":41,"start_ticks":901},{"pid":41,"start_ticks":true},{"pid":42},{"pid":43},{"pid":44},{"pid":true},{"pid":0},false,{},{"pid":{"__float__":"41.0"}}]}}
+    ]
+  ],
+  "cwd_tree": true
+}

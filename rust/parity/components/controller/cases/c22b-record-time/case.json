@@ -1,0 +1,193 @@
+{
+  "id": "c22b-record-time",
+  "kind": "function",
+  "note": "UTC elapsed time and stream age from explicit and default paths, including missing and future mtimes.",
+  "function": {
+    "python": "observe_records_wrappers.script",
+    "rust_op": "observe.records",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "epoch": 1767232800,
+      "now": "2026-01-01T02:00:00Z",
+      "context": {
+        "boot_id": "boot",
+        "pid_namespace": "namespace",
+        "hostname": "host",
+        "machine_id": "machine"
+      },
+      "mtime_ns": [
+        {
+          "path": "runtime/jobs/job/worker.stdout",
+          "nanos": 1767232796750000000
+        },
+        {
+          "path": "moved",
+          "nanos": 1767232790000000000
+        },
+        {
+          "path": "future",
+          "nanos": 1767232810000000000
+        },
+        {
+          "path": "directory",
+          "nanos": 1767232780000000000
+        }
+      ]
+    },
+    [
+      {
+        "op": "since"
+      },
+      {
+        "op": "since",
+        "value": []
+      },
+      {
+        "op": "since",
+        "value": "bad"
+      },
+      {
+        "op": "since",
+        "value": "2026-01-01T01:59:59Z"
+      },
+      {
+        "op": "since",
+        "value": "2026-01-01T02:00:00Z"
+      },
+      {
+        "op": "since",
+        "value": "2026-01-01T02:00:00.123456Z"
+      },
+      {
+        "op": "since",
+        "value": "2026-01-01T01:59:59.500Z"
+      },
+      {
+        "op": "since",
+        "value": "2026-01-01"
+      },
+      {
+        "op": "since",
+        "value": "2026-01-01T01:59:59.1234567Z"
+      },
+      {
+        "op": "stream_age",
+        "value": {}
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": []
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "missing"
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "job"
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "job",
+          "worker_streams": []
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "job",
+          "worker_streams": {
+            "stdout_path": []
+          }
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "job",
+          "worker_streams": {
+            "stdout_path": ""
+          }
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "job",
+          "worker_streams": {
+            "stdout_path": "moved"
+          }
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "job",
+          "worker_streams": {
+            "stdout_path": "link"
+          }
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "job",
+          "worker_streams": {
+            "stdout_path": "moved/"
+          }
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "job",
+          "worker_streams": {
+            "stdout_path": "missing"
+          }
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "worker_streams": {
+            "stdout_path": "future"
+          }
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "worker_streams": {
+            "stdout_path": "directory"
+          }
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "worker_streams": {
+            "stdout_path": "moved\u0000x"
+          }
+        }
+      },
+      {
+        "op": "stream_age",
+        "value": {
+          "job_id": "job\u0000"
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

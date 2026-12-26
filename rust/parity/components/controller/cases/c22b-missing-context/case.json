@@ -1,0 +1,94 @@
+{
+  "id": "c22b-missing-context",
+  "kind": "function",
+  "note": "An absent current boot or namespace gives different answers for a Controller and a worker.",
+  "function": {
+    "python": "observe_records_wrappers.script",
+    "rust_op": "observe.records",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "epoch": 1767232800,
+      "now": "2026-01-01T02:00:00Z",
+      "context": {
+        "hostname": "host",
+        "machine_id": "machine"
+      },
+      "own_namespace": [
+        "proc-fixture"
+      ]
+    },
+    [
+      {
+        "op": "controller_liveness",
+        "value": {
+          "pid": 4200101,
+          "pgid": 4200101,
+          "start_ticks": 90,
+          "boot_id": "boot",
+          "pid_namespace": "namespace",
+          "hostname": "host",
+          "machine_id": "machine"
+        }
+      },
+      {
+        "op": "controller_liveness",
+        "value": {
+          "pid": 4200101,
+          "pgid": 4200101,
+          "start_ticks": 90,
+          "boot_id": null,
+          "pid_namespace": null,
+          "hostname": "host",
+          "machine_id": "machine"
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": null,
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200110,
+            "pgid": 4200110,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": null,
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}
