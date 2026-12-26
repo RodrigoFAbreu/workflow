@@ -246,6 +246,95 @@ def cases():
     fixture = repo()
     yield spec("copy-stub-is-directory", ["HEAD", "functional-review"], fixture=fixture,
                files={".ai-review/current/REVIEW_REQUEST.md/marker": ""})
+    yield from output_cases()
+    yield from limit_cases()
+    for stage in ("plan", "implementation", "functional-review"):
+        fixture, base, ids = repo(), "{{sha:base}}", []
+        if stage != "functional-review":
+            (fixture, base), ids = p7("plan-2.2" if stage == "plan" else "impl-2.2"), ["wi"]
+        case, files = spec(f"copy-intent-too-many-{stage}", [base, stage, *ids], fixture=fixture,
+                           env={"PARITY_G2_MANY_UNTRACKED": "1"})
+        yield {"id": case.pop("id"), "description": "the names of the untracked files do not fit into the "
+               "arguments of one program: git cannot be started, exit 126, and no file is changed", **case}, files
+
+
+OUTPUT = {"PARITY_G2_STABLE_ROOT": "1"}
+BORDER = ("The output is smaller than the buffer of Python and of a pipe, so {who} only when it ends: "
+          "{what}")
+
+
+def output_cases():
+    """The output cannot be written: a full device, a closed pipe, no stdout at all."""
+    def output(name, stdout, description, *, stage="functional-review", defect=None, **env):
+        fixture, args, layout = repo(), ["{{sha:base}}", stage], ".ai-review"
+        if stage != "functional-review":
+            fixture, base = p7("plan-2.2" if stage == "plan" else "impl-2.2")
+            args, layout = [base, stage, "wi"], SCOPED
+        old = {f"{layout}/current/OLD_FILE.txt": "previous bundle\n",
+               f"{layout}/current/files/old.txt": "previous bundle\n",
+               f"{layout}/review-bundle.tar.gz": "previous archive\n"}
+        if stage == "plan":
+            old[f"{layout}/.pin/old.txt"] = "previous pin\n"
+        env = {"PARITY_G2_STDOUT": stdout, **env}
+        if stage == "functional-review":
+            env.setdefault("PARITY_G2_FAULT", "flat-archive")
+        else:
+            env.update(OUTPUT)
+        if env.get("PARITY_G2_FAULT") == "stable-archive":
+            env["PARITY_G2_MEMBER_LIST"] = f"{layout}/review-bundle.tar.gz"
+        norm = [] if stage == "plan" and "PARITY_G2_FAULT" not in env else [date(f"{layout}/current")]
+        if stage == "plan" and stdout not in ("full", "pipe:0"):
+            norm.insert(0, PLAN_UUID)
+        case, files = spec("output-" + name, args, fixture=fixture, files=old, env=env, norm=norm, defect=defect)
+        return {"id": case.pop("id"), "description": description, **case}, files
+
+    whole = "nothing is published: current/, .pin/ and the archive are the previous ones, and no staging folder is left"
+    yield output("plan-full", "full", BORDER.format(
+        who="the program that pins the plan fails", what="exit 120 before the files of the bundle are written, and " + whole), stage="plan")
+    yield output("plan-closed-pipe", "pipe:0", BORDER.format(
+        who="the program that pins the plan fails", what="exit 120, and " + whole), stage="plan")
+    yield output("plan-manifest-closed-pipe", "pipe:4", BORDER.format(
+        who="the program that writes the manifest fails", what="exit 120 with MANIFEST.md in the staging folder, and " + whole),
+        stage="plan", PARITY_G2_WAIT="git")
+    yield output("plan-end-closed-pipe", "pipe:9",
+                 "The reader goes away after the lines on the manifest. The next output is the closing words, after the "
+                 "new bundle is in place: the bundle is replaced, and the script ends by SIGPIPE",
+                 stage="plan", PARITY_G2_WAIT="tar", PARITY_G2_FAULT="stable-archive")
+    placed = ("exit 120. This stage writes current/ in place, so its files are new, and the "
+              "archive is the previous one")
+    for stage, name, stdout in (("implementation", "full", "full"), ("post-fix", "closed-pipe", "pipe:0")):
+        yield output(f"{stage}-{name}", stdout, BORDER.format(
+            who="the program that writes the manifest fails", what=placed), stage=stage)
+    yield output("implementation-end-closed-pipe", "pipe:5",
+                 "The reader goes away after the lines on the manifest. The next output is the closing words, after the "
+                 "new archive is in place: the bundle is replaced, and the script ends by SIGPIPE",
+                 stage="implementation", PARITY_G2_WAIT="tar", PARITY_G2_FAULT="stable-archive")
+    end = "The flat layout writes nothing before its closing words, so the bundle is already replaced: "
+    yield output("flat-full", "full", end + "the first echo fails, exit 1")
+    yield output("flat-closed-pipe", "pipe:0", end + "the script ends by SIGPIPE")
+    yield output("flat-ignored-pipe", "ignored-pipe:0", end + "with SIGPIPE ignored by the caller, the first echo fails",
+                 defect="DIV-G2-IGNORED-SIGPIPE")
+    yield output("flat-closed", "closed", end + "without a stdout, the first echo fails",
+                 defect="DIV-G2-CLOSED-STDOUT")
+
+
+def limit_cases():
+    """No file may be larger than 1024 bytes. The names of the new files leave the index again."""
+    def limit(name, description, *, branch=None, **untracked):
+        first = {"message": "base", "files": {".gitignore": "/.ai-review/\n", "old.txt": "old\n"}}
+        if branch:
+            first["branch"] = branch
+        fixture = {"commits": [first], "untracked": {"new.txt": "new\n", **untracked}}
+        case, files = spec("limit-" + name, ["HEAD", "functional-review"], fixture=fixture,
+                           env={"PARITY_G2_FILE_LIMIT": "1024"}, norm=() if branch else (date(),))
+        return {"id": case.pop("id"), "description": description, **case}, files
+
+    yield limit("echo", "the script's own echo exceeds the limit: a signal ends the script, which says nothing, 153",
+                branch="/".join(["b" * 200] * 6))
+    yield limit("git", "the output of git diff exceeds the limit: Bash names git, 153",
+                large="a line of the new file\n" * 60)
+    yield limit("copy", "a copy of a changed file exceeds the limit: Bash names cp, 153",
+                zeros={"base64": "AAAA" * 500})
 
 
 def main():

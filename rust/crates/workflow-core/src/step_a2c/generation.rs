@@ -10,7 +10,9 @@ use crate::git_state::{read_json_at_commit_or_empty, Scope};
 use crate::git_transitions::{head_sha, stage_state_for_commit};
 use crate::git_transitions_5c::validate_bundle_generation_record_commit;
 use crate::git_transitions_5d::discover_current_bundle_generation_record_commit;
-use crate::git_transitions_5f::resolve_bundle_generation_outcome;
+use crate::git_transitions_5f::{
+    resolve_bundle_generation_outcome, verify_implementation_provenance_interval,
+};
 use crate::pure_state::bundle_generation::bundle_generation_target_phase;
 use crate::pure_state::impl_review_recording::record_bundle_generation;
 use crate::pure_state::policy_records::mark_pr_key_applied;
@@ -186,10 +188,16 @@ fn already_recorded(ctx: &Ctx<'_>, stage: &str) -> Result<Option<String>, Error>
     if !same_stage || !key_applied {
         return Ok(None);
     }
-    if validate_bundle_generation_record_commit(git, root, &commit, id).is_err() {
-        return Ok(None);
+    // The rule of the implementation-stage gates: HEAD is the record itself.
+    match verify_implementation_provenance_interval(git, root, item, &item["base_commit"], &head) {
+        Ok(record) => Ok(Some(record)),
+        // HEAD is the record, and nothing declares which paths are protected.
+        Err(error) if error.class_name() == "MissingWorkItemArtifactsDeclarationError" => {
+            validate_bundle_generation_record_commit(git, root, &commit, id)?;
+            Ok(Some(commit))
+        }
+        Err(error) => Err(error),
     }
-    Ok(Some(commit))
 }
 
 fn pending_generation(

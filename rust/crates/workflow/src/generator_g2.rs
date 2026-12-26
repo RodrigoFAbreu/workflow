@@ -11,15 +11,45 @@ use std::path::{Path, PathBuf};
 use workflow_core::clock::{Clock, SystemClock};
 use workflow_core::generator_g1::{self, Output};
 use workflow_core::git::{
-    CwdRepr, GitCommand, GitOutput, GitRunner, SystemGit, CONFLICTING_PATHSPEC_ENV,
+    CwdRepr, GitCommand, GitOutput, GitRunner, RunFailure, SpawnError, SystemGit,
+    CONFLICTING_PATHSPEC_ENV,
 };
 use workflow_core::pyfmt::os::strerror;
+use workflow_core::pyfmt::shutil::which;
 
 type Step<T = ()> = Result<T, i32>;
 const MANIFEST: &str = "MANIFEST.md";
 const ARCHIVE: &str = "review-bundle.tar.gz";
 const AMENDMENT: &str = "AMENDMENT_DIFF.patch";
 const CHANGES: &str = "CHANGES_SINCE_REVIEW.md";
+/// The script's line of `git add -N`.
+const INTENT_LINE: usize = 148;
+/// The script's line of the first `echo` of its closing words.
+const CLOSING_LINE: usize = 1045;
+const EPIPE: i32 = 32;
+const EFBIG: i32 = 27;
+const SIGXFSZ: i32 = 25;
+
+/// A command of the script that writes a file, as Bash shows it when a signal ends it: the line
+/// that Bash names (in a loop or a group the last one of an inner command) and the text.
+struct Written(usize, &'static str);
+const ADD: Written = Written(
+    149,
+    r#"git --literal-pathspecs add -N -- "${UNTRACKED_FILES[@]}""#,
+);
+const STAT: Written = Written(509, r#"git diff --stat "$BASE_SHA" -- ."#);
+const NAME_STATUS: Written = Written(509, r#"git diff --name-status "$BASE_SHA" -- ."#);
+const LOG: Written = Written(
+    517,
+    r#"git log --oneline --decorate "${BASE_SHA}..HEAD" > "$COMMITS_FILE""#,
+);
+const DIFF: Written = Written(521, r#"git diff "$BASE_SHA" -- . > "$DIFF_FILE""#);
+const COPY_MANIFEST: Written = Written(
+    225,
+    r#"cp -- "$BUNDLE_DIR/MANIFEST.md" "$OUTGOING_DIR/MANIFEST.md""#,
+);
+const COPY_CHANGED: Written = Written(625, r#"cp -- "$path" "$FILES_DIR/$path""#);
+const COPY_CONTEXT: Written = Written(700, r#"cp -P -- "$ctx_path" "$FILES_DIR/$ctx_path""#);
 const FLAT_ITEM: &str = "(none -- flat compatibility layout)";
 
 pub(super) fn run(argv0: Option<&OsStr>, args: &[OsString], cwd: Option<&Path>) -> Output {
@@ -27,9 +57,11 @@ pub(super) fn run(argv0: Option<&OsStr>, args: &[OsString], cwd: Option<&Path>) 
         .filter(|name| Path::new(name).file_name() == Some("prepare-ai-review.sh".as_ref()))
         .unwrap_or_else(|| OsStr::new("workflow prepare-review"));
     let git = SystemGit::default();
+    let mut sink = write_streams;
     let mut shell = Shell {
         git: &git,
         out: Output::default(),
+        sink: &mut sink,
         cwd: cwd.map(Path::to_path_buf),
         prog,
     };
@@ -42,9 +74,20 @@ pub(super) fn run(argv0: Option<&OsStr>, args: &[OsString], cwd: Option<&Path>) 
     shell.out
 }
 
+/// Writes what is given to the process's own stderr, then to its stdout. As in a script, only
+/// stdout can fail.
+fn write_streams(out: &Output) -> io::Result<()> {
+    let mut stderr = io::stderr().lock();
+    let _ = stderr.write_all(&out.stderr).and_then(|()| stderr.flush());
+    let mut stdout = io::stdout().lock();
+    stdout.write_all(&out.stdout).and_then(|()| stdout.flush())
+}
+
 struct Shell<'a> {
     git: &'a dyn GitRunner,
+    /// What is not written yet: messages, and output that no step has followed so far.
     out: Output,
+    sink: &'a mut dyn FnMut(&Output) -> io::Result<()>,
     cwd: Option<PathBuf>,
     prog: &'a OsStr,
 }
@@ -95,6 +138,55 @@ impl Shell<'_> {
         self.out.stderr.extend_from_slice(message.as_ref());
         self.out.stderr.push(b'\n');
         1
+    }
+
+    /// Writes out what is collected. Output that cannot be written is lost, as the script's is.
+    fn flush(&mut self) -> io::Result<()> {
+        (self.sink)(&std::mem::take(&mut self.out))
+    }
+
+    /// The streams of a program that the script runs on its own stdout. Such a program writes its
+    /// output when it ends, and the script goes on only if it could: a bundle is replaced only
+    /// after the words before it are out.
+    fn program_output(&mut self, stdout: &[u8], stderr: &[u8]) -> Step {
+        self.out.stderr.extend_from_slice(stderr);
+        if stdout.is_empty() {
+            return Ok(());
+        }
+        self.out.stdout.extend_from_slice(stdout);
+        self.flush().map_err(|error| {
+            self.out
+                .stderr
+                .extend_from_slice(crate::unwritten(&error).as_bytes());
+            i32::from(crate::UNWRITTEN_STATUS)
+        })
+    }
+
+    /// `echo` of the script itself, at `line`.
+    fn echo(&mut self, line: usize, words: &[u8]) -> Step {
+        self.out.stdout.extend_from_slice(words);
+        self.out.stdout.push(b'\n');
+        self.flush().map_err(|error| match error.raw_os_error() {
+            // The signals SIGPIPE and SIGXFSZ, whose default action ends the script.
+            Some(EPIPE) => 128 + 13,
+            Some(EFBIG) => 128 + SIGXFSZ,
+            _ => self.error(format!(
+                "{}: line {line}: echo: write error: {}",
+                self.prog.to_string_lossy(),
+                io_message(&error)
+            )),
+        })
+    }
+
+    /// The limit on file sizes ends `command`, which the script starts: Bash says so and stops. The
+    /// port writes the file itself, so the process number is its own.
+    fn over_limit(&mut self, Written(line, command): &Written) -> i32 {
+        self.error(format!(
+            "{}: line {line}: {:>5} File size limit exceeded{command}",
+            self.prog.to_string_lossy(),
+            std::process::id()
+        ));
+        128 + SIGXFSZ
     }
 
     fn usage(&mut self) -> i32 {
@@ -304,7 +396,7 @@ impl Shell<'_> {
             review.outgoing = Some(outgoing.clone());
             let manifest = review.bundle.join(MANIFEST);
             if manifest.is_file() && !is_link(&manifest) {
-                self.copy(&manifest, &outgoing.join(MANIFEST), false)?;
+                self.copy(&manifest, &outgoing.join(MANIFEST), false, &COPY_MANIFEST)?;
             }
         }
         self.mkdir(&review.files, 226)
@@ -439,12 +531,17 @@ impl Shell<'_> {
             write!(out, "\nbase: {}\nhead: {}\nstage: {}\nwork_item_id: {}\ngenerated: {}\n\n## Diff stat (base -> working tree)\n",
                 review.base, review.head, review.stage, review.item_label(), SystemClock.utc_now_stamp())
         })?;
-        self.git_redirect(&mut changed, &["diff", "--stat", &review.base, "--", "."])?;
+        self.git_redirect(
+            &mut changed,
+            &STAT,
+            &["diff", "--stat", &review.base, "--", "."],
+        )?;
         self.write(&mut changed, |out| {
             out.write_all(b"\n## Changed files (name-status, base -> working tree)\n")
         })?;
         self.git_redirect(
             &mut changed,
+            &NAME_STATUS,
             &["diff", "--name-status", &review.base, "--", "."],
         )?;
         self.write(&mut changed, |out| {
@@ -464,6 +561,7 @@ impl Shell<'_> {
         } else {
             self.git_redirect(
                 &mut commits,
+                &LOG,
                 &[
                     "log",
                     "--oneline",
@@ -473,7 +571,7 @@ impl Shell<'_> {
             )?;
         }
         let mut patch = self.redirect(&review.bundle.join("DIFF.patch"), 521)?;
-        self.git_redirect(&mut patch, &["diff", &review.base, "--", "."])
+        self.git_redirect(&mut patch, &DIFF, &["diff", &review.base, "--", "."])
     }
 
     fn write_manifest_and_changes(&mut self, review: &Review<'_>) -> Step<bool> {
@@ -574,16 +672,21 @@ impl Shell<'_> {
         } else if review.bundle.join(MANIFEST).is_file() {
             self.error(format!("note: stage '{}' writes no MANIFEST.md. The one in {} belongs\n      to a previous round; its bundle_id no longer describes this directory\n      or this archive. Regenerate at a manifest-writing stage (plan, or\n      implementation/post-fix with a work-item-id) before sending either\n      out for identity-bound review.", review.stage, review.bundle.display()));
         }
-        self.out.stdout.extend_from_slice(
-            format!(
-                "Bundle ready:\n  stage:        {}\n  work_item_id: {}\n  branch:       ",
-                review.stage,
-                review.item_label()
-            )
-            .as_bytes(),
-        );
-        self.out.stdout.extend_from_slice(&review.branch);
-        self.out.stdout.extend_from_slice(format!("\n  base:         {}\n  head:         {}\n  bundle:       {}\n  archive:      {}\n", review.base, review.head, review.bundle.display(), archive.display()).as_bytes());
+        let mut branch = b"  branch:       ".to_vec();
+        branch.extend_from_slice(&review.branch);
+        let words = [
+            b"Bundle ready:".to_vec(),
+            format!("  stage:        {}", review.stage).into_bytes(),
+            format!("  work_item_id: {}", review.item_label()).into_bytes(),
+            branch,
+            format!("  base:         {}", review.base).into_bytes(),
+            format!("  head:         {}", review.head).into_bytes(),
+            format!("  bundle:       {}", review.bundle.display()).into_bytes(),
+            format!("  archive:      {}", archive.display()).into_bytes(),
+        ];
+        for (line, words) in (CLOSING_LINE..).zip(&words) {
+            self.echo(line, words)?;
+        }
         Ok(())
     }
 
@@ -599,10 +702,8 @@ impl Shell<'_> {
         let mut argv = vec![name.into()];
         argv.extend(args.iter().map(|arg| arg.to_os_string()));
         let result = generator_g1::run(&argv);
-        self.out.stderr.extend(result.stderr);
-        if emit {
-            self.out.stdout.extend_from_slice(&result.stdout);
-        }
+        let shown = if emit { &result.stdout[..] } else { b"" };
+        self.program_output(shown, &result.stderr)?;
         status(result.status)?;
         Ok(result.stdout)
     }
@@ -617,12 +718,16 @@ impl Shell<'_> {
 
     fn fingerprint(&mut self, args: &[&str]) -> Step {
         let result = self.call_fingerprint(args);
-        self.out.stderr.extend(result.stderr.into_bytes());
-        self.out.stdout.extend(result.stdout.into_bytes());
+        self.program_output(result.stdout.as_bytes(), result.stderr.as_bytes())?;
         status(result.status)
     }
 
     fn git_raw(&self, args: &[&str], input: Option<Vec<u8>>) -> GitOutput {
+        self.git_run(args, input)
+            .unwrap_or_else(|failure| not_started(&failure))
+    }
+
+    fn git_run(&self, args: &[&str], input: Option<Vec<u8>>) -> Result<GitOutput, RunFailure> {
         let command = GitCommand {
             args: args.iter().map(|arg| (*arg).into()).collect(),
             cwd: self.cwd.clone(),
@@ -632,9 +737,7 @@ impl Shell<'_> {
             stdin: input,
             timeout: None,
         };
-        self.git
-            .run(&command)
-            .unwrap_or_else(|_| GitOutput::failed(127, b"git: command not found\n"))
+        self.git.run(&command)
     }
 
     fn git_checked(&mut self, args: &[&str]) -> Step<Vec<u8>> {
@@ -644,10 +747,15 @@ impl Shell<'_> {
         Ok(result.stdout)
     }
 
-    fn git_redirect(&mut self, out: &mut File, args: &[&str]) -> Step {
+    fn git_redirect(&mut self, out: &mut File, command: &Written, args: &[&str]) -> Step {
         let result = self.git_raw(args, None);
         self.out.stderr.extend(result.stderr);
-        self.write(out, |out| out.write_all(&result.stdout))?;
+        match out.write_all(&result.stdout) {
+            Err(error) if error.raw_os_error() == Some(EFBIG) => {
+                return Err(self.over_limit(command))
+            }
+            written => self.write(out, |_| written)?,
+        }
         status(result.status)
     }
 
@@ -663,7 +771,7 @@ impl Shell<'_> {
         {
             args.push("--");
             args.extend(text);
-            self.git_raw(&args, None)
+            self.git_run(&args, None)
         } else {
             // The seam stores UTF-8 argv. Git accepts all path bytes through its
             // NUL-delimited pathspec input without using shell quoting.
@@ -672,11 +780,20 @@ impl Shell<'_> {
                 .iter()
                 .flat_map(|file| file.as_bytes().iter().copied().chain([0]))
                 .collect();
-            self.git_raw(&args, Some(input))
+            self.git_run(&args, Some(input))
         };
+        let result = result.unwrap_or_else(|failure| {
+            let mut result = not_started(&failure);
+            let place = format!("{}: line {INTENT_LINE}: ", self.prog.to_string_lossy());
+            result.stderr.splice(..0, place.into_bytes());
+            result
+        });
         if verb == "add" {
             self.out.stderr.extend(result.stderr);
             self.out.stdout.extend(result.stdout);
+            if result.status == -SIGXFSZ {
+                return Err(self.over_limit(&ADD));
+            }
         }
         status(result.status)
     }
@@ -688,6 +805,20 @@ fn valid_slug(id: &[u8]) -> bool {
         && id
             .iter()
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-'))
+}
+
+/// What Bash says and answers when it cannot start `git`: a list of arguments that is too long is
+/// not a missing program.
+fn not_started(failure: &RunFailure) -> GitOutput {
+    match failure {
+        RunFailure::Spawn(error) if error.errno != SpawnError::ENOENT => {
+            let git = which(std::env::var_os("PATH"), "git").ok().flatten();
+            let mut text = git.unwrap_or_else(|| "git".into()).into_vec();
+            text.extend_from_slice(format!(": {}\n", strerror(error.errno)).as_bytes());
+            GitOutput::failed(126, &text)
+        }
+        _ => GitOutput::failed(127, b"git: command not found\n"),
+    }
 }
 
 fn status(code: i32) -> Step {
@@ -734,4 +865,133 @@ fn io_message(error: &io::Error) -> String {
     error
         .raw_os_error()
         .map_or_else(|| error.to_string(), |errno| strerror(errno).to_string())
+}
+
+#[cfg(test)]
+mod output_tests {
+    use super::*;
+
+    /// Runs `body` with a stdout that fails with `errno`, or works for 0; gives its result, what
+    /// was written and what is still collected.
+    fn with_stdout(
+        errno: i32,
+        body: impl FnOnce(&mut Shell) -> Step,
+    ) -> (Step, Vec<(String, String)>, Output) {
+        let git = SystemGit::default();
+        let mut written = Vec::new();
+        let mut sink = |out: &Output| {
+            let text = |bytes: &[u8]| String::from_utf8(bytes.to_vec()).unwrap();
+            written.push((text(&out.stderr), text(&out.stdout)));
+            match errno {
+                0 => Ok(()),
+                errno => Err(io::Error::from_raw_os_error(errno)),
+            }
+        };
+        let mut shell = Shell {
+            git: &git,
+            out: Output::default(),
+            sink: &mut sink,
+            cwd: None,
+            prog: OsStr::new("script"),
+        };
+        let result = body(&mut shell);
+        let left = shell.out;
+        (result, written, left)
+    }
+
+    #[test]
+    fn program_output_is_written_at_once() {
+        let (result, written, left) = with_stdout(0, |shell| shell.program_output(b"a\n", b"b\n"));
+        assert_eq!(result, Ok(()));
+        assert_eq!(written, [("b\n".into(), "a\n".into())]);
+        assert!(left.stdout.is_empty() && left.stderr.is_empty());
+    }
+
+    #[test]
+    fn a_program_that_prints_nothing_writes_nothing() {
+        let (result, written, left) = with_stdout(28, |shell| shell.program_output(b"", b"b\n"));
+        assert_eq!(result, Ok(()));
+        assert!(written.is_empty());
+        assert_eq!(left.stderr, b"b\n");
+    }
+
+    #[test]
+    fn program_output_that_cannot_be_written_stops_the_run() {
+        let (result, _, left) = with_stdout(28, |shell| shell.program_output(b"a\n", b""));
+        assert_eq!(result, Err(120));
+        assert!(left.stdout.is_empty());
+        assert_eq!(
+            String::from_utf8(left.stderr).unwrap(),
+            "Exception ignored while flushing sys.stdout:\nOSError: [Errno 28] No space left on device\n"
+        );
+    }
+
+    #[test]
+    fn an_echo_ends_as_in_bash() {
+        for (errno, status, stderr) in [
+            (0, Ok(()), ""),
+            (
+                28,
+                Err(1),
+                "script: line 1045: echo: write error: No space left on device\n",
+            ),
+            (EPIPE, Err(141), ""),
+            (EFBIG, Err(153), ""),
+        ] {
+            let (result, written, left) =
+                with_stdout(errno, |shell| shell.echo(CLOSING_LINE, b"Bundle ready:"));
+            assert_eq!(result, status, "{errno}");
+            assert_eq!(written, [(String::new(), "Bundle ready:\n".into())]);
+            assert_eq!(String::from_utf8(left.stderr).unwrap(), stderr);
+        }
+    }
+
+    #[test]
+    fn a_file_over_the_size_limit_ends_the_script_as_in_bash() {
+        let mut file = File::open("/dev/null").unwrap();
+        let too_large = |_: &mut File| Err(io::Error::from_raw_os_error(EFBIG));
+        let (result, _, left) = with_stdout(0, |shell| shell.write(&mut file, too_large));
+        assert_eq!(result, Err(153));
+        assert!(left.stderr.is_empty());
+
+        let (result, _, left) = with_stdout(0, |shell| Err(shell.over_limit(&COPY_CHANGED)));
+        assert_eq!(result, Err(153));
+        let stderr = String::from_utf8(left.stderr).unwrap();
+        let number = format!("{:>5}", std::process::id());
+        assert_eq!(
+            stderr.replace(&number, "N"),
+            "script: line 625: N File size limit exceededcp -- \"$path\" \"$FILES_DIR/$path\"\n"
+        );
+    }
+
+    struct Refusing(i32);
+
+    impl GitRunner for Refusing {
+        fn run(&self, _: &GitCommand) -> Result<GitOutput, RunFailure> {
+            Err(RunFailure::Spawn(SpawnError {
+                errno: self.0,
+                filename_repr: String::new(),
+            }))
+        }
+    }
+
+    #[test]
+    fn too_many_untracked_names_are_not_a_missing_git() {
+        for (errno, status, text) in [
+            (7, 126, "/git: Argument list too long\n"),
+            (SpawnError::ENOENT, 127, " git: command not found\n"),
+        ] {
+            let mut shell = Shell {
+                git: &Refusing(errno),
+                out: Output::default(),
+                sink: &mut |_| unreachable!(),
+                cwd: None,
+                prog: OsStr::new("script"),
+            };
+            assert_eq!(shell.index_intent("add", &["a".into()]), Err(status));
+            let stderr = String::from_utf8(shell.out.stderr).unwrap();
+            assert!(stderr.starts_with("script: line 148: "), "{stderr}");
+            assert!(stderr.ends_with(text), "{stderr}");
+        }
+    }
 }
