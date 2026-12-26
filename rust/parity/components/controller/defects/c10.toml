@@ -1,0 +1,8 @@
+# The Controller's defect register, slice C10: managed_repo.py and target_state.py.
+
+[[defect]]
+id = "DIV-CONTROLLER-LEGACY"
+kind = "divergence"
+description = "D-031: Workflow 2.5.1 and 2.6.0, which Python serves in legacy mode, are refused by name after verify and status, before any protocol admission. So such a target that also has another fault, as a profile that is not supported, is refused for its release, where Python names the other fault."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c10-managed-dropped"]

@@ -1,0 +1,30 @@
+{
+  "id": "c20a-implementation-guards",
+  "kind": "cli",
+  "note": "Advisory phases, staged paths, bundle rejection and recomputed identity.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/review_recorder_wrappers.py",
+      "calls.json",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "review_recorder_wrappers.recorder"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/review_recorder_wrappers.py",
+      "calls.json",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

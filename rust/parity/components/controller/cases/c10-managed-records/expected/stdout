@@ -1,0 +1,50 @@
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: Expecting value: line 1 column 1 (char 0)","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Expecting value: line 1 column 1 (char 0)"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not contain a JSON object","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not contain a JSON object","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not contain a JSON object","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: 'utf-8' codec can't decode byte 0xff in position 2: invalid start byte","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","error":"'utf-8' codec can't decode byte 0xff in position 2: invalid start byte"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#exception ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() to increase the limit
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json declares schema_version=None, expected 1","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","schema_version":null}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json declares schema_version=None, expected 1","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","schema_version":null}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json declares schema_version=2, expected 1","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","schema_version":2}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json declares schema_version='1', expected 1","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","schema_version":"1"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json declares schema_version=False, expected 1","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","schema_version":false}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json declares schema_version=[1], expected 1","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","schema_version":[1]}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json declares schema_version=1.5, expected 1","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","schema_version":{"__float__":"1.5"}}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json declares schema_version={'a': \"é'\"}, expected 1","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","schema_version":{"a":"é'"}}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not declare a workflow_version","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not declare a workflow_version","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not declare a workflow_version","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not declare a profile","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not declare a profile","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not declare a profile","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}
+== {"call": "managed.installed_workflow_version", "args": ["$root/repo"], "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: Expecting value: line 1 column 1 (char 0)","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Expecting value: line 1 column 1 (char 0)"}}
+== {"call": "managed.installed_workflow_version", "args": ["$root/repo"], "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}}
+== {"call": "managed.installed_workflow_version", "args": ["$root/repo"], "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json does not contain a JSON object","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}

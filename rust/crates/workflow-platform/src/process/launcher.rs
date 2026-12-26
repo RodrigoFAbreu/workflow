@@ -156,8 +156,23 @@ pub(super) fn first_that_starts<T>(
 }
 
 /// How a child opens our descriptor `fd`.
-fn path_for_child(fd: RawFd) -> String {
-    format!("/proc/{}/fd/{fd}", std::process::id())
+fn path_for_child(fd: RawFd) -> io::Result<String> {
+    let own = own_number(Path::new("/proc"))?;
+    Ok(format!("/proc/{own}/fd/{fd}"))
+}
+
+/// The number of this process in `proc`, which can be another than its id here: the one of the PID
+/// namespace that this `/proc` belongs to.
+pub(super) fn own_number(proc: &Path) -> io::Result<u32> {
+    let link = std::fs::read_link(proc.join("self")).ok();
+    let number = link.and_then(|link| link.to_str()?.parse().ok());
+    number.ok_or_else(|| {
+        io::Error::other(format!(
+            "{} does not show this process, and a program cannot get a session of its own without \
+             that",
+            proc.display()
+        ))
+    })
 }
 
 /// The parent's end of the launcher's report.
@@ -176,10 +191,10 @@ impl Report {
     }
 
     /// The command that starts `program` through the launcher.
-    pub fn command(&self, program: &OsStr) -> std::process::Command {
-        let mut command = self.launcher(LAUNCHER_ARGUMENT);
+    pub fn command(&self, program: &OsStr) -> io::Result<std::process::Command> {
+        let mut command = self.launcher(LAUNCHER_ARGUMENT)?;
         command.arg(program);
-        command
+        Ok(command)
     }
 
     /// The same for a program that gets only its standard streams, and with an `input` also the
@@ -188,19 +203,20 @@ impl Report {
         &self,
         program: &OsStr,
         input: Option<BorrowedFd<'_>>,
-    ) -> std::process::Command {
-        let mut command = self.launcher(HANDOVER_ARGUMENT);
-        command.arg(input.map_or(NOTHING.to_owned(), |pipe| path_for_child(pipe.as_raw_fd())));
+    ) -> io::Result<std::process::Command> {
+        let mut command = self.launcher(HANDOVER_ARGUMENT)?;
+        let input = input.map(|pipe| path_for_child(pipe.as_raw_fd()));
+        command.arg(input.transpose()?.unwrap_or(NOTHING.to_owned()));
         command.arg(program);
-        command
+        Ok(command)
     }
 
-    fn launcher(&self, mode: &str) -> std::process::Command {
+    fn launcher(&self, mode: &str) -> io::Result<std::process::Command> {
         let fd = self.write.as_ref().map_or(-1, AsRawFd::as_raw_fd);
         // The kernel's own link: it works after an update replaced the file of this binary.
         let mut command = std::process::Command::new("/proc/self/exe");
-        command.arg(mode).arg(path_for_child(fd));
-        command
+        command.arg(mode).arg(path_for_child(fd)?);
+        Ok(command)
     }
 
     /// Wait until the program runs in its session, or did not start. `pid` is the launcher, not
@@ -230,20 +246,17 @@ impl Report {
                 Err(e) => return Err(e),
             }
         }
-        let failure = |part, errno: &[u8]| {
-            let errno = errno.try_into().map_or(0, i32::from_ne_bytes);
-            StartError {
-                part,
-                error: io::Error::from_raw_os_error(errno),
-            }
+        let failure = |part, errno: [u8; 4]| StartError {
+            part,
+            error: io::Error::from_raw_os_error(i32::from_ne_bytes(errno)),
         };
-        Ok(match report.as_slice() {
+        Ok(match *report.as_slice() {
             [SESSION] => Ok(()),
-            [SESSION, FAILED, errno @ ..] => Err(failure(StartPart::Program, errno)),
-            [FAILED, errno @ ..] => Err(failure(StartPart::Launcher, errno)),
+            [SESSION, FAILED, a, b, c, d] => Err(failure(StartPart::Program, [a, b, c, d])),
+            [FAILED, a, b, c, d] => Err(failure(StartPart::Launcher, [a, b, c, d])),
             _ => Err(StartError {
                 part: StartPart::Launcher,
-                error: io::Error::other("it ended before it created the session"),
+                error: io::Error::other("the launcher ended before it created the session"),
             }),
         })
     }

@@ -171,8 +171,8 @@ steps refuse after writing (A2-INV section 1.2); the two fields say so.
   frozen function fixes the subject and the message (the floor commit: `chore: record gate policy
   floor <12>`, no attribution).
 - **Staging** is the frozen code's for that commit (`_stage_state_for_commit`: the item- or
-  top-level-scoped blob, else a plain `git add` of the state file); the commit takes the index as
-  the frozen body's plain `git commit` does.
+  top-level-scoped blob, else a plain `git add` of the state file); the commit is a
+  plain `git commit`.
 - **Post-commit validators** run on the new commit; their refusal is exit 4.
 
 ## 7. Crash windows (owner decision OQ2)

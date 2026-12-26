@@ -28,7 +28,7 @@ class AffectedCratesTest(unittest.TestCase):
         self.assertEqual(DEPS["workflow-core"], {"workflow-pyast"})
         for name in ("workflow", "workflow-pyvalue"):
             self.assertEqual(DEPS[name], {"workflow-core"})
-        self.assertEqual(DEPS["workflow-controller"], {"workflow-core", "workflow-pyvalue"})
+        self.assertEqual(DEPS["workflow-controller"], {"workflow-core", "workflow-platform", "workflow-pyvalue"})
         self.assertEqual(DEPS["workflow-manager"],
                          {"workflow-core", "workflow-platform", "workflow-pyvalue"})
         self.assertEqual(DEPS["workflow-pyast"], set())
@@ -54,7 +54,7 @@ class AffectedCratesTest(unittest.TestCase):
         for name in ("workflow", "workflow-core", "workflow-pyast"):
             self.assertNotIn("workflow-platform", DEPS[name])
         self.assertEqual(self.run_for("rust/crates/workflow-platform/src/lib.rs")["crates"],
-                         ["workflow-manager", "workflow-platform"])
+                         ["workflow-controller", "workflow-manager", "workflow-platform"])
 
     def test_the_trailer_corpus_secret_stays_out_of_the_pull_request_workflows(self):
         # The corpus runs only in trailer-corpus.yml (after a merge, environment-gated):

@@ -1,0 +1,31 @@
+# Slice C9: the part of `controller/evidence.py` that a target of the orchestration protocol uses. The
+# `c9-*` parity cases compare the values, exceptions and Git calls. Everything else in the module serves
+# only Workflow 2.5.1 and 2.6.0 and is not ported (D-031).
+#
+# Left without a verdict:
+# - test_evidence.py::UncommittedImplementationStateGateTest: its tests ask `evidence.decide`, which is not
+#   ported. tests/evidence.rs has the facts of each scene but the one of
+#   `test_it_replaces_only_a_launching_selection`, which tests only that decision.
+#
+# Left without a verdict, because they test only the dropped part of the module: every other class of
+# test_evidence.py.
+
+["test_evidence.py::CommittedStateReadTest"]
+verdict = "mirrored"
+reason = "the committed entry and statuses against a working tree that differs, malformed entries, and every state, revision and repository that cannot be read"
+evidence = [
+    "rust/parity/components/controller/cases/c9-committed-state",
+    "rust/parity/components/controller/cases/c9-committed-odd-files",
+    "rust/parity/components/controller/cases/c9-committed-errors",
+    "rust/parity/components/controller/cases/c9-committed-work-item",
+    "rust/parity/components/controller/cases/c9-committed-statuses",
+    "rust/crates/workflow-controller/tests/evidence.rs",
+]
+
+["test_evidence.py::BundleGenerationRecordRoleTest"]
+verdict = "mirrored"
+reason = "the two legal sets of trailers, every other set, and records of another work item"
+evidence = [
+    "rust/parity/components/controller/cases/c9-record-role",
+    "rust/crates/workflow-controller/tests/evidence.rs",
+]

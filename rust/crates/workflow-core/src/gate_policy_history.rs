@@ -5,7 +5,7 @@
 //!
 //! Every git call goes through the seam as `_git` makes it: `git <args>` with `cwd=repo_root`
 //! (a `Path`), the inherited environment, bytes out, an optional `input` and an optional
-//! `check`; nothing is hardened, because the Python adds nothing.
+//! `check`.
 //!
 //! **Caches.** Python keeps three module-level dicts (`_BLOB_CACHE`, `_GP_CACHE`,
 //! `_HISTORY_CACHE`) until `clear_caches()`. Here they are one explicit [`GpCache`] the caller

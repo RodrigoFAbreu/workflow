@@ -10,10 +10,12 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 124 | 771 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 151 | 943 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 0 | 0 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 0 | 0 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 1215 | 6223 | open: its slice has not landed, or left it for later |
+| `exempt` | 0 | 0 | the port does not replace what it checks; the owner exempted it (D-033) |
+| `dropped` | 6 | 34 | it tests only Workflow 2.5.1 or 2.6.0, whose support the owner dropped (D-031) |
+| `not-ported` | 1182 | 6017 | open: its slice has not landed, or left it for later |
 | Total | 1339 | 6994 | 151 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -320,8 +322,8 @@ in its own setting, so it needs its own verdict.
 | `test_evidence.py` | `AwaitingManualExternalImplementationReviewTest` | 13 | 0 | `not-ported` |  |
 | `test_evidence.py` | `AwaitingManualExternalPlanReviewTest` | 10 | 0 | `not-ported` |  |
 | `test_evidence.py` | `BundleDirResolutionTest` | 3 | 0 | `not-ported` |  |
-| `test_evidence.py` | `BundleGenerationRecordRoleTest` | 3 | 0 | `not-ported` |  |
-| `test_evidence.py` | `CommittedStateReadTest` | 6 | 0 | `not-ported` |  |
+| `test_evidence.py` | `BundleGenerationRecordRoleTest` | 3 | 0 | `mirrored` | the two legal sets of trailers, every other set, and records of another work item `rust/parity/components/controller/cases/c9-record-role`, `rust/crates/workflow-controller/tests/evidence.rs` |
+| `test_evidence.py` | `CommittedStateReadTest` | 6 | 0 | `mirrored` | the committed entry and statuses against a working tree that differs, malformed entries, and every state, revision and repository that cannot be read `rust/parity/components/controller/cases/c9-committed-state`, `rust/parity/components/controller/cases/c9-committed-odd-files`, `rust/parity/components/controller/cases/c9-committed-errors`, `rust/parity/components/controller/cases/c9-committed-work-item`, `rust/parity/components/controller/cases/c9-committed-statuses`, `rust/crates/workflow-controller/tests/evidence.rs` |
 | `test_evidence.py` | `ContentDriftedRealTest` | 2 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ContentDriftedSeamTest` | 1 | 0 | `not-ported` |  |
 | `test_evidence.py` | `DecideWithdrawnBundleTest` | 3 | 0 | `not-ported` |  |
@@ -630,15 +632,15 @@ in its own setting, so it needs its own verdict.
 | `test_lock.py` | `ProbePatchedProcTest` | 17 | 0 | `mirrored` | Every patched view of the class, grouped by its answer. `rust/parity/components/controller/cases/c2-probe-held`, `rust/parity/components/controller/cases/c2-probe-free`, `rust/parity/components/controller/cases/c2-probe-unknown` |
 | `test_lock.py` | `ProbeRealFilesystemTest` | 3 | 0 | `mirrored` | Held by a Python process, held by this one, free otherwise, and an acquire loop that the probe never disturbs. The mount device against st_dev is in the patched cases. `rust/crates/workflow-controller/tests/lock.rs`, `rust/crates/workflow-controller/src/lock.rs`, `rust/parity/components/controller/cases/c2-probe`, `rust/parity/components/controller/cases/c2-probe-free` |
 | `test_managed_repo.py` | `CleanManagedRepositoryTest` | 2 | 0 | `not-ported` |  |
-| `test_managed_repo.py` | `DriftedInstallationTest` | 2 | 0 | `not-ported` |  |
+| `test_managed_repo.py` | `DriftedInstallationTest` | 2 | 0 | `mirrored` | a failed verify or status with both answers as evidence, and resume `rust/parity/components/controller/cases/c10-managed-drift`, `rust/crates/workflow-controller/tests/managed_repo.rs` |
 | `test_managed_repo.py` | `InstallProfilePairTest` | 4 | 0 | `not-ported` |  |
 | `test_managed_repo.py` | `InstalledWorkflowVersionTest` | 3 | 0 | `not-ported` |  |
-| `test_managed_repo.py` | `MalformedManifestTest` | 5 | 0 | `not-ported` |  |
+| `test_managed_repo.py` | `MalformedManifestTest` | 5 | 0 | `mirrored` | every record that cannot be read, is no object or lacks a field `rust/parity/components/controller/cases/c10-managed-records`, `rust/crates/workflow-controller/tests/managed_repo.rs` |
 | `test_managed_repo.py` | `ProtocolAdmissionTest` | 14 | 0 | `not-ported` |  |
 | `test_managed_repo.py` | `ProtocolIdentityTest` | 2 | 0 | `not-ported` |  |
-| `test_managed_repo.py` | `UnmanagedRepositoryTest` | 2 | 0 | `not-ported` |  |
-| `test_managed_repo.py` | `UnsupportedWorkflowVersionTest` | 10 | 0 | `not-ported` |  |
-| `test_managed_repo.py` | `WorkflowManagerUnavailableTest` | 2 | 0 | `not-ported` |  |
+| `test_managed_repo.py` | `UnmanagedRepositoryTest` | 2 | 0 | `mirrored` | a repository without an installation record and a folder that is no repository `rust/parity/components/controller/cases/c10-managed-manifest`, `rust/crates/workflow-controller/tests/managed_repo.rs` |
+| `test_managed_repo.py` | `UnsupportedWorkflowVersionTest` | 10 | 0 | `mirrored` | both refusals of a release without a protocol script; the two admitted releases are refused by name (D-031) `rust/parity/components/controller/cases/c10-managed-versions`, `rust/parity/components/controller/cases/c10-managed-dropped`, `rust/crates/workflow-controller/tests/managed_repo.rs` |
+| `test_managed_repo.py` | `WorkflowManagerUnavailableTest` | 2 | 0 | `mirrored` | the search order of the Manager and each way that running it fails `rust/parity/components/controller/cases/c10-managed-manager`, `rust/crates/workflow-controller/tests/managed_repo.rs` |
 | `test_milestone_branch.py` | `AcceptanceCommitTest` | 2 | 0 | `mirrored` | the acceptance commit of the item itself, and a completion without the trailer `rust/parity/components/controller/cases/c15b-readiness-acceptance`, `rust/crates/workflow-controller/tests/milestone_branch.rs` |
 | `test_milestone_branch.py` | `AcknowledgeTest` | 6 | 0 | `mirrored` | each disposition in each state, each check that refuses, and another worktree; the order of the writes is a Rust test `rust/parity/components/controller/cases/c15c-acknowledge`, `rust/parity/components/controller/cases/c15c-stop-abandon`, `rust/crates/workflow-controller/tests/milestone_branch.rs` |
 | `test_milestone_branch.py` | `AdoptTest` | 6 | 0 | `mirrored` | the adoption, each problem that refuses it, and the policy at the branch point; covered by parity cases only `rust/parity/components/controller/cases/c15c-adopt`, `rust/parity/components/controller/cases/c15c-adopt-policy`, `rust/parity/components/controller/cases/c15c-stop-adopt` |
@@ -743,15 +745,15 @@ in its own setting, so it needs its own verdict.
 | `test_pr_report.py` | `VendoredAgreementTest` | 3 | 0 | `not-ported` |  |
 | `test_pr_report.py` | `WaitBudgetTest` | 4 | 0 | `not-ported` |  |
 | `test_pr_report.py` | `WaitReportsTest` | 3 | 0 | `not-ported` |  |
-| `test_protocol.py` | `EnvelopeHandlingTest` | 16 | 0 | `not-ported` |  |
-| `test_protocol.py` | `IsolationTest` | 4 | 0 | `not-ported` |  |
+| `test_protocol.py` | `EnvelopeHandlingTest` | 16 | 0 | `mirrored` | every answer, exit status, version and start failure that is accepted or refused `rust/parity/components/controller/cases/c8-protocol-envelope`, `rust/parity/components/controller/cases/c8-protocol-no-document`, `rust/crates/workflow-controller/tests/protocol.rs` |
+| `test_protocol.py` | `IsolationTest` | 4 | 0 | `mirrored` | a hook, a planted module, a Python path and a script that never ends `rust/parity/components/controller/cases/c8-protocol-operations`, `rust/parity/components/controller/cases/c8-run-timeouts`, `rust/crates/workflow-controller/tests/protocol.rs` |
 | `test_protocol.py` | `NativeExecutableScriptSetTest` | 15 | 0 | `not-ported` |  |
 | `test_protocol.py` | `NoGlobalGitIdentityTest` | 1 | 0 | `not-ported` |  |
-| `test_protocol.py` | `QualifyingKeysTest` | 3 | 0 | `not-ported` |  |
-| `test_protocol.py` | `RealScriptsTest` | 5 | 0 | `not-ported` |  |
-| `test_protocol.py` | `RecordExternalResultTest` | 11 | 0 | `not-ported` |  |
-| `test_protocol.py` | `ScriptSetTest` | 11 | 0 | `not-ported` |  |
-| `test_protocol.py` | `TypedOperationsTest` | 4 | 0 | `not-ported` |  |
+| `test_protocol.py` | `QualifyingKeysTest` | 3 | 0 | `mirrored` | which keys of the record name a script, and a record without any `rust/parity/components/controller/cases/c8-protocol-keys`, `rust/crates/workflow-controller/tests/protocol.rs` |
+| `test_protocol.py` | `RealScriptsTest` | 5 | 0 | `mirrored` | the frozen Workflow answers through the client, and the target is not written `rust/crates/workflow-controller/tests/protocol.rs` |
+| `test_protocol.py` | `RecordExternalResultTest` | 11 | 0 | `mirrored` | the arguments, the three kinds of result, the two refusals that are answers, and the faults `rust/parity/components/controller/cases/c8-protocol-external-result`, `rust/crates/workflow-controller/tests/protocol.rs` |
+| `test_protocol.py` | `ScriptSetTest` | 11 | 0 | `mirrored` | which files are read, copied and digested, each refusal, and the expected digests `rust/parity/components/controller/cases/c8-protocol-script-set`, `rust/parity/components/controller/cases/c8-protocol-run`, `rust/crates/workflow-controller/tests/protocol.rs` |
+| `test_protocol.py` | `TypedOperationsTest` | 4 | 0 | `mirrored` | the arguments of each operation and the refusal that carries the code `rust/parity/components/controller/cases/c8-protocol-operations`, `rust/crates/workflow-controller/tests/protocol.rs` |
 | `test_protocol_decision.py` | `ActionTableTest` | 18 | 0 | `not-ported` |  |
 | `test_protocol_decision.py` | `CommittedStateGateTest` | 6 | 0 | `not-ported` |  |
 | `test_protocol_decision.py` | `DispositionTest` | 12 | 0 | `not-ported` |  |
@@ -947,10 +949,10 @@ in its own setting, so it needs its own verdict.
 | `test_review_mode.py` | `JobChoiceTest` | 12 | 0 | `not-ported` |  |
 | `test_review_mode.py` | `SignalTest` | 10 | 0 | `not-ported` |  |
 | `test_review_mode.py` | `WorkerFamiliesTest` | 9 | 0 | `not-ported` |  |
-| `test_review_recorder.py` | `CausesTest` | 2 | 0 | `not-ported` |  |
-| `test_review_recorder.py` | `ImplementationStageTest` | 19 | 0 | `not-ported` |  |
-| `test_review_recorder.py` | `NativeExecutableTest` | 2 | 0 | `not-ported` |  |
-| `test_review_recorder.py` | `PlanStageTest` | 19 | 0 | `not-ported` |  |
+| `test_review_recorder.py` | `CausesTest` | 2 | 0 | `mirrored` | the public causes are unique and include every cause named by the driver `rust/crates/workflow-controller/src/review_recorder.rs`, `rust/parity/components/controller/cases/c20a-causes`, `rust/parity/components/controller/cases/c20a-driver-source` |
+| `test_review_recorder.py` | `ImplementationStageTest` | 19 | 0 | `mirrored` | all local implementation verdicts, including Git isolation and commit contents, pending commits and state carry `rust/parity/components/controller/cases/c20a-implementation-writes`, `rust/parity/components/controller/cases/c20a-implementation-guards`, `rust/parity/components/controller/cases/c20a-implementation-record-refusals`, `rust/parity/components/controller/cases/c20a-commit-pending`, `rust/parity/components/controller/cases/c20a-carry-state` |
+| `test_review_recorder.py` | `NativeExecutableTest` | 2 | 0 | `mirrored` | the private executable has its admitted bytes and mode, and the private driver runs without a handoff `rust/parity/components/controller/cases/c20a-runner` |
+| `test_review_recorder.py` | `PlanStageTest` | 19 | 0 | `mirrored` | all local plan verdicts and refusal paths, the gate, feedback and state bytes, runner errors and record currency `rust/crates/workflow-controller/src/review_recorder.rs`, `rust/parity/components/controller/cases/c20a-plan-writes`, `rust/parity/components/controller/cases/c20a-plan-guards`, `rust/parity/components/controller/cases/c20a-plan-record-refusals`, `rust/parity/components/controller/cases/c20a-runner-refusals` |
 | `test_review_round_lifecycle.py` | `FunctionalFixLoopTest` | 1 | 0 | `not-ported` |  |
 | `test_review_round_lifecycle.py` | `ImplementationLoopTest` | 2 | 0 | `not-ported` |  |
 | `test_review_round_lifecycle.py` | `PlanLoopTest` | 2 | 0 | `not-ported` |  |
@@ -1147,17 +1149,17 @@ in its own setting, so it needs its own verdict.
 | `test_step_cost.py` | `DecidedRowSavingTest` | 1 | 0 | `not-ported` |  |
 | `test_step_cost.py` | `DecidedRowTest` | 5 | 0 | `not-ported` |  |
 | `test_step_cost.py` | `InspectCacheTest` | 8 | 0 | `not-ported` |  |
-| `test_target_state.py` | `ImplementationReviewFieldsTest` | 5 | 0 | `not-ported` |  |
-| `test_target_state.py` | `IncompleteChildrenTest` | 1 | 0 | `not-ported` |  |
+| `test_target_state.py` | `ImplementationReviewFieldsTest` | 5 | 0 | `mirrored` | the ledger and the block pins read verbatim, and malformed pins refused `rust/parity/components/controller/cases/c10-target-read`, `rust/parity/components/controller/cases/c10-target-refusals`, `rust/crates/workflow-controller/tests/target_state.rs` |
+| `test_target_state.py` | `IncompleteChildrenTest` | 1 | 0 | `mirrored` | the children that are not in a terminal phase `rust/parity/components/controller/cases/c10-target-read`, `rust/crates/workflow-controller/tests/target_state.rs` |
 | `test_target_state.py` | `KnownPhaseSetEqualityTest` | 2 | 0 | `not-ported` |  |
-| `test_target_state.py` | `MalformedStateTest` | 7 | 0 | `not-ported` |  |
-| `test_target_state.py` | `MissingStateTest` | 1 | 0 | `not-ported` |  |
+| `test_target_state.py` | `MalformedStateTest` | 7 | 0 | `mirrored` | every damaged state file `rust/parity/components/controller/cases/c10-target-refusals`, `rust/crates/workflow-controller/tests/target_state.rs` |
+| `test_target_state.py` | `MissingStateTest` | 1 | 0 | `mirrored` | no state file, and what is there in its place `rust/parity/components/controller/cases/c10-target-refusals`, `rust/crates/workflow-controller/tests/target_state.rs` |
 | `test_target_state.py` | `NoPhaseSentinelTest` | 3 | 0 | `not-ported` |  |
-| `test_target_state.py` | `ReadHappyPathTest` | 6 | 0 | `not-ported` |  |
+| `test_target_state.py` | `ReadHappyPathTest` | 6 | 0 | `mirrored` | every field of a snapshot, the configuration's two values and this repository's own state `rust/parity/components/controller/cases/c10-target-read`, `rust/crates/workflow-controller/tests/target_state.rs` |
 | `test_target_state.py` | `ReadOnlySourceScanTest` | 3 | 0 | `not-ported` |  |
-| `test_target_state.py` | `RegistryCompleteTest` | 9 | 0 | `not-ported` |  |
-| `test_target_state.py` | `SelectWorkItemTest` | 8 | 0 | `not-ported` |  |
-| `test_target_state.py` | `UnknownPhaseTest` | 2 | 0 | `not-ported` |  |
+| `test_target_state.py` | `RegistryCompleteTest` | 9 | 0 | `mirrored` | the three outcomes and every registry that is refused `rust/parity/components/controller/cases/c10-target-registry`, `rust/crates/workflow-controller/tests/target_state.rs` |
+| `test_target_state.py` | `SelectWorkItemTest` | 8 | 0 | `mirrored` | every branch of the choice of the work item `rust/parity/components/controller/cases/c10-target-select`, `rust/crates/workflow-controller/tests/target_state.rs` |
+| `test_target_state.py` | `UnknownPhaseTest` | 2 | 0 | `mirrored` | phases outside the known set, of every type, and a known non-terminal one `rust/parity/components/controller/cases/c10-target-refusals`, `rust/crates/workflow-controller/tests/target_state.rs` |
 | `test_telemetry.py` | `DerivationTest` | 5 | 0 | `not-ported` |  |
 | `test_telemetry.py` | `GroupingTest` | 7 | 0 | `not-ported` |  |
 | `test_telemetry.py` | `InspectLastJobTest` | 1 | 0 | `not-ported` |  |
@@ -1331,17 +1333,17 @@ in its own setting, so it needs its own verdict.
 | `test_worker_stream.py` | `UsageLimitFactTest` | 12 | 0 | `not-ported` |  |
 | `test_worker_stream.py` | `WakeupTimeTest` | 4 | 0 | `not-ported` |  |
 | `test_worker_stream.py` | `WrongMatchTest` | 6 | 0 | `not-ported` |  |
-| `test_workflow_contract.py` | `ContractTableTest` | 9 | 0 | `not-ported` |  |
+| `test_workflow_contract.py` | `ContractTableTest` | 9 | 0 | `dropped` | the contracts and queries of the two dropped releases |
 | `test_workflow_contract.py` | `GitIsolationTest` | 21 | 0 | `not-ported` |  |
-| `test_workflow_contract.py` | `LegacyQueryHandoffTest` | 1 | 0 | `not-ported` |  |
+| `test_workflow_contract.py` | `LegacyQueryHandoffTest` | 1 | 0 | `dropped` | the contracts and queries of the two dropped releases |
 | `test_workflow_contract.py` | `NativeExecutableHandoffTest` | 10 | 0 | `not-ported` |  |
-| `test_workflow_contract.py` | `OutputValidationTest` | 4 | 0 | `not-ported` |  |
+| `test_workflow_contract.py` | `OutputValidationTest` | 4 | 0 | `dropped` | the contracts and queries of the two dropped releases |
 | `test_workflow_contract.py` | `OwnershipTagVariableTest` | 1 | 0 | `not-ported` |  |
-| `test_workflow_contract.py` | `PublicationStatusTest` | 11 | 0 | `not-ported` |  |
-| `test_workflow_contract.py` | `QueryHookCensusTest` | 1 | 0 | `not-ported` |  |
+| `test_workflow_contract.py` | `PublicationStatusTest` | 11 | 0 | `dropped` | the contracts and queries of the two dropped releases |
+| `test_workflow_contract.py` | `QueryHookCensusTest` | 1 | 0 | `dropped` | the contracts and queries of the two dropped releases |
 | `test_workflow_contract.py` | `QueryIsolationTest` | 6 | 0 | `not-ported` |  |
-| `test_workflow_contract.py` | `RealIndexTest` | 7 | 0 | `not-ported` |  |
-| `test_workflow_contract.py` | `ResolveFeedbackPathTest` | 8 | 0 | `not-ported` |  |
+| `test_workflow_contract.py` | `RealIndexTest` | 7 | 0 | `mirrored` | the target's own index, and hooks and signing switched off for every commit `rust/parity/components/controller/cases/c8-git-programs`, `rust/parity/components/controller/cases/c8-run-in-place`, `rust/crates/workflow-controller/tests/workflow_contract.rs` |
+| `test_workflow_contract.py` | `ResolveFeedbackPathTest` | 8 | 0 | `dropped` | the contracts and queries of the two dropped releases |
 | `test_workflow_contract.py` | `RunInPlaceTest` | 8 | 0 | `not-ported` |  |
 | `test_workflow_contract.py` | `RunnerFailureTest` | 7 | 0 | `not-ported` |  |
 | `test_workflow_release_migration.py` | `BoundPlanReviewMigrationTest` | 6 | 0 | `not-ported` |  |

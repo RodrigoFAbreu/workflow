@@ -1,0 +1,28 @@
+{
+  "id": "c8-git-programs",
+  "kind": "cli",
+  "note": "The programs that a target's Git can start: hooks, filters and submodules, each refused or switched off. What Git writes when a refused filter's stand-in ends is not compared: it varies from run to run.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "contract_wrappers.MODULE"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

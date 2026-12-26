@@ -4,17 +4,6 @@ Reference: Workflow 2.29.17 scripts, `scripts/workflow_state.py` (S) and
 `scripts/workflow_fingerprint.py` (F). Every line below was read from the
 frozen Python; the Rust seam is `workflow_core::git`.
 
-## What the Python does NOT do
-
-There is no isolation layer. None of these appear anywhere in `scripts/`:
-`GIT_CONFIG_NOSYSTEM`, `GIT_CONFIG_GLOBAL`, `LC_ALL`/`LANG`, `core.fsmonitor`,
-`GIT_DIR`/`GIT_*` bulk removal, and no `query_git_not_isolated` (that name is
-not in this repository). The environment is always the inherited
-`os.environ` with at most the small edits below. `core.hooksPath` is passed
-by a few callers as a `-c` argument of their own (S:12677, 12737, 12738,
-12886, 12897), always as part of the caller's argument list, never by the
-hardened helpers; that belongs to step 4b with those callers.
-
 ## Argv and environment patterns
 
 | # | Pattern | argv (after the program) | Environment | Output / errors | Where |
@@ -1109,8 +1098,7 @@ parsers, the resolved-form helpers and `adoption_lowering`; `_field_stricter` be
 Every call is `_git`: `subprocess.run(["git", *args], cwd=repo_root, input=input,
 capture_output=True, check=check)`, which is `git::subprocess_run` with `argv = ["git", ...]`,
 `cwd = (repo_root, CwdRepr::Path)`, `GitEnv::Inherit`, bytes mode, `input` passed through (none
-leaves stdin inherited) and `check` as given. Nothing is hardened: no `--no-replace-objects`, no
-`GIT_NO_REPLACE_OBJECTS`, no `-c` option, because the Python adds none. A failed checked call is
+leaves stdin inherited) and `check` as given. A failed checked call is
 `CalledProcessError` with the whole argv (`git` included) and bytes output; a missing `repo_root`
 is `FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<repo_root>')`.
 
@@ -1193,10 +1181,9 @@ addressing that answers what the Python's process-wide cache answers.
 
 ### Out of the domain
 
-- **Mutable history under one cache.** A replace ref (`refs/replace/*`), a graft or a change of a
-  shallow boundary made inside one process after a history is cached changes what `rev-list` and
-  `merge-base` answer for the same commit id; the Python's cache (and this one) keeps the old answer
-  until `clear_caches()`. Neither side runs `git` with `--no-replace-objects` here.
+- **Mutable history under one cache.** A change of a shallow boundary made inside one process after a
+  history is cached changes what `rev-list` and `merge-base` answer for the same commit id; the
+  Python's cache (and this one) keeps the old answer until `clear_caches()`.
 - **Commit messages that are not UTF-8.** `git commit` and `commit-tree` rewrite such a message, so
   `_commit_trailer`'s `UnicodeDecodeError` needs a commit written with `hash-object --literally`;
   the cases `gp2-commit-trailer-not-utf8`, `gp2-*-trailer-not-utf8` do that and both sides raise it.

@@ -15,10 +15,9 @@ use std::path::{Path, PathBuf};
 use std::sync::{PoisonError, RwLock};
 
 use workflow_core::errors::WorkflowError;
-use workflow_core::forge::{temp_roots, under, which, world_writable, SystemEnviron};
+use workflow_core::forge::{temp_roots, under, world_writable, SystemEnviron};
 use workflow_core::git::{
-    subprocess_run, Captured, CwdRepr, GitEnv, GitError, GitOutput, SubprocessCall, SystemGit,
-    Timeout,
+    subprocess_run, Captured, CwdRepr, GitEnv, GitError, GitOutput, SubprocessCall, Timeout,
 };
 use workflow_core::pyfmt::conv::PyInt;
 use workflow_core::pyfmt::os::{path_text, py_normalize, py_parent, py_realpath};
@@ -29,6 +28,8 @@ use workflow_core::temp::SystemTempRoot;
 use workflow_core::wferr;
 
 use crate::errors::{ControllerError, ErrorKind};
+use crate::gitrepo::subprocess::HostGit;
+use crate::gitrepo::target;
 use crate::gitrepo::{subprocess_runner, Runner};
 use crate::value::{loads, Value};
 
@@ -440,10 +441,10 @@ fn pull_request_url(url: &str) -> Option<(String, &str)> {
 // Which `gh` may answer for the Workflow.
 // ---------------------------------------------------------------------------
 
-/// `shutil.which(gh)`: a name with a `/` is not searched for, only checked.
+/// `shutil.which(gh)`, outside the target: a name with a `/` is not searched for, only checked.
 fn find_program(gh: &str) -> Result<Option<OsString>, wferr::Error> {
     if !gh.contains('/') {
-        return which(&SystemEnviron, gh);
+        return Ok(target::which(gh)?);
     }
     let path = Path::new(gh);
     let usable = std::fs::metadata(path).is_ok_and(|meta| !meta.is_dir())
@@ -472,7 +473,7 @@ fn worktree_listing(repo_root: &Path) -> Result<String, wferr::Error> {
         check: false,
         timeout: Some(Timeout::Int(30)),
     };
-    match subprocess_run(&SystemGit::default(), &call) {
+    match subprocess_run(&HostGit::default(), &call) {
         Ok(done) => Ok(match done.stdout {
             Captured::Text(listing) => listing,
             Captured::Bytes(_) => unreachable!("text mode"),
@@ -527,7 +528,7 @@ fn locations(gh: &str, repo_root: &Path) -> Result<Option<Locations>, wferr::Err
         }
     }
     let temporary = temp_roots(&workflow_core::forge::Forge {
-        git: &SystemGit::default(),
+        git: &HostGit::default(),
         temp: &SystemTempRoot,
         environ: &SystemEnviron,
     })?;

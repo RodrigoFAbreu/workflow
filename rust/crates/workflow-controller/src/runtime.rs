@@ -24,7 +24,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use workflow_core::errors::WorkflowError;
-use workflow_core::git::{subprocess_run, GitEnv, GitError, SubprocessCall, SystemGit};
+use workflow_core::git::{subprocess_run, GitEnv, GitError, SubprocessCall};
 use workflow_core::pyfmt::conv::refuse_nul_path;
 use workflow_core::pyfmt::os::{
     is_not_found, mkdir_parents_exist_ok, mkdir_plain, oserror, path_text, py_is_dir,
@@ -34,6 +34,7 @@ use workflow_core::pyfmt::os::{
 use workflow_core::pyfmt::{py_repr_code_points, py_repr_str};
 
 use crate::errors::{ControllerError, ErrorKind};
+use crate::gitrepo::subprocess::HostGit;
 use crate::gitrepo::GitRepoError;
 use crate::value::{dumps_with, loads_bytes, DumpOptions, LoadsBytesError, Value};
 
@@ -249,7 +250,7 @@ pub(crate) fn git(path: &Path, what: &str) -> Result<workflow_core::git::Complet
         check: false,
         timeout: None,
     };
-    subprocess_run(&SystemGit::default(), &call)
+    subprocess_run(&HostGit::default(), &call)
 }
 
 /// What `subprocess.run` raises and no caller here catches: output that is not UTF-8, or a NUL in

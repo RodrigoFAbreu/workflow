@@ -1,0 +1,32 @@
+{
+  "setup": [
+    {"message": "repo", "as": "one", "text": "subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n"}
+  ],
+  "calls": [
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "git": "missing"},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "git": "missing"},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "git": "denied"},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "git": "denied"},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "git": "no-shebang"},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "git": "no-shebang"},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "git": "bad-interpreter"},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "git": "bad-interpreter"},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "git": "missing"},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "replies": [{"out": "{\"schema_version\": 1, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}", "exit": 1}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "replies": [{"out": "{\"schema_version\": 1, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}", "signal": 9}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "replies": [{"out": "{\"schema_version\": 1, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}", "err": "warning\n"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "replies": [{"out": "{\"schema_version\": 1, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}", "err_hex": "ff"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "replies": [{"out_hex": "ff", "exit": 128}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "replies": [{"out_hex": "c3", "err_hex": "fe"}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "replies": [{"out": "{\"schema_version\": 1, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"}, {"out": "{\"schema_version\": 1, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {}}}}"}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "replies": [{"out": "{\"schema_version\": 1, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"}, {"exit": 128}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "replies": [{"exit": 128}, {"out": "{\"schema_version\": 1, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"}]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}], "replies": [{"out": "{\"schema_version\": 1, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"}, {"out_hex": "ff"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "replies": [{"out": "Workflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n", "exit": 1}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "replies": [null, {"out": "Workflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n", "exit": 1}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "replies": [null, {"out": "Workflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n", "signal": 15}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "replies": [null, {"out_hex": "413a20ff"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "replies": [null, {"out": "no colon\n: empty key\nA:1\r\nA:2\rB : 3\n\n"}]},
+    {"call": "commit_trailers", "args": ["$root/repo", "HEAD"], "replies": [{"out": "s\r\n\r\nA: b\r\n"}, null]}
+  ]
+}

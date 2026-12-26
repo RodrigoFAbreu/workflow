@@ -413,7 +413,7 @@ def gate_satisfy_cases(g):
       repo=edit_state(b("impl"), other_item))
     r = b("impl")
     put(r, "README.md", working(r, "README.md") + "staged too\n", "staged")
-    c("gs-satisfied-index-other-path", "the commit takes the index as staged, as the body's plain git commit does",
+    c("gs-satisfied-index-other-path", "satisfied with another path staged",
       GS_I, repo=r)
     c("gs-human-policy", "the policy turns the technical gate human", GS_I, repo=b("impl-mixtech"))
     c("gs-human-no-policy", "no gate policy: the technical gate is human", GS_I, repo=b("impl-h22"))

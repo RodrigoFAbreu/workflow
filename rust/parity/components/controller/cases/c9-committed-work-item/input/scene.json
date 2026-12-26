@@ -1,0 +1,23 @@
+{
+  "setup": [
+    {"state": "repo", "as": "first", "json": {"schema_version": 1, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "checkpoints": {}}}}},
+    {"state": "repo", "as": "second", "json": {"schema_version": 1, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "IMPLEMENTING", "checkpoints": {"CP1": {"status": "COMPLETE"}}}, "wi-2": "not an object", "wi-3": [], "wi-4": null, "wi-5": {}, "": {"phase": "empty id"}, "é '\"": {"phase": 1}}}}
+  ],
+  "calls": [
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-1", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-2", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-3", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-4", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-5", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-9", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "é '\"", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "WI-1", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-1 ", "HEAD"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-1", "HEAD^"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-1", "$first"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-1", "$base"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-1", "no-such-rev"]},
+    {"call": "committed_work_item", "args": ["$root/repo", "wi-1", "$second^{tree}"]}
+  ]
+}

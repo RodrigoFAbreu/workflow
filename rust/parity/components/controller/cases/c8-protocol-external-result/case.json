@@ -1,0 +1,28 @@
+{
+  "id": "c8-protocol-external-result",
+  "kind": "cli",
+  "note": "Each kind of external result, with an answer of that kind, of another kind and refused.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "contract_wrappers.MODULE"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

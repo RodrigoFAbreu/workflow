@@ -166,11 +166,7 @@ def _logged(perform):
 
 
 if __name__ == "__main__":
+    import scene_setup
+
     base.perform = _logged(base.perform)
-    try:
-        sys.exit(base.main(sys.argv[1:]))
-    except SystemExit as stop:
-        if isinstance(stop.code, str):
-            sys.stderr.write(f"SETUP-FAILED: {stop.code}\n")
-            sys.exit(base.gitops.FAILED)
-        raise
+    scene_setup.run(base.main, sys.argv[1:])

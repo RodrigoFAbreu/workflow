@@ -1,7 +1,7 @@
 {
   "id": "c4-quiet-hooks",
   "kind": "cli",
-  "note": "A stale index: only the read without `no_optional_locks` runs the repository's hook.",
+  "note": "A stale index: a read with `no_optional_locks` and a count of the status leave it alone and run no hook.",
   "cwd_tree": true,
   "argv": {
     "python": [

@@ -1,12 +1,7 @@
 //! The git seam: how the Workflow runs `git`, reproduced from the frozen
 //! Python (see `docs/GIT_INVOCATION.md` for the inventory with file:line).
 //!
-//! The Python has no isolation layer beyond two things: the hardened reads
-//! add `--no-replace-objects` and `GIT_NO_REPLACE_OBJECTS=1`, and some calls
-//! drop pathspec or diff variables from an otherwise inherited environment.
-//! There is no `GIT_CONFIG_NOSYSTEM`, `LC_ALL`, `core.fsmonitor` or hook
-//! isolation in this layer (callers that want `core.hooksPath` pass it in
-//! the argument list themselves). The seam therefore builds exactly:
+//! The seam builds exactly:
 //!
 //! * argv = `git` + the pattern's prefix + the caller's arguments;
 //! * environment = the inherited environment, minus `env_remove`, plus

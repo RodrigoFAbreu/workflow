@@ -1,0 +1,64 @@
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.12.0', whose protocol is not one the Controller speaks (major 1): protocol describe: the Workflow speaks protocol 2.0 and said 'nothing'; the Controller speaks major 1","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.12.0","reason":"unsupported_protocol_major","protocol":{"reason":"protocol_unsupported","operation":"describe","protocol_version":"2.0","error":null,"release":null,"cwd":"<ROOT>/repo","argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/workflow_protocol.py","--protocol-major","1","--repo-root","<ROOT>/repo","describe"],"returncode":0,"stdout_tail":"{\"protocol\": {\"name\": \"workflow-orchestration\", \"version\": \"2.0\"}, \"workflow_release\": \"2.12.0\", \"operation\": \"describe\", \"ok\": true, \"result\": {\"workflow_release\": \"2.12.0\", \"protocol_version\": \"1.0\", \"supported_protocol_majors\": [1], \"supported_governing_versions\": [\"2.1\", \"2.2\"], \"capabilities\": {\"operations\": [\"operations\"], \"dispositions\": [\"dispositions\"], \"action_ids\": [\"action_ids\"], \"artifact_kinds\": [\"artifact_kinds\"], \"external_result_kinds\": [\"external_result_kinds\"], \"reserved_result_kinds\": [\"reserved_result_kinds\"], \"error_codes\": [\"error_codes\"]}}}","stderr_tail":""}}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.12.0', whose protocol is not one the Controller speaks (major 1): protocol describe: the Workflow speaks protocol 1.0 and said 'no such item'; the Controller speaks major 1","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.12.0","reason":"unsupported_protocol_major","protocol":{"reason":"protocol_unsupported","operation":"describe","protocol_version":"1.0","error":{"code":"unsupported_protocol","message":"no such item","retryable":false,"native":null},"release":null,"cwd":"<ROOT>/repo","argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/workflow_protocol.py","--protocol-major","1","--repo-root","<ROOT>/repo","describe"],"returncode":3,"stdout_tail":"{\"protocol\": {\"name\": \"workflow-orchestration\", \"version\": \"1.0\"}, \"workflow_release\": \"2.12.0\", \"operation\": \"describe\", \"ok\": false, \"error\": {\"code\": \"unsupported_protocol\", \"message\": \"no such item\", \"retryable\": false, \"native\": null}}","stderr_tail":""}}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.12.0', which supports protocol majors [2], not 1","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.12.0","reason":"unsupported_protocol_major","supported_protocol_majors":[2]}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.12.0', which supports protocol majors [], not 1","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.12.0","reason":"unsupported_protocol_major","supported_protocol_majors":[]}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"protocol describe exited 0 and stdout is not exactly one JSON document (Expecting value: line 1 column 1 (char 0)); stderr: (empty)","evidence":{"reason":"protocol_no_document","release":null,"operation":"describe","cwd":"<ROOT>/repo","argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/workflow_protocol.py","--protocol-major","1","--repo-root","<ROOT>/repo","describe"],"returncode":0,"stdout_tail":"nonsense","stderr_tail":""}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"WorkflowProtocolRefusedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"protocol describe was refused (unknown_work_item): no such item","evidence":{"reason":"protocol_refused","operation":"describe","refusal":{"code":"unknown_work_item","message":"no such item","retryable":false,"native":null}}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.5.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.5.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedInstallProfileError","code":"UNSUPPORTED_INSTALL_PROFILE","message":"<ROOT>/repo runs Workflow '2.12.0' with profile 'conformance', which is not in the Controller's supported profile set ['full', 'runtime']","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.12.0","observed_profile":"conformance","supported_profiles":["full","runtime"]}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedInstallProfileError","code":"UNSUPPORTED_INSTALL_PROFILE","message":"<ROOT>/repo runs Workflow '2.12.0' with profile 'Full', which is not in the Controller's supported profile set ['full', 'runtime']","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.12.0","observed_profile":"Full","supported_profiles":["full","runtime"]}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["a","b"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"cb397388292fc76cf795acb6934f0f7cd166f5fe55ae701f4449a3c7026061f8"},"protocol_action_ids":["a","b"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/workflow_protocol.py cannot be opened (No such file or directory); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/workflow_protocol.py"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo

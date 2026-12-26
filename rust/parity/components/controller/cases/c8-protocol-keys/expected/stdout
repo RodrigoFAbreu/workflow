@@ -1,0 +1,24 @@
+== {"call": "protocol.constants", "args": []}
+#json {"PROTOCOL_MAJOR":1,"SCRIPT_KEY":"scripts/workflow_protocol.py","INSTALLATION_RECORD":".workflow-manager/installation.json","NATIVE_EXECUTABLE_KEY":"scripts/workflow","KNOWN_ERROR_CODES":["internal_error","invalid_request","no_work_item","not_applicable","refused","stale_decision","state_invalid","state_unreadable","unknown_work_item","unsupported_protocol","unsupported_result_kind"],"KNOWN_ACTION_IDS":["acceptance.satisfy","functional.apply_findings","functional.evidence.external","functional.prepare","functional.review","functional.review.advisory","implementation.apply_review","implementation.approve","implementation.checkpoint","implementation.record_external","implementation.recover_provenance","implementation.resume","implementation.review.external","implementation.review.local","implementation.satisfy","implementation.self_review","legacy.retire","milestone.accept","plan.apply_review","plan.approve","plan.author","plan.record_external","plan.review.external","plan.review.local","plan.satisfy","plan.start","plan.withdraw","pr.apply_review","pr.review.external","review.resolve_block"],"UNKNOWN_VALUE":"workflow_unknown_value","VERDICT_KINDS":["plan_review_verdict","implementation_review_verdict"],"RESULT_KINDS":["plan_review_verdict","implementation_review_verdict","pr_review_result","functional_evidence"],"EXTERNAL_RESULT_OUTCOMES":["recorded","not_applicable","refused"],"QUERY_TIMEOUT_SECONDS":"120.0","PRIVATE_EXECUTABLE_VAR":"WORKFLOW_PRIVATE_EXECUTABLE","OWNERSHIP_VAR":"WORKFLOW_CONTROLLER_OWNERSHIP"}
+== {"call": "protocol.qualifying_script_keys", "args": [{"scripts/b.py": 1, "scripts/a.py": {}, "scripts/workflow": {}, "scripts/Workflow": 1, "scripts/workflow.sh": 1, "scripts/a_test.py": 1, "scripts/_test.py": 1, "scripts/test_a.py": 1, "scripts/.py": 1, "scripts/a.pyc": 1, "scripts/p/m.py": 1, "scripts/../x.py": 1, "scripts//a.py": 1, "/scripts/a.py": 1, "scripts/z\u0000.py": 1, "docs/a.py": 1, "scripts/é.py": 1, "scripts/😀.py": 1, "scripts/￿.py": 1, "a.py": 1, "scripts/ a.py": 1, "scripts/..py": 1, "scripts/x_test.py.py": 1}]}
+#json b'["scripts/ a.py","scripts/..py","scripts/a.py","scripts/b.py","scripts/test_a.py","scripts/workflow","scripts/x_test.py.py","scripts/\xc3\xa9.py","scripts/\xef\xbf\xbf.py","scripts/\xf0\x9f\x98\x80.py"]'
+== {"call": "protocol.qualifying_script_keys", "args": [null]}
+#json []
+== {"call": "protocol.qualifying_script_keys", "args": [["scripts/a.py"]]}
+#json []
+== {"call": "protocol.qualifying_script_keys", "args": ["scripts/a.py"]}
+#json []
+== {"call": "protocol.qualifying_script_keys", "args": [{}]}
+#json []
+== {"call": "protocol.protocol_script_listed", "args": [{"scripts/workflow_protocol.py": 1}]}
+#json true
+== {"call": "protocol.protocol_script_listed", "args": [{"scripts/a.py": 1}]}
+#json false
+== {"call": "protocol.protocol_script_listed", "args": [null]}
+#json false
+== {"call": "protocol.managed_word", "args": [["scripts/a.py"]]}
+#str managed scripts
+== {"call": "protocol.managed_word", "args": [["scripts/a.py", "scripts/workflow"]]}
+#str managed files
+== {"call": "protocol.managed_word", "args": [[]]}
+#str managed scripts

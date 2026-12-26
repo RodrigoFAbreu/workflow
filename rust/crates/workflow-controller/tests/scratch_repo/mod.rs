@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicU32, Ordering};
 
-/// A folder of a test, removed at its end.
+/// A folder of a test, removed at its end. It is not in the build folder, which lies in a repository.
 pub struct Folder(pub PathBuf);
 
 impl Folder {
@@ -14,7 +14,7 @@ impl Folder {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let next = NEXT.fetch_add(1, Ordering::Relaxed);
         let name = format!("c16-{}-{next}", std::process::id());
-        let path = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
+        let path = std::env::temp_dir().join(name);
         fs::create_dir_all(&path).unwrap();
         Folder(path.canonicalize().unwrap())
     }

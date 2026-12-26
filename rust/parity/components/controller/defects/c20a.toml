@@ -1,0 +1,6 @@
+[[defect]]
+id = "DIV-CONTROLLER-RECORDER-JSON"
+kind = "divergence"
+description = "D-006 and D-011: the recorder refuses a driver answer containing a lone surrogate or deeper nesting than the shared Rust JSON reader can represent. Python accepts both answers in these cases and discards the extra field."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c20a-runner-surrogate", "c20a-runner-depth"]

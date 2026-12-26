@@ -18,8 +18,14 @@ use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::mpsc::{channel, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
-use workflow_core::git::{GitError, GitOutput, SpawnError, Timeout};
+use workflow_core::git::{
+    GitCommand, GitError, GitOutput, GitRunner, RunFailure, SpawnError, SystemGit, Timeout,
+};
 use workflow_core::pyfmt::py_repr_str;
+use workflow_platform::process::coerced_ctype;
+
+use super::environment::{added, is_kept, Work};
+use super::target::{path_for, program_for, trusted};
 
 /// The environment of a child process.
 pub type Environment = BTreeMap<OsString, OsString>;
@@ -35,13 +41,65 @@ fn as_in_python((name, value): (OsString, OsString)) -> (OsString, OsString) {
     }
 }
 
-/// `dict(os.environ)`: of a name set twice, the first value.
-pub fn environ() -> Environment {
+/// `dict(os.environ)`: of a name set twice, the first value, and the `LC_CTYPE` that Python sets for
+/// itself in the C locale. For what works for the user: the worker, and the commands of a policy.
+pub fn inherited_environ() -> Environment {
     let mut found = Environment::new();
     for (name, value) in std::env::vars_os().map(as_in_python) {
         found.entry(name).or_insert(value);
     }
+    if let Some(value) = coerced_ctype(|name| found.get(OsStr::new(name))) {
+        found.insert(CTYPE.into(), value.into());
+    }
     found
+}
+
+/// [`inherited_environ`] with the `PATH` of [`search_path`]: for `gh` and the other programs of the
+/// host that the Controller itself needs. Git gets [`super::git_environ`].
+pub fn environ() -> Environment {
+    let mut found = inherited_environ();
+    if let Some(path) = trusted(found.get(OsStr::new(PATH)).map(OsString::as_os_str)) {
+        found.insert(PATH.into(), path);
+    }
+    found
+}
+
+const PATH: &str = "PATH";
+const CTYPE: &str = "LC_CTYPE";
+
+/// [`SystemGit`] with the environment of [`super::git_environ`], for commands that only read.
+#[derive(Default)]
+pub(crate) struct HostGit(());
+
+impl GitRunner for HostGit {
+    fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+        let mut cmd = cmd.clone();
+        let own = environ();
+        // The shared type holds text only; Git has no variable whose name is not UTF-8.
+        let names = own.keys().filter(|name| !is_kept(name.as_bytes()));
+        let names = names.filter_map(|name| name.to_str().map(str::to_owned));
+        cmd.env_remove.extend(names);
+        cmd.env_set.splice(0..0, added(Work::Read));
+        // What the caller sets comes last and wins.
+        for name in [CTYPE, PATH] {
+            let value = own.get(OsStr::new(name));
+            // The shared type holds text only, so an entry of `PATH` that is not UTF-8 finds nothing.
+            if let Some(value) = value.map(|value| value.to_string_lossy()) {
+                cmd.env_set.insert(0, (name.to_owned(), value.into_owned()));
+            }
+        }
+        let path = own.get(OsStr::new(PATH));
+        let git = SystemGit::with_program(program_for(OsStr::new("git"), path));
+        git.run(&cmd).map_err(|failure| match failure {
+            RunFailure::Spawn(error) if error.filename_repr.ends_with("/git'") => {
+                RunFailure::Spawn(SpawnError {
+                    filename_repr: "'git'".to_owned(),
+                    ..error
+                })
+            }
+            failure => failure,
+        })
+    }
 }
 
 /// The standard input of a call.
@@ -62,6 +120,8 @@ pub(crate) struct Call<'a> {
     pub cwd: Option<&'a Path>,
     pub input: Input<'a>,
     pub timeout: Timeout,
+    /// The program is found as it is for a command of the user: on the whole `PATH` of the child.
+    pub is_the_users: bool,
 }
 
 /// The text of an argument. A byte that is not UTF-8 shows as U+FFFD (Python: a lone surrogate).
@@ -114,8 +174,12 @@ fn candidates(call: &Call) -> Vec<PathBuf> {
     if name.as_bytes().contains(&b'/') {
         return vec![PathBuf::from(name)];
     }
-    let path = call.env.get(OsStr::new("PATH"));
-    path.map_or(&b"/bin:/usr/bin"[..], |value| value.as_bytes())
+    let mut path = call.env.get(OsStr::new(PATH)).cloned();
+    if !call.is_the_users {
+        path = path_for(name, path);
+    }
+    path.as_ref()
+        .map_or(&b"/bin:/usr/bin"[..], |value| value.as_bytes())
         .split(|byte| *byte == b':')
         .map(|entry| {
             let mut full = if entry.is_empty() {

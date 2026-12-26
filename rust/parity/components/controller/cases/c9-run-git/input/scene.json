@@ -1,0 +1,16 @@
+{
+  "setup": [
+    {"message": "repo", "as": "one", "text": "subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n"}
+  ],
+  "calls": [
+    {"call": "_run_git", "args": ["$root/repo", ["log", "--first-parent", "--format=%H"]]},
+    {"call": "_run_git", "args": ["$root/repo", ["log", "--first-parent", "--format=%H", "--grep", "Workflow-Bundle-Generation-Record: wi-1/", "HEAD"]]},
+    {"call": "_run_git", "args": ["$root/repo", ["log", "--first-parent", "--format=%H", "$base..$one"]]},
+    {"call": "_run_git", "args": ["$root/repo", ["show", "--no-renames", "--name-only", "--format=", "$base"]]},
+    {"call": "_run_git", "args": ["$root/repo", ["rev-parse", "--verify", "--quiet", "$one^{commit}"]]},
+    {"call": "_run_git", "args": ["$root/repo", ["rev-parse", "--verify", "--quiet", "^{commit}"]]},
+    {"call": "_run_git", "args": ["$root/repo", ["no-such-command"]]},
+    {"call": "_run_git", "args": ["$root/repo", ["log", "a\u0000b"]]},
+    {"call": "_run_git", "args": ["$root/repo", ["log"]], "replies": [{"out": "a\r\nb\rc", "err": "d\r\n", "exit": 3}]}
+  ]
+}

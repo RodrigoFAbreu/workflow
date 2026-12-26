@@ -129,4 +129,12 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except SystemExit as stop:
+        if not isinstance(stop.code, str):      # a wrapper's scene says in words why it cannot go on
+            raise
+        import scene_setup
+
+        scene_setup.report(stop.code)
+        sys.exit(scene_setup.FAILED)

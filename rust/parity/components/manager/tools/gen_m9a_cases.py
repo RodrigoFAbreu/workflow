@@ -26,7 +26,7 @@ FOUND = {}
 TEMPORARY = json.loads(Path(__file__).with_name("m9a_temporary.json").read_text("utf-8"))
 WHERES = {"record": "file:target/.workflow-manager/installation.json:$.source.from",
           "out": "stdout:re:/cwd", "err": "stderr:re:/cwd",
-          # `verify` checks no destination: a cache named inside the repository is written.
+          # The cache of this case lies inside the repository.
           "cache-in-target": "file:target/cache/90.1.0/SOURCE:$.from"}
 
 #: An installed repository whose release is cached.

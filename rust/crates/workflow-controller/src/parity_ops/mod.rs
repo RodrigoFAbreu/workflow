@@ -2,17 +2,23 @@
 //! Python call and returning what `py_call.py` prints for it
 //! (`rust/parity/components/controller/README.md`).
 
+mod client;
+mod contract;
 mod decision;
+mod evidence;
 mod forge;
 mod gitops;
 mod identity;
+mod managed;
 mod milestone_branch;
 mod policy;
 mod release_txn;
+mod review_recorder;
 mod rounds;
 mod routing;
 mod runtime;
 mod schema;
+mod target;
 mod titles;
 
 use serde_json::Value as Json;
@@ -36,9 +42,15 @@ const GROUPS: &[&[(&str, Op)]] = &[
     milestone_branch::OPS,
     policy::OPS,
     release_txn::OPS,
+    review_recorder::OPS,
     schema::OPS,
     routing::OPS,
     decision::OPS,
+    contract::OPS,
+    client::OPS,
+    evidence::OPS,
+    managed::OPS,
+    target::OPS,
 ];
 
 fn ops() -> impl Iterator<Item = &'static (&'static str, Op)> {

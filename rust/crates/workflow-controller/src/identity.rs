@@ -10,7 +10,6 @@ use std::os::unix::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
 
 use workflow_core::errors::WorkflowError;
-use workflow_core::git::SystemGit;
 use workflow_core::pyfmt::digest::sha256_hex;
 use workflow_core::pyfmt::os::{
     errno_error, oserror, path_text, py_exists, py_is_dir, py_is_file, py_join, py_name,
@@ -23,6 +22,7 @@ use crate::buildinfo::{
     digest_of_paths, validate_build_info, BUILD_INFO_NAME, BUILD_ORIGIN_RELEASE,
 };
 use crate::errors::{ControllerError, ErrorKind};
+use crate::gitrepo::subprocess::HostGit;
 use crate::runtime::{evidence, git_exception, read_json, Raised};
 use crate::value::{loads, Value};
 use crate::version::{
@@ -120,7 +120,7 @@ pub(crate) fn snapshot_error(message: String, items: Vec<(&str, Value)>) -> Rais
 
 /// `git -C <cwd> <args>` in text mode, with the caller's environment.
 pub(crate) fn run_git(cwd: &Path, args: &[&str]) -> Result<GitText, WorkflowError> {
-    version::run_git(&SystemGit::default(), cwd, args).map_err(|e| git_exception(&e))
+    version::run_git(&HostGit::default(), cwd, args).map_err(|e| git_exception(&e))
 }
 
 /// The value of [`EXEC_HANDOFF_ENV`], or `None` when it is unset or empty. It stays set: removing

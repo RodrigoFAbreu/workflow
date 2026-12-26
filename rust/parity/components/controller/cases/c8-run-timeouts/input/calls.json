@@ -1,0 +1,8 @@
+{"setup": [
+
+],"calls": [
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "import sys, time\nprint('begin', flush=True)\nsys.stderr.write('waits\\n')\nsys.stderr.flush()\ntime.sleep(60)\n"}, "scripts/a.py", []], "options": {"timeout": 3, "context": {"query": "q", "stdout_tail": "", "reason": "r"}}, "record": false},
+  {"call": "contract.run_in_place", "args": ["$root/repo", ["bash", "-c", "echo begin; sleep 60"]], "options": {"timeout": {"__float__": "2.5"}}, "record": false},
+  {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "import sys, time\nprint('begin', flush=True)\nsys.stderr.write('waits\\n')\nsys.stderr.flush()\ntime.sleep(60)\n"}, "scripts/a.py", []], "options": {"timeout": 2}, "replies": [{"out": "half", "hang": 0}, null, {"hang": 30}], "record": false},
+  {"call": "protocol.describe", "args": ["$root/repo"], "options": {"timeout": 3}, "record": false, "before": [{"install": "repo", "scripts": {"scripts/workflow_protocol.py": "import sys, time\nprint('begin', flush=True)\nsys.stderr.write('waits\\n')\nsys.stderr.flush()\ntime.sleep(60)\n"}}]}
+]}
