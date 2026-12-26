@@ -1,0 +1,30 @@
+== ["sh", "mkdir -p repo/w; head -c 4096 /dev/zero | tr '\\0' x > repo/w/a4; printf '%s' '-----BEGIN PRIVATE KEY-----' >> repo/w/a4; head -c 8180 /dev/zero | tr '\\0' x > repo/w/a8; printf '%s\\n%s' '-----BEGIN PRIVATE KEY-----' more >> repo/w/a8; head -c 65530 /dev/zero | tr '\\0' x > repo/w/b64; printf '%s' '-----BEGIN PRIVATE KEY-----' >> repo/w/b64; head -c 1000000 /dev/zero | tr '\\0' x > repo/w
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["w/a4"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'w/a4' holds a private-key armour line"
+refused evidence path "w/a4"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["w/a8"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'w/a8' holds a private-key armour line"
+refused evidence path "w/a8"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["w/b64"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'w/b64' holds a private-key armour line"
+refused evidence path "w/b64"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["w/m1"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'w/m1' holds a private-key armour line"
+refused evidence path "w/m1"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["w/free"]]
+ok inputs [["w/free", "644", "56d1a47a4713d994dfd583fcddaf42733dd83d25b8a7bf9bf8910f487e3ad525"]]
+== ["sh", "rm -r repo/w"]
+ok ""

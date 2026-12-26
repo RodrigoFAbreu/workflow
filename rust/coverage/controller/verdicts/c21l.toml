@@ -53,6 +53,8 @@
 # test_resume.py::IncompleteLifecyclePairTest, ::SettleWindowLossTest, ::EndedSessionLossTest | followed
 # test_resume.py::AbandonWithAnOrphanedAnchorTest | anchors, abandon-workers
 # test_resume.py::SupervisorLockScopeTest | locks, followed, and R: a_ctrl_c_leaves_a_worker_alone_and_every_lock_free
+#   No Python test changes a job while its supervisor lock is awaited; the second look at the record and at its file
+#   (`_supervise_record`, `_abandon_supervision`, `_abandon_locked`) | changed-while-locked
 # test_resume.py::SupervisorProbeTest | workers (an older record); its command also has an exit code
 # test_resume.py::ObservationPathsNeverReadTest | none: it watches which files Python opens, also those of `explain`
 # test_resume.py::EndToEndInterruptionTest, ::BootstrapEndToEndInterruptionTest, ::OrphanWorkerTest,
@@ -102,8 +104,8 @@
 # test_resume.py::TargetScopingTest
 #   test_records_for_a_different_target_repository_are_left_untouched | several, drift
 # test_resume.py::ZombieWorkerResumeTest
-#   test_an_unreaped_zombie_leader_and_a_zombie_only_group | workers (its first process), c21f-holds-worker (a member
-#     of the group)
+#   test_an_unreaped_zombie_leader_and_a_zombie_only_group | workers: its first process, and in "a group of zombies
+#     alone, a member too" both of them, given up and resumed
 # test_resume.py::ResumeLockScopeTest
 #   test_a_root_that_is_no_longer_a_git_repository_is_exit_20_with_nothing_reconciled | codex-target-damaged
 # test_resume.py::ReconciliationEventTest
@@ -120,6 +122,7 @@
 #     test_an_equal_map_re_raises_and_leaves_the_record_untouched,
 #     test_unreadable_unchanged_scripts_leave_the_record_untouched, test_nothing_pending_re_raises | drift
 #   test_a_pending_legacy_record_under_drift_is_still_refused | old-records
+#   No Python test has a job file that is a link there (`_refuse_drift_unless_decided`) | drift-links
 # test_protocol_job.py::AFunctionalRecordIsResumableTest
 #   test_a_tester_record_left_launched_by_a_dead_controller_is_reconciled_interrupted | external-testers, several
 # test_job_codex_worker_resume.py::DriftedTest
@@ -133,7 +136,9 @@
 #     c21g-settle-dir
 # test_job_codex_worker_resume.py::AbandonTest
 #   test_inactive_is_marked_failed_with_the_credential_copy_gone | codex-workers-abandon
-#   the other five tests | codex-processes
+#   test_a_tag_scan_only_record_with_an_owned_process_alive_is_refused_naming_resume | codex-processes "only a process
+#     with the tag runs, and the job is to be given up"
+#   the other four tests | codex-processes
 # test_job_codex_worker_resume.py::WindowsTest
 #   test_killed_before_the_fetch_resume_ends_the_landing_interrupted_and_nothing_landed,
 #     test_killed_after_the_fetch_the_leftover_landing_ref_is_removed,
@@ -143,14 +148,15 @@
 #     test_the_branch_at_base_with_the_workers_content_staged_is_merge_left_tree_dirty | codex-workers
 #   test_no_intent_block_and_a_dirty_tree_is_landing_interrupted_with_the_paths,
 #     test_a_range_that_removes_an_ignore_rule_is_landing_unverified_never_landed,
-#     test_a_failed_removal_of_the_tree_is_recorded_as_tree_left | c21g-recover-repository
+#     test_a_failed_removal_of_the_tree_is_recorded_as_tree_left | c21g-recover-repository; codex-workers for a clone
+#     that stays, through a whole resume
 #   test_a_kill_between_the_removal_of_the_tree_and_the_terminal_write_is_finished_by_resume,
 #     test_a_final_block_with_the_tree_still_there_is_removed_by_resume | stops-codex, c21g-recover-landing-block
-#   test_a_final_nothing_block_goes_to_the_reconciliation_and_the_tree_is_removed | c21g-recover-landing-block,
-#     c21g-stops-nothing
+#   test_a_final_nothing_block_goes_to_the_reconciliation_and_the_tree_is_removed | codex-workers,
+#     c21g-recover-landing-block, c21g-stops-nothing
 # test_job_codex_worker_resume.py::RemovedCloneTest
-#   test_a_branch_moved_after_the_first_removal_reports_the_clone_removed_not_kept | codex-workers, c21g-recover-
-#     clone-block
+#   test_a_branch_moved_after_the_first_removal_reports_the_clone_removed_not_kept | codex-workers "the clone is
+#     gone, and the branch is elsewhere"
 #   test_a_landing_unreadable_recovery_with_the_tree_gone_has_no_stale_clone | c21g-recover-repository
 #   test_an_abandon_whose_clone_is_gone_says_so_and_names_none | codex-workers-abandon
 #   test_a_refusal_with_the_tree_standing_still_says_kept | codex-target-damaged
@@ -170,7 +176,7 @@
 #     test_abandon_of_a_launched_record_keeps_only_the_tree_and_the_sessions,
 #     test_abandon_of_a_launched_record_names_the_clone_it_kept,
 #     test_abandon_after_a_merge_that_holds_removes_the_tree_and_keeps_the_code | codex-workers-abandon
-#   test_abandon_of_a_completed_record_whose_tree_removal_failed_names_the_clone | c21g-evidence
+#   test_abandon_of_a_completed_record_whose_tree_removal_failed_names_the_clone | codex-workers-abandon, c21g-evidence
 #   test_abandon_of_an_unreadable_record_names_a_tree_standing_at_the_derived_path | abandon-replaced
 #   test_abandon_over_a_missing_managed_root_ends_with_landing_unreadable_and_no_exception,
 #     test_a_resume_over_a_missing_root_refuses_with_nothing_written_and_abandon_then_ends_it | codex-target-damaged
@@ -185,7 +191,7 @@
 #   test_a_failed_ref_delete_names_the_ref_and_changes_no_cause | c21g-recover
 # test_job_codex_worker_resume.py::ProtocolMergedDriftTest
 #   test_a_landed_record_removes_the_tree_and_names_no_clone | codex-workers-drift
-#   test_a_failed_removal_names_the_clone_the_recovery_left | c21g-recover-repository, c21g-evidence
+#   test_a_failed_removal_names_the_clone_the_recovery_left | codex-workers-drift, c21g-recover-repository
 # test_job_codex_worker_usage.py::ResumeSettlesTest
 #   test_resume_ends_the_orphan_and_settles_its_reservation_as_unknown | usage
 # test_job_codex_apply.py::RecoveryTest
@@ -196,10 +202,10 @@
 # test_job_codex_apply.py::ImplRecoveryTest
 #   test_resume_after_the_landing_finishes_the_carry_out_and_lands_nothing_twice,
 #     test_resume_before_the_landing_lands_then_carries_out | carries, stops-carry, c21h-stages-impl
+#   test_abandon_before_the_landing_lands_nothing_and_keeps_the_clone | carries-given-up, c21h-end-without-impl
 #   test_abandon_after_the_landing_carries_nothing_out_and_keeps_the_clone,
-#     test_abandon_before_the_landing_lands_nothing_and_keeps_the_clone,
-#     test_a_drifted_release_after_the_landing_carries_nothing_out_and_keeps_the_clone | carries-given-up, c21h-end-
-#     without-impl
+#     test_a_drifted_release_after_the_landing_carries_nothing_out_and_keeps_the_clone | c33-carry-landed "given up",
+#     "drifted since", c21h-end-without-impl
 # test_review_same_provider.py::ClaudeRecoveryTest
 #   test_refreshed_claude_credentials_are_copied_back_before_the_scratch_home_is_removed,
 #     test_an_operator_file_that_changed_meanwhile_is_kept,
@@ -229,7 +235,7 @@ evidence = [
 
 ["test_resume.py::Case2UnresolvableSubjectTest"]
 verdict = "mirrored"
-reason = "a target or a work item that is gone, and a record without a work item"
+reason = "a target or a work item that is gone, and a record without a work item. Of test_null_work_item_id_row7_record_is_valid_case2_and_reaches_the_table the end as interrupted is the old table's: the port ends such a job without the protocol as failed (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c21l-codex-target-damaged",
     "rust/parity/components/controller/cases/c21l-one-bad-record",
@@ -306,7 +312,7 @@ evidence = [
 
 ["test_resume.py::ReconciliationEventTest"]
 verdict = "mirrored"
-reason = "the number and the fields of the event of each end; the end of an orphan that cannot be reconciled is one of old releases only (D-031), and its counterpart is the changed release"
+reason = "the number and the fields of the event of each end; test_an_unreconcilable_orphan_marked_failed_records_its_code is not ported: that end is one of old releases only (D-031), and its counterpart is the changed release"
 evidence = [
     "rust/parity/components/controller/cases/c21l-old-records",
     "rust/parity/components/controller/cases/c21l-judged",
@@ -364,7 +370,7 @@ evidence = [
 
 ["test_job_codex_worker_resume.py::WindowsTest"]
 verdict = "mirrored"
-reason = "each point at which a landing can be lost"
+reason = "each point at which a landing can be lost. Of test_a_final_nothing_block_goes_to_the_reconciliation_and_the_tree_is_removed the failure by the table of transitions for Workflow 2.5.1 and 2.6.0 is not ported (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c21l-codex-workers",
     "rust/parity/components/controller/cases/c21l-stops-codex",
@@ -388,7 +394,7 @@ evidence = [
 
 ["test_job_codex_worker_resume.py::LaunchedLandingTest"]
 verdict = "mirrored"
-reason = "a job that was lost before its landing; its two tests of a job that cannot be reconciled are about old releases only (D-031)"
+reason = "a job that was lost before its landing; test_a_launched_record_that_raises_unreconcilable_is_persisted_failed_naming_the_clone and test_an_unreconcilable_launched_record_that_persisted_nothing_settles_nothing are about old releases only (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c21l-codex-workers",
     "rust/parity/components/controller/cases/c21g-reconcile",
@@ -446,13 +452,14 @@ evidence = [
 
 ["test_job_codex_apply.py::ImplRecoveryTest"]
 verdict = "mirrored"
-reason = "the same for the implementer, before and after the landing"
+reason = "the same for the implementer, before and after the landing; given up, or with an installation that drifted, after the landing: nothing is carried and the clone stays"
 evidence = [
     "rust/parity/components/controller/cases/c21l-carries",
     "rust/parity/components/controller/cases/c21l-carries-given-up",
     "rust/parity/components/controller/cases/c21l-stops-carry",
     "rust/parity/components/controller/cases/c21h-stages-impl",
     "rust/parity/components/controller/cases/c21h-end-without-impl",
+    "rust/parity/components/controller/cases/c33-carry-landed",
 ]
 
 ["test_review_same_provider.py::ClaudeRecoveryTest"]
@@ -466,8 +473,8 @@ evidence = [
 ]
 
 ["test_notifications_wiring.py::RecoveryTest"]
-verdict = "mirrored"
-reason = "the notices that a lost Controller did not send, through the whole call and at each rule"
+verdict = "function-covered"
+reason = "the notices that a lost Controller did not send, through the whole call and at each rule; no case shows test_each_examined_run_log_is_read_once, as how often a log is read is in no output"
 evidence = [
     "rust/parity/components/controller/cases/c21l-notices",
     "rust/parity/components/controller/cases/c21d-recover-jobs",

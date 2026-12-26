@@ -353,17 +353,22 @@ fn what_popen_says_about_a_worker_that_cannot_start() {
 fn test_an_unopenable_stream_file_is_worker_launch_error_with_no_worker() {
     let job = Job::new("echo > started");
     let missing = job.path("no/such");
-    let mut launch = job.launch();
-    launch.stderr_path = &missing;
-    let (class, text) = failure(&launch, &mut Seen::default()).raised();
-    assert_eq!(class, "WorkerLaunchError");
     let expected = format!(
         "[Errno 2] No such file or directory: '{}'",
         missing.display()
     );
-    assert!(text.ends_with(&expected), "{text}");
-    assert!(!job.has("started"));
-    assert_no_children();
+    for (stdout_path, stderr_path) in [(&missing, &job.stderr), (&job.stdout, &missing)] {
+        let launch = Launch {
+            stdout_path,
+            stderr_path,
+            ..job.launch()
+        };
+        let (class, text) = failure(&launch, &mut Seen::default()).raised();
+        assert_eq!(class, "WorkerLaunchError");
+        assert!(text.ends_with(&expected), "{text}");
+        assert!(!job.has("started"));
+        assert_no_children();
+    }
 }
 
 fn test_on_spawn_receives_the_worker_process_before_the_wait() {

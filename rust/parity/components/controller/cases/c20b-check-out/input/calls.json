@@ -132,6 +132,7 @@
   ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],
   ["sh", "mv gone r/worker/job1/tree/.git"],
   ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],
+  ["sh", "list m; git -C m status --porcelain; git -C m for-each-ref"],
   ["remove_carry", "$root/r"],
   ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}]
 ]}

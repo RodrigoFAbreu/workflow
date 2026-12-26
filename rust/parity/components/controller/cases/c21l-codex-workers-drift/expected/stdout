@@ -174,3 +174,43 @@ file folder worker/a
 init
 refs/heads/main
 {"tokens": "new"}
+== the clone is gone, and the branch is elsewhere
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unverified", "clone": null, "clone_kept": false, "clone_removed": true, "commits": [], "dirty": [], "message": "the managed branch is at c702a0d04a16979b38ad68e52cb066a5a92a6bb4, neither the base nor the intent's tip; the clone is not on disk (an earlier recovery or the operator removed it)", "moved": true, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": null, "code": "TransitionNotObservedError", "expected_to_any_of": [], "landing_cause": "landing_unverified", "message": "the clone is not on disk (an earlier recovery or the operator removed it)", "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+file folder worker/a
+other
+init
+refs/heads/main
+{"tokens": "new"}
+== after the merge, and the clone holds a file that nobody committed
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": null, "clone_kept": true, "commits": ["72800574c2d0a7d9e65f236b2bca1baa950e9469"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469", "tree_left": {"path": "<ROOT>/rt/worker/a/tree", "reason": "unfinished_work", "tracked": 0, "untracked": 1}}
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/a/tree", "code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+work
+init
+refs/heads/main
+tree
+{"tokens": "new"}

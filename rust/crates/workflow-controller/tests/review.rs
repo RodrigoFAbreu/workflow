@@ -7,7 +7,7 @@ use std::ffi::OsStr;
 use std::fs;
 use std::os::unix::fs::{MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
-use std::sync::mpsc;
+use std::sync::{mpsc, Barrier};
 use std::time::Duration;
 
 use scratch_repo::{git, Folder};
@@ -177,4 +177,52 @@ fn a_changed_operator_file_is_never_overwritten() {
         assert_eq!(receive.recv().unwrap(), CopyBack::OperatorChanged);
     });
     assert_eq!(fs::read_to_string(credentials.theirs()).unwrap(), other);
+}
+
+/// The lock is held from the comparison to the write: of several reviews that refreshed the same
+/// credentials at the same time, one brings them back, and the others leave its file alone.
+#[test]
+fn of_copies_back_at_the_same_time_only_one_is_made() {
+    const REVIEWS: usize = 8;
+    for _ in 0..20 {
+        let folder = Folder::new();
+        folder.write("operator/auth.json", ORIGINAL);
+        let operator = folder.path().join("operator");
+        let refreshed = |n: usize| format!(r#"{{"tokens": {{"refresh_token": "{n}"}}}}"#);
+        let reviews = (0..REVIEWS).map(|n| {
+            let layout = JobLayout::new(folder.path(), format!("job{n}"));
+            let digest = build_home(&layout, &operator).unwrap();
+            fs::write(layout.codex_home().join("auth.json"), refreshed(n)).unwrap();
+            (layout, digest)
+        });
+        let reviews: Vec<_> = reviews.collect();
+        let together = Barrier::new(REVIEWS);
+        let ended: Vec<CopyBack> = std::thread::scope(|scope| {
+            let copy_back = |(layout, digest): &(JobLayout, String)| {
+                together.wait();
+                copy_back_credentials(layout, &operator, digest, &CODEX_CREDENTIALS).unwrap()
+            };
+            let started = reviews
+                .iter()
+                .map(|review| scope.spawn(move || copy_back(review)));
+            let started: Vec<_> = started.collect();
+            started.into_iter().map(|it| it.join().unwrap()).collect()
+        });
+        let copied = |end: &CopyBack| *end == CopyBack::Copied;
+        assert_eq!(
+            ended.iter().filter(|end| copied(end)).count(),
+            1,
+            "{ended:?}"
+        );
+        let rest = ended.iter().filter(|end| !copied(end));
+        assert!(
+            rest.clone().all(|end| *end == CopyBack::OperatorChanged),
+            "{ended:?}"
+        );
+        let kept = refreshed(ended.iter().position(copied).unwrap());
+        assert_eq!(
+            fs::read_to_string(operator.join("auth.json")).unwrap(),
+            kept
+        );
+    }
 }

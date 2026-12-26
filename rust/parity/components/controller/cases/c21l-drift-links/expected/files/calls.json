@@ -1,0 +1,7 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "only a link to a changed job", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}}, "given": {"drift": "the installation has drifted"}, "sh": "mv rt/jobs/a.json kept.json; ln -s ../../kept.json rt/jobs/a.json"},
+  {"note": "a changed job beside a link to one that did not change", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}, "b": {"base": "launched"}}, "given": {"drift": "the installation has drifted"}, "sh": "mv rt/jobs/b.json kept.json; ln -s ../../kept.json rt/jobs/b.json"}
+ ]
+}

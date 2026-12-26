@@ -755,3 +755,20 @@
    {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": [[]]}}}
    {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": {}}}}
    {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": {"a": 1}}}}
+== jobrecord.validate: the facts of the ending, launched
+#json, a list
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'LAUNCHED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "facts": ["wakeup_overdue_declared_at"]}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'LAUNCHED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'LAUNCHED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "facts": ["settled_wakeups"]}}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'LAUNCHED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'LAUNCHED' but its command_lifecycle_overdue_declared_at names no command_uuid ('')", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "command_lifecycle_overdue_command_uuid": ""}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'LAUNCHED' but its command_lifecycle_overdue_declared_at names no command_uuid (7)", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "command_lifecycle_overdue_command_uuid": 7}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'LAUNCHED' but its settled_wakeups ['a', 'a'] is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "settled_wakeups": ["a", "a"]}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'LAUNCHED' but its settled_wakeups ['a', ''] is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "settled_wakeups": ["a", ""]}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'LAUNCHED' but its settled_wakeups [1] is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "settled_wakeups": [1]}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'LAUNCHED' but its settled_wakeups 'a' is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "settled_wakeups": "a"}}

@@ -52,7 +52,8 @@
 #
 # TheFaultStopsSandboxTest
 # test_each_cause_of_an_unavailable_tester_is_a_review_wait_with_nothing_recorded | not-started for the end;
-#   c17d-tester-refused, c18c-launch-refused for each cause
+#   c17d-tester-refused, c18c-launch-refused for each cause; for a role that is refused the test
+#   a_refused_role_and_a_refusal_of_the_probe_get_their_cause in src/review/tester.rs
 # test_a_host_without_bwrap_stops_before_any_reservation_with_one_record | unavailable; c17d-tester-selection for `bwrap`
 # test_a_chain_whose_every_entry_fails_the_probe_ends_at_the_stop_with_a_cause | chain
 # test_a_breach_records_nothing_and_keeps_the_sandbox,
@@ -108,7 +109,7 @@ evidence = [
 
 ["test_protocol_job.py::HostRerunWiringTest"]
 verdict = "mirrored"
-reason = "the rerun on the host that passes, fails, has a setup, has no command, is off, is not needed, or changes the repository"
+reason = "the rerun on the host that passes, fails, takes longer than the tester may, has a setup and the tag of the job, has no command, is off, is not needed, or changes the repository"
 evidence = [
     "rust/parity/components/controller/cases/c21k-environment",
     "rust/parity/components/controller/cases/c21k-ctrl-c",

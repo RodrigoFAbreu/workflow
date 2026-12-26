@@ -205,8 +205,10 @@ fn test_exited_leader_with_a_running_member_reads_active_by_member_scan() {
     assert_eq!(assessment.process, Some(expected));
 
     drop(pipe);
+    // One look at a time: `assess` compares two, and the member can end between them.
+    let recorded = record(pid, Some(ticks), &worker::read_process_context());
     wait_until("the member ends", || {
-        assess(Path::new(PROC), pid, Some(ticks)).verdict == worker::INACTIVE
+        worker::classify_worker_liveness(Path::new(PROC), &recorded).unwrap() == worker::INACTIVE
     });
 }
 

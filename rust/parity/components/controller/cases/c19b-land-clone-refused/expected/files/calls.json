@@ -11,6 +11,7 @@
     ["sh", "cd s2/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work && printf '#!/bin/sh\\n' > .git/hooks/post-checkout"],
     ["sh", "cd s2/m && cp .git/index .git/config .."],
     ["land", "$root/s2/m", "s2", "$root/s2/rt", "job1", {}],
+    ["land", "$root/s2/m", "s2", "$root/s2/rt", "job1", {"breach": true}],
     ["sh", "cd s2/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/worker/job1"],
     ["sh", "cp -r t s3"],
     ["prepare", "s3", "$root/s3/m", "$root/s3/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false],

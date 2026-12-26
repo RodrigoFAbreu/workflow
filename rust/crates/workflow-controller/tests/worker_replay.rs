@@ -1,6 +1,7 @@
 //! What a later Controller rebuilds from the stream of a worker (`replay_stream`) is what the first one had
 //! at that line, and going on from there reaches what the whole stream gives. The streams are the captured
-//! ones of a task in the background and of a wakeup that fires. Also the two sets of the statuses of a job.
+//! ones of a task in the background, of a wakeup that fires and of wakeups that are stopped in their turn.
+//! Also the two sets of the statuses of a job.
 
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -100,6 +101,49 @@ fn the_stream_of_a_wakeup_that_fires_is_replayed_with_its_bracket() {
     };
     assert_eq!(matched(last), matched(&whole));
     assert!(matched(&whole).iter().any(Option::is_some));
+}
+
+/// Its fire turn stops the wakeups. Between the end of that turn and the end of the bracket the job still
+/// owns work, and the bracket is open.
+#[test]
+fn a_bracket_whose_turn_stopped_the_wakeups_stays_open_until_its_end() {
+    for name in ["p12_stop_inside_fire_single", "p12_stop_inside_fire_nested"] {
+        let points = replayed_as_lived(name);
+        let data = raw(name);
+        let lines: Vec<serde_json::Value> = data
+            .split_inclusive(|byte| *byte == b'\n')
+            .map(|line| serde_json::from_slice(line).unwrap())
+            .collect();
+        let of = |state: &str| {
+            let found = lines
+                .iter()
+                .rposition(|line| line["type"] == "command_lifecycle" && line["state"] == state);
+            found.unwrap_or_else(|| panic!("{name}: {state}"))
+        };
+        let (started, completed) = (of("started"), of("completed"));
+        let result = lines[..completed]
+            .iter()
+            .rposition(|line| line["type"] == "result");
+        let result = result.unwrap();
+        assert!(started < result, "{name}");
+        let whole = ws::read_stream(&data, None).unwrap();
+        for at in [started, result] {
+            let (_, stream) = &points[at];
+            let bracket = stream.brackets().last().unwrap();
+            assert_eq!(bracket.command_uuid, lines[started]["command_uuid"]);
+            assert_eq!(bracket.state, ws::OPEN, "{name} at line {at}");
+            assert_eq!(bracket.matched_wakeup, None, "{name} at line {at}");
+            assert!(!stream.turn_open(), "{name} at line {at}");
+            assert!(stream.has_owned_work(), "{name} at line {at}");
+            assert!(!stream.quiescent(), "{name} at line {at}");
+        }
+        let (_, resolved) = &points[completed];
+        let bracket = resolved.brackets().last().unwrap();
+        assert_ne!(bracket.state, ws::OPEN, "{name}");
+        assert!(bracket.matched_wakeup.is_some(), "{name}");
+        let last = whole.brackets().last().unwrap();
+        assert_eq!(bracket.matched_wakeup, last.matched_wakeup, "{name}");
+    }
 }
 
 #[test]

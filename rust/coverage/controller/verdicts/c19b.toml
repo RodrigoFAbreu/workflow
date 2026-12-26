@@ -125,7 +125,7 @@
 # test_a_generation_record_lands_for_the_self_review_profile | state-fields
 # test_the_phase_commit_alone_lands_for_the_self_review_profile | state-fields
 # test_the_self_review_profile_refuses_every_other_field_with_its_name | state-fields
-# test_the_surface_check_applies_to_every_profile | surface, for the default profile, and the code has one check for both
+# test_the_surface_check_applies_to_every_profile | surface: s1 to s34 for the default profile, s35 for the self-review
 # test_the_profile_names_no_approval_review_binding_or_policy_field | constants
 # test_the_profiles_differ_where_the_roles_differ | constants
 #
@@ -153,7 +153,8 @@
 # test_no_rollout_builds_the_unknown_record | job-streams-and-usage
 # test_a_result_with_no_diagnosis_builds_the_unknown_record | job-streams-and-usage
 # test_nothing_is_built_until_the_builder_is_called | the port has a plain function: nothing runs before its call
-# test_a_builder_that_raises_propagates_unchanged | the function gives the error of `from_codex_rollouts` on; a rollout is a JSON value there, so its fields can always be read
+# test_a_builder_that_raises_propagates_unchanged | c24b2-worker-runs "its figures are too big for a price": the error of
+#   `from_codex_rollouts` reaches the job, whose record names it, the same on both sides
 #
 # LimitFactTest
 # test_a_window_at_100_percent_gives_the_fact_with_a_null_rate_limit_type | job-limit-fact
@@ -280,9 +281,10 @@ evidence = [
 
 ["test_codex_worker_job.py::UsageBuilderTest"]
 verdict = "mirrored"
-reason = "the record of the session files, and the unknown one"
+reason = "the record of the session files, the unknown one, and an error of the builder, which reaches the job unchanged: its record names it, for a rollout whose figures are too big for a price"
 evidence = [
     "rust/parity/components/controller/cases/c19b-job-streams-and-usage",
+    "rust/parity/components/controller/cases/c24b2-worker-runs",
 ]
 
 ["test_codex_worker_job.py::LimitFactTest"]

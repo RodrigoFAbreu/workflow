@@ -22,6 +22,6 @@ cases = ["c21l-not-utf-8"]
 [[defect]]
 id = "DIV-CONTROLLER-RESUME-DROPPED-RELEASES"
 kind = "divergence"
-description = "D-031: the port has no table of the transitions of Workflow 2.5.1 and 2.6.0. An open record without the orchestration protocol whose worker is gone ends FAILED with the reason `workflow_release_changed`, also when that old release is still installed, where Python judges the job by the table, and when the table does not have the step, where Python fails with an AssertionError and the record stays open."
+description = "D-031: the port has no table of the transitions of Workflow 2.5.1 and 2.6.0. An open record without the orchestration protocol whose worker is gone ends FAILED with the reason `workflow_release_changed`, and `expected_to_any_of` in its evidence is that of the record, also when that old release is still installed, where Python judges the job by the table, and when the table does not have the step, where Python fails with an AssertionError and the record stays open."
 link = "docs/rust-port/DECISIONS.md"
 cases = ["c21l-old-table"]

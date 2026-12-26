@@ -264,6 +264,32 @@ refused {"class": "CarryError", "code": "CarryError", "message": "the clone is g
 ok ""
 == ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]
 ok {"writes": [], "state": null}
+== ["sh", ". ./lib.sh; list m; git -C m status --porcelain; git -C m for-each-ref"]
+ok "644 ./.ai-review/wi-1/.pin/pinned.txt pin|"
+ok "644 ./.ai-review/wi-1/CHANGES_SINCE_REVIEW.md changes|"
+ok "644 ./.ai-review/wi-1/current/CONTEXT_FILES.txt current context|"
+ok "644 ./.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md summary|"
+ok "644 ./.ai-review/wi-1/current/MANIFEST.md manifest|"
+ok "644 ./.ai-review/wi-1/current/PLAN.md current plan|"
+ok "644 ./.ai-review/wi-1/current/REVIEW_REQUEST.md current request|"
+ok "644 ./.ai-review/wi-1/current/TEST_RESULTS.md current results|"
+ok "644 ./.ai-review/wi-1/current/files/a.txt a|"
+ok "644 ./.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md feedback|"
+ok "644 ./.ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt context|"
+ok "644 ./.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md request|"
+ok "644 ./.ai-review/wi-1/plan-inputs/TEST_RESULTS.md results|"
+ok "644 ./.gitignore .ai-review/|__pycache__/|"
+ok "644 ./docs/ai-workflow/PLAN.md plan revised|"
+ok "644 ./docs/ai-workflow/WORKFLOW_STATE.json {|  \"schema_version\": 1,|  \"active_work_item_id\": \"wi-1\",|  "
+ok "644 ./docs/ai-workflow/registry/wi-1-artifacts.json {}|"
+ok "644 ./docs/ai-workflow/registry/wi-1-registry.json {}|"
+ok "644 ./docs/ai-workflow/requirements/wi-1-mapping.json {}|"
+ok "644 ./src.txt one|"
+ok " M docs/ai-workflow/PLAN.md"
+ok " M docs/ai-workflow/WORKFLOW_STATE.json"
+ok " A docs/ai-workflow/registry/wi-1-artifacts.json"
+ok "2510947ba90f6214c1d4231d478f198c7439b990 commit\trefs/heads/trunk"
+ok ""
 == ["remove_carry", "<ROOT>/r"]
 ok null
 == ["check_out", "b", {"root": "<ROOT>/m", "runtime": "<ROOT>/r", "set": "plan"}]

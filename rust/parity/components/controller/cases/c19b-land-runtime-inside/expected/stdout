@@ -60,3 +60,27 @@ ok "refs/heads/trunk"
 ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
 ok "tree"
 ok ""
+== ["sh", "cp -r t s9"]
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s9/rt/worker/job1/tree && mkdir -p ign/rt/jobs && echo forged > ign/rt/jobs/job1.json && echo forged > ign/rt/jobs/forged.json && git add -f ign && git commit -q -m forged && git ls-files"]
+ok ".gitignore"
+ok "ign/rt/jobs/forged.json"
+ok "ign/rt/jobs/job1.json"
+ok "src.txt"
+ok ""
+== ["sh", "cd s9/m && mkdir -p ign/rt/jobs && echo real > ign/rt/jobs/job1.json && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s9/m", "s9", "<ROOT>/s9/m/ign/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "runtime_inside_managed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the Controller's runtime root lies inside the managed repository"}, "intents": []}
+== ["sh", "cd s9/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "!! ign/rt/jobs/job1.json"
+ok "tree"
+ok "real"
+ok ""

@@ -321,7 +321,7 @@
    },
    "sh": "cd repo && git add -A && git commit -q -m commands",
    "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
-   "codex": "echo x > a; git add a; git commit -q -m a; git rm -q a; echo x > run.sh; chmod +x run.sh; git add run.sh; git commit -q -m b; echo done > \"$say\"\n",
+   "codex": "mkdir -p scripts; echo x > scripts/a.py; git add scripts; git commit -q -m a; git rm -q scripts/a.py; echo x > run.sh; chmod +x run.sh; git add run.sh; git commit -q -m b; echo done > \"$say\"\n",
    "files": {
     "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
     "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",

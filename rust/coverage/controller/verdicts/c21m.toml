@@ -149,6 +149,8 @@
 #     | step-claude-ends; c21g-*, c21l-*
 #   test_trunk_preflight.py::NoPolicyGoldenMergeRowsTest, test_trunk_preflight.py::PolicyStepTest
 #     | step-branch, step-closed-out, plan-preflight
+#   No Python test has another state on the trunk that the preflight moves to (`_execute_step_locked`)
+#     | step-state-of-trunk
 #   test_usage_gate.py::RenewalTest, test_usage_record_job.py::ClaudeReviewRecordTest,
 #   test_usage_record_job.py::CodexReviewRecordTest, test_usage_record_job.py::FailureBoundaryTest,
 #   test_usage_record_job.py::ResumeJsonTest, test_usage_record_job.py::ScanKeepsRolloutFiguresTest,
@@ -193,8 +195,8 @@
 # test_a_plan_start_launch_passes_both_currency_checks | step-claude
 # test_an_item_decision_is_checked_with_its_state_identity_twice | step-claude
 # test_a_work_item_created_between_decision_and_launch_re_decides | c21e-current-bootstrap
-# test_a_stale_identity_before_the_planned_write_re_decides_and_writes_no_record | c21e-current-stale
-# test_three_stale_answers_are_the_decision_unstable_gate_naming_the_last_two_identities | c21e-current-stale
+# test_a_stale_identity_before_the_planned_write_re_decides_and_writes_no_record | c21e-current-stale, c23d-step-stale
+# test_three_stale_answers_are_the_decision_unstable_gate_naming_the_last_two_identities | c21e-current-stale, c23d-step-stale
 # test_three_stale_plan_start_answers_name_the_last_two_work_item_id_lists | c21e-current-bootstrap
 # test_a_state_change_between_decision_and_launch_is_a_terminal_failed_record_with_no_worker | step-not-started
 # test_the_same_identity_with_a_different_action_at_the_pre_spawn_check_is_a_terminal_failed_record | step-not-started
@@ -205,7 +207,7 @@
 # test_an_interrupted_limited_job_is_charged_as_a_job_that_ran | step-claude-ends; c21c-settle, c21c-account
 # test_a_stream_with_no_rate_limit_event_is_an_unknown_delta_charged_at_the_forecast | step-budget
 # test_a_hold_returns_a_usage_hold_and_records_nothing | step-budget
-# test_a_cap_dominates_a_simultaneous_window_hold | step-budget; c21c-blocks
+# test_a_cap_dominates_a_simultaneous_window_hold | c12e-evaluate-caps for the choice, step-budget for the step
 # test_a_launch_failure_after_admission_releases_not_started | step-budget
 # test_a_record_that_is_never_published_releases_its_reservation | step-budget
 # test_without_a_gate_nothing_is_reserved_or_recorded | step-claude
@@ -237,7 +239,7 @@
 # test_pr_report.py::DispatchTest
 # test_a_step_at_row_38f_reports_instead_of_stopping | step-report, plan-report
 # test_a_step_without_a_binding_keeps_the_old_stop | step-report, plan-report
-# test_a_step_under_a_human_gate_reports_nothing | step-stop
+# test_a_step_under_a_human_gate_reports_nothing | step-report "a person decides at this gate", step-stop
 
 ["test_job_codex_worker.py::UsageGateTest"]
 verdict = "mirrored"
@@ -274,7 +276,7 @@ evidence = [
 
 ["test_job_codex_worker_landing.py::ImplementerUnfinishedWorkTest"]
 verdict = "mirrored"
-reason = "every test has a case that runs the same step on both sides, or a Rust test"
+reason = "every test has a case that runs the same step on both sides, or a Rust test. Of test_a_nothing_landing_with_a_dirty_clone_keeps_it_and_reconcile_judges_the_unchanged_checkpoint the end as failed is the old table's and not ported (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c21m-step-codex-clone",
     "rust/parity/components/controller/cases/c21m-step-codex-ends",
@@ -303,6 +305,7 @@ evidence = [
     "rust/parity/components/controller/cases/c21e-current-stale",
     "rust/parity/components/controller/cases/c21m-step-not-started",
     "rust/parity/components/controller/cases/c21m-step-lost",
+    "rust/parity/components/controller/cases/c23d-step-stale",
 ]
 
 ["test_usage_gate.py::GateAndLiveAccountingTest"]
@@ -315,6 +318,7 @@ evidence = [
     "rust/parity/components/controller/cases/c21c-account",
     "rust/parity/components/controller/cases/c21c-blocks",
     "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c12e-evaluate-caps",
 ]
 
 ["test_review_job.py::UsageTest"]
