@@ -23,14 +23,14 @@ use workflow_core::pyfmt::os;
 use workflow_core::pyfmt::shutil;
 use workflow_core::pyfmt::{is_space, py_lower, py_repr_list, py_repr_str, py_strip, splitlines};
 use workflow_core::pyjson::{LoadsBytesError, LoadsError};
-use workflow_core::temp::{gettempdir, py_abspath};
+use workflow_core::temp::py_abspath;
 use workflow_platform::process::{Interrupted, Interrupts};
 use workflow_pyvalue::value::{dumps, loads, loads_bytes, Value};
 
 use crate::compatibility::keyboard_interrupt;
 use crate::package::{
-    archive_name, extract_package, file_sha256, manifest_asset_name, mkdtemp, MANIFEST_NAME,
-    SUMS_NAME,
+    archive_name, extract_package, file_sha256, gettempdir, manifest_asset_name, mkdtemp,
+    MANIFEST_NAME, SUMS_NAME,
 };
 use crate::pyops::{concatenated, require_hashable, subscript, text, truthy, type_error};
 use crate::release::{
@@ -920,7 +920,7 @@ fn read_text_replace(path: &Path) -> Result<String> {
 // ----------------------------------------------------------------- snapshots
 
 /// A temporary directory of this process, removed when dropped.
-struct TempTree(PathBuf);
+pub(crate) struct TempTree(pub(crate) PathBuf);
 
 impl Drop for TempTree {
     fn drop(&mut self) {
@@ -980,8 +980,7 @@ fn set_mode(path: &Path, mode: u32) -> std::result::Result<(), WorkflowError> {
 fn copy_snapshot(tree: &Path, parent: Option<&Path>) -> Result<TempTree> {
     let parent = match parent {
         Some(parent) => parent.to_owned(),
-        None => gettempdir()
-            .map_err(|e| WorkflowError::builtin("FileNotFoundError", format!("[Errno 2] {e}")))?,
+        None => gettempdir()?,
     };
     let snapshot = TempTree(mkdtemp(b"workflow-release-", &parent)?);
     match fill_snapshot(tree, &snapshot.0) {

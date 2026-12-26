@@ -1,0 +1,44 @@
+{
+ "id": "m9b-adopt-folder-preview",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "installed-90.1.0",
+   "--step",
+   "[\"mkdir\", \"target/.workflow-manager/retention-policy.json\"]",
+   "--still",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "adopt-retention-policy",
+   "target"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "installed-90.1.0",
+   "--step",
+   "[\"mkdir\", \"target/.workflow-manager/retention-policy.json\"]",
+   "--still",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "adopt-retention-policy",
+   "target"
+  ]
+ }
+}

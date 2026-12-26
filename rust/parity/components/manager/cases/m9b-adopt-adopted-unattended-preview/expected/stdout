@@ -1,0 +1,15 @@
+adopted the retention policy b9f4e7228bfdaaf7aebbf1c12117f37c6886d7c4bcf501e936e959f412a0c597: mode both
+wrote target/.workflow-manager/retention-adoption.json; commit it with retention-policy.json (both files are the owner's)
+this Manager release reads the policy and, for notify and both, evaluates its thresholds in verify and doctor: nothing is archived, removed, pruned or sent
+$ adopt-retention-policy target
+retention policy file: target/.workflow-manager/retention-policy.json
+digest: b9f4e7228bfdaaf7aebbf1c12117f37c6886d7c4bcf501e936e959f412a0c597 (b9f4e7228bfd)
+mode: both
+thresholds: finished items 2, finished folders 5 MiB
+state: adopted; mode both is in force
+  unattended retention: adopted with the unattended sentence: cleanup on, prune off, keep 3 recent, ttl 30 days, at most 2 prunes per run
+  enforced by retention-cleanup --unattended for the cleanup part (archive and remove); unattended.prune is false, so no archive is pruned
+nothing was written. Only the repository's owner adopts a policy: to adopt this file, --confirm must contain the sentence
+  Adopt the unattended retention policy b9f4e7228bfd.
+this file has an unattended key: only the unattended sentence adopts it, and the ordinary sentence is refused
+exit 0

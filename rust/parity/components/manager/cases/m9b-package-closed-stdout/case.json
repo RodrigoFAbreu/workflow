@@ -1,0 +1,42 @@
+{
+ "id": "m9b-package-closed-stdout",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--source",
+   "90.1.0",
+   "--closed-stdout",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "package",
+   "verify",
+   "source/90.1.0/workflow-90.1.0.tar.gz"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--source",
+   "90.1.0",
+   "--closed-stdout",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "package",
+   "verify",
+   "source/90.1.0/workflow-90.1.0.tar.gz"
+  ]
+ }
+}

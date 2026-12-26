@@ -1,0 +1,10 @@
+updated target to workflow 90.2.0
+  removed .claude/commands/parity-old.md
+  removed .github/workflows/workflow-conformance.yml
+  removed docs/ai-workflow/PARITY_LEDGER.md
+  added .claude/commands/parity-review.md
+  updated docs/ai-workflow/parity.schema.json
+  updated scripts/parity_state.py
+  appended .gitignore workflow entries
+  replaced managed CLAUDE.md section
+next: run `workflow-manager verify target`, then review and commit what changed (`git -C target status`)

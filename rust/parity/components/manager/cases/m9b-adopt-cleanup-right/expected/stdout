@@ -1,0 +1,3 @@
+adopted the retention policy cb6271dd484e1206ec7c9dd9e1f975a8d3b7882c2231637d2cf7b045cbefefc9: mode cleanup
+wrote target/.workflow-manager/retention-adoption.json; commit it with retention-policy.json (both files are the owner's)
+this Manager release reads the policy and, for notify and both, evaluates its thresholds in verify and doctor: nothing is archived, removed, pruned or sent

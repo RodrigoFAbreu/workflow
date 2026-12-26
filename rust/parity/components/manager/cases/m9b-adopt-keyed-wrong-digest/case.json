@@ -1,0 +1,48 @@
+{
+ "id": "m9b-adopt-keyed-wrong-digest",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "installed-90.1.0",
+   "--step",
+   "[\"write\", \"target/.workflow-manager/retention-policy.json\", \"{\\\"schema_version\\\": 1, \\\"mode\\\": \\\"both\\\", \\\"thresholds\\\": {\\\"finished_items\\\": 2, \\\"finished_folder_mib\\\": 5}, \\\"unattended\\\": {\\\"cleanup\\\": true, \\\"prune\\\": false, \\\"keep_recent\\\": 3, \\\"ttl_days\\\": 30, \\\"prune_max_per_run\\\": 2}}\\n\"]",
+   "--still",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "adopt-retention-policy",
+   "target",
+   "--confirm",
+   "Adopt the unattended retention policy cb239f001e99."
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "installed-90.1.0",
+   "--step",
+   "[\"write\", \"target/.workflow-manager/retention-policy.json\", \"{\\\"schema_version\\\": 1, \\\"mode\\\": \\\"both\\\", \\\"thresholds\\\": {\\\"finished_items\\\": 2, \\\"finished_folder_mib\\\": 5}, \\\"unattended\\\": {\\\"cleanup\\\": true, \\\"prune\\\": false, \\\"keep_recent\\\": 3, \\\"ttl_days\\\": 30, \\\"prune_max_per_run\\\": 2}}\\n\"]",
+   "--still",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "adopt-retention-policy",
+   "target",
+   "--confirm",
+   "Adopt the unattended retention policy cb239f001e99."
+  ]
+ }
+}

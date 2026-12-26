@@ -1,0 +1,46 @@
+{
+ "id": "m9b-bootstrap-source-missing",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "plain",
+   "--still",
+   "--program",
+   "8",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "--pins",
+   "{COMPONENT}/fixtures/m9a_no_pins.json",
+   "{ORACLE}",
+   "bootstrap",
+   "target"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "plain",
+   "--still",
+   "--program",
+   "5",
+   "--",
+   "{RUST_TARGET}/workflow-manager-parity-cli",
+   "--pins",
+   "{COMPONENT}/fixtures/m9a_no_pins.json",
+   "--manager-version",
+   "1.23.3",
+   "bootstrap",
+   "target"
+  ]
+ }
+}

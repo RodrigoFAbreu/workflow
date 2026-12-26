@@ -13,7 +13,7 @@ use workflow_core::pyfmt::conv::refuse_nul_path;
 use workflow_core::pyfmt::os::{self, str_units};
 use workflow_core::pyfmt::{py_repr_bytes, py_repr_code_points, py_repr_str};
 use workflow_core::pyjson::{LoadsBytesError, LoadsError};
-use workflow_core::temp::py_abspath;
+use workflow_core::temp::{self, py_abspath};
 use workflow_pyvalue::value::{loads_bytes, Value};
 
 use crate::pyops::{iterate, subscript, text, truthy};
@@ -180,6 +180,14 @@ fn record_mode(record: &Value) -> u32 {
         true => EXECUTABLE_MODE,
         false => FILE_MODE,
     }
+}
+
+/// `tempfile.gettempdir()`. When no folder is usable, the error has no number of the system.
+pub(crate) fn gettempdir() -> std::result::Result<PathBuf, WorkflowError> {
+    temp::gettempdir().map_err(|error| match error.raw_os_error() {
+        Some(_) => os::oserror(&error, None, None),
+        None => WorkflowError::builtin("FileNotFoundError", format!("[Errno 2] {error}")),
+    })
 }
 
 /// `tempfile.mkdtemp(prefix=prefix, dir=dir)`

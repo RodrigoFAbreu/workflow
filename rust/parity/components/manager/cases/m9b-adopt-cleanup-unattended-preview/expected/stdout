@@ -1,0 +1,10 @@
+retention policy file: target/.workflow-manager/retention-policy.json
+digest: 6e8471d1e0760dfd5dcb894134783e35f711d09ef7ac07c3a6b4bf8c8e72dba9 (6e8471d1e076)
+mode: cleanup
+thresholds: finished items 2, finished folders 5 MiB
+state: not-adopted; mode off is in force
+  unattended retention: the file declares cleanup on, prune off, keep 3 recent, ttl 30 days, at most 2 prunes per run; adopting it with the unattended sentence would authorise that
+  enforced by retention-cleanup --unattended for the cleanup part (archive and remove); unattended.prune is false, so no archive is pruned
+nothing was written. Only the repository's owner adopts a policy: to adopt this file, --confirm must contain the sentence
+  Adopt the unattended retention policy 6e8471d1e076.
+this file has an unattended key: only the unattended sentence adopts it, and the ordinary sentence is refused

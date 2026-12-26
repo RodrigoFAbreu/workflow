@@ -1,0 +1,63 @@
+# The commands of cli.py that change a repository, and the classes that waited for them.
+
+["test_bootstrap.py::TestReleaseResolution"]
+verdict = "mirrored"
+reason = "the pins, the cache, --release-dir and unpublished releases through the commands: the m9b-bootstrap-pins*, -broken-cache, -unreachable, -release-dir-*, -release-cache and m9b-sequence-*pins*/-older-reports cases, and the m9a-releases-* and m9a-*-record-unpublished cases"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/tools/gen_m9a_cases.py"]
+
+["test_bootstrap.py::TestManagerRootAlias"]
+verdict = "mirrored"
+reason = "an unpinned, an altered pinned and an absent checkout release, and the list: the m9b-bootstrap-alias-* and m9a-releases-manager-root cases"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/tools/gen_m9a_cases.py"]
+
+["test_bootstrap.py::TestNoRuntimeDependencyOnTheUpstreamRepository"]
+verdict = "mirrored"
+reason = "no source names the upstream checkout (a Rust test), and the whole lifecycle with an empty home: the m9b-sequence-lifecycle case"
+evidence = ["rust/crates/workflow-manager/tests/no_upstream_checkout.rs", "rust/parity/components/manager/tools/gen_m9b_cases.py"]
+
+["test_bootstrap.py::TestBootstrapDoesNotClobberTheRepositorysOwnFiles"]
+verdict = "mirrored"
+reason = "every collision with and without force for bootstrap and update, through the functions and the commands: the m5-collision-*, m9b-bootstrap-way-*, m9b-bootstrap-force-* and m9b-update-*in-the-way* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/tools/gen_m5_cases.py"]
+
+["test_operator_ux.py::TestRefusals"]
+verdict = "mirrored"
+reason = "every refusal and its step through the commands: the m9b-update-edited*, m9b-bootstrap-way-*, -force-*, -file-at-*, m9b-update-file-at-*, -folder-link*, -record-* and m9b-uninstall-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py"]
+
+["test_operator_ux_report.py::TestCollisionAndDriftFindings"]
+verdict = "mirrored"
+reason = "the --force sentence kept and withheld in the dry run's report: the m9b-dry-edited-committed and m9b-dry-edited-data-missing cases"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py"]
+
+["test_update_path.py::TestCliUpdateToTheNewestRelease"]
+verdict = "mirrored"
+reason = "an older release by name, then a bare update and verify, with synthetic releases: the m9b-sequence-pins-newest case"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py"]
+
+["test_update_path.py::TestUpdatedRepositorySatisfiesTheFrozenSuite"]
+verdict = "not-ported"
+reason = "the tree an update leaves equals Python's (the m9b-update-* and m9b-sequence-* cases); the class runs a real release's own Python suite in that tree, which waits for cases with real releases"
+
+["test_release_source.py::TestCache"]
+verdict = "mirrored"
+reason = "entries, hits, misses and broken entries: the m3-pinned-* and m3-discard-* cases; a stopped server: m4-mirror-stopped; the command that names an undeletable entry: m9b-bootstrap-cache-undeletable"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/parity/components/manager/tools/gen_m4_cases.py", "rust/parity/components/manager/tools/gen_m9b_cases.py"]
+
+["test_retention_policy.py::TestAdopt"]
+verdict = "mirrored"
+reason = "the command, its preview, refusals and exit codes: the m9b-adopt-* cases; the record, its variants and a failed write: the m11-adopt-*, m11-apply-* and m11-record-* cases and Rust tests"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/tools/gen_m11_cases.py", "rust/crates/workflow-manager/src/retention_policy.rs"]
+
+["test_retention_unattended.py::TestSentences"]
+verdict = "mirrored"
+reason = "both sentences through the command and in hand-written records: the m9b-adopt-*, m11-adopt-keyed-*, m11-record-* and m11-load-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/tools/gen_m11_cases.py"]
+
+["test_retention_policy.py::TestFollowUps"]
+verdict = "not-ported"
+reason = "the help, the invalid step, the record's time and the folder's fsync are covered; the last test also reads the page docs/retention.md, which has no Rust side yet"
+
+["test_retention_unattended.py::TestText"]
+verdict = "not-ported"
+reason = "the lines and the adoption preview are covered (m11-lines-*, m9b-adopt-*); the cleanup preview that prints them waits for retention-cleanup"

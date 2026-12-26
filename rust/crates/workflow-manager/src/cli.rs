@@ -1,12 +1,13 @@
 //! `cli.py`: the command line. It reads the pins and the program's version from its caller.
 //!
-//! The commands that only read are here: `releases`, `status`, `verify`, `doctor` and
-//! `--version`. The others parse and are refused with [`NOT_PORTED`].
+//! The commands that only read are here; [`write`] has those that change something.
+//! `retention-cleanup` and `package build` parse and are refused with [`NOT_PORTED`].
 
 mod failure;
 mod io;
 mod parser;
 mod resolve;
+mod write;
 
 use std::cell::RefCell;
 use std::ffi::OsString;
@@ -29,7 +30,7 @@ use crate::compatibility::{
     render_work_in_flight, update_paths, Destinations, OptionsFor, Refusal, Report, ReportInputs,
 };
 use crate::coverage::gather_metadata;
-use crate::install::{self, Origin, UpdatePlan};
+use crate::install::{self, InstallError, Origin, UpdatePlan};
 use crate::installation::{is_managed, not_managed_text, Installation};
 use crate::pyops::{self, truthy};
 use crate::release::{version_key, Release, INSTALL_PROFILE_FULL};
@@ -140,14 +141,13 @@ fn invoke(
         let message = "--json is only valid with --retention";
         return leave(parser.usage_error(message, &env).with_hint(hint), output);
     }
-    if !matches!(
-        options.command.as_str(),
-        "releases" | "status" | "verify" | "doctor"
-    ) {
-        io::error_line(&format!(
-            "workflow-manager: `{}` is not ported yet",
-            options.command
-        ));
+    let unported = match options.command.as_str() {
+        "retention-cleanup" => Some("retention-cleanup"),
+        "package" if options.package_command != "verify" => Some("package build"),
+        _ => None,
+    };
+    if let Some(command) = unported {
+        io::error_line(&format!("workflow-manager: `{command}` is not ported yet"));
         return Ending::Status(NOT_PORTED);
     }
     crate::source::reset_logged_once();
@@ -170,7 +170,12 @@ fn invoke(
         "releases" => cli.releases(output),
         "status" => cli.status(output),
         "verify" => cli.verify(output),
-        _ => cli.doctor(output),
+        "doctor" => cli.doctor(output),
+        "bootstrap" => cli.bootstrap(output),
+        "update" => cli.update(output),
+        "uninstall" => cli.uninstall(output),
+        "adopt-retention-policy" => cli.adopt_retention_policy(output),
+        _ => cli.package_verify(output),
     };
     match done {
         Ok(status) => Ending::Status(status),
@@ -254,6 +259,12 @@ struct Options {
     pinned_only: bool,
     retention: bool,
     json: bool,
+    force: bool,
+    /// `--confirm` of `adopt-retention-policy`.
+    confirm: Option<String>,
+    package_command: String,
+    archive: PathBuf,
+    sha256: Option<String>,
 }
 
 impl Options {
@@ -274,13 +285,18 @@ impl Options {
                 release_cache: text("release_cache"),
                 release_dir: path("release_dir"),
                 manager_root: path("manager_root"),
-                profile: None,
-                dry_run: false,
+                profile: text("profile"),
+                dry_run: flag("dry_run"),
             },
             command,
             pinned_only: flag("pinned_only"),
             retention: flag("retention"),
             json: flag("json"),
+            force: flag("force"),
+            confirm: text("confirm"),
+            package_command: text("package_command").unwrap_or_default(),
+            archive: path("archive").unwrap_or_default(),
+            sha256: text("sha256"),
         }
     }
 }
@@ -726,7 +742,7 @@ impl Cli<'_> {
                     Value::Str(name) => Some(name.as_str()),
                     _ => None,
                 };
-                self.choose_and_resolve(floor.as_deref(), named)
+                self.choose_readonly(floor.as_deref(), named)
             } else {
                 let destinations = self.readonly_destinations(&installed)?;
                 let version = self.args().release_version.clone().map(Value::Str);
@@ -741,6 +757,7 @@ impl Cli<'_> {
         };
         let (plan, refusal) = self.plan_or_refusal(&release)?;
         let resolves = self.installed_resolves(&installed, &destinations)?;
+        let refusal = refusal.as_ref().and_then(Refusal::of);
         let report =
             self.compatibility_report(plan.as_ref(), refusal.as_ref(), &release, resolves)?;
         drop(release);
@@ -766,23 +783,29 @@ impl Cli<'_> {
         Ok(report.doctor_exit_code())
     }
 
+    /// The update's plan, or the refusal of local edits or of paths in use.
     fn plan_or_refusal(
         &self,
         release: &SnapshotRelease,
-    ) -> Result<(Option<UpdatePlan>, Option<Refusal>)> {
+    ) -> Result<(Option<UpdatePlan>, Option<InstallError>)> {
         let from = Origin {
             release,
             source: &release.source,
         };
-        let planned = install::plan_update(self.target(), from, None, false, None, self.interrupts);
+        let planned = install::plan_update(
+            self.target(),
+            from,
+            self.args().profile.as_deref(),
+            self.options.force,
+            None,
+            self.interrupts,
+        );
         match planned {
             Ok(plan) => Ok((Some(plan), None)),
-            Err(error) => match Refusal::of(&error) {
-                Some(refusal @ (Refusal::Drift(_) | Refusal::Collision { .. })) => {
-                    Ok((None, Some(refusal)))
-                }
-                _ => Err(error.into()),
-            },
+            Err(error @ (InstallError::Drift { .. } | InstallError::Collision { .. })) => {
+                Ok((None, Some(error)))
+            }
+            Err(error) => Err(error.into()),
         }
     }
 

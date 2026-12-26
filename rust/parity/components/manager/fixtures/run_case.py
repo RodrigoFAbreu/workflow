@@ -14,7 +14,8 @@ directory it makes:
 
 --step runs one of `m9a_steps.py`'s changes after all of that, in the order given; --env
 NAME=VALUE adds to the command's environment; --discard PATH deletes it after the command, to keep
-a recording small; --full-stdout and --full-stderr give the command a stream that takes nothing.
+a recording small; --full-stdout and --full-stderr give the command a stream that takes nothing;
+--no-room lets it write no byte to any file, so that no folder of any machine is usable for temporary files.
 An argument of COMMAND or --env that starts with `b:` holds `\\xNN` escapes of bytes.
 
 A file of the case's own `input/` wins over the same file of a state, and --remove PATH deletes
@@ -28,13 +29,31 @@ Afterwards source/, release/ and the --cache entries are deleted when they are u
 the recordings small. Otherwise CHANGED names each changed, added or deleted path in them, and in
 target/.git, which the harness does not look at. MODES lists every mode but 644 and 755 for a
 file and 755 for a directory: the harness compares only the executable bit.
+
+For the commands that write:
+
+--then JSON runs more after the command, in order: ["run", ARGUMENT ...] is the Manager again (the
+first --program words of COMMAND are the program), ["still", ARGUMENT ...] is the Manager with the
+check below, and any other list is a `--step`. Each run is headed by `$ ARGUMENT ...` and followed
+by `exit N`; the case exits with the last status.
+
+--still checks the command itself: STILL says whether target/ with its .git, cache/ and home/ are as
+before, to the bytes, the modes, the links and the modification times of the files.
+
+--scrub replaces what differs between two runs, in the output and in the files the command left:
+the working directory by /cwd, the random part of a temporary file's name by <random> and every
+time stamp of today's form, but the fixtures' own, by <utc-now>. Of Python's traceback only the last
+line stays, and the `.git` file of a worktree is named `git-file`, because a commit cannot hold it. --closed-stdout gives the command a pipe that nobody reads. --restore PATH makes a
+folder writable again after MODES has named it, so that it can be deleted.
 """
 import argparse
-import contextlib
 import hashlib
 import json
 import os
+import re
+import resource
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -48,6 +67,11 @@ from network_guard import is_loopback  # noqa: E402
 
 SOURCE, CACHE = "WORKFLOW_MANAGER_RELEASE_SOURCE", "WORKFLOW_MANAGER_RELEASE_CACHE"
 SETUP_FAILED = 97
+#: The random part of the file beside an atomically written one.
+TEMPORARY = re.compile(rb"(?<=\.json\.)[a-z0-9_]{8}(?=\.tmp)")
+#: Python's frames of an exception nothing caught: they name its own files. The last line stays.
+FRAMES = re.compile(rb"(?m)^Traceback \(most recent call last\):\n(?:[ \t].*\n)+")
+STAMP = re.compile(rb"(?!2000-01-01T00:00:00Z)\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
 
 
 class SetupError(Exception):
@@ -171,6 +195,89 @@ def odd_modes(cwd):
                 yield f"{stat.S_IMODE(mode):o} {path.relative_to(cwd).as_posix()}"
 
 
+def exact(cwd):
+    """Everything about target/, cache/ and home/ that a command could change."""
+    found = {}
+    for name in ("target", "cache", "home"):
+        root = cwd / name
+        if not os.path.lexists(root):
+            continue
+        for directory, folders, files in os.walk(os.fsencode(root)):
+            for entry in [b"."] + folders + files:
+                path = os.path.join(directory, entry)
+                status = os.lstat(path)
+                if stat.S_ISDIR(status.st_mode):
+                    held = (status.st_mode,)
+                else:
+                    held = (status.st_mode, status.st_mtime_ns, os.readlink(path) if stat.S_ISLNK(status.st_mode)
+                            else hashlib.sha256(Path(os.fsdecode(path)).read_bytes()).digest())
+                found[os.path.normpath(path)] = held
+    return found
+
+
+def scrubbed(data, cwd):
+    data = TEMPORARY.sub(b"<random>", data.replace(os.fsencode(cwd), b"/cwd"))
+    data = FRAMES.sub(b"", data)
+    return STAMP.sub(b"<utc-now>", data)
+
+
+def scrub(cwd):
+    for directory, folders, files in os.walk(os.fsencode(cwd)):
+        folders[:] = [f for f in folders if f != b".git"]
+        for name in files:
+            path = os.path.join(directory, name)
+            if os.path.islink(path) or name.endswith(b".gz") or not os.access(path, os.R_OK):
+                continue
+            with open(path, "rb") as handle:
+                data = handle.read()
+            if scrubbed(data, cwd) != data:
+                mode = stat.S_IMODE(os.stat(path).st_mode)
+                os.chmod(path, mode | 0o200)
+                with open(path, "wb") as handle:
+                    handle.write(scrubbed(data, cwd))
+                os.chmod(path, mode)
+        if b".git" in files:
+            os.rename(os.path.join(directory, b".git"), os.path.join(directory, b"git-file"))
+
+
+def no_room():
+    signal.signal(signal.SIGXFSZ, signal.SIG_IGN)  # so that a write fails instead
+    resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+
+
+def invoke(args, command, env, cwd, still):
+    """One run of the Manager, with its output passed on."""
+    before = exact(cwd) if still else None
+    sys.stdout.flush()
+    if args.full_stdout:
+        with open("/dev/full", "wb") as stdout:
+            done = subprocess.run(command, env=env, stdout=stdout, stderr=subprocess.PIPE)
+    elif args.closed_stdout:
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            done = subprocess.run(command, env=env, stdout=writer, stderr=subprocess.PIPE)
+        finally:
+            os.close(writer)
+    elif args.full_stderr:
+        with open("/dev/full", "wb") as stderr:
+            done = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=stderr)
+    else:
+        done = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              preexec_fn=no_room if args.no_room else None)
+    for stream, data in ((sys.stdout, done.stdout), (sys.stderr, done.stderr)):
+        stream.flush()
+        stream.buffer.write(scrubbed(data, cwd) if args.scrub and data else data or b"")
+        stream.flush()
+    if still:
+        now = exact(cwd)
+        changed = sorted(os.fsdecode(os.path.relpath(p, os.fsencode(cwd))) for p in before.keys() | now.keys()
+                         if before.get(p) != now.get(p))
+        with open(cwd / "STILL", "a", encoding="utf-8", errors="backslashreplace") as report_file:
+            report_file.write("".join(f"changed: {path}\n" for path in changed) or "unchanged\n")
+    return done.returncode if done.returncode >= 0 else 128 - done.returncode
+
+
 def run(args):
     cwd = Path.cwd()
     env = {SOURCE: "source", CACHE: "cache", **os.environ, "HOME": str(cwd / "home"), "TMPDIR": str(cwd / "tmp")}
@@ -203,9 +310,22 @@ def run(args):
 
     watched = [cwd / "source", cwd / "release", cwd / "target/.git", *(cwd / "cache" / v for v in args.cache)]
     before = [digests(root) for root in watched]
-    with open("/dev/full", "wb") as full:
-        streams = {"stdout": full if args.full_stdout else None, "stderr": full if args.full_stderr else None}
-        status = subprocess.run(command, env=env, **streams).returncode
+    status = invoke(args, command, env, cwd, args.still)
+    for text in args.then:
+        kind, *words = json.loads(text)
+        if kind in ("run", "still"):
+            import m9a_steps
+
+            then = command[:args.program] + [m9a_steps.decoded(word) for word in words]
+            require_local(then, env)
+            for stream in (sys.stdout, sys.stderr):
+                print("$", " ".join(words), file=stream, flush=True)
+            status = invoke(args, then, env, cwd, kind == "still")
+            print("exit", status, flush=True)
+        else:
+            import m9a_steps
+
+            m9a_steps.apply(text, commit)
     changed = []
     for root, was in zip(watched, before):
         now = digests(root)
@@ -217,7 +337,14 @@ def run(args):
         shutil.rmtree(cwd / path, ignore_errors=True)
     report(cwd, "MODES", list(odd_modes(cwd)))
     report(cwd, "CHANGED", changed)
-    return status if status >= 0 else 128 - status
+    for path in args.restore:
+        if (cwd / path).is_dir():
+            (cwd / path).chmod(0o755)
+        elif (cwd / path).exists():
+            (cwd / path).chmod(0o644)
+    if args.scrub:
+        scrub(cwd)
+    return status
 
 
 def main(argv=None):
@@ -234,7 +361,14 @@ def main(argv=None):
     parser.add_argument("--env", action="append", default=[], metavar="NAME=VALUE")
     parser.add_argument("--discard", action="append", default=[], metavar="PATH")
     parser.add_argument("--full-stdout", action="store_true")
+    parser.add_argument("--then", action="append", default=[], metavar="JSON")
+    parser.add_argument("--program", type=int, default=0, metavar="N")
+    parser.add_argument("--still", action="store_true")
+    parser.add_argument("--scrub", action="store_true")
+    parser.add_argument("--closed-stdout", action="store_true")
+    parser.add_argument("--restore", action="append", default=[], metavar="PATH")
     parser.add_argument("--full-stderr", action="store_true")
+    parser.add_argument("--no-room", action="store_true")
     parser.add_argument("command", nargs="+")
     args = parser.parse_args(argv)
     try:

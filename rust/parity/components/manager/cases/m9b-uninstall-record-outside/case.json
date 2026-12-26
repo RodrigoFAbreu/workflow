@@ -1,0 +1,48 @@
+{
+ "id": "m9b-uninstall-record-outside",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "installed-90.1.0",
+   "--step",
+   "[\"write\", \"outside\", \"mine\\n\"]",
+   "--step",
+   "[\"record\", {\"managed\": {\"../outside\": {\"sha256\": \"0\", \"executable\": false}}}]",
+   "--still",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "uninstall",
+   "target"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--target",
+   "installed-90.1.0",
+   "--step",
+   "[\"write\", \"outside\", \"mine\\n\"]",
+   "--step",
+   "[\"record\", {\"managed\": {\"../outside\": {\"sha256\": \"0\", \"executable\": false}}}]",
+   "--still",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "uninstall",
+   "target"
+  ]
+ }
+}

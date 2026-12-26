@@ -1,4 +1,4 @@
-# install.py, Installation.write and child_env.py. Classes that run a command stay open for cli.py.
+# install.py, Installation.write and child_env.py. Classes that run a command are judged in m9b.toml.
 
 ["test_bootstrap.py::TestRecognition"]
 verdict = "mirrored"
@@ -45,11 +45,6 @@ verdict = "mirrored"
 reason = "a changed payload file and template under bootstrap and update, and what is on disk after it: the m5-release-changed-* cases"
 evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
 
-["test_bootstrap.py::TestBootstrapDoesNotClobberTheRepositorysOwnFiles"]
-verdict = "function-covered"
-reason = "every collision with and without force, for bootstrap and update: the m5-collision-* cases. The test that runs the command waits for cli.py"
-evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
-
 ["test_bootstrap.py::TestInterruptedOperationsAreRerunnable"]
 verdict = "mirrored"
 reason = "a repeated bootstrap and update from the state behind each of their writes: the m5-rerun-* cases; errors at a write are the m5-stopped-* cases, and where a Ctrl-C is looked for is a Rust test"
@@ -83,14 +78,6 @@ evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py", "rust/crates
 ["test_child_env.py::TestEveryChild"]
 verdict = "not-ported"
 reason = "the m6-run-path-* cases run Git with a planted one on the PATH; the release's script and the commands wait for their slices"
-
-["test_bootstrap.py::TestReleaseResolution"]
-verdict = "not-ported"
-reason = "runs the commands: waits for cli.py"
-
-["test_bootstrap.py::TestNoRuntimeDependencyOnTheUpstreamRepository"]
-verdict = "not-ported"
-reason = "runs the commands with an empty home: waits for cli.py"
 
 ["test_update_plan.py::TestPlanningWritesNothing"]
 verdict = "mirrored"
@@ -126,15 +113,3 @@ evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/parity
 verdict = "function-covered"
 reason = "the m3-local-* cases; a refused release is an error of its own, so there is none to install"
 evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/crates/workflow-manager/src/install.rs"]
-
-["test_operator_ux.py::TestRefusals"]
-verdict = "not-ported"
-reason = "the texts and steps of each refusal are in the m5-collision-*, m5-refused-* and m5-update-edited cases; the output of the commands waits for cli.py"
-
-["test_operator_ux_report.py::TestCollisionAndDriftFindings"]
-verdict = "not-ported"
-reason = "the finding of a real refusal, with and without missing data, is in the m5-update-edited and m5-advice-uncommitted-data cases; the output of the command waits for cli.py"
-
-["test_update_path.py::TestCliUpdateToTheNewestRelease"]
-verdict = "not-ported"
-reason = "runs the commands: waits for cli.py"

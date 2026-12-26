@@ -20,10 +20,6 @@ verdict = "mirrored"
 reason = "a held lock is waited for (m3-lock-*), and resolves at the same time fetch once (source_tests.rs)"
 evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/crates/workflow-manager/src/source_tests.rs"]
 
-["test_release_source.py::TestCache"]
-verdict = "not-ported"
-reason = "the m3-pinned-* and m3-discard-* cases cover entries, hits, misses and broken entries, and m4-mirror-stopped the stopped server; the command that names an undeletable entry waits for cli.py"
-
 ["test_discovery.py::TestGithubListingParser"]
 verdict = "mirrored"
 reason = "the recorded response, candidates, the page size, malformed listings and derived pins: the m3-listing-* and m3-sums-* cases"

@@ -1,0 +1,46 @@
+{
+ "id": "m9b-bootstrap-release-dir",
+ "kind": "cli",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--unpack",
+   "90.1.0",
+   "--target",
+   "plain",
+   "--program",
+   "6",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "{COMPONENT}/adapters/manager_cli.py",
+   "{ORACLE}",
+   "--release-dir",
+   "release",
+   "bootstrap",
+   "target"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_case.py",
+   "--scrub",
+   "--unpack",
+   "90.1.0",
+   "--target",
+   "plain",
+   "--program",
+   "1",
+   "--",
+   "{RUST_TARGET}/workflow-manager",
+   "--release-dir",
+   "release",
+   "bootstrap",
+   "target"
+  ]
+ }
+}

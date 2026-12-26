@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "workflow_version": "90.1.0",
+  "profile": "full",
+  "upstream": {
+    "repository": "parity-synthetic",
+    "tag": "workflow-v90.1.0",
+    "commit": "0000000000000000000000000000000000000000"
+  },
+  "provenance": {
+    "origin": "authored",
+    "base_release": "2.12.0"
+  },
+  "source": {
+    "kind": "package",
+    "repository": "RodrigoFAbreu/workflow",
+    "archive": "workflow-90.1.0.tar.gz",
+    "sha256": "e10c26cd444ee280f33bd88acc84c05972d3532b9438086cf00995d65f4702af",
+    "trust": "discovered",
+    "from": "dir:/cwd/source"
+  },
+  "installed_at": "2000-01-01T00:00:00Z",
+  "updated_at": "2000-01-01T00:00:00Z",
+  "managed": {
+    "../x": {
+      "sha256": "0",
+      "executable": false
+    }
+  },
+  "generated": {
+    "docs/ACTIVE_MILESTONE.md": {
+      "sha256": "6a6328741f8f83d202ddfe528c2eef97aa119d77f90c7126e61cd094a968f1fe",
+      "source": "template"
+    },
+    "docs/ai-workflow/WORKFLOW_CONFIG.json": {
+      "sha256": "9dd817295e552879ce34262c96f1d463e62088a63bbd885ee794b0197a25ba05",
+      "source": "template"
+    },
+    "docs/ai-workflow/WORKFLOW_STATE.json": {
+      "sha256": "96067f314db85bc732594120938b5fa67a95c95afd9d7659f5d5b5edca549303",
+      "source": "template"
+    }
+  },
+  "merged": {
+    ".gitignore": {
+      "fragment_sha256": "3a75c70c78d399496388c2ff881ead3a30751ad645056147c1bb42e8160b0b2e",
+      "action": "appended"
+    },
+    "CLAUDE.md": {
+      "managed_section_sha256": "a93b23efc787f6722adad84d435817c26644a6c5ecaf1a88ef094acbf5b6c463",
+      "action": "prepended"
+    }
+  }
+}

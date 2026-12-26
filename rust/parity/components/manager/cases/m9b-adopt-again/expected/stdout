@@ -1,0 +1,17 @@
+adopted the retention policy cb239f001e994071f728d5d68bbc434be9017fff359fbfa7d527e7b61ded0515: mode notify
+wrote target/.workflow-manager/retention-adoption.json; commit it with retention-policy.json (both files are the owner's)
+this Manager release reads the policy and, for notify and both, evaluates its thresholds in verify and doctor: nothing is archived, removed, pruned or sent
+$ adopt-retention-policy target --confirm Adopt the retention policy cb239f001e99.
+adopted the retention policy cb239f001e994071f728d5d68bbc434be9017fff359fbfa7d527e7b61ded0515: mode notify
+wrote target/.workflow-manager/retention-adoption.json; commit it with retention-policy.json (both files are the owner's)
+this Manager release reads the policy and, for notify and both, evaluates its thresholds in verify and doctor: nothing is archived, removed, pruned or sent
+exit 0
+$ adopt-retention-policy target
+retention policy file: target/.workflow-manager/retention-policy.json
+digest: cb239f001e994071f728d5d68bbc434be9017fff359fbfa7d527e7b61ded0515 (cb239f001e99)
+mode: notify
+thresholds: finished items 2, finished folders 5 MiB
+state: adopted; mode notify is in force
+nothing was written. Only the repository's owner adopts a policy: to adopt this file, --confirm must contain the sentence
+  Adopt the retention policy cb239f001e99.
+exit 0

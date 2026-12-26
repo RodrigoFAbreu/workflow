@@ -1,0 +1,44 @@
+would update target from workflow 90.1.0 to workflow 90.2.0     (dry run: nothing written)
+  would remove .claude/commands/parity-old.md
+  would add .claude/commands/parity-review.md
+  would update docs/ai-workflow/parity.schema.json
+  would update scripts/parity_state.py
+  would append .gitignore workflow entries
+  would replace managed CLAUDE.md section
+left alone:
+  .claude/commands/parity-plan.md   already identical to the release
+  .github/workflows/workflow-conformance.yml   already identical to the release
+  docs/ai-workflow/PARITY_LEDGER.md   already identical to the release
+  scripts/parity-tool.sh   already identical to the release
+  docs/ai-workflow/WORKFLOW_STATE.json   repository-local state
+  docs/ai-workflow/WORKFLOW_CONFIG.json   repository-local state
+  docs/ACTIVE_MILESTONE.md   repository-local state
+  .gitignore   the repository's own text outside the managed entries
+  CLAUDE.md   the repository's own text outside the managed entries
+  .ai-review/   the Workflow's runtime workspace
+
+Repository          target
+Installed release   90.1.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.1.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- warnings found
+  [warning] gates-change: gates become automatic by default (90.2.0)
+      Synthetic: a new default gate.. With no GATE_POLICY.json the gates are satisfied by their evidence, for existing work items as well as new ones.
+      To keep human gates, commit docs/ai-workflow/GATE_POLICY.json with {"schema_version": 1, "human_approval": true} before the update; decide the policy first.
+
+Fixes that apply only to new work
+  90.2.0: Synthetic: only new items get titles.
+
+Recovery
+  1. Before the update: make sure the tree is clean, or the edits are committed, and update on a branch.
+       git -C target status --short
+  2. An update that stopped half way is re-run with the same command; it needs no --force.
+       workflow-manager update target
+  3. To undo an update that has not been committed: this is an undo only if the tree was clean before the update; it discards ALL uncommitted changes, not only the update's. Review untracked leftovers with the preview; a committed update is undone by reverting its commit. Not `update --release-version <older>`: that is the unsupported downgrade.
+       git -C target restore --source=HEAD --staged --worktree -- .
+       git -C target clean -n -d

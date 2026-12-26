@@ -61,6 +61,10 @@ which of their outputs hold the temporary directory. `fixtures/m9a_steps.py` hol
 setups. Those that need other pins than the compiled ones run `workflow-manager-parity-cli`, which
 takes a pin file and a version and is never released.
 
+The `m9b-*` cases, for the commands that change a repository, are written by
+`tools/gen_m9b_cases.py`. They run `run_case.py --scrub`, which stands in for the normalizers, and
+a case that refuses adds `--still`, which records whether the tree, the cache and `HOME` moved.
+
 ## Synthetic releases and target states
 
 `fixtures/generate.py` writes both; its tests compare the committed files with a new run.

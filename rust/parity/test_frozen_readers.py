@@ -249,7 +249,7 @@ ALLOWED = {
      'Some(&b"/repo/x/scripts"[..])'):
         _PATH_DATA,
     ('crates/workflow-manager/tests/cli_interrupts.rs',
-     'let installed = |name: &str, content: &str| listed(&format!("scripts/{name}"), content);'):
+     'let installed = |name: &str| format!("scripts/{name}");'):
         _PATH_DATA,
     ('coverage/ledger.py',
      'SCRIPTS_DIR = "scripts"  # its name in the ledger text; the files are read from `_frozen_scripts()`'):
