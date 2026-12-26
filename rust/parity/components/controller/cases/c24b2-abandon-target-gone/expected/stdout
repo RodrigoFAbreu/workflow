@@ -1,0 +1,36 @@
+== no Git directory, no repository, and both back
+$ mv repo/.git aside
+$ resume --abandon c24b2-a repo
+stderr error: repo is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ mv aside repo/.git; mv repo moved
+$ resume --abandon c24b2-a repo
+stderr error: repo is not a Git repository (or none of its parents is): fatal: cannot change to 'repo': No such file or directory
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+$ mv moved repo
+$ resume --abandon c24b2-a repo
+c24b2-a: FAILED (OperatorAbandoned; was COMPLETED; validity=None)
+exit 0
+changed rt/jobs/c24b2-a.json 644
+   codex_worker.landing: {"base": null, "branch": null, "cause": "landing_unreadable", "clone": null, "clone_kept": false, "clone_removed": true, "commits": [], "dirty": [], "message": "the branch could not be read: 'clone'; the clone is not on disk (an earlier recovery or the operator removed it)", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": null, "code": "OperatorAbandoned", "landing_cause": "landing_unreadable", "message": "the clone is not on disk (an earlier recovery or the operator removed it)", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c24b2-a/events.jsonl 600
+   abandoned_status: "COMPLETED"
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c24b2-a"
+   seq: 6
+   v: 1

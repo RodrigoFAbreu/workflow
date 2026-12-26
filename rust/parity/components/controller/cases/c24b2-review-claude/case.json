@@ -1,0 +1,28 @@
+{
+  "id": "c24b2-review-claude",
+  "kind": "cli",
+  "note": "A review by Claude where the policy allows one provider, in a whole step: its record, its budget, and a refusal by the Workflow.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_step_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "job_step_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_step_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "c23a-usage-no-repo-resume",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "resume"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "resume"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "c23c-check-hold",
+  "kind": "cli",
+  "note": "A window is full: exit code 17 with the time of its end.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_usage_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "{COMPONENT}/adapters/cli_usage_clock.py"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_usage_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

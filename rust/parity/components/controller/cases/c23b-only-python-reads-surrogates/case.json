@@ -1,0 +1,31 @@
+{
+  "id": "c23b-only-python-reads-surrogates",
+  "kind": "cli",
+  "note": "A record with half a surrogate pair, beside a good one: Rust shows it as a file that nobody can read.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_target_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_target_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  },
+  "defect": "DIV-CONTROLLER-CLI-RECORD-SURROGATES"
+}

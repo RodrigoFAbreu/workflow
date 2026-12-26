@@ -1,0 +1,28 @@
+{
+  "id": "c24c2-usage-review",
+  "kind": "cli",
+  "cwd_tree": true,
+  "note": "A review that ends without a verdict, once with figures and once with one that is too large for a price: the record then says why it has no figures, and is the same but for that.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_external_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "job_external_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_external_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

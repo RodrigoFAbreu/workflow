@@ -1,0 +1,42 @@
+{
+  "id": "c24g-pr-reports",
+  "kind": "cli",
+  "note": "What a step reports of the pull request at the gate of the acceptance, and what the Workflow then decides.",
+  "cwd_tree": true,
+  "timeout": 1500,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/pr_loop_wrappers.py",
+      "scene.json",
+      "--explain",
+      "8",
+      "PYTHONPATH={ORACLE}",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "job_step_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/pr_loop_wrappers.py",
+      "scene.json",
+      "--explain",
+      "1",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

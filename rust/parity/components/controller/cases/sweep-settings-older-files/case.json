@@ -1,0 +1,28 @@
+{
+  "id": "sweep-settings-older-files",
+  "kind": "cli",
+  "note": "The file of each older table generation: what a fill adds, and that it moves no value of the operator.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/settings_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "settings_wrappers.calls"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/settings_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

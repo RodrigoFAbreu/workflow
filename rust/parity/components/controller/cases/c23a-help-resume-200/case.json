@@ -1,0 +1,35 @@
+{
+  "id": "c23a-help-resume-200",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "COLUMNS=200",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "resume",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "COLUMNS=200",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "resume",
+      "--help"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "c23b-only-python-reads-nesting",
+  "kind": "cli",
+  "note": "The same for a record with more than 1000 levels.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_target_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_target_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  },
+  "defect": "DIV-CONTROLLER-CLI-RECORD-NESTING"
+}

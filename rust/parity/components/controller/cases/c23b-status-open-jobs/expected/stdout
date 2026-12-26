@@ -1,0 +1,202 @@
+== the worker runs
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker pid <w> active
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker pid <w> active", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "active", "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process w runs
+== the worker is gone
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker pid <w> inactive
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker pid <w> inactive", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "inactive", "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process w has ended
+== another machine
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker pid 7 unverifiable
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker pid 7 unverifiable", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "unverifiable", "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== no worker
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 2 recorded
+  c23b-b PLANNED /milestone-plan wi-1 (work item wi-1): age <AGE>
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+  job c23b-b (PLANNED, /milestone-plan wi-1, work item wi-1, target /elsewhere, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow /elsewhere
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "no worker recorded", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": null, "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}, {"activity": "no worker recorded", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow /elsewhere", "job_id": "c23b-b", "liveness": null, "started_at": "2026-01-02T03:00:00Z", "status": "PLANNED", "target_repo": "/elsewhere", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 2, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-b", "reconcile_class": null, "status": "PLANNED", "wall_seconds": null, "work_item_id": "wi-1"}, {"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== the group of the worker
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker exited; waiting on process group: 2 process(es) at drain start (7 8)
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker exited; waiting on process group: 2 process(es) at drain start (7 8)", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "inactive", "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process w runs
+== a worker that says little
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker pid <w> running (turn 3), elapsed <AGE>; no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker pid <w> running (turn 3), elapsed <AGE>; no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "active", "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process w runs
+== it waits
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker pid <w> waiting on 1 background task (suite "Run the suite") and 0 wakeups and 1 harness command (command_uuid 6ff491e4, no turn yet; stall time unknown (no Controller attached)); no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker pid <w> waiting on 1 background task (suite \"Run the suite\") and 0 wakeups and 1 harness command (command_uuid 6ff491e4, no turn yet; stall time unknown (no Controller attached)); no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "active", "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process w runs
+== it waits, with its Controller
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker pid <w> waiting on 1 background task (suite "Run the suite") and 0 wakeups and 1 harness command (command_uuid 6ff491e4, no turn yet; stalled 5:00 of 5:00)
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker pid <w> waiting on 1 background task (suite \"Run the suite\") and 0 wakeups and 1 harness command (command_uuid 6ff491e4, no turn yet; stalled 5:00 of 5:00)", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "active", "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process w runs
+process h runs
+== a tool still runs
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a COMPLETED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (COMPLETED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker ended; 2 owned processes still running (pids <w>, <t>); no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker ended; 2 owned processes still running (pids <w>, <t>); no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "inactive", "started_at": "2026-01-02T03:00:00Z", "status": "COMPLETED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "COMPLETED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process w runs
+process t runs
+== a tool still runs after the wait
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker ended; 2 owned processes still running (pids <w>, <t>); detached after 180:00 -- end them, then workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo; no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker ended; 2 owned processes still running (pids <w>, <t>); detached after 180:00 -- end them, then workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo; no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "inactive", "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process w runs
+process t runs
+== nothing runs
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a COMPLETED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (COMPLETED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker ended (SUCCESS); pending reconciliation -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker ended (SUCCESS); pending reconciliation -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": "inactive", "started_at": "2026-01-02T03:00:00Z", "status": "COMPLETED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "COMPLETED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process w has ended
+== a state of another type
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker ended (not classified); pending reconciliation -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "worker ended (not classified); pending reconciliation -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": null, "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== a process of another type
+$ status
+stderr AttributeError: 'str' object has no attribute 'get'
+exit 1
+$ --json status
+stderr AttributeError: 'str' object has no attribute 'get'
+exit 1

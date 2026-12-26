@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-CLI-TIMEOUT-OVERFLOW"
+kind = "divergence"
+description = "D-009: a `--timeout` that no float can hold, of more than 308 digits, is no limit."
+link = "docs/rust-port/DECISIONS.md"
+cases = []
+
+[[defect]]
+id = "DIV-CONTROLLER-STEP-DROPPED-RELEASES"
+kind = "divergence"
+description = "D-031: `step` and `run` on a target of Workflow 2.5.1 or 2.6.0, which has no orchestration protocol. Both refuse it by name with exit code 20 and name the way out, an update of the target; no worker starts. Python decides by its own tables and starts one."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c23d-dropped-releases"]

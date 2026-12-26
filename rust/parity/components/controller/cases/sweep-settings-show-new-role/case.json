@@ -1,0 +1,39 @@
+{
+  "id": "sweep-settings-show-new-role",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"routing.json\", \"{\\\"schema_version\\\": 1, \\\"roles\\\": {\\\"new-role\\\": {\\\"model\\\": \\\"m\\\"}}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--routing-config",
+      "routing.json",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"routing.json\", \"{\\\"schema_version\\\": 1, \\\"roles\\\": {\\\"new-role\\\": {\\\"model\\\": \\\"m\\\"}}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--routing-config",
+      "routing.json",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

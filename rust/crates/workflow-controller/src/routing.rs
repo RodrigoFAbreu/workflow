@@ -845,7 +845,15 @@ pub fn parse_routing_config(text: &str, path: &str) -> Result<RoutingConfig, Con
 
 /// Read and validate a routing configuration file.
 pub fn load_routing_config(path: &str) -> Result<RoutingConfig, ControllerError> {
-    let p = &py_normalize(std::path::Path::new(path));
+    load_routing_config_file(std::path::Path::new(path), path)
+}
+
+/// [`load_routing_config`] of a path that need not be UTF-8; the refusals name it as `path`.
+pub fn load_routing_config_file(
+    file: &std::path::Path,
+    path: &str,
+) -> Result<RoutingConfig, ControllerError> {
+    let p = &py_normalize(file);
     let text = read_text(p).map_err(|e| {
         let message = match e {
             ReadTextFail::Os(e) => e.text(p),
@@ -856,6 +864,7 @@ pub fn load_routing_config(path: &str) -> Result<RoutingConfig, ControllerError>
     parse_routing_config(&text, path)
 }
 
+/// These labels identify where a resolved route field came from.
 pub const SOURCE_ROLE_CLI: &str = "role-cli";
 pub const SOURCE_CLI: &str = "cli";
 pub const SOURCE_CONFIG_ROLE: &str = "config-role";
@@ -863,7 +872,11 @@ pub const SOURCE_CONFIG_DEFAULT: &str = "config-default";
 pub const SOURCE_CONFIG_CHAIN: &str = "config-chain";
 pub const SOURCE_DEFAULT: &str = "default";
 pub const SOURCE_INHERIT: &str = "inherit";
+
+/// This harness is used when no override supplies one.
 pub const DEFAULT_HARNESS: &str = "claude-code";
+
+/// These are the possible sources of a resolved route field.
 pub const SOURCES: &[&str] = &[
     SOURCE_ROLE_CLI,
     SOURCE_CLI,
@@ -873,6 +886,8 @@ pub const SOURCES: &[&str] = &[
     SOURCE_DEFAULT,
     SOURCE_INHERIT,
 ];
+
+/// These labels identify where the routing configuration came from.
 pub const CONFIG_SOURCE_SETTINGS: &str = "settings";
 pub const CONFIG_SOURCE_ROUTING_CONFIG: &str = "routing-config";
 pub const CONFIG_SOURCE_NONE: &str = "none";
@@ -881,6 +896,8 @@ pub const CONFIG_SOURCES: &[&str] = &[
     CONFIG_SOURCE_ROUTING_CONFIG,
     CONFIG_SOURCE_NONE,
 ];
+
+/// These labels describe how model discovery obtained its result.
 pub const SOURCE_CACHE: &str = "cache";
 pub const SOURCE_DISCOVERED: &str = "discovered";
 pub const SOURCE_STALE: &str = "stale";
@@ -896,19 +913,29 @@ pub const DISCOVERY_SOURCES: &[&str] = &[
     SOURCE_UNSUPPORTED,
 ];
 
+/// The route a role can use after its overrides are applied.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ResolvedRoute {
+    /// The role that uses this route.
     pub role: String,
+    /// The selected model, or None to inherit the harness default.
     pub model: Option<String>,
+    /// The selected effort, or None to inherit the harness default.
     pub effort: Option<String>,
+    /// Whether subagent tools are disabled.
     pub single_agent: bool,
+    /// Where the model came from.
     pub model_source: String,
+    /// Where the effort came from.
     pub effort_source: String,
+    /// The harness that runs this route.
     pub harness: String,
+    /// Where the harness came from.
     pub harness_source: String,
 }
 
 impl ResolvedRoute {
+    /// Return the subagent tools blocked by this route.
     pub fn disallowed_tools(&self) -> &'static [&'static str] {
         if self.single_agent {
             SUBAGENT_TOOLS
@@ -917,6 +944,7 @@ impl ResolvedRoute {
         }
     }
 
+    /// Convert this route to a record with its field sources.
     pub fn to_record(&self) -> Value {
         Value::Dict(vec![
             ("role".into(), text(&self.role)),
@@ -943,13 +971,20 @@ impl ResolvedRoute {
     }
 }
 
+/// The command-line and configuration overrides for routing.
 #[derive(Clone, Debug, Default)]
 pub struct RouteOverrides {
+    /// The command-line model for all roles.
     pub cli_model: Option<String>,
+    /// The command-line effort for all roles.
     pub cli_effort: Option<String>,
+    /// The command-line model assignments by role.
     pub cli_role_models: Vec<(String, String)>,
+    /// The command-line effort assignments by role.
     pub cli_role_efforts: Vec<(String, String)>,
+    /// The command-line harness assignments by role.
     pub cli_role_harnesses: Vec<(String, String)>,
+    /// The routing configuration, if one was supplied.
     pub config: Option<RoutingConfig>,
 }
 
@@ -981,6 +1016,7 @@ fn resolve_field(
     }
 }
 
+/// Resolve the first route for a role using its overrides and built-in defaults.
 pub fn resolve_route(role: &str, overrides: &RouteOverrides) -> Result<ResolvedRoute, String> {
     check_role(&text(role))?;
     let builtin = route_for(role).ok_or_else(|| format!("unknown role {}", py_repr_str(role)))?;
@@ -1023,15 +1059,21 @@ pub fn resolve_route(role: &str, overrides: &RouteOverrides) -> Result<ResolvedR
     })
 }
 
+/// The result of looking up a harness's supported models.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ModelDiscovery {
+    /// The model names returned by the lookup.
     pub models: Vec<String>,
+    /// How the lookup obtained its result.
     pub source: String,
+    /// When the model list was fetched, if known.
     pub fetched_at: Option<String>,
+    /// The explanation for an unavailable or unsupported lookup, if supplied.
     pub reason: Option<String>,
 }
 
 impl ModelDiscovery {
+    /// Create a discovery record with a recognized source.
     pub fn new(
         models: Vec<String>,
         source: &str,
@@ -1058,6 +1100,7 @@ impl ModelDiscovery {
     }
 }
 
+/// Check that a harness accepts the model and effort selected for a role.
 pub fn check_route_values(
     role: &str,
     harness_name: &str,
@@ -1101,21 +1144,30 @@ pub fn check_route_values(
     Ok(())
 }
 
+/// An error found while validating routing options.
 #[derive(Debug)]
 pub enum RoutingOptionsError {
+    /// An invalid option value.
     Value(String),
+    /// A route cannot use the chosen model or effort.
     Config(ControllerError),
 }
 
+/// The inputs used to resolve and validate routes.
 #[derive(Clone, Debug, Default)]
 pub struct RoutingOptions {
+    /// The command-line and configuration overrides.
     pub overrides: RouteOverrides,
+    /// Where the routing configuration came from.
     pub config_source: Option<String>,
+    /// The additional model names configured for each harness.
     pub harness_models: Vec<(String, Vec<String>)>,
+    /// The model lookup results for each harness.
     pub discovery: Vec<(String, ModelDiscovery)>,
 }
 
 impl RoutingOptions {
+    /// Validate the options and every role's route chain.
     pub fn new(mut options: Self) -> Result<Self, RoutingOptionsError> {
         let source = options.config_source.get_or_insert_with(|| {
             if options.overrides.config.is_some() {
@@ -1186,10 +1238,12 @@ impl RoutingOptions {
         Ok(options)
     }
 
+    /// Return the first route for a role.
     pub fn resolve(&self, role: &str) -> Result<ResolvedRoute, String> {
         resolve_route(role, &self.overrides)
     }
 
+    /// Return the first route and its configured fallbacks in order.
     pub fn chain(&self, role: &str) -> Result<Vec<ResolvedRoute>, String> {
         let first = self.resolve(role)?;
         let mut routes = vec![first.clone()];
@@ -1325,6 +1379,7 @@ impl RoutingOptions {
     }
 }
 
+/// Use the built-in routes without overrides.
 pub fn no_overrides() -> RoutingOptions {
     RoutingOptions {
         config_source: Some(CONFIG_SOURCE_NONE.into()),

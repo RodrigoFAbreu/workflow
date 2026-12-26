@@ -1,0 +1,44 @@
+{
+ "common": {
+  "asks": "checkpoint",
+  "given": {
+   "routes": {
+    "schema_version": 1,
+    "roles": {
+     "milestone-implement": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+     }
+    }
+   },
+   "admit": "$root/p/bin/codex"
+  },
+  "sh": null,
+  "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true",
+  "files": {
+   "wf.py": "import json, os, subprocess, sys, tarfile\nfrom pathlib import Path\nroot, wid, now = Path.cwd(), \"wi-1\", \"2026-11-07T11:00:00Z\"\nsys.path.insert(0, str(root / \"scripts\"))\nimport workflow_fingerprint as fp\nimport workflow_gate_policy as policies\nimport workflow_state as ws\nstate, item = root / \"docs/ai-workflow/WORKFLOW_STATE.json\", root / \".ai-review\" / wid\nSTAGES = {\"plan\": (\"plan_review_stages\", \"PLAN_REVIEW\"), \"implementation\": (\"implementation_review_stages\", \"IMPLEMENTATION_REVIEW\")}\n\n\ndef entry():\n    return json.loads(state.read_text())[\"work_items\"][wid]\n\n\ndef git(*args):\n    return subprocess.run([\"git\", *args], check=True, capture_output=True, text=True).stdout.strip()\n\n\ndef commit(message, *paths):\n    git(\"add\", \"--\", *paths)\n    git(\"commit\", \"-q\", \"-m\", message)\n\n\ndef generate(stage):\n    done = subprocess.run([\"./scripts/prepare-ai-review.sh\", entry()[\"base_commit\"], stage, wid], capture_output=True, text=True,\n                          stdin=subprocess.DEVNULL, env={**os.environ, \"PYTHONDONTWRITEBYTECODE\": \"1\"})\n    assert done.returncode == 0, done.stdout + done.stderr\n    bundle = item / \"current\"\n    manifest = bundle / \"MANIFEST.md\"\n    lines = [line for line in manifest.read_bytes().splitlines(keepends=True) if not line.startswith(b\"worktree_root: \")]\n    digest, _ = fp.compute_bundle_id(bundle, manifest_content_override=b\"\".join(lines))\n    manifest.write_bytes(b\"\".join(b\"bundle_id: \" + digest.encode() + b\"\\n\" if line.startswith(b\"bundle_id: \") else line\n                                  for line in lines))\n    with tarfile.open(item / \"review-bundle.tar.gz\", \"w:gz\") as archive:\n        archive.add(bundle, arcname=\"current\")\n\n\ndef bind():\n    inputs, head = root / fp.resolve_plan_review_inputs_dir(root, wid), git(\"rev-parse\", \"HEAD\")\n    (inputs / \"TEST_RESULTS.md\").write_text(f\"stage: plan (revision {entry()['plan_revision']})\\nhead: {head}\\n\\nNo checks.\\n\")\n    generate(\"plan\")\n    binding = ws.verify_plan_review_bundle(root, wid)\n    ws.state_transaction(root, lambda s: ws.bind_plan_review_bundle(s, wid, binding=binding, now=now))\n\n\ndef record(stage):\n    head = git(\"rev-parse\", \"HEAD\")\n    outcome = ws.resolve_bundle_generation_outcome(root, entry(), base_commit=entry()[\"base_commit\"], head=head)[0]\n    ws.state_transaction(root, lambda s: ws.record_bundle_generation(s, wid, stage=stage, head=head, now=now, outcome=outcome))\n    revision, current = entry()[\"implementation_revision\"], item / \"current\"\n    commit(f\"generation record\\n\\nWorkflow-Bundle-Generation-Record: {wid}/{revision}\\nWorkflow-Work-Item: {wid}\", str(state))\n    content = ws.approval_review_content_id(root, stage=\"implementation\", base_commit=entry()[\"base_commit\"],\n        work_item_type=\"product\", work_item_id=wid, head=\"HEAD\", artifacts_path=fp.artifacts_path_for_work_item(wid))\n    current.mkdir(parents=True, exist_ok=True)\n    (current / \"REVIEW_REQUEST.md\").write_text(f\"# Review request\\n\\nstage: implementation\\nreview_content_id: {content}\\n\")\n    (current / \"IMPLEMENTATION_SUMMARY.md\").write_text(f\"# Summary\\n\\nimplementation_revision: {revision}\\n\")\n    (current / \"TEST_RESULTS.md\").write_text(\"# Test results\\n\\nall green\\n\")\n    (current / \"CONTEXT_FILES.txt\").write_text(\"README.md\\n\")\n    generate(stage)\n\n\ndef approved(phase, checkpoints):\n    commit(\"seed state\", \".\")\n    document = json.loads(state.read_text())\n    found = document[\"work_items\"][wid]\n    content = found.pop(\"plan_review_binding\")[\"published\"][\"review_content_id\"]\n    found.update(phase=phase, current_bundle_id=None, checkpoints=checkpoints, plan_approval={\n        \"status\": \"CURRENT\", \"basis\": \"EXTERNAL_APPROVE\", \"reviewed_bundle_id\": \"a\" * 64, \"approved_review_content_id\": content,\n        \"review_content_manifest\": [], \"user_confirmation\": \"approved\", \"reviewed_content_commit\": None, \"waived_guarantees\": []})\n    state.write_text(json.dumps(document, indent=2) + \"\\n\")\n    commit(f\"approve plan\\n\\nWorkflow-Plan-Approval: {content}\\nWorkflow-Work-Item: wi-1\\n\", \".\")\n\n\nexec(Path(sys.argv[1]).read_text())\n",
+   "ready.py": "approved(\"IMPLEMENTING\", {})\n",
+   "work.py": "head, registry = git(\"rev-parse\", \"HEAD\"), json.loads((root / entry()[\"registry_path\"]).read_text())\nws.state_transaction(root, lambda s: ws.transition_checkpoint_in_progress(s, wid, \"CP1\", start_commit=head, now=now))\n(root / \"README.md\").write_text(\"recorder fixture\\nCP1 implemented\\n\")\nws.state_transaction(root, lambda s: ws.complete_checkpoint(s, wid, \"CP1\", registry, now=now, repo_root=root))\ncommit(f\"Implement CP1\\n\\nWorkflow-Checkpoint: CP1\\nWorkflow-Work-Item: {wid}\\n\", \".\")\n"
+  },
+  "target": "plan",
+  "seeded": {
+   ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+  },
+  "late": "cd repo && python3 -B ../wf.py ../ready.py"
+ },
+ "runs": [
+  {
+   "note": "the checkpoint is done",
+   "codex": "python3 -B \"$here/../wf.py\" \"$here/../work.py\" || exit 9\necho done > \"$say\"\n"
+  },
+  {
+   "note": "the checkpoint is done, and the clone cannot be removed",
+   "codex": "python3 -B \"$here/../wf.py\" \"$here/../work.py\" || exit 9\necho done > \"$say\"\nchmod 555 \"$clone/..\"\n"
+  },
+  {
+   "note": "nothing is committed",
+   "codex": "echo done > \"$say\"\n"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+== Ctrl-C: usage --check
+$ usage --check (then INT)
+exit -2
+process h runs
+== Ctrl-C: usage --check --reserve
+$ usage --check --reserve (then INT)
+exit -2
+process h runs
+== Ctrl-C: usage --renew aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+$ usage --renew aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (then INT)
+exit -2
+process h runs
+== Ctrl-C: usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (then INT)
+exit -2
+process h runs
+== Ctrl-C: usage
+$ usage (then INT)
+exit -2
+process h runs
+== it is released
+$ usage --check (then kill -KILL $pid:h)
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+process h has ended

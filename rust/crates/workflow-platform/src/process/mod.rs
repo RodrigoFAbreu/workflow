@@ -9,6 +9,7 @@
 //! - [`coerced_ctype`]: the `LC_CTYPE` that a Python program would give to its children.
 //! - [`start_launcher_if_asked`]: the first call of a `main` that uses [`Place::OwnSession`] or
 //!   [`Command::hand_over`].
+//! - [`keep_open_files`]: an open file that this process inherited goes to no program.
 //! - [`end_unhandled`] and [`EXIT_INTERRUPTED`]: how an interrupted process ends.
 //!
 //! A `main` that uses all of it:
@@ -47,7 +48,8 @@ pub use environment::{coerced_ctype, leads_into, trusted_path};
 pub use interrupt::{end_unhandled, Interrupted, Interrupts, Waker, EXIT_INTERRUPTED};
 pub use launcher::{start_launcher_if_asked, LAUNCHER_ARGUMENT};
 pub use workflow_core::sys_access::{
-    group_exists, group_of, session_of, signal_group, signalable_group, PollFd, Signal,
+    group_exists, group_of, keep_open_files, session_of, signal_group, signalable_group, PollFd,
+    Signal,
 };
 
 /// Why an operation of this module gave no result.

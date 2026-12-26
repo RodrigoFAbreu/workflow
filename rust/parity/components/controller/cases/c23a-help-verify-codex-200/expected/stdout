@@ -1,0 +1,10 @@
+usage: workflow-controller verify-codex [-h] [--force] [--codex-binary PATH]
+
+Verify the codex build a launch would run (codex on PATH; --codex-binary names a different build to verify). Runs the sandbox probes (the modelless `codex sandbox` form, then one short `codex exec`
+turn) and, only when every probe holds and the build is unchanged by the run, records its SHA-256 in the Controller's runtime root (never in the settings file). COST: one short model turn using your
+existing Codex credentials; the usage budget gate is not consulted. Nothing launches on the record yet. Exit 0: the build is verified (newly recorded or already recorded); 20: it is not.
+
+options:
+  -h, --help           show this help message and exit
+  --force              probe again even when the build is already recorded
+  --codex-binary PATH  verify this codex build instead of the one on PATH

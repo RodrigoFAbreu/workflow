@@ -1,0 +1,39 @@
+{
+  "id": "c23a-settings-show-routing-bad",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"r.json\", \"{}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--routing-config",
+      "r.json",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"r.json\", \"{}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--routing-config",
+      "r.json",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

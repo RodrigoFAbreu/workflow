@@ -1,0 +1,36 @@
+{
+  "id": "c25-no-folder",
+  "kind": "cli",
+  "note": "The working directory is deleted.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_step_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "/bin/sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone; exec \"$0\" \"$@\"",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_step_wrappers.py",
+      "scene.json",
+      "--",
+      "/bin/sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone; exec \"$0\" \"$@\"",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

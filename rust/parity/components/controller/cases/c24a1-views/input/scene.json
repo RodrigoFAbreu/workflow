@@ -1,0 +1,6 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "at each step", "flow": {"next-action": [{"result": {}}, {"result": {}}, {"result": {}}, {"result": {}}, {"result": {}}, {"result": {}}, {"result": {"disposition": "human_gate", "action": {"id": "plan.approve", "invocation": "/approve-review plan wi-1", "worker": {"role": "user", "user_only": true}}, "reason": {"code": "plan_needed", "remedy": "read the plan", "text": "a person approves"}, "satisfied_by": "approval"}}]}, "calls": [["status"], ["explain", "repo"], ["inspect", "repo"], ["follow", "repo"], ["--json", "status"], ["step", "repo"], ["status"], ["explain", "repo"], ["inspect", "repo"], ["follow", "repo"], ["--json", "status"], ["step", "repo"], ["status"], ["explain", "repo"], ["inspect", "repo"], ["follow", "repo"], ["--json", "status"], ["step", "repo"], ["status"], ["explain", "repo"], ["inspect", "repo"], ["follow", "repo"], ["--json", "status"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}]}
+ ]
+}

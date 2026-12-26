@@ -1,0 +1,35 @@
+{
+ "id": "c24j-help-in-terminal",
+ "kind": "cli",
+ "note": "The help in a terminal of 132 columns.",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_in_terminal.py",
+   "132",
+   "--pythonpath",
+   "{ORACLE}",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "-P",
+   "-m",
+   "controller",
+   "step",
+   "--help"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_in_terminal.py",
+   "132",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-cli",
+   "step",
+   "--help"
+  ]
+ },
+ "defect": "DIV-HELP-WIDTH"
+}

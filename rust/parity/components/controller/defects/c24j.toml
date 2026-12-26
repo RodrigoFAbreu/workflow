@@ -15,11 +15,11 @@ link = "docs/rust-port/DECISIONS.md"
 cases = ["c24j-protocol-nesting"]
 
 [[defect]]
-id = "DIV-NOTIFY-EMPTY-LINE"
+id = "DIV-CONTROLLER-RECORD-VALUES"
 kind = "divergence"
-description = "D-031: an answer of the notification server that starts with an empty line. Python takes the empty line for the status line, and records an internal error (BadStatusLine). The shared HTTPS client skips empty lines before the status line, so the notice counts by the answer that follows."
-link = "rust/crates/workflow-platform/docs/HTTPS.md"
-cases = ["c24j-notify-empty-line"]
+description = "D-007: values of a wrong type in a damaged job record, which no Controller writes. A list of pairs in place of the decision or of the script digests: Python makes an object of it and ends the job, Rust ends with the TypeError that both give for any other list. A `work_item_id` that is no text: both end with a TypeError, Rust before it asks the Workflow or writes the decision file, Python after it, with another text. A `pre_step_tip` that is no text, in a finished job whose HEAD is not on the bound branch: Python ends the job FAILED and names the branch, Rust ends with a TypeError."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c24j-record-values"]
 
 [[defect]]
 id = "DIV-CONTROLLER-GENERATOR-CHILDREN"
@@ -29,11 +29,25 @@ link = "docs/rust-port/DECISIONS.md"
 cases = ["c24j-generator-child"]
 
 [[defect]]
-id = "DIV-CONTROLLER-RECORD-VALUES"
+id = "DIV-CONTROLLER-VERIFY-PATH"
 kind = "divergence"
-description = "D-007: values of a wrong type in a damaged job record, which no Controller writes. A list of pairs in place of the decision or of the script digests: Python makes an object of it and ends the job, Rust ends with the TypeError that both give for any other list. A `work_item_id` that is no text: both end with a TypeError, Rust before it asks the Workflow or writes the decision file, Python after it, with another text. A `pre_step_tip` that is no text, in a finished job whose HEAD is not on the bound branch: Python ends the job FAILED and names the branch, Rust ends with a TypeError."
+description = "D-006, D-007: `verify-claude` and `verify-codex` with a named binary whose path is not UTF-8. Rust keeps the argument as text, finds no such file and refuses it with exit code 20. Python uses the path. Both use such a path when the binary is found on PATH. Python then shows the path as its bytes in a C locale, as in the cases, and ends with a UnicodeEncodeError in most other locales; Rust always writes the bytes."
 link = "docs/rust-port/DECISIONS.md"
-cases = ["c24j-record-values"]
+cases = ["c24j-verify-claude-path-bytes", "c24j-verify-codex-path-bytes"]
+
+[[defect]]
+id = "DIV-HELP-WIDTH"
+kind = "divergence"
+description = "D-009: the width of help and usage texts. Without COLUMNS, Python asks the terminal at stdout for its width, and wraps at that; the shared parser of the port always wraps at 80 columns then. With COLUMNS, or without a terminal, both are the same. Only the line breaks differ."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c24j-help-in-terminal", "c24j-usage-in-terminal"]
+
+[[defect]]
+id = "DIV-NOTIFY-EMPTY-LINE"
+kind = "divergence"
+description = "D-031: an answer of the notification server that starts with an empty line. Python takes the empty line for the status line, and records an internal error (BadStatusLine). The shared HTTPS client skips empty lines before the status line, so the notice counts by the answer that follows."
+link = "rust/crates/workflow-platform/docs/HTTPS.md"
+cases = ["c24j-notify-empty-line"]
 
 [[defect]]
 id = "DIV-CONTROLLER-TESTER-TAG"

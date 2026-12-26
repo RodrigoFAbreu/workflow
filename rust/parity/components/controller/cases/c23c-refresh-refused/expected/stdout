@@ -1,0 +1,122 @@
+== every other form
+$ usage --refresh --check
+stderr usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR]
+stderr                            [--work-item WORK_ITEM]
+stderr                            [--workflow-manager WORKFLOW_MANAGER]
+stderr                            [--claude-binary CLAUDE_BINARY]
+stderr                            [--permission-mode PERMISSION_MODE]
+stderr                            [--timeout TIMEOUT] [--model MODEL]
+stderr                            [--effort EFFORT] [--role-model ROLE=MODEL]
+stderr                            [--role-effort ROLE=EFFORT]
+stderr                            [--role-harness ROLE=HARNESS]
+stderr                            [--routing-config PATH] [--settings PATH]
+stderr                            [--allow-dirty-source] [--json]
+stderr                            {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+stderr workflow-controller: error: usage: --refresh cannot be combined with --check, --wait, --reserve, --renew, --release, --stream or --outcome
+exit 2
+$ usage --refresh --wait
+stderr usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR]
+stderr                            [--work-item WORK_ITEM]
+stderr                            [--workflow-manager WORKFLOW_MANAGER]
+stderr                            [--claude-binary CLAUDE_BINARY]
+stderr                            [--permission-mode PERMISSION_MODE]
+stderr                            [--timeout TIMEOUT] [--model MODEL]
+stderr                            [--effort EFFORT] [--role-model ROLE=MODEL]
+stderr                            [--role-effort ROLE=EFFORT]
+stderr                            [--role-harness ROLE=HARNESS]
+stderr                            [--routing-config PATH] [--settings PATH]
+stderr                            [--allow-dirty-source] [--json]
+stderr                            {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+stderr workflow-controller: error: usage: --refresh cannot be combined with --check, --wait, --reserve, --renew, --release, --stream or --outcome
+exit 2
+$ usage --refresh --check --reserve
+stderr usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR]
+stderr                            [--work-item WORK_ITEM]
+stderr                            [--workflow-manager WORKFLOW_MANAGER]
+stderr                            [--claude-binary CLAUDE_BINARY]
+stderr                            [--permission-mode PERMISSION_MODE]
+stderr                            [--timeout TIMEOUT] [--model MODEL]
+stderr                            [--effort EFFORT] [--role-model ROLE=MODEL]
+stderr                            [--role-effort ROLE=EFFORT]
+stderr                            [--role-harness ROLE=HARNESS]
+stderr                            [--routing-config PATH] [--settings PATH]
+stderr                            [--allow-dirty-source] [--json]
+stderr                            {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+stderr workflow-controller: error: usage: --refresh cannot be combined with --check, --wait, --reserve, --renew, --release, --stream or --outcome
+exit 2
+$ usage --refresh --renew t
+stderr usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR]
+stderr                            [--work-item WORK_ITEM]
+stderr                            [--workflow-manager WORKFLOW_MANAGER]
+stderr                            [--claude-binary CLAUDE_BINARY]
+stderr                            [--permission-mode PERMISSION_MODE]
+stderr                            [--timeout TIMEOUT] [--model MODEL]
+stderr                            [--effort EFFORT] [--role-model ROLE=MODEL]
+stderr                            [--role-effort ROLE=EFFORT]
+stderr                            [--role-harness ROLE=HARNESS]
+stderr                            [--routing-config PATH] [--settings PATH]
+stderr                            [--allow-dirty-source] [--json]
+stderr                            {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+stderr workflow-controller: error: usage: --refresh cannot be combined with --check, --wait, --reserve, --renew, --release, --stream or --outcome
+exit 2
+$ usage --refresh --release t
+stderr usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR]
+stderr                            [--work-item WORK_ITEM]
+stderr                            [--workflow-manager WORKFLOW_MANAGER]
+stderr                            [--claude-binary CLAUDE_BINARY]
+stderr                            [--permission-mode PERMISSION_MODE]
+stderr                            [--timeout TIMEOUT] [--model MODEL]
+stderr                            [--effort EFFORT] [--role-model ROLE=MODEL]
+stderr                            [--role-effort ROLE=EFFORT]
+stderr                            [--role-harness ROLE=HARNESS]
+stderr                            [--routing-config PATH] [--settings PATH]
+stderr                            [--allow-dirty-source] [--json]
+stderr                            {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+stderr workflow-controller: error: usage: --refresh cannot be combined with --check, --wait, --reserve, --renew, --release, --stream or --outcome
+exit 2
+$ usage --refresh --stream x
+stderr usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR]
+stderr                            [--work-item WORK_ITEM]
+stderr                            [--workflow-manager WORKFLOW_MANAGER]
+stderr                            [--claude-binary CLAUDE_BINARY]
+stderr                            [--permission-mode PERMISSION_MODE]
+stderr                            [--timeout TIMEOUT] [--model MODEL]
+stderr                            [--effort EFFORT] [--role-model ROLE=MODEL]
+stderr                            [--role-effort ROLE=EFFORT]
+stderr                            [--role-harness ROLE=HARNESS]
+stderr                            [--routing-config PATH] [--settings PATH]
+stderr                            [--allow-dirty-source] [--json]
+stderr                            {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+stderr workflow-controller: error: usage: --refresh cannot be combined with --check, --wait, --reserve, --renew, --release, --stream or --outcome
+exit 2
+$ usage --refresh --outcome ok
+stderr usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR]
+stderr                            [--work-item WORK_ITEM]
+stderr                            [--workflow-manager WORKFLOW_MANAGER]
+stderr                            [--claude-binary CLAUDE_BINARY]
+stderr                            [--permission-mode PERMISSION_MODE]
+stderr                            [--timeout TIMEOUT] [--model MODEL]
+stderr                            [--effort EFFORT] [--role-model ROLE=MODEL]
+stderr                            [--role-effort ROLE=EFFORT]
+stderr                            [--role-harness ROLE=HARNESS]
+stderr                            [--routing-config PATH] [--settings PATH]
+stderr                            [--allow-dirty-source] [--json]
+stderr                            {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+stderr workflow-controller: error: usage: --refresh cannot be combined with --check, --wait, --reserve, --renew, --release, --stream or --outcome
+exit 2
+$ usage --refresh --outcome not_started
+stderr usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR]
+stderr                            [--work-item WORK_ITEM]
+stderr                            [--workflow-manager WORKFLOW_MANAGER]
+stderr                            [--claude-binary CLAUDE_BINARY]
+stderr                            [--permission-mode PERMISSION_MODE]
+stderr                            [--timeout TIMEOUT] [--model MODEL]
+stderr                            [--effort EFFORT] [--role-model ROLE=MODEL]
+stderr                            [--role-effort ROLE=EFFORT]
+stderr                            [--role-harness ROLE=HARNESS]
+stderr                            [--routing-config PATH] [--settings PATH]
+stderr                            [--allow-dirty-source] [--json]
+stderr                            {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+stderr workflow-controller: error: usage: --refresh cannot be combined with --check, --wait, --reserve, --renew, --release, --stream or --outcome
+exit 2
+$ grep -o '"kind": *"[^"]*"' launched.jsonl; rm -f launched.jsonl

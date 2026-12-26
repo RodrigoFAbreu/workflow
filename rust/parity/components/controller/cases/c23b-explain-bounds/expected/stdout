@@ -1,0 +1,99 @@
+== one without progress
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+  the last job ended without progress; its worker reported: nothing to do here
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}, "last_worker_report": "nothing to do here"}
+exit 0
+== one, and the item moved
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+== two without progress
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (no_progress_repeated)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: no_progress_repeated: the last two jobs for plan.author on wi-1 (c23b-b and c23b-a) both ended without progress, so a third is not launched; read their records, then change the work item (take the action by hand, or fix what stops it) and the count restarts; the last worker reported: nothing to do here
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (no_progress_repeated)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "no_progress_repeated: the last two jobs for plan.author on wi-1 (c23b-b and c23b-a) both ended without progress, so a third is not launched; read their records, then change the work item (take the action by hand, or fix what stops it) and the count restarts; the last worker reported: nothing to do here", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== a round over the cap
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 9: disposition automatic, action plan.apply_review
+  evidence: protocol row 9: plan_needed (automatic)
+  evidence: protocol action: plan.apply_review
+reason: the item needs a plan
+next automatic action: /apply-plan-review wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 9: plan_needed (automatic)", "protocol action: plan.apply_review"], "automatic": true, "declined": false, "action": "/apply-plan-review wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "9", "disposition": "automatic", "action_id": "plan.apply_review", "state_identity": "sha256:aa", "route": "apply-plan-review", "alternatives": []}}
+exit 0
+== the local cap
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 9: disposition automatic, action plan.apply_review
+  evidence: protocol row 9: plan_needed (review_round_cap_reached)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: review_round_cap_reached: wi-1 is at plan review local round 6 and external round 1 (given by the Workflow as split counts); plan review local round 6 has reached the local round cap of 6 (review.local_round_cap), so plan.apply_review is not launched. The Controller never accepts at the cap itself; you can (1) raise the cap and re-run (`--review-local-round-cap N`, or the review.local_round_cap setting; the cap applies to one command, so the next plain run stops again at the next capped action, and `explain` shows the setting's cap, not a flag's); (2) accept at the cap with /approve-review, where the Workflow's gate is reachable (after a REVISE, with the confirmation it asks for); or (3) withdraw and re-scope with /milestone-plan wi-1
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 9: plan_needed (review_round_cap_reached)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "review_round_cap_reached: wi-1 is at plan review local round 6 and external round 1 (given by the Workflow as split counts); plan review local round 6 has reached the local round cap of 6 (review.local_round_cap), so plan.apply_review is not launched. The Controller never accepts at the cap itself; you can (1) raise the cap and re-run (`--review-local-round-cap N`, or the review.local_round_cap setting; the cap applies to one command, so the next plain run stops again at the next capped action, and `explain` shows the setting's cap, not a flag's); (2) accept at the cap with /approve-review, where the Workflow's gate is reachable (after a REVISE, with the confirmation it asks for); or (3) withdraw and re-scope with /milestone-plan wi-1", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "9", "disposition": "automatic", "action_id": "plan.apply_review", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== a cap of the settings
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 9: disposition automatic, action plan.apply_review
+  evidence: protocol row 9: plan_needed (review_round_cap_reached)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: review_round_cap_reached: wi-1 is at plan review local round 2 and external round 1 (given by the Workflow as split counts); plan review local round 2 has reached the local round cap of 2 (review.local_round_cap), so plan.apply_review is not launched. The Controller never accepts at the cap itself; you can (1) raise the cap and re-run (`--review-local-round-cap N`, or the review.local_round_cap setting; the cap applies to one command, so the next plain run stops again at the next capped action, and `explain` shows the setting's cap, not a flag's); (2) accept at the cap with /approve-review, where the Workflow's gate is reachable (after a REVISE, with the confirmation it asks for); or (3) withdraw and re-scope with /milestone-plan wi-1
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 9: plan_needed (review_round_cap_reached)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "review_round_cap_reached: wi-1 is at plan review local round 2 and external round 1 (given by the Workflow as split counts); plan review local round 2 has reached the local round cap of 2 (review.local_round_cap), so plan.apply_review is not launched. The Controller never accepts at the cap itself; you can (1) raise the cap and re-run (`--review-local-round-cap N`, or the review.local_round_cap setting; the cap applies to one command, so the next plain run stops again at the next capped action, and `explain` shows the setting's cap, not a flag's); (2) accept at the cap with /approve-review, where the Workflow's gate is reachable (after a REVISE, with the confirmation it asks for); or (3) withdraw and re-scope with /milestone-plan wi-1", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "9", "disposition": "automatic", "action_id": "plan.apply_review", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== the external cap
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (review_round_cap_reached)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+human gate -- what is required: review_round_cap_reached: wi-1 is at plan review local round 1 and external round 1 (given by the Workflow as split counts); plan review external round 1 has reached the external round cap of 1 (review.external_round_cap), so plan.review.external is not launched. The Controller never accepts at the cap itself; you can (1) raise the cap and re-run (`--review-external-round-cap N`, or the review.external_round_cap setting; the cap applies to one command, so the next plain run stops again at the next capped action, and `explain` shows the setting's cap, not a flag's); (2) accept at the cap with /approve-review, where the Workflow's gate is reachable (after a REVISE, with the confirmation it asks for); or (3) withdraw and re-scope with /milestone-plan wi-1
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "evidence": ["protocol row 14: awaiting_external_review (review_round_cap_reached)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "review_round_cap_reached: wi-1 is at plan review local round 1 and external round 1 (given by the Workflow as split counts); plan review external round 1 has reached the external round cap of 1 (review.external_round_cap), so plan.review.external is not launched. The Controller never accepts at the cap itself; you can (1) raise the cap and re-run (`--review-external-round-cap N`, or the review.external_round_cap setting; the cap applies to one command, so the next plain run stops again at the next capped action, and `explain` shows the setting's cap, not a flag's); (2) accept at the cap with /approve-review, where the Workflow's gate is reachable (after a REVISE, with the confirmation it asks for); or (3) withdraw and re-scope with /milestone-plan wi-1", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0

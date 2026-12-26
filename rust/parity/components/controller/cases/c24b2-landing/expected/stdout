@@ -1,0 +1,557 @@
+== the clone cannot be removed
+the record
+   '<JOB>' 'FINISHED' CodexCloneKept {}
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": [], "workflow_metadata": true}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "implementer": true, "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": null, "clone_kept": true, "commits": ["056b263a9285b10b7a2d0f2f364f1d96a964d229"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "056b263a9285b10b7a2d0f2f364f1d96a964d229", "tree_left": {"path": "<ROOT>/rt/worker/<JOB>/tree", "reason": "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/worker/<JOB>/tree'"}}, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 9
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "6a291c01af9c56c92d032dedac798b43dd0b525b", "tracked_changes": {}}
+   protocol: {"action_id": "implementation.checkpoint", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/milestone-implement wi-1", "declined": false, "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"], "kind": "slash_command", "reason": "ready", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": null, "duration_api_ms": null, "duration_ms": null, "effort": "high", "harness": "codex", "job_seconds": <TIME>, "model": "gpt-6.1-sol", "models": null, "problems": [{"kind": "no_stream", "path": null}], "results": 0, "role": "milestone-implement", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": null, "version": 1, "workflow_version": "2.12.0"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": 777, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": null, "owned_processes_seen": null, "permission_denials": null, "result_excerpt": "done", "session_id": null, "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout", "stop_reason": null, "stream_diagnosis": {"breach": [], "credentials": "unchanged", "detail": "", "harness": "codex", "readings": [{"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}], "subagents": [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}], "subtype": "success", "usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]}, "subtype": "success", "terminal_reason": null, "total_cost_usd": null}
+   worker_outcome: "SUCCESS"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "routing-config", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "milestone-implement", "single_agent": false, "sources": {"effort": "config-role", "harness": "config-role", "model": "config-role"}}
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>/events.jsonl", "format": "text", "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout"}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": 6, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "event": "codex_landing_started", "job_id": "<JOB>", "seq": 7, "tip": "056b263a9285b10b7a2d0f2f364f1d96a964d229", "v": 1}
+   {"at": "<TIME>", "commits": 1, "event": "codex_landed", "job_id": "<JOB>", "seq": 8, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 9, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file folder worker/<JOB>/bin
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/home
+file 644 worker/<JOB>/last-message.md
+   done
+file folder worker/<JOB>/scratch
+file folder worker/<JOB>/tmp
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
+work:056b263a9285b10b7a2d0f2f364f1d96a964d229
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+056b263a9285b10b7a2d0f2f364f1d96a964d229 commit\x09refs/heads/main
+bin
+codex-home
+home
+last-message.md
+scratch
+tmp
+tree
+sessions
+== the clone cannot be removed, and the worker fails
+the record
+   '<JOB>' 'FAILED' TransitionNotObservedError {}
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 9
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLANNING"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: {"action_id": "implementation.checkpoint", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: as before
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 3, "is_error": true, "num_turns": null, "owned_processes_seen": null, "permission_denials": null, "result_excerpt": "done", "session_id": null, "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout", "stop_reason": null, "stream_diagnosis": {"breach": [], "credentials": "unchanged", "detail": "codex exec exited 3", "harness": "codex", "readings": [{"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}], "subagents": [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}], "subtype": "non_zero_exit", "usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]}, "subtype": "non_zero_exit", "terminal_reason": null, "total_cost_usd": null}
+   worker_outcome: "FAILURE"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 3, "job_id": "<JOB>", "outcome": "FAILURE", "seq": 6, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "event": "codex_landing_started", "job_id": "<JOB>", "seq": 7, "tip": "056b263a9285b10b7a2d0f2f364f1d96a964d229", "v": 1}
+   {"at": "<TIME>", "commits": 1, "event": "codex_landed", "job_id": "<JOB>", "seq": 8, "v": 1}
+   {"at": "<TIME>", "event": "failed", "job_id": "<JOB>", "observed_phase_after": "PLANNING", "seq": 9, "transition_verified": false, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file folder worker/<JOB>/bin
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/home
+file 644 worker/<JOB>/last-message.md
+   done
+file folder worker/<JOB>/scratch
+file folder worker/<JOB>/tmp
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "describe", "args": []}
+work:056b263a9285b10b7a2d0f2f364f1d96a964d229
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+056b263a9285b10b7a2d0f2f364f1d96a964d229 commit\x09refs/heads/main
+bin
+codex-home
+home
+last-message.md
+scratch
+tmp
+tree
+sessions
+== the clone cannot be removed, and nothing is landed
+the record
+   '<JOB>' 'FINISHED' CodexCloneKept {}
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": [], "workflow_metadata": true}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "implementer": true, "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": "nothing_to_land", "clone_kept": true, "commits": [], "dirty": [], "moved": false, "outcome": "nothing", "ref_left": false, "tip": "6a291c01af9c56c92d032dedac798b43dd0b525b", "tree_left": {"path": "<ROOT>/rt/worker/<JOB>/tree", "reason": "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/worker/<JOB>/tree'"}}, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 8
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLANNING"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: {"action_id": "implementation.checkpoint", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "progress": "none", "protocol_version": "1.0", "reconcile": {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}
+   schema_version: 1
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: as before
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": null, "owned_processes_seen": null, "permission_denials": null, "result_excerpt": "done", "session_id": null, "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout", "stop_reason": null, "stream_diagnosis": {"breach": [], "credentials": "unchanged", "detail": "", "harness": "codex", "readings": [{"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}], "subagents": [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}], "subtype": "success", "usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]}, "subtype": "success", "terminal_reason": null, "total_cost_usd": null}
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": 6, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "commits": 0, "event": "codex_nothing_to_land", "job_id": "<JOB>", "seq": 7, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "observed_phase_after": "PLANNING", "seq": 8, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file folder worker/<JOB>/bin
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/home
+file 644 worker/<JOB>/last-message.md
+   done
+file folder worker/<JOB>/scratch
+file folder worker/<JOB>/tmp
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+bin
+codex-home
+home
+last-message.md
+scratch
+tmp
+tree
+sessions
+== a repository in the clone
+the record
+   '<JOB>' 'FAILED' CodexLandingRefused {}
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": [], "workflow_metadata": true}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "implementer": true, "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": "sandbox_breach", "clone_kept": true, "commits": [], "dirty": [], "message": "the launcher judged the run untrustworthy (the .git guard, the nested repository scan or the Codex build failed after the run)", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 7
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: {"action_id": "implementation.checkpoint", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   reconciliation_evidence: {"cause": "sandbox_breach", "clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "CodexLandingRefused", "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": "sandbox_breach", "clone_kept": true, "commits": [], "dirty": [], "message": "the launcher judged the run untrustworthy (the .git guard, the nested repository scan or the Codex build failed after the run)", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}, "message": "the launcher judged the run untrustworthy (the .git guard, the nested repository scan or the Codex build failed after the run)"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: as before
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": true, "num_turns": null, "owned_processes_seen": null, "permission_denials": null, "result_excerpt": "done", "session_id": null, "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout", "stop_reason": null, "stream_diagnosis": {"breach": ["nested: the worktree holds a nested git entry (sub/.git)"], "credentials": "unchanged", "detail": "", "harness": "codex", "readings": [{"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}], "subagents": [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}], "subtype": "sandbox_breach", "usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]}, "subtype": "sandbox_breach", "terminal_reason": null, "total_cost_usd": null}
+   worker_outcome: "FAILURE"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "FAILURE", "seq": 6, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "cause": "sandbox_breach", "error": "CodexLandingRefused", "event": "failed", "job_id": "<JOB>", "seq": 7, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+tree
+sessions
+== the build of Codex changed while it ran
+the record
+   '<JOB>' 'FAILED' CodexLandingRefused {}
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 7
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: as before
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: as before
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": true, "num_turns": null, "owned_processes_seen": null, "permission_denials": null, "result_excerpt": "done", "session_id": null, "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout", "stop_reason": null, "stream_diagnosis": {"breach": ["codex build: this build's digest is not recorded"], "credentials": "unchanged", "detail": "", "harness": "codex", "readings": [{"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}], "subagents": [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}], "subtype": "sandbox_breach", "usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]}, "subtype": "sandbox_breach", "terminal_reason": null, "total_cost_usd": null}
+   worker_outcome: "FAILURE"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "FAILURE", "seq": 6, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "cause": "sandbox_breach", "error": "CodexLandingRefused", "event": "failed", "job_id": "<JOB>", "seq": 7, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+tree
+sessions
+== the worker makes 201 commits
+the record
+   '<JOB>' 'FAILED' CodexLandingRefused {}
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": [], "workflow_metadata": true}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "implementer": true, "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": "too_many_commits", "clone_kept": true, "commits": [], "dirty": [], "message": "the range holds more than 200 commits", "moved": false, "outcome": "refused", "ref_left": false, "tip": "5f995c9c3347d5edbf53dc8b6f5f3458d49e27e4"}, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 7
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: {"cause": "too_many_commits", "clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "CodexLandingRefused", "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": "too_many_commits", "clone_kept": true, "commits": [], "dirty": [], "message": "the range holds more than 200 commits", "moved": false, "outcome": "refused", "ref_left": false, "tip": "5f995c9c3347d5edbf53dc8b6f5f3458d49e27e4"}, "message": "the range holds more than 200 commits"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: as before
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": null, "owned_processes_seen": null, "permission_denials": null, "result_excerpt": "done", "session_id": null, "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout", "stop_reason": null, "stream_diagnosis": {"breach": [], "credentials": "unchanged", "detail": "", "harness": "codex", "readings": [{"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}], "subagents": [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}], "subtype": "success", "usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]}, "subtype": "success", "terminal_reason": null, "total_cost_usd": null}
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": 6, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "cause": "too_many_commits", "error": "CodexLandingRefused", "event": "failed", "job_id": "<JOB>", "seq": 7, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+203
+== the folder of the Controller comes into the managed repository while the worker runs
+the record
+   '<JOB>' 'FAILED' CodexLandingRefused {}
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": [], "workflow_metadata": true}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "implementer": true, "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": "runtime_inside_managed", "clone_kept": true, "commits": [], "dirty": [], "message": "the Controller's runtime root lies inside the managed repository", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 7
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: {"cause": "runtime_inside_managed", "clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "CodexLandingRefused", "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": "runtime_inside_managed", "clone_kept": true, "commits": [], "dirty": [], "message": "the Controller's runtime root lies inside the managed repository", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}, "message": "the Controller's runtime root lies inside the managed repository"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: as before
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "ENDED"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": 6, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "<TIME>", "cause": "runtime_inside_managed", "error": "CodexLandingRefused", "event": "failed", "job_id": "<JOB>", "seq": 7, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+tree
+sessions

@@ -1,0 +1,8 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "a job that nobody looked at", "records": {"c24c2-a": {"base": "launched", "set": {}}}, "calls": [["step", "repo"], ["resume", "--abandon", "c24c2-a", "repo"], ["resume", "repo"], ["step", "repo"]]},
+  {"note": "its work item is gone", "records": {"c24c2-a": {"base": "launched", "set": {"work_item_id": "gone"}}}, "calls": [["step", "repo"], ["resume", "repo"], ["resume", "--abandon", "c24c2-a", "repo"], ["resume", "repo"], ["step", "repo"]]},
+  {"note": "an unknown status", "records": {"c24c2-a": {"base": "launched", "set": {"status": "WEIRD"}}}, "calls": [["step", "repo"], ["resume", "repo"], ["resume", "--abandon", "c24c2-a", "repo"], ["resume", "repo"], ["step", "repo"]]}
+ ]
+}

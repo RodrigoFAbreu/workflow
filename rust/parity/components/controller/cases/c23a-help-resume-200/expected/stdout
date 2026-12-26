@@ -1,0 +1,12 @@
+usage: workflow-controller resume [-h] [--abandon JOB_ID] [--acknowledge-unverifiable-worker] [--drain-timeout SECONDS] repo
+
+positional arguments:
+  repo
+
+options:
+  -h, --help            show this help message and exit
+  --abandon JOB_ID      mark the pending job file JOB_ID terminal instead of reconciling (the operator disposition for a job file `resume` cannot reconcile)
+  --acknowledge-unverifiable-worker
+                        with --abandon only: state that a worker whose liveness cannot be verified here is gone
+  --drain-timeout SECONDS
+                        bound this re-attach drain of a worker's owned processes (default: the worker.drain_detach_seconds setting)

@@ -1,0 +1,750 @@
+== Ctrl-C
+{"raised": "KeyboardInterrupt: "}
+said
+1 records
+   '<JOB>' 'INTERRUPTED' CodexWorkerInterrupted {"reconciled_this_call": true}
+said
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": [], "workflow_metadata": true}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "implementer": true, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 7
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLANNING"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "6a291c01af9c56c92d032dedac798b43dd0b525b", "tracked_changes": {}}
+   protocol: {"action_id": "implementation.checkpoint", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "protocol_version": "1.0", "reconcile": {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   reconciled_at: "<TIME>"
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "CodexWorkerInterrupted", "message": "the Controller was lost with the Codex worker running; nothing of its commits landed, and the clone is kept"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/milestone-implement wi-1", "declined": false, "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"], "kind": "slash_command", "reason": "ready", "task_addendum": null}
+   status: "INTERRUPTED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "routing-config", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "milestone-implement", "single_agent": false, "sources": {"effort": "config-role", "harness": "config-role", "model": "config-role"}}
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout"}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
+   {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": 6, "status": "INTERRUPTED", "v": 1}
+   {"at": "<TIME>", "clone": "<ROOT>/rt/worker/<JOB>/tree", "event": "codex_clone_named", "job_id": "<JOB>", "seq": 7, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+tree
+the child has a session of its own
+after Ctrl-C: no process has the tag, no copy of the credentials
+after the resume: no process has the tag, no copy of the credentials
+{"token": "secret"}
+== lost
+the Controller is lost
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 5
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: {"action_id": "implementation.checkpoint", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 755 worker/<JOB>/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 worker/<JOB>/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 worker/<JOB>/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 worker/<JOB>/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 600 worker/<JOB>/codex-home/auth.json
+   {"token": "rotated"}
+file 600 worker/<JOB>/codex-home/config.toml
+   # Written by the Controller for one worker job; never edited.
+   model_provider = "openai"
+   project_root_markers = [".git"]
+   default_permissions = "worker"
+   [permissions.worker.filesystem]
+   ":minimal" = "read"
+   "/bin" = "read"
+   "<ROOT>/opt/controller" = "read"
+   "<ROOT>/p/bin" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex/bin" = "read"
+   "<ROOT>/py" = "read"
+   "<ROOT>/py/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/scratch" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/config" = "read"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/hooks" = "read"
+   "<ROOT>/sys/usr" = "read"
+   [permissions.worker.network]
+   enabled = false
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/home
+file folder worker/<JOB>/scratch/fake-logs
+file folder worker/<JOB>/scratch/tmp
+file folder worker/<JOB>/tmp
+file folder worker/<JOB>/tree
+then said
+then 1 records
+then    '<JOB>' 'INTERRUPTED' CodexWorkerInterrupted {"reconciled_this_call": true}
+then said
+then gone worker/<JOB>/bin/claude
+then gone worker/<JOB>/bin/codex
+then gone worker/<JOB>/bin/gh
+then gone worker/<JOB>/bin/ssh
+then gone worker/<JOB>/codex-home/auth.json
+then gone worker/<JOB>/codex-home/config.toml
+then gone worker/<JOB>/home
+then gone worker/<JOB>/scratch/fake-logs
+then gone worker/<JOB>/scratch/tmp
+then gone worker/<JOB>/tmp
+then file 644 jobs/<JOB>.json
+then    event_seq: 7
+then    observed_phase_after: "PLANNING"
+then    protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+then    reconciled_at: "<TIME>"
+then    reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "CodexWorkerInterrupted", "message": "the Controller was lost with the Codex worker running; nothing of its commits landed, and the clone is kept"}
+then    status: "INTERRUPTED"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+then    {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+then    {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": 6, "status": "INTERRUPTED", "v": 1}
+then    {"at": "<TIME>", "clone": "<ROOT>/rt/worker/<JOB>/tree", "event": "codex_clone_named", "job_id": "<JOB>", "seq": 7, "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+tree
+the child has a session of its own
+after the loss: the worker and its child have the tag, a copy of the credentials
+after the resume: no process has the tag, no copy of the credentials
+{"token": "rotated"}
+== lost, and the record says another namespace
+the Controller is lost
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 5
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 755 worker/<JOB>/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 worker/<JOB>/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 worker/<JOB>/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 worker/<JOB>/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 600 worker/<JOB>/codex-home/auth.json
+   {"token": "rotated"}
+file 600 worker/<JOB>/codex-home/config.toml
+   # Written by the Controller for one worker job; never edited.
+   model_provider = "openai"
+   project_root_markers = [".git"]
+   default_permissions = "worker"
+   [permissions.worker.filesystem]
+   ":minimal" = "read"
+   "/bin" = "read"
+   "<ROOT>/opt/controller" = "read"
+   "<ROOT>/p/bin" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex/bin" = "read"
+   "<ROOT>/py" = "read"
+   "<ROOT>/py/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/scratch" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/config" = "read"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/hooks" = "read"
+   "<ROOT>/sys/usr" = "read"
+   [permissions.worker.network]
+   enabled = false
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/home
+file folder worker/<JOB>/scratch/fake-logs
+file folder worker/<JOB>/scratch/tmp
+file folder worker/<JOB>/tmp
+file folder worker/<JOB>/tree
+then said
+then said
+then refused LifecycleWorkerUnverifiableError: job <JOB>'s Codex worker process cannot be judged from here: Job <JOB>'s recorded worker cannot be verified from here: same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container. Recorded context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='pid:[4026539999]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon <JOB> --acknowledge-unverifiable-worker <ROOT>/repo`.
+then    job_id: "<JOB>"
+then    worker_liveness: {"verdict": "unverifiable", "row": "same_boot", "reason": "same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": <N>, "pgid": <N>, "start_ticks": <N>, "boot_id": "<boot_id>", "pid_namespace": "pid:[4026539999]", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+then said
+then refused PendingJobReconciliationError: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job <JOB> (LAUNCHED: not yet reconciled, and held: Job <JOB>'s recorded worker cannot be verified from here: same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container. Recorded context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='pid:[4026539999]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon <JOB> --acknowledge-unverifiable-worker <ROOT>/repo`.) -- clear it with `workflow-controller resume <ROOT>/repo`
+then    pending_jobs: [{"job_id": "<JOB>", "status": "LAUNCHED", "clearing_command": "workflow-controller resume <ROOT>/repo"}]
+then said
+then file 644 jobs/<JOB>.json
+then    NOT CANONICAL
+then    worker_process.pid_namespace: "pid:[4026539999]"
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+bin
+codex-home
+home
+scratch
+tmp
+tree
+the child has a session of its own
+before the resume: the worker and its child have the tag, a copy of the credentials
+after the resume: each of them still runs, a copy of the credentials
+after the step: each of them still runs, a copy of the credentials
+{"token": "secret"}
+== lost, and the record does not say its process
+the Controller is lost
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 5
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 755 worker/<JOB>/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 worker/<JOB>/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 worker/<JOB>/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 worker/<JOB>/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 600 worker/<JOB>/codex-home/auth.json
+   {"token": "rotated"}
+file 600 worker/<JOB>/codex-home/config.toml
+   # Written by the Controller for one worker job; never edited.
+   model_provider = "openai"
+   project_root_markers = [".git"]
+   default_permissions = "worker"
+   [permissions.worker.filesystem]
+   ":minimal" = "read"
+   "/bin" = "read"
+   "<ROOT>/opt/controller" = "read"
+   "<ROOT>/p/bin" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex/bin" = "read"
+   "<ROOT>/py" = "read"
+   "<ROOT>/py/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/scratch" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/config" = "read"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/hooks" = "read"
+   "<ROOT>/sys/usr" = "read"
+   [permissions.worker.network]
+   enabled = false
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/home
+file folder worker/<JOB>/scratch/fake-logs
+file folder worker/<JOB>/scratch/tmp
+file folder worker/<JOB>/tmp
+file folder worker/<JOB>/tree
+then said
+then 1 records
+then    '<JOB>' 'INTERRUPTED' CodexWorkerInterrupted {"reconciled_this_call": true}
+then said
+then gone worker/<JOB>/bin/claude
+then gone worker/<JOB>/bin/codex
+then gone worker/<JOB>/bin/gh
+then gone worker/<JOB>/bin/ssh
+then gone worker/<JOB>/codex-home/auth.json
+then gone worker/<JOB>/codex-home/config.toml
+then gone worker/<JOB>/home
+then gone worker/<JOB>/scratch/fake-logs
+then gone worker/<JOB>/scratch/tmp
+then gone worker/<JOB>/tmp
+then file 644 jobs/<JOB>.json
+then    event_seq: 7
+then    observed_phase_after: "PLANNING"
+then    protocol.reconcile: as before
+then    reconciled_at: "<TIME>"
+then    reconciliation_evidence: as before
+then    status: "INTERRUPTED"
+then    without worker_process
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+then    {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+then    {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": 6, "status": "INTERRUPTED", "v": 1}
+then    {"at": "<TIME>", "clone": "<ROOT>/rt/worker/<JOB>/tree", "event": "codex_clone_named", "job_id": "<JOB>", "seq": 7, "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+tree
+the child has a session of its own
+after the resume: no process has the tag, no copy of the credentials
+{"token": "rotated"}
+== lost, and its processes ended
+the Controller is lost
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 5
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 755 worker/<JOB>/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 worker/<JOB>/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 worker/<JOB>/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 worker/<JOB>/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 600 worker/<JOB>/codex-home/auth.json
+   {"token": "rotated"}
+file 600 worker/<JOB>/codex-home/config.toml
+   # Written by the Controller for one worker job; never edited.
+   model_provider = "openai"
+   project_root_markers = [".git"]
+   default_permissions = "worker"
+   [permissions.worker.filesystem]
+   ":minimal" = "read"
+   "/bin" = "read"
+   "<ROOT>/opt/controller" = "read"
+   "<ROOT>/p/bin" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex/bin" = "read"
+   "<ROOT>/py" = "read"
+   "<ROOT>/py/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/scratch" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/config" = "read"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/hooks" = "read"
+   "<ROOT>/sys/usr" = "read"
+   [permissions.worker.network]
+   enabled = false
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/home
+file folder worker/<JOB>/scratch/fake-logs
+file folder worker/<JOB>/scratch/tmp
+file folder worker/<JOB>/tmp
+file folder worker/<JOB>/tree
+then said
+then said
+then 1 records
+then    '<JOB>' 'INTERRUPTED' CodexWorkerInterrupted {"reconciled_this_call": true}
+then said
+then gone worker/<JOB>/bin/claude
+then gone worker/<JOB>/bin/codex
+then gone worker/<JOB>/bin/gh
+then gone worker/<JOB>/bin/ssh
+then gone worker/<JOB>/codex-home/auth.json
+then gone worker/<JOB>/codex-home/config.toml
+then gone worker/<JOB>/home
+then gone worker/<JOB>/scratch/fake-logs
+then gone worker/<JOB>/scratch/tmp
+then gone worker/<JOB>/tmp
+then file 644 jobs/<JOB>.json
+then    event_seq: 7
+then    observed_phase_after: "PLANNING"
+then    protocol.reconcile: as before
+then    reconciled_at: "<TIME>"
+then    reconciliation_evidence: as before
+then    status: "INTERRUPTED"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+then    {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+then    {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": 6, "status": "INTERRUPTED", "v": 1}
+then    {"at": "<TIME>", "clone": "<ROOT>/rt/worker/<JOB>/tree", "event": "codex_clone_named", "job_id": "<JOB>", "seq": 7, "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+tree
+the child has a session of its own
+after their end: no process has the tag, a copy of the credentials
+after the resume: no process has the tag, no copy of the credentials
+{"token": "rotated"}
+== lost, and the operator signed in again
+the Controller is lost
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 5
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 755 worker/<JOB>/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 worker/<JOB>/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 worker/<JOB>/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 worker/<JOB>/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/worker/<JOB>/scratch/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 600 worker/<JOB>/codex-home/auth.json
+   {"token": "rotated"}
+file 600 worker/<JOB>/codex-home/config.toml
+   # Written by the Controller for one worker job; never edited.
+   model_provider = "openai"
+   project_root_markers = [".git"]
+   default_permissions = "worker"
+   [permissions.worker.filesystem]
+   ":minimal" = "read"
+   "/bin" = "read"
+   "<ROOT>/opt/controller" = "read"
+   "<ROOT>/p/bin" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex/bin" = "read"
+   "<ROOT>/py" = "read"
+   "<ROOT>/py/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/bin" = "read"
+   "<ROOT>/rt/worker/<JOB>/scratch" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git" = "write"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/config" = "read"
+   "<ROOT>/rt/worker/<JOB>/tree/.git/hooks" = "read"
+   "<ROOT>/sys/usr" = "read"
+   [permissions.worker.network]
+   enabled = false
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/home
+file folder worker/<JOB>/scratch/fake-logs
+file folder worker/<JOB>/scratch/tmp
+file folder worker/<JOB>/tmp
+file folder worker/<JOB>/tree
+then said
+then 1 records
+then    '<JOB>' 'INTERRUPTED' CodexWorkerInterrupted {"reconciled_this_call": true}
+then said
+then gone worker/<JOB>/bin/claude
+then gone worker/<JOB>/bin/codex
+then gone worker/<JOB>/bin/gh
+then gone worker/<JOB>/bin/ssh
+then gone worker/<JOB>/codex-home/auth.json
+then gone worker/<JOB>/codex-home/config.toml
+then gone worker/<JOB>/home
+then gone worker/<JOB>/scratch/fake-logs
+then gone worker/<JOB>/scratch/tmp
+then gone worker/<JOB>/tmp
+then file 644 jobs/<JOB>.json
+then    event_seq: 7
+then    observed_phase_after: "PLANNING"
+then    protocol.reconcile: as before
+then    reconciled_at: "<TIME>"
+then    reconciliation_evidence: as before
+then    status: "INTERRUPTED"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+then    {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+then    {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": 6, "status": "INTERRUPTED", "v": 1}
+then    {"at": "<TIME>", "clone": "<ROOT>/rt/worker/<JOB>/tree", "event": "codex_clone_named", "job_id": "<JOB>", "seq": 7, "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+tree
+the child has a session of its own
+after the resume: no process has the tag, no copy of the credentials
+{"token": "of the operator"}

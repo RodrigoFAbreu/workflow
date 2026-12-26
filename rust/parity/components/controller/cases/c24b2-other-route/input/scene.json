@@ -1,0 +1,34 @@
+{
+ "common": {
+  "asks": "apply-implementation",
+  "given": {
+   "routes": {
+    "schema_version": 1,
+    "roles": {
+     "apply-implementation-review": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+     }
+    }
+   },
+   "admit": "$root/p/bin/codex"
+  },
+  "sh": null,
+  "look": "cd repo; git log --format=%s; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+  "files": {},
+  "carried": "impl",
+  "workflow": {
+   ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+  }
+ },
+ "runs": [
+  {
+   "note": "a claim of the item, and a file that is not committed",
+   "late": "mkdir -p repo/.git/ai-workflow/checkpoint-claims && echo '{}' > repo/.git/ai-workflow/checkpoint-claims/$(printf wi-1 | sha256sum | cut -c1-64).json",
+   "codex": "worked x impl; echo half > half.txt; echo done > \"$say\"\n"
+  }
+ ]
+}

@@ -517,26 +517,29 @@ fn a_failing_anchor_writes_to_neither_descriptor() {
         .create_new(true)
         .open(&path);
     let lifecycle = options.unwrap();
-    // The anchor ends with an error at its first check: the worker's name is not UTF-8.
-    let script = "printf '\\377' > /proc/$$/comm; echo $$; read line";
-    let mut command = sh(script);
+    let mut command = sh("echo $$; read line");
     command.stdin(Stdio::piped());
     let (mut worker, _) = listing(command);
+    // The anchor ends with an error at its first check: the worker's name is not UTF-8. A mount shows
+    // that to this namespace alone. Every other scan of the machine would find a real name.
+    let line = dir.0.join("stat");
+    fs::write(&line, b"1 (\xff) S 1 1 1\n").unwrap();
+    let stat = proc().join(worker.id().to_string()).join("stat");
+    let mut mount = Command::new("mount");
+    let mounted = mount.arg("--bind").args([&line, &stat]).status();
+    assert!(mounted.unwrap().success());
+    let timing = Timing {
+        anchor_poll_seconds: 0.05,
+        ..Timing::default()
+    };
     let process = WorkerProcess {
         start_ticks: None,
         ..capture_worker_process(proc(), id(&worker))
     };
     let (mut read, write) = io::pipe().unwrap();
     let missing = dir.0.join("no-supervisor.lock");
-    let mut anchor = spawn_anchor(
-        &write,
-        &process,
-        TAG,
-        &missing,
-        Some(&lifecycle),
-        &Timing::default(),
-    )
-    .unwrap();
+    let mut anchor =
+        spawn_anchor(&write, &process, TAG, &missing, Some(&lifecycle), &timing).unwrap();
     drop(write);
     let mut written = Vec::new();
     read.read_to_end(&mut written).unwrap();

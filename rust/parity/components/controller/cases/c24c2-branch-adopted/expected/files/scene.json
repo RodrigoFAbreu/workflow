@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n", "policy": [[["milestone_branches", "enabled"], true], [["milestone_branches", "pull_request", "merge_method"], "squash"]], "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": "wi-1", "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {}, "base_commit": "$head"}}}}},
+ "runs": [
+  {"note": "on the branch", "calls": [{"sh": "git clone -q --bare repo origin.git && cd repo && git remote add origin ../origin.git && git fetch -q origin"}, {"sh": "git -C repo switch -q -c milestone/wi-1"}, ["step", "repo"], ["status"], ["inspect", "repo"]]},
+  {"note": "on the trunk", "calls": [{"sh": "git clone -q --bare repo origin.git && cd repo && git remote add origin ../origin.git && git fetch -q origin"}, ["step", "repo"], ["status"], ["inspect", "repo"]]}
+ ]
+}

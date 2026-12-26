@@ -1,0 +1,35 @@
+{
+  "id": "c23a-usage-explain-mode",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "explain",
+      "x",
+      "--review-mode",
+      "loud"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "explain",
+      "x",
+      "--review-mode",
+      "loud"
+    ]
+  },
+  "cwd_tree": true
+}

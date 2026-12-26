@@ -1,0 +1,15 @@
+{
+ "common": {"calls": [["inspect", "repo"], ["--json", "inspect", "repo"]]},
+ "runs": [
+  {"note": "a policy", "policy": true},
+  {"note": "a policy, and no item", "policy": true, "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {}}}},
+  {"note": "bound", "binding": {}},
+  {"note": "bound, and no item", "binding": {}, "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {}}}},
+  {"note": "a draft that is behind", "binding": {"state": "PR_OPEN", "pr": {"number": 12, "url": "https://github.com/owner/name/pull/12", "draft": true, "is_draft": true, "head_oid": "$head"}, "last_observation": {"tip": "$head", "remote_branch": "$head", "remote_trunk": "$head", "observed_at": "2026-01-02T03:09:00Z", "fresh": false, "behind": 2}}},
+  {"note": "a pull request that is ready", "binding": {"state": "READY", "pr": {"number": 12, "url": "https://github.com/owner/name/pull/12", "draft": false, "is_draft": false, "head_oid": "$head"}, "last_observation": {"tip": "$head", "remote_branch": "$head", "remote_trunk": "$head", "observed_at": "2026-01-02T03:09:00Z", "fresh": true, "behind": 0}}},
+  {"note": "merged", "binding": {"state": "MERGED_SQUASHED", "pr": {"number": 12, "url": "https://github.com/owner/name/pull/12", "draft": true, "is_draft": true, "head_oid": "$head"}, "merge": {"state": "accepted", "head": "$head", "attempts": 1}, "release": {"state": "PUBLISHED", "tag": "v1.0.0", "version": "1.0.0", "url": "https://github.com/x"}}},
+  {"note": "another branch", "binding": {}, "calls": [{"sh": "git -C repo switch -q main"}, ["inspect", "repo"], ["--json", "inspect", "repo"]]},
+  {"note": "a policy that nobody can read", "policy": true, "calls": [{"sh": "cd repo && echo '{' > .workflow-controller/policy.json && git commit -qam Bad"}, ["inspect", "repo"], ["--json", "inspect", "repo"]]},
+  {"note": "a damaged binding", "binding": {}, "calls": [{"sh": "for f in rt/repositories/*/milestones/*.json; do echo '{' > $f; done"}, ["inspect", "repo"], ["--json", "inspect", "repo"]]}
+ ]
+}

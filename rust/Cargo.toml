@@ -23,3 +23,7 @@ overflow-checks = true
 [workspace.dependencies]
 serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
 sha2 = "=0.10.9"
+
+# The Controller hashes its own program, which is large in a debug build.
+[profile.dev.package.sha2]
+opt-level = 3

@@ -1,0 +1,9 @@
+{
+ "common": {"claude": "exit 0\n", "files": {"rt/handoff.json": {"schema_version": 1, "running": {"generation": 1}, "approved": {"generation": 2}}}, "calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "an action", "calls": [["step", "repo"], ["--json", "step", "repo"], ["run", "repo"]]},
+  {"note": "a gate", "flow": {"next-action": [{"result": {"disposition": "human_gate", "action": {"id": "plan.approve", "invocation": "/approve-review plan wi-1", "worker": {"role": "user", "user_only": true}}, "reason": {"code": "plan_needed", "remedy": "read the plan", "text": "a person approves"}, "satisfied_by": "approval"}}]}},
+  {"note": "nothing is left", "flow": {"next-action": [{"result": {"row": "40", "disposition": "complete", "action": null, "reason": {"code": "milestone_complete", "text": "it is done"}}}]}},
+  {"note": "a file that is no JSON", "files": {"rt/handoff.json": "{"}}
+ ]
+}

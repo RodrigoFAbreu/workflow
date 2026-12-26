@@ -1,0 +1,31 @@
+{
+  "id": "c24h-merge-released",
+  "kind": "cli",
+  "note": "A run waits at the pull request until it can merge it and until its release is there: the hub is told of the merge once, of the release once, and of the end of the run.",
+  "cwd_tree": true,
+  "timeout": 600,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/merge_notice_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/merge_notice_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

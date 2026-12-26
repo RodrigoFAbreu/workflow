@@ -1,0 +1,74 @@
+== a check fails
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+  evidence: protocol verify (workflow_unhealthy)
+  evidence: verify state_valid: fail: no registry
+  evidence: verify git: warn: old
+reason: PLANNING: workflow_unhealthy: state_valid: no registry; git: warn: old
+human gate -- what is required: workflow_unhealthy: the Workflow's verify reports the repository unhealthy (state_valid: no registry; git: warn: old); nothing is launched. A failing state_valid can be transient (a planning worker interrupted after routing the item and before writing its registry); installation_release_matches is expected to pass on a real target, whose scripts and installation record agree. Repair the failing checks it names (the `warn` checks are advisory), then re-run
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol verify (workflow_unhealthy)", "verify state_valid: fail: no registry", "verify git: warn: old"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: workflow_unhealthy: state_valid: no registry; git: warn: old", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "workflow_unhealthy: the Workflow's verify reports the repository unhealthy (state_valid: no registry; git: warn: old); nothing is launched. A failing state_valid can be transient (a planning worker interrupted after routing the item and before writing its registry); installation_release_matches is expected to pass on a real target, whose scripts and installation record agree. Repair the failing checks it names (the `warn` checks are advisory), then re-run", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
+== a check warns
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+  evidence: verify git: warn: old
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author", "verify git: warn: old"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+== no cause
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+  evidence: protocol verify (workflow_unhealthy)
+reason: PLANNING: workflow_unhealthy: no check names a cause
+human gate -- what is required: workflow_unhealthy: the Workflow's verify reports the repository unhealthy (no check names a cause); nothing is launched. A failing state_valid can be transient (a planning worker interrupted after routing the item and before writing its registry); installation_release_matches is expected to pass on a real target, whose scripts and installation record agree. Repair the failing checks it names (the `warn` checks are advisory), then re-run
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol verify (workflow_unhealthy)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: workflow_unhealthy: no check names a cause", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "workflow_unhealthy: the Workflow's verify reports the repository unhealthy (no check names a cause); nothing is launched. A failing state_valid can be transient (a planning worker interrupted after routing the item and before writing its registry); installation_release_matches is expected to pass on a real target, whose scripts and installation record agree. Repair the failing checks it names (the `warn` checks are advisory), then re-run", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
+== a refusal
+$ explain repo
+lifecycle lock: free
+stderr error: protocol next-action was refused (invalid_state): the state is odd
+exit 20
+$ --json explain repo
+stderr error: protocol next-action was refused (invalid_state): the state is odd
+exit 20
+== no JSON
+$ explain repo
+lifecycle lock: free
+stderr error: protocol next-action exited 0 and stdout is not exactly one JSON document (Expecting value: line 1 column 1 (char 0)); stderr: (empty)
+exit 20
+$ --json explain repo
+stderr error: protocol next-action exited 0 and stdout is not exactly one JSON document (Expecting value: line 1 column 1 (char 0)); stderr: (empty)
+exit 20
+== a missing field
+$ explain repo
+lifecycle lock: free
+stderr error: protocol next-action gave an answer outside the protocol: $: missing required property 'protocol'
+exit 20
+$ --json explain repo
+stderr error: protocol next-action gave an answer outside the protocol: $: missing required property 'protocol'
+exit 20
+== the outputs
+$ explain repo (stdout closed)
+stderr Exception ignored while flushing sys.stdout:
+stderr BrokenPipeError: [Errno 32] Broken pipe
+exit 120
+$ --json explain repo (stdout full)
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120

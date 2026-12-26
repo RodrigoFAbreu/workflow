@@ -1,0 +1,6 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "a step that failed", "clock": true, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "claude": "turn; eof; echo no >&2; exit 3\n", "calls": [{"args": ["step", "repo"], "runtime_dir": false, "env": {"WORKFLOW_CONTROLLER_HOME": "$root/rt"}}, {"args": ["follow", "repo"], "runtime_dir": false, "env": {"WORKFLOW_CONTROLLER_HOME": "$root/rt"}}, {"args": ["follow", "--run", "$id1", "--from-start", "repo"], "runtime_dir": false, "env": {"WORKFLOW_CONTROLLER_HOME": "$root/rt"}}]}
+ ]
+}

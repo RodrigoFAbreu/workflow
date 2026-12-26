@@ -1,0 +1,88 @@
+== files
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 5 recorded
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 5, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== records without fields
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 3 recorded
+  c23b-b None no command (work item none): age unknown
+handoff: none
+active:
+  job c23b-b (None, no command, work item none, target None, started None): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow None
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "no worker recorded", "command": null, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow None", "job_id": "c23b-b", "liveness": null, "started_at": null, "status": null, "target_repo": null, "work_item_id": null}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 3, "recent": [{"age_seconds": null, "command": null, "cost_usd": null, "created_at": null, "finished": false, "job_id": "c23b-b", "status": null, "wall_seconds": null, "work_item_id": null}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== fields of other types
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a 5 no command (work item none): age unknown
+handoff: none
+active:
+  job c23b-a (5, no command, work item none, target /r, started []): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow /r
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "no worker recorded", "command": null, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow /r", "job_id": "c23b-a", "liveness": null, "started_at": [], "status": 5, "target_repo": "/r", "work_item_id": 0}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": null, "command": null, "cost_usd": null, "created_at": [], "finished": false, "job_id": "c23b-a", "status": 5, "wall_seconds": null, "work_item_id": 0}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== a list as job_id
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== a status that is a list
+$ status
+stderr TypeError: cannot use 'list' as a set element (unhashable type: 'list')
+exit 1
+$ --json status
+stderr TypeError: cannot use 'list' as a set element (unhashable type: 'list')
+exit 1
+== the folder of the jobs is a file
+$ rmdir rt/jobs; echo x > rt/jobs
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== a link
+$ echo '{"job_id": "c23b-l", "status": "FINISHED"}' > o; ln -s ../../o rt/jobs/c23b-l.json
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-l FINISHED no command (work item none): wall unknown
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": null, "command": null, "cost_usd": null, "created_at": null, "finished": true, "job_id": "c23b-l", "status": "FINISHED", "wall_seconds": null, "work_item_id": null}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0

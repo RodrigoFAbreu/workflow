@@ -1,0 +1,61 @@
+== a full window
+$ usage --check
+stderr workflow-controller: usage: usage.enabled is false: nothing was evaluated or reserved
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+$ --json usage --check
+{"decision": "go", "forecast": null, "hold": null, "message": null, "notes": ["usage.enabled is false: nothing was evaluated or reserved", "repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 0
+$ usage --check --reserve
+stderr workflow-controller: usage: usage.enabled is false: nothing was evaluated or reserved
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+$ usage --wait
+stderr workflow-controller: usage: usage.enabled is false: nothing was evaluated or reserved
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+$ usage
+claude:
+  five-hour: 80% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+== a damaged record
+$ usage --check --reserve
+stderr workflow-controller: usage: usage.enabled is false: nothing was evaluated or reserved
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+$ usage
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   error: "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget"
+   event: "usage_record_unreadable"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: null
+   window: null
+== no repository
+$ usage --check --repo missing
+stderr error: missing is not a Git repository (or none of its parents is): fatal: cannot change to 'missing': No such file or directory
+exit 20

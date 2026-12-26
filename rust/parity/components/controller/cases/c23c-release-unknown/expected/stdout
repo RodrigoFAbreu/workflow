@@ -1,0 +1,113 @@
+== text
+$ usage --release nobody
+stderr error: the token nobody is unknown; nothing was accounted
+exit 1
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_complete_unknown_token"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: "nobody"
+   window: null
+changed rt/usage.json 644
+$ usage --release nobody --outcome not_started
+stderr error: the token nobody is unknown; nothing was accounted
+exit 1
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_unknown_token", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "nobody", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_unknown_token", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "nobody", "window": null}
+changed rt/usage.json 644
+== JSON
+$ --json usage --release nobody
+{"message": "the token nobody is unknown; nothing was accounted", "reason": "unknown_token", "status": "noop", "token": "nobody"}
+exit 1
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_complete_unknown_token"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: "nobody"
+   window: null
+changed rt/usage.json 644
+== empty
+$ usage --release
+stderr error: the token  is unknown; nothing was accounted
+exit 1
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_complete_unknown_token"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: ""
+   window: null
+changed rt/usage.json 644
+$ usage --release=
+stderr error: the token  is unknown; nothing was accounted
+exit 1
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_unknown_token", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_unknown_token", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "", "window": null}
+changed rt/usage.json 644
+== the first letters of one
+$ usage --release aaaaaaaa
+stderr error: the token aaaaaaaa is unknown; nothing was accounted
+exit 1
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_complete_unknown_token"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: "aaaaaaaa"
+   window: null
+changed rt/usage.json 644
+$ usage --release AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+stderr error: the token AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA is unknown; nothing was accounted
+exit 1
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_unknown_token", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "aaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_unknown_token", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "window": null}
+changed rt/usage.json 644
+== no record
+$ usage --release nobody
+stderr error: the token nobody is unknown; nothing was accounted
+exit 1
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_complete_unknown_token"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: "nobody"
+   window: null
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2

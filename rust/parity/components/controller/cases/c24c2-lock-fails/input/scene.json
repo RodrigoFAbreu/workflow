@@ -1,0 +1,6 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "the folder of Git cannot be opened", "records": {"c24c2-a": {"base": "launched", "set": {}}}, "flow": {"describe": [{"sh": "chmod 300 repo/.git", "result": {}}]}, "calls": [{"args": ["step", "repo"], "after": "chmod 700 repo/.git"}, {"args": ["resume", "repo"], "after": "chmod 700 repo/.git"}, {"args": ["resume", "--abandon", "c24c2-a", "repo"], "after": "chmod 700 repo/.git"}, {"sh": "ls rt/jobs; python3 lost.py seen"}]}
+ ]
+}

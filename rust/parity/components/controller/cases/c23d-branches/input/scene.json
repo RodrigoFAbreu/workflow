@@ -1,0 +1,11 @@
+{
+ "common": {"claude": "turn; eof\n", "calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "a policy without branches", "policy": true},
+  {"note": "a policy that contradicts itself", "policy": [[["milestone_branches", "enabled"], true]]},
+  {"note": "no remote", "policy": [[["milestone_branches", "enabled"], true], [["milestone_branches", "pull_request", "merge_method"], "squash"]], "calls": [{"sh": "cd repo && sed -i \"0,/\\\"work_item_id\\\": \\\"wi-1\\\"/s//&, \\\"base_commit\\\": \\\"$(git rev-parse HEAD)\\\"/\" docs/ai-workflow/WORKFLOW_STATE.json && GIT_AUTHOR_DATE='2026-01-02T03:00:00Z' GIT_COMMITTER_DATE='2026-01-02T03:00:00Z' git -c user.name=t -c user.email=t@example.com commit -qam Base"}, ["step", "repo"]]},
+  {"note": "a bind", "policy": [[["milestone_branches", "enabled"], true], [["milestone_branches", "pull_request", "merge_method"], "squash"]], "calls": [{"sh": "cd repo && sed -i \"0,/\\\"work_item_id\\\": \\\"wi-1\\\"/s//&, \\\"base_commit\\\": \\\"$(git rev-parse HEAD)\\\"/\" docs/ai-workflow/WORKFLOW_STATE.json && GIT_AUTHOR_DATE='2026-01-02T03:00:00Z' GIT_COMMITTER_DATE='2026-01-02T03:00:00Z' git -c user.name=t -c user.email=t@example.com commit -qam Base"}, {"sh": "git clone -q --bare repo origin.git && cd repo && git remote add origin ../origin.git && git fetch -q origin"}, ["step", "repo"]]},
+  {"note": "closed", "binding": {"state": "PR_CLOSED_UNMERGED", "pr": {"number": 12, "url": "https://github.com/owner/name/pull/12", "is_draft": false, "head_oid": "$head"}}, "sh": "cat > bin/gh <<'E'\n#!/bin/sh\ncat <<'F'\n{\"number\": 12, \"state\": \"CLOSED\", \"isDraft\": false, \"headRefName\": \"milestone/wi-1\", \"headRefOid\": \"0000000000000000000000000000000000000000\", \"baseRefName\": \"main\", \"isCrossRepository\": false, \"url\": \"https://github.com/owner/name/pull/12\", \"mergedAt\": null, \"mergeCommit\": null, \"title\": \"t\", \"body\": \"b\", \"mergeStateStatus\": \"CLEAN\"}\nF\nE\n"},
+  {"note": "abandoned", "binding": {"state": "ABANDONED"}}
+ ]
+}

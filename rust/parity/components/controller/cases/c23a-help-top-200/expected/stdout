@@ -1,0 +1,38 @@
+usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR] [--work-item WORK_ITEM] [--workflow-manager WORKFLOW_MANAGER] [--claude-binary CLAUDE_BINARY]
+                           [--permission-mode PERMISSION_MODE] [--timeout TIMEOUT] [--model MODEL] [--effort EFFORT] [--role-model ROLE=MODEL] [--role-effort ROLE=EFFORT]
+                           [--role-harness ROLE=HARNESS] [--routing-config PATH] [--settings PATH] [--allow-dirty-source] [--json]
+                           {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+
+positional arguments:
+  {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage}
+    milestone-binding   acknowledge a milestone binding that is in a refusal state
+    follow              follow a run or job's events and worker output, read-only
+    settings            show, locate or clean the user settings file
+    telemetry           summarise the recorded jobs' cost, tokens and time, read-only
+    verify-claude       run the live enforcement probes against the claude build a launch would run and record its digest when every probe holds
+    verify-codex        run the Codex sandbox boundary probes against the codex build a launch would run and record its digest when every probe holds
+    notifications       show the effective notification table, or send one test event (--test)
+    usage               show the usage budget, or gate a manual worker on it (check, wait, reserve, renew, release)
+
+options:
+  -h, --help            show this help message and exit
+  --version             print the Controller version and exit
+  --runtime-dir RUNTIME_DIR
+  --work-item WORK_ITEM
+  --workflow-manager WORKFLOW_MANAGER
+  --claude-binary CLAUDE_BINARY
+  --permission-mode PERMISSION_MODE
+  --timeout TIMEOUT     seconds a launched worker may run (default: the worker.timeout_seconds setting)
+  --model MODEL         model for every launched worker, unless a --role-model overrides it
+  --effort EFFORT       effort for every launched worker, unless a --role-effort overrides it
+  --role-model ROLE=MODEL
+                        model for one role's workers (repeatable, once per role)
+  --role-effort ROLE=EFFORT
+                        effort for one role's workers (repeatable, once per role)
+  --role-harness ROLE=HARNESS
+                        harness for one role's workers (repeatable, once per role); there is no global --harness
+  --routing-config PATH
+                        JSON routing config: {"schema_version": 1, "default": {...}, "roles": {...}}
+  --settings PATH       the user settings file (default: $WORKFLOW_CONTROLLER_SETTINGS, else $XDG_CONFIG_HOME/workflow-controller/settings.json, else ~/.config/workflow-controller/settings.json)
+  --allow-dirty-source
+  --json

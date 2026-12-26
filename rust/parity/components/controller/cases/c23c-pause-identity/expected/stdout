@@ -1,0 +1,49 @@
+== a time that creeps
+$ ./controller usage --check 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326545.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+$ 1 seconds later
+$ ./controller usage --check 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:06+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326545.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+== between a few others
+$ ./controller usage --check 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326545.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+== between too many others
+$ ./controller usage --check 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+== another window
+$ ./controller usage --check 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+== a line without the identity
+$ ./controller usage --check 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326545.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+== damaged lines
+$ ./controller usage --check 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326545.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+== no time
+$ ./controller usage --check 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:04:05+00:00", "percent": 0.0, "provider": "claude", "reason": "claude five-hour usage 0% + reserved 0% + forecast 8% reaches the 5% threshold and the window has nothing left to wait for", "repository": null, "resume_at": null, "run_id": null, "token": null, "window": "five_hour"}
+$ 10 seconds later
+$ ./controller usage --check 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:15+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:04:15+00:00", "percent": 0.0, "provider": "claude", "reason": "claude five-hour usage 0% + reserved 0% + forecast 8% reaches the 5% threshold and the window has nothing left to wait for", "repository": null, "resume_at": null, "run_id": null, "token": null, "window": "five_hour"}
+== a cap without a window
+$ ./controller usage --check --repo repo 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:04:05+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+$ 600 seconds later
+$ ./controller usage --check --repo repo 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:14:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:04:05+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+$ 18001 seconds later
+$ ./controller usage --check --repo repo 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T08:14:06+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T08:14:06+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+== a cap after a new start
+$ ./controller usage --check --repo repo 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:04:05+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+$ 600 seconds later
+$ echo '{"at": "2026-01-02T03:10:00+00:00", "event": "usage_resumed", "provider": "claude", "repository": "$root/repo"}' >> rt/usage-events.jsonl
+$ ./controller usage --check --repo repo 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:14:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:14:05+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+$ 100 seconds later
+$ ./controller usage --check --repo repo 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:15:45+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:14:05+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+== a cap of a run
+$ ./controller usage --check --usage-cap 5 --run-id r1 2> /dev/null; tail -n 1 rt/usage-events.jsonl
+{"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": null, "percent": 0.0, "provider": "claude", "reason": "the run's claude spend 0% + outstanding 0% + forecast 8% exceeds the run cap 5%", "repository": null, "resume_at": null, "run_id": "r1", "token": null, "window": "run_cap"}

@@ -1,0 +1,6 @@
+{
+ "common": {"claude": "turn; eof\n", "calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "the writer", "flow": {"next-action": [{"result": {"row": "37", "action": {"id": "functional.prepare", "invocation": "/prepare-functional-review wi-1", "worker": {"role": "planner", "user_only": false}}, "basis": {"phase": "AWAITING_FUNCTIONAL_REVIEW"}}}]}, "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "governing_workflow_version": "2.2", "checkpoints": {}, "reviewed_implementation_head": "5555555555555555555555555555555555555555"}}}}}
+ ]
+}

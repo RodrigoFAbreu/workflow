@@ -1,0 +1,10 @@
+{
+ "common": {"calls": [["inspect", "repo"], ["--json", "inspect", "repo"]]},
+ "runs": [
+  {"note": "the lock is held", "processes": {"h": {"sh": "exec python3 -c 'import fcntl, os, time; f = os.open(\"repo/.git\", 0); fcntl.flock(f, 2); print(\"ready\", flush=True); time.sleep(300)'"}}},
+  {"note": "unknown actions", "flow": {"describe": [{"result": {"capabilities": {"action_ids": ["plan.author", "b.new", "a.new", "a.new"]}}}]}},
+  {"note": "several scripts", "sh": "echo x > repo/scripts/other.py", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "2.12.0", "profile": "runtime", "managed": {"scripts/workflow_protocol.py": {"sha256": "$digest"}, "scripts/other.py": {"sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"}, "docs/x.md": {"sha256": "00"}}}}},
+  {"note": "a script that changed", "sh": "echo '#' >> repo/scripts/workflow_protocol.py"},
+  {"note": "the outputs", "calls": [{"args": ["inspect", "repo"], "stdout": "closed"}, {"args": ["--json", "inspect", "repo"], "stdout": "full"}]}
+ ]
+}

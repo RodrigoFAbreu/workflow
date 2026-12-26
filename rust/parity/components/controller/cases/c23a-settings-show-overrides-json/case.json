@@ -1,0 +1,49 @@
+{
+  "id": "c23a-settings-show-overrides-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"r.json\", \"{\\\"schema_version\\\": 1, \\\"default\\\": {\\\"model\\\": \\\"opus\\\"}, \\\"roles\\\": {}}\"]",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"routing\\\": {\\\"default\\\": {\\\"model\\\": \\\"sonnet\\\"}, \\\"roles\\\": {\\\"planner\\\": {\\\"effort\\\": \\\"high\\\"}}}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--json",
+      "--timeout",
+      "0077",
+      "--routing-config",
+      "r.json",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"r.json\", \"{\\\"schema_version\\\": 1, \\\"default\\\": {\\\"model\\\": \\\"opus\\\"}, \\\"roles\\\": {}}\"]",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"routing\\\": {\\\"default\\\": {\\\"model\\\": \\\"sonnet\\\"}, \\\"roles\\\": {\\\"planner\\\": {\\\"effort\\\": \\\"high\\\"}}}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--json",
+      "--timeout",
+      "0077",
+      "--routing-config",
+      "r.json",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

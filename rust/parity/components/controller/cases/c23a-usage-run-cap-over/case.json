@@ -1,0 +1,35 @@
+{
+  "id": "c23a-usage-run-cap-over",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "run",
+      "x",
+      "--usage-cap",
+      "101"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "run",
+      "x",
+      "--usage-cap",
+      "101"
+    ]
+  },
+  "cwd_tree": true
+}

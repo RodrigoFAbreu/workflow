@@ -30,6 +30,17 @@ impl std::fmt::Debug for VersionText {
 
 type StringValidator = fn(&str) -> Result<(), &'static str>;
 
+/// A check with a message made for the text it refuses ([`Arg::check`]).
+type TextCheck = fn(&str) -> Result<(), String>;
+
+/// How an option that collects assignments reads one, and what it says of a name given twice
+/// ([`Arg::assignments`]).
+#[derive(Debug, Clone, Copy)]
+struct Assignments {
+    read: fn(&str) -> Result<(String, String), String>,
+    twice: fn(&str) -> String,
+}
+
 /// The type an option converts its argument with (`type=`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ValueType {
@@ -54,6 +65,8 @@ pub enum ArgValue {
     Bool(bool),
     /// The values of an option with an integer `nargs` (a Python `list`).
     List(Vec<ArgValue>),
+    /// What a repeated option collected (a Python `dict` of strings), in the order given.
+    Map(Vec<(String, String)>),
 }
 
 impl ArgValue {
@@ -76,6 +89,8 @@ enum Kind {
     Help,
     /// An action that prints a version and exits (`nargs=0`, `dest=SUPPRESS`).
     Version,
+    /// A repeated option that collects its values in a dictionary ([`Arg::assignments`]).
+    Assignments,
 }
 
 /// A store action's `nargs`.
@@ -97,10 +112,16 @@ pub struct Arg {
     option_strings: Vec<String>,
     /// The dest of a positional (`add_argument(dest)`); `None` for an optional.
     positional: Option<String>,
+    /// An explicit `dest=` of an optional.
+    dest: Option<String>,
+    /// `default=argparse.SUPPRESS`.
+    suppress_default: bool,
     kind: Kind,
     nargs: Nargs,
     ty: ValueType,
     validator: Option<StringValidator>,
+    check: Option<TextCheck>,
+    assignments: Option<Assignments>,
     required: bool,
     metavar: Option<String>,
     metavars: Option<Vec<String>>,
@@ -117,10 +138,14 @@ impl Arg {
         Arg {
             option_strings: option_strings.into_iter().map(Into::into).collect(),
             positional: None,
+            dest: None,
+            suppress_default: false,
             kind: Kind::Store,
             nargs: Nargs::One,
             ty: ValueType::Str,
             validator: None,
+            check: None,
+            assignments: None,
             required: false,
             metavar: None,
             metavars: None,
@@ -160,6 +185,43 @@ impl Arg {
     /// Validate a converted string before storing it.
     pub fn validate_string(mut self, check: StringValidator) -> Self {
         self.validator = Some(check);
+        self
+    }
+
+    /// `type=` a function that refuses some texts with a message of its own
+    /// (`argparse.ArgumentTypeError`): the error is `argument <names>: <message>`. The value is
+    /// then converted as the argument's type says, so the check decides alone what is refused.
+    pub fn check(mut self, check: fn(&str) -> Result<(), String>) -> Self {
+        self.check = Some(check);
+        self
+    }
+
+    /// An option that may be repeated, each time with a `NAME=VALUE` text: `read` splits one or
+    /// refuses it with a message (as [`Arg::check`]), and the value is an [`ArgValue::Map`],
+    /// `None` when the option is not given. A name given again is refused with what `twice`
+    /// says of it.
+    pub fn assignments(
+        mut self,
+        read: fn(&str) -> Result<(String, String), String>,
+        twice: fn(&str) -> String,
+    ) -> Self {
+        self.kind = Kind::Assignments;
+        self.assignments = Some(Assignments { read, twice });
+        self
+    }
+
+    /// `dest=` of an optional: the name in the namespace, and in upper case the value's name in
+    /// the help when there is no metavar.
+    pub fn dest(mut self, dest: impl Into<String>) -> Self {
+        self.dest = Some(dest.into());
+        self
+    }
+
+    /// `default=argparse.SUPPRESS`: without the option the namespace has no such attribute, so a
+    /// subcommand's option leaves the value that an option of the same name before the
+    /// subcommand gave.
+    pub fn suppress_default(mut self) -> Self {
+        self.suppress_default = true;
         self
     }
 
@@ -250,6 +312,8 @@ struct Action {
     nargs: Nargs,
     ty: ValueType,
     validator: Option<StringValidator>,
+    check: Option<TextCheck>,
+    assignments: Option<Assignments>,
     required: bool,
     metavar: Option<String>,
     metavars: Option<Vec<String>>,
@@ -258,6 +322,7 @@ struct Action {
     help: Option<String>,
     group: Option<usize>,
     version: Option<VersionText>,
+    suppress_default: bool,
 }
 
 impl Action {
@@ -555,6 +620,8 @@ impl ArgumentParser {
                     nargs: Nargs::One,
                     ty: ValueType::Str,
                     validator: None,
+                    check: None,
+                    assignments: None,
                     required: false,
                     metavar: None,
                     metavars: None,
@@ -563,6 +630,7 @@ impl ArgumentParser {
                     help: Some("show this help message and exit".into()),
                     group: None,
                     version: None,
+                    suppress_default: false,
                 },
             );
         } else if !on && has {
@@ -712,7 +780,25 @@ impl ArgumentParser {
                 "a flag takes no nargs, metavar, type or required"
             );
         }
+        assert!(
+            !arg.suppress_default || arg.default.is_none(),
+            "default given twice"
+        );
+        if arg.kind == Kind::Assignments {
+            assert!(
+                arg.nargs == Nargs::One && arg.ty == ValueType::Str,
+                "an option of assignments takes one text at a time"
+            );
+            assert!(
+                arg.check.is_none() && arg.validator.is_none(),
+                "an option of assignments checks its text when it reads it"
+            );
+        }
         if let Some(dest) = arg.positional {
+            assert!(
+                arg.dest.is_none() && !arg.suppress_default && arg.kind == Kind::Store,
+                "a positional has no dest=, no suppressed default and no action"
+            );
             assert!(
                 arg.option_strings.is_empty() && group.is_none(),
                 "a positional has no option strings and no group"
@@ -738,6 +824,8 @@ impl ArgumentParser {
                 nargs: arg.nargs,
                 ty: arg.ty,
                 validator: arg.validator,
+                check: arg.check,
+                assignments: arg.assignments,
                 required: arg.required,
                 metavar: arg.metavar,
                 metavars: None,
@@ -746,6 +834,7 @@ impl ArgumentParser {
                 help: arg.help,
                 group: None,
                 version: None,
+                suppress_default: false,
             });
             return;
         }
@@ -765,7 +854,9 @@ impl ArgumentParser {
             .iter()
             .find(|s| s.chars().nth(1) == Some('-'))
             .unwrap_or(&arg.option_strings[0]);
-        let dest = first_long.trim_start_matches('-').replace('-', "_");
+        let dest = arg
+            .dest
+            .unwrap_or_else(|| first_long.trim_start_matches('-').replace('-', "_"));
         assert!(
             !dest.is_empty(),
             "dest= is required for options like {first_long:?}"
@@ -777,6 +868,8 @@ impl ArgumentParser {
             nargs: arg.nargs,
             ty: arg.ty,
             validator: arg.validator,
+            check: arg.check,
+            assignments: arg.assignments,
             required: arg.required,
             metavar: arg.metavar,
             metavars: arg.metavars,
@@ -785,6 +878,7 @@ impl ArgumentParser {
             help: arg.help,
             group,
             version: arg.version,
+            suppress_default: arg.suppress_default,
         });
     }
 
@@ -893,7 +987,7 @@ impl ArgumentParser {
     ) -> Result<(Namespace, Vec<String>), ParseError> {
         let mut ns = Namespace::default();
         for action in &self.actions {
-            if !matches!(action.kind, Kind::Help | Kind::Version) {
+            if !matches!(action.kind, Kind::Help | Kind::Version) && !action.suppress_default {
                 ns.set(&action.dest, action.initial());
             }
         }
@@ -1082,7 +1176,7 @@ impl ArgumentParser {
     /// the help and `store_true` actions (`nargs=0`).
     fn match_argument(&self, i: usize, pattern: &[u8]) -> Result<usize, ArgumentError> {
         let a = &self.actions[i];
-        if a.kind != Kind::Store {
+        if !matches!(a.kind, Kind::Store | Kind::Assignments) {
             return Ok(0);
         }
         let (ok, count) = match a.nargs {
@@ -1161,6 +1255,12 @@ impl ArgumentParser {
                 message: message.to_owned(),
             })?;
         }
+        if let Some(check) = self.actions[i].check {
+            check(arg).map_err(|message| ArgumentError {
+                name: Some(self.action_name(i)),
+                message,
+            })?;
+        }
         Ok(match self.actions[i].ty {
             ValueType::Str => ArgValue::Str(arg.into()),
             ValueType::Path => ArgValue::Path(arg.into()),
@@ -1174,6 +1274,44 @@ impl ArgumentParser {
                 }
             },
         })
+    }
+
+    /// `_get_values` and the call of an action that collects assignments, split as Python
+    /// splits them: the text is read first, a name given again is refused only when the action
+    /// runs.
+    fn read_assignment(
+        &self,
+        i: usize,
+        values: &[String],
+    ) -> Result<(String, String), ArgumentError> {
+        let how = self.actions[i].assignments.expect("an assignments action");
+        (how.read)(&values[0]).map_err(|message| ArgumentError {
+            name: Some(self.action_name(i)),
+            message,
+        })
+    }
+
+    fn collect_assignment(
+        &self,
+        i: usize,
+        (name, value): (String, String),
+        ns: &mut Namespace,
+    ) -> Result<(), ArgumentError> {
+        let action = &self.actions[i];
+        let mut collected = match ns.get(&action.dest) {
+            Some(ArgValue::Map(items)) => items.clone(),
+            _ => Vec::new(),
+        };
+        if collected.iter().any(|(given, _)| *given == name) {
+            let how = action.assignments.expect("an assignments action");
+            return Err(ArgumentError {
+                name: Some(self.action_name(i)),
+                message: (how.twice)(&name),
+            });
+        }
+        collected.push((name, value));
+        ns.set(&action.dest, Some(ArgValue::Map(collected)));
+        Ok(())
     }
 
     fn parse_inner(
@@ -1228,8 +1366,13 @@ impl ArgumentParser {
                            seen_non_default: &mut Vec<bool>|
          -> Result<(), Fail> {
             seen[i] = true;
+            let mut assignment = None;
             let value = match self.actions[i].kind {
                 Kind::Store => self.get_values(i, values)?,
+                Kind::Assignments => {
+                    assignment = Some(self.read_assignment(i, values)?);
+                    None
+                }
                 Kind::StoreTrue => Some(ArgValue::Bool(true)),
                 Kind::Help | Kind::Version => None,
             };
@@ -1247,6 +1390,11 @@ impl ArgumentParser {
             }
             match self.actions[i].kind {
                 Kind::Store | Kind::StoreTrue => ns.set(&self.actions[i].dest, value),
+                Kind::Assignments => {
+                    if let Some(assignment) = assignment {
+                        self.collect_assignment(i, assignment, ns)?;
+                    }
+                }
                 Kind::Help | Kind::Version => {
                     let stdout = match &self.actions[i].version {
                         Some(version) => format!("{}\n", (version.0)()),

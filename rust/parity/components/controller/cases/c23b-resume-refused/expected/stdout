@@ -1,0 +1,195 @@
+== no repository
+$ resume home
+stderr error: home is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ resume nowhere
+stderr error: nowhere is not a Git repository (or none of its parents is): fatal: cannot change to 'nowhere': No such file or directory
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+$ --json resume home
+stderr error: home is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+== no installation
+$ resume repo
+stderr error: <ROOT>/repo has no .workflow-manager/installation.json -- not a Workflow-managed repository
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== an installation that is no JSON
+$ resume repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== an installation that is a list
+$ resume repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json does not contain a JSON object
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== another format
+$ resume repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json declares schema_version=2, expected 1
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== no version
+$ resume repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json does not declare a workflow_version
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== no profile
+$ resume repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json does not declare a profile
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== another profile
+$ resume repo
+stderr error: <ROOT>/repo runs Workflow '2.12.0' with profile 'odd', which is not in the Controller's supported profile set ['full', 'runtime']
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== an odd version
+$ resume repo
+stderr error: <ROOT>/repo runs Workflow 'latest', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== a release without the protocol
+$ resume repo
+stderr error: <ROOT>/repo runs Workflow '99.1.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== an unknown release of a known line
+$ resume repo
+stderr error: <ROOT>/repo runs Workflow '2.6.1', which is in the Controller's supported line '2.6' but has not been individually validated (validated releases: ['2.5.1', '2.6.0'])
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== another protocol
+$ resume repo
+stderr error: <ROOT>/repo runs Workflow '2.12.0', which supports protocol majors [2], not 1
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== the Workflow fails
+$ resume repo
+stderr error: protocol describe exited 5 and stdout is not exactly one JSON document (Expecting value: line 1 column 1 (char 0)); stderr: (empty)
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== no manager
+$ --workflow-manager bin/none resume repo
+stderr error: --workflow-manager 'bin/none' does not resolve to an executable
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ resume repo (env {'WORKFLOW_CONTROLLER_WORKFLOW_MANAGER': 'none'})
+stderr error: WORKFLOW_CONTROLLER_WORKFLOW_MANAGER='none' does not resolve to an executable
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+== a manager by its name
+$ --workflow-manager $root/bin/workflow-manager resume repo
+exit 0
+made home/.config/workflow-controller/settings.json 644
+== the manager finds a drift
+$ resume repo
+stderr error: <ROOT>/repo's Workflow installation failed verification (verify exit 3, status exit 3)
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== no state
+$ resume repo
+stderr error: job 'c23b-a''s target state at <ROOT>/repo could not be read: <ROOT>/repo has no docs/ai-workflow/WORKFLOW_STATE.json -- `workflow-controller resume --abandon c23b-a <ROOT>/repo` marks it FAILED
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== a state that is no JSON
+$ resume repo
+stderr error: job 'c23b-a''s target state at <ROOT>/repo could not be read: <ROOT>/repo/docs/ai-workflow/WORKFLOW_STATE.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) -- `workflow-controller resume --abandon c23b-a <ROOT>/repo` marks it FAILED
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== a state without items
+$ resume repo
+stderr error: job 'c23b-a' names work_item_id 'wi-1', which is absent from <ROOT>/repo's current Workflow state -- `workflow-controller resume --abandon c23b-a <ROOT>/repo` marks it FAILED
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== an item that is not there
+$ --work-item wi-9 resume repo
+no job records for <ROOT>/repo
+exit 0
+made home/.config/workflow-controller/settings.json 644
+== several items
+$ resume repo
+no job records for <ROOT>/repo
+exit 0
+made home/.config/workflow-controller/settings.json 644

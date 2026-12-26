@@ -1,0 +1,57 @@
+== in the pause
+$ python3 reading.py 80 600 claude
+$ run --max-steps 1 repo (then INT)
+stderr error: interrupted while paused for the usage budget (the pause would have ended at <LOCAL TIME> UTC (epoch <NOW>)); nothing was started
+exit 130
+changed home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/runs/<ID 1>.json 644
+   command: "run"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: null
+   job_ids: []
+   max_steps: 1
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "interrupted"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "percent": 80.0, "preflight_events": [], "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": <NOW>, "run_id": "<ID 1>", "seq": <N>, "token": null, "v": 1, "waitable": true, "waiting_until": <NOW>, "window": "five_hour"}
+   {"at": "<NOW>", "event": "run_interrupted", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/usage-events.jsonl 600
+   at: "<NOW>"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: <NOW>
+   percent: 80.0
+   provider: "claude"
+   reason: "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: "<ROOT>/repo"
+   resume_at: <NOW>
+   run_id: "<ID 1>"
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}

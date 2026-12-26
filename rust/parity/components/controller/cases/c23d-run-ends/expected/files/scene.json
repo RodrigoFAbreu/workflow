@@ -1,0 +1,13 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "the number of steps", "calls": [["run", "--max-steps", "2", "repo"], ["--json", "run", "--max-steps", "2", "repo"]]},
+  {"note": "a gate", "flow": {"next-action": [{"result": {}}, {"result": {}}, {"result": {}}, {"result": {}}, {"result": {}}, {"result": {}}, {"result": {"disposition": "human_gate", "action": {"id": "plan.approve", "invocation": "/approve-review plan wi-1", "worker": {"role": "user", "user_only": true}}, "reason": {"code": "plan_needed", "remedy": "read the plan", "text": "a person approves"}, "satisfied_by": "approval"}}]}, "calls": [["run", "repo"]]},
+  {"note": "a gate at once", "flow": {"next-action": [{"result": {"disposition": "human_gate", "action": {"id": "plan.approve", "invocation": "/approve-review plan wi-1", "worker": {"role": "user", "user_only": true}}, "reason": {"code": "plan_needed", "remedy": "read the plan", "text": "a person approves"}, "satisfied_by": "approval"}}]}, "calls": [["run", "repo"]]},
+  {"note": "another role", "flow": {"next-action": [{"result": {}}, {"result": {}}, {"result": {}}, {"result": {"action": {"id": "plan.author", "invocation": "/milestone-plan wi-1", "worker": {"role": "cook", "user_only": false}}}}]}, "calls": [["run", "repo"]]},
+  {"note": "nothing is left", "flow": {"next-action": [{"result": {}}, {"result": {}}, {"result": {}}, {"result": {"row": "40", "disposition": "complete", "action": null, "reason": {"code": "milestone_complete", "text": "it is done"}}}]}, "calls": [["run", "repo"]]},
+  {"note": "a job that fails", "claude": "[ $n = 1 ] || exit 3; turn; eof\n", "flow": {"reconcile": [{"result": {}}, {"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [["run", "repo"]]},
+  {"note": "the Workflow refuses", "flow": {"next-action": [{"result": {}}, {"result": {}}, {"result": {}}, {"result": {}}, {"error": {"code": "invalid_state", "message": "the state is odd", "retryable": false, "native": null}}]}, "calls": [["run", "repo"]]},
+  {"note": "an open job", "records": {"c23d-a": {"base": "launched", "set": {}}}, "calls": [["run", "repo"]]}
+ ]
+}

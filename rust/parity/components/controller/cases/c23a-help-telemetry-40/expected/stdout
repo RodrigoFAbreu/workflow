@@ -1,0 +1,36 @@
+usage: workflow-controller telemetry
+       [-h] [--run RUN_ID]
+       [--since ISO] [--by GROUPING]
+       [repo]
+
+positional arguments:
+  repo           only this target
+                 repository's jobs
+                 (default: every
+                 target)
+
+options:
+  -h, --help     show this help
+                 message and exit
+  --run RUN_ID   only this run's jobs
+  --since ISO    only jobs created at
+                 or after this UTC
+                 date or time (YYYY-
+                 MM-DD or YYYY-MM-
+                 DDTHH:MM:SSZ)
+  --by GROUPING  group the jobs: role,
+                 model, or role,model
+                 for both; harness,
+                 role,harness or
+                 role,harness,model;
+                 action, stage,
+                 stage,round (a round
+                 counted from job
+                 records is marked ~)
+                 or work_item,action;
+                 review_mode groups
+                 review jobs by the
+                 mode they ran under
+                 and whether it was a
+                 lowered-policy review
+                 (default: one group)

@@ -1,0 +1,8 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "codex fails", "calls": [["--role-harness", "review-plan=codex", "--role-effort", "review-plan=high", "--role-model", "review-plan=gpt-6.1-terra", "step", "repo"], ["--role-harness", "review-plan=codex", "--role-effort", "review-plan=high", "--role-model", "review-plan=gpt-6.1-terra", "run", "repo"]]},
+  {"note": "codex knows it", "files": {"bin/codex": "#!/bin/sh\necho \"$*\" >> $root/asked\necho '{\"models\": [{\"slug\": \"gpt-6.1-terra\", \"visibility\": \"list\", \"supported_reasoning_levels\": [{\"effort\": \"high\"}]}]}'\n"}, "calls": [["--role-harness", "review-plan=codex", "--role-effort", "review-plan=high", "--role-model", "review-plan=gpt-6.1-terra", "step", "repo"], ["--role-harness", "review-plan=codex", "--role-effort", "review-plan=high", "--role-model", "review-plan=gpt-6.1-none", "step", "repo"], {"sh": "cat asked"}]},
+  {"note": "a known one", "calls": [["--role-harness", "review-plan=codex", "--role-effort", "review-plan=high", "--role-model", "review-plan=gpt-6.1-sol", "step", "repo"]]}
+ ]
+}

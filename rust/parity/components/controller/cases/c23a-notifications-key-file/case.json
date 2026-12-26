@@ -1,0 +1,41 @@
+{
+  "id": "c23a-notifications-key-file",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "SIGNALHUB_API_KEY_FILE={CWD}/k",
+      "--env",
+      "SIGNALHUB_URL=http://127.0.0.1:9",
+      "--step",
+      "[\"write\", \"k\", \"c23a-made-up\\n\", \"600\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "notifications"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "SIGNALHUB_API_KEY_FILE={CWD}/k",
+      "--env",
+      "SIGNALHUB_URL=http://127.0.0.1:9",
+      "--step",
+      "[\"write\", \"k\", \"c23a-made-up\\n\", \"600\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "notifications"
+    ]
+  },
+  "cwd_tree": true
+}

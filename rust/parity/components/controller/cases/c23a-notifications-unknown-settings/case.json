@@ -1,0 +1,33 @@
+{
+  "id": "c23a-notifications-unknown-settings",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"table_generation\\\": 1, \\\"run\\\": {\\\"max_steps\\\": 7, \\\"colour\\\": \\\"red\\\"}, \\\"garden\\\": {\\\"trees\\\": 3}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "notifications"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"table_generation\\\": 1, \\\"run\\\": {\\\"max_steps\\\": 7, \\\"colour\\\": \\\"red\\\"}, \\\"garden\\\": {\\\"trees\\\": 3}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "notifications"
+    ]
+  },
+  "cwd_tree": true
+}

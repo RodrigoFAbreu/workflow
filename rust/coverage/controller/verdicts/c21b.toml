@@ -1,7 +1,9 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # The job records of `controller/job.py`: the check of a record, the kinds of records and their files, the blocks of a
 # record and its event log, the record of a run, and the records of a step that starts no worker.
 #
-# Not proven here: the class drives a whole step, a resume, the command line or the notifications. The parity cases that
+# Not proven yet: the class drives a whole step, a resume, the command line or the notifications. The parity cases that
 # hold the part of the records (c21b-*):
 # test_job.py::JobEventLogPathTest, ::JobEventLogVerifiedPathTest | persist, worker-state, no-launch
 # test_job.py::NoLaunchRecordTest, ::BootstrapRowSevenTest | no-launch, blocks
@@ -31,11 +33,6 @@
 #
 # Live tests, which start the real codex: test_codex_worker_clone_live.py::LiveCloneLandingTest,
 # test_codex_worker_job_live.py::LiveJobRecordTest, test_codex_worker_usage_live.py::LiveUsageTest.
-#
-# Of the classes named here, these have their verdict in another file of this folder: RecordKindTests (c21i.toml);
-# Case2UnresolvableSubjectTest, Case3WorkerOutcomeDisagreementTest, Case4DerivedFieldDisagreementTest,
-# UnknownStatusRowTest, BaseVersionRecordShapeTest, TerminalRecordsTest, TargetScopingTest, ReconciliationEventTest,
-# AFunctionalRecordIsResumableTest (c21l.toml); UsageLimitLegacyTest (c21m.toml); StreamParseTest (c22c.toml).
 #
 # Test method | Parity case, or test of tests/job_record.rs
 #

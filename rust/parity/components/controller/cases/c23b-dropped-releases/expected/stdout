@@ -1,0 +1,112 @@
+== Workflow 2.5.1
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.5.1, profile runtime)
+lifecycle lock: free
+jobs:
+  job c23b-a (LAUNCHED): no worker recorded
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (LAUNCHED) -- not yet reconciled; clear it with: workflow-controller resume <ROOT>/repo
+lifecycle lock: free
+phase: PLANNING
+reason: PLANNING has one legal next step regardless of governing_workflow_version: publish a plan revision
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": [], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "PLANNING has one legal next step regardless of governing_workflow_version: publish a plan revision", "gate": null, "pending_jobs": [{"job_id": "c23b-a", "status": "LAUNCHED", "clearing_command": "workflow-controller resume <ROOT>/repo"}], "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
+$ follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ resume --abandon c23b-a repo
+c23b-a: FAILED (OperatorAbandoned; was LAUNCHED; validity=None)
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   abandoned_status: "LAUNCHED"
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c23b-a"
+   seq: 4
+   v: 1
+$ resume repo
+c23b-a: FAILED
+exit 0
+== Workflow 2.6.0
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.6.0, profile runtime)
+lifecycle lock: free
+jobs:
+  job c23b-a (LAUNCHED): no worker recorded
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (LAUNCHED) -- not yet reconciled; clear it with: workflow-controller resume <ROOT>/repo
+lifecycle lock: free
+stderr error: --plan-review-publication-status was not run: the target's scripts/workflow_state.py cannot be read ([Errno 2] No such file or directory: '<ROOT>/repo/scripts/workflow_state.py')
+exit 20
+$ --json explain repo
+stderr error: --plan-review-publication-status was not run: the target's scripts/workflow_state.py cannot be read ([Errno 2] No such file or directory: '<ROOT>/repo/scripts/workflow_state.py')
+exit 20
+$ follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ resume --abandon c23b-a repo
+c23b-a: FAILED (OperatorAbandoned; was LAUNCHED; validity=None)
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   abandoned_status: "LAUNCHED"
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c23b-a"
+   seq: 4
+   v: 1
+$ resume repo
+c23b-a: FAILED
+exit 0

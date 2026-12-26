@@ -1,0 +1,158 @@
+== a tool of the worker
+$ resume --drain-timeout 1 repo
+stderr error: worker pid <w> exited, but 1 owned process(es) are still running after 1 s: <N> (sleep 300) -- job c24c2-a stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it
+exit 45
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c24c2-a.json 644
+   drain_detach_seconds: 1
+   drain_detached_at: "<NOW>"
+   event_seq: <N>
+   worker_state.excluded_processes: []
+   worker_state.owned_processes: [{"cmdline": "sleep 300", "pid": <N>, "source": "group", "start_ticks": <start_ticks of w>}]
+   worker_state.owned_processes_seen_count: 1
+   worker_state.scan: "verified"
+   worker_state.since: "<NOW>"
+   worker_state.state: "DRAINING"
+   worker_state.turns: 1
+   worker_state.waiting_on: {"command_lifecycles": [], "tasks": [], "wakeups": []}
+made rt/jobs/c24c2-a/events.jsonl 600
+   {"at": "<NOW>", "drain_detached_at": "<NOW>", "event": "worker_drain_detached", "job_id": "c24c2-a", "remaining": [{"cmdline": "sleep 300", "pid": <N>}], "seq": <N>, "v": 1}
+$ python3 lost.py seen
+status LAUNCHED | state DRAINING | tasks 0 | wakeups [] | brackets 0 | owned ['group'] | not owned [] | detached
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c24c2-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c24c2-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker pid <w> ending (DRAINING); 1 owned process still running (pids <N>); detached after 0:01 -- end them, then workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo; no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ step repo
+stderr error: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c24c2-a (LAUNCHED: not yet reconciled, and held: Job c24c2-a's recorded worker leader (pid <w>) is not running, but running process(es) <N> are in its recorded process group <w>. That group number may have been reused since the job started: verify those processes (`ps -o pid,pgid,lstart,args -g <w>`) before ending the group (`kill -TERM -- -<w>`), or wait for them; then run `workflow-controller resume <ROOT>/repo`.) -- clear it with `workflow-controller resume <ROOT>/repo`
+exit 20
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+$ resume --drain-timeout 1 repo
+stderr error: worker pid <w> exited, but 1 owned process(es) are still running after 1 s: <N> (sleep 300) -- job c24c2-a stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it
+exit 45
+changed rt/jobs/c24c2-a.json 644
+   drain_detached_at: "<NOW>"
+   event_seq: <N>
+changed rt/jobs/c24c2-a/events.jsonl 600
+   {"at": "<NOW>", "drain_detached_at": "<NOW>", "event": "worker_drain_detached", "job_id": "c24c2-a", "remaining": [{"cmdline": "sleep 300", "pid": <N>}], "seq": <N>, "v": 1}
+   {"at": "<NOW>", "drain_detached_at": "<NOW>", "event": "worker_drain_detached", "job_id": "c24c2-a", "remaining": [{"cmdline": "sleep 300", "pid": <N>}], "seq": <N>, "v": 1}
+$ python3 lost.py seen; python3 lost.py log; python3 lost.py owned
+status LAUNCHED | state DRAINING | tasks 0 | wakeups [] | brackets 0 | owned ['group'] | not owned [] | detached
+job 1: 4 worker_draining, 5 worker_drain_detached, 6 worker_draining, 7 worker_drain_detached | record 7
+ended
+$ resume repo
+c24c2-a: FINISHED
+exit 0
+changed rt/jobs/c24c2-a.json 644
+   event_seq: <N>
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+made rt/jobs/c24c2-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+changed rt/jobs/c24c2-a/events.jsonl 600
+   {"at": "<NOW>", "drain_detached_at": "<NOW>", "event": "worker_drain_detached", "job_id": "c24c2-a", "remaining": [{"cmdline": "sleep 300", "pid": <N>}], "seq": <N>, "v": 1}
+   {"at": "<NOW>", "drain_detached_at": "<NOW>", "event": "worker_drain_detached", "job_id": "c24c2-a", "remaining": [{"cmdline": "sleep 300", "pid": <N>}], "seq": <N>, "v": 1}
+   {"at": "<NOW>", "code": null, "event": "reconciled", "job_id": "c24c2-a", "seq": <N>, "status": "FINISHED", "v": 1}
+process w has ended
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c24c2-a/decision.json", "--work-item", "wi-1"]}
+== a process that the worker let go
+$ step repo
+stderr error: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c24c2-a (LAUNCHED: not yet reconciled, and held: Job c24c2-a's worker has ended, but 1 process(es) it owns are still running: pid <N> (sleep 300). Wait for them, or end them (`kill <N>`); then run `workflow-controller resume <ROOT>/repo`.) -- clear it with `workflow-controller resume <ROOT>/repo`
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+$ resume --drain-timeout 1 repo
+stderr error: worker pid <w> exited, but 1 owned process(es) are still running after 1 s: <N> (sleep 300) -- job c24c2-a stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it
+exit 45
+changed rt/jobs/c24c2-a.json 644
+   drain_detached_at: "<NOW>"
+   event_seq: <N>
+   worker_state.excluded_processes: []
+   worker_state.owned_processes: [{"cmdline": "sleep 300", "pid": <N>, "source": "adopted", "start_ticks": <start_ticks of t>}]
+   worker_state.scan: "verified"
+   worker_state.waiting_on: {"command_lifecycles": [], "tasks": [], "wakeups": []}
+made rt/jobs/c24c2-a/events.jsonl 600
+   {"at": "<NOW>", "drain_detached_at": "<NOW>", "event": "worker_drain_detached", "job_id": "c24c2-a", "remaining": [{"cmdline": "sleep 300", "pid": <N>}], "seq": <N>, "v": 1}
+$ python3 lost.py seen
+status LAUNCHED | state DRAINING | tasks 0 | wakeups [] | brackets 0 | owned ['adopted'] | not owned [] | detached
+$ python3 lost.py end $pid:t
+ended
+$ resume repo
+c24c2-a: FINISHED
+exit 0
+changed rt/jobs/c24c2-a.json 644
+   event_seq: <N>
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+made rt/jobs/c24c2-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+changed rt/jobs/c24c2-a/events.jsonl 600
+   {"at": "<NOW>", "drain_detached_at": "<NOW>", "event": "worker_drain_detached", "job_id": "c24c2-a", "remaining": [{"cmdline": "sleep 300", "pid": <N>}], "seq": <N>, "v": 1}
+   {"at": "<NOW>", "code": null, "event": "reconciled", "job_id": "c24c2-a", "seq": <N>, "status": "FINISHED", "v": 1}
+process w has ended
+process t has ended
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c24c2-a/decision.json", "--work-item", "wi-1"]}

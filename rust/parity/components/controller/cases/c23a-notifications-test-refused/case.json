@@ -1,0 +1,43 @@
+{
+  "id": "c23a-notifications-test-refused",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "SIGNALHUB_API_KEY=c23a-made-up",
+      "--env",
+      "SIGNALHUB_URL=http://127.0.0.1:1/",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"notifications\\\": {\\\"attempts\\\": 1, \\\"retry_seconds\\\": 1, \\\"timeout_seconds\\\": 2}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "notifications",
+      "--test"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "SIGNALHUB_API_KEY=c23a-made-up",
+      "--env",
+      "SIGNALHUB_URL=http://127.0.0.1:1/",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"notifications\\\": {\\\"attempts\\\": 1, \\\"retry_seconds\\\": 1, \\\"timeout_seconds\\\": 2}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "notifications",
+      "--test"
+    ]
+  },
+  "cwd_tree": true
+}

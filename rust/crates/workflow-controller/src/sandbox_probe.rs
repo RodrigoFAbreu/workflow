@@ -1,4 +1,4 @@
-//! What the probes of the sandboxes share: a line says that something was refused only after the
+//! What the probes of the three sandboxes share: a line says that something was refused only after the
 //! program that tries it was seen to work in the same sandbox, and only when the attempt itself ended in
 //! a refusal.
 

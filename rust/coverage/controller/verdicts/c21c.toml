@@ -1,6 +1,8 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # The usage accounts of a job and the supervisor lock of `controller/job.py`.
 #
-# Not proven here: the class drives a whole step, a resume, the command line or the notifications. The parity cases that
+# Not proven yet: the class drives a whole step, a resume, the command line or the notifications. The parity cases that
 # hold the part of the accounts and of the lock (c21c-*):
 #
 # test_resume.py::SupervisorProbeTest: its third test resumes a record of an old Controller.
@@ -52,10 +54,6 @@
 # test_notifications_wiring.py::UsageNotificationHookTest | unreadable, ticker (the events)
 #
 # Live test, which starts the real codex: test_codex_worker_usage_live.py::LiveUsageTest.
-#
-# Of the classes named here, these have their verdict in another file of this folder: AnchorTest (c13.toml);
-# ResumeSettlesTest (c21l.toml); GateAndLiveAccountingTest, UsageGateTest, UsageTest,
-# ApplyingReviewFeedbackExecuteTest, UsageLimitLegacyTest, OutcomeMappingTest (c21m.toml).
 
 ["test_usage_gate.py::NeverLaunchedPredicateTest"]
 verdict = "mirrored"

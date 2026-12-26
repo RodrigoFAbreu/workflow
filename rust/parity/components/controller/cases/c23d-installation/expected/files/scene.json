@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n", "calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "a script that changed", "sh": "echo '#' >> repo/scripts/workflow_protocol.py"},
+  {"note": "an unknown digest", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "2.12.0", "profile": "runtime", "managed": {"scripts/workflow_protocol.py": {"sha256": "00"}}}}}
+ ]
+}

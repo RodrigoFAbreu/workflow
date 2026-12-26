@@ -1,0 +1,37 @@
+{
+  "id": "c23a-settings-path-abbreviated",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--js",
+      "--sett",
+      "x",
+      "settings",
+      "path"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--js",
+      "--sett",
+      "x",
+      "settings",
+      "path"
+    ]
+  },
+  "cwd_tree": true
+}

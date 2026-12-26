@@ -1,0 +1,30 @@
+== the view
+$ usage (stdout closed)
+stderr Exception ignored while flushing sys.stdout:
+stderr BrokenPipeError: [Errno 32] Broken pipe
+exit 120
+$ --json usage (stdout closed)
+stderr Exception ignored while flushing sys.stdout:
+stderr BrokenPipeError: [Errno 32] Broken pipe
+exit 120
+$ usage (stdout full)
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120
+$ --json usage (stdout full)
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120
+== the gate
+$ usage --check (stdout full)
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120
+changed rt/usage.json 644
+$ --json usage --check (stdout full)
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120
+changed rt/usage.json 644

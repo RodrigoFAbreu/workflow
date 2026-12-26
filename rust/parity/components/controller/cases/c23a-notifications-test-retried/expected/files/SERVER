@@ -1,0 +1,30 @@
+[
+ "connection",
+ [
+  "POST /api/v1/events HTTP/1.1",
+  {
+   "accept-encoding": "identity",
+   "authorization": "Bearer <KEY>",
+   "connection": "close",
+   "content-length": "350",
+   "content-type": "application/json",
+   "host": "127.0.0.1:@hub@",
+   "idempotency-key": "wc-milestone_started-notifications-test-<identity>"
+  },
+  "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"workflow-controller notifications --test\", \"context\": \"notifications-test\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"notifications-test\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"test\": true}, \"message\": \"A test event from `workflow-controller notifications --test`.\"}"
+ ],
+ "connection",
+ [
+  "POST /api/v1/events HTTP/1.1",
+  {
+   "accept-encoding": "identity",
+   "authorization": "Bearer <KEY>",
+   "connection": "close",
+   "content-length": "350",
+   "content-type": "application/json",
+   "host": "127.0.0.1:@hub@",
+   "idempotency-key": "wc-milestone_started-notifications-test-<identity>"
+  },
+  "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"workflow-controller notifications --test\", \"context\": \"notifications-test\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"notifications-test\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"test\": true}, \"message\": \"A test event from `workflow-controller notifications --test`.\"}"
+ ]
+]

@@ -1,0 +1,39 @@
+{
+  "id": "c23a-notifications-environment-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "SIGNALHUB_API_KEY=c23a-made-up",
+      "--env",
+      "SIGNALHUB_URL=http://u:p@127.0.0.1:9/x",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--json",
+      "notifications"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "SIGNALHUB_API_KEY=c23a-made-up",
+      "--env",
+      "SIGNALHUB_URL=http://u:p@127.0.0.1:9/x",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--json",
+      "notifications"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,20 @@
+{
+  "common": {
+    "claude": "(ulimit -f 1; exec dd if=/dev/zero of=\"$here/big\" bs=4096 count=1 2> /dev/null); echo \"dd: $?\" > \"$here/../seen\"\nturn; eof\n",
+    "whole": false
+  },
+  "runs": [
+    {
+      "note": "a step",
+      "calls": [
+        [
+          "step",
+          "repo"
+        ],
+        {
+          "sh": "cat seen"
+        }
+      ]
+    }
+  ]
+}

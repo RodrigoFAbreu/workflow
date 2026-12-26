@@ -1,0 +1,12 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "a good one", "files": {"routes.json": {"schema_version": 1, "default": {"effort": "low"}, "roles": {"milestone-plan": {"model": "claude-sonnet-5-5"}}}}, "calls": [["--routing-config", "routes.json", "step", "repo"], ["--routing-config", "routes.json", "--role-effort", "milestone-plan=high", "step", "repo"]]},
+  {"note": "no JSON", "files": {"routes.json": "{"}, "calls": [["--routing-config", "routes.json", "step", "repo"], ["--routing-config", "routes.json", "run", "repo"]]},
+  {"note": "another format", "files": {"routes.json": {"schema_version": 2}}, "calls": [["--routing-config", "routes.json", "step", "repo"], ["--routing-config", "routes.json", "run", "repo"]]},
+  {"note": "an unknown role", "files": {"routes.json": {"schema_version": 1, "roles": {"review-everything": {}}}}, "calls": [["--routing-config", "routes.json", "step", "repo"], ["--routing-config", "routes.json", "run", "repo"]]},
+  {"note": "an unknown key", "files": {"routes.json": {"schema_version": 1, "default": {"single_agent": false}}}, "calls": [["--routing-config", "routes.json", "step", "repo"], ["--routing-config", "routes.json", "run", "repo"]]},
+  {"note": "none", "calls": [["--routing-config", "routes.json", "step", "repo"], ["--routing-config", "routes.json", "run", "repo"]]},
+  {"note": "a model of nobody", "calls": [["--model", "nonsense", "step", "repo"], ["--model", "nonsense", "run", "repo"]]}
+ ]
+}

@@ -1,0 +1,108 @@
+== one
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active:
+  run c23b-r (run, target <ROOT>/repo, started 2026-01-02T03:00:00Z): controller pid <c> active
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": [{"command": "run", "controller_pid": <c>, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "liveness": "active", "run_id": "c23b-r", "started_at": "2026-01-02T03:00:00Z", "target_repo": "<ROOT>/repo"}]}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process c runs
+== its Controller is gone
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active:
+  run c23b-r (run, target <ROOT>/repo, started 2026-01-02T03:00:00Z): controller pid <c> inactive
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": [{"command": "run", "controller_pid": <c>, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "liveness": "inactive", "run_id": "c23b-r", "started_at": "2026-01-02T03:00:00Z", "target_repo": "<ROOT>/repo"}]}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process c runs
+== on another machine
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active:
+  run c23b-r (run, target <ROOT>/repo, started 2026-01-02T03:00:00Z): controller pid 7 unverifiable
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": [{"command": "run", "controller_pid": 7, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "liveness": "unverifiable", "run_id": "c23b-r", "started_at": "2026-01-02T03:00:00Z", "target_repo": "<ROOT>/repo"}]}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process c runs
+== no process
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active:
+  run c23b-r (run, target <ROOT>/repo, started 2026-01-02T03:00:00Z): controller pid None unverifiable
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": [{"command": "run", "controller_pid": null, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "liveness": "unverifiable", "run_id": "c23b-r", "started_at": "2026-01-02T03:00:00Z", "target_repo": "<ROOT>/repo"}]}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process c runs
+== ended, and a job
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  run c23b-s (run, target <ROOT>/repo, started 2026-01-02T03:00:00Z): controller pid <c> active
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "no worker recorded", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": null, "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": [{"command": "run", "controller_pid": <c>, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "liveness": "active", "run_id": "c23b-s", "started_at": "2026-01-02T03:00:00Z", "target_repo": "<ROOT>/repo"}]}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process c runs
+== no target
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active:
+  run c23b-r (None, target None, started None): controller pid None unverifiable
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow None
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": [{"command": null, "controller_pid": null, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow None", "liveness": "unverifiable", "run_id": "c23b-r", "started_at": null, "target_repo": null}]}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process c runs
+== a target that is no text
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active:
+  run c23b-r (run, target 7, started 2026-01-02T03:00:00Z): controller pid <c> active
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow 7
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": [{"command": "run", "controller_pid": <c>, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow 7", "liveness": "active", "run_id": "c23b-r", "started_at": "2026-01-02T03:00:00Z", "target_repo": 7}]}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process c runs

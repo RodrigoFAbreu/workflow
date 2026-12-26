@@ -1,0 +1,7 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the worker had not ended yet", "claude": "sleep 1.1; turn; eof; echo > \"$here/ready\"; read go < \"$here/go\"\n", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q '\"state\": \"ENDING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py seen"}, {"args": ["resume", "repo"], "when": "python3 lost.py attached", "then": "python3 lost.py go"}]},
+  {"note": "a resume while the Workflow judges the job", "claude": "turn; eof\n", "flow": {"reconcile": [{"sh": "touch asked; until [ -e let ]; do sleep 0.05; done", "result": {}}]}, "calls": [{"args": ["step", "repo"], "when": "[ -e asked ]", "during": [{"sh": "cp rt/jobs/*.json kept; python3 lost.py seen"}, ["resume", "repo"], {"sh": "cmp rt/jobs/*.json kept && echo the record is as it was"}], "then": "touch let"}]}
+ ]
+}

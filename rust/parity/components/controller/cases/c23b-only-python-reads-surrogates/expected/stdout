@@ -1,0 +1,39 @@
+== one
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 2 recorded
+  c23b-a PLANNED no command (work item none): age unknown
+  c23b-b FINISHED /milestone-plan wi-1 (work item wi-1): wall 0 s
+handoff: none
+active:
+  job c23b-a (PLANNED, no command, work item none, target <ROOT>/repo, started None): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "no worker recorded", "command": null, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": null, "started_at": null, "status": "PLANNED", "target_repo": "<ROOT>/repo", "work_item_id": null}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 2, "recent": [{"age_seconds": null, "command": null, "cost_usd": null, "created_at": null, "finished": false, "job_id": "c23b-a", "status": "PLANNED", "wall_seconds": null, "work_item_id": null}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-b", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 0, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+jobs:
+  job c23b-a (PLANNED): no worker recorded
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (PLANNED) -- `resume` cannot reconcile it (unknown_schema_version); clear it with: workflow-controller resume --abandon c23b-a <ROOT>/repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0

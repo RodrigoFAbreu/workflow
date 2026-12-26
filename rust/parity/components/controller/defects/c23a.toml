@@ -1,0 +1,20 @@
+[[defect]]
+id = "DIV-CONTROLLER-SELF-COPY"
+kind = "divergence"
+description = "D-032: a command that writes copies the program itself to `<runtime root>/binary/<sha256>/workflow-controller`, checks the copy and goes on as it, where Python makes a snapshot of its source files below `source/` and starts an interpreter from there. So the kind of the runtime is `binary`, its origin is the installed file, its digest is that of the file, and `package_digest` is null; `--version`, `identity.json`, the pin and the refusals say so. A program without its own build information, or one that was replaced while it started, is refused. Python compares its installed files with the package's own list and refuses an edited one; the Rust Controller does not notice an edited installed file, and records the SHA-256 of the file that ran."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c23a-verify-self-copy", "c23a-version-no-self-copy", "c23b-status-runtime", "shipped-status-empty", "shipped-status-jobs"]
+
+[[defect]]
+id = "DIV-CONTROLLER-CLOSED-STDERR"
+kind = "divergence"
+description = "D-009: a command that is started with a closed stderr. Python has no `sys.stderr` then, and its `print` puts the text of a refusal and of a warning into stdout, between the output of the command. The Rust Controller writes such a text nowhere. Help with a closed stdout: Python writes it to stderr, the port nowhere. The exit code is the same in both."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c23a-settings-damaged-no-stderr"]
+
+[[defect]]
+id = "DIV-CONTROLLER-STDOUT-BYTES"
+kind = "divergence"
+description = "D-009: a path of an argument or a variable that is not UTF-8, printed to stdout. The port writes its bytes in every locale. Python does so in the C locale and in C.UTF-8, and ends with a UnicodeEncodeError and exit code 1 in another one, such as en_US.UTF-8. No case shows it, because such a locale need not be installed."
+link = "docs/rust-port/DECISIONS.md"
+cases = []
