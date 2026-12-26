@@ -1,0 +1,1640 @@
+{
+ "setup": [
+  {
+   "write": "repo/scripts/workflow_protocol.py",
+   "text": "import json, os, sys\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+  },
+  {
+   "write": "repo/.workflow-manager/installation.json",
+   "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+  }
+ ],
+ "calls": [
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new_check\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"x\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new_check\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"x\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new_check\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"x\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new_check\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"x\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"n\\\"}, {\\\"id\\\": \\\"o\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"2\\\"}, {\\\"id\\\": \\\"p\\\", \\\"status\\\": \\\"skip\\\", \\\"detail\\\": \\\"s\\\"}, {\\\"id\\\": \\\"q\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"n\\\"}, {\\\"id\\\": \\\"o\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"2\\\"}, {\\\"id\\\": \\\"p\\\", \\\"status\\\": \\\"skip\\\", \\\"detail\\\": \\\"s\\\"}, {\\\"id\\\": \\\"q\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"n\\\"}, {\\\"id\\\": \\\"o\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"2\\\"}, {\\\"id\\\": \\\"p\\\", \\\"status\\\": \\\"skip\\\", \\\"detail\\\": \\\"s\\\"}, {\\\"id\\\": \\\"q\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"n\\\"}, {\\\"id\\\": \\\"o\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"2\\\"}, {\\\"id\\\": \\\"p\\\", \\\"status\\\": \\\"skip\\\", \\\"detail\\\": \\\"s\\\"}, {\\\"id\\\": \\\"q\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": []}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": []}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": []}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": []}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"x\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"y\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"x\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"y\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"x\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"y\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"x\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"y\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "options": {
+    "base": "cccccccccccccccccccccccccccccccccccccccc"
+   },
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}, \"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "options": {
+    "base": "cccccccccccccccccccccccccccccccccccccccc"
+   },
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}, \"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": []}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "options": {
+    "base": "cccccccccccccccccccccccccccccccccccccccc"
+   },
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}, \"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "options": {
+    "base": "cccccccccccccccccccccccccccccccccccccccc"
+   },
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}]}}\", \"exit\": 0}, \"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": []}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "options": {
+    "base": "cccccccccccccccccccccccccccccccccccccccc"
+   },
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"n\\\"}, {\\\"id\\\": \\\"o\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"2\\\"}, {\\\"id\\\": \\\"p\\\", \\\"status\\\": \\\"skip\\\", \\\"detail\\\": \\\"s\\\"}, {\\\"id\\\": \\\"q\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}, \"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null
+   ],
+   "record": false,
+   "options": {
+    "base": "cccccccccccccccccccccccccccccccccccccccc"
+   },
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": false, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"bad state\\\"}, {\\\"id\\\": \\\"gate_policy\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"policy not adopted\\\"}, {\\\"id\\\": \\\"new\\\", \\\"status\\\": \\\"notice\\\", \\\"detail\\\": \\\"n\\\"}, {\\\"id\\\": \\\"o\\\", \\\"status\\\": \\\"warn\\\", \\\"detail\\\": \\\"2\\\"}, {\\\"id\\\": \\\"p\\\", \\\"status\\\": \\\"skip\\\", \\\"detail\\\": \\\"s\\\"}, {\\\"id\\\": \\\"q\\\", \\\"status\\\": \\\"fail\\\", \\\"detail\\\": \\\"\\\"}]}}\", \"exit\": 0}, \"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": []}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"state_invalid\\\", \\\"message\\\": \\\"no\\\", \\\"retryable\\\": false, \\\"native\\\": null}}\", \"exit\": 3}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"state_invalid\\\", \\\"message\\\": \\\"no\\\", \\\"retryable\\\": false, \\\"native\\\": null}}\", \"exit\": 3}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"state_invalid\\\", \\\"message\\\": \\\"no\\\", \\\"retryable\\\": false, \\\"native\\\": null}}\", \"exit\": 3}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"no\", \"exit\": 1}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"no\", \"exit\": 1}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"no\", \"exit\": 1}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"describe\\\", \\\"ok\\\": true, \\\"result\\\": {}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"describe\\\", \\\"ok\\\": true, \\\"result\\\": {}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.health_gate",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"describe\\\", \\\"ok\\\": true, \\\"result\\\": {}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}, \"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"state_invalid\\\", \\\"message\\\": \\\"no\\\", \\\"retryable\\\": false, \\\"native\\\": null}}\", \"exit\": 3}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {}
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"verify\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": [{\\\"id\\\": \\\"state_valid\\\", \\\"status\\\": \\\"pass\\\", \\\"detail\\\": \\\"ok\\\"}]}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    },
+    null
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": null
+    },
+    null
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.preflight",
+   "args": [
+    {
+     "root": "$root/none",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.decide_after_preflight",
+   "args": [
+    {
+     "root": "$root/none",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    }
+   ],
+   "record": false
+  }
+ ]
+}

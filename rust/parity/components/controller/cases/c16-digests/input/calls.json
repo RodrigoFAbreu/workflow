@@ -1,0 +1,29 @@
+{
+  "files": [
+    {"write": "f", "text": "x"},
+    {"write": "big", "text": {"repeat": "ab", "times": 65537}},
+    {"write": "empty", "text": ""},
+    {"link": "link", "to": "f"},
+    {"fifo": "pipe"},
+    {"dir": "dir"},
+    {"write": "closed", "text": "", "mode": "000"},
+    {"write": "real/f", "text": "y"},
+    {"link": "linked", "to": "real"}
+  ],
+  "calls": [
+    ["sha256_bytes", "a"],
+    ["sha256_bytes", {"hex": "00ff"}],
+    ["git_blob_id", ""],
+    ["git_blob_id", {"hex": "00ff"}],
+    ["sha256_file", "f"],
+    ["sha256_file", "big"],
+    ["sha256_file", "empty"],
+    ["sha256_file", "link"],
+    ["sha256_file", "pipe"],
+    ["sha256_file", "dir"],
+    ["sha256_file", "closed"],
+    ["sha256_file", "missing"],
+    ["sha256_file", "f/x"],
+    ["sha256_file", "linked/f"]
+  ]
+}

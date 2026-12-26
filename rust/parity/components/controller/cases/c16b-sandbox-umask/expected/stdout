@@ -1,0 +1,103 @@
+== ["sh", "git init -q -b main rp; cd rp; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "<ROOT>/rp", "HEAD", "t\u00e9/x"]
+ok {"head": "HEAD", "branch": "t\u00e9/x", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["sh", "true"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/deep/r t/state", "job_id": "j\u00e9", "tmp_roots": ["<ROOT>/none", "/tmp"], "work_item_id": "w\u00e9", "operator_home": "/op/./x//", "account_file": "<ROOT>/deep/../acc", "python": "python3", "package_parent": "<ROOT>/p k'g/."}]
+ok {"base": "<ROOT>/deep/r t/state/functional/j\u00e9", "writable": ["build"], "writable_links": [["build", "<ROOT>/deep/r t/state/functional/j\u00e9/writable/build"]], "refused": [["*.pyc", "a glob"]], "refs": [["HEAD", "29b35e4afe03fd5b9182c199a88da0c0bb8f8b2bca29d336f5a129f9e166b2b0"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/main", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"], ["refs/heads/t\u00e9/x", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"], ["refs/remotes/origin/t\u00e9/x", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"]], "git_state": ["HEAD", "config", "index"], "scratch_dirs": ["<ROOT>/deep/r t/state/functional/j\u00e9/home", "/tmp/wcf-<RANDOM>", "<ROOT>/deep/r t/state/functional/j\u00e9/fake-logs", "<ROOT>/deep/r t/state/functional/j\u00e9/origin.git"], "read_denies": ["<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/.credentials.json", "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/.claude.json", "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/backups", "/op/x", "<ROOT>/deep/../acc", "<ROOT>/acc"], "claude_home": "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home", "settings_path": "<ROOT>/deep/r t/state/functional/j\u00e9/settings.json", "settings": {"sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false, "autoAllowBashIfSandboxed": true, "excludedCommands": [], "filesystem": {"allowWrite": ["<ROOT>/deep/r t/state/functional/j\u00e9/out", "<ROOT>/deep/r t/state/functional/j\u00e9/home", "/tmp/wcf-<RANDOM>", "<ROOT>/deep/r t/state/functional/j\u00e9/fake-logs", "<ROOT>/deep/r t/state/functional/j\u00e9/origin.git", "<ROOT>/deep/r t/state/functional/j\u00e9/writable/build"], "denyWrite": ["<ROOT>/deep/r t/state/functional/j\u00e9/clone", "<ROOT>/deep/r t/state/functional/j\u00e9/clone/.git"], "denyRead": ["<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/.credentials.json", "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/.claude.json", "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/backups", "/op/x", "<ROOT>/deep/../acc", "<ROOT>/acc"]}, "network": {"allowedDomains": [], "allowUnixSockets": []}}}, "environment": [["GIT_ALLOW_PROTOCOL", "file"], ["GIT_SSH_COMMAND", "false"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/home"], ["PATH", "<ROOT>/deep/r t/state/functional/j\u00e9/bin:/usr/local/bin:/usr/bin:/bin"], ["PYTHONDONTWRITEBYTECODE", "1"], ["TMPDIR", "/tmp/wcf-<RANDOM>"], ["XDG_CACHE_HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/<HOME>/.cache"], ["XDG_CONFIG_HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/<HOME>/.config"], ["XDG_DATA_HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/<HOME>/.local/share"], ["XDG_STATE_HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/<HOME>/.local/state"]]}
+== ["sh", "find deep \\( -name .git -o -name '*.git' \\) -prune -printf '%M %p\\n' -o -printf '%M %p %l\\n' 2>&1 | LC_ALL=C sort"]
+ok "-rw-r--r-- deep/r t/state/functional/j\u00e9/ITEM "
+ok "-rw-r--r-- deep/r t/state/functional/j\u00e9/TMPDIR "
+ok "-rw-r--r-- deep/r t/state/functional/j\u00e9/settings.json "
+ok "-rw-rw-r-- deep/r t/state/functional/j\u00e9/clone/.gitignore "
+ok "-rw-rw-r-- deep/r t/state/functional/j\u00e9/clone/docs/ACTIVE_MILESTONE.md "
+ok "-rw-rw-r-- deep/r t/state/functional/j\u00e9/clone/src/app.py "
+ok "-rw-rw-r-- deep/r t/state/functional/j\u00e9/clone/src/data.txt "
+ok "-rwxr-xr-x deep/r t/state/functional/j\u00e9/bin/claude "
+ok "-rwxr-xr-x deep/r t/state/functional/j\u00e9/bin/codex "
+ok "-rwxr-xr-x deep/r t/state/functional/j\u00e9/bin/gh "
+ok "-rwxr-xr-x deep/r t/state/functional/j\u00e9/bin/ssh "
+ok "-rwxrwxr-x deep/r t/state/functional/j\u00e9/clone/tool.sh "
+ok "drwx------ deep/r t/state/functional/j\u00e9 "
+ok "drwxrwxr-x deep "
+ok "drwxrwxr-x deep/r t "
+ok "drwxrwxr-x deep/r t/state "
+ok "drwxrwxr-x deep/r t/state/functional "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/bin "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/check.git"
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/clone "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/clone/.git"
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/clone/docs "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/clone/src "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/fake-logs "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/home "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/<HOME>/.cache "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/<HOME>/.config "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/<HOME>/.local "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/<HOME>/.local/share "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/<HOME>/.local/state "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/origin.git"
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/out "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/writable "
+ok "drwxrwxr-x deep/r t/state/functional/j\u00e9/writable/build "
+ok "lrwxrwxrwx deep/r t/state/functional/j\u00e9/clone/build <ROOT>/deep/r t/state/functional/j\u00e9/writable/build"
+ok "lrwxrwxrwx deep/r t/state/functional/j\u00e9/clone/link src"
+ok ""
+== ["sh", "cd 'deep/r t/state/functional'/*; cat settings.json bin/ssh; git -C clone status --porcelain -b"]
+ok "{"
+ok "  \"sandbox\": {"
+ok "    \"enabled\": true,"
+ok "    \"failIfUnavailable\": true,"
+ok "    \"allowUnsandboxedCommands\": false,"
+ok "    \"autoAllowBashIfSandboxed\": true,"
+ok "    \"excludedCommands\": [],"
+ok "    \"filesystem\": {"
+ok "      \"allowWrite\": ["
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/out\","
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/home\","
+ok "        \"/tmp/wcf-<RANDOM>\","
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/fake-logs\","
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/origin.git\","
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/writable/build\""
+ok "      ],"
+ok "      \"denyWrite\": ["
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/clone\","
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/clone/.git\""
+ok "      ],"
+ok "      \"denyRead\": ["
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/claude-home/.credentials.json\","
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/claude-home/.claude.json\","
+ok "        \"<ROOT>/deep/r t/state/functional/j\\u00e9/claude-home/backups\","
+ok "        \"/op/x\","
+ok "        \"<ROOT>/deep/../acc\","
+ok "        \"<ROOT>/acc\""
+ok "      ]"
+ok "    },"
+ok "    \"network\": {"
+ok "      \"allowedDomains\": [],"
+ok "      \"allowUnixSockets\": []"
+ok "    }"
+ok "  }"
+ok "}#!/bin/sh"
+ok "FUNCTIONAL_FAKE_LOG='<ROOT>/deep/r t/state/functional/j\u00e9/fake-logs/ssh.jsonl' PYTHONPATH='<ROOT>/p k'\"'\"'g' PYTHONDONTWRITEBYTECODE=1 exec python3 -P -m controller.sandbox_fakes.ssh \"$@\""
+ok "## t\u00e9/x...origin/t\u00e9/x"
+ok ""
+== ["check_bound", "b"]
+ok []
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/deep/r t/state", "job_id": "j\u00e9"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox <ROOT>/deep/r t/state/functional/j\u00e9 already exists", "evidence": {"cause": "enforcement"}}
+== ["kept_sandboxes", "<ROOT>/deep/r t/state", "w\u00e9"]
+ok ["j\u00e9"]
+== ["sweep_kept", "<ROOT>/deep/r t/state", "w\u00e9"]
+ok ["j\u00e9"]
+== ["sh", "find deep \\( -name .git -o -name '*.git' \\) -prune -printf '%M %p\\n' -o -printf '%M %p %l\\n' 2>&1 | LC_ALL=C sort"]
+ok "drwxrwxr-x deep "
+ok "drwxrwxr-x deep/r t "
+ok "drwxrwxr-x deep/r t/state "
+ok "drwxrwxr-x deep/r t/state/functional "
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/deep/r t/state", "job_id": "j\u00e9", "tmp_roots": ["/tmp"]}]
+ok {"base": "<ROOT>/deep/r t/state/functional/j\u00e9", "writable": ["build"], "writable_links": [["build", "<ROOT>/deep/r t/state/functional/j\u00e9/writable/build"]], "refused": [["*.pyc", "a glob"]], "refs": [["HEAD", "29b35e4afe03fd5b9182c199a88da0c0bb8f8b2bca29d336f5a129f9e166b2b0"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/main", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"], ["refs/heads/t\u00e9/x", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"], ["refs/remotes/origin/t\u00e9/x", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"]], "git_state": ["HEAD", "config", "index"], "scratch_dirs": ["<ROOT>/deep/r t/state/functional/j\u00e9/home", "/tmp/wcf-<RANDOM>", "<ROOT>/deep/r t/state/functional/j\u00e9/fake-logs", "<ROOT>/deep/r t/state/functional/j\u00e9/origin.git"], "read_denies": ["<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/.credentials.json", "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/.claude.json", "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/backups", "/op/.claude", "/op/.claude.json"], "claude_home": "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home", "settings_path": "<ROOT>/deep/r t/state/functional/j\u00e9/settings.json", "settings": {"sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false, "autoAllowBashIfSandboxed": true, "excludedCommands": [], "filesystem": {"allowWrite": ["<ROOT>/deep/r t/state/functional/j\u00e9/out", "<ROOT>/deep/r t/state/functional/j\u00e9/home", "/tmp/wcf-<RANDOM>", "<ROOT>/deep/r t/state/functional/j\u00e9/fake-logs", "<ROOT>/deep/r t/state/functional/j\u00e9/origin.git", "<ROOT>/deep/r t/state/functional/j\u00e9/writable/build"], "denyWrite": ["<ROOT>/deep/r t/state/functional/j\u00e9/clone", "<ROOT>/deep/r t/state/functional/j\u00e9/clone/.git"], "denyRead": ["<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/.credentials.json", "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/.claude.json", "<ROOT>/deep/r t/state/functional/j\u00e9/claude-home/backups", "/op/.claude", "/op/.claude.json"]}, "network": {"allowedDomains": [], "allowUnixSockets": []}}}, "environment": [["GIT_ALLOW_PROTOCOL", "file"], ["GIT_SSH_COMMAND", "false"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/home"], ["PATH", "<ROOT>/deep/r t/state/functional/j\u00e9/bin:/usr/local/bin:/usr/bin:/bin"], ["PYTHONDONTWRITEBYTECODE", "1"], ["TMPDIR", "/tmp/wcf-<RANDOM>"], ["XDG_CACHE_HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/<HOME>/.cache"], ["XDG_CONFIG_HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/<HOME>/.config"], ["XDG_DATA_HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/<HOME>/.local/share"], ["XDG_STATE_HOME", "<ROOT>/deep/r t/state/functional/j\u00e9/<HOME>/.local/state"]]}
+== ["remove_sandbox", "<ROOT>/deep/r t/state", "j\u00e9"]
+ok "removed"

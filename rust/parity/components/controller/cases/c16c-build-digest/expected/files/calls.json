@@ -1,0 +1,15 @@
+{
+  "env": {"PATH": "$root/bin:/usr/bin:/bin"}, "files": [{"dir": "rt"}, {"write": "a", "text": "abc"}, {"write": "empty", "text": ""}, {"link": "link", "to": "a"}, {"link": "loop", "to": "loop"}, {"write": "shut", "text": "x", "mode": "000"}],
+  "calls": [
+    ["file_digest", "$root/a"],
+    ["file_digest", "$root/link"],
+    ["file_digest", "$root/loop"],
+    ["file_digest", "$root/none"],
+    ["file_digest", "$root/rt"],
+    ["file_digest", "$root/shut"],
+    ["file_digest", "$root/empty"],
+    ["file_digest", "a"],
+    ["file_digest", {"hex": "6100"}],
+    ["file_digest", "$root/link/../a"]
+  ]
+}

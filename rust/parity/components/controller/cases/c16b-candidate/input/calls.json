@@ -1,0 +1,31 @@
+{
+  "env": {"GIT_DIR": "/none", "GIT_WORK_TREE": "/none", "GIT_INDEX_FILE": "/none", "GIT_CONFIG_COUNT": "x", "GIT_CONFIG_PARAMETERS": "broken", "LC_ALL": "xx"},
+  "calls": [
+    ["git_environment"],
+    ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; printf x > \"$(printf 'b\\377')\"; printf y > \"$(printf 'b\\303\\251')\"; printf z > \"$(printf 'b\\356\\200\\200')\"; printf e > \"$(printf 'b\\360\\237\\230\\200')\"; ln -s \"$(printf 't\\377')\" bad-link; : > empty; printf 'a\\0b' > nul; printf '\\377' > latin; printf q > \"$(printf 'tab\\tnew\\nline')\"; printf d > -dash; mkdir -p 'a b/c'; printf s > 'a b/c/ d'; git add -A; git commit -q -m one"],
+    ["capture_candidate", "c", "$root/repo", "HEAD", "main"],
+    ["capture_candidate", "d", "repo", "main"],
+    ["capture_candidate", "e", "$root/repo/src/../", "HEAD^{tree}", ""],
+    ["read_text", "c", "src/app.py"],
+    ["read_text", "c", "link"],
+    ["read_text", "c", "none"],
+    ["read_text", "c", "src"],
+    ["read_text", "c", "latin"],
+    ["read_text", "c", "nul"],
+    ["read_text", "c", "empty"],
+    ["read_text", "c", {"hex": "62ff"}],
+    ["candidate_flows", "c"],
+    ["candidate_setup", "c"],
+    ["sh", "cd repo; printf '\\377/\\n' > .gitignore; rm docs/ACTIVE_MILESTONE.md; ln -s ../README docs/ACTIVE_MILESTONE.md; git add -A; git commit -q -m one"],
+    ["capture_candidate", "f", "repo", "HEAD"],
+    ["candidate_flows", "f"],
+    ["candidate_setup", "f"],
+    ["sh", "cd repo; rm .gitignore docs/ACTIVE_MILESTONE.md; ln -s src/app.py .gitignore; printf '\\377' > docs/ACTIVE_MILESTONE.md; git add -A; git commit -q -m one"],
+    ["capture_candidate", "g", "repo", "HEAD"],
+    ["candidate_flows", "g"],
+    ["sh", "cd repo; printf 'no section\\n' > docs/ACTIVE_MILESTONE.md; git add -A; git commit -q -m one"],
+    ["capture_candidate", "h", "repo", "HEAD"],
+    ["candidate_flows", "h"],
+    ["candidate_setup", "h"]
+  ]
+}

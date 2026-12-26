@@ -1,0 +1,5067 @@
+{
+ "setup": [],
+ "calls": [
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": null,
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": null,
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": null,
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "",
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "",
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "",
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": null,
+      "text": ""
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": "",
+      "text": ""
+     },
+     "satisfied_by": "",
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": "do the thing",
+      "text": ""
+     },
+     "satisfied_by": "plan_review_verdict",
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": "line\n",
+      "text": ""
+     },
+     "satisfied_by": "a_future_kind",
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": null,
+     "version": null,
+     "digests": null
+    },
+    null,
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "work_item_ids": []
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false,
+   "options": {
+    "advisories": [
+     "verify a: warn: b",
+     "verify c: x: d"
+    ]
+   }
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/od d's",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo/",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/./a//b",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'$",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "w i'$"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "human_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": ""
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": null,
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": null,
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": null,
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "",
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "",
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "",
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": null,
+      "text": ""
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": "",
+      "text": ""
+     },
+     "satisfied_by": "",
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": "do the thing",
+      "text": ""
+     },
+     "satisfied_by": "plan_review_verdict",
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": "line\n",
+      "text": ""
+     },
+     "satisfied_by": "a_future_kind",
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": null,
+     "version": null,
+     "digests": null
+    },
+    null,
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "work_item_ids": []
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false,
+   "options": {
+    "advisories": [
+     "verify a: warn: b",
+     "verify c: x: d"
+    ]
+   }
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/od d's",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo/",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/./a//b",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'$",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "w i'$"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "external_gate",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": ""
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": null,
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": null,
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": null,
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "",
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "",
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.review.external",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "",
+      "worker": {
+       "role": "external",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [
+      {
+       "id": "plan.withdraw",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": null,
+      "text": ""
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": "",
+      "text": ""
+     },
+     "satisfied_by": "",
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": "do the thing",
+      "text": ""
+     },
+     "satisfied_by": "plan_review_verdict",
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": {
+      "id": "plan.approve",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/approve-review plan wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": true
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "",
+      "remedy": "line\n",
+      "text": ""
+     },
+     "satisfied_by": "a_future_kind",
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": null,
+     "version": null,
+     "digests": null
+    },
+    null,
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "work_item_ids": []
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false,
+   "options": {
+    "advisories": [
+     "verify a: warn: b",
+     "verify c: x: d"
+    ]
+   }
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/od d's",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo/",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/./a//b",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "w i'$",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "w i'$"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": ""
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "MILESTONE_COMPLETE",
+     "checkpoints": {}
+    },
+    {
+     "row": "40",
+     "disposition": "complete",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "done",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "MILESTONE_COMPLETE",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "row": "7",
+     "disposition": "complete",
+     "action": {
+      "id": "functional.review.advisory",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/review-functional wi-1",
+      "worker": {
+       "role": "planner",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [
+      {
+       "id": "functional.review.advisory",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": "/review-functional wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1"
+       },
+       "invocation": null,
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      }
+     ],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "work_item_ids": []
+     }
+    }
+   ],
+   "record": false,
+   "options": {
+    "advisories": [
+     "x"
+    ]
+   }
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "a_future_disposition",
+     "action": {
+      "id": "plan.author",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-plan wi-1",
+      "worker": {
+       "role": "planner",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": "r",
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "row": "7",
+     "disposition": "",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "work_item_ids": []
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "Automatic",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "automatic",
+     "action": {
+      "id": "plan.author",
+      "arguments": {
+       "work_item_id": "other"
+      },
+      "invocation": "/milestone-plan other",
+      "worker": {
+       "role": "planner",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "other"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "automatic",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "it's"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "automatic",
+     "action": {
+      "id": "plan.start",
+      "arguments": {},
+      "invocation": "/milestone-plan",
+      "worker": {
+       "role": "planner",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "work_item_ids": []
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "complete",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "work_item_ids": []
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "other"
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "NO_PHASE",
+     "checkpoints": {}
+    },
+    {
+     "row": "7",
+     "disposition": "blocked",
+     "action": null,
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "NO_PHASE",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": false
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "files": [
+    {"dir": "real/claude"},
+    {"link": "linked", "to": "real/claude"},
+    {"write": "account.json", "text": "{}"},
+    {"link": "account-link", "to": "account.json"},
+    {"dir": "home"},
+    {"dir": "secrets"},
+    {"write": "secrets/token", "text": "x"},
+    {"link": "home/.credentials.json", "to": "../secrets/token"},
+    {"dir": "inner"},
+    {"write": "inner/t", "text": "x"},
+    {"link": "inner/.credentials.json", "to": "t"},
+    {"dir": "job"},
+    {"link": "job/backups", "to": "../secrets"},
+    {"dir": "covered"},
+    {"link": "covered/.credentials.json", "to": "../account.json"},
+    {"dir": "self"},
+    {"link": "self/.credentials.json", "to": "../self"}
+  ],
+  "calls": [
+    ["read_denies", "/work/claude-home", "/operator/.claude", "/operator/.claude.json"],
+    ["read_denies", "$root/job", "$root/linked", "$root/account.json"],
+    ["read_denies", "$root/job", "$root/home", "$root/account-link"],
+    ["read_denies", "$root/none", "$root/inner", "$root/account.json"],
+    ["read_denies", "$root/none", "$root/covered", "$root/account.json"],
+    ["read_denies", "$root/none", "$root/self", "$root/none"],
+    ["read_denies", "job//.", "home/", "./account.json"],
+    ["read_denies", "$root/job/../job", "$root/linked/../x", "$root/account.json"],
+    ["read_denies", "/a", "/", "/b"],
+    ["read_denies", {"hex": "2f61ff"}, "/o", "/p"]
+  ]
+}

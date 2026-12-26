@@ -1,0 +1,6 @@
+{
+  "calls": [
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/out", "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["build", ".venv"], "deny_read": [{"hex": "2f61ff"}]}],
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": {"hex": "2f6fff"}, "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["build", ".venv"], "deny_read": ["/operator/.claude", "/operator/.claude.json"]}]
+  ]
+}

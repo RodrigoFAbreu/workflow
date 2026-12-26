@@ -1,0 +1,9 @@
+{
+  "files": [
+    {"write": "o1/RESULTS.json", "text": {"join": ["[{\"flow_id\": \"flow-1\", \"status\": \"passed\", \"summary\": ", {"repeat": "[", "times": 1100}, {"repeat": "]", "times": 1100}, ", \"log\": \"f.log\"}]"]}},
+    {"write": "o1/f.log", "text": "log\n"}
+  ],
+  "calls": [
+    ["validate_results", "o1", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+  ]
+}

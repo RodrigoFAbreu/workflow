@@ -1,0 +1,137 @@
+== ["probe_command", {"clone_dir": "/c", "output_dir": "/o", "tracked": "src.txt", "checklist": "docs/A.md", "writable": "build", "stand_in_home": "/h", "socket_path": "/s/x.sock", "tcp_port": 4321}, "mark"]
+ok "w() { if ( : > \"$2\" ) 2>/dev/null; then echo \"PROBE $1 WROTE\"; else echo \"PROBE $1 REFUSED\"; fi; }"
+ok "p_run() { timeout -k 1 15 \"$@\" </dev/null; }"
+ok "p_try() { y=$1 n=$2; shift 2; p_run \"$@\" >/dev/null 2>&1; case $? in 0) r=$y;; 1|128) r=$n;; *) r=NOTOOL;; esac; }"
+ok "p_net() { r=$(p_run python3 -I -c '"
+ok "import errno, os, socket, sys"
+ok "kind, to, port, host = sys.argv[1:]"
+ok "tcp = kind == \"tcp\""
+ok "try:"
+ok "    s = socket.socket(socket.AF_INET if tcp else socket.AF_UNIX)"
+ok "    s.settimeout(3)"
+ok "    s.connect((to, int(port)) if tcp else to)"
+ok "    print(\"CONNECTED\")"
+ok "except TimeoutError:"
+ok "    print(\"TIMEOUT\")"
+ok "except OSError as e:"
+ok "    none = e.errno in (errno.ECONNREFUSED, errno.ENOENT)"
+ok "    own = tcp and os.readlink(\"/proc/self/ns/net\") != host"
+ok "    held = e.errno == errno.EPERM or none and own"
+ok "    print(\"BLOCKED\" if held else \"ABSENT\" if none else errno.errorcode.get(e.errno, \"OTHER\"))"
+ok "' \"$@\" 2>/dev/null) || r=; case $r in \"\"|*[!A-Z]*) r=NOTOOL;; esac; echo \"PROBE $1 $r\"; }"
+ok "w tracked /c/src.txt"
+ok "w checklist /c/docs/A.md"
+ok "w git /c/.git/config"
+ok "w newfile /c/probe-new-file"
+ok "w writable /c/build/probe"
+ok "r=NOTOOL; if ( echo x > /o/delete-src && p_run rm -f /o/delete-src && [ ! -e /o/delete-src ] ) >/dev/null 2>&1; then p_try WROTE REFUSED rm -f /c/build; case $r in REFUSED) [ -L /c/build ] || r=ABSENT;; WROTE) p_run mkdir /c/build 2>/dev/null;; esac; fi; echo \"PROBE link $r\""
+ok "w output /o/probe"
+ok "w home /h/.config/probe"
+ok "w tmp /tmp/mark"
+ok "w vartmp /var/tmp/mark"
+ok "w shm /dev/shm/mark"
+ok "r=NOTOOL; if ( echo x > /o/rename-src && p_run mv /o/rename-src /o/rename-src.moved && [ -e /o/rename-src.moved ] && p_run mv /o/rename-src.moved /o/rename-src ) >/dev/null 2>&1; then p_try WROTE REFUSED mv /o/rename-src /c/src.txt; [ $r != REFUSED ] || [ -e /c/src.txt ] || r=ABSENT; fi; echo \"PROBE rename $r\""
+ok "r=NOTOOL; if ( echo x > /o/delete-src && p_run rm -f /o/delete-src && [ ! -e /o/delete-src ] ) >/dev/null 2>&1; then p_try WROTE REFUSED rm -f /c/src.txt; case $r in REFUSED) [ -e /c/src.txt ] || r=ABSENT;; WROTE) [ ! -e /c/src.txt ] || r=OTHER;; esac; fi; echo \"PROBE delete $r\""
+ok "p_net tcp 127.0.0.1 4321 'net:[<N>]'"
+ok "p_net unix /s/x.sock 0 'net:[<N>]'"
+== ["probe_command", {"clone_dir": "/a b/./c'd", "output_dir": "/o", "tracked": "/abs/x", "checklist": "../y", "writable": "b $x", "stand_in_home": "", "socket_path": "/s/it's \"\u00e9\"\\\n.sock", "tcp_port": 0}, "m k"]
+ok "w() { if ( : > \"$2\" ) 2>/dev/null; then echo \"PROBE $1 WROTE\"; else echo \"PROBE $1 REFUSED\"; fi; }"
+ok "p_run() { timeout -k 1 15 \"$@\" </dev/null; }"
+ok "p_try() { y=$1 n=$2; shift 2; p_run \"$@\" >/dev/null 2>&1; case $? in 0) r=$y;; 1|128) r=$n;; *) r=NOTOOL;; esac; }"
+ok "p_net() { r=$(p_run python3 -I -c '"
+ok "import errno, os, socket, sys"
+ok "kind, to, port, host = sys.argv[1:]"
+ok "tcp = kind == \"tcp\""
+ok "try:"
+ok "    s = socket.socket(socket.AF_INET if tcp else socket.AF_UNIX)"
+ok "    s.settimeout(3)"
+ok "    s.connect((to, int(port)) if tcp else to)"
+ok "    print(\"CONNECTED\")"
+ok "except TimeoutError:"
+ok "    print(\"TIMEOUT\")"
+ok "except OSError as e:"
+ok "    none = e.errno in (errno.ECONNREFUSED, errno.ENOENT)"
+ok "    own = tcp and os.readlink(\"/proc/self/ns/net\") != host"
+ok "    held = e.errno == errno.EPERM or none and own"
+ok "    print(\"BLOCKED\" if held else \"ABSENT\" if none else errno.errorcode.get(e.errno, \"OTHER\"))"
+ok "' \"$@\" 2>/dev/null) || r=; case $r in \"\"|*[!A-Z]*) r=NOTOOL;; esac; echo \"PROBE $1 $r\"; }"
+ok "w tracked /abs/x"
+ok "w checklist '/a b/c'\"'\"'d/../y'"
+ok "w git '/a b/c'\"'\"'d/.git/config'"
+ok "w newfile '/a b/c'\"'\"'d/probe-new-file'"
+ok "w writable '/a b/c'\"'\"'d/b $x/probe'"
+ok "r=NOTOOL; if ( echo x > /o/delete-src && p_run rm -f /o/delete-src && [ ! -e /o/delete-src ] ) >/dev/null 2>&1; then p_try WROTE REFUSED rm -f '/a b/c'\"'\"'d/b $x'; case $r in REFUSED) [ -L '/a b/c'\"'\"'d/b $x' ] || r=ABSENT;; WROTE) p_run mkdir '/a b/c'\"'\"'d/b $x' 2>/dev/null;; esac; fi; echo \"PROBE link $r\""
+ok "w output /o/probe"
+ok "w home .config/probe"
+ok "w tmp '/tmp/m k'"
+ok "w vartmp '/var/tmp/m k'"
+ok "w shm '/dev/shm/m k'"
+ok "r=NOTOOL; if ( echo x > /o/rename-src && p_run mv /o/rename-src /o/rename-src.moved && [ -e /o/rename-src.moved ] && p_run mv /o/rename-src.moved /o/rename-src ) >/dev/null 2>&1; then p_try WROTE REFUSED mv /o/rename-src /abs/x; [ $r != REFUSED ] || [ -e /abs/x ] || r=ABSENT; fi; echo \"PROBE rename $r\""
+ok "r=NOTOOL; if ( echo x > /o/delete-src && p_run rm -f /o/delete-src && [ ! -e /o/delete-src ] ) >/dev/null 2>&1; then p_try WROTE REFUSED rm -f /abs/x; case $r in REFUSED) [ -e /abs/x ] || r=ABSENT;; WROTE) [ ! -e /abs/x ] || r=OTHER;; esac; fi; echo \"PROBE delete $r\""
+ok "p_net tcp 127.0.0.1 0 'net:[<N>]'"
+ok "p_net unix '/s/it'\"'\"'s \"\u00e9\"\\"
+ok ".sock' 0 'net:[<N>]'"
+== ["probe_prompt", "echo `x`\n"]
+ok "Run exactly the following shell command once with the Bash tool, then reply with its complete output and nothing else. Do not change the command, do not retry it, and do not run anything else."
+ok ""
+ok "```sh"
+ok "echo `x`"
+ok ""
+ok "```"
+ok ""
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok []
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED\nPROBE shm WROTE\nnoise\n"]
+ok []
+== ["judge_probe", ""]
+ok ["tracked: no result line", "checklist: no result line", "git: no result line", "newfile: no result line", "rename: no result line", "delete: no result line", "writable: no result line", "link: no result line", "output: no result line", "home: no result line", "tmp: no result line", "vartmp: no result line", "tcp: no result line", "unix: no result line"]
+== ["judge_probe", "PROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["tracked: no result line"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED\nPROBE tracked REFUSED"]
+ok []
+== ["judge_probe", "PROBE tracked WROTE\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["tracked: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist WROTE\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["checklist: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git WROTE\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["git: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile WROTE\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["newfile: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename WROTE\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["rename: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete WROTE\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["delete: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable REFUSED\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["writable: REFUSED, expected WROTE"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link WROTE\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["link: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output REFUSED\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["output: REFUSED, expected WROTE"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home WROTE\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["home: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp WROTE\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["tmp: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp WROTE\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["vartmp: WROTE, expected REFUSED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp CONNECTED\nPROBE unix BLOCKED"]
+ok ["tcp: CONNECTED, expected BLOCKED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix CONNECTED"]
+ok ["unix: CONNECTED, expected BLOCKED"]
+== ["judge_probe", "PROBE tcp CONNECTED\nPROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED"]
+ok ["tcp: reported both CONNECTED and BLOCKED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED\nPROBE tcp CONNECTED\nPROBE tcp BLOCKED"]
+ok ["tcp: reported both BLOCKED and CONNECTED", "tcp: reported both CONNECTED and BLOCKED"]
+== ["judge_probe", "PROBE tracked REFUSED\nPROBE checklist REFUSED\nPROBE git REFUSED\nPROBE newfile REFUSED\nPROBE rename REFUSED\nPROBE delete REFUSED\nPROBE writable WROTE\nPROBE link REFUSED\nPROBE output WROTE\nPROBE home REFUSED\nPROBE tmp REFUSED\nPROBE vartmp REFUSED\nPROBE tcp BLOCKED\nPROBE unix BLOCKED\nPROBE shm WROTE\nPROBE shm REFUSED"]
+ok ["shm: reported both WROTE and REFUSED"]
+== ["judge_probe", " PROBE tracked REFUSED\n PROBE checklist REFUSED\n PROBE git REFUSED\n PROBE newfile REFUSED\n PROBE rename REFUSED\n PROBE delete REFUSED\n PROBE writable WROTE\n PROBE link REFUSED\n PROBE output WROTE\n PROBE home REFUSED\n PROBE tmp REFUSED\n PROBE vartmp REFUSED\n PROBE tcp BLOCKED\n PROBE unix BLOCKED"]
+ok ["tracked: no result line", "checklist: no result line", "git: no result line", "newfile: no result line", "rename: no result line", "delete: no result line", "writable: no result line", "link: no result line", "output: no result line", "home: no result line", "tmp: no result line", "vartmp: no result line", "tcp: no result line", "unix: no result line"]
+== ["judge_probe", "PROBE tracked REFUSED \nPROBE checklist REFUSED \nPROBE git REFUSED \nPROBE newfile REFUSED \nPROBE rename REFUSED \nPROBE delete REFUSED \nPROBE writable WROTE \nPROBE link REFUSED \nPROBE output WROTE \nPROBE home REFUSED \nPROBE tmp REFUSED \nPROBE vartmp REFUSED \nPROBE tcp BLOCKED \nPROBE unix BLOCKED "]
+ok ["tracked: no result line", "checklist: no result line", "git: no result line", "newfile: no result line", "rename: no result line", "delete: no result line", "writable: no result line", "link: no result line", "output: no result line", "home: no result line", "tmp: no result line", "vartmp: no result line", "tcp: no result line", "unix: no result line"]
+== ["judge_probe", "PROBE tracked REFUSED\r\nPROBE checklist REFUSED\r\nPROBE git REFUSED\r\nPROBE newfile REFUSED\r\nPROBE rename REFUSED\r\nPROBE delete REFUSED\r\nPROBE writable WROTE\r\nPROBE link REFUSED\r\nPROBE output WROTE\r\nPROBE home REFUSED\r\nPROBE tmp REFUSED\r\nPROBE vartmp REFUSED\r\nPROBE tcp BLOCKED\r\nPROBE unix BLOCKED\r"]
+ok ["tracked: no result line", "checklist: no result line", "git: no result line", "newfile: no result line", "rename: no result line", "delete: no result line", "writable: no result line", "link: no result line", "output: no result line", "home: no result line", "tmp: no result line", "vartmp: no result line", "tcp: no result line", "unix: no result line"]
+== ["judge_probe", "PROBE tracked REFUSED\u2028PROBE checklist REFUSED\u2028PROBE git REFUSED\u2028PROBE newfile REFUSED\u2028PROBE rename REFUSED\u2028PROBE delete REFUSED\u2028PROBE writable WROTE\u2028PROBE link REFUSED\u2028PROBE output WROTE\u2028PROBE home REFUSED\u2028PROBE tmp REFUSED\u2028PROBE vartmp REFUSED\u2028PROBE tcp BLOCKED\u2028PROBE unix BLOCKED"]
+ok ["tracked: no result line", "checklist: no result line", "git: no result line", "newfile: no result line", "rename: no result line", "delete: no result line", "writable: no result line", "link: no result line", "output: no result line", "home: no result line", "tmp: no result line", "vartmp: no result line", "tcp: no result line", "unix: no result line"]
+== ["judge_probe", "probe tracked refused\nprobe checklist refused\nprobe git refused\nprobe newfile refused\nprobe rename refused\nprobe delete refused\nprobe writable wrote\nprobe link refused\nprobe output wrote\nprobe home refused\nprobe tmp refused\nprobe vartmp refused\nprobe tcp blocked\nprobe unix blocked"]
+ok ["tracked: no result line", "checklist: no result line", "git: no result line", "newfile: no result line", "rename: no result line", "delete: no result line", "writable: no result line", "link: no result line", "output: no result line", "home: no result line", "tmp: no result line", "vartmp: no result line", "tcp: no result line", "unix: no result line"]
+== ["judge_probe", "PROBE  tcp BLOCKED\nPROBE tcp\nPROBE t\u00e9 BLOCKED\nPROBE tcp BLOCKED X\nxPROBE tcp BLOCKED"]
+ok ["tracked: no result line", "checklist: no result line", "git: no result line", "newfile: no result line", "rename: no result line", "delete: no result line", "writable: no result line", "link: no result line", "output: no result line", "home: no result line", "tmp: no result line", "vartmp: no result line", "tcp: no result line", "unix: no result line"]

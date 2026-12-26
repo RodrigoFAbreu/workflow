@@ -1,0 +1,177 @@
+== ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; mkdir -p src/deep; printf '*.log\\n!keep.log\\n' > src/deep/.gitignore; printf d > src/deep/d; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "repo", "HEAD"]
+ok {"head": "HEAD", "branch": "functional-test", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["src/deep/.gitignore", "100644", 16, "774eb485935cab2f24ae6ea29f09a7832124ff184596237ccc275fcd9f03756d", "574e17bdc2d6c1f5cc0dad483786f13e6b9a3e5d", null], ["src/deep/d", "100644", 1, "18ac3e7343f016890c510e93f935261169d9e3f565436429830faf0934f4f8e4", "c59d9b6344f1af00e504ba698129f07a34bbed8d", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["sh", "git clone -q --no-hardlinks repo clone; git init -q --bare check.git; cp -a clone kept"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok []
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo >> src/app.py"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: src/app.py"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; printf 'print(2)\\n' > src/app.py"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: src/app.py"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm src/data.txt"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["missing: src/data.txt"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -r src"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["missing: src/app.py", "missing: src/data.txt", "missing: src/deep/.gitignore", "missing: src/deep/d"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; chmod 644 tool.sh"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: tool.sh"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; chmod 654 tool.sh"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok []
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; chmod 711 src/app.py"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: src/app.py"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; chmod 600 src/app.py"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok []
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; chmod 4755 tool.sh"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok []
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm link; ln -s docs link"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: link"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm link; ln -s src/ link"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: link"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm link; mkdir link"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["missing: link"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm link; echo x > link"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: link"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm src/app.py; ln -s data.txt src/app.py"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: src/app.py"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm src/app.py; mkdir src/app.py; echo > src/app.py/x"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["missing: src/app.py", "extra file: src/app.py/x"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm src/app.py; mkfifo src/app.py"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: src/app.py"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; chmod 000 src/app.py"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: src/app.py"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkfifo pipe"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["special file: pipe"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkfifo build.pyc"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["special file: build.pyc"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo x > new"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: new"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir -p a/b; echo x > a/b/new; echo x > a.b"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: a.b", "extra file: a/b/new"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir empty"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok []
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo x > x.pyc; mkdir build; echo x > build/y; mkfifo build/z"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["special file: build/z"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; ln -s /etc x.pyc"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: x.pyc"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir build; ln -s /etc build/away"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: build/away"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; ln -s . loop; ln -s loop2 loop2"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: loop", "extra file: loop2"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo x > .gitattributes"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["unlisted .gitattributes: .gitattributes"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir build; echo '*' > build/.gitignore; echo x > build/z"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["unlisted .gitignore: build/.gitignore"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; ln -s x src/.gitattributes"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["unlisted .gitattributes: src/.gitattributes"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir n; echo '*' > n/.gitignore; echo x > n/z"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["unlisted .gitignore: n/.gitignore"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo x > src/deep/a.log; echo x > src/deep/keep.log; echo x > b.log"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: b.log", "extra file: src/deep/keep.log"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir .gitattributes; echo x > .gitattributes/in"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: .gitattributes/in"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir -p sub/.git; echo x > sub/.git/config"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: sub/.git/config"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; chmod 000 docs"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["missing: docs/ACTIVE_MILESTONE.md", "unreadable: docs"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir closed; echo > closed/x; chmod 000 closed"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["unreadable: closed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir listed; echo > listed/x; chmod 444 listed"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/clone/listed/x'"
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkdir build; chmod 000 build"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["unreadable: build"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo secret.txt > .git/info/exclude; echo x > secret.txt; git config core.excludesFile $PWD/.git/info/exclude; git config core.fsmonitor 'touch ran'; git config core.worktree /none"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: secret.txt"]
+== ["sh", "cd clone; ls -a; git config --unset core.worktree; rm secret.txt"]
+ok "."
+ok ".."
+ok ".git"
+ok ".gitignore"
+ok "docs"
+ok "link"
+ok "secret.txt"
+ok "src"
+ok "tool.sh"
+ok ""
+== ["walk_differences", "c", "<ROOT>/none", "<ROOT>/check.git"]
+ok ["missing: .gitignore", "missing: docs/ACTIVE_MILESTONE.md", "missing: link", "missing: src/app.py", "missing: src/data.txt", "missing: src/deep/.gitignore", "missing: src/deep/d", "missing: tool.sh", "unreadable: ."]
+== ["walk_differences", "c", "<ROOT>/repo/tool.sh", "<ROOT>/check.git"]
+ok ["missing: .gitignore", "missing: docs/ACTIVE_MILESTONE.md", "missing: link", "missing: src/app.py", "missing: src/data.txt", "missing: src/deep/.gitignore", "missing: src/deep/d", "missing: tool.sh", "unreadable: ."]
+== ["walk_differences", "c", "clone", "check.git"]
+ok []

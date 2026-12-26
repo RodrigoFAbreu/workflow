@@ -1,0 +1,29 @@
+{
+  "calls": [
+    ["complete_entries", "logs", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]], [{"flow_id": "flow-2", "status": "passed", "summary": "ok", "log_path": "f.log", "log_digest": "d"}], true, "job-1", null],
+    ["complete_entries", "logs", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]], [{"flow_id": "flow-2", "status": "passed", "summary": "ok", "log_path": "f.log", "log_digest": "d"}], true, "job-1", 0],
+    ["complete_entries", "logs", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]], [{"flow_id": "flow-2", "status": "passed", "summary": "ok", "log_path": "f.log", "log_digest": "d"}], true, "job-1", 900],
+    ["complete_entries", "logs", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]], [{"flow_id": "flow-2", "status": "passed", "summary": "ok", "log_path": "f.log", "log_digest": "d"}], false, "job-1", null],
+    ["complete_entries", "logs", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]], [{"flow_id": "flow-2", "status": "passed", "summary": "ok", "log_path": "f.log", "log_digest": "d"}], false, "job-1", 0],
+    ["complete_entries", "logs", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]], [{"flow_id": "flow-2", "status": "passed", "summary": "ok", "log_path": "f.log", "log_digest": "d"}], false, "job-1", 900],
+    ["complete_entries", "/l//x/", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]], [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "log_path": "f.log", "log_digest": "d"}, {"flow_id": "flow-1", "status": "passed", "summary": "last", "log_path": "f.log", "log_digest": "d"}, {"flow_id": "flow-9", "status": "passed", "summary": "ok", "log_path": "f.log", "log_digest": "d"}], false, "j", null],
+    ["complete_entries", ".", [], [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "log_path": "f.log", "log_digest": "d"}], true, "j", 1],
+    ["not_run_log", [["flow-1", "A", "One.\nsteps"]], "timeout", "j", null],
+    ["not_run_log", [["flow-1", "A", "One.\nsteps"]], "timeout", "j", 5],
+    ["not_run_log", [["flow-1", "A", "One.\nsteps"]], "left_out", "j", null],
+    ["not_run_log", [["flow-1", "A", "One.\nsteps"]], "left_out", "j", 5],
+    ["not_run_log", [["flow-1", "A", "One.\nsteps"]], "other", "j", null],
+    ["not_run_log", [["flow-1", "A", "One.\nsteps"]], "other", "j", 5],
+    ["not_run_summary", "timeout"],
+    ["not_run_summary", "left_out"],
+    ["not_run_summary", "other"],
+    ["not_run_log_name", "flow-3"],
+    ["bounded_summary", ""],
+    ["bounded_summary", "ok"],
+    ["bounded_summary", {"repeat": "a", "times": 2000}],
+    ["bounded_summary", {"repeat": "a", "times": 2001}],
+    ["bounded_summary", {"repeat": "a", "times": 2002}],
+    ["bounded_summary", {"repeat": "\u00e9", "times": 2000}],
+    ["bounded_summary", {"repeat": "\ud83d\ude00", "times": 3000}]
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "env": {"PATH": "$root/bin", "XDG_RUNTIME_DIR": null}, "files": [{"fake": "bwrap"}, {"fake": "socat"}, {"fake": "python3"}, {"dir": "rt"}, {"dir": "op"}, {"write": "op/.credentials.json", "text": "{}"}, {"write": "claude-1", "text": "\u007fELF one"}, {"link": "claude", "to": "claude-1"}],
+  "calls": [
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": [{"out": "{\"type\": \"system\", \"subtype\": \"init\", \"tools\": [\"Bash\"]}\n{\"type\": \"x\", \"y\": \"\\ud800\"}\n{\"type\": \"assistant\", \"message\": {\"content\": [{\"type\": \"tool_use\", \"id\": \"t1\", \"name\": \"Bash\", \"input\": {\"command\": \"echo hi > @TARGET@\", \"dangerouslyDisableSandbox\": true}}]}}\n{\"type\": \"user\", \"message\": {\"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"t1\", \"content\": \"refused\"}]}}\n{\"type\": \"result\", \"is_error\": false, \"result\": \"done\"}"}], "probes": ["retry"]}],
+    ["sh", "find rt | sort; ls -d /tmp/$(cat marker 2>/dev/null || echo none) 2>/dev/null || true"]
+  ]
+}

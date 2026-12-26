@@ -1,0 +1,8 @@
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"x\": <1001 times [><1001 times ]>}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["recorded_digests", "<ROOT>/rt"]
+ok [["abababababababababababababababababababababababababababababababab"], null]
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["recorded_digests", "<ROOT>/rt"]
+ok [["abababababababababababababababababababababababababababababababab", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"], null]

@@ -1,0 +1,27 @@
+{
+  "files": [
+    {"write": "p y/it's", "mode": "755", "text": "#!/bin/sh\nfor one in \"$@\"; do echo \"[$one]\"; done\necho \"$FUNCTIONAL_FAKE_LOG|$PYTHONPATH|$PYTHONDONTWRITEBYTECODE\"\nexit 7\n"},
+    {"dir": "rt/f/j/bin"},
+    {"write": "rt/f/j/bin/gh", "mode": "600", "text": "old"},
+    {"dir": "rt/g"},
+    {"dir": "away"}
+  ],
+  "calls": [
+    ["launcher_script", "gh", "/usr/bin/python3", "/opt/pkg", "/l/gh.jsonl"],
+    ["launcher_script", "codex", "/a b/py", "/opt/./it's//", "/l/$x/\u00e9.jsonl"],
+    ["launcher_script", "ssh", "", ".", "x"],
+    ["launcher_script", "claude", "py\nthon", "/", "/a;b"],
+    ["write_launchers", "$root/rt", "f/j", "$root/lo gs/./", "$root/p y/it's", "$root/pk\"g"],
+    ["sh", "ls -l rt/f/j/bin | cut -c1-10; cat rt/f/j/bin/claude; for n in gh claude codex ssh; do rt/f/j/bin/$n a 'b c' \"\"; echo $?; done"],
+    ["write_launchers", "$root/rt", "new/deep", "logs", "python3", "/p"],
+    ["sh", "ls -lR rt/new | grep -v total | cut -c1-10"],
+    ["sh", "ln -s ../../away rt/g/bin"],
+    ["write_launchers", "$root/rt", "g", "logs", "python3", "/p"],
+    ["sh", "ls away; rm rt/g/bin; mkdir rt/g/bin; ln -s ../../../away/x rt/g/bin/gh"],
+    ["write_launchers", "$root/rt", "g", "logs", "python3", "/p"],
+    ["sh", "ls away; ls -l rt/g/bin | cut -c1-10"],
+    ["sh", "rm rt/g/bin/gh; mkdir rt/g/bin/gh"],
+    ["write_launchers", "$root/rt", "g", "logs", "python3", "/p"],
+    ["write_launchers", "$root/rt", "../o", "logs", "python3", "/p"]
+  ]
+}

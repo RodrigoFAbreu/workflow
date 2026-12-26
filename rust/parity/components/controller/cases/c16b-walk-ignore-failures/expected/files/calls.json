@@ -1,0 +1,19 @@
+{
+  "files": [
+    {"dir": "plain"}
+  ],
+  "calls": [
+    ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"],
+    ["capture_candidate", "c", "repo", "HEAD"],
+    ["sh", "git clone -q --no-hardlinks repo clone; git init -q --bare check.git; cp -a clone kept"],
+    ["walk_differences", "c", "$root/clone", "$root/none"],
+    ["sh", "echo x > clone/new"],
+    ["walk_differences", "c", "$root/clone", "$root/none"],
+    ["walk_differences", "c", "$root/clone", "$root/plain"],
+    ["walk_differences", "c", "$root/clone", "$root/repo/tool.sh"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git"],
+    ["sh", "echo x > \"clone/a b\"; echo x > clone/:x; echo x > clone/x.pyc"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git"],
+    ["walk_differences", "c", "clone", "$root/check.git"]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "calls": [
+    ["derive_writable_locations", "src/\nbuild/\n", ["src/main.py", "buildx/y.py"]],
+    ["derive_writable_locations", "# comment\n\n/out/\nout/\ncache/   \n", ["controller/a.py", "README.md"]],
+    ["derive_writable_locations", "!keep/\n*.log\nfile.txt\nsub/dir/\n.git/\n/a/b/\nq?/\nw[ab]/\ne\\ /\nREADME.md/\n", ["controller/a.py", "README.md"]],
+    ["derive_writable_locations", "a/\n", ["controller/a.py", "README.md"]],
+    ["derive_writable_locations", "", []],
+    ["derive_writable_locations", "build/\n/dist/\nbuild/\n/build/\n", []],
+    ["derive_writable_locations", "a/\nb/\nc/\n", ["a", "b/x", "cc/x"]],
+    ["derive_writable_locations", "a/\n", ["a//"]],
+    ["derive_writable_locations", "!a/\n*.x\na?/\n[a]/\na\\ /\n!*.x\n*.x\n", []],
+    ["derive_writable_locations", "/\n//\n///\n/a/b/\na/b/\n", []],
+    ["derive_writable_locations", ".git/\n/.git/\n./\n../\n", []],
+    ["derive_writable_locations", "a\n/a\na.txt\n", []],
+    ["derive_writable_locations", "a/\r\nb/ \t\nc/\u00a0\n d/\n#e/\n #e/\n\u2003\n", []],
+    ["derive_writable_locations", "a/\u0085b/\n", []],
+    ["derive_writable_locations", "it's/\n", ["it's/x"]]
+  ]
+}

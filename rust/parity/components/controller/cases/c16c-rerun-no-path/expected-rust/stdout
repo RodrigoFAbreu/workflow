@@ -1,0 +1,10 @@
+== ["sh", "git init -q -b main repo; cd repo; echo hello > a.txt; mkdir -p docs; printf '## Functional review checklist\\n\\n**A. one.** x\\n' > docs/ACTIVE_MILESTONE.md; git add -A; git commit -q -m one; mkdir ../rt"]
+ok ""
+== ["capture_candidate", "c", "<ROOT>/repo", "HEAD", "main"]
+ok {"head": "HEAD", "branch": "main", "root_gitignore": "", "checklist_blob": "ce08c7a95de88998f1b5e094b0f69ab62b145b2b", "manifest": [["a.txt", "100644", 6, "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03", "ce013625030ba8dba906f756967f9e9ca394464a", null], ["docs/ACTIVE_MILESTONE.md", "100644", 46, "6f0c3af6dd7b0b636dc95acc4f1673f0ddc07e0af6057014c5ae7c479a2ff024", "ce08c7a95de88998f1b5e094b0f69ab62b145b2b", null]]}
+== ["host_launcher"]
+ok null
+== ["host_rerun", "c", {"flows": [["flow-1", "1", "Do.\n\n```host-rerun\na\n```"]], "entries": [{"flow_id": "flow-1", "status": "failed", "summary": "said", "reason": "environment", "log_path": "/l/1", "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"}], "setup": [], "runtime_root": "<ROOT>/rt", "job_id": "j", "timeout_seconds": 600, "runs": [{"exit": 0}, {"exit": 0, "out": "out\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0\n"}], "snapshots": [{"head": "h", "status": "", "refs": "r", "config": "c", "feedback": null, "state_identity": null, "files": {"a.txt": [1, "d1"], "gone": null}}], "clock": [0], "nonces": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "cccccccccccccccccccccccccccccccc", "dddddddddddddddddddddddddddddddd"]}]
+ok {"entries": [{"flow_id": "flow-1", "status": "failed", "summary": "said", "reason": "environment", "log_path": "/l/1", "log_digest": "0000000000000000000000000000000000000000000000000000000000000000", "log_content": null, "rerun": null}], "report": {"flows": [], "removed": true, "breach": [], "unavailable": "the host rerun needs unshare on PATH, which is not installed"}}
+== ["host_calls"]
+ok [{"snapshot": "<ROOT>/repo", "without": []}, {"snapshot": "<ROOT>/repo", "without": []}]

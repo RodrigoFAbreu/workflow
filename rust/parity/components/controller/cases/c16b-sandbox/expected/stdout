@@ -1,0 +1,130 @@
+== ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; printf 'build/\\n*.pyc\\n/dist/\\n!x/\\nsrc/\\na/b/\\n' > .gitignore; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "<ROOT>/repo", "HEAD", "main"]
+ok {"head": "HEAD", "branch": "main", "root_gitignore": "build/\n*.pyc\n/dist/\n!x/\nsrc/\na/b/\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 34, "5020934dbd560813746cacb53a84087c909eb0d0c243aabf834febca4b304e0f", "1c52ed1e3a2dbbf753869c1c3a551dedf0b50071", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+ok {"base": "<ROOT>/rt/functional/job-1", "writable": ["build", "dist", "src"], "writable_links": [["build", "<ROOT>/rt/functional/job-1/writable/build"], ["dist", "<ROOT>/rt/functional/job-1/writable/dist"], ["src", "<ROOT>/rt/functional/job-1/writable/src"]], "refused": [["*.pyc", "a glob"], ["!x/", "a negation"], ["a/b/", "not a single directory at the root"]], "refs": [["HEAD", "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/main", "9788cca66304d1645fb43a724733ac1c9c3767594cb5e6ce082b115eca138f7e"], ["refs/remotes/origin/main", "9788cca66304d1645fb43a724733ac1c9c3767594cb5e6ce082b115eca138f7e"]], "git_state": ["HEAD", "config", "index"], "scratch_dirs": ["<ROOT>/rt/functional/job-1/home", "/var/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/job-1/fake-logs", "<ROOT>/rt/functional/job-1/origin.git"], "read_denies": ["<ROOT>/rt/functional/job-1/claude-home/.credentials.json", "<ROOT>/rt/functional/job-1/claude-home/.claude.json", "<ROOT>/rt/functional/job-1/claude-home/backups", "/op/.claude", "/op/.claude.json"], "claude_home": "<ROOT>/rt/functional/job-1/claude-home", "settings_path": "<ROOT>/rt/functional/job-1/settings.json", "settings": {"sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false, "autoAllowBashIfSandboxed": true, "excludedCommands": [], "filesystem": {"allowWrite": ["<ROOT>/rt/functional/job-1/out", "<ROOT>/rt/functional/job-1/home", "/var/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/job-1/fake-logs", "<ROOT>/rt/functional/job-1/origin.git", "<ROOT>/rt/functional/job-1/writable/build", "<ROOT>/rt/functional/job-1/writable/dist", "<ROOT>/rt/functional/job-1/writable/src"], "denyWrite": ["<ROOT>/rt/functional/job-1/clone", "<ROOT>/rt/functional/job-1/clone/.git"], "denyRead": ["<ROOT>/rt/functional/job-1/claude-home/.credentials.json", "<ROOT>/rt/functional/job-1/claude-home/.claude.json", "<ROOT>/rt/functional/job-1/claude-home/backups", "/op/.claude", "/op/.claude.json"]}, "network": {"allowedDomains": [], "allowUnixSockets": []}}}, "environment": [["GIT_ALLOW_PROTOCOL", "file"], ["GIT_SSH_COMMAND", "false"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/rt/functional/job-1/home"], ["PATH", "<ROOT>/rt/functional/job-1/bin:/usr/local/bin:/usr/bin:/bin"], ["PYTHONDONTWRITEBYTECODE", "1"], ["TMPDIR", "/var/tmp/wcf-<RANDOM>"], ["XDG_CACHE_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.cache"], ["XDG_CONFIG_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.config"], ["XDG_DATA_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.local/share"], ["XDG_STATE_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.local/state"]]}
+== ["sh", "find rt \\( -name .git -o -name '*.git' \\) -prune -printf '%M %p\\n' -o -printf '%M %p %l\\n' 2>&1 | LC_ALL=C sort"]
+ok "-rw-r--r-- rt/functional/job-1/ITEM "
+ok "-rw-r--r-- rt/functional/job-1/TMPDIR "
+ok "-rw-r--r-- rt/functional/job-1/clone/.gitignore "
+ok "-rw-r--r-- rt/functional/job-1/clone/docs/ACTIVE_MILESTONE.md "
+ok "-rw-r--r-- rt/functional/job-1/settings.json "
+ok "-rwxr-xr-x rt/functional/job-1/bin/claude "
+ok "-rwxr-xr-x rt/functional/job-1/bin/codex "
+ok "-rwxr-xr-x rt/functional/job-1/bin/gh "
+ok "-rwxr-xr-x rt/functional/job-1/bin/ssh "
+ok "-rwxr-xr-x rt/functional/job-1/clone/tool.sh "
+ok "drwx------ rt/functional/job-1 "
+ok "drwxr-xr-x rt "
+ok "drwxr-xr-x rt/functional "
+ok "drwxr-xr-x rt/functional/job-1/bin "
+ok "drwxr-xr-x rt/functional/job-1/check.git"
+ok "drwxr-xr-x rt/functional/job-1/clone "
+ok "drwxr-xr-x rt/functional/job-1/clone/.git"
+ok "drwxr-xr-x rt/functional/job-1/clone/docs "
+ok "drwxr-xr-x rt/functional/job-1/fake-logs "
+ok "drwxr-xr-x rt/functional/job-1/home "
+ok "drwxr-xr-x rt/functional/job-1/<HOME>/.cache "
+ok "drwxr-xr-x rt/functional/job-1/<HOME>/.config "
+ok "drwxr-xr-x rt/functional/job-1/<HOME>/.local "
+ok "drwxr-xr-x rt/functional/job-1/<HOME>/.local/share "
+ok "drwxr-xr-x rt/functional/job-1/<HOME>/.local/state "
+ok "drwxr-xr-x rt/functional/job-1/origin.git"
+ok "drwxr-xr-x rt/functional/job-1/out "
+ok "drwxr-xr-x rt/functional/job-1/writable "
+ok "drwxr-xr-x rt/functional/job-1/writable/build "
+ok "drwxr-xr-x rt/functional/job-1/writable/dist "
+ok "drwxr-xr-x rt/functional/job-1/writable/src "
+ok "lrwxrwxrwx rt/functional/job-1/clone/build <ROOT>/rt/functional/job-1/writable/build"
+ok "lrwxrwxrwx rt/functional/job-1/clone/dist <ROOT>/rt/functional/job-1/writable/dist"
+ok "lrwxrwxrwx rt/functional/job-1/clone/link src"
+ok "lrwxrwxrwx rt/functional/job-1/clone/src <ROOT>/rt/functional/job-1/writable/src"
+ok ""
+== ["sh", "cd rt/functional/job-1; cat ITEM; echo; cat TMPDIR; echo; stat -c %a \"$(cat TMPDIR)\"; cat settings.json; cat bin/gh; git config --file clone/.git/config --list; git -C origin.git for-each-ref; git -C clone status --porcelain; git -C clone log --format='%H %D'; tail -n 3 clone/.git/info/exclude; ls clone/.git/objects/info; find clone origin.git -type f -links +1"]
+ok "item-1"
+ok "/var/tmp/wcf-<RANDOM>"
+ok "700"
+ok "{"
+ok "  \"sandbox\": {"
+ok "    \"enabled\": true,"
+ok "    \"failIfUnavailable\": true,"
+ok "    \"allowUnsandboxedCommands\": false,"
+ok "    \"autoAllowBashIfSandboxed\": true,"
+ok "    \"excludedCommands\": [],"
+ok "    \"filesystem\": {"
+ok "      \"allowWrite\": ["
+ok "        \"<ROOT>/rt/functional/job-1/out\","
+ok "        \"<ROOT>/rt/functional/job-1/home\","
+ok "        \"/var/tmp/wcf-<RANDOM>\","
+ok "        \"<ROOT>/rt/functional/job-1/fake-logs\","
+ok "        \"<ROOT>/rt/functional/job-1/origin.git\","
+ok "        \"<ROOT>/rt/functional/job-1/writable/build\","
+ok "        \"<ROOT>/rt/functional/job-1/writable/dist\","
+ok "        \"<ROOT>/rt/functional/job-1/writable/src\""
+ok "      ],"
+ok "      \"denyWrite\": ["
+ok "        \"<ROOT>/rt/functional/job-1/clone\","
+ok "        \"<ROOT>/rt/functional/job-1/clone/.git\""
+ok "      ],"
+ok "      \"denyRead\": ["
+ok "        \"<ROOT>/rt/functional/job-1/claude-home/.credentials.json\","
+ok "        \"<ROOT>/rt/functional/job-1/claude-home/.claude.json\","
+ok "        \"<ROOT>/rt/functional/job-1/claude-home/backups\","
+ok "        \"/op/.claude\","
+ok "        \"/op/.claude.json\""
+ok "      ]"
+ok "    },"
+ok "    \"network\": {"
+ok "      \"allowedDomains\": [],"
+ok "      \"allowUnixSockets\": []"
+ok "    }"
+ok "  }"
+ok "}#!/bin/sh"
+ok "FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/job-1/fake-logs/gh.jsonl PYTHONPATH=/opt/pkg PYTHONDONTWRITEBYTECODE=1 exec /usr/bin/python3 -P -m controller.sandbox_fakes.gh \"$@\""
+ok "core.repositoryformatversion=0"
+ok "core.filemode=true"
+ok "core.bare=false"
+ok "core.logallrefupdates=true"
+ok "core.autocrlf=false"
+ok "remote.origin.url=<ROOT>/rt/functional/job-1/origin.git"
+ok "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*"
+ok "branch.main.remote=origin"
+ok "branch.main.merge=refs/heads/main"
+ok "829b2e502152911b4ac8af093cd900207266b821 commit\trefs/heads/main"
+ok "829b2e502152911b4ac8af093cd900207266b821 HEAD -> main, origin/main"
+ok "/build"
+ok "/dist"
+ok "/src"
+ok ""
+== ["check_bound", "b"]
+ok []
+== ["kept_sandboxes", "<ROOT>/rt", "item-1"]
+ok ["job-1"]
+== ["sh", "cd rt/functional/job-1; echo x > clone/build/y; echo x > clone/dist/z; echo x > clone/a.pyc; echo x > out/RESULTS.json"]
+ok ""
+== ["check_bound", "b"]
+ok []
+== ["sh", "cd rt/functional/job-1/clone; echo x > new; rm link; echo x > .git/refs/heads/n; mkdir -p .git/hooks; echo x > .git/hooks/post-commit; rm build; mkdir build"]
+ok ""
+== ["check_bound", "b"]
+ok ["clone ref refs/heads/n changed", ".git/hooks/post-commit: added", "link changed: build", "missing: link", "extra file: new"]
+== ["sandbox", "b"]
+ok {"base": "<ROOT>/rt/functional/job-1", "writable": ["build", "dist", "src"], "writable_links": [["build", "<ROOT>/rt/functional/job-1/writable/build"], ["dist", "<ROOT>/rt/functional/job-1/writable/dist"], ["src", "<ROOT>/rt/functional/job-1/writable/src"]], "refused": [["*.pyc", "a glob"], ["!x/", "a negation"], ["a/b/", "not a single directory at the root"]], "refs": [["HEAD", "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/main", "9788cca66304d1645fb43a724733ac1c9c3767594cb5e6ce082b115eca138f7e"], ["refs/remotes/origin/main", "9788cca66304d1645fb43a724733ac1c9c3767594cb5e6ce082b115eca138f7e"]], "git_state": ["HEAD", "config", "index"], "scratch_dirs": ["<ROOT>/rt/functional/job-1/home", "/var/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/job-1/fake-logs", "<ROOT>/rt/functional/job-1/origin.git"], "read_denies": ["<ROOT>/rt/functional/job-1/claude-home/.credentials.json", "<ROOT>/rt/functional/job-1/claude-home/.claude.json", "<ROOT>/rt/functional/job-1/claude-home/backups", "/op/.claude", "/op/.claude.json"], "claude_home": "<ROOT>/rt/functional/job-1/claude-home", "settings_path": "<ROOT>/rt/functional/job-1/settings.json", "settings": {"sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false, "autoAllowBashIfSandboxed": true, "excludedCommands": [], "filesystem": {"allowWrite": ["<ROOT>/rt/functional/job-1/out", "<ROOT>/rt/functional/job-1/home", "/var/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/job-1/fake-logs", "<ROOT>/rt/functional/job-1/origin.git", "<ROOT>/rt/functional/job-1/writable/build", "<ROOT>/rt/functional/job-1/writable/dist", "<ROOT>/rt/functional/job-1/writable/src"], "denyWrite": ["<ROOT>/rt/functional/job-1/clone", "<ROOT>/rt/functional/job-1/clone/.git"], "denyRead": ["<ROOT>/rt/functional/job-1/claude-home/.credentials.json", "<ROOT>/rt/functional/job-1/claude-home/.claude.json", "<ROOT>/rt/functional/job-1/claude-home/backups", "/op/.claude", "/op/.claude.json"]}, "network": {"allowedDomains": [], "allowUnixSockets": []}}}, "environment": [["GIT_ALLOW_PROTOCOL", "file"], ["GIT_SSH_COMMAND", "false"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/rt/functional/job-1/home"], ["PATH", "<ROOT>/rt/functional/job-1/bin:/usr/local/bin:/usr/bin:/bin"], ["PYTHONDONTWRITEBYTECODE", "1"], ["TMPDIR", "/var/tmp/wcf-<RANDOM>"], ["XDG_CACHE_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.cache"], ["XDG_CONFIG_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.config"], ["XDG_DATA_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.local/share"], ["XDG_STATE_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.local/state"]]}
+== ["sh", "cp rt/functional/job-1/TMPDIR was"]
+ok ""
+== ["remove_sandbox", "<ROOT>/rt", "job-1"]
+ok "removed"
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["sh", "test ! -e \"$(cat was)\" && echo gone"]
+ok "gone"
+ok ""
+== ["remove_sandbox", "<ROOT>/rt", "job-1"]
+ok "removed"
+== ["check_bound", "b"]
+ok ["clone ref HEAD changed", "clone ref packed-refs changed", "clone ref refs/. changed", "clone ref refs/heads/main changed", "clone ref refs/remotes/origin/main changed", ".git/.: added", ".git/config: removed", ".git/description: removed", ".git/info/exclude: removed", ".git/objects/1a/2485251c33a70432394c93fb89330ef214bfc9: removed", ".git/objects/1c/52ed1e3a2dbbf753869c1c3a551dedf0b50071: removed", ".git/objects/27/8d33f0240800d3bac22e00cb4b584c7cd9abdc: removed", ".git/objects/53/24fb2fdb60964452843b30bddd8db4b7b2dbc9: removed", ".git/objects/82/9b2e502152911b4ac8af093cd900207266b821: removed", ".git/objects/d3/9ec93efd04bc8e06c9537eab1ccd1b65892839: removed", ".git/objects/e8/310385c56dc4bbe379f43400f3181f6a59f260: removed", "link changed: build", "link changed: dist", "link changed: src", "missing: .gitignore", "missing: docs/ACTIVE_MILESTONE.md", "missing: link", "missing: tool.sh", "unreadable: ."]

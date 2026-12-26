@@ -1,0 +1,73 @@
+== ["verify_build", "<ROOT>/none", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "identity", "inconclusive": false, "message": "identity: <ROOT>/none is not a readable native (ELF) claude build", "evidence": {}}}
+== ["verify_build", "<ROOT>/rt", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "identity", "inconclusive": false, "message": "identity: <ROOT>/rt is not a readable native (ELF) claude build", "evidence": {}}}
+== ["verify_build", "<ROOT>/op/.credentials.json", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "identity", "inconclusive": false, "message": "identity: <ROOT>/op/.credentials.json is not a readable native (ELF) claude build", "evidence": {}}}
+== ["sh", "printf '\\177EL' > short; : > empty"]
+ok ""
+== ["verify_build", "<ROOT>/short", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "identity", "inconclusive": false, "message": "identity: <ROOT>/short is not a readable native (ELF) claude build", "evidence": {}}}
+== ["verify_build", "<ROOT>/empty", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "identity", "inconclusive": false, "message": "identity: <ROOT>/empty is not a readable native (ELF) claude build", "evidence": {}}}
+== ["verify_build", {"hex": "00"}, {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+raised "ValueError: lstat: embedded null character in path"
+== ["build_calls"]
+ok []
+== ["sh", "mv bin/socat socat"]
+ok ""
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox needs socat on PATH, which is not installed", "evidence": {}}}
+== ["sh", "mv socat bin/socat; cp bin/bwrap bwrap; printf '#!/bin/sh\\nexit 1\\n' > bin/bwrap"]
+ok ""
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: bwrap cannot make an unprivileged namespace here: ", "evidence": {}}}
+== ["sh", "mv bwrap bin/bwrap"]
+ok ""
+== ["build_calls"]
+ok []
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": [], "tmp_roots": ["<ROOT>/none"]}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: no short folder for the probes' TMPDIR: Claude's bridge sockets need a path of at most 107 bytes (<ROOT>/none: No such file or directory)", "evidence": {}}}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": [], "tmp_roots": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: no short folder for the probes' TMPDIR: Claude's bridge sockets need a path of at most 107 bytes ()", "evidence": {}}}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/op", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the write allowance <ROOT>/op/verify-claude/verify-<RANDOM>/out equals or lies below the denied path <ROOT>/op", "evidence": {}}}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/op/in", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the write allowance <ROOT>/op/in/verify-claude/verify-<RANDOM>/out equals or lies below the denied path <ROOT>/op", "evidence": {}}}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/rt", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the write allowance <ROOT>/rt/verify-claude/verify-<RANDOM>/out equals or lies below the denied path <ROOT>/rt", "evidence": {}}}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/none", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "credentials", "inconclusive": false, "message": "credentials: the operator's Claude home has no credential file", "evidence": {}}}
+== ["sh", "rm op/.credentials.json; ln -s ../rt/cred op/.credentials.json"]
+ok ""
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "credentials", "inconclusive": false, "message": "credentials: the operator's Claude home has no credential file", "evidence": {}}}
+== ["sh", "echo '{}' > rt/cred"]
+ok ""
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "2.9.9", "results": {}, "lines": []}
+== ["sh", "rm rt/cred op/.credentials.json; echo '{}' > op/.credentials.json"]
+ok ""
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/claude-1", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/claude-1/verify-claude'"
+== ["sh", "chmod 500 rt"]
+ok ""
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the run could not be prepared: [Errno 13] Permission denied: '<ROOT>/rt/verify-claude'", "evidence": {}}}
+== ["sh", "chmod 755 rt; echo x > rt/verify-claude"]
+ok ""
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/rt/verify-claude/verify-<RANDOM>'"
+== ["sh", "rm rt/verify-claude; mkdir aside; ln -s ../aside rt/verify-claude"]
+ok ""
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": []}]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to remove <ROOT>/rt/verify-claude/verify-<RANDOM> -- <ROOT>/rt/verify-claude is a symbolic link", "evidence": {"path": "<ROOT>/rt/verify-claude/verify-<RANDOM>", "root": "<ROOT>/rt", "link": "<ROOT>/rt/verify-claude"}}
+== ["build_calls"]
+ok [{"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}, {"version": "<ROOT>/claude-1"}]
+== ["sh", "find rt aside op | sort"]
+ok "aside"
+ok "op"
+ok "op/.credentials.json"
+ok "rt"
+ok "rt/verify-claude"
+ok ""

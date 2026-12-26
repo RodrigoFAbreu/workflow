@@ -1,0 +1,26 @@
+{
+  "env": {"GIT_DIR": "/none", "GIT_WORK_TREE": "/none", "GIT_INDEX_FILE": "/none", "GIT_CONFIG_COUNT": "x", "GIT_CONFIG_PARAMETERS": "broken", "LC_ALL": "xx", "XDG_RUNTIME_DIR": "/var/tmp"},
+  "files": [
+    {"dir": "rt"}
+  ],
+  "calls": [
+    ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; printf 'build/\\n*.pyc\\n/dist/\\n!x/\\nsrc/\\na/b/\\n' > .gitignore; git add -A; git commit -q -m one"],
+    ["capture_candidate", "c", "$root/repo", "HEAD", "main"],
+    ["build_sandbox", "b", "c", {"runtime_root": "$root/rt", "job_id": "job-1"}],
+    ["sh", "find rt \\( -name .git -o -name '*.git' \\) -prune -printf '%M %p\\n' -o -printf '%M %p %l\\n' 2>&1 | LC_ALL=C sort"],
+    ["sh", "cd rt/functional/job-1; cat ITEM; echo; cat TMPDIR; echo; stat -c %a \"$(cat TMPDIR)\"; cat settings.json; cat bin/gh; git config --file clone/.git/config --list; git -C origin.git for-each-ref; git -C clone status --porcelain; git -C clone log --format='%H %D'; tail -n 3 clone/.git/info/exclude; ls clone/.git/objects/info; find clone origin.git -type f -links +1"],
+    ["check_bound", "b"],
+    ["kept_sandboxes", "$root/rt", "item-1"],
+    ["sh", "cd rt/functional/job-1; echo x > clone/build/y; echo x > clone/dist/z; echo x > clone/a.pyc; echo x > out/RESULTS.json"],
+    ["check_bound", "b"],
+    ["sh", "cd rt/functional/job-1/clone; echo x > new; rm link; echo x > .git/refs/heads/n; mkdir -p .git/hooks; echo x > .git/hooks/post-commit; rm build; mkdir build"],
+    ["check_bound", "b"],
+    ["sandbox", "b"],
+    ["sh", "cp rt/functional/job-1/TMPDIR was"],
+    ["remove_sandbox", "$root/rt", "job-1"],
+    ["sh", "ls -A rt rt/functional 2>&1; true"],
+    ["sh", "test ! -e \"$(cat was)\" && echo gone"],
+    ["remove_sandbox", "$root/rt", "job-1"],
+    ["check_bound", "b"]
+  ]
+}

@@ -1,4 +1,4 @@
-# Slice C10: `controller/managed_repo.py` and `target_state.py`. The
+# Slice C10: `controller/managed_repo.py`, `target_state.py` and `protocol_decision.py`. The
 # `c10-*` parity cases compare every value, refusal, exception and external call. Workflow 2.5.1 and 2.6.0 are
 # refused by name (D-031, DIV-CONTROLLER-LEGACY).
 #
@@ -118,4 +118,48 @@ evidence = [
     "rust/parity/components/controller/cases/c10-target-read",
     "rust/parity/components/controller/cases/c10-target-refusals",
     "rust/crates/workflow-controller/tests/target_state.rs",
+]
+
+# Left without a verdict:
+# - test_protocol_decision.py::ActionTableTest: part of it asks vendored releases for their catalogues,
+#   `cli` for its repository line and the worker for its arguments. tests/protocol_decision.rs has the rest.
+# - test_protocol_decision.py::WarnAdvisoryTest: part of it tests the job's and `explain`'s wiring.
+# - test_protocol_decision.py::JobWiringTest: `job` and `cli` are not part of this slice.
+# - test_protocol_decision.py::StaticTest: it scans the Python source.
+# - test_golden_plan_stage_decisions.py: both classes test the decisions of `decision` and `evidence` for
+#   Workflow 2.5.1 and 2.6.0 and their generator.
+# - test_protocol_equivalence.py: both classes run the real scripts of a vendored release; EquivalenceTest
+#   also compares them with `evidence.decide`, which is not ported.
+
+["test_protocol_decision.py::DispositionTest"]
+verdict = "mirrored"
+reason = "every disposition, the gate texts, the resume command and an answer for another item"
+evidence = [
+    "rust/parity/components/controller/cases/c10-decision-dispositions",
+    "rust/crates/workflow-controller/tests/protocol_decision.rs",
+]
+
+["test_protocol_decision.py::ValidationTest"]
+verdict = "mirrored"
+reason = "the three validations, every pairing that is blocked and their routes"
+evidence = [
+    "rust/parity/components/controller/cases/c10-decision-automatic",
+    "rust/crates/workflow-controller/tests/protocol_decision.rs",
+]
+
+["test_protocol_decision.py::InvocationRenderingTest"]
+verdict = "mirrored"
+reason = "the rendered command, the mismatch, plan.start with its base and the sandbox note"
+evidence = [
+    "rust/parity/components/controller/cases/c10-decision-automatic",
+    "rust/parity/components/controller/cases/c10-decision-tables",
+    "rust/crates/workflow-controller/tests/protocol_decision.rs",
+]
+
+["test_protocol_decision.py::CommittedStateGateTest"]
+verdict = "mirrored"
+reason = "the gate's scope, its facts against the committed state and its failures"
+evidence = [
+    "rust/parity/components/controller/cases/c10-decision-committed",
+    "rust/crates/workflow-controller/tests/protocol_decision.rs",
 ]

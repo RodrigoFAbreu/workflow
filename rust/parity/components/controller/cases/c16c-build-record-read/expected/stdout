@@ -1,0 +1,200 @@
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, null]
+== ["recorded_digests", "<ROOT>/rt"]
+ok [[], null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON (Expecting value: line 2 column 1 (char 1))"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{{\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\nnull\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n[]\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n1\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n\"x\"\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 2, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": \"1\", \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": null, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": true, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {"version": "1"}}, null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": false, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1.0, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {"version": "1"}}, null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1.5, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": []}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": null}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"nope\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": 1}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": null}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": []}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {}, \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {\"x\": 1}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {}, "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd": {"x": 1}}, null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {}, \"\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababa\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab0\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababag\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababa\\u0661\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababa\\n\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\" bababababababababababababababababababababababababababababababab\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}, \"more\": {\"unknown\": [1]}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {"version": "1"}}, null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": 5, \"unknown\": {\"deep\": [null, 1.5, \"\\u00e9\"]}}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {"version": 5, "unknown": {"deep": [null, {"__float__": "1.5"}, "\u00e9"]}}}, null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON (Expecting ',' delimiter: line 2 column 1 (char 119))"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}} x\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON (Extra data: line 1 column 121 (char 120))"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n// no\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON (Expecting value: line 1 column 1 (char 0))"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}, \"abababababababababababababababababababababababababababababababab\": 5, \"abababababababababababababababababababababababababababababababab\": {\"version\": \"2\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {"version": "2"}}, null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 2, \"schema_version\": 1, \"builds\": {}, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {}}, null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"n\": NaN, \"big\": 1e999, \"i\": 123456789012345678901234567890}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {"n": {"__float__": "nan"}, "big": {"__float__": "inf"}, "i": 123456789012345678901234567890}}, null]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"n\": <4301 times 9>}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON (Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit)"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; printf '\\357\\273\\277{}' > rt/verified-claude-builds.json; chmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON (Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0))"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; printf '{\"a\": \"\\377\"}' > rt/verified-claude-builds.json; chmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON ('utf-8' codec can't decode byte 0xff in position 7: invalid start byte)"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; printf '\\342\\202' > rt/verified-claude-builds.json; chmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON ('utf-8' codec can't decode bytes in position 0-1: unexpected end of data)"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; printf '\\0' > rt/verified-claude-builds.json; chmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON (Expecting value: line 1 column 1 (char 0))"]
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {}, \"abababababababababababababababababababababababababababababababab\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["recorded_digests", "<ROOT>/rt"]
+ok [["abababababababababababababababababababababababababababababababab", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"], null]
+== ["recorded_digests", "<ROOT>/./rt/../rt"]
+ok [["abababababababababababababababababababababababababababababababab", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"], null]
+== ["read_verified", "rt"]
+ok [{"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd": {}, "abababababababababababababababababababababababababababababababab": {}}, null]
+== ["read_verified", "<ROOT>/none"]
+ok [{}, null]
+== ["read_verified", "<ROOT>/rt/verified-claude-builds.json"]
+ok [{}, "verified-claude-builds.json was ignored: [Errno 20] Not a directory: '<ROOT>/rt/verified-claude-builds.json/verified-claude-builds.json'"]
+== ["read_verified", {"hex": "2f00"}]
+raised "ValueError: lstat: embedded null character in path"
+== ["build_constants"]
+ok {"RECORD_NAME": "verified-claude-builds.json", "SCHEMA_VERSION": 1, "PROBE_MODEL": "claude-sonnet-5-5", "PROBE_EFFORT": "low", "PROBE_TIMEOUT_SECONDS": 300, "SCRATCH_AREA": "verify-claude", "SANDBOX_FAILED": "Sandbox is required but failed to initialize"}

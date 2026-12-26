@@ -1,0 +1,93 @@
+== ["launcher_script", "gh", "/usr/bin/python3", "/opt/pkg", "/l/gh.jsonl"]
+ok "#!/bin/sh"
+ok "FUNCTIONAL_FAKE_LOG=/l/gh.jsonl PYTHONPATH=/opt/pkg PYTHONDONTWRITEBYTECODE=1 exec /usr/bin/python3 -P -m controller.sandbox_fakes.gh \"$@\""
+ok ""
+== ["launcher_script", "codex", "/a b/py", "/opt/./it's//", "/l/$x/\u00e9.jsonl"]
+ok "#!/bin/sh"
+ok "FUNCTIONAL_FAKE_LOG='/l/$x/\u00e9.jsonl' PYTHONPATH='/opt/it'\"'\"'s' PYTHONDONTWRITEBYTECODE=1 exec '/a b/py' -P -m controller.sandbox_fakes.codex \"$@\""
+ok ""
+== ["launcher_script", "ssh", "", ".", "x"]
+ok "#!/bin/sh"
+ok "FUNCTIONAL_FAKE_LOG=x PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 exec '' -P -m controller.sandbox_fakes.ssh \"$@\""
+ok ""
+== ["launcher_script", "claude", "py\nthon", "/", "/a;b"]
+ok "#!/bin/sh"
+ok "FUNCTIONAL_FAKE_LOG='/a;b' PYTHONPATH=/ PYTHONDONTWRITEBYTECODE=1 exec 'py"
+ok "thon' -P -m controller.sandbox_fakes.claude \"$@\""
+ok ""
+== ["write_launchers", "<ROOT>/rt", "f/j", "<ROOT>/lo gs/./", "<ROOT>/p y/it's", "<ROOT>/pk\"g"]
+ok "written"
+== ["sh", "ls -l rt/f/j/bin | cut -c1-10; cat rt/f/j/bin/claude; for n in gh claude codex ssh; do rt/f/j/bin/$n a 'b c' \"\"; echo $?; done"]
+ok "total 16"
+ok "-rwxr-xr-x"
+ok "-rwxr-xr-x"
+ok "-rwxr-xr-x"
+ok "-rwxr-xr-x"
+ok "#!/bin/sh"
+ok "FUNCTIONAL_FAKE_LOG='<ROOT>/lo gs/claude.jsonl' PYTHONPATH='<ROOT>/pk\"g' PYTHONDONTWRITEBYTECODE=1 exec '<ROOT>/p y/it'\"'\"'s' -P -m controller.sandbox_fakes.claude \"$@\""
+ok "[-P]"
+ok "[-m]"
+ok "[controller.sandbox_fakes.gh]"
+ok "[a]"
+ok "[b c]"
+ok "[]"
+ok "<ROOT>/lo gs/gh.jsonl|<ROOT>/pk\"g|1"
+ok "7"
+ok "[-P]"
+ok "[-m]"
+ok "[controller.sandbox_fakes.claude]"
+ok "[a]"
+ok "[b c]"
+ok "[]"
+ok "<ROOT>/lo gs/claude.jsonl|<ROOT>/pk\"g|1"
+ok "7"
+ok "[-P]"
+ok "[-m]"
+ok "[controller.sandbox_fakes.codex]"
+ok "[a]"
+ok "[b c]"
+ok "[]"
+ok "<ROOT>/lo gs/codex.jsonl|<ROOT>/pk\"g|1"
+ok "7"
+ok "[-P]"
+ok "[-m]"
+ok "[controller.sandbox_fakes.ssh]"
+ok "[a]"
+ok "[b c]"
+ok "[]"
+ok "<ROOT>/lo gs/ssh.jsonl|<ROOT>/pk\"g|1"
+ok "7"
+ok ""
+== ["write_launchers", "<ROOT>/rt", "new/deep", "logs", "python3", "/p"]
+ok "written"
+== ["sh", "ls -lR rt/new | grep -v total | cut -c1-10"]
+ok "rt/new:"
+ok "drwxr-xr-x"
+ok ""
+ok "rt/new/dee"
+ok "drwxr-xr-x"
+ok ""
+ok "rt/new/dee"
+ok "-rwxr-xr-x"
+ok "-rwxr-xr-x"
+ok "-rwxr-xr-x"
+ok "-rwxr-xr-x"
+ok ""
+== ["sh", "ln -s ../../away rt/g/bin"]
+ok ""
+== ["write_launchers", "<ROOT>/rt", "g", "logs", "python3", "/p"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/g/bin/gh -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/g/bin/gh", "root": "<ROOT>/rt"}}
+== ["sh", "ls away; rm rt/g/bin; mkdir rt/g/bin; ln -s ../../../away/x rt/g/bin/gh"]
+ok ""
+== ["write_launchers", "<ROOT>/rt", "g", "logs", "python3", "/p"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/g/bin/gh -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/g/bin/gh", "root": "<ROOT>/rt"}}
+== ["sh", "ls away; ls -l rt/g/bin | cut -c1-10"]
+ok "total 0"
+ok "lrwxrwxrwx"
+ok ""
+== ["sh", "rm rt/g/bin/gh; mkdir rt/g/bin/gh"]
+ok ""
+== ["write_launchers", "<ROOT>/rt", "g", "logs", "python3", "/p"]
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/g/bin/.gh.<RANDOM>.tmp' -> '<ROOT>/rt/g/bin/gh'"
+== ["write_launchers", "<ROOT>/rt", "../o", "logs", "python3", "/p"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/../o/bin/gh -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/../o/bin/gh", "root": "<ROOT>/rt"}}

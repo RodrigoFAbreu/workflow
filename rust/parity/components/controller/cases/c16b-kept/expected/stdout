@@ -1,0 +1,97 @@
+== ["kept_sandboxes", "<ROOT>/rt", "item-1"]
+ok []
+== ["sh", "mkdir rt; echo > rt/functional"]
+ok ""
+== ["kept_sandboxes", "<ROOT>/rt", "item-1"]
+ok []
+== ["sh", "rm rt/functional; mkdir -p rt/functional/b; printf 'item-1' > rt/functional/b/ITEM; mkdir -p rt/functional/a; printf 'item-1' > rt/functional/a/ITEM; mkdir -p rt/functional/A; printf 'item-1' > rt/functional/A/ITEM; mkdir -p rt/functional/\"$(printf 'z\\377')\"; printf 'item-1' > rt/functional/\"$(printf 'z\\377')\"/ITEM; mkdir -p rt/functional/\"$(printf 'z\\356\\200\\200')\"; printf 'item-1' > rt/functional/\"$(printf 'z\\356\\200\\200')\"/ITEM; mkdir -p rt/functional/nl; printf 'item-1\\n' > rt/functional/nl/ITEM; mkdir -p rt/functional/crlf; printf 'x\\r\\ny' > rt/functional/crlf/ITEM; mkdir -p rt/functional/other; printf 'item-2' > rt/functional/other/ITEM; mkdir -p rt/functional/empty; printf '' > rt/functional/empty/ITEM; mkdir rt/functional/none rt/functional/dir rt/functional/dir/ITEM away; echo > rt/functional/file; printf item-1 > away/ITEM; ln -s ../../away rt/functional/link; ln -s nowhere rt/functional/dangling"]
+ok ""
+== ["kept_sandboxes", "<ROOT>/rt", "item-1"]
+ok ["A", "a", "b", "link", "z\\udcff", "z\ue000"]
+== ["kept_sandboxes", "<ROOT>/rt", "item-2"]
+ok ["other"]
+== ["kept_sandboxes", "<ROOT>/rt", "x\ny"]
+ok ["crlf"]
+== ["kept_sandboxes", "<ROOT>/rt", ""]
+ok ["empty"]
+== ["kept_sandboxes", "<ROOT>/rt", "item-1\n"]
+ok ["nl"]
+== ["sh", "mkdir -p tmp/wcf-1 tmp/keep; echo $PWD/tmp/wcf-1 > rt/functional/a/TMPDIR; echo $PWD/tmp/keep > rt/functional/b/TMPDIR; mkdir -p rt/functional/a/out; ln -s $PWD/away rt/functional/a/out/l; echo x > away/f"]
+ok ""
+== ["sweep_kept", "<ROOT>/rt", "item-2"]
+ok ["other"]
+== ["sweep_kept", "<ROOT>/rt", "item-1"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/functional/link -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/functional/link", "root": "<ROOT>/rt"}}
+== ["sh", "ls rt/functional tmp away"]
+ok "away:"
+ok "ITEM"
+ok "f"
+ok ""
+ok "rt/functional:"
+ok "crlf"
+ok "dangling"
+ok "dir"
+ok "empty"
+ok "file"
+ok "link"
+ok "nl"
+ok "none"
+ok "z\ue000"
+ok "z\ufffd"
+ok ""
+ok "tmp:"
+ok "keep"
+ok ""
+== ["kept_sandboxes", "<ROOT>/rt", "item-1"]
+ok ["link", "z\\udcff", "z\ue000"]
+== ["sh", "rm -f rt/functional/link; mkdir -p rt/functional/closed; printf 'item-1' > rt/functional/closed/ITEM; mkdir rt/functional/closed/in; echo > rt/functional/closed/in/x; chmod 000 rt/functional/closed/in"]
+ok ""
+== ["sweep_kept", "<ROOT>/rt", "item-1"]
+ok ["closed", "z\\udcff", "z\ue000"]
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok "crlf"
+ok "dangling"
+ok "dir"
+ok "empty"
+ok "file"
+ok "nl"
+ok "none"
+ok ""
+== ["sh", "chmod -R 755 rt; rm -rf rt/functional/closed; mkdir -p rt/functional/q; printf '\\377' > rt/functional/q/ITEM; "]
+ok ""
+== ["kept_sandboxes", "<ROOT>/rt", "item-1"]
+raised "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+== ["sweep_kept", "<ROOT>/rt", "item-1"]
+raised "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+== ["sh", "rm -r rt/functional/q; chmod 444 rt/functional"]
+ok ""
+== ["kept_sandboxes", "<ROOT>/rt", "x\ny"]
+ok []
+== ["sh", "chmod 000 rt/functional"]
+ok ""
+== ["kept_sandboxes", "<ROOT>/rt", "item-1"]
+ok []
+== ["remove_sandbox", "<ROOT>/rt", "none"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/functional/none'"
+== ["sh", "chmod 755 rt/functional"]
+ok ""
+== ["remove_sandbox", "<ROOT>/rt", "../../away"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to remove <ROOT>/rt/functional/../../away -- it has a '..' component", "evidence": {"path": "<ROOT>/rt/functional/../../away", "root": "<ROOT>/rt"}}
+== ["remove_sandbox", "<ROOT>/rt", "file"]
+ok "removed"
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok "crlf"
+ok "dangling"
+ok "dir"
+ok "empty"
+ok "nl"
+ok "none"
+ok ""

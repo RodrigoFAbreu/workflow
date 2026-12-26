@@ -1,0 +1,15 @@
+{
+  "calls": [
+    ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"],
+    ["capture_candidate", "c", "repo", "HEAD"],
+    ["sh", "git clone -q --no-hardlinks repo clone; git init -q --bare check.git; cp -a clone kept"],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; for n in b a '!' 'c\\377' 'c\\356\\200\\200' B; do d=\"$(printf \"$n\")\"; mkdir \"$d\"; echo > \"$d/z\"; echo > \"$d/y\"; done; chmod 444 a b"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git"],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; for n in b a '!' 'c\\377' 'c\\356\\200\\200' B; do d=\"$(printf \"$n\")\"; mkdir \"$d\"; echo > \"$d/z\"; echo > \"$d/y\"; done; chmod 444 '!' B a b"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git"],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; for n in b a '!' 'c\\377' 'c\\356\\200\\200' B; do d=\"$(printf \"$n\")\"; mkdir \"$d\"; echo > \"$d/z\"; echo > \"$d/y\"; done; chmod 444 \"$(printf 'c\\377')\" \"$(printf 'c\\356\\200\\200')\""],
+    ["walk_differences", "c", "$root/clone", "$root/check.git"],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; for n in b a '!' 'c\\377' 'c\\356\\200\\200' B; do d=\"$(printf \"$n\")\"; mkdir \"$d\"; echo > \"$d/z\"; echo > \"$d/y\"; done; mkdir a/n b/n; echo > a/n/x; chmod 444 a/n b"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git"]
+  ]
+}
