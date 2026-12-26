@@ -865,10 +865,11 @@ fn open_files(pid: i32) -> Vec<(i32, String)> {
     let entries = fs::read_dir(format!("/proc/{pid}/fd")).unwrap();
     let paths = entries.map(|entry| entry.unwrap().path());
     let mut files: Vec<_> = paths
-        .map(|path| {
-            let target = fs::read_link(&path).unwrap();
+        .filter_map(|path| {
+            // One that it closed meanwhile is not open.
+            let target = fs::read_link(&path).ok()?;
             let name = path.file_name().unwrap().to_str().unwrap();
-            (number(name), target.to_str().unwrap().to_owned())
+            Some((number(name), target.to_str().unwrap().to_owned()))
         })
         .collect();
     files.sort();
@@ -903,7 +904,13 @@ fn a_handed_over_program_leads_its_session_and_has_only_its_descriptors() {
         let mut child = handed(&Command::new("cat"), &read, passed).unwrap();
         let null = || "/dev/null".to_owned();
         let mut expected = vec![(0, pipe), (1, null()), (2, null())];
-        let files = theirs(child.id() as i32);
+        // At its start the loader still has a library open.
+        let end = Instant::now() + Duration::from_secs(5);
+        let mut files = theirs(child.id() as i32);
+        while files.len() > 3 + usize::from(passed.is_some()) && Instant::now() < end {
+            std::thread::sleep(Duration::from_millis(5));
+            files = theirs(child.id() as i32);
+        }
         if passed.is_some() {
             // The first number that the launcher found free.
             expected.push((files[3].0, path.clone()));

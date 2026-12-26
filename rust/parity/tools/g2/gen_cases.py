@@ -267,6 +267,11 @@ def cases():
     yield spec("copy-stub-is-directory", ["HEAD", "functional-review"], fixture=fixture,
                files={".ai-review/current/REVIEW_REQUEST.md/marker": ""})
     yield from output_cases()
+    case, files = spec("output-flat-joined", ["HEAD", "functional-review"], fixture=repo(), norm=(date(),),
+                       env={"PARITY_G2_STDOUT": "joined", "PARITY_G2_FAULT": "flat-archive"},
+                       files={".ai-review/current/CONTEXT_FILES.txt": "does-not-exist\n"})
+    yield {"id": case.pop("id"), "description": "stdout and stderr are one stream: the warning on a context file "
+           "stands before the closing words", **case}, files
     yield from limit_cases()
     fixture, base = p7("impl-2.2")
     case, files = spec("inherited-file", [base, "implementation", "wi"], fixture=fixture,

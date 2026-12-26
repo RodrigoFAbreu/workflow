@@ -2,6 +2,12 @@
 
 use std::io::Write;
 
+use aws_lc_rs::rand::SystemRandom;
+use aws_lc_rs::signature::{EcdsaKeyPair, ECDSA_P256_SHA256_ASN1_SIGNING};
+use rustls::pki_types::pem::PemObject;
+use rustls::pki_types::{CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer};
+use rustls::version::{TLS12, TLS13};
+
 use super::server::{ok, say, Server};
 use super::*;
 
@@ -49,6 +55,36 @@ fn bad_certificates_are_refused_and_told_apart() {
     assert_eq!(problem(&client(), &expired.url("/")), TlsProblem::Expired);
     for server in [good, wrong, expired] {
         assert!(server.got().is_empty(), "no request reaches a bad server");
+    }
+}
+
+/// Everybody can send the certificate of another server; only that server has its key.
+#[test]
+fn a_server_without_the_key_of_its_certificate_is_refused() {
+    let file = |name: &str| testdata("tls").join(name);
+    let own = || PrivateKeyDer::from_pem_file(file("test-only-server.key.pem")).unwrap();
+    let other = || {
+        let random = SystemRandom::new();
+        let key = EcdsaKeyPair::generate_pkcs8(&ECDSA_P256_SHA256_ASN1_SIGNING, &random);
+        PrivatePkcs8KeyDer::from(key.unwrap().as_ref().to_vec()).into()
+    };
+    let server = |version, key| {
+        let cert = CertificateDer::from_pem_file(file("server.pem")).unwrap();
+        Server::with_key(vec![cert], key, &[version], |_, peer| {
+            say(peer, &ok("safe"))
+        })
+    };
+    for version in [&TLS12, &TLS13] {
+        let good = server(version, own());
+        let request = Request::get(good.url("/"));
+        assert_eq!(fetch(&client(), &request, &options()).unwrap().1, b"safe");
+        let bad = server(version, other());
+        assert_eq!(
+            problem(&client(), &bad.url("/")),
+            TlsProblem::BadCertificate,
+            "{version:?}"
+        );
+        assert!(bad.got().is_empty(), "{version:?}");
     }
 }
 

@@ -477,6 +477,29 @@ fn an_interrupt_ends_a_tcp_connect() {
 }
 
 #[test]
+fn after_an_interrupt_no_other_address_is_tried() {
+    let (hanging, _queue) = full_listener();
+    let next = TcpListener::bind("127.0.0.1:0").unwrap();
+    let address = next.local_addr().unwrap();
+    let mut client = client();
+    client.lookup = Arc::new(move |_, _| Ok(vec![hanging, address]));
+    let switch = Interrupt::new();
+    let options = Options::new(SHORT * 2, 1).interrupt(switch.clone());
+    let turn = thread::spawn(move || {
+        thread::sleep(Duration::from_millis(100));
+        switch.interrupt();
+    });
+    let e = failure(&client, "http://two.test/", &options);
+    turn.join().unwrap();
+    assert_eq!(e.kind(), ErrorKind::Interrupted, "{e}");
+    // The connect that hangs ends with its own limit.
+    thread::sleep(SHORT * 4);
+    next.set_nonblocking(true).unwrap();
+    let nobody = next.accept().unwrap_err();
+    assert_eq!(nobody.kind(), io::ErrorKind::WouldBlock);
+}
+
+#[test]
 fn an_interrupt_is_final_and_reaches_every_request() {
     let server = Server::http(|got, peer| match got.path() {
         "/wait" => wait(peer),

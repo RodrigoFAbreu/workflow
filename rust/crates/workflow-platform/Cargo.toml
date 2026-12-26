@@ -10,6 +10,10 @@ description = "Platform services for the Workflow Manager and Workflow Controlle
 name = "process"
 harness = false
 
+[[test]]
+name = "process_ends"
+harness = false
+
 # The owner approved these external crates and what they pull in (docs/HTTPS.md, "Dependencies").
 # `workflow` and `workflow-core` must never depend on this crate.
 [dependencies]
