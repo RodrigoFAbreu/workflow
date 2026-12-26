@@ -1,0 +1,9 @@
+{"op": "codex_worker_landing.run", "calls": [
+    ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"],
+    ["sh", "cp -r t s1"],
+    ["prepare", "s1", "$root/s1/m", "$root/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false],
+    ["sh", "cd s1/rt/worker/job1/tree && src=$(git rev-parse HEAD:src.txt) ign=$(git rev-parse HEAD:.gitignore) base=$(git rev-parse HEAD) old=$(git rev-parse HEAD^{tree}) && two=$(echo two | git hash-object -w --stdin)\ntree() { printf '100644 blob %s\\t.gitignore\\n100644 blob %s\\tsrc.txt\\n160000 commit %s\\tsub\\n' $ign $1 $base | git mktree --missing; }\nmkdir ../packs && mv .git/objects/pack/* ../packs && for p in ../packs/*.pack; do [ ! -e $p ] || git unpack-objects -q < $p; done\nfile() { echo .git/objects/$(echo $1 | cut -c1-2)/$(echo $1 | cut -c3-); }\nforged=$(tree $src) child=$(tree $two) && rm -f $(file $old) && cp $(file $forged) $(file $old) && commit=$(git commit-tree $child -p $base -m child) && git update-ref refs/heads/trunk $commit && git diff-tree -r --name-only $base $commit"],
+    ["sh", "cd s1/m && cp .git/index .git/config .."],
+    ["land", "$root/s1/m", "s1", "$root/s1/rt", "job1", {}],
+    ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/worker/job1"]
+]}

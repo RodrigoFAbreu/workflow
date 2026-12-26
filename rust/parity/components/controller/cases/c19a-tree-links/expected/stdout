@@ -1,0 +1,14 @@
+== ["sh", "git init -q donor; cd donor; echo d > d.txt; git add d.txt; git commit -q -m donor"]
+ok ""
+== ["sh", "git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init; mkdir -p .git/objects/info; echo \"$(cd ..; pwd)/donor/.git/objects\" > .git/objects/info/alternates"]
+ok ""
+== ["prepare", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "branch": "trunk", "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "guard": {"git": "dir", "entries": {"config": "file", "same_now": true}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}}
+== ["sh", "ls rt/worker/job1/tree/.git/objects/info; rm -rf rt; ln -s m to-m; mkdir m/below"]
+ok ""
+== ["prepare", "<ROOT>/to-m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "branch": "trunk", "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "guard": {"git": "dir", "entries": {"config": "file", "same_now": true}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}}
+== ["sh", "rm -rf rt"]
+ok ""
+== ["prepare", "<ROOT>/m/below", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git clone failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "clone", "--no-checkout", "--no-local", "--no-hardlinks", "--no-tags", "--single-branch", "--branch", "trunk", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "--", "<ROOT>/m/below", "<ROOT>/rt/worker/job1/tree"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}

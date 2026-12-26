@@ -1,0 +1,167 @@
+== ["sh", "sh new.sh; cd repo\necho b > src/b.txt; mkdir scripts2; echo x > scripts2/x; echo x > scripts.txt; mkdir src/scripts; echo x > src/scripts/y\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+ok null
+== ["landing", "<ROOT>/repo", "base", null]
+ok null
+== ["landing", "<ROOT>/repo", "base", "base"]
+ok null
+== ["landing", "<ROOT>/repo", "HEAD", "base"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landed head 9b7819e2112871d49006753e4ccca6a5167e0eb7 is not a descendant of the carry base c7f1dc372339e1f6238d37f821913b3348c7be86"
+refused evidence base "c7f1dc372339e1f6238d37f821913b3348c7be86"
+refused evidence head "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landed head 9b7819e2112871d49006753e4ccca6a5167e0eb7 is not a descendant of the carry base c7f1dc372339e1f6238d37f821913b3348c7be86"
+== ["landing", "<ROOT>/repo", "base", "0000000000000000000000000000000000000000"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing's range cannot be read (cannot decide whether 9b7819e2112871d49006753e4ccca6a5167e0eb7 is an ancestor of 0000000000000000000000000000000000000000)"
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "0000000000000000000000000000000000000000"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing's range cannot be read (cannot decide whether 9b7819e2112871d49006753e4ccca6a5167e0eb7 is an ancestor of 0000000000000000000000000000000000000000)"
+== ["landing", "<ROOT>/repo", "0000000000000000000000000000000000000000", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing's range cannot be read (cannot decide whether 0000000000000000000000000000000000000000 is an ancestor of c7f1dc372339e1f6238d37f821913b3348c7be86)"
+refused evidence base "0000000000000000000000000000000000000000"
+refused evidence head "c7f1dc372339e1f6238d37f821913b3348c7be86"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing's range cannot be read (cannot decide whether 0000000000000000000000000000000000000000 is an ancestor of c7f1dc372339e1f6238d37f821913b3348c7be86)"
+== ["sh", "sh new.sh; cd repo\necho x > scripts/sitecustomize.py\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: A scripts/sitecustomize.py"
+refused evidence paths ["A scripts/sitecustomize.py"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "d7ec9fbcef5203ca418f3a254ce18dec0b153523"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: A scripts/sitecustomize.py"
+== ["sh", "sh new.sh; cd repo\necho x >> scripts/workflow_x.py\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: M scripts/workflow_x.py"
+refused evidence paths ["M scripts/workflow_x.py"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "0ae8b2d2ea1fc3885999e8a9534a61229e75b3f2"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: M scripts/workflow_x.py"
+== ["sh", "sh new.sh; cd repo\nrm scripts/workflow_x.py\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: D scripts/workflow_x.py"
+refused evidence paths ["D scripts/workflow_x.py"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "735d9de0d9f22497a2423fe03264ae2961c86fe0"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: D scripts/workflow_x.py"
+== ["sh", "sh new.sh; cd repo\nln -sfn ../src/a.txt scripts/workflow_x.py\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: T scripts/workflow_x.py"
+refused evidence paths ["T scripts/workflow_x.py"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "29582f1e37dde81759ba6e7dd5a4336da3d8ed54"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: T scripts/workflow_x.py"
+== ["sh", "sh new.sh; cd repo\nchmod 755 scripts/workflow_x.py\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: M scripts/workflow_x.py"
+refused evidence paths ["M scripts/workflow_x.py"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "1f68072a436ea670bd52630ef33452e42caa2e00"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: M scripts/workflow_x.py"
+== ["sh", "sh new.sh; cd repo\ngit mv scripts/workflow_x.py src/moved.py\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: D scripts/workflow_x.py"
+refused evidence paths ["D scripts/workflow_x.py"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "4ef5f8496d5b0535da29db6a815e676d937c1955"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: D scripts/workflow_x.py"
+== ["sh", "sh new.sh; cd repo\ngit mv src/a.txt scripts/a.txt\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: A scripts/a.txt"
+refused evidence paths ["A scripts/a.txt"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "e821a5227f2da50bc8b928cd438e1fdad29da1a3"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: A scripts/a.txt"
+== ["sh", "sh new.sh; cd repo\necho {} > .workflow-manager/installation.json; echo x > .workflow-manager/new\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: A .workflow-manager/new, M .workflow-manager/installation.json"
+refused evidence paths ["A .workflow-manager/new", "M .workflow-manager/installation.json"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "d6f41b0e11450be12b853387e2cafba1e42f13f4"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: A .workflow-manager/new, M .workflow-manager/installation.json"
+== ["sh", "sh new.sh; cd repo\nrm -r scripts .workflow-manager; echo x > scripts; ln -s src .workflow-manager\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: A .workflow-manager, A scripts, D .workflow-manager/installation.json, D scripts/prepare-ai-review.sh, D scripts/workflow_x.py"
+refused evidence paths ["A .workflow-manager", "A scripts", "D .workflow-manager/installation.json", "D scripts/prepare-ai-review.sh", "D scripts/workflow_x.py"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "5886baec6a45a28a39a6e8754fc2366c4dfa57a6"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: A .workflow-manager, A scripts, D .workflow-manager/installation.json, D scripts/prepare-ai-review.sh, D scripts/workflow_x.py"
+== ["sh", "sh new.sh; cd repo\ni=10; while [ $i -lt 40 ]; do echo x > scripts/f$i; i=$((i+1)); done\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: A scripts/f10, A scripts/f11, A scripts/f12, A scripts/f13, A scripts/f14, A scripts/f15, A scripts/f16, A scripts/f17, A scripts/f18, A scripts/f19, A scripts/f20, A scripts/f21, A scripts/f22, A scripts/f23, A scripts/f24, A scripts/f25, A scripts/f26, A scripts/f27, A scripts/f28, A scripts/f29"
+refused evidence paths ["A scripts/f10", "A scripts/f11", "A scripts/f12", "A scripts/f13", "A scripts/f14", "A scripts/f15", "A scripts/f16", "A scripts/f17", "A scripts/f18", "A scripts/f19", "A scripts/f20", "A scripts/f21", "A scripts/f22", "A scripts/f23", "A scripts/f24", "A scripts/f25", "A scripts/f26", "A scripts/f27", "A scripts/f28", "A scripts/f29"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "3bb95b9553ae257726cbdb9b05d8a478345eb1ec"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: A scripts/f10, A scripts/f11, A scripts/f12, A scripts/f13, A scripts/f14, A scripts/f15, A scripts/f16, A scripts/f17, A scripts/f18, A scripts/f19, A scripts/f20, A scripts/f21, A scripts/f22, A scripts/f23, A scripts/f24, A scripts/f25, A scripts/f26, A scripts/f27, A scripts/f28, A scripts/f29"
+== ["sh", "sh new.sh; cd repo\necho x > \"$(printf 'scripts/\\303\\251')\"; echo x > \"$(printf 'scripts/n\\377')\"; echo x > \"$(printf 'scripts/a\\tb')\"\ngit add -A; git commit -q --allow-empty -m change"]
+ok ""
+== ["landing", "<ROOT>/repo", "base", "HEAD"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landing changed the execution surface: A scripts/a\tb, A scripts/n\ufffd, A scripts/\u00e9"
+refused evidence paths ["A scripts/a\tb", "A scripts/n\ufffd", "A scripts/\u00e9"]
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head "dd8f8684e9df5ad967fa6ccac8dc850da4e7e312"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landing changed the execution surface: A scripts/a\tb, A scripts/n\ufffd, A scripts/\u00e9"
+== ["sh", "sh new.sh; cd repo\ngit checkout -q -b other; git commit -q --allow-empty -m other; git checkout -q main; git commit -q --allow-empty -m main"]
+ok ""
+== ["landing", "<ROOT>/repo", "main", "other"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the landed head 8434ae24acebf5d2d950e44fa137e8c923a851c8 is not a descendant of the carry base 3ef9fe8964d1bf20200db2043e26d026f628a7e9"
+refused evidence base "3ef9fe8964d1bf20200db2043e26d026f628a7e9"
+refused evidence head "8434ae24acebf5d2d950e44fa137e8c923a851c8"
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the landed head 8434ae24acebf5d2d950e44fa137e8c923a851c8 is not a descendant of the carry base 3ef9fe8964d1bf20200db2043e26d026f628a7e9"
+== ["sh", "mkdir none"]
+ok ""
+== ["sh", "rm -r repo/.git/objects; mkdir repo/.git/objects"]
+ok ""

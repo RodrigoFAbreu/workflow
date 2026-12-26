@@ -1,0 +1,28 @@
+{
+  "id": "c19a-nested",
+  "kind": "cli",
+  "note": "Entries with the name .git below a worktree: each kind, their order, links that are not followed, folders that cannot be read.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_worker_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "codex_worker_wrappers.run_sandbox"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_worker_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

@@ -103,6 +103,72 @@ fn the_variables_of_a_parent_have_no_say_in_a_trailer_read() {
     }
 }
 
+/// The variables of a program that a landing starts for the folder `/a:b`.
+fn of_a_landing(fetch: bool) -> Vec<String> {
+    let run = workflow_controller::codex_worker_landing::runner(Path::new("/a:b"), fetch);
+    let done = run(&["/usr/bin/env".into()]).unwrap();
+    let text = String::from_utf8(done.stdout).unwrap();
+    text.lines().map(str::to_owned).collect()
+}
+
+#[test]
+fn a_landing_has_an_environment_of_its_own() {
+    // The caller, which is this process, needs variables of Git that no landing takes.
+    if std::env::var_os("GIT_DIR").is_none() {
+        let done = Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", "a_landing_has_an_environment_of_its_own"])
+            .env("GIT_DIR", "/elsewhere/.git")
+            .env("GIT_INDEX_FILE", "/elsewhere/index")
+            .output()
+            .unwrap();
+        let said = String::from_utf8_lossy(&done.stdout);
+        assert!(
+            done.status.success() && said.contains("1 passed"),
+            "{said}{}",
+            String::from_utf8_lossy(&done.stderr)
+        );
+        return;
+    }
+    let own = [
+        "GH_PROMPT_DISABLED=1",
+        "GIT_CEILING_DIRECTORIES=/a:b",
+        "GIT_CONFIG_NOSYSTEM=1",
+        "GIT_TERMINAL_PROMPT=0",
+        "HOME=/a:b",
+        "LC_ALL=C",
+        "PATH=/usr/local/bin:/usr/bin:/bin",
+    ];
+    // What a landing may have besides, whatever the value.
+    let more = [
+        "GIT_ALLOW_PROTOCOL",
+        "GIT_CONFIG_COUNT",
+        "GIT_CONFIG_KEY_0",
+        "GIT_CONFIG_KEY_1",
+        "GIT_CONFIG_KEY_2",
+        "GIT_CONFIG_VALUE_0",
+        "GIT_CONFIG_VALUE_1",
+        "GIT_CONFIG_VALUE_2",
+        "GIT_NO_REPLACE_OBJECTS",
+        "GIT_OPTIONAL_LOCKS",
+    ];
+    let files_only = "GIT_ALLOW_PROTOCOL=file".to_owned();
+    for fetch in [false, true] {
+        let found = of_a_landing(fetch);
+        for line in own {
+            assert!(found.iter().any(|it| it == line), "{line}: {found:?}");
+        }
+        assert_eq!(found.contains(&files_only), fetch);
+        // Nothing of the caller but what the runner names.
+        let is_named = |line: &String| {
+            own.contains(&line.as_str())
+                || line
+                    .split_once('=')
+                    .is_some_and(|(name, _)| more.contains(&name))
+        };
+        assert!(found.iter().all(is_named), "{found:?}");
+    }
+}
+
 #[test]
 fn an_object_is_read_as_itself() {
     let folder = Folder::new();

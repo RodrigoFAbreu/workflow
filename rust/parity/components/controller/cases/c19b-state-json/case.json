@@ -1,0 +1,28 @@
+{
+  "id": "c19b-state-json",
+  "kind": "cli",
+  "note": "A state file that is absent, too large, no text or no JSON is refused; numbers that are equal are no change, and of a key that stands twice the last counts.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_landing_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "codex_landing_wrappers.run_landing"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_landing_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

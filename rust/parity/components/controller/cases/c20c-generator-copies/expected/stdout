@@ -1,0 +1,455 @@
+== ["sh", "sh new.sh; cd repo"]
+ok ""
+== ["copies", "<ROOT>/repo", "plan", "base", "wi-1"]
+ok null
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["copies", "<ROOT>/repo", "implementation", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\necho n > src/new.txt; printf 'src/a.txt\\nsrc/new.txt\\n\\n./src//a.txt\\nsrc/a.txt/\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nprintf 'src/a.txt\\n<ROOT>/outside/canary.txt\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '<ROOT>/outside/canary.txt', which the generator would copy unsafely (absolute)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "<ROOT>/outside/canary.txt"
+refused evidence reason "absolute"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '<ROOT>/outside/canary.txt', which the generator would copy unsafely (absolute)"
+== ["sh", "sh new.sh; cd repo\nprintf '/\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '/', which the generator would copy unsafely (absolute)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "/"
+refused evidence reason "absolute"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '/', which the generator would copy unsafely (absolute)"
+== ["sh", "sh new.sh; cd repo\nprintf '../outside/canary.txt\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '../outside/canary.txt', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "../outside/canary.txt"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '../outside/canary.txt', which the generator would copy unsafely (traversal)"
+== ["sh", "sh new.sh; cd repo\nprintf 'src/..\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names 'src/..', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "src/.."
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names 'src/..', which the generator would copy unsafely (traversal)"
+== ["sh", "sh new.sh; cd repo\nprintf 'src/../../outside/canary.txt\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names 'src/../../outside/canary.txt', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "src/../../outside/canary.txt"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names 'src/../../outside/canary.txt', which the generator would copy unsafely (traversal)"
+== ["sh", "sh new.sh; cd repo\nln -s ../../outside/canary.txt .ai-review/link.txt\nprintf '.ai-review/link.txt\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/link.txt', which the generator would copy unsafely (link)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/link.txt"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/link.txt', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nln -s ../../outside .ai-review/dir\nprintf '.ai-review/dir/canary.txt\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/dir/canary.txt', which the generator would copy unsafely (link)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/dir/canary.txt"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/dir/canary.txt', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nln -s keep .ai-review/in\nprintf '.ai-review/in\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/in', which the generator would copy unsafely (link)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/in"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/in', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nprintf 'no/such/file\\n.ai-review/source/../../x\\nsrc\\n.\\n./\\nsrc/a.txt/x\\n .ai-review/source\\nsrc/a.txt\\r\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nmkfifo .ai-review/fifo\nprintf '.ai-review/fifo\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nmkdir .ai-review/dark; chmod 000 .ai-review/dark\nprintf '.ai-review/dark/x\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/dark/x', which the generator would copy unsafely (unreadable)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/dark/x"
+refused evidence reason "unreadable"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/dark/x', which the generator would copy unsafely (unreadable)"
+== ["sh", "sh new.sh; cd repo\nln -s loop .ai-review/loop\nprintf '.ai-review/loop/x\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/loop/x', which the generator would copy unsafely (link)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/loop/x"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/loop/x', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nprintf '$(printf 'x%.0s' $(seq 300))\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nprintf 'a\\0b\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names 'a\\x00b', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "a\u0000b"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names 'a\\x00b', which the generator would copy unsafely (traversal)"
+== ["sh", "sh new.sh; cd repo\nprintf '../n\\377\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '../n\\udcff', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "../n\\udcff"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '../n\\udcff', which the generator would copy unsafely (traversal)"
+== ["sh", "sh new.sh; cd repo\nprintf 'n\\377\\n' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nprintf '../x' > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "../x"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+== ["sh", "sh new.sh; cd repo\necho /abs > .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "plan", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt names '/abs', which the generator would copy unsafely (absolute)"
+refused evidence source ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"
+refused evidence path "/abs"
+refused evidence reason "absolute"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt names '/abs', which the generator would copy unsafely (absolute)"
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["copies", "<ROOT>/repo", "implementation", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\necho ../x > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "plan", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "../x"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "../x"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+== ["copies", "<ROOT>/repo", "implementation", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "../x"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+== ["sh", "sh new.sh; cd repo\necho ../one > .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt; echo ../two > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "plan", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt names '../one', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"
+refused evidence path "../one"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt names '../one', which the generator would copy unsafely (traversal)"
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '../two', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "../two"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '../two', which the generator would copy unsafely (traversal)"
+== ["copies", "<ROOT>/repo", "implementation", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '../two', which the generator would copy unsafely (traversal)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path "../two"
+refused evidence reason "traversal"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '../two', which the generator would copy unsafely (traversal)"
+== ["sh", "sh new.sh; cd repo\nln -s ../../../../outside/canary.txt .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (link)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nrm -r .ai-review/wi-1/current; ln -s plan-inputs .ai-review/wi-1/current"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (link)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nmkdir .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence reason "unreadable"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+== ["sh", "sh new.sh; cd repo\nmkfifo .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence reason "unreadable"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+== ["sh", "sh new.sh; cd repo\necho x > .ai-review/wi-1/current/CONTEXT_FILES.txt; chmod 000 .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence reason "unreadable"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+== ["sh", "sh new.sh; cd repo\nrm -r .ai-review/wi-1; echo x > .ai-review/wi-1"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence reason "unreadable"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+== ["sh", "sh new.sh; cd repo\nchmod 000 .ai-review/wi-1/current"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence path ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+refused evidence reason "unreadable"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '.ai-review/wi-1/current/CONTEXT_FILES.txt', which the generator would copy unsafely (unreadable)"
+== ["sh", "sh new.sh; cd repo\nrm -r .ai-review"]
+ok ""
+== ["copies", "<ROOT>/repo", "plan", "base", "wi-1"]
+ok null
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["copies", "<ROOT>/repo", "implementation", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nln -s ../../outside/canary.txt src/tracked; git add -A; git commit -q -m change"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed-file list names 'src/tracked', which the generator would copy unsafely (link)"
+refused evidence source "the changed-file list"
+refused evidence path "src/tracked"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed-file list names 'src/tracked', which the generator would copy unsafely (link)"
+== ["copies", "<ROOT>/repo", "post-fix", "HEAD", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nln -s ../../outside/canary.txt src/untracked"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed-file list names 'src/untracked', which the generator would copy unsafely (link)"
+refused evidence source "the changed-file list"
+refused evidence path "src/untracked"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed-file list names 'src/untracked', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nln -s a.txt src/ignored; echo src/ignored >> .gitignore"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nln -s ../outside dir; git add dir"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed-file list names 'dir', which the generator would copy unsafely (link)"
+refused evidence source "the changed-file list"
+refused evidence path "dir"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed-file list names 'dir', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nln -s ../outside dir; git add -N dir"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed-file list names 'dir', which the generator would copy unsafely (link)"
+refused evidence source "the changed-file list"
+refused evidence path "dir"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed-file list names 'dir', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nrm src/a.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nrm src/a.txt; ln -s ../../outside/canary.txt src/a.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed-file list names 'src/a.txt', which the generator would copy unsafely (link)"
+refused evidence source "the changed-file list"
+refused evidence path "src/a.txt"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed-file list names 'src/a.txt', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\ngit mv src/a.txt src/b.txt; rm src/b.txt; ln -s x src/b.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed-file list names 'src/b.txt', which the generator would copy unsafely (link)"
+refused evidence source "the changed-file list"
+refused evidence path "src/b.txt"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed-file list names 'src/b.txt', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nmkdir -p .ai-review/source; ln -s x .ai-review/source/p; git add -f .ai-review/source/p"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nln -s x \"$(printf 'src/n\\377')\""]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+ok null
+== ["sh", "sh new.sh; cd repo\nln -s x \"$(printf 'src/tab\\tx')\""]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed-file list names 'src/tab\\tx', which the generator would copy unsafely (link)"
+refused evidence source "the changed-file list"
+refused evidence path "src/tab\tx"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed-file list names 'src/tab\\tx', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo\nln -s x src/new; echo ../x > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed-file list names 'src/new', which the generator would copy unsafely (link)"
+refused evidence source "the changed-file list"
+refused evidence path "src/new"
+refused evidence reason "link"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed-file list names 'src/new', which the generator would copy unsafely (link)"
+== ["sh", "sh new.sh; cd repo"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "0000000000000000000000000000000000000000", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed paths cannot be read (git -c failed (exit 128): fatal: <GIT>)"
+refused evidence source "diff"
+refused evidence reason "unreadable"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed paths cannot be read (git -c failed (exit 128): fatal: <GIT>)"
+== ["sh", "sh new.sh; cd repo\necho broken > .git/index"]
+ok ""
+== ["copies", "<ROOT>/repo", "post-fix", "base", "wi-1"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "copy_source_unsafe: the changed paths cannot be read (git -c failed (exit 128): fatal: <GIT>)"
+refused evidence source "diff"
+refused evidence reason "unreadable"
+refused evidence cause "copy_source_unsafe"
+refused evidence detail "the changed paths cannot be read (git -c failed (exit 128): fatal: <GIT>)"

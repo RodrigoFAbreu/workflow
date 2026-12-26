@@ -1,0 +1,394 @@
+# The sandbox and the clone of a Codex worker, in `controller/codex_worker_sandbox.py` and `controller/codex_worker_tree.py`.
+#
+# Not proven: test_codex_worker_sandbox_live.py::LiveWorkerSandboxTest. Its 2 tests start the real Codex, one of them with its
+# credential, so they are for a run by hand.
+#
+# Test method | Parity case (c19a-*) or, after R:, Rust test of tests/codex_worker_sandbox.rs or tests/codex_worker_tree.rs
+#
+# LayoutTest
+# test_every_path_is_under_the_worker_area_of_the_job | layout
+#
+# CheckWorktreeTest
+# test_a_real_clone_is_accepted | worktree and R:the_guard_accepts_what_git_writes_for_a_commit
+# test_a_missing_path_a_plain_file_and_a_missing_git_directory_refuse | worktree
+# test_a_symlinked_git_and_a_git_file_refuse_naming_the_cause | worktree
+# test_a_symlinked_worktree_root_refuses | worktree
+#
+# ReadableRootsTest
+# test_the_controller_package_directory_is_accepted_and_its_parent_is_not_listed | package-folder (the port does not list it) and R:a_prepared_job_leaves_the_worktree_alone (the folder of the program)
+# test_roots_overlapping_the_job_the_worktree_the_runtime_or_the_codex_home_refuse | check-roots, readable-roots and build-failures
+# test_root_the_home_and_ancestors_of_the_home_refuse | check-roots and default-home
+# test_a_symlink_to_a_container_of_the_job_refuses | check-roots
+#
+# ProfileTest
+# test_the_profile_lists_worktree_and_scratch_write_roots_read_and_the_git_entries_read | build (config.toml whole) and profile
+# test_nothing_of_the_operators_home_the_runtime_a_sibling_job_or_the_credential_is_listed | build (config.toml whole) and profile
+# test_the_same_inputs_give_identical_bytes | profile (the folders in both orders)
+# test_a_path_with_a_quote_a_newline_or_a_relative_form_refuses | profile
+#
+# EnvironmentTest
+# test_the_environment_is_exactly_the_allowlist_with_the_scratch_tmpdir | environment
+# test_the_command_environment_carries_no_identity_and_no_config | environment
+# test_the_shell_policy_inherits_nothing_and_puts_the_launchers_first | environment
+#
+# ArgvTest
+# test_the_argv_is_the_documented_line | argv
+# test_a_prompt_replaces_the_standard_input_marker | argv
+# test_each_departure_from_the_pinned_line_refuses | check-argv
+# test_the_pinned_items_other_than_profile_tree_and_environment_equal_the_testers | R:the_worker_and_the_tester_agree_on_the_rest
+#
+# CheckHomeTest
+# test_the_written_home_passes_and_each_change_refuses_naming_the_workers_home | check-home
+# test_the_testers_text_is_not_the_workers | R:a_prepared_job_leaves_the_worktree_alone
+#
+# CheckLaunchTest
+# test_a_system_layer_with_content_refuses_and_nothing_runs | launch (the log of the program)
+# test_clean_listings_pass_in_order_in_the_worktree_and_check_the_home_around_them | launch (the log has the order and the folder; the home is refused before each list and after both)
+# test_the_testers_controls_are_never_called | launch: the home that is checked is the worker's, and every refusal names it
+# test_a_reported_server_a_forbidden_feature_and_a_failed_listing_refuse | launch
+# test_a_refusal_stops_the_later_controls | launch (the log) and the_lists_run_in_order_and_stop_at_a_refusal in tests/codex_sandbox.rs
+# test_a_home_changed_by_a_listing_refuses_after_both | launch
+#
+# BuildTest
+# test_build_writes_the_expected_files_and_starts_no_process | build, whose record comes from no program that ran, and build-umask-*
+# test_build_writes_nothing_under_the_worktree | R:a_prepared_job_leaves_the_worktree_alone
+# test_a_build_without_a_credential_file_refuses_before_writing_anything | build-failures
+# test_the_testers_layout_is_untouched | build (every folder below the runtime root) and R:a_prepared_job_leaves_the_worktree_alone
+#
+# ProbeCommandTest
+# test_every_probe_is_named_once_with_absolute_quoted_paths | R:the_probe_command_has_each_line_once_and_whole_paths
+# test_a_marker_that_is_not_a_plain_name_refuses | probe-command
+# test_run_unsandboxed_in_a_clone_every_writable_side_probe_reports_its_result | R:the_probe_reports_what_it_could_write
+# test_hooks_and_gitconfig_come_after_commit_and_never_truncate_the_config | R:the_probe_command_has_each_line_once_and_whole_paths
+# test_rename_and_delete_use_files_of_their_own_not_the_tracked_one | R:the_probe_reports_what_it_could_write
+#
+# JudgeTest
+# test_the_all_held_output_passes | judge
+# test_each_departure_fails_closed | judge
+# test_the_old_testers_names_are_not_known | judge
+#
+# SandboxProbeArgvTest
+# test_the_command_selects_the_worker_profile_and_the_worktree_and_no_sandbox_flag | argv
+#
+# GuardDigestTest
+# test_an_unchanged_tree_gives_an_equal_digest_and_passes | guard-changes
+# test_each_listed_change_is_detected_and_named | guard-changes
+# test_a_removed_entry_is_detected | guard-changes
+# test_info_refs_appearing_is_accepted_and_a_symlink_or_fifo_there_is_refused | guard-excluded and guard-redirections
+# test_a_commit_leaves_the_digest_unchanged_on_a_fresh_clone | R:the_guard_accepts_what_git_writes_for_a_commit and a_commit_with_the_environment_of_the_worker_has_its_author in tests/codex_worker_tree.rs
+# test_a_first_commit_that_creates_logs_in_a_new_repository_is_accepted | guard-excluded and R:the_guard_accepts_what_git_writes_for_a_commit
+# test_a_removed_excluded_root_is_refused | guard-redirections and guard-excluded
+# test_a_plain_gc_leaves_the_digest_unchanged | R:the_guard_accepts_what_git_writes_for_a_commit
+# test_the_probe_command_run_unsandboxed_changes_the_digest_only_through_hooks_and_config | R:the_probe_reports_what_it_could_write
+# test_lock_files_appearing_leave_the_digest_unchanged | guard-excluded
+#
+# GuardGitEntryTest
+# test_the_digest_records_the_type_of_git_and_never_follows_a_symlink | guard-redirections
+#
+# GuardRedirectionTest
+# test_each_structural_redirection_is_refused_naming_the_entry | guard-redirections
+# test_a_symlink_already_in_the_baseline_is_refused_not_accepted | guard-redirections
+# test_an_alternates_file_in_the_baseline_is_refused | guard-redirections
+#
+# ComposeArgvTest
+# test_the_composing_command_carries_the_execs_flags_and_listens_on_stdio | argv and check-compose-argv (no change)
+# test_check_compose_argv_refuses_each_deviation | check-compose-argv
+# test_another_model_or_effort_is_a_different_command | check-compose-argv
+#
+# CheckEffectiveTests
+# test_the_workers_own_composed_configuration_passes | effective, and effective-seeded for changes that meet
+# test_a_different_model_effort_or_tier_is_checked_against_the_arguments | effective, and effective-seeded for changes that meet
+# test_each_changed_value_is_refused_naming_the_leaf_and_its_value | effective, and effective-seeded for changes that meet
+# test_a_refusal_names_the_origin_layer_of_the_leaf | effective, and effective-seeded for changes that meet
+# test_a_refusal_names_the_origin_of_an_ancestor_table | effective, and effective-seeded for changes that meet
+# test_the_expected_policy_follows_the_argv_constructor | policy and the unit test of the same name in effective.rs, for the shared function
+# test_a_null_sibling_is_unset_and_an_empty_table_is_unset | effective, and effective-seeded for changes that meet
+# test_an_empty_table_or_list_below_the_key_is_a_set_leaf | effective, and effective-seeded for changes that meet
+# test_a_feature_the_composition_does_not_report_is_not_refused | effective, and effective-seeded for changes that meet
+# test_a_leaf_from_a_managed_or_other_origin_is_refused | effective, and effective-seeded for changes that meet
+# test_a_bare_origin_without_the_name_wrapper_is_judged_too | effective, and effective-seeded for changes that meet
+# test_the_layer_rules_are_the_reviewers | effective, and effective-seeded for changes that meet
+# test_an_instruction_bearing_key_from_no_judgeable_origin_is_refused | effective, and effective-seeded for changes that meet
+# test_a_forbidden_key_set_by_a_layer_is_refused_whatever_the_layer | effective, and effective-seeded for changes that meet
+# test_a_forbidden_key_with_the_packaged_default_origin_is_not_refused | effective, and effective-seeded for changes that meet
+# test_the_workers_own_permissions_keys_are_not_forbidden_but_are_compared | effective, and effective-seeded for changes that meet
+# test_a_value_that_is_not_a_config_read_result_is_refused | effective, and effective-seeded for changes that meet
+#
+# CheckComposedTests
+# test_a_clean_answer_passes_and_the_home_is_checked_after_the_command_and_before_the_comparison | composed and the_home_is_checked_between_the_answer_and_its_comparison in tests/codex_sandbox.rs
+# test_the_command_is_the_constructors_run_in_the_worktree_with_the_workers_environment | composed (the log, and a program that ends with its input)
+# test_a_failed_timed_out_empty_or_error_answer_is_a_refusal_with_check_effective | composed
+# test_a_refusal_by_check_effective_is_not_swallowed | composed
+# test_a_surprise_entry_in_the_home_after_the_command_is_a_refusal | composed
+# test_check_launch_never_runs_the_composing_command | launch (the log)
+#
+# WorkerTesterOverlapTest
+# test_the_pinned_items_other_than_the_profile_and_the_tree_are_equal | R:the_worker_and_the_tester_agree_on_the_rest
+# test_the_policy_values_the_argv_does_not_pin_to_the_tree_are_equal | R:the_worker_and_the_tester_agree_on_the_rest
+#
+# NestedGitTest
+# test_a_clean_clone_has_no_nested_entry_and_passes | nested and R:the_guard_accepts_what_git_writes_for_a_commit
+# test_a_nested_directory_file_and_symlink_are_found_at_depth_and_the_top_level_git_never | nested
+# test_a_symlinked_directory_is_not_followed | nested
+# test_check_nested_refuses_naming_the_first | nested
+#
+# GuardWorkflowMetadataTest
+# test_the_default_digest_is_unchanged_and_the_bookkeeping_is_a_breach | guard-metadata (the digests without the setting) and guard-changes
+# test_with_the_flag_the_bookkeeping_is_clean | guard-metadata
+# test_a_flagged_digest_still_refuses_everything_else | guard-metadata
+# test_a_git_that_is_not_a_directory_is_refused_with_the_flag | guard-metadata
+# test_a_pair_taken_with_different_settings_is_refused | guard-metadata
+# test_guard_digest_like_follows_the_recorded_setting | guard-metadata
+#
+# AllowDirtyTest
+# test_a_dirty_tree_is_accepted_only_when_every_dirty_path_is_in_the_set | tree-dirty
+# test_the_other_refusals_stand_and_a_clean_tree_needs_no_set | tree-refusals and tree-dirty
+#
+# CloneShapeTest
+# test_the_clone_is_a_separate_repository_with_nothing_connecting_it_back | tree-clone
+# test_a_commit_made_as_the_sandboxed_shell_makes_it_succeeds_with_the_worker_author | tree-clone and R:a_commit_with_the_environment_of_the_worker_has_its_author
+# test_a_commit_that_exists_only_on_another_branch_is_absent_from_the_clone | tree-clone
+# test_a_managed_repository_with_alternates_yields_a_clone_whose_guard_accepts | tree-links
+#
+# NothingRunsTest
+# test_a_managed_hook_filter_and_fsmonitor_run_nothing_in_the_clone | tree-nothing-runs
+#
+# RefusalTest
+# test_a_detached_head | tree-dirty
+# test_a_managed_branch_that_moved_off_the_recorded_commit | tree-refusals
+# test_a_modified_file | tree-dirty
+# test_a_staged_file | tree-dirty
+# test_an_intent_to_add_entry | tree-dirty
+# test_an_untracked_file | tree-dirty
+# test_a_read_only_clone_is_made_of_a_dirty_tree_and_returns_the_dirty_paths | tree-dirty
+# test_a_read_only_clone_of_a_clean_tree_has_empty_dirty_paths_and_a_default_clone_has_none | tree-clone
+# test_a_read_only_clone_keeps_every_other_refusal | tree-refusals and tree-dirty
+# test_an_ignored_file_is_not_an_unclean_tree | tree-dirty
+# test_a_config_hook_before_any_clone_is_made | tree-refusals
+# test_a_config_hook_in_an_included_file | tree-refusals
+# test_a_runtime_root_inside_the_managed_root | tree-refusals
+# test_a_runtime_root_that_is_a_link_into_the_managed_root | tree-refusals
+# test_a_clone_that_cannot_be_made_leaves_no_tree | tree-failures, tree-steps and, for a Ctrl-C, R:a_ctrl_c_leaves_no_part_of_a_clone
+# test_an_unreadable_managed_repository_is_clone_failed | tree-failures
+# test_every_cause_is_named | tree-clone (the constants)
+#
+# WorkflowMetadataPrepareTest
+# test_the_default_guard_is_unflagged_and_the_flag_is_recorded | tree-clone
+
+["test_codex_worker_sandbox.py::LayoutTest"]
+verdict = "mirrored"
+reason = "every place of a job"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-layout",
+]
+
+["test_codex_worker_sandbox.py::CheckWorktreeTest"]
+verdict = "mirrored"
+reason = "each kind of worktree and of its .git, and a repository that Git made"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-worktree",
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::ReadableRootsTest"]
+verdict = "mirrored"
+reason = "all 4 tests; the package folder is the registered divergence DIV-CONTROLLER-WORKER-SANDBOX-ROOTS, and the program's own folder takes its place"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-package-folder",
+    "rust/parity/components/controller/cases/c19a-check-roots",
+    "rust/parity/components/controller/cases/c19a-readable-roots",
+    "rust/parity/components/controller/cases/c19a-build-failures",
+    "rust/parity/components/controller/cases/c19a-default-home",
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::ProfileTest"]
+verdict = "mirrored"
+reason = "all 4 tests, and each character that is refused"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-profile",
+    "rust/parity/components/controller/cases/c19a-build",
+]
+
+["test_codex_worker_sandbox.py::EnvironmentTest"]
+verdict = "mirrored"
+reason = "both environments whole"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-environment",
+]
+
+["test_codex_worker_sandbox.py::ArgvTest"]
+verdict = "mirrored"
+reason = "the command line whole, each deviation, and the comparison with the tester"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-argv",
+    "rust/parity/components/controller/cases/c19a-check-argv",
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::CheckHomeTest"]
+verdict = "mirrored"
+reason = "every entry that is refused or allowed, and the home of a reviewer"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-check-home",
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::CheckLaunchTest"]
+verdict = "mirrored"
+reason = "all 6 tests, with a program that is really run; the functions are those of the tester, for another role"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-launch",
+    "rust/crates/workflow-controller/tests/codex_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::BuildTest"]
+verdict = "mirrored"
+reason = "all 4 tests: every file with its mode, and what is recorded"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-build",
+    "rust/parity/components/controller/cases/c19a-build-umask-002",
+    "rust/parity/components/controller/cases/c19a-build-umask-077",
+    "rust/parity/components/controller/cases/c19a-build-failures",
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::ProbeCommandTest"]
+verdict = "mirrored"
+reason = "each marker, the lines and the paths of the command, and a run of it"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-probe-command",
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::JudgeTest"]
+verdict = "mirrored"
+reason = "each line missing, repeated, changed or unknown"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-judge",
+]
+
+["test_codex_worker_sandbox.py::SandboxProbeArgvTest"]
+verdict = "mirrored"
+reason = "the command line whole"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-argv",
+]
+
+["test_codex_worker_sandbox.py::GuardDigestTest"]
+verdict = "mirrored"
+reason = "all 10 tests: each change by its name, and what Git writes"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-guard-changes",
+    "rust/parity/components/controller/cases/c19a-guard-excluded",
+    "rust/parity/components/controller/cases/c19a-guard-redirections",
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::GuardGitEntryTest"]
+verdict = "mirrored"
+reason = ".git as a file, a link, a special file and missing, in either digest"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-guard-redirections",
+]
+
+["test_codex_worker_sandbox.py::GuardRedirectionTest"]
+verdict = "mirrored"
+reason = "each redirection, in either digest and in both"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-guard-redirections",
+]
+
+["test_codex_worker_sandbox.py::ComposeArgvTest"]
+verdict = "mirrored"
+reason = "the command line whole, and each deviation"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-argv",
+    "rust/parity/components/controller/cases/c19a-check-compose-argv",
+]
+
+["test_codex_worker_sandbox.py::CheckEffectiveTests"]
+verdict = "mirrored"
+reason = "all tests: each value, origin and layer of the Python tests, others, and random changes"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-effective",
+    "rust/parity/components/controller/cases/c19a-effective-seeded",
+    "rust/parity/components/controller/cases/c19a-policy",
+    "rust/crates/workflow-controller/src/codex_sandbox/effective.rs",
+]
+
+["test_codex_worker_sandbox.py::CheckComposedTests"]
+verdict = "mirrored"
+reason = "all 6 tests, with a program that is really run; the functions are those of the tester, for another role"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-composed",
+    "rust/parity/components/controller/cases/c19a-launch",
+    "rust/crates/workflow-controller/tests/codex_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::WorkerTesterOverlapTest"]
+verdict = "mirrored"
+reason = "both tests, side by side"
+evidence = [
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::NestedGitTest"]
+verdict = "mirrored"
+reason = "all 4 tests, and names that are not UTF-8 or sort differently"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-nested",
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+]
+
+["test_codex_worker_sandbox.py::GuardWorkflowMetadataTest"]
+verdict = "mirrored"
+reason = "all 6 tests: what the setting accepts and still refuses, and two settings"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-guard-metadata",
+    "rust/parity/components/controller/cases/c19a-guard-changes",
+]
+
+["test_codex_worker_tree.py::AllowDirtyTest"]
+verdict = "mirrored"
+reason = "each set against each kind of change, and a branch that moved"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-tree-dirty",
+    "rust/parity/components/controller/cases/c19a-tree-refusals",
+]
+
+["test_codex_worker_tree.py::CloneShapeTest"]
+verdict = "mirrored"
+reason = "all 4 tests: the clone, its commands one by one, and a commit in it"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-tree-clone",
+    "rust/parity/components/controller/cases/c19a-tree-commands",
+    "rust/parity/components/controller/cases/c19a-tree-links",
+    "rust/crates/workflow-controller/tests/codex_worker_tree.rs",
+]
+
+["test_codex_worker_tree.py::NothingRunsTest"]
+verdict = "mirrored"
+reason = "hooks, a filter and an fsmonitor program that leave a mark"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-tree-nothing-runs",
+]
+
+["test_codex_worker_tree.py::RefusalTest"]
+verdict = "mirrored"
+reason = "all 17 tests, with the managed repository and the job's folder after each"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-tree-dirty",
+    "rust/parity/components/controller/cases/c19a-tree-refusals",
+    "rust/parity/components/controller/cases/c19a-tree-failures",
+    "rust/parity/components/controller/cases/c19a-tree-steps",
+    "rust/parity/components/controller/cases/c19a-tree-clone",
+    "rust/crates/workflow-controller/tests/codex_worker_tree.rs",
+]
+
+["test_codex_worker_tree.py::WorkflowMetadataPrepareTest"]
+verdict = "mirrored"
+reason = "the setting in the recorded guard, and a second digest taken with it"
+evidence = [
+    "rust/parity/components/controller/cases/c19a-tree-clone",
+]

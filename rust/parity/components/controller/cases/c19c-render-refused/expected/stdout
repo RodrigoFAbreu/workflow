@@ -1,0 +1,128 @@
+== ["render", "no-open", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'no-open': the file does not open with a '---' line (line 1)", "evidence": {"cause": "malformed_frontmatter", "command": "no-open", "file": "<ROOT>/commands/no-open.md", "line": 1}}
+== ["render", "no-close", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'no-close': a frontmatter line without a colon (line 3)", "evidence": {"cause": "malformed_frontmatter", "command": "no-close", "file": "<ROOT>/commands/no-close.md", "line": 3}}
+== ["render", "no-close2", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'no-close2': the frontmatter has no closing '---' line (line 2)", "evidence": {"cause": "malformed_frontmatter", "command": "no-close2", "file": "<ROOT>/commands/no-close2.md", "line": 2}}
+== ["render", "no-colon", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'no-colon': a frontmatter line without a colon (line 3)", "evidence": {"cause": "malformed_frontmatter", "command": "no-colon", "file": "<ROOT>/commands/no-colon.md", "line": 3}}
+== ["render", "dup", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'dup': a duplicate frontmatter key 'state_writer' (line 3)", "evidence": {"cause": "malformed_frontmatter", "command": "dup", "file": "<ROOT>/commands/dup.md", "line": 3}}
+== ["render", "bad-key", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'bad-key': an invalid frontmatter key 'bad key!' (line 3)", "evidence": {"cause": "malformed_frontmatter", "command": "bad-key", "file": "<ROOT>/commands/bad-key.md", "line": 3}}
+== ["render", "empty-key", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'empty-key': an invalid frontmatter key '' (line 3)", "evidence": {"cause": "malformed_frontmatter", "command": "empty-key", "file": "<ROOT>/commands/empty-key.md", "line": 3}}
+== ["render", "no-state-writer", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'no-state-writer': state_writer must be declared as true or false (line 3)", "evidence": {"cause": "malformed_frontmatter", "command": "no-state-writer", "file": "<ROOT>/commands/no-state-writer.md", "key": "state_writer", "line": 3}}
+== ["render", "bad-state-writer", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'bad-state-writer': state_writer must be declared as true or false (line 2)", "evidence": {"cause": "malformed_frontmatter", "command": "bad-state-writer", "file": "<ROOT>/commands/bad-state-writer.md", "key": "state_writer", "line": 2}}
+== ["render", "bad-flag", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'bad-flag': disable-model-invocation must be true or false (line 3)", "evidence": {"cause": "malformed_frontmatter", "command": "bad-flag", "file": "<ROOT>/commands/bad-flag.md", "key": "disable-model-invocation", "line": 3}}
+== ["render", "bad-subject", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'bad-subject': review-subject must be bundle, verdict or none (line 3)", "evidence": {"cause": "malformed_frontmatter", "command": "bad-subject", "file": "<ROOT>/commands/bad-subject.md", "key": "review-subject", "line": 3}}
+== ["render", "all-bad", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'all-bad': state_writer must be declared as true or false (line 4)", "evidence": {"cause": "malformed_frontmatter", "command": "all-bad", "file": "<ROOT>/commands/all-bad.md", "key": "state_writer", "line": 4}}
+== ["render", "empty", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'empty': the file does not open with a '---' line (line 1)", "evidence": {"cause": "malformed_frontmatter", "command": "empty", "file": "<ROOT>/commands/empty.md", "line": 1}}
+== ["render", "spaced", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'spaced': the file does not open with a '---' line (line 1)", "evidence": {"cause": "malformed_frontmatter", "command": "spaced", "file": "<ROOT>/commands/spaced.md", "line": 1}}
+== ["render", "flag", "", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render the user-only command 'flag': it carries the user-only flag or the confirmation guard", "evidence": {"command": "flag", "file": "<ROOT>/commands/flag.md", "matched_token": "flag"}}
+== ["render", "guard", "", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render the user-only command 'guard': it carries the user-only flag or the confirmation guard", "evidence": {"command": "guard", "file": "<ROOT>/commands/guard.md", "matched_token": "guard"}}
+== ["render", "both-malformed", "", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render the user-only command 'both-malformed': it carries the user-only flag or the confirmation guard", "evidence": {"command": "both-malformed", "file": "<ROOT>/commands/both-malformed.md", "matched_token": "both-malformed"}}
+== ["render", "flag-double", "", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render the user-only command 'flag-double': its disable-model-invocation value is true", "evidence": {"command": "flag-double", "file": "<ROOT>/commands/flag-double.md", "matched_token": "flag-double"}}
+== ["render", "flag-single", "", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render the user-only command 'flag-single': its disable-model-invocation value is true", "evidence": {"command": "flag-single", "file": "<ROOT>/commands/flag-single.md", "matched_token": "flag-single"}}
+== ["render", "ok", "", "<ROOT>/commands"]
+ok {"name": "ok", "prompt": "Body  and again .\n", "description": "Plain.", "argument_hint": "[id]", "state_writer": false, "review_subject": "none"}
+== ["render", "milestone-plan", "", "<ROOT>/commands"]
+ok {"name": "milestone-plan", "prompt": "B\n", "description": "", "argument_hint": "", "state_writer": true, "review_subject": null}
+== ["render", "bin", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'bin': the file cannot be read ('utf-8' codec can't decode byte 0xff in position 4: invalid start byte)", "evidence": {"cause": "unreadable", "command": "bin", "file": "<ROOT>/commands/bin.md"}}
+== ["render", "dark", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'dark': the file cannot be read ([Errno 13] Permission denied: '<ROOT>/commands/dark.md')", "evidence": {"cause": "unreadable", "command": "dark", "file": "<ROOT>/commands/dark.md"}}
+== ["render", "folder", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'folder': no such command file", "evidence": {"cause": "unknown_command", "command": "folder", "file": "<ROOT>/commands/folder.md"}}
+== ["render", "gone", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'gone': no such command file", "evidence": {"cause": "unknown_command", "command": "gone", "file": "<ROOT>/commands/gone.md"}}
+== ["render", "linked", "", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render the user-only command 'linked': it carries the user-only flag or the confirmation guard", "evidence": {"command": "linked", "file": "<ROOT>/commands/linked.md", "matched_token": "linked"}}
+== ["render", ".hidden", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command '.hidden': not a bare command name", "evidence": {"cause": "unknown_command", "command": ".hidden", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "/ok", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command '/ok': not a bare command name", "evidence": {"cause": "unknown_command", "command": "/ok", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "ok.md", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'ok.md': not a bare command name", "evidence": {"cause": "unknown_command", "command": "ok.md", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "Ok", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'Ok': not a bare command name", "evidence": {"cause": "unknown_command", "command": "Ok", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "a/b", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'a/b': not a bare command name", "evidence": {"cause": "unknown_command", "command": "a/b", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "../ok", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command '../ok': not a bare command name", "evidence": {"cause": "unknown_command", "command": "../ok", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command '': not a bare command name", "evidence": {"cause": "unknown_command", "command": "", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", ".ok", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command '.ok': not a bare command name", "evidence": {"cause": "unknown_command", "command": ".ok", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "missing", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'missing': no such command file", "evidence": {"cause": "unknown_command", "command": "missing", "file": "<ROOT>/commands/missing.md"}}
+== ["render", "-ok", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command '-ok': not a bare command name", "evidence": {"cause": "unknown_command", "command": "-ok", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': not a bare command name", "evidence": {"cause": "unknown_command", "command": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "a_b", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'a_b': not a bare command name", "evidence": {"cause": "unknown_command", "command": "a_b", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "\u00e9", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command '\u00e9': not a bare command name", "evidence": {"cause": "unknown_command", "command": "\u00e9", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "\u0661", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command '\u0661': not a bare command name", "evidence": {"cause": "unknown_command", "command": "\u0661", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "o'k", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command \"o'k\": not a bare command name", "evidence": {"cause": "unknown_command", "command": "o'k", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "ok ", "", "<ROOT>/commands"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'ok ': not a bare command name", "evidence": {"cause": "unknown_command", "command": "ok ", "file": "<ROOT>/commands/<invalid>"}}
+== ["render", "ok", "", "<ROOT>/nowhere"]
+refused {"class": "MissingCommandsDirectoryError", "code": "MISSING_COMMANDS_DIRECTORY", "message": "commands directory '<ROOT>/nowhere' does not exist or is not a directory", "evidence": {"commands_dir": "<ROOT>/nowhere"}}
+== ["render", "ok", "", "<ROOT>/file"]
+refused {"class": "MissingCommandsDirectoryError", "code": "MISSING_COMMANDS_DIRECTORY", "message": "commands directory '<ROOT>/file' does not exist or is not a directory", "evidence": {"commands_dir": "<ROOT>/file"}}
+== ["render", "Bad/Name", "", "<ROOT>/nowhere"]
+refused {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'Bad/Name': not a bare command name", "evidence": {"cause": "unknown_command", "command": "Bad/Name", "file": "<ROOT>/nowhere/<invalid>"}}
+== ["render", "ok", "/approve-review plan", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'approve-review'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "approve-review"}}
+== ["render", "ok", "/empty x", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'empty'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "empty"}}
+== ["render", "ok", "run `/flag`.", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'flag'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "flag"}}
+== ["render", "ok", "then /flag-double,", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'flag-double'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "flag-double"}}
+== ["render", "ok", "guard", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'guard'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "guard"}}
+== ["render", "ok", "x\n/accept-milestone", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'accept-milestone'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "accept-milestone"}}
+== ["render", "ok", "/odd", "<ROOT>/commands"]
+ok {"name": "ok", "prompt": "Body /odd and again /odd.\n", "description": "Plain.", "argument_hint": "[id]", "state_writer": false, "review_subject": "none"}
+== ["render", "ok", "/empty", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'empty'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "empty"}}
+== ["render", "ok", "/bin", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'bin'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "bin"}}
+== ["render", "ok", "/dark", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'dark'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "dark"}}
+== ["render", "ok", "/folder", "<ROOT>/commands"]
+ok {"name": "ok", "prompt": "Body /folder and again /folder.\n", "description": "Plain.", "argument_hint": "[id]", "state_writer": false, "review_subject": "none"}
+== ["render", "ok", "/gone", "<ROOT>/commands"]
+ok {"name": "ok", "prompt": "Body /gone and again /gone.\n", "description": "Plain.", "argument_hint": "[id]", "state_writer": false, "review_subject": "none"}
+== ["render", "ok", "/linked", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'linked'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "linked"}}
+== ["render", "ok", "/hidden", "<ROOT>/commands"]
+ok {"name": "ok", "prompt": "Body /hidden and again /hidden.\n", "description": "Plain.", "argument_hint": "[id]", "state_writer": false, "review_subject": "none"}
+== ["render", "ok", ".hidden", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command '.hidden'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": ".hidden"}}
+== ["render", "ok", "/no-open", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'no-open'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "no-open"}}
+== ["render", "ok", "/milestone-plan item", "<ROOT>/commands"]
+ok {"name": "ok", "prompt": "Body /milestone-plan item and again /milestone-plan item.\n", "description": "Plain.", "argument_hint": "[id]", "state_writer": false, "review_subject": "none"}
+== ["render", "ok", "/ok", "<ROOT>/commands"]
+ok {"name": "ok", "prompt": "Body /ok and again /ok.\n", "description": "Plain.", "argument_hint": "[id]", "state_writer": false, "review_subject": "none"}
+== ["render", "ok", "both-malformed no-open", "<ROOT>/commands"]
+refused {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'ok': its arguments name the user-only command 'both-malformed'", "evidence": {"command": "ok", "file": "<ROOT>/commands/ok.md", "matched_token": "both-malformed"}}

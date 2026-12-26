@@ -1,0 +1,241 @@
+# The carry of a work item's uncommitted Workflow files into a Codex worker's clone and back, in
+# `controller/codex_carry.py`.
+#
+# Not proven:
+# test_codex_apply_safety.py::CauseCoverageTest binds each cause to a test that runs a job, and to a code of
+#   `controller/job.py`, which is not part of this slice. That each cause is reached is shown below for ZzCoverageTest.
+# test_codex_apply_safety.py, test_codex_apply_regeneration.py, test_codex_selfreview_job.py and test_codex_selfreview_safety.py:
+#   the other classes run whole jobs through `controller/job.py`, which is not part of this slice.
+# test_codex_apply_live.py and test_codex_selfreview_live.py start the real Codex.
+#
+# Test method | Parity case (c20b-*) or, after R:, Rust test of tests/codex_carry.rs
+#
+# SetTest
+# test_the_plan_role_set_is_derived_from_the_managed_state | set
+# test_the_implementation_role_names_no_file | set
+# test_an_unknown_role_is_refused | set
+# test_derived_paths | set
+# test_the_derived_list_is_the_workflows_own_names | generator: the names of a released Workflow add nothing; names
+# test_a_name_the_workflow_adds_is_derived | set
+# test_every_name_the_generators_write_under_the_item_root_is_a_member_or_derived | generator, with the scripts of a release
+# test_the_carried_out_members_are_the_regeneration_inputs | set
+#
+# SelfReviewRoleTest
+# test_the_role_is_the_implementation_stage_with_the_apply_roles_members | set
+# test_the_other_roles_are_unchanged | names and set
+# test_a_first_round_carries_the_plan_stage_bundle_in_and_needs_no_feedback | carry-in
+# test_a_dirty_managed_tree_is_foreign_dirt_for_the_carry_itself | dirty, for a role with nothing named
+# test_a_worker_modified_derived_file_is_never_carried_out | carry-in
+# test_only_the_changed_out_members_are_written_and_the_state_is_not_carried | carry-in
+# test_an_out_member_that_became_a_link_is_refused | carry-in
+#
+# DirtTest
+# test_named_dirt_is_accepted | dirty
+# test_a_tracked_change_outside_the_set_is_foreign_dirt | dirty
+# test_an_untracked_file_outside_the_set_is_foreign_dirt | dirty
+# test_an_intent_to_add_path_outside_the_set_is_foreign_dirt | dirty
+# test_the_implementation_role_has_no_named_file_so_any_dirt_is_foreign | dirty
+# test_foreign_dirt_refuses_before_any_clone_is_made_and_writes_nothing | carry-in-refused
+#
+# CarryInTest
+# test_the_clone_receives_the_set_and_the_intent_to_add_set | carry-in
+# test_derived_and_runtime_files_are_not_carried_in | carry-in
+# test_the_block_records_the_stages_and_the_digests | carry-in
+# test_the_managed_repository_is_unchanged_by_the_carry_in | carry-in; R:a_ctrl_c_on_the_way_in_leaves_no_clone
+# test_the_implementation_role_carries_in_the_bundle_inputs_only | carry-in
+# test_a_member_refused_at_carry_in_leaves_no_clone | carry-in-refused
+# test_detail_name | members
+# test_detail_kind_symlink | members
+# test_detail_kind_special_file | members
+# test_detail_kind_symlinked_directory | members
+# test_detail_git_component | members
+# test_detail_gitlink | members
+# test_detail_escape | members
+# test_detail_escape_symlinked_item_root | members
+# test_detail_escape_symlinked_ai_review_dir | members
+# test_detail_escape_symlinked_parent_of_a_named_file | members
+# test_a_member_in_the_runtime_root_is_refused | members
+# test_detail_bound_file | bounds
+# test_detail_bound_total_and_count | bounds, with the real limits
+# test_detail_armour | members
+# test_a_member_is_written_with_o_nofollow_and_never_through_a_planted_link | carry-in-refused
+# test_an_absent_named_file_is_not_carried | members
+# test_the_prepare_options_are_accepted_only_when_the_set_accounts_for_every_dirty_path | c19a-tree-dirty, and carry-in
+# test_a_clone_made_after_a_refusal_after_the_clone_is_removed | carry-in-refused
+#
+# CarryOutTest
+# test_an_unchanged_clone_carries_nothing_out | carry-in
+# test_a_changed_member_is_written_atomically_and_only_it | write-out
+# test_the_state_file_is_carried_through_the_recorder_and_last | write-out; R:a_ctrl_c_before_the_state_file_leaves_it_alone
+# test_derived_leftovers_are_discarded_and_never_judged | check-out and write-out
+# test_a_present_carried_out_member_gone_from_the_clone_is_refused_absent | check-out
+# test_a_member_absent_at_carry_in_that_the_worker_creates_is_a_changed_member | write-out
+# test_the_causes_in_d6s_order | check-out
+# test_carry_index_changed | check-out
+# test_carry_out_of_set_each_way | check-out
+# test_carry_member_refused_at_carry_out_each_detail | check-out
+# test_a_hardlink_at_a_member_path_is_carried_as_its_content_only | write-out
+# test_carry_managed_changed_for_a_member_the_operator_changed_meanwhile | check-out
+# test_carry_managed_changed_for_the_managed_intent_to_add_set | check-out
+# test_an_edit_between_collection_and_the_baseline_is_refused_and_survives | carry-in-refused
+# test_this_items_state_entry_changed_meanwhile_is_refused_when_the_worker_left_state_alone | check-out
+# test_another_items_state_entry_changed_meanwhile_is_not_a_refusal | check-out
+# test_a_staged_rename_from_outside_the_set_is_carry_foreign_dirt_at_carry_in | dirty
+# test_a_staged_rename_from_outside_the_set_is_carry_out_of_set_at_carry_out | write-out
+# test_carry_state_foreign_each_way | state
+# test_the_carried_in_copy_of_the_state_is_checked_against_its_digest | state
+# test_a_gone_clone_is_carry_clone_gone | check-out
+# test_the_implementation_role_checks_clean_and_does_not_require_the_head_to_stay | check-out-implementation
+# test_an_implementation_worker_whose_generation_withdrew_current_is_refused_absent | check-out-implementation
+#
+# RecoveryTest
+# test_preparing_removes_the_clone_and_writes_nothing | recover
+# test_carried_in_with_no_worker_process_is_not_started | recover
+# test_carried_in_with_a_worker_process_carries_out_from_the_kept_clone | recover
+# test_worker_ran_carries_out_the_same_way | recover
+# test_a_refusal_in_the_recovery_carry_out_writes_nothing | recover
+# test_done_writes_nothing | recover
+# test_out_is_re_run_at_every_member_boundary | recover; R:a_ctrl_c_between_two_writes_is_recovered
+# test_out_with_a_member_at_neither_digest_is_carry_managed_changed | recover
+# test_out_with_this_items_state_entry_changed_meanwhile_is_refused_before_any_write | recover
+# test_out_with_another_items_state_entry_changed_is_not_a_refusal | recover
+# test_out_with_the_clone_gone_is_carry_clone_gone_naming_the_unwritten_members | recover
+# test_a_clone_gone_before_the_end_is_carry_clone_gone | recover
+# test_a_state_already_carried_is_a_no_op_for_the_recorder | write-out and recover
+#
+# CommitPendingTest
+# test_nothing_to_commit_keeps_the_pre_step_head_as_the_carry_base | commit-pending
+# test_a_commit_on_top_of_the_pre_step_head_becomes_the_carry_base | commit-pending
+# test_a_refusal_of_the_workflow_is_carry_commit_pending_failed | commit-pending
+# test_a_runner_error_is_carry_commit_pending_failed | commit-pending
+# test_a_commit_that_is_not_a_child_of_the_pre_step_head_is_branch_moved | commit-pending
+# test_the_carry_base_is_what_prepare_clones_and_a_moved_branch_still_refuses | carry-base
+#
+# WorkflowFixtureCarryTest
+# test_the_carried_plan_clone_generates_and_verifies_a_plan_bundle | generator
+#
+# VerifiedSourcesNativeExecutableTest
+# test_an_executable_edited_in_place_does_not_strand_the_carry | set
+#
+# ZzCoverageTest
+# test_every_cause_has_a_case | constants in names; every cause and detail is in the output of a case
+# test_the_stages_are_in_order | constants in names
+#
+# SurfaceOfTheCarryTest
+# test_the_five_out_members_are_the_ones_the_plan_names | set, and the constants in names
+#
+# NativeCandidateCarryMapTest
+# test_the_carrys_managed_map_agrees_with_admission | R:the_carried_scripts_are_those_of_the_protocol
+
+["test_codex_carry.py::SetTest"]
+verdict = "mirrored"
+reason = "the paths of each role and the names of the Workflow's scripts"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-set",
+    "rust/parity/components/controller/cases/c20b-names",
+    "rust/parity/components/controller/cases/c20b-generator",
+]
+
+["test_codex_carry.py::SelfReviewRoleTest"]
+verdict = "mirrored"
+reason = "the self-review role: its set, its way in and what comes back"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-set",
+    "rust/parity/components/controller/cases/c20b-names",
+    "rust/parity/components/controller/cases/c20b-dirty",
+    "rust/parity/components/controller/cases/c20b-carry-in",
+]
+
+["test_codex_carry.py::DirtTest"]
+verdict = "mirrored"
+reason = "each kind of uncommitted path outside the set"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-dirty",
+    "rust/parity/components/controller/cases/c20b-carry-in-refused",
+]
+
+["test_codex_carry.py::CarryInTest"]
+verdict = "mirrored"
+reason = "the files in the clone, each reason to refuse one and what a failure leaves"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-carry-in",
+    "rust/parity/components/controller/cases/c20b-carry-in-refused",
+    "rust/parity/components/controller/cases/c20b-members",
+    "rust/parity/components/controller/cases/c20b-bounds",
+    "rust/parity/components/controller/cases/c19a-tree-dirty",
+    "rust/crates/workflow-controller/tests/codex_carry.rs",
+]
+
+["test_codex_carry.py::CarryOutTest"]
+verdict = "mirrored"
+reason = "each check after the worker in its order, and the writes"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-check-out",
+    "rust/parity/components/controller/cases/c20b-check-out-implementation",
+    "rust/parity/components/controller/cases/c20b-state",
+    "rust/parity/components/controller/cases/c20b-write-out",
+    "rust/parity/components/controller/cases/c20b-carry-in",
+    "rust/parity/components/controller/cases/c20b-carry-in-refused",
+    "rust/parity/components/controller/cases/c20b-dirty",
+    "rust/crates/workflow-controller/tests/codex_carry.rs",
+]
+
+["test_codex_carry.py::RecoveryTest"]
+verdict = "function-covered"
+reason = "the recovery at each stage and after each write; one recovery is shown from the clone as it was carried in"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-recover",
+    "rust/parity/components/controller/cases/c20b-write-out",
+    "rust/crates/workflow-controller/tests/codex_carry.rs",
+]
+
+["test_codex_carry.py::CommitPendingTest"]
+verdict = "mirrored"
+reason = "the commit that the clone starts from"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-commit-pending",
+    "rust/parity/components/controller/cases/c20b-carry-base",
+]
+
+["test_codex_carry.py::WorkflowFixtureCarryTest"]
+verdict = "mirrored"
+reason = "a released Workflow makes and checks its plan bundle in the clone"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-generator",
+]
+
+["test_codex_carry.py::VerifiedSourcesNativeExecutableTest"]
+verdict = "mirrored"
+reason = "an executable that differs from the record is read, a missing or linked one is not"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-set",
+]
+
+["test_codex_carry.py::ZzCoverageTest"]
+verdict = "mirrored"
+reason = "the causes, the details and the stages, and a case for each"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-names",
+    "rust/parity/components/controller/cases/c20b-dirty",
+    "rust/parity/components/controller/cases/c20b-commit-pending",
+    "rust/parity/components/controller/cases/c20b-members",
+    "rust/parity/components/controller/cases/c20b-bounds",
+    "rust/parity/components/controller/cases/c20b-check-out",
+    "rust/parity/components/controller/cases/c20b-state",
+    "rust/parity/components/controller/cases/c20b-recover",
+]
+
+["test_codex_selfreview_job.py::SurfaceOfTheCarryTest"]
+verdict = "mirrored"
+reason = "the members that the implementation roles carry out"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-set",
+    "rust/parity/components/controller/cases/c20b-names",
+]
+
+["test_codex_apply_regeneration.py::NativeCandidateCarryMapTest"]
+verdict = "mirrored"
+reason = "the scripts that the carry reads are those of the protocol"
+evidence = [
+    "rust/crates/workflow-controller/tests/codex_carry.rs",
+]

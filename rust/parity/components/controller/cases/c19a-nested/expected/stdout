@@ -1,0 +1,46 @@
+== ["sh", "mkdir -p t/.git/modules/.git"]
+ok ""
+== ["nested_git_entries", "<ROOT>/t"]
+ok []
+== ["check_nested", "<ROOT>/t"]
+ok null
+== ["sh", "mkdir -p t/vendor/lib/.git/.git t/deep/er t/sub outside/inner/.git; echo x > t/sub/.git; ln -s /x t/deep/er/.git; ln -s ../outside t/link; mkfifo t/z.git; mkdir t/a; mkfifo t/a/.git; mkdir -p t/.gitx t/.GIT"]
+ok ""
+== ["nested_git_entries", "<ROOT>/t"]
+ok ["a/.git", "deep/er/.git", "sub/.git", "vendor/lib/.git", "vendor/lib/.git/.git"]
+== ["nested_git_entries", "<ROOT>/t/"]
+ok ["a/.git", "deep/er/.git", "sub/.git", "vendor/lib/.git", "vendor/lib/.git/.git"]
+== ["nested_git_entries", "<ROOT>/t/../t"]
+ok ["a/.git", "deep/er/.git", "sub/.git", "vendor/lib/.git", "vendor/lib/.git/.git"]
+== ["check_nested", "<ROOT>/t"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree holds a nested git entry (a/.git)", "evidence": {"check": "nested", "entry": "a/.git"}}
+== ["sh", "mkdir -p t/a-b/.git t/a/b/.git \"t/$(printf '\\377')/.git\" \"t/\u00e9/.git\" \"t/\uffee/.git\" \"t/\ud83d\ude00/.git\""]
+ok ""
+== ["nested_git_entries", "<ROOT>/t"]
+ok ["a-b/.git", "a/.git", "a/b/.git", "deep/er/.git", "sub/.git", "vendor/lib/.git", "vendor/lib/.git/.git", "\u00e9/.git", "\\udcff/.git", "\uffee/.git", "\ud83d\ude00/.git"]
+== ["sh", "mkdir u; mkdir \"u/$(printf 'x\\377')\"; : > \"u/$(printf 'x\\377')/.git\""]
+ok ""
+== ["nested_git_entries", "<ROOT>/u"]
+ok ["x\\udcff/.git"]
+== ["check_nested", "<ROOT>/u"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree holds a nested git entry (x\\udcff/.git)", "evidence": {"check": "nested", "entry": "x\\udcff/.git"}}
+== ["nested_git_entries", "<ROOT>/none"]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/none'"
+== ["check_nested", "<ROOT>/none"]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/none'"
+== ["sh", ": > plain; ln -s t to-t; ln -s none broken"]
+ok ""
+== ["nested_git_entries", "<ROOT>/plain"]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/plain'"
+== ["nested_git_entries", "<ROOT>/to-t"]
+ok ["a-b/.git", "a/.git", "a/b/.git", "deep/er/.git", "sub/.git", "vendor/lib/.git", "vendor/lib/.git/.git", "\u00e9/.git", "\\udcff/.git", "\uffee/.git", "\ud83d\ude00/.git"]
+== ["nested_git_entries", "<ROOT>/broken"]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/broken'"
+== ["sh", "mkdir -p s/shut/.git s/a/.git; chmod 000 s/shut"]
+ok ""
+== ["nested_git_entries", "<ROOT>/s"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/s/shut'"
+== ["check_nested", "<ROOT>/s"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/s/shut'"
+== ["sh", "chmod 700 s/shut"]
+ok ""

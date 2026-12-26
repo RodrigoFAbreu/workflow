@@ -1,0 +1,44 @@
+== ["check_worktree", "<ROOT>/ok"]
+ok null
+== ["check_worktree", "<ROOT>/ok/"]
+ok null
+== ["check_worktree", "<ROOT>/file"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/file is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/file"}}
+== ["check_worktree", "<ROOT>/file/x"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/file/x is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/file/x"}}
+== ["check_worktree", "<ROOT>/none"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree has no .git directory (<ROOT>/none/.git)", "evidence": {"check": "worktree", "entry": ".git"}}
+== ["check_worktree", "<ROOT>/missing"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/missing is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/missing"}}
+== ["check_worktree", "<ROOT>/to-ok"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/to-ok is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/to-ok"}}
+== ["check_worktree", "<ROOT>/to-ok/"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/to-ok is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/to-ok"}}
+== ["check_worktree", "<ROOT>/dangling"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/dangling is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/dangling"}}
+== ["check_worktree", "<ROOT>/linkgit"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is a symlink (<ROOT>/linkgit/.git)", "evidence": {"check": "worktree", "entry": ".git"}}
+== ["check_worktree", "<ROOT>/linkdangling"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is a symlink (<ROOT>/linkdangling/.git)", "evidence": {"check": "worktree", "entry": ".git"}}
+== ["check_worktree", "<ROOT>/linkfile"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is a symlink (<ROOT>/linkfile/.git)", "evidence": {"check": "worktree", "entry": ".git"}}
+== ["check_worktree", "<ROOT>/filegit"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is a file, not a directory (<ROOT>/filegit/.git): a linked worktree or submodule keeps its git directory outside the tree", "evidence": {"check": "worktree", "entry": ".git"}}
+== ["check_worktree", "<ROOT>/fifogit"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree has no .git directory (<ROOT>/fifogit/.git)", "evidence": {"check": "worktree", "entry": ".git"}}
+== ["check_worktree", "<ROOT>/loop"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/loop is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/loop"}}
+== ["check_worktree", "<ROOT>/via/ok"]
+ok null
+== ["check_worktree", "<ROOT>/n\u00e9\n"]
+ok null
+== ["check_worktree", "<ROOT>/b'\"\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is a file, not a directory (<ROOT>/b'\"\n/.git): a linked worktree or submodule keeps its git directory outside the tree", "evidence": {"check": "worktree", "entry": ".git"}}
+== ["check_worktree", "<ROOT>/<300 times x>"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/<300 times x> is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/<300 times x>"}}
+== ["sh", "chmod 600 shut"]
+ok ""
+== ["check_worktree", "<ROOT>/shut"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree has no .git directory (<ROOT>/shut/.git)", "evidence": {"check": "worktree", "entry": ".git"}}
+== ["sh", "chmod 700 shut"]
+ok ""

@@ -1,0 +1,20 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init && git init -q --initial-branch=trunk ../up && (cd ../up && echo u > u.txt && git add u.txt && git commit -q -m u1) && git clone -q ../up sub && printf '[su
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "fda3930a96d276927f513aad46e49fcdf431919f", false]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s1/m && git config fetch.recurseSubmodules true && git config submodule.recurse true && (cd ../up && echo u2 > u.txt && git commit -q -a -m u2) && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s1/m", "s1", "<ROOT>/s1/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "fda3930a96d276927f513aad46e49fcdf431919f", "tip": "08e84d17a3314a3baee03718a5ef0c08f8406fd8", "commits": ["08e84d17a3314a3baee03718a5ef0c08f8406fd8"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["08e84d17a3314a3baee03718a5ef0c08f8406fd8"]}
+== ["sh", "cd s1/m && git rev-parse HEAD && git status --porcelain && cd sub && git rev-parse HEAD && git for-each-ref && git cat-file -e $(git -C ../../up rev-parse HEAD) 2>/dev/null || echo the new commit is not here"]
+ok "08e84d17a3314a3baee03718a5ef0c08f8406fd8"
+ok "c9d8a167b31d78bf78f49c86356c7445323b76bd"
+ok "c9d8a167b31d78bf78f49c86356c7445323b76bd commit\trefs/heads/trunk"
+ok "c9d8a167b31d78bf78f49c86356c7445323b76bd commit\trefs/remotes/origin/HEAD"
+ok "c9d8a167b31d78bf78f49c86356c7445323b76bd commit\trefs/remotes/origin/trunk"
+ok "the new commit is not here"
+ok ""

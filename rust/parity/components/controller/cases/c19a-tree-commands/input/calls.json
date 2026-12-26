@@ -1,0 +1,7 @@
+{"op": "codex_worker_tree.run", "calls": [
+    ["sh", "git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init"],
+    ["commands", "$root/m", ["$root/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"],
+    ["sh", "rm -rf rt"],
+    ["commands", "$root/m", ["$root/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {"read_only": true}],
+    ["commands", "$root//m/./", ["$root/rt/", "job3"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+]}

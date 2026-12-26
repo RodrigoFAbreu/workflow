@@ -1,0 +1,15 @@
+{"calls": [
+  ["sh", "managed m"],
+  ["sh", "cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": null, \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"],
+  ["compute", "x", "$root/m", "wi-1", "apply-plan-review", {}],
+  ["sh", "cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": 5, \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"],
+  ["compute", "x", "$root/m", "wi-1", "apply-plan-review", {}],
+  ["sh", "cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": null}}}\nEOF"],
+  ["compute", "x", "$root/m", "wi-1", "apply-plan-review", {}],
+  ["sh", "cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": []}}}\nEOF"],
+  ["compute", "x", "$root/m", "wi-1", "apply-plan-review", {}],
+  ["sh", "cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": [], \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"],
+  ["compute", "x", "$root/m", "wi-1", "apply-plan-review", {}],
+  ["sh", "cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": {\"/\": 1}, \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"],
+  ["compute", "x", "$root/m", "wi-1", "apply-plan-review", {}]
+]}

@@ -1,0 +1,188 @@
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["launch", {"binary": "<ROOT>/none", "task": "do the thing", "cwd": "<ROOT>/none"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex worker's task must be a slash command (/<name> [arguments])", "evidence": {"check": "task", "entry": "do the thing"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "tree"
+ok ""
+== ["launch", {"task": ""}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex worker's task must be a slash command (/<name> [arguments])", "evidence": {"check": "task", "entry": ""}}}, called back 0
+== ["launch", {"task": "/"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex worker's task must be a slash command (/<name> [arguments])", "evidence": {"check": "task", "entry": "/"}}}, called back 0
+== ["launch", {"task": "  "}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex worker's task must be a slash command (/<name> [arguments])", "evidence": {"check": "task", "entry": "  "}}}, called back 0
+== ["launch", {"task": "/ \n"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex worker's task must be a slash command (/<name> [arguments])", "evidence": {"check": "task", "entry": "/ \n"}}}, called back 0
+== ["launch", {"task": "\u2028x\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex worker's task must be a slash command (/<name> [arguments])", "evidence": {"check": "task", "entry": "\u2028x\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"}}}, called back 0
+== ["launch", {"task": "no command", "prompt": "p"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex worker's task must be a slash command (/<name> [arguments])", "evidence": {"check": "task", "entry": "no command"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/ x"}]
+ok ended {"refused": {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command '': not a bare command name", "evidence": {"cause": "unknown_command", "command": "", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/<invalid>"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "tree"
+ok ""
+== ["launch", {"binary": "<ROOT>/none", "task": "/no-such-command"}]
+ok ended {"refused": {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'no-such-command': no such command file", "evidence": {"cause": "unknown_command", "command": "no-such-command", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/no-such-command.md"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/user-only"}]
+ok ended {"refused": {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render the user-only command 'user-only': it carries the user-only flag or the confirmation guard", "evidence": {"command": "user-only", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/user-only.md", "matched_token": "user-only"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/do-thing user-only"}]
+ok ended {"refused": {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'do-thing': its arguments name the user-only command 'user-only'", "evidence": {"command": "do-thing", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/do-thing.md", "matched_token": "user-only"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/do-thing /user-only"}]
+ok ended {"refused": {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'do-thing': its arguments name the user-only command 'user-only'", "evidence": {"command": "do-thing", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/do-thing.md", "matched_token": "user-only"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/do-thing run /approve-review."}]
+ok ended {"refused": {"class": "UserOnlyCommandError", "code": "USER_ONLY_COMMAND", "message": "refusing to render 'do-thing': its arguments name the user-only command 'approve-review'", "evidence": {"command": "do-thing", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/do-thing.md", "matched_token": "approve-review"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/approve-review"}]
+ok ended {"refused": {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'approve-review': no such command file", "evidence": {"cause": "unknown_command", "command": "approve-review", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/approve-review.md"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/Do-thing"}]
+ok ended {"refused": {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'Do-thing': not a bare command name", "evidence": {"cause": "unknown_command", "command": "Do-thing", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/<invalid>"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/do-thing\nnow"}]
+ok ended {"refused": {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'do-thing\\nnow': not a bare command name", "evidence": {"cause": "unknown_command", "command": "do-thing\nnow", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/<invalid>"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/do-thing\n now"}]
+ok ended {"refused": {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'do-thing\\n': no such command file", "evidence": {"cause": "unknown_command", "command": "do-thing\n", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/do-thing\n.md"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "task": "/do-thing\tnow"}]
+ok ended {"refused": {"class": "CommandRenderError", "code": "COMMAND_RENDER_REFUSED", "message": "cannot render command 'do-thing\\tnow': not a bare command name", "evidence": {"cause": "unknown_command", "command": "do-thing\tnow", "file": "<ROOT>/rt/worker/job1/tree/.claude/commands/<invalid>"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "cwd": "<ROOT>/none"}]
+ok ended {"refused": {"class": "MissingCommandsDirectoryError", "code": "MISSING_COMMANDS_DIRECTORY", "message": "commands directory '<ROOT>/none/.claude/commands' does not exist or is not a directory", "evidence": {"commands_dir": "<ROOT>/none/.claude/commands"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/none", "prompt": "p"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary '<ROOT>/none' cannot be resolved", "evidence": {"check": "binary", "entry": "<ROOT>/none"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/p"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary '<ROOT>/p' cannot be resolved", "evidence": {"check": "binary", "entry": "<ROOT>/p"}}}, called back 0
+== ["launch", {"binary": "<ROOT>/fake/mcp.txt"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary '<ROOT>/fake/mcp.txt' cannot be resolved", "evidence": {"check": "binary", "entry": "<ROOT>/fake/mcp.txt"}}}, called back 0
+== ["launch", {"cwd": "<ROOT>/p", "prompt": "p"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first", "evidence": {"check": "build", "entry": "verify-codex"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "tree"
+ok ""
+== ["sh", "true"]
+ok ""
+== ["launch", {"root": "<ROOT>/no-root", "prompt": "p"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first", "evidence": {"check": "build", "entry": "verify-codex"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "tree"
+ok ""
+== ["sh", "ls -d no-root 2>/dev/null || true; echo no > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex build is not verified (verified-codex-builds.json was ignored: it is not valid JSON (Expecting value: line 1 column 1 (char 0))); run `workflow-controller verify-codex` first", "evidence": {"check": "build", "entry": "verify-codex"}}}, called back 0
+== ["sh", "rm rt/verified-codex-builds.json"]
+ok ""
+== ["sh", "printf '{\"schema_version\": 1, \"builds\": {\"%064d\": {}}}' 0 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the Codex build is not verified (this build's digest is not recorded); run `workflow-controller verify-codex` first", "evidence": {"check": "build", "entry": "verify-codex"}}}, called back 0
+== ["sh", "rm rt/verified-codex-builds.json"]
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "mkdir rt/worker/job1/codex-home"]
+ok ""
+== ["launch", {"cwd": "<ROOT>/p", "prompt": "p"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the working directory <ROOT>/p is not the job's worktree <ROOT>/rt/worker/job1/tree", "evidence": {"check": "cwd", "entry": "<ROOT>/p"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "tree"
+ok ""
+== ["launch", {"cwd": "<ROOT>/rt/worker/../worker/job1/tree"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the working directory <ROOT>/rt/worker/../worker/job1/tree is not the job's worktree <ROOT>/rt/worker/job1/tree", "evidence": {"check": "cwd", "entry": "<ROOT>/rt/worker/../worker/job1/tree"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "tree"
+ok ""
+== ["launch", {"cwd": "<ROOT>/rt//worker/./job1/tree/"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job 'job1' already has a Codex home (<ROOT>/rt/worker/job1/codex-home): a launch takes a fresh job id", "evidence": {"check": "job", "entry": "codex-home"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "tree"
+ok ""
+== ["sh", "rmdir rt/worker/job1/codex-home; ln -s nowhere rt/worker/job1/codex-home; mkdir -p rt/worker/job1/tree/vendor/lib; echo 'gitdir: x' > rt/worker/job1/tree/vendor/lib/.git"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree holds a nested git entry (vendor/lib/.git)", "evidence": {"check": "nested", "entry": "vendor/lib/.git"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "tree"
+ok "rt/worker/job1/codex-home"
+ok ""
+== ["sh", "mv rt/worker/job1/tree/.git away"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree has no .git directory (<ROOT>/rt/worker/job1/tree/.git)", "evidence": {"check": "worktree", "entry": ".git"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "tree"
+ok "rt/worker/job1/codex-home"
+ok ""
+== ["sh", "echo x > rt/worker/job1/tree/.git"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is a file, not a directory (<ROOT>/rt/worker/job1/tree/.git): a linked worktree or submodule keeps its git directory outside the tree", "evidence": {"check": "worktree", "entry": ".git"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "tree"
+ok "rt/worker/job1/codex-home"
+ok ""
+== ["sh", "rm rt/worker/job1/tree/.git; ln -s <ROOT>/away rt/worker/job1/tree/.git"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is a symlink (<ROOT>/rt/worker/job1/tree/.git)", "evidence": {"check": "worktree", "entry": ".git"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "tree"
+ok "rt/worker/job1/codex-home"
+ok ""
+== ["sh", "rm -r away; mv rt/worker/job1/tree real; ln -s <ROOT>/real rt/worker/job1/tree"]
+ok ""
+== ["launch", {"prompt": "p"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/rt/worker/job1/tree is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/rt/worker/job1/tree"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "tree"
+ok "rt/worker/job1/codex-home"
+ok ""
+== ["sh", "rm -r rt/worker/job1/tree real"]
+ok ""
+== ["launch", {"prompt": "p"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree <ROOT>/rt/worker/job1/tree is not a directory", "evidence": {"check": "worktree", "entry": "<ROOT>/rt/worker/job1/tree"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "rt/worker/job1/codex-home"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "mv rt/worker/job1 x; mkdir -p x/tree/in/worker; ln -s <ROOT>/x x/tree/in/worker/job1; cp rt/verified-codex-builds.json x/tree/in"]
+ok ""
+== ["launch", {"root": "<ROOT>/x/tree/in"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the runtime root <ROOT>/x/tree/in lies inside the worker's tree folder, where the record of verified codex builds could be written by the worker", "evidence": {"check": "runtime_root", "entry": "<ROOT>/x/tree/in"}}}, called back 0
+== ["sh", "mkdir x/codex-home; ln -s <ROOT>/x/tree/in rt2"]
+ok ""
+== ["launch", {"root": "<ROOT>/rt2"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the runtime root <ROOT>/x/tree/in lies inside the worker's tree folder, where the record of verified codex builds could be written by the worker", "evidence": {"check": "runtime_root", "entry": "<ROOT>/x/tree/in"}}}, called back 0
+== ["sh", "LC_ALL=C ls x; rm -r x rt2"]
+ok "codex-home"
+ok "tree"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "mv rt/worker/job1 x; mkdir -p x/scratch/in/worker; ln -s <ROOT>/x x/scratch/in/worker/job1; cp rt/verified-codex-builds.json x/scratch/in"]
+ok ""
+== ["launch", {"root": "<ROOT>/x/scratch/in"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the runtime root <ROOT>/x/scratch/in lies inside the worker's scratch folder, where the record of verified codex builds could be written by the worker", "evidence": {"check": "runtime_root", "entry": "<ROOT>/x/scratch/in"}}}, called back 0
+== ["sh", "mkdir x/codex-home; ln -s <ROOT>/x/scratch/in rt2"]
+ok ""
+== ["launch", {"root": "<ROOT>/rt2"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the runtime root <ROOT>/x/scratch/in lies inside the worker's scratch folder, where the record of verified codex builds could be written by the worker", "evidence": {"check": "runtime_root", "entry": "<ROOT>/x/scratch/in"}}}, called back 0
+== ["sh", "LC_ALL=C ls x; rm -r x rt2"]
+ok "codex-home"
+ok "scratch"
+ok "tree"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "mv rt/worker/job1 \"rt/worker/job 'x'\"; mkdir \"rt/worker/job 'x'/codex-home\"; mkdir -p rt/worker/job1"]
+ok ""
+== ["launch", {"job": "job 'x'"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job \"job 'x'\" already has a Codex home (<ROOT>/rt/worker/job 'x'/codex-home): a launch takes a fresh job id", "evidence": {"check": "job", "entry": "codex-home"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""

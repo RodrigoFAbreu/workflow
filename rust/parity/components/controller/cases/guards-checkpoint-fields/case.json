@@ -1,0 +1,28 @@
+{
+  "id": "guards-checkpoint-fields",
+  "kind": "cli",
+  "note": "The fields that a landing of an implementer may change are those which the published writers of a checkpoint change.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/guards_wrappers.py",
+      "checkpoint-fields",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/guards_wrappers.py",
+      "checkpoint-fields",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

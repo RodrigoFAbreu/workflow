@@ -1,0 +1,26 @@
+== ["sh", ". ./lib.sh; managed m"]
+ok ""
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": null, \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: plan_path is not a text but of type 'NoneType'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": 5, \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: plan_path is not a text but of type 'int'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": null}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: mapping_path is not a text but of type 'NoneType'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": []}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: mapping_path is not a text but of type 'list'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": [], \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: registry_path is not a text but of type 'list'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": {\"/\": 1}, \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: registry_path is not a text but of type 'dict'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}

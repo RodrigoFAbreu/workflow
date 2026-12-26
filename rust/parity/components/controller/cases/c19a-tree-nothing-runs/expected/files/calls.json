@@ -1,0 +1,5 @@
+{"op": "codex_worker_tree.run", "calls": [
+    ["sh", "git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init; t=$(cd ..; pwd); mkdir -p .git/info .git/hooks; for n in post-checkout post-index-change reference-transaction post-merge; do f=.git/hooks/$n; printf \"#!/bin/sh\\ntouch %s/fired-%s\\ncat\\n\" \"$t\" \"$n\" > \"$f\"; chmod 755 \"$f\"; done; for n in clean smudge fsmonitor; do f=$t/script-$n; printf \"#!/bin/sh\\ntouch %s/fired-%s\\ncat\\n\" \"$t\" \"$n\" > \"$f\"; chmod 755 \"$f\"; done; echo \"*.txt filter=probe\" > .git/info/attributes; git config filter.probe.clean $t/script-clean; git config filter.probe.smudge $t/script-smudge; touch -d \"2001-01-01\" src.txt; git update-index --really-refresh; git config core.fsmonitor $t/script-fsmonitor; rm -f $t/fired-*"],
+    ["prepare", "$root/m", ["$root/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"],
+    ["sh", "ls -d fired-* 2>/dev/null; cat rt/worker/job1/tree/src.txt; git -C rt/worker/job1/tree config --local --get-regexp \"^filter\"; true"]
+]}

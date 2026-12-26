@@ -1,0 +1,12 @@
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\n(n=0; until [ -e go ] || [ $n -ge 1000 ]; do n=$((n + 1)); sleep 0.02; done; echo later > .ai-review/later) > /dev/null 2>&1 < /dev/null &\necho $! > ../child; kill -INT $PPID; sleep 5\nEND"]
+ok ""
+== ["run", {"ctrl_c": true}]
+ended raised "KeyboardInterrupt: "
+event "checked"
+event "started"
+== ["sh", "cd repo; touch go; n=0; while kill -0 $(cat ../child) 2>/dev/null && [ $n -lt 250 ]; do n=$((n + 1)); sleep 0.02; done\nls .ai-review"]
+ok "args"
+ok "do.sh"
+ok "keep"
+ok "wi-1"
+ok ""

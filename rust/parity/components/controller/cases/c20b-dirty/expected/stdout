@@ -1,0 +1,46 @@
+== ["sh", ". ./lib.sh; managed m"]
+ok ""
+== ["compute", "plan", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+ok {"role": "apply-plan-review", "stage": "plan", "work_item_id": "wi-1", "members": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["compute", "impl", "<ROOT>/m", "wi-1", "apply-implementation-review", {}]
+ok {"role": "apply-implementation-review", "stage": "implementation", "work_item_id": "wi-1", "members": [".ai-review/wi-1/current/REVIEW_REQUEST.md", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", ".ai-review/wi-1/current/TEST_RESULTS.md", ".ai-review/wi-1/current/CONTEXT_FILES.txt", ".ai-review/wi-1/current/PLAN.md"], "named": [], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["check_dirty", "<ROOT>/m", "plan"]
+ok ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json", "docs/ai-workflow/registry/wi-1-artifacts.json"]
+== ["check_dirty", "<ROOT>/m", "impl"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository has uncommitted paths outside the carry set: docs/ai-workflow/PLAN.md, docs/ai-workflow/WORKFLOW_STATE.json, docs/ai-workflow/registry/wi-1-artifacts.json", "evidence": {"paths": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/WORKFLOW_STATE.json", "docs/ai-workflow/registry/wi-1-artifacts.json"], "count": 3, "cause": "carry_foreign_dirt"}}
+== ["sh", ". ./lib.sh; echo changed > m/src.txt"]
+ok ""
+== ["check_dirty", "<ROOT>/m", "plan"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository has uncommitted paths outside the carry set: src.txt", "evidence": {"paths": ["src.txt"], "count": 1, "cause": "carry_foreign_dirt"}}
+== ["sh", ". ./lib.sh; cd m && git checkout -q src.txt && echo x > new.txt"]
+ok ""
+== ["check_dirty", "<ROOT>/m", "plan"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository has uncommitted paths outside the carry set: new.txt", "evidence": {"paths": ["new.txt"], "count": 1, "cause": "carry_foreign_dirt"}}
+== ["sh", ". ./lib.sh; cd m && git add -N new.txt"]
+ok ""
+== ["check_dirty", "<ROOT>/m", "plan"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository has uncommitted paths outside the carry set: new.txt", "evidence": {"paths": ["new.txt"], "count": 1, "cause": "carry_foreign_dirt"}}
+== ["sh", ". ./lib.sh; cd m && git reset -q new.txt && rm new.txt && git rm -q --cached docs/ai-workflow/registry/wi-1-artifacts.json && rm docs/ai-workflow/registry/wi-1-artifacts.json && git mv src.txt docs/ai-workflow/registry/wi-1-artifacts.json"]
+ok ""
+== ["check_dirty", "<ROOT>/m", "plan"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository has uncommitted paths outside the carry set: src.txt", "evidence": {"paths": ["src.txt"], "count": 1, "cause": "carry_foreign_dirt"}}
+== ["sh", ". ./lib.sh; cd m && git reset -q --hard && for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22; do echo > n$n; done"]
+ok ""
+== ["check_dirty", "<ROOT>/m", "plan"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository has uncommitted paths outside the carry set: n1, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19, n2, n20, n21, n22, n3, n4, n5, n6, n7", "evidence": {"paths": ["n1", "n10", "n11", "n12", "n13", "n14", "n15", "n16", "n17", "n18", "n19", "n2", "n20", "n21", "n22", "n3", "n4", "n5", "n6", "n7"], "count": 22, "cause": "carry_foreign_dirt"}}
+== ["check_dirty", "<ROOT>/m", "impl"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository has uncommitted paths outside the carry set: n1, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19, n2, n20, n21, n22, n3, n4, n5, n6, n7", "evidence": {"paths": ["n1", "n10", "n11", "n12", "n13", "n14", "n15", "n16", "n17", "n18", "n19", "n2", "n20", "n21", "n22", "n3", "n4", "n5", "n6", "n7"], "count": 22, "cause": "carry_foreign_dirt"}}
+== ["sh", ". ./lib.sh; cd m && rm n* && printf x > \"$(printf 'a\\377b')\" && printf x > 'uml\u00e4ut file'"]
+ok ""
+== ["check_dirty", "<ROOT>/m", "plan"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository has uncommitted paths outside the carry set: a\ufffdb, uml\u00e4ut file", "evidence": {"paths": ["a\ufffdb", "uml\u00e4ut file"], "count": 2, "cause": "carry_foreign_dirt"}}
+== ["sh", ". ./lib.sh; clean m"]
+ok ""
+== ["check_dirty", "<ROOT>/m", "plan"]
+ok []
+== ["check_dirty", "<ROOT>/m", "impl"]
+ok []
+== ["check_dirty", "<ROOT>/none", "impl"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository could not be read: git status failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/none", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], "exit_code": 128, "stderr": "<STDERR>", "cause": "carry_foreign_dirt"}}
+== ["check_dirty", "<ROOT>/workflow", "impl"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository could not be read: git status failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/workflow", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], "exit_code": 128, "stderr": "<STDERR>", "cause": "carry_foreign_dirt"}}

@@ -1,0 +1,33 @@
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho out; echo err >&2; echo x > scripts/new; sleep 60\nEND"]
+ok ""
+== ["run", {"timeout": 6}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "generator_timed_out: the review bundle generator did not finish within 6 s"
+ended refused evidence reason "query_timeout"
+ended refused evidence stdout_tail "out\n"
+ended refused evidence stderr_tail "err\n"
+ended refused evidence cause "generator_timed_out"
+ended refused evidence detail "the review bundle generator did not finish within 6 s"
+event "checked"
+event "started"
+== ["sh", "cd repo; ls .ai-review; git status --porcelain"]
+ok "args"
+ok "do.sh"
+ok "keep"
+ok "wi-1"
+ok "?? scripts/new"
+ok ""
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho '-----BEGIN OPENSSH PRIVATE KEY-----' >&2; printf 'K%.0s' $(seq 5000); printf 'K%.0s' $(seq 5000) >&2; sleep 60\nEND"]
+ok ""
+== ["run", {"timeout": 6}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "generator_timed_out: the review bundle generator did not finish within 6 s"
+ended refused evidence reason "query_timeout"
+ended refused evidence stdout_tail "<4096 times K>"
+ended refused evidence stderr_tail "(output withheld: it contained private-key armour)"
+ended refused evidence cause "generator_timed_out"
+ended refused evidence detail "the review bundle generator did not finish within 6 s"
+event "checked"
+event "started"

@@ -1,0 +1,8 @@
+== ["sh", "sh new.sh; cd repo\necho '{\"managed\": {\"docs/\\ud800\": 1}}' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: scripts/prepare-ai-review.sh is not a file the installation record manages"
+refused evidence cause "generator_not_managed"
+refused evidence detail "scripts/prepare-ai-review.sh is not a file the installation record manages"

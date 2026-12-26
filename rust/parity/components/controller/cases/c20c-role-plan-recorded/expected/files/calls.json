@@ -1,0 +1,205 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime": "$root/rt",
+  "operator": "$root/op",
+  "stage": "plan",
+  "work_item": "wi-1",
+  "timeout": 20,
+  "model": "gpt-x",
+  "effort": "high"
+ },
+ "files": [
+  {
+   "write": "look.sh",
+   "text": "cd \"$(dirname \"$0\")/target\"\necho \"feedback: $(ls -A .ai-review/wi-1/feedback 2>/dev/null | tr '\\n' ' ')\"\nsed -n '1,/^## /p' .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 2>/dev/null\ngit status --porcelain=v1\ngit log --format='%h %s' | head -2\ngit for-each-ref --format='%(refname) %(objectname:short)'\npython3 -c 'import json; w = json.load(open(\"docs/ai-workflow/WORKFLOW_STATE.json\"))[\"work_items\"][\"wi-1\"]; print(w[\"phase\"], json.dumps(w.get(\"review_round_counts\")))'\ncd ../rt; find . -mindepth 1 ! -path './worker/job1/bin*' -printf '%M %p\\n' | LC_ALL=C sort -k2\n"
+  },
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "cd rt/worker/job1/tree; find .ai-review -type f | LC_ALL=C sort > ../../../../seen; cat README.md >> ../../../../seen"
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "cat seen"
+  ],
+  [
+   "sh",
+   "cd target; python3 -B - <<'END'\nimport json, sys\nfrom pathlib import Path\nsys.path.insert(0, 'scripts')\nimport workflow_state as ws\nws.validate_state(json.loads(Path('docs/ai-workflow/WORKFLOW_STATE.json').read_text()), repo_root=Path.cwd())\nprint('valid')\nEND"
+  ],
+  [
+   "run",
+   {}
+  ],
+  [
+   "compose",
+   {
+    "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "base_commit": "dddddddddddddddddddddddddddddddddddddddd",
+    "work_item_id": "wi-1",
+    "reviewer_role": "LOCAL_MODEL_PLAN_REVIEW",
+    "revision_label": "Plan revision reviewed:",
+    "revision": "3",
+    "round": 2,
+    "advisory": null,
+    "gate": {
+     "requires_distinct": true
+    }
+   },
+   "APPROVE",
+   null,
+   "## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+   "gpt-x",
+   "$root/composed"
+  ],
+  [
+   "sh",
+   "cd target; python3 -B - <<'END'\nimport json, sys\nfrom pathlib import Path\nsys.path.insert(0, 'scripts')\nimport workflow_fingerprint as fp\ntext = Path('../composed').read_text()\nfp.assert_verdict_well_formed(text)\nprint(json.dumps(fp.parse_review_feedback_header(text), sort_keys=True))\nEND"
+  ],
+  [
+   "compose",
+   {
+    "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "base_commit": "dddddddddddddddddddddddddddddddddddddddd",
+    "work_item_id": "wi-1",
+    "reviewer_role": "LOCAL_MODEL_PLAN_REVIEW",
+    "revision_label": "Plan revision reviewed:",
+    "revision": "3",
+    "round": 2,
+    "advisory": null,
+    "gate": {
+     "requires_distinct": false
+    }
+   },
+   "APPROVE",
+   null,
+   "## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+   "gpt-x",
+   "$root/composed"
+  ],
+  [
+   "sh",
+   "cd target; python3 -B - <<'END'\nimport json, sys\nfrom pathlib import Path\nsys.path.insert(0, 'scripts')\nimport workflow_fingerprint as fp\ntext = Path('../composed').read_text()\nfp.assert_verdict_well_formed(text)\nprint(json.dumps(fp.parse_review_feedback_header(text), sort_keys=True))\nEND"
+  ],
+  [
+   "sh",
+   "sh fresh.sh\necho uncommitted > target/README.md"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: REVISE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\n- I1: The thing is wrong.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "cd rt/worker/job1/tree; find .ai-review -type f | LC_ALL=C sort > ../../../../seen; cat README.md >> ../../../../seen"
+    },
+    "brief": "Look at the names.",
+    "timeout": null,
+    "effort": null
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "cat seen"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: BLOCK\nReview scope: full\n\n## Blocking findings\n\n- B1: The thing cannot stand.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh\ncd target; mkdir -p .ai-review/wi-1/feedback; printf '# Review Decision\\n\\nStatus: REVISE\\n' > .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md\nid=$(sed -n 's/^review_content_id: //p' .ai-review/wi-1/current/MANIFEST.md)\nprintf \"# CHANGES_SINCE_REVIEW.md\\nreview_content_id: $id\\n\\n## LOCAL_MODEL_PLAN_REVIEW\\n\\nwhat changed\\n\" > .ai-review/wi-1/CHANGES_SINCE_REVIEW.md\npython3 - <<'END'\nimport json\nfrom pathlib import Path\npath = Path('docs/ai-workflow/WORKFLOW_STATE.json')\nstate = json.loads(path.read_text())\nstate['work_items']['wi-1']['review_round_counts']['plan']['local'] = 1\npath.write_text(json.dumps(state, indent=2) + '\\n')\nEND\ncd .."
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "cd rt/worker/job1/tree; find .ai-review -type f | LC_ALL=C sort > ../../../../seen; cat README.md >> ../../../../seen"
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "cat seen"
+  ],
+  [
+   "sh",
+   "sh fresh.sh\ncd target; mkdir -p .ai-review/wi-1/feedback; printf '# Review Decision\\n\\nStatus: REVISE\\n' > .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md\nid=0000000000000000000000000000000000000000000000000000000000000000\nprintf \"# CHANGES_SINCE_REVIEW.md\\nreview_content_id: $id\\n\\n## LOCAL_MODEL_PLAN_REVIEW\\n\\nwhat changed\\n\" > .ai-review/wi-1/CHANGES_SINCE_REVIEW.md\npython3 - <<'END'\nimport json\nfrom pathlib import Path\npath = Path('docs/ai-workflow/WORKFLOW_STATE.json')\nstate = json.loads(path.read_text())\nstate['work_items']['wi-1']['review_round_counts']['plan']['local'] = 1\npath.write_text(json.dumps(state, indent=2) + '\\n')\nEND\ncd .."
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "cd rt/worker/job1/tree; find .ai-review -type f | LC_ALL=C sort > ../../../../seen; cat README.md >> ../../../../seen"
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "cat seen"
+  ],
+  [
+   "sh",
+   "sh fresh.sh\ncat > fault.py <<'END'\nimport os\nvalidate_local_plan_review_preconditions_bound = lambda repo_root, work_item: 'bundle_id differs'\nEND"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later. It looks for `-----BEGIN` and `PRIVATE KEY-----`.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+== ["sh", "git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init; t=$(cd ..; pwd); mkdir -p .git/info .git/hooks; for n in post-checkout post-index-change reference-transaction post-merge; do f=.git/hooks/$n; printf \"#!/bin/sh\\ntouch %s/fired-%s\\ncat\
+ok ""
+== ["prepare", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "branch": "trunk", "base": "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "guard": {"git": "dir", "entries": {"config": "file", "same_now": true}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}}
+== ["sh", "ls -d fired-* 2>/dev/null; cat rt/worker/job1/tree/src.txt; git -C rt/worker/job1/tree config --local --get-regexp \"^filter\"; true"]
+ok "one"
+ok ""

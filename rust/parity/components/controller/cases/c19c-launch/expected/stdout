@@ -1,0 +1,349 @@
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "cat > fake/run.sh <<'END'\necho ' all  done ' > \"$say\"; echo new > new.txt; . \"$here/git.sh\"; git add new.txt; git commit -q -m edit; echo out; echo err >&2; pwd > \"$here/pwd\"; echo \"$HOME $TMPDIR $CODEX_HOME $PATH $WORKFLOW_CONTROLLER_OWNERSHIP\" >> \"$here/pwd\"; printf '%s\\n' \"$@
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "all  done"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: "out\n"
+  stderr: "err\n"
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "cat fake/log fake/pwd fake/prompt fake/args; cd rt/worker/job1; LC_ALL=C ls -A . codex-home; cd tree; git log --format='%an %s'; git status --porcelain; cat <ROOT>/op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok "<ROOT>/rt/worker/job1/tree"
+ok "<ROOT>/rt/worker/job1/home <ROOT>/rt/worker/job1/scratch/tmp <ROOT>/rt/worker/job1/codex-home <ROOT>/p/bin:/bin:/usr/local/bin:/usr/bin:/bin <ROOT>:job1"
+ok "Do the thing: now"
+ok "exec"
+ok "--strict-config"
+ok "--disable"
+ok "api_key_cyber_access_programs"
+ok "--disable"
+ok "apps"
+ok "--disable"
+ok "browser_annotation_api"
+ok "--disable"
+ok "browser_use"
+ok "--disable"
+ok "browser_use_external"
+ok "--disable"
+ok "browser_use_full_cdp_access"
+ok "--disable"
+ok "cli_daybreak"
+ok "--disable"
+ok "code_mode_interrupt"
+ok "--disable"
+ok "computer_use"
+ok "--disable"
+ok "daemon_auto_start"
+ok "--disable"
+ok "fast_mode"
+ok "--disable"
+ok "goals"
+ok "--disable"
+ok "guardian_approval"
+ok "--disable"
+ok "guardian_reuse_parent_compaction"
+ok "--disable"
+ok "hooks"
+ok "--disable"
+ok "image_generation"
+ok "--disable"
+ok "in_app_browser"
+ok "--disable"
+ok "in_app_chat"
+ok "--disable"
+ok "in_app_dictation"
+ok "--disable"
+ok "in_app_local_automation"
+ok "--disable"
+ok "in_app_updates"
+ok "--disable"
+ok "in_app_voice"
+ok "--disable"
+ok "instant_interrupt"
+ok "--disable"
+ok "multi_agent"
+ok "--disable"
+ok "plugin_sharing"
+ok "--disable"
+ok "plugins"
+ok "--disable"
+ok "realtime_conversation"
+ok "--disable"
+ok "remote_plugin"
+ok "--disable"
+ok "shell_snapshot"
+ok "--disable"
+ok "skill_mcp_dependency_install"
+ok "--disable"
+ok "skill_search"
+ok "--disable"
+ok "sleep_tool"
+ok "--disable"
+ok "system_proxy_fallback"
+ok "--disable"
+ok "tool_call_mcp_elicitation"
+ok "--disable"
+ok "tool_suggest"
+ok "--disable"
+ok "ultrafast_mode"
+ok "--disable"
+ok "unbounded_connection_retries"
+ok "--disable"
+ok "workspace_dependencies"
+ok "--disable"
+ok "worktrees"
+ok "--disable"
+ok "write_stdin_approval"
+ok "-c"
+ok "model_provider=\"openai\""
+ok "-c"
+ok "notify=[]"
+ok "-c"
+ok "web_search=\"disabled\""
+ok "-c"
+ok "project_root_markers=[\".git\"]"
+ok "-c"
+ok "model=\"gpt-6.1-sol\""
+ok "-c"
+ok "model_reasoning_effort=\"high\""
+ok "-c"
+ok "service_tier=\"default\""
+ok "-c"
+ok "approval_policy=\"never\""
+ok "-c"
+ok "projects={\"<ROOT>/rt/worker/job1/tree\"={trust_level=\"untrusted\"}}"
+ok "-c"
+ok "skills.bundled.enabled=false"
+ok "-c"
+ok "default_permissions=\"worker\""
+ok "-c"
+ok "shell_environment_policy.inherit=\"none\""
+ok "-c"
+ok "shell_environment_policy.set={PATH=\"<ROOT>/rt/worker/job1/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/worker/job1/home\", TMPDIR=\"<ROOT>/rt/worker/job1/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\", GIT_CONFIG_NOSYSTEM=\"1\", GIT_TERMINAL_PROMPT=\"0\"}"
+ok "-C"
+ok "<ROOT>/rt/worker/job1/tree"
+ok "--ignore-rules"
+ok "--color"
+ok "never"
+ok "-o"
+ok "<ROOT>/rt/worker/job1/last-message.md"
+ok "-"
+ok ".:"
+ok "bin"
+ok "codex-home"
+ok "home"
+ok "last-message.md"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok ""
+ok "codex-home:"
+ok "config.toml"
+ok "sessions"
+ok "t edit"
+ok "t one"
+ok "{\"token\": \"secret\"}"
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job 'job1' already has a Codex home (<ROOT>/rt/worker/job1/codex-home): a launch takes a fresh job id", "evidence": {"check": "job", "entry": "codex-home"}}}, called back 0
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"; echo '{\"token\": \"new\"}' > \"$CODEX_HOME/auth.json\"\nEND"]
+ok ""
+== ["launch", {"task": " \n/do-thing  a  b $ARGUMENTS \n", "on_spawn": {"sh": "echo started"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "copied"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "cat fake/prompt op/codex/auth.json; stat -c %a op/codex/auth.json; ls rt/worker/job1/codex-home"]
+ok "Do the thing: a  b $ARGUMENTS"
+ok "{\"token\": \"new\"}"
+ok "600"
+ok "config.toml"
+ok "sessions"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"; echo '{\"token\": \"newer\"}' > \"$CODEX_HOME/auth.json\"; echo '{\"token\": \"own\"}' > \"$here/../op/codex/auth.json\"\nEND"]
+ok ""
+== ["launch", {"prompt": "Review this,\nplease. \u00e9"}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "operator-changed"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "cat fake/prompt op/codex/auth.json"]
+ok "Review this,"
+ok "please. \u00e9{\"token\": \"own\"}"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\nEND"]
+ok ""
+== ["launch", {"task": "/no-such command", "prompt": ""}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "wc -c < fake/prompt"]
+ok "0"
+ok ""
+== ["sh", "cp fake/composed.json composed; sed -i 's/gpt-6.1-sol/gpt-test/g; s/\"model_reasoning_effort\": \"high\"/\"model_reasoning_effort\": \"low\"/' fake/composed.json; rm fake/main.jsonl fake/sub.jsonl"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nprintf '%s\\n' \"$@\" > \"$here/args\"; echo ok > \"$say\"\nEND"]
+ok ""
+== ["launch", {"launch": {"model": "gpt-test", "effort": "low"}, "timeout": {"__float__": "900.0"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: []
+  diagnosis.subagents: []
+  diagnosis.usage_rollouts: []
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "grep -n 'model\\|effort' fake/args"]
+ok "84:model_provider=\"openai\""
+ok "92:model=\"gpt-test\""
+ok "94:model_reasoning_effort=\"low\""
+ok ""
+== ["sh", "cp composed fake/composed.json; sed -i 's/gpt-6.1-sol/None/g; s/\"model_reasoning_effort\": \"high\"/\"model_reasoning_effort\": \"None\"/' fake/composed.json"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["launch", {"launch": {"model": null, "effort": null}, "timeout": null}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: []
+  diagnosis.subagents: []
+  diagnosis.usage_rollouts: []
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "grep -n 'model\\|effort' fake/args"]
+ok "84:model_provider=\"openai\""
+ok "92:model=\"None\""
+ok "94:model_reasoning_effort=\"None\""
+ok ""

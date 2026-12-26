@@ -28,7 +28,8 @@ class AffectedCratesTest(unittest.TestCase):
         self.assertEqual(DEPS["workflow-core"], {"workflow-pyast"})
         for name in ("workflow", "workflow-pyvalue"):
             self.assertEqual(DEPS[name], {"workflow-core"})
-        self.assertEqual(DEPS["workflow-controller"], {"workflow-core", "workflow-platform", "workflow-pyvalue"})
+        self.assertEqual(DEPS["workflow-controller"],
+                         {"workflow-core", "workflow-platform", "workflow-pyast", "workflow-pyvalue"})
         self.assertEqual(DEPS["workflow-manager"],
                          {"workflow-core", "workflow-platform", "workflow-pyvalue"})
         self.assertEqual(DEPS["workflow-pyast"], set())

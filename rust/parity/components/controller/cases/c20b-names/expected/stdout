@@ -1,0 +1,42 @@
+== ["constants"]
+ok {"ROLES": {"apply-plan-review": "plan", "apply-implementation-review": "implementation", "milestone-implement-self-review": "implementation"}, "CAUSES": ["carry_foreign_dirt", "carry_commit_pending_failed", "carry_member_refused", "carry_unexpected_commit", "clone_git_changed", "carry_index_changed", "carry_out_of_set", "carry_managed_changed", "carry_state_foreign", "carry_clone_gone"], "STAGES_IN_ORDER": ["preparing", "carried_in", "worker_ran", "out", "done"], "STATE_PATH": "docs/ai-workflow/WORKFLOW_STATE.json", "ITEM_ROOT": ".ai-review", "IN_DIRS": ["feedback", "plan-inputs", "current"], "ITEM_ROOT_DERIVED": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "ITEM_ROOT_DERIVED_PREFIXES": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["workflow_names", null]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/other.py": "STAGE_BASELINE_DIR = 'x'"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES: tuple[str, ...] = ('a-', \"b-\" 'c')\nCHANGES_SINCE_REVIEW_FILE = 'N.md'\nSTAGE_BASELINE_DIR = 'base'\n"}]
+ok {"prefixes": ["a-", "b-c"], "changes_file": "N.md", "baseline_folder": "base"}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "def ("}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": {"hex": "ff"}}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR = 'a'\u0000"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "\ufeffSTAGE_BASELINE_DIR = 'a'"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = ['a', 'b']"}]
+ok {"prefixes": ["a", "b"], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = {'only'}"}]
+ok {"prefixes": ["only"], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = 'ab'"}]
+ok {"prefixes": ["a", "b"], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = ()"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = None"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "X = STAGE_BASELINE_DIR = 'both'\nSTAGE_BASELINE_DIR, Y = 'no', 'no'\n"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": "both"}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR = 'first'\nSTAGE_BASELINE_DIR = make()\n"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": "first"}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR = 'first'\nSTAGE_BASELINE_DIR = 'second'\n"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": "second"}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR = 'first'\nSTAGE_BASELINE_DIR = None\n"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = ('a', f())\n"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR: str\nobj.STAGE_BASELINE_DIR = 'x'\nif True:\n    STAGE_BASELINE_DIR = 'inner'\ndel STAGE_BASELINE_DIR\nSTAGE_BASELINE_DIR += 'y'\nimport os\n"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": null}
+== ["workflow_names", {"scripts/workflow_fingerprint.py": "raise SystemExit('never run')\nSTAGE_BASELINE_DIR = 'after'\n"}]
+ok {"prefixes": [], "changes_file": null, "baseline_folder": "after"}

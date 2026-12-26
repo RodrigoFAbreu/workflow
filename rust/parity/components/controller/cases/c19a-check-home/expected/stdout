@@ -1,0 +1,302 @@
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["check_home", ["<ROOT>/rt", "job1"], "text"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/worker/job1/codex-home/config.toml"}}
+== ["check_home", ["<ROOT>/none", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/none/worker/job1/codex-home/config.toml"}}
+== ["sh", "cd rt/worker/job1/codex-home; echo x > '.sqlite-maintenance.lock'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'.sqlite-maintenance.lock'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'auth.json'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'auth.json'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'auth.json.lock'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'auth.json.lock'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'installation_id'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'installation_id'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'models_cache.json'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'models_cache.json'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'sessions'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'sessions'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'thread-writer-locks'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'thread-writer-locks'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'tmp'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'tmp'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'x.sqlite'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'x.sqlite'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'x.sqlite-wal'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'x.sqlite-wal'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'x.sqlite-shm'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'x.sqlite-shm'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'x.sqlite3'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'x.sqlite3'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'a-wal'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'a-wal'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > '-shm'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'-shm'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'x.sqlite.bak'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'x.sqlite.bak'", "evidence": {"check": "home", "entry": "x.sqlite.bak"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'x.sqlite.bak'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'hooks'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'hooks'", "evidence": {"check": "home", "entry": "hooks"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'hooks'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'hooks.json'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'hooks.json'", "evidence": {"check": "home", "entry": "hooks.json"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'hooks.json'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'hooks-x'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'hooks-x'", "evidence": {"check": "home", "entry": "hooks-x"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'hooks-x'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'hooks.sqlite'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'hooks.sqlite'", "evidence": {"check": "home", "entry": "hooks.sqlite"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'hooks.sqlite'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'Hooks'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'Hooks'", "evidence": {"check": "home", "entry": "Hooks"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'Hooks'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'rules'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'rules'", "evidence": {"check": "home", "entry": "rules"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'rules'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'prompts'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'prompts'", "evidence": {"check": "home", "entry": "prompts"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'prompts'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'instructions.md'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'instructions.md'", "evidence": {"check": "home", "entry": "instructions.md"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'instructions.md'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'AGENTS.md'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'AGENTS.md'", "evidence": {"check": "home", "entry": "AGENTS.md"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'AGENTS.md'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'AGENTS.override.md'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'AGENTS.override.md'", "evidence": {"check": "home", "entry": "AGENTS.override.md"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'AGENTS.override.md'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'managed_config.toml'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'managed_config.toml'", "evidence": {"check": "home", "entry": "managed_config.toml"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'managed_config.toml'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'requirements.toml'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'requirements.toml'", "evidence": {"check": "home", "entry": "requirements.toml"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'requirements.toml'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'x.toml'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry 'x.toml'", "evidence": {"check": "home", "entry": "x.toml"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'x.toml'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > '.toml'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry '.toml'", "evidence": {"check": "home", "entry": ".toml"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'.toml'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'config.toml.bak'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'config.toml.bak'", "evidence": {"check": "home", "entry": "config.toml.bak"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'config.toml.bak'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'mystery'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'mystery'", "evidence": {"check": "home", "entry": "mystery"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'mystery'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'it'\"'\"'s'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry \"it's\"", "evidence": {"check": "home", "entry": "it's"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'it'\"'\"'s'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'a\"b'\"'\"'c'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'a\"b\\'c'", "evidence": {"check": "home", "entry": "a\"b'c"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'a\"b'\"'\"'c'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'new\nline'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'new\\nline'", "evidence": {"check": "home", "entry": "new\nline"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'new\nline'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > '\u00e9'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry '\u00e9'", "evidence": {"check": "home", "entry": "\u00e9"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'\u00e9'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; echo x > 'version.json'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'version.json'", "evidence": {"check": "home", "entry": "version.json"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -- ./'version.json'"]
+ok ""
+== ["sh", "cd rt/worker/job1/codex-home; mkdir skills"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; mkdir plugins"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; mkdir skills/.system"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry skills/'.system'", "evidence": {"check": "home", "entry": "skills/.system"}}
+== ["sh", "cd rt/worker/job1/codex-home; echo > plugins/x"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry plugins/'x'", "evidence": {"check": "home", "entry": "plugins/x"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm plugins/x; echo > 'plugins/it'\"'\"'s'"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry plugins/\"it's\"", "evidence": {"check": "home", "entry": "plugins/it's"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm -r skills plugins; echo > skills"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/rt/worker/job1/codex-home/skills'"
+== ["sh", "cd rt/worker/job1/codex-home; rm skills; ln -s none skills"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/rt/worker/job1/codex-home/skills'"
+== ["sh", "cd rt/worker/job1/codex-home; rm skills; ln -s ../other skills"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the startup-loaded entry skills/'a'", "evidence": {"check": "home", "entry": "skills/a"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm skills; printf x > \"$(printf 'b\\377')\""]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'b\\udcff'", "evidence": {"check": "home", "entry": "b\\udcff"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm b*; mkdir -m 000 skills"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/worker/job1/codex-home/skills'"
+== ["sh", "cd rt/worker/job1/codex-home; rmdir skills; echo > zz; echo > aa; echo > hooks.json"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'aa'", "evidence": {"check": "home", "entry": "aa"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm hooks.json"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home holds the unexpected entry 'aa'", "evidence": {"check": "home", "entry": "aa"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm aa zz"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; echo > config.toml"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/worker/job1/codex-home/config.toml"}}
+== ["sh", "cd rt/worker/job1/codex-home; rm config.toml"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/worker/job1/codex-home/config.toml"}}
+== ["sh", "cd rt/worker/job1/codex-home; mkdir config.toml"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/worker/job1/codex-home/config.toml"}}
+== ["sh", "cd rt/worker/job1/codex-home; rmdir config.toml; ln -s ../../../../same config.toml"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+ok null
+== ["sh", "cd rt/worker/job1/codex-home; rm config.toml; cp ../../../../same config.toml; chmod 000 config.toml"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/worker/job1/codex-home/config.toml"}}
+== ["sh", "cd rt/worker/job1/codex-home; chmod 600 config.toml; chmod 300 ."]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/worker/job1/codex-home'"
+== ["sh", "cd rt/worker/job1/codex-home; chmod 700 .; cd ..; rm -r codex-home; echo > codex-home"]
+ok ""
+== ["check_home", ["<ROOT>/rt", "job1"], "text\n"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worker's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/worker/job1/codex-home/config.toml"}}

@@ -1,0 +1,63 @@
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\ncat .ai-review/args\nenv | LC_ALL=C sort | grep -E '^(PYTHON|WORKFLOW|BASH|ENV=|SHELLOPTS|PS4)' || true\nprintf '%s\\n' \"${PATH%%:*}\"\nls \"${PATH%%:*}\" \"$PYTHONPATH\" \"$PYTHONPYCACHEPREFIX\"; readlink \"${PATH%%:*}/python3\"\nPYTHONPATH=\"$PWD/scripts:${PYTHONPATH:-}\" python3 -c 'import os, sys, workflow_x; print([\"\" in sys.path,
+ok ""
+== ["run", {"stage": "plan"}]
+ended ok returncode 0
+ended ok stdout_tail "9b7819e2112871d49006753e4ccca6a5167e0eb7\nplan\nwi-1\nPYTHONDONTWRITEBYTECODE=1\nPYTHONNOUSERSITE=1\nPYTHONPATH=<ROOT>/tmp/<PRIVATE>/pypath\nPYTHONPYCACHEPREFIX=<ROOT>/tmp/<PRIVATE>/pycache\nPYTHONSAFEPATH=1\nWORKFLOW_CONTROLLER_OWNERSHIP=outer\nWORKFLOW_CONTROLLER_QUERY_DIR=<ROOT>/tmp/<PRIVATE>\n<ROOT>/tmp/<PRIVATE>/bin\n<ROOT>/tmp/<PRIVATE>/bin:\npython3\n\n<ROOT>/tmp/<PRIVATE>/pycache:\n\n<ROOT>/tmp/<PRIVATE>/pypath:\n<PYTHON>\n[False, False, '<ROOT>/repo/scripts', True, 1]\n/dev/null\n<ROOT>/repo\nprepare-ai-review.sh\nworkflow_x.py\nown session\nend\n"
+ended ok stderr_tail ""
+event "checked"
+event "started"
+== ["sh", "cd repo; ls .ai-review; git status --porcelain"]
+ok "args"
+ok "do.sh"
+ok "keep"
+ok "wi-1"
+ok ""
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\ncat .ai-review/args\nenv | LC_ALL=C sort | grep -E '^(PYTHON|WORKFLOW|BASH|ENV=|SHELLOPTS|PS4)' || true\nprintf '%s\\n' \"${PATH%%:*}\"\nls \"${PATH%%:*}\" \"$PYTHONPATH\" \"$PYTHONPYCACHEPREFIX\"; readlink \"${PATH%%:*}/python3\"\nPYTHONPATH=\"$PWD/scripts:${PYTHONPATH:-}\" python3 -c 'import os, sys, workflow_x; print([\"\" in sys.path,
+ok ""
+== ["run", {"stage": "implementation", "tag": "job1", "landed": ["base", null], "timeout": 300}]
+ended ok returncode 0
+ended ok stdout_tail "9b7819e2112871d49006753e4ccca6a5167e0eb7\nimplementation\nwi-1\nPYTHONDONTWRITEBYTECODE=1\nPYTHONNOUSERSITE=1\nPYTHONPATH=<ROOT>/tmp/<PRIVATE>/pypath\nPYTHONPYCACHEPREFIX=<ROOT>/tmp/<PRIVATE>/pycache\nPYTHONSAFEPATH=1\nWORKFLOW_CONTROLLER_OWNERSHIP=outer:job1\nWORKFLOW_CONTROLLER_QUERY_DIR=<ROOT>/tmp/<PRIVATE>\n<ROOT>/tmp/<PRIVATE>/bin\n<ROOT>/tmp/<PRIVATE>/bin:\npython3\n\n<ROOT>/tmp/<PRIVATE>/pycache:\n\n<ROOT>/tmp/<PRIVATE>/pypath:\n<PYTHON>\n[False, False, '<ROOT>/repo/scripts', True, 1]\n/dev/null\n<ROOT>/repo\nprepare-ai-review.sh\nworkflow_x.py\nown session\nend\n"
+ended ok stderr_tail ""
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\ntrue\nEND"]
+ok ""
+== ["run", {"stage": "post-fix", "tag": ""}]
+ended ok returncode 0
+ended ok stdout_tail ""
+ended ok stderr_tail ""
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\nprintf '#!/bin/sh\\necho native \"$@\"\\n' > scripts/workflow; chmod 755 scripts/workflow; python3 ../record.py; git add -A; git commit -q -m native\ncat > .ai-review/do.sh <<'END'\necho \"${WORKFLOW_PRIVATE_EXECUTABLE-unset}\"; \"$WORKFLOW_PRIVATE_EXECUTABLE\" hi\nEND"]
+ok ""
+== ["run", {"landed": ["base", "base"]}]
+ended ok returncode 0
+ended ok stdout_tail "<ROOT>/repo/scripts/workflow\nnative hi\n"
+ended ok stderr_tail ""
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\nrm scripts/workflow_x.py; echo x > src/new\ncat > .ai-review/do.sh <<'END'\necho x\nEND"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_script_modified: not the installed release's bytes: scripts/workflow_x.py (missing)"
+ended refused evidence paths ["scripts/workflow_x.py (missing)"]
+ended refused evidence cause "surface_script_modified"
+ended refused evidence detail "not the installed release's bytes: scripts/workflow_x.py (missing)"
+== ["sh", "sh new.sh; cd repo\nchmod 644 scripts/prepare-ai-review.sh\ncat > .ai-review/do.sh <<'END'\necho run\nEND"]
+ok ""
+== ["run", {}]
+ended ok returncode 0
+ended ok stdout_tail "run\n"
+ended ok stderr_tail ""
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\ngit commit -q --allow-empty -m next\ncat > .ai-review/do.sh <<'END'\necho landed\nEND"]
+ok ""
+== ["run", {"landed": ["base", "HEAD"]}]
+ended ok returncode 0
+ended ok stdout_tail "landed\n"
+ended ok stderr_tail ""
+event "checked"
+event "started"

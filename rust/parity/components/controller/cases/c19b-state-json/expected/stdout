@@ -1,0 +1,370 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init && mkdir -p scripts .workflow-manager .claude .codex docs/ai-workflow notes && echo 'a = 1' > scripts/a.py && echo '{}' > .workflow-manager/installation.jso
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && printf '%s' '' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s1/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s1/m", "s1", "<ROOT>/s1/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "89be55dd426c42c8574e355b7b0bfed9793fe416", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Expecting value: line 1 column 1 (char 0)"}, "intents": []}
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s2/rt/worker/job1/tree && printf '%s' '[]' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s2/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s2/m", "s2", "<ROOT>/s2/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "a4b9ced7c2d009ebfd3e1c807fee89e02fba0285", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip has no work_items table"}, "intents": []}
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s3/rt/worker/job1/tree && printf '%s' 'null' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s3/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s3/m", "s3", "<ROOT>/s3/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "66c387083b763dc3774987b15e8260f6463d4c8e", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip has no work_items table"}, "intents": []}
+== ["sh", "cp -r t s4"]
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s4/rt/worker/job1/tree && printf '%s' '{}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s4/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s4/m", "s4", "<ROOT>/s4/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "1be6709245555047b4c08597714a4f64557c0326", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip has no work_items table"}, "intents": []}
+== ["sh", "cp -r t s5"]
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s5/rt/worker/job1/tree && printf '%s' '{\"work_items\": []}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s5/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s5/m", "s5", "<ROOT>/s5/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "11bb89cdda5ff825db5424e01752bbc233a79804", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip has no work_items table"}, "intents": []}
+== ["sh", "cp -r t s6"]
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s6/rt/worker/job1/tree && printf '%s' '{\"work_items\": null}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s6/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s6/m", "s6", "<ROOT>/s6/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "edb4ab681e7b8f00404c936a5d63c325e5e8041d", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip has no work_items table"}, "intents": []}
+== ["sh", "cp -r t s7"]
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s7/rt/worker/job1/tree && printf '%s' '{' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s7/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s7/m", "s7", "<ROOT>/s7/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "83ff794b93a5e476cdcc929e907da86cc4380848", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}, "intents": []}
+== ["sh", "cp -r t s8"]
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s8/rt/worker/job1/tree && printf '%s' '{\"a\": 1,}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s8/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s8/m", "s8", "<ROOT>/s8/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "209b0e90fb096ed2f5e794d0979652c2889b8655", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Illegal trailing comma before end of object: line 1 column 8 (char 7)"}, "intents": []}
+== ["sh", "cp -r t s9"]
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s9/rt/worker/job1/tree && printf '%s' 'nope' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s9/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s9/m", "s9", "<ROOT>/s9/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "9fb6568cb5c2807e2931607b999e6bf7e3651d95", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Expecting value: line 1 column 1 (char 0)"}, "intents": []}
+== ["sh", "cp -r t s10"]
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s10/rt/worker/job1/tree && printf '%s' '1e999' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s10/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s10/m", "s10", "<ROOT>/s10/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "81089eb6110b919eae1db331380f059849d44f4b", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip has no work_items table"}, "intents": []}
+== ["sh", "cp -r t s11"]
+ok ""
+== ["prepare", "s11", "<ROOT>/s11/m", "<ROOT>/s11/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s11/rt/worker/job1/tree && printf '%s' '{\"work_items\": {}} x' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s11/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s11/m", "s11", "<ROOT>/s11/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "45b79a272c59419dda93f5c5210f8144fa0f099f", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Extra data: line 1 column 20 (char 19)"}, "intents": []}
+== ["sh", "cp -r t s12"]
+ok ""
+== ["prepare", "s12", "<ROOT>/s12/m", "<ROOT>/s12/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s12/rt/worker/job1/tree && printf '%s' '{\"a\" 1}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s12/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s12/m", "s12", "<ROOT>/s12/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "0853a20923504fe0896a71186b91fefc5c8ff8e2", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Expecting ':' delimiter: line 1 column 6 (char 5)"}, "intents": []}
+== ["sh", "cp -r t s13"]
+ok ""
+== ["prepare", "s13", "<ROOT>/s13/m", "<ROOT>/s13/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s13/rt/worker/job1/tree && printf '%s' '{\"work_items\": {\"a\": tru}}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s13/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s13/m", "s13", "<ROOT>/s13/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "4fda8e6be289495a999bcc2f5f9234bf3c84cc73", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Expecting value: line 1 column 22 (char 21)"}, "intents": []}
+== ["sh", "cp -r t s14"]
+ok ""
+== ["prepare", "s14", "<ROOT>/s14/m", "<ROOT>/s14/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s14/rt/worker/job1/tree && printf '%s' '\"\\x\"' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s14/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s14/m", "s14", "<ROOT>/s14/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "bf75b2c30791a8012d12d463cfef9d1472472ca9", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Invalid \\escape: line 1 column 2 (char 1)"}, "intents": []}
+== ["sh", "cp -r t s15"]
+ok ""
+== ["prepare", "s15", "<ROOT>/s15/m", "<ROOT>/s15/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s15/rt/worker/job1/tree && printf '\\377{}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s15/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s15/m", "s15", "<ROOT>/s15/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "7639ac19f24073c2de1c2a1dbd71c9dac670f600", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"}, "intents": []}
+== ["sh", "cp -r t s16"]
+ok ""
+== ["prepare", "s16", "<ROOT>/s16/m", "<ROOT>/s16/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s16/rt/worker/job1/tree && printf '{\"a\": \"\\303\"}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s16/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s16/m", "s16", "<ROOT>/s16/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "cfd94a26e0bf788bf835055f770690e0ea896027", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: 'utf-8' codec can't decode byte 0xc3 in position 7: invalid continuation byte"}, "intents": []}
+== ["sh", "cp -r t s17"]
+ok ""
+== ["prepare", "s17", "<ROOT>/s17/m", "<ROOT>/s17/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s17/rt/worker/job1/tree && printf '\\357\\273\\277{}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s17/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s17/m", "s17", "<ROOT>/s17/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "d9ae9f21f6c06a30157351eb3498a79f5790e2d1", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"}, "intents": []}
+== ["sh", "cp -r t s18"]
+ok ""
+== ["prepare", "s18", "<ROOT>/s18/m", "<ROOT>/s18/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s18/rt/worker/job1/tree && printf '{\"a\": \"\\001\"}' > docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m s"]
+ok ""
+== ["sh", "cd s18/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s18/m", "s18", "<ROOT>/s18/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "fb19b99b396ab9e830fa155f598abc621c85319e", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Invalid control character at: line 1 column 8 (char 7)"}, "intents": []}
+== ["sh", "cp -r t s19"]
+ok ""
+== ["prepare", "s19", "<ROOT>/s19/m", "<ROOT>/s19/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s19/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 2.0, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CURRENT\", \"sha\":
+ok ""
+== ["sh", "cd s19/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s19/m", "s19", "<ROOT>/s19/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "1faa1d9400b79454d1afc81765f2a7b67149bb13", "commits": ["1faa1d9400b79454d1afc81765f2a7b67149bb13"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["1faa1d9400b79454d1afc81765f2a7b67149bb13"]}
+== ["sh", "cp -r t s20"]
+ok ""
+== ["prepare", "s20", "<ROOT>/s20/m", "<ROOT>/s20/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s20/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 2.5, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CURRENT\", \"sha\":
+ok ""
+== ["sh", "cd s20/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s20/m", "s20", "<ROOT>/s20/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "6974b21e933f1c85168fb3537bdc92a842faa304", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['schema_version']"}, "intents": []}
+== ["sh", "cp -r t s21"]
+ok ""
+== ["prepare", "s21", "<ROOT>/s21/m", "<ROOT>/s21/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s21/rt/worker/job1/tree && printf '%s' '{\"schema_version\": true, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CURRENT\", \"sha\"
+ok ""
+== ["sh", "cd s21/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s21/m", "s21", "<ROOT>/s21/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "dc69166c567cec805e633d3368ebf4be71d2db94", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['schema_version']"}, "intents": []}
+== ["sh", "cp -r t s22"]
+ok ""
+== ["prepare", "s22", "<ROOT>/s22/m", "<ROOT>/s22/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s22/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 1, \"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\":
+ok ""
+== ["sh", "cd s22/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s22/m", "s22", "<ROOT>/s22/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "0388d8298b4075f6aeba5c660d83371e4736fcc5", "commits": ["0388d8298b4075f6aeba5c660d83371e4736fcc5"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["0388d8298b4075f6aeba5c660d83371e4736fcc5"]}
+== ["sh", "cp -r t s23"]
+ok ""
+== ["prepare", "s23", "<ROOT>/s23/m", "<ROOT>/s23/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s23/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 20e-1, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CURRENT\", \"sha\
+ok ""
+== ["sh", "cd s23/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s23/m", "s23", "<ROOT>/s23/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "2b2f164e680ab741110904ef6323af0c0e9cd178", "commits": ["2b2f164e680ab741110904ef6323af0c0e9cd178"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["2b2f164e680ab741110904ef6323af0c0e9cd178"]}
+== ["sh", "cp -r t s24"]
+ok ""
+== ["prepare", "s24", "<ROOT>/s24/m", "<ROOT>/s24/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s24/rt/worker/job1/tree && printf '%s' '{\"schema_version\": NaN, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CURRENT\", \"sha\":
+ok ""
+== ["sh", "cd s24/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s24/m", "s24", "<ROOT>/s24/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "5dda1385652cb802d35261cde3bd5bd5a06caab0", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['schema_version']"}, "intents": []}
+== ["sh", "cp -r t s25"]
+ok ""
+== ["prepare", "s25", "<ROOT>/s25/m", "<ROOT>/s25/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s25/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 1e999, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CURRENT\", \"sha\
+ok ""
+== ["sh", "cd s25/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s25/m", "s25", "<ROOT>/s25/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "83efda52c04c5593f0b5f82d525d032dc6482482", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['schema_version']"}, "intents": []}
+== ["sh", "cp -r t s26"]
+ok ""
+== ["prepare", "s26", "<ROOT>/s26/m", "<ROOT>/s26/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s26/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 2e0, \"zz\": -0, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CURRENT
+ok ""
+== ["sh", "cd s26/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s26/m", "s26", "<ROOT>/s26/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "884e20d3919a3c75b8eb048c22b80caf3a9b4bbe", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['zz']"}, "intents": []}
+== ["sh", "cp -r t s27"]
+ok ""
+== ["prepare", "s27", "<ROOT>/s27/m", "<ROOT>/s27/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s27/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 1<5000 times 0>, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CURRENT
+ok ""
+== ["sh", "cd s27/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s27/m", "s27", "<ROOT>/s27/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "03904451df9b5bf34c952f9cb2540e1edfcff68b", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is not valid JSON: Exceeds the limit (4300 digits) for integer string conversion: value has 5001 digits; use sys.set_int_max_str_digits() to increase the limit"}, "intents": []}
+== ["sh", "cp -r t s28"]
+ok ""
+== ["prepare", "s28", "<ROOT>/s28/m", "<ROOT>/s28/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s28/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\"status\": \"CURRENT\", \"sha\": \
+ok ""
+== ["sh", "cd s28/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s28/m", "s28", "<ROOT>/s28/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "24a826beee74a033c89069595f9e32227eeb6558", "commits": ["24a826beee74a033c89069595f9e32227eeb6558"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["24a826beee74a033c89069595f9e32227eeb6558"]}
+== ["sh", "cp -r t s29"]
+ok ""
+== ["prepare", "s29", "<ROOT>/s29/m", "<ROOT>/s29/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s29/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 2, \"x\": \"\\u00e9\\ud83d\\ude00\", \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"plan_approval\": {\
+ok ""
+== ["sh", "cd s29/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s29/m", "s29", "<ROOT>/s29/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "0937155401020254dc48cb622759f63c14b935ff", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['x']"}, "intents": []}
+== ["sh", "cp -r t s30"]
+ok ""
+== ["prepare", "s30", "<ROOT>/s30/m", "<ROOT>/s30/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s30/rt/worker/job1/tree && mkdir -p d && { cat docs/ai-workflow/WORKFLOW_STATE.json; head -c 4194304 /dev/zero | tr '\\0' ' '; } > d/x && mv d/x docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m big"]
+ok ""
+== ["sh", "cd s30/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s30/m", "s30", "<ROOT>/s30/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "1b39051dc76ff11e7ba41e10371a3d3d06b4b33d", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip is larger than 4194304 bytes"}, "intents": []}
+== ["sh", "cp -r t s31"]
+ok ""
+== ["prepare", "s31", "<ROOT>/s31/m", "<ROOT>/s31/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s31/rt/worker/job1/tree && { cat docs/ai-workflow/WORKFLOW_STATE.json; head -c $((4194304-$(wc -c < docs/ai-workflow/WORKFLOW_STATE.json))) /dev/zero | tr '\\0' ' '; } > x && mv x docs/ai-workflow/WORKFLOW_STATE.json && git add -A && git commit -q -m big"]
+ok ""
+== ["sh", "cd s31/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s31/m", "s31", "<ROOT>/s31/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "36832cf47ce44ac7fd96b63e34442153b7d27863", "commits": ["36832cf47ce44ac7fd96b63e34442153b7d27863"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["36832cf47ce44ac7fd96b63e34442153b7d27863"]}
+== ["sh", "cp -r t s32"]
+ok ""
+== ["prepare", "s32", "<ROOT>/s32/m", "<ROOT>/s32/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s32/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"x\", \"plan_approv
+ok ""
+== ["sh", "cd s32/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s32/m", "s32", "<ROOT>/s32/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "ls-tree", "exit": 128, "stderr": "kept: tree"}]}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "2e8d13ee568bd6d65f9babb9c0760958274b0dd9", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the base cannot be read: git ls-tree failed (exit 128): kept: tree"}, "intents": []}
+== ["sh", "cp -r t s33"]
+ok ""
+== ["prepare", "s33", "<ROOT>/s33/m", "<ROOT>/s33/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s33/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"x\", \"plan_approv
+ok ""
+== ["sh", "cd s33/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s33/m", "s33", "<ROOT>/s33/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "ls-tree", "nth": 2, "exit": 0, "stdout": ""}]}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "2e8d13ee568bd6d65f9babb9c0760958274b0dd9", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file is absent at the tip"}, "intents": []}
+== ["sh", "cp -r t s34"]
+ok ""
+== ["prepare", "s34", "<ROOT>/s34/m", "<ROOT>/s34/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s34/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"x\", \"plan_approv
+ok ""
+== ["sh", "cd s34/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s34/m", "s34", "<ROOT>/s34/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "ls-tree", "exit": 0, "stdout": ""}]}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "2e8d13ee568bd6d65f9babb9c0760958274b0dd9", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file is absent at the base"}, "intents": []}
+== ["sh", "cp -r t s35"]
+ok ""
+== ["prepare", "s35", "<ROOT>/s35/m", "<ROOT>/s35/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s35/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"x\", \"plan_approv
+ok ""
+== ["sh", "cd s35/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s35/m", "s35", "<ROOT>/s35/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "cat-file", "nth": 2, "missing": true}]}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "2e8d13ee568bd6d65f9babb9c0760958274b0dd9", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the tip cannot be read: git cat-file could not run: [Errno 2] No such file or directory: 'git'"}, "intents": []}
+== ["sh", "cp -r t s36"]
+ok ""
+== ["prepare", "s36", "<ROOT>/s36/m", "<ROOT>/s36/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s36/rt/worker/job1/tree && mkdir -p $(dirname docs/ai-workflow/WORKFLOW_STATE.json) && echo '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"x\", \"plan_approv
+ok ""
+== ["sh", "cd s36/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s36/m", "s36", "<ROOT>/s36/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "cat-file", "nth": 3, "exit": 0, "stdout": "{}"}]}]
+ok {"landing": {"outcome": "refused", "cause": "state_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "2e8d13ee568bd6d65f9babb9c0760958274b0dd9", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the state file at the base has no work_items table"}, "intents": ["2e8d13ee568bd6d65f9babb9c0760958274b0dd9"]}
+== ["sh", "cd s36/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "2289d93584f762279bd07a9d096728e316b64689"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 2289d93584f762279bd07a9d096728e316b64689"
+ok "tree"
+ok ""

@@ -1,0 +1,18 @@
+{"op": "codex_worker_landing.run", "calls": [
+    ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"],
+    ["sh", "cp -r t s1"],
+    ["prepare", "s1", "$root/s1/m", "$root/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false],
+    ["sh", "cd s1/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"],
+    ["sh", "cd s1/m && cp .git/index .git/config .."],
+    ["land", "$root/s1/m", "s1", "$root/s1/m/.controller", "job1", {}],
+    ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/worker/job1"],
+    ["land", "$root/s1/m", "s1", "$root/s1/m", "job1", {}],
+    ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/worker/job1"],
+    ["land", "$root/s1/m", "s1", "$root/s1/m/ign/../ign/rt", "job1", {}],
+    ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/worker/job1"],
+    ["sh", "ln -s m/ign s1/link"],
+    ["land", "$root/s1/m", "s1", "$root/s1/link", "job1", {}],
+    ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/worker/job1"],
+    ["land", "$root/s1/m", "s1", "$root/s1/mm", "job1", {}],
+    ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/worker/job1"]
+]}

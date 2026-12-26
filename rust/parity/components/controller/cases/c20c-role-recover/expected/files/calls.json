@@ -1,0 +1,684 @@
+{
+ "files": [
+  {
+   "dir": "rt",
+   "mode": "700"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "preparing"
+   },
+   "abandon"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "preparing"
+   },
+   "drift"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "preparing"
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recording",
+    "verdict_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "abandon"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recording",
+    "verdict_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "drift"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recording",
+    "verdict_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecorded",
+     "cause": "c"
+    }
+   },
+   "abandon"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecorded",
+     "cause": "c"
+    }
+   },
+   "drift"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecorded",
+     "cause": "c"
+    }
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "ls -A rt/worker/job1"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecorded",
+     "cause": "c"
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "ReviewStateIdentityChanged",
+     "cause": "c"
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "workflow_release_changed",
+     "cause": "c"
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "c"
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecordPending",
+     "cause": "c"
+    }
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {},
+   "resume"
+  ],
+  [
+   "sh",
+   "ls -A rt/worker/job1"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": null
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "ls -A rt/worker/job1"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": 3
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "ls -A rt/worker/job1"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "weird"
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "ls -A rt/worker/job1"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": [
+     "preparing"
+    ]
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "ls -A rt/worker/job1"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": {
+     "a": {
+      "__float__": "1.5"
+     }
+    }
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "ls -A rt/worker/job1"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": true
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "ls -A rt/worker/job1"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "weird"
+   },
+   "abandon"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {},
+   "drift"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded"
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded"
+   },
+   "drift"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": null
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": {}
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": []
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": ""
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": 0
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": false
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": {
+     "code": null
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewNotRecorded"
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": {
+     "code": 7
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": {
+     "code": [
+      "x"
+     ]
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": "text"
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": 5
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": [
+     1
+    ]
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": true
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecorded"
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecorded",
+     "cause": {
+      "a": [
+       1
+      ]
+     }
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recorded",
+    "result": "text"
+   },
+   "abandon"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok; chmod 500 rt/worker/job1/tree"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "preparing"
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecorded",
+     "cause": "c"
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recording",
+    "verdict_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "abandon"
+  ],
+  [
+   "sh",
+   "mkdir -p rt/worker/job1/tree; echo x > rt/worker/job1/tree/f; echo ok; chmod 500 rt/worker/job1"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "preparing"
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "read_only": true,
+    "stage": "recorded",
+    "result": {
+     "code": "CodexReviewRecorded",
+     "cause": "c"
+    }
+   },
+   "resume"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "recording",
+    "verdict_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "abandon"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "weird"
+   },
+   "resume"
+  ],
+  [
+   "sh",
+   "chmod 700 rt/worker/job1; rm -rf rt/worker/job1; mkdir -p other/tree; ln -s $root/other rt/worker/job1"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "preparing"
+   },
+   "drift"
+  ],
+  [
+   "sh",
+   "ls other"
+  ],
+  [
+   "sh",
+   "rm rt/worker/job1; mkdir rt/worker/job1; ln -s $root/other rt/worker/job1/tree"
+  ],
+  [
+   "recover",
+   "$root/rt",
+   "job1",
+   {
+    "stage": "preparing"
+   },
+   "drift"
+  ],
+  [
+   "sh",
+   "ls -A rt/worker/job1 other"
+  ]
+ ]
+}

@@ -1,0 +1,122 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "mkdir -p u1/rt/worker/job1 && cp -r t/m u1/rt/worker/job1/tree && cd u1/rt/worker/job1/tree && true"]
+ok ""
+== ["unfinished_work", "<ROOT>/u1/rt/worker/job1/tree", "<ROOT>/u1/rt", "job1", {}]
+ok {"found": null}
+== ["sh", "mkdir -p u2/rt/worker/job1 && cp -r t/m u2/rt/worker/job1/tree && cd u2/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["unfinished_work", "<ROOT>/u2/rt/worker/job1/tree", "<ROOT>/u2/rt", "job1", {}]
+ok {"found": null}
+== ["sh", "mkdir -p u3/rt/worker/job1 && cp -r t/m u3/rt/worker/job1/tree && cd u3/rt/worker/job1/tree && echo c > src.txt"]
+ok ""
+== ["unfinished_work", "<ROOT>/u3/rt/worker/job1/tree", "<ROOT>/u3/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u3/rt/worker/job1/tree", "tracked": 1, "untracked": 0}}
+== ["sh", "mkdir -p u4/rt/worker/job1 && cp -r t/m u4/rt/worker/job1/tree && cd u4/rt/worker/job1/tree && echo c > src.txt && git add src.txt"]
+ok ""
+== ["unfinished_work", "<ROOT>/u4/rt/worker/job1/tree", "<ROOT>/u4/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u4/rt/worker/job1/tree", "tracked": 1, "untracked": 0}}
+== ["sh", "mkdir -p u5/rt/worker/job1 && cp -r t/m u5/rt/worker/job1/tree && cd u5/rt/worker/job1/tree && echo n > new.txt"]
+ok ""
+== ["unfinished_work", "<ROOT>/u5/rt/worker/job1/tree", "<ROOT>/u5/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u5/rt/worker/job1/tree", "tracked": 0, "untracked": 1}}
+== ["sh", "mkdir -p u6/rt/worker/job1 && cp -r t/m u6/rt/worker/job1/tree && cd u6/rt/worker/job1/tree && echo c > src.txt && git add src.txt && echo n > n1 && echo n > n2 && git rm -q --cached .gitignore && mkdir d && echo x > d/a && echo x > d/b"]
+ok ""
+== ["unfinished_work", "<ROOT>/u6/rt/worker/job1/tree", "<ROOT>/u6/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u6/rt/worker/job1/tree", "tracked": 2, "untracked": 5}}
+== ["sh", "mkdir -p u7/rt/worker/job1 && cp -r t/m u7/rt/worker/job1/tree && cd u7/rt/worker/job1/tree && echo a > a.txt && echo secret > b.txt && git add a.txt && git commit -q -m a"]
+ok ""
+== ["unfinished_work", "<ROOT>/u7/rt/worker/job1/tree", "<ROOT>/u7/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u7/rt/worker/job1/tree", "tracked": 0, "untracked": 1}}
+== ["sh", "mkdir -p u8/rt/worker/job1 && cp -r t/m u8/rt/worker/job1/tree && cd u8/rt/worker/job1/tree && git mv src.txt moved.txt"]
+ok ""
+== ["unfinished_work", "<ROOT>/u8/rt/worker/job1/tree", "<ROOT>/u8/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u8/rt/worker/job1/tree", "tracked": 2, "untracked": 0}}
+== ["sh", "mkdir -p u9/rt/worker/job1 && cp -r t/m u9/rt/worker/job1/tree && cd u9/rt/worker/job1/tree && echo n > \"$(printf 'n\\377\\n')\""]
+ok ""
+== ["unfinished_work", "<ROOT>/u9/rt/worker/job1/tree", "<ROOT>/u9/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u9/rt/worker/job1/tree", "tracked": 0, "untracked": 1}}
+== ["sh", "mkdir -p u10/rt/worker/job1 && cp -r t/m u10/rt/worker/job1/tree && cd u10/rt/worker/job1/tree && true"]
+ok ""
+== ["unfinished_work", "<ROOT>/none", "<ROOT>/u10/rt", "job1", {}]
+ok {"found": null}
+== ["sh", "mkdir -p u11/rt/worker/job1 && cp -r t/m u11/rt/worker/job1/tree && cd u11/rt/worker/job1/tree && echo f > ../f"]
+ok ""
+== ["unfinished_work", "<ROOT>/t/m/src.txt", "<ROOT>/u11/rt", "job1", {}]
+ok {"found": null}
+== ["sh", "mkdir -p u12/rt/worker/job1 && cp -r t/m u12/rt/worker/job1/tree && cd u12/rt/worker/job1/tree && mv ../tree ../real && ln -s real ../tree"]
+ok ""
+== ["unfinished_work", "<ROOT>/u12/rt/worker/job1/tree", "<ROOT>/u12/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u12/rt/worker/job1/tree", "tracked": null, "untracked": null, "unreadable": "the clone path is a link"}}
+== ["sh", "mkdir -p u13/rt/worker/job1 && cp -r t/m u13/rt/worker/job1/tree && cd u13/rt/worker/job1/tree && ln -s nowhere ../dangling"]
+ok ""
+== ["unfinished_work", "<ROOT>/u13/rt/worker/job1/dangling", "<ROOT>/u13/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u13/rt/worker/job1/dangling", "tracked": null, "untracked": null, "unreadable": "the clone path is a link"}}
+== ["sh", "mkdir -p u14/rt/worker/job1 && cp -r t/m u14/rt/worker/job1/tree && cd u14/rt/worker/job1/tree && echo garbage > .git/index"]
+ok ""
+== ["unfinished_work", "<ROOT>/u14/rt/worker/job1/tree", "<ROOT>/u14/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u14/rt/worker/job1/tree", "tracked": null, "untracked": null, "unreadable": "git -c failed (exit <N>): <STDERR>"}}
+== ["sh", "mkdir -p u15/rt/worker/job1 && cp -r t/m u15/rt/worker/job1/tree && cd u15/rt/worker/job1/tree && rm -rf .git"]
+ok ""
+== ["unfinished_work", "<ROOT>/u15/rt/worker/job1/tree", "<ROOT>/u15/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u15/rt/worker/job1/tree", "tracked": null, "untracked": null, "unreadable": "git -c failed (exit <N>): <STDERR>"}}
+== ["sh", "mkdir -p u16/rt/worker/job1 && cp -r t/m u16/rt/worker/job1/tree && cd u16/rt/worker/job1/tree && echo [garbage > .git/config"]
+ok ""
+== ["unfinished_work", "<ROOT>/u16/rt/worker/job1/tree", "<ROOT>/u16/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u16/rt/worker/job1/tree", "tracked": null, "untracked": null, "unreadable": "git config failed (exit <N>): <STDERR>"}}
+== ["sh", "mkdir -p u17/rt/worker/job1 && cp -r t/m u17/rt/worker/job1/tree && cd u17/rt/worker/job1/tree && true"]
+ok ""
+== ["unfinished_work", "<ROOT>/u17/rt/worker/job1/tree", "<ROOT>/u17/rt", "job1", {"faults": [{"when": "status", "missing": true}]}]
+ok {"found": {"path": "<ROOT>/u17/rt/worker/job1/tree", "tracked": null, "untracked": null, "unreadable": "git -c could not run: [Errno 2] No such file or directory: 'git'"}}
+== ["sh", "mkdir -p u18/rt/worker/job1 && cp -r t/m u18/rt/worker/job1/tree && cd u18/rt/worker/job1/tree && true"]
+ok ""
+== ["unfinished_work", "<ROOT>/u18/rt/worker/job1/tree", "<ROOT>/u18/rt", "job1", {"faults": [{"when": "config", "exit": 3, "stderr": "kept: c"}]}]
+ok {"found": {"path": "<ROOT>/u18/rt/worker/job1/tree", "tracked": null, "untracked": null, "unreadable": "git config failed (exit 3): kept: c"}}
+== ["sh", "mkdir -p u19/rt/worker/job1 && cp -r t/m u19/rt/worker/job1/tree && cd u19/rt/worker/job1/tree && true"]
+ok ""
+== ["unfinished_work", "<ROOT>/u19/rt/worker/job1/tree", "<ROOT>/u19/rt", "job1", {"faults": [{"when": "status", "exit": 128, "stderr": "kept: s"}]}]
+ok {"found": {"path": "<ROOT>/u19/rt/worker/job1/tree", "tracked": null, "untracked": null, "unreadable": "git -c failed (exit 128): kept: s"}}
+== ["sh", "mkdir -p u20/rt/worker/job1 && cp -r t/m u20/rt/worker/job1/tree && cd u20/rt/worker/job1/tree && echo 'src.txt filter=plant' > .gitattributes && git add .gitattributes && git commit -q -m attrs && m=$PWD/../ran && git config filter.plant.clean \"sh -c 'touch $m; cat'\" && echo one > src.txt
+ok ""
+== ["unfinished_work", "<ROOT>/u20/rt/worker/job1/tree", "<ROOT>/u20/rt", "job1", {}]
+ok {"found": null}
+== ["sh", "cd u20/rt/worker/job1/tree && test -e ../ran && echo ran || echo did not run; git status --porcelain; test -e ../ran && echo ran || echo did not run"]
+ok "did not run"
+ok "ran"
+ok ""
+== ["sh", "mkdir -p u21/rt/worker/job1 && cp -r t/m u21/rt/worker/job1/tree && cd u21/rt/worker/job1/tree && echo 'src.txt filter=plant' > .gitattributes && git add .gitattributes && git commit -q -m attrs && m=$PWD/../ran && git config extensions.worktreeConfig true && git config --worktree filter.pla
+ok ""
+== ["unfinished_work", "<ROOT>/u21/rt/worker/job1/tree", "<ROOT>/u21/rt", "job1", {}]
+ok {"found": null}
+== ["sh", "cd u21/rt/worker/job1/tree && test -e ../ran && echo ran || echo did not run; git status --porcelain; test -e ../ran && echo ran || echo did not run"]
+ok "did not run"
+ok "ran"
+ok ""
+== ["sh", "mkdir -p u22/rt/worker/job1 && cp -r t/m u22/rt/worker/job1/tree && cd u22/rt/worker/job1/tree && echo 'src.txt filter=plant' > .gitattributes && git add .gitattributes && git commit -q -m attrs && m=$PWD/../ran && git config filter.plant.process \"sh -c 'touch $m; cat'\" && git config filte
+ok ""
+== ["unfinished_work", "<ROOT>/u22/rt/worker/job1/tree", "<ROOT>/u22/rt", "job1", {}]
+ok {"found": null}
+== ["sh", "cd u22/rt/worker/job1/tree && test -e ../ran && echo ran || echo did not run; git status --porcelain; test -e ../ran && echo ran || echo did not run"]
+ok "did not run"
+ok "ran"
+ok ""
+== ["sh", "mkdir -p u23/rt/worker/job1 && cp -r t/m u23/rt/worker/job1/tree && cd u23/rt/worker/job1/tree && echo 'src.txt filter=plant' > .gitattributes && git add .gitattributes && git commit -q -m attrs && m=$PWD/../ran && git config extensions.worktreeConfig true && git config remote.origin.url htt
+ok ""
+== ["unfinished_work", "<ROOT>/u23/rt/worker/job1/tree", "<ROOT>/u23/rt", "job1", {}]
+ok {"found": null}
+== ["sh", "cd u23/rt/worker/job1/tree && test -e ../ran && echo ran || echo did not run"]
+ok "did not run"
+ok ""
+== ["sh", "mkdir -p u24/rt/worker/job1 && cp -r t/m u24/rt/worker/job1/tree && cd u24/rt/worker/job1/tree && git config extensions.worktreeConfig true"]
+ok ""
+== ["unfinished_work", "<ROOT>/u24/rt/worker/job1/tree", "<ROOT>/u24/rt", "job1", {}]
+ok {"found": null}
+== ["sh", "mkdir -p u25/rt/worker/job1 && cp -r t/m u25/rt/worker/job1/tree && cd u25/rt/worker/job1/tree && printf '#!/bin/sh\\ntouch \"${0%%/*}/../../../ran\"\\n' > .git/post-index-change && mkdir -p .git/hooks && mv .git/post-index-change .git/hooks && chmod +x .git/hooks/post-index-change && git co
+ok ""
+== ["unfinished_work", "<ROOT>/u25/rt/worker/job1/tree", "<ROOT>/u25/rt", "job1", {}]
+ok {"found": {"path": "<ROOT>/u25/rt/worker/job1/tree", "tracked": 1, "untracked": 0}}
+== ["sh", "cd u25/rt/worker/job1/tree && test -e ../ran && echo ran || echo did not run; git status --porcelain; test -e ../ran && echo ran || echo did not run"]
+ok "did not run"
+ok " M src.txt"
+ok "ran"
+ok ""
