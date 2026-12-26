@@ -27,9 +27,13 @@ fn text(b: &[u8]) -> String {
 
 #[test]
 fn the_version_line() {
+    let want = match option_env!("WORKFLOW_RELEASE_VERSION") {
+        Some(release) => format!("workflow {release}\n"),
+        None => "workflow development build\n".to_owned(),
+    };
     for args in [&[][..], &[OsStr::new("--version")][..]] {
         let out = workflow(None, args);
-        assert_eq!(text(&out.stdout), "workflow 0.0.0\n");
+        assert_eq!(text(&out.stdout), want);
         assert!(out.stderr.is_empty());
         assert_eq!(out.status.code(), Some(0));
     }
