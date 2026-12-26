@@ -433,6 +433,11 @@ def stream_cases():
     for command in (["status", "target"], ["releases"]):
         case(f"full-stderr-{command[0]}-manager-root", ["--manager-root", "nowhere", *command],
              setup=[*plain, "--full-stderr"], pins=PINS)
+    # A stderr that is closed from the start.
+    for label, command, setup in (("notice", ["--manager-root", "nowhere", "verify", "target"], INSTALLED),
+                                  ("unmanaged", ["verify", "target"], plain), ("usage", ["status"], [])):
+        case(f"closed-stderr-{label}", command, setup=[*setup, "--without-stderr"], pins=PINS,
+             defect="DIV-CLOSED-STDERR")
     case("status-record-source-text", ["status", "target"], pins=PINS,
          setup=[*INSTALLED, *step("record", {"source": "a text"})])
 

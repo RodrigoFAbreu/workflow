@@ -184,3 +184,25 @@ fn sums_that_gain_a_line_before_the_fetch_are_refused() {
     assert!(refused.to_string().contains("not exactly"), "{refused}");
     assert!(!dir.0.join("90.1.0").exists());
 }
+
+/// The texts are CPython 3.14.10's. The case `m9b-bootstrap-cache-copy-cut-short` has a copy that
+/// fails after its first bytes.
+#[test]
+fn a_copy_that_fails_before_its_first_byte_names_no_pair() {
+    let dir = scratch();
+    let (source, dest) = (dir.0.join("source"), dir.0.join("dest"));
+    fs::write(&source, "text").unwrap();
+    let failed = |source: &Path, dest: &Path| copyfile(source, dest).unwrap_err();
+    // the error is that of the plain `read`
+    let unreadable = failed(Path::new("/proc/self/mem"), &dest);
+    assert_eq!(unreadable.message(), "[Errno 5] Input/output error");
+    let folder = failed(&dir.0, &dest);
+    let shown = dir.0.display();
+    assert_eq!(folder.class(), "IsADirectoryError");
+    assert_eq!(
+        folder.message(),
+        format!("[Errno 21] Is a directory: '{shown}'")
+    );
+    copyfile(&source, &dest).unwrap();
+    assert_eq!(fs::read(&dest).unwrap(), b"text");
+}

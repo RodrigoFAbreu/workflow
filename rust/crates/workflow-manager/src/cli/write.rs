@@ -333,6 +333,7 @@ impl Cli<'_> {
                 .into());
             }
         }
+        // Python's `TemporaryDirectory` would raise an error of its removal; here it is ignored.
         let temporary = TempTree(mkdtemp(b"workflow-package-", &gettempdir()?)?);
         let release = extract_package(archive, &temporary.0.join("tree"), None);
         // Looked at before either outcome is told.
