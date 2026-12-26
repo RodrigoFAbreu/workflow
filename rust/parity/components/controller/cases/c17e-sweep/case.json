@@ -1,0 +1,27 @@
+{
+  "id": "c17e-sweep",
+  "kind": "cli",
+  "note": "Strict age cut-off, sorted stale entries, files, symlinks and propagation of sweep errors.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-sweep/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "usage_probe_wrappers.scenes"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-sweep/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

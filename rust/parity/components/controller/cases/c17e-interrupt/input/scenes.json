@@ -1,0 +1,28 @@
+[
+  {
+    "id": "sigint-during-exec",
+    "signal": true,
+    "timeout_ms": 6000,
+    "fake": {
+      "exec": {
+        "reading": false,
+        "private": {
+          "auth.json": "{\"token\":\"refresh-before-sigint\"}"
+        },
+        "signal": true
+      }
+    }
+  },
+  {
+    "id": "scripted-interrupt",
+    "providers": [
+      "claude",
+      "codex"
+    ],
+    "script": {
+      "-p": {
+        "error": "interrupt"
+      }
+    }
+  }
+]

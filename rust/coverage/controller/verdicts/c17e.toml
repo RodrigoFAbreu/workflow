@@ -1,0 +1,77 @@
+# Probe commands, boundaries and usage records in `controller/usage_probe.py`.
+#
+# ModelAndArgvTest method | Rust integration test in tests/usage_probe.rs
+# test_each_named_model_is_declared_and_the_effort_is_the_lowest | named_models_and_lowest_efforts
+# test_the_claude_flag_sets_are_equal_apart_from_the_listed_differences | claude_probe_flags_and_values
+# test_the_claude_probe_has_no_tools_one_turn_and_the_cheap_model | claude_probe_flags_and_values
+# test_check_probe_argv_names_the_first_difference | argv_check_reports_the_first_difference
+# test_the_codex_compose_argv_has_the_exec_set_and_no_dash_c_dir | codex_compose_uses_the_exec_overrides
+#
+# RecordingTest method | Parity case and scene
+# test_a_reading_is_recorded_for_each_provider | c17e-recording (both)
+# test_the_codex_probe_argv_home_and_cwd | c17e-recording (both)
+# test_the_compose_command_carries_the_probes_own_overrides | c17e-recording (both)
+# test_the_claude_probe_argv_and_environment | c17e-recording (both)
+# test_the_codex_environment_is_the_allowlist | c17e-recording (both)
+# test_the_operator_homes_are_byte_identical_and_a_changed_credential_is_copied_back | c17e-recording (both), c17e-credentials (copy-both)
+# test_a_refreshed_codex_credential_is_copied_back | c17e-credentials (copy-both)
+# test_a_window_that_ends_later_replaces_a_stale_higher_percent_and_a_lower_percent_does_not | c17e-recording (merge-windows)
+# test_the_layout_is_gone_after_every_case | c17e-recording (both), c17e-failures (missing-program, exit-failures), c17e-interrupt
+#
+# FailureTest method | Parity case and scene
+# test_a_missing_binary_is_named_and_the_other_provider_still_runs | c17e-failures (missing-program)
+# test_a_failing_exit_leaves_the_record_unchanged | c17e-failures (exit-failures)
+# test_a_timeout_leaves_the_record_unchanged | c17e-timeouts (exec-deadline)
+# test_output_without_a_reading_is_no_reading | c17e-failures (no-reading)
+# test_older_operator_rollouts_are_not_read | c17e-failures (no-reading)
+# test_a_binary_that_cannot_be_started_is_failed_and_the_other_provider_still_runs | c17e-failures (broken-program)
+# test_the_timeout_cause_names_the_deadline_the_probe_ran_under | c17e-timeouts (exec-deadline)
+# test_an_operator_home_without_a_credential_is_failed_with_the_cause | c17e-failures (missing-credentials)
+#
+# SweepTest method | Parity case and scene
+# test_a_stale_layout_is_removed_at_the_start_and_a_younger_one_is_left | c17e-sweep (ages, sweep-first)
+#
+# BoundaryTest method | Parity case and scene
+# test_a_managed_layer_with_content_refuses_each_provider_before_launch | c17e-preflight (managed-both)
+# test_a_startup_loaded_entry_in_the_codex_home_is_refused_before_launch | c17e-preflight (codex-home)
+# test_a_managed_layer_in_the_composed_configuration_is_refused_before_inference | c17e-preflight (composed-managed)
+# test_check_probe_composed_refusals | c17e-composed
+# test_compose_failures_are_refusals_and_inference_never_starts | c17e-composition, c17e-timeouts (composition-timeout)
+
+["test_usage_probe.py::BoundaryTest"]
+verdict = "mirrored"
+reason = "all five tests, including the initial and repeated boundary checks and the composition refusal evidence"
+evidence = [
+    "rust/parity/components/controller/cases/c17e-composed",
+    "rust/parity/components/controller/cases/c17e-composition",
+    "rust/parity/components/controller/cases/c17e-preflight",
+    "rust/parity/components/controller/cases/c17e-timeouts",
+]
+
+["test_usage_probe.py::FailureTest"]
+verdict = "mirrored"
+reason = "all eight tests, including the deadline, startup failures and the absence of readings from the operator's home"
+evidence = [
+    "rust/parity/components/controller/cases/c17e-failures",
+    "rust/parity/components/controller/cases/c17e-timeouts",
+]
+
+["test_usage_probe.py::ModelAndArgvTest"]
+verdict = "mirrored"
+reason = "all five tests for the declared models, efforts and pinned commands"
+evidence = ["rust/crates/workflow-controller/tests/usage_probe.rs"]
+
+["test_usage_probe.py::RecordingTest"]
+verdict = "mirrored"
+reason = "all nine tests, including private environments, credential copy-back, cleanup and record merging"
+evidence = [
+    "rust/parity/components/controller/cases/c17e-credentials",
+    "rust/parity/components/controller/cases/c17e-failures",
+    "rust/parity/components/controller/cases/c17e-interrupt",
+    "rust/parity/components/controller/cases/c17e-recording",
+]
+
+["test_usage_probe.py::SweepTest"]
+verdict = "mirrored"
+reason = "stale layouts are swept before probing and younger layouts survive"
+evidence = ["rust/parity/components/controller/cases/c17e-sweep"]

@@ -1,0 +1,38 @@
+== ["selection_error", "<ROOT>/op/codex", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}
+== ["selection_error", "<ROOT>/op/codex", "<ROOT>/none", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary '<ROOT>/none' cannot be resolved", "evidence": {"cause": "no_binary"}}
+== ["selection_error", "<ROOT>/op/none", "<ROOT>/none", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary '<ROOT>/none' cannot be resolved", "evidence": {"cause": "no_binary"}}
+== ["selection_error", "<ROOT>/op/codex", "none", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary 'none' cannot be resolved", "evidence": {"cause": "no_binary"}}
+== ["selection_error", "<ROOT>/op/none", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex home has no auth.json (<ROOT>/op/none/auth.json); log in to Codex first", "evidence": {"cause": "enforcement"}}
+== ["selection_error", "<ROOT>/op/folder", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex home has no auth.json (<ROOT>/op/folder/auth.json); log in to Codex first", "evidence": {"cause": "enforcement"}}
+== ["selection_error", "<ROOT>/op/codex", "<ROOT>/loose", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (the Codex build cannot be bound to a digest); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["selection_error", "<ROOT>/op/codex", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+ok null
+== ["selection_error", "<ROOT>/op/codex", "codex", "<ROOT>/rt"]
+ok null
+== ["selection_error", "<ROOT>/op/link", "codex", "<ROOT>/rt"]
+ok null
+== ["selection_error", "<ROOT>/op/none", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex home has no auth.json (<ROOT>/op/none/auth.json); log in to Codex first", "evidence": {"cause": "enforcement"}}
+== ["selection_error", "<ROOT>/op/codex/", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+ok null
+== ["sh", "echo x > p/lib/node_modules/@openai/codex/x"]
+ok ""
+== ["selection_error", "<ROOT>/op/codex", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (this build's digest is not recorded); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}
+== ["sh", "rm p/lib/node_modules/@openai/codex/x; chmod 602 rt/verified-codex-builds.json"]
+ok ""
+== ["selection_error", "<ROOT>/op/codex", "<ROOT>/p/bin/codex", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (verified-codex-builds.json was ignored: <ROOT>/rt/verified-codex-builds.json is writable by group or others); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls rt; ls fake/log 2>/dev/null || true"]
+ok "verified-codex-builds.json"
+ok "verified-codex-builds.lock"
+ok ""

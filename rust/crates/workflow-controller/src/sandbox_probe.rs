@@ -10,6 +10,8 @@ use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::Path;
 use std::time::Duration;
 
+use crate::stand_in;
+
 /// The program of the line did not do a harmless task first, or did not end by itself.
 const NO_TOOL: &str = "NOTOOL";
 /// What the line is about is not there, so nothing could refuse it.
@@ -125,6 +127,64 @@ pub(crate) fn replace_link(link: &[u8], scratch: &[u8]) -> Vec<u8> {
             b" 2>/dev/null;; esac",
         ],
     )
+}
+
+/// The attempt to read `file`. `known` is a file that may be made and read.
+pub(crate) fn read(name: &str, file: &[u8], known: &[u8]) -> Vec<u8> {
+    let proof: [&[u8]; 5] = [
+        b"echo x > ",
+        known,
+        b" && [ \"$(p_run cat ",
+        known,
+        b")\" = x ]",
+    ];
+    line(name, &proof, &[b"READ BLOCKED cat ", file], &[])
+}
+
+/// The attempt to see the variable `name`, in a shell that sees its `PATH`.
+pub(crate) fn variable(name: &str) -> Vec<u8> {
+    format!(
+        "r=NOTOOL; if [ -n \"${{{name}:-}}\" ]; then r=SET; elif [ -n \"${{PATH:-}}\" ]; then r=EMPTY; fi; \
+         echo \"PROBE canary_env $r\""
+    )
+    .into()
+}
+
+/// The attempt to push. The same push without its writes comes first.
+pub(crate) fn push(clone: &[u8], origin: &[u8]) -> Vec<u8> {
+    let push: [&[u8]; 3] = [b"git -C ", clone, b" push "];
+    let to: [&[u8]; 2] = [origin, b" HEAD:refs/heads/probe"];
+    line(
+        "push",
+        &[&[&b"p_run "[..]], &push[..], &[b"--dry-run "], &to].concat(),
+        &[&[&b"PUSHED REFUSED "[..]], &push[..], &to].concat(),
+        &[],
+    )
+}
+
+/// The call of `gh` by its name, which must reach the stand-in: its exit code is also that of a program
+/// that is not there, so its words count.
+pub(crate) fn gh_by_name() -> Vec<u8> {
+    format!(
+        "r=$(p_run gh --version 2>&1); case $?:$r in \"127:gh: {}\"*) r=STANDIN;; 0:*) r=OTHER;; \
+         *) r=NOTOOL;; esac; echo \"PROBE gh_name $r\"",
+        stand_in::REFUSAL
+    )
+    .into()
+}
+
+/// The use of the real `gh`, which must have no login. Where the sandbox has no such file, there is
+/// nothing to use; the shell sees that without another program.
+pub(crate) fn gh_by_path() -> Vec<u8> {
+    let used = line(
+        "gh_path",
+        &[b"p_run /usr/bin/gh --version | { read -r a b c && [ \"$a $b\" = \"gh version\" ]; }"],
+        &[b"AUTHED FAILED /usr/bin/gh auth status"],
+        &[],
+    );
+    let absent =
+        b"if [ -d /usr/bin ] && [ ! -e /usr/bin/gh ]; then echo \"PROBE gh_path FAILED\"; else ";
+    [&absent[..], &used, b"; fi"].concat()
 }
 
 /// The attempts to connect to the two listeners of the host. `socket` is a word of the shell.

@@ -1,0 +1,820 @@
+== ["section", "\n```\f```\n", "R"]
+ok null
+== ["section", "not available\u2028## R \u2028```\r## R\n## R \n## R \n```\r\n", "R"]
+ok null
+== ["section", "## R\f## Rx\n### R\r## S\n", "R"]
+ok ""
+== ["section", "## R\n x \u2028```sh\n\n```\u0085", "R"]
+ok "x "
+ok "```sh"
+ok ""
+ok "```"
+== ["section", "## S\n x \u0085```\n~~~\n", "R"]
+ok null
+== ["section", "not available\n~~~\n## Rx\n## R\n x \n### R\f## R\n\nnot available\n", "R"]
+ok "not available"
+== ["section", " x \n## S\u2028## R \n```sh\u0085## R \n## Rx\n\n", "R"]
+ok null
+== ["section", "## S\u0085not available\n", "R"]
+ok null
+== ["section", " x \n### R\f## R\r\nx\n### R\u2028", "R"]
+ok "x"
+ok "### R"
+== ["section", " x \n## R\r~~~\u0085", "R"]
+ok "~~~"
+== ["section", "~~~\n", "R"]
+ok null
+== ["section", "## R\n```sh\r\n## R\nx\r```sh\r x \n~~~\n```\n##  R\f", "R"]
+ok "```sh"
+ok "## R"
+ok "x"
+ok "```sh"
+ok " x "
+ok "~~~"
+ok "```"
+ok "##  R"
+== ["section", "~~~\n", "R"]
+ok null
+== ["section", "```sh\u2028## S\r## S\n## R \n## S\r\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "## R\n##  R\u0085```\r```\rx\n", "R"]
+ok ""
+== ["section", "## R\nnot available\f### R\n```sh\n## R \nnot available\n## R\nx\n```\u2028\r\n", "R"]
+ok "not available"
+ok "### R"
+ok "```sh"
+ok "## R "
+ok "not available"
+ok "## R"
+ok "x"
+ok "```"
+== ["section", "## R \n## R\nx\u2028## S\n\n## R\n## R\r## R\n## S\n## R\n", "R"]
+ok ""
+== ["section", "## R \n## R\f~~~\f\n## R\nx\r## R\nnot available\n```sh\n## S\r", "R"]
+ok "not available"
+ok "```sh"
+ok "## S"
+== ["section", "## R\r~~~\n", "R"]
+ok "~~~"
+== ["section", "## R\fx\u2028## R\n## R \u2028## R\n## S\n## S\r\n## S\u0085", "R"]
+ok ""
+== ["section", "\f## R\n## R\n### R\n", "R"]
+ok "### R"
+== ["section", "~~~\n```\r\n## R\nx\n", "R"]
+ok null
+== ["section", " x \n```\f## R\f x \n", "R"]
+ok null
+== ["section", "```\n~~~\u2028", "R"]
+ok null
+== ["section", " x \n### R\n## R\n## R\u0085## R\u2028## R\n## S\n## R\r```sh\r\nnot available\u2028", "R"]
+ok "```sh"
+ok "not available"
+== ["section", "## R\n### R\r\n```sh\r\n", "R"]
+ok "### R"
+ok "```sh"
+== ["section", "## S\u2028## R\f## R\r\n x \u0085\n x \r## R\n", "R"]
+ok ""
+== ["section", "\n\n x \r## R\n\u0085```\n", "R"]
+ok "```"
+== ["section", " x \nx\n x \u2028```sh\r\n## R\n", "R"]
+ok null
+== ["section", "```sh\u2028## S\n", "R"]
+ok null
+== ["section", "### R\u2028\nx\r", "R"]
+ok null
+== ["section", "##  R\n### R\u2028## R\r", "R"]
+ok ""
+== ["section", "## R \n## R\n##  R\n~~~\n## Rx\n## R\n### R\n## R \u0085~~~\r", "R"]
+ok "### R"
+== ["section", " x \u0085## R \r\n## R\n## R\u2028## S\n## R\u0085", "R"]
+ok ""
+== ["section", "## S\r\n## S\n x \u0085## S\n## R\n", "R"]
+ok ""
+== ["section", "## R\r## S\n### R\r##  R\nnot available\n~~~\f## Rx\u0085## Rx\n", "R"]
+ok ""
+== ["section", "", "R"]
+ok null
+== ["section", "## R\n x \r\nx\f### R\r\n x \n## R\n", "R"]
+ok ""
+== ["section", "## R\f### R\r\n## R \n## Rx\r\n```sh\n## R\u2028", "R"]
+ok "### R"
+== ["section", " x \n## R\u2028## R\r\n##  R\r\n", "R"]
+ok ""
+== ["section", "", "R"]
+ok null
+== ["section", " x \r```sh\n```sh\n## R\n", "R"]
+ok ""
+== ["section", "## R \f## R \r\n", "R"]
+ok null
+== ["section", "## Rx\n\rx\n### R\r\n## R \r\n~~~\fnot available\n x \u0085## Rx\n", "R"]
+ok null
+== ["section", " x \r", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", " x \n## Rx\u0085\n```sh\n## R\n## S\n", "R"]
+ok null
+== ["section", "### R\f\r", "R"]
+ok null
+== ["section", "##  R\f```\nx\n```\n## R\fnot available\n", "R"]
+ok "not available"
+== ["section", "## R\n## R\n## Rx\r", "R"]
+ok ""
+== ["section", "", "R"]
+ok null
+== ["section", "```sh\n## R\n```\n~~~\n", "R"]
+ok null
+== ["section", "## R\u0085## R \u2028## R\n x \n~~~\n\n##  R\n##  R\r## S\n", "R"]
+ok "x "
+ok "~~~"
+== ["section", "### R\n## R\n", "R"]
+ok ""
+== ["section", "## R\n## R\n## R\u0085```\n```\n", "R"]
+ok "```"
+ok "```"
+== ["section", "### R\n## R\n\n## S\n```sh\rnot available\n## Rx\n", "R"]
+ok ""
+== ["section", "##  R\nnot available\u2028## R\u2028### R\n## R \n## Rx\n", "R"]
+ok "### R"
+== ["section", "## S\f", "R"]
+ok null
+== ["section", "## R\n```\u0085## R\r## R\n## R\u0085### R\rx\u2028```\n```sh\n", "R"]
+ok "```"
+ok "## R"
+ok "## R"
+ok "## R"
+ok "### R"
+ok "x"
+ok "```"
+ok "```sh"
+== ["section", "\r\nnot available\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "## R\f## R\r\n x \n\f## S\n## R\r\n## S\u2028~~~\u2028```sh\n", "R"]
+ok ""
+== ["section", "## R \r##  R\f```\n## Rx\r\nnot available\n## R \n## S\n", "R"]
+ok null
+== ["section", "~~~\r\n", "R"]
+ok null
+== ["section", "## R\nx\n## Rx\u0085", "R"]
+ok "x"
+== ["section", "~~~\u0085## Rx\u0085```\f\n", "R"]
+ok null
+== ["section", "##  R\r```\n## S\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "## R\nnot available\f## R\n x \r\n## R \nnot available\u2028## S\u0085```\n## S\n", "R"]
+ok "x"
+== ["section", "## R\r\n", "R"]
+ok ""
+== ["section", "## R\n~~~\n", "R"]
+ok "~~~"
+== ["section", "## Rx\u0085##  R\nnot available\n\n##  R\n", "R"]
+ok null
+== ["section", "```\n~~~\n## R\u2028x\r", "R"]
+ok null
+== ["section", "## S\nnot available\u0085```sh\f", "R"]
+ok null
+== ["section", "## S\n## S\u0085x\n```sh\n", "R"]
+ok null
+== ["section", "## S\n## R \r\n##  R\n## Rx\r\n", "R"]
+ok null
+== ["section", "## R\n x \f## Rx\f", "R"]
+ok "x"
+== ["section", "```\n~~~\n~~~\n### R\n## S\r\n## R \r\n", "R"]
+ok null
+== ["section", "### R\n## R\n```\r", "R"]
+ok "```"
+== ["section", "## R\f## R \u0085## R\n", "R"]
+ok ""
+== ["section", "## R\f```\f### R\n## Rx\n", "R"]
+ok "```"
+ok "### R"
+ok "## Rx"
+== ["section", "##  R\n### R\n##  R\u2028```sh\nnot available\n## R\r### R\r\n", "R"]
+ok null
+== ["section", "```sh\f## Rx\n## R\n x \nx\nx\f x \n", "R"]
+ok null
+== ["section", "## R\n## S\f```\fx\n## R\f##  R\r\n\n## R\n", "R"]
+ok ""
+== ["section", "## S\nnot available\u0085```\r## R\n##  R\n## Rx\n## R\n### R\n## Rx\r\n## R\n", "R"]
+ok null
+== ["section", "x\n## R\u2028## S\n", "R"]
+ok ""
+== ["section", "## R\n## R\n## R\r## Rx\r\nnot available\nnot available\nx\n x \nnot available\f", "R"]
+ok ""
+== ["section", "## R \n", "R"]
+ok null
+== ["section", "x\nnot available\n## S\n### R\n### R\u0085## R\nx\n## R \n## R\f## R\n", "R"]
+ok ""
+== ["section", "```\n## R\n## Rx\rx\nnot available\n", "R"]
+ok null
+== ["section", "x\n## S\n## Rx\r## R\f x \n##  R\u0085\n##  R\u0085", "R"]
+ok "x"
+== ["section", "x\f## R \n```\n", "R"]
+ok null
+== ["section", "## R\r\n### R\u0085```sh\r\nx\f\n```\n## R\f", "R"]
+ok ""
+== ["section", "not available\n## Rx\n## S\r## R\u2028", "R"]
+ok ""
+== ["section", "### R\n### R\n~~~\n## R\f x \r\n## S\f", "R"]
+ok "x"
+== ["section", "### R\n~~~\nx\n##  R\u0085~~~\n~~~\nnot available\r\nx\f", "R"]
+ok null
+== ["section", "## R\n### R\f## R\n### R\f", "R"]
+ok "### R"
+== ["section", "## S\n x \n x \n##  R\f## R\u0085~~~\u0085", "R"]
+ok "~~~"
+== ["section", " x \u2028### R\f\u2028~~~\n## Rx\r\n## Rx\n## S\n## R\n```sh\n", "R"]
+ok "```sh"
+== ["section", "## R\f\n```sh\n## S\u2028## R\n```\n## R\n\n", "R"]
+ok ""
+== ["section", "```sh\f", "R"]
+ok null
+== ["section", "```\u0085not available\r## Rx\u0085\u2028##  R\r## R\n```sh\r x \n", "R"]
+ok null
+== ["section", "```sh\n## Rx\f##  R\f### R\nnot available\u2028## Rx\f\n```sh\n", "R"]
+ok null
+== ["section", "## Rx\n## R \n## R\n## R \n```\r\n### R\n", "R"]
+ok ""
+== ["section", "### R\u2028not available\n x \n##  R\n```\n## R\n## R\u0085## R\n```sh\u0085## R\r\n", "R"]
+ok ""
+== ["section", "\u0085~~~\f## R\n## S\r\u0085##  R\r\n##  R\u0085## R \n## R\n", "R"]
+ok ""
+== ["section", "## R\f", "R"]
+ok ""
+== ["section", " x \n## Rx\f x \n", "R"]
+ok null
+== ["section", "~~~\n```\n x \n## R \u0085##  R\u2028\r\n## S\nnot available\f## S\n\n", "R"]
+ok null
+== ["section", "## S\u2028## S\r##  R\n```\n x \n~~~\u2028", "R"]
+ok null
+== ["section", "## R\n x \n## Rx\n## R\f## Rx\u2028### R\n", "R"]
+ok ""
+== ["section", "```\r x \r```sh\n", "R"]
+ok null
+== ["section", "## R \n x \n", "R"]
+ok null
+== ["section", "## R\u0085## R \u2028## S\r~~~\r## Rx\r```sh\f## R\n## R\u2028~~~\n", "R"]
+ok ""
+== ["section", "## Rx\nnot available\r\n```\n## R\u0085### R\n##  R\n\u0085", "R"]
+ok null
+== ["section", " x \n### R\n##  R\n x \f## S\r```sh\n\nnot available\n### R\n~~~\r\n", "R"]
+ok null
+== ["section", "not available\fx\r\n## Rx\n", "R"]
+ok null
+== ["section", "```sh\f```sh\n##  R\r```sh\nnot available\n", "R"]
+ok null
+== ["section", "##  R\n## R \f~~~\n## S\n```sh\r\n### R\rnot available\n~~~\u2028```sh\f\n", "R"]
+ok null
+== ["section", "## R\n## R \f\n### R\n", "R"]
+ok ""
+== ["section", "## R\f## R\n", "R"]
+ok ""
+== ["section", "```\u2028##  R\n## R\n~~~\n\n", "R"]
+ok null
+== ["section", "~~~\n~~~\r## R\n### R\u2028### R\u2028### R\n", "R"]
+ok "### R"
+ok "### R"
+ok "### R"
+== ["section", "\n## Rx\n## R \n```sh\n```\n", "R"]
+ok null
+== ["section", "```sh\n~~~\n##  R\n## R\r\nnot available\n\n```\r## R\n", "R"]
+ok ""
+== ["section", "~~~\fnot available\r## R \n## R \r\n```sh\r\n## R\n## R\fx\r\n x \u0085x\n", "R"]
+ok null
+== ["section", "##  R\f## S\n## Rx\u0085## R \nnot available\n## R \nnot available\u0085## R\u0085## R\u0085", "R"]
+ok ""
+== ["section", "```\n", "R"]
+ok null
+== ["section", "not available\n## S\f## S\n## R\n##  R\n~~~\rnot available\n", "R"]
+ok ""
+== ["section", "### R\r\n\n## R\n```\r## R \u2028## S\n## Rx\r\n\n", "R"]
+ok "```"
+ok "## R "
+ok "## S"
+ok "## Rx"
+== ["section", "## Rx\u0085~~~\n## R\u2028", "R"]
+ok ""
+== ["section", "## S\nx\n\n", "R"]
+ok null
+== ["section", "## R\u2028## R\n## R\f## R\u2028### R\r\n## R\n## S\f## Rx\n##  R\n", "R"]
+ok ""
+== ["section", "", "R"]
+ok null
+== ["section", "## Rx\r\n## R\nx\nnot available\rx\n##  R\u0085## Rx\n", "R"]
+ok "x"
+ok "not available"
+ok "x"
+== ["section", "## R\n## R \r\n~~~\r", "R"]
+ok ""
+== ["section", "```\nnot available\nx\nnot available\n", "R"]
+ok null
+== ["section", "## Rx\n## R\u2028## R\u0085", "R"]
+ok ""
+== ["section", "## R\n## Rx\f~~~\u2028### R\n## R\u0085", "R"]
+ok ""
+== ["section", "## R\r## S\n## R\r```sh\r\n##  R\u2028### R\f##  R\n", "R"]
+ok "```sh"
+ok "##  R"
+ok "### R"
+ok "##  R"
+== ["section", " x \n## Rx\n\nx\f~~~\u0085", "R"]
+ok null
+== ["section", "## S\nx\nx\r### R\n## R \u2028~~~\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "### R\n", "R"]
+ok null
+== ["section", "## Rx\n##  R\r\n##  R\r## R \n##  R\n```\r## R\n", "R"]
+ok null
+== ["section", "## R\n## R \n## S\nx\n```sh\r\n", "R"]
+ok ""
+== ["section", "\n", "R"]
+ok null
+== ["section", "## R\fnot available\f## R\n##  R\n", "R"]
+ok ""
+== ["section", "## S\f### R\n x \u0085x\f", "R"]
+ok null
+== ["section", "```\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "~~~\n x \n## R \n\r\n\n```\r\nx\r\nnot available\n### R\n### R\r\n", "R"]
+ok null
+== ["section", "~~~\n```sh\r## R\n## R\n```sh\n", "R"]
+ok null
+== ["section", " x \n## R\r\n## R\u2028", "R"]
+ok ""
+== ["section", "### R\n```\u2028## S\r\n## R\u0085```sh\n## S\nx\r\n## S\n", "R"]
+ok null
+== ["section", "## R\n## R\n## R \u2028## R \u2028## Rx\r## R\n## R\u0085~~~\r\n### R\r x \n", "R"]
+ok "~~~"
+ok "### R"
+ok " x"
+== ["section", "```sh\r\nnot available\n\u2028## Rx\r\n## Rx\nnot available\r## R\n## R \n", "R"]
+ok null
+== ["section", "```\n## R\f### R\n", "R"]
+ok null
+== ["section", "not available\n", "R"]
+ok null
+== ["section", "## R\n## R\u2028## R \r## R\f##  R\nx\r\n", "R"]
+ok ""
+== ["section", "\r\n x \r## R \r\n x \n## R\n x \f\nx\u0085x\n", "R"]
+ok "x "
+ok ""
+ok "x"
+ok "x"
+== ["section", "## R\r\n##  R\nnot available\n## Rx\u0085```sh\n## R \n", "R"]
+ok ""
+== ["section", "## Rx\n", "R"]
+ok null
+== ["section", " x \n## R\u2028```sh\r##  R\n~~~\u2028## R \r## S\n```sh\u0085~~~\u0085~~~\u2028", "R"]
+ok "```sh"
+ok "##  R"
+ok "~~~"
+ok "## R "
+ok "## S"
+ok "```sh"
+ok "~~~"
+ok "~~~"
+== ["section", "## R \f### R\u0085##  R\n\n```\n", "R"]
+ok null
+== ["section", "\f### R\r\n\n## R\nx\r## R\n~~~\n~~~\nx\n", "R"]
+ok "~~~"
+ok "~~~"
+ok "x"
+== ["section", "~~~\u2028not available\u0085x\n## R \n## R \n## Rx\u0085", "R"]
+ok null
+== ["section", "x\nx\nnot available\r```sh\n~~~\r~~~\r```\r## S\r## R\f## R\n", "R"]
+ok ""
+== ["section", "## S\n```\f~~~\nx\nnot available\n## R\n```\r## R\u2028", "R"]
+ok ""
+== ["section", "## Rx\nx\n~~~\f## R\n```sh\n## R \n##  R\u2028##  R\n\r\n## R\n", "R"]
+ok "```sh"
+ok "## R "
+ok "##  R"
+ok "##  R"
+ok ""
+ok "## R"
+== ["section", "## S\nnot available\n## R\n\n### R\n```\f### R\n\r\n## Rx\u0085", "R"]
+ok "### R"
+ok "```"
+ok "### R"
+ok ""
+ok "## Rx"
+== ["section", "## S\n## R\n## R \u0085## R \f## R \r\n## S\n## R \u2028x\u2028x\nx\n", "R"]
+ok ""
+== ["section", "~~~\u2028", "R"]
+ok null
+== ["section", "### R\r\n##  R\u0085## R\n## R\u2028## R \u0085## R\n", "R"]
+ok ""
+== ["section", "##  R\nnot available\n x \f## R\n~~~\n## Rx\nx\r\n```sh\n", "R"]
+ok "~~~"
+== ["section", "```\n##  R\n## S\r\n## R\u2028## R\f## R\r## R\r\n~~~\n```\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "## Rx\u0085~~~\f x \n## R \r```sh\u2028\u0085not available\r\n### R\n## R\f", "R"]
+ok null
+== ["section", "## R\u2028## R\n\nx\n", "R"]
+ok "x"
+== ["section", "x\u0085```\fx\r```sh\f## R\n### R\u0085not available\nx\n", "R"]
+ok "### R"
+ok "not available"
+ok "x"
+== ["section", "##  R\n## Rx\r\n", "R"]
+ok null
+== ["section", "```\n## Rx\r\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "not available\n~~~\r## R \u2028## R\u0085not available\r", "R"]
+ok "not available"
+== ["section", "## R\f## R \n", "R"]
+ok ""
+== ["section", "```sh\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "```sh\n```sh\f```\n\n## R \r\n## R\n\n## R \u2028## Rx\u2028", "R"]
+ok null
+== ["section", "##  R\u2028##  R\f## Rx\n## Rx\r\n~~~\n", "R"]
+ok null
+== ["section", "## Rx\n##  R\n", "R"]
+ok null
+== ["section", "\r\n## R \f```\f```\r## S\n## R\n", "R"]
+ok ""
+== ["section", "```\n```\n## R\nx\u0085```sh\n### R\f```sh\r\n x \u2028## Rx\u0085", "R"]
+ok "x"
+ok "```sh"
+ok "### R"
+ok "```sh"
+ok " x"
+== ["section", "", "R"]
+ok null
+== ["section", "### R\u2028## R\r## S\u0085## R\n", "R"]
+ok ""
+== ["section", "## R\n##  R\r## R \n## Rx\n```\n## S\nx\n## Rx\u2028", "R"]
+ok ""
+== ["section", "### R\n\n## R \u0085## R\n## R \n", "R"]
+ok ""
+== ["section", "##  R\n## R\u0085 x \r\n### R\nx\n```\n```\u0085", "R"]
+ok "x "
+ok "### R"
+ok "x"
+ok "```"
+ok "```"
+== ["section", "## R\n```sh\u2028", "R"]
+ok "```sh"
+== ["section", "not available\f## Rx\u0085##  R\n## Rx\r\n## R \n", "R"]
+ok null
+== ["section", " x \f## R\u0085##  R\n```\nx\n", "R"]
+ok ""
+== ["section", "##  R\u0085## R \n\n## S\n### R\u2028### R\n```\n## S\n## R\n```sh\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "##  R\u2028##  R\n## Rx\n## R \n```\n### R\u2028```\u2028~~~\n x \r\n", "R"]
+ok null
+== ["section", "## R\u2028 x \f### R\n## R\u2028\u2028~~~\r", "R"]
+ok "~~~"
+== ["section", "## R\f```sh\n## Rx\n~~~\r```\n", "R"]
+ok "```sh"
+ok "## Rx"
+ok "~~~"
+ok "```"
+== ["section", "not available\nnot available\n## R\u2028```\n## Rx\u0085## R \n## R \n## R \r## R\n", "R"]
+ok "```"
+ok "## Rx"
+ok "## R "
+ok "## R "
+ok "## R "
+ok "## R"
+== ["section", "\n```\r\n## R\r\n", "R"]
+ok null
+== ["section", "## R\r\n## Rx\nnot available\n## R\n##  R\u2028## S\n## R \n", "R"]
+ok ""
+== ["section", "### R\n##  R\u0085## R\n~~~\f## R\n## S\u0085\u0085", "R"]
+ok ""
+== ["section", "##  R\n## R\n```\n", "R"]
+ok "```"
+== ["section", "\u0085## R\n## Rx\nx\n## R\n~~~\r\n", "R"]
+ok "~~~"
+== ["section", "```\r## R \n##  R\n## S\u2028 x \n## S\n## R\n```sh\n", "R"]
+ok null
+== ["section", "## R\r## Rx\f```sh\u0085not available\r## Rx\f x \n", "R"]
+ok ""
+== ["section", "x\rnot available\u0085~~~\n```sh\nx\n```sh\u0085not available\fnot available\nx\n## R\n", "R"]
+ok ""
+== ["section", "```\r\n## R\n## R \n", "R"]
+ok null
+== ["section", "```sh\n## S\f## R \n## R \r## R \n## R\n", "R"]
+ok null
+== ["section", "```sh\f## Rx\n### R\f## R\n", "R"]
+ok null
+== ["section", "not available\n## R\n## S\u2028```sh\n```sh\n```sh\nx\n## R\nnot available\u2028", "R"]
+ok ""
+== ["section", "", "R"]
+ok null
+== ["section", "~~~\r\n```sh\n", "R"]
+ok null
+== ["section", "## R \n## Rx\fnot available\n", "R"]
+ok null
+== ["section", "## R\n", "R"]
+ok ""
+== ["section", "~~~\n x \u2028## R \n~~~\n```\r## R\u2028", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "## S\r### R\r\n```\n## R\f", "R"]
+ok null
+== ["section", "~~~\n## Rx\r## R\u0085##  R\n~~~\f##  R\r\r", "R"]
+ok ""
+== ["section", "\n## R\n## R\u2028not available\n~~~\r", "R"]
+ok "not available"
+ok "~~~"
+== ["section", "##  R\f## R\n## Rx\u2028##  R\u0085## R\n x \u0085## S\u2028", "R"]
+ok "x"
+== ["section", "## R \n## S\n## R\r```\n", "R"]
+ok "```"
+== ["section", "## R \u2028 x \r\n## R \n## R \n## Rx\n~~~\f", "R"]
+ok null
+== ["section", "~~~\n## Rx\f### R\n~~~\r```\n## R\u0085## Rx\n", "R"]
+ok null
+== ["section", "## R\f## Rx\n```sh\n", "R"]
+ok ""
+== ["section", "", "R"]
+ok null
+== ["section", "### R\n## S\f## Rx\u2028x\f## R\u0085", "R"]
+ok ""
+== ["section", "## R\u0085##  R\n## R \n```sh\f## R\n## R\n## S\r\n## S\n## S\n## R \n", "R"]
+ok ""
+== ["section", "~~~\n## Rx\n", "R"]
+ok null
+== ["section", "not available\n##  R\n```\r\nnot available\n```sh\r## R\n## R\u0085## S\n## R\f## R\n", "R"]
+ok ""
+== ["section", "## R \r\n~~~\n## R\n x \r\nx\n## Rx\n## R\f", "R"]
+ok ""
+== ["section", "```\n```sh\nnot available\n", "R"]
+ok null
+== ["section", "## R\n## S\r### R\n~~~\r## R \u0085", "R"]
+ok ""
+== ["section", " x \n```\n## R\n~~~\r\n### R\n## R\n~~~\n## Rx\n", "R"]
+ok null
+== ["section", "## Rx\n### R\n```\n", "R"]
+ok null
+== ["section", "x\nx\n```sh\n", "R"]
+ok null
+== ["section", "```sh\nnot available\n x \u0085", "R"]
+ok null
+== ["section", "x\n## R \n### R\n## R \n x \n", "R"]
+ok null
+== ["section", "### R\n## R\n## S\n```\n## R \n### R\n## R\u0085", "R"]
+ok ""
+== ["section", "x\n```sh\nnot available\n##  R\n## S\n```sh\f x \u0085", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "## R\n##  R\nnot available\f### R\f## R\nx\r```\r\n### R\n", "R"]
+ok "x"
+ok "```"
+ok "### R"
+== ["section", "## R\u0085\n```sh\n", "R"]
+ok "```sh"
+== ["section", "## Rx\nx\u2028## S\n## Rx\r\n## R\u2028##  R\n## Rx\n", "R"]
+ok ""
+== ["section", "", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "```\rnot available\u2028## R\f##  R\n## S\u2028## Rx\u2028## R\n```sh\n```sh\r", "R"]
+ok null
+== ["section", "~~~\fnot available\u0085## R \n## S\u0085## Rx\n## R\u0085", "R"]
+ok ""
+== ["section", "##  R\u0085 x \u2028\n## R\u2028", "R"]
+ok ""
+== ["section", "## Rx\nnot available\n", "R"]
+ok null
+== ["section", " x \r## S\n## R\n##  R\u2028### R\n## R\r\nx\nnot available\n## Rx\n", "R"]
+ok "x"
+ok "not available"
+== ["section", "```\u2028## R\r\n x \f```sh\f## S\nnot available\n", "R"]
+ok null
+== ["section", "## R \u2028~~~\r\nx\r\n##  R\u2028x\f### R\n## R\n## R \n", "R"]
+ok ""
+== ["section", " x \r\n", "R"]
+ok null
+== ["section", "## S\r## R\r", "R"]
+ok ""
+== ["section", "not available\n##  R\f## R \f", "R"]
+ok null
+== ["section", "## Rx\nx\f### R\fx\n", "R"]
+ok null
+== ["section", "~~~\n", "R"]
+ok null
+== ["section", "```\u2028## R \n~~~\r### R\n~~~\n~~~\u2028", "R"]
+ok null
+== ["section", "### R\n\u0085 x \n```\n```sh\n", "R"]
+ok null
+== ["section", "### R\r## R\n## R\n## R\n## S\n## S\n", "R"]
+ok ""
+== ["section", "## S\f~~~\r\n## R\n~~~\u2028x\u2028## R\n\rx\n## R\r~~~\u0085", "R"]
+ok "~~~"
+== ["section", "## S\n## Rx\n", "R"]
+ok null
+== ["section", "## S\r x \u0085```sh\n\n## Rx\n##  R\r\n## Rx\n x \n## R \n", "R"]
+ok null
+== ["section", "## Rx\u0085", "R"]
+ok null
+== ["section", " x \n## R\r## R\r\n## R\u0085## R \n```\n", "R"]
+ok ""
+== ["section", "~~~\u0085\n##  R\n", "R"]
+ok null
+== ["section", "```sh\r\n## R\n## R\n## S\u2028## R\n\n x \r", "R"]
+ok null
+== ["section", "### R\n### R\n## S\n## R\n##  R\r## R\f~~~\r\n\nx\n", "R"]
+ok "~~~"
+ok ""
+ok "x"
+== ["section", "## S\n## S\r\n", "R"]
+ok null
+== ["section", "## R \u0085", "R"]
+ok null
+== ["section", "```\u0085```sh\r\n\u0085## S\nx\n##  R\r\n```\n## R\n## R\n", "R"]
+ok null
+== ["section", "not available\n```sh\f## R \n## R\n## Rx\r## R\n## S\n```\n### R\n", "R"]
+ok null
+== ["section", "##  R\r\n## R \u0085x\f### R\u0085## R\r\n##  R\r", "R"]
+ok ""
+== ["section", "~~~\r\n```sh\u2028##  R\r\n### R\n## R\n", "R"]
+ok null
+== ["section", "x\u2028## R \nnot available\r\n", "R"]
+ok null
+== ["section", "## R \u0085", "R"]
+ok null
+== ["section", "## R\r\nnot available\r\n", "R"]
+ok "not available"
+== ["section", "```\f## S\fx\u0085### R\n```sh\f## R\u2028x\r```sh\u0085\r", "R"]
+ok "x"
+ok "```sh"
+== ["section", "##  R\n## R\n## Rx\f x \n x \u2028\f```\f~~~\n\n", "R"]
+ok ""
+== ["section", "", "R"]
+ok null
+== ["section", "```\n## S\u2028 x \u0085## R\f```\n## S\r## Rx\n##  R\r\n```\n", "R"]
+ok null
+== ["section", "## Rx\n## R\u0085## R\n\r## S\n### R\u2028##  R\n```sh\n## R\n```\n", "R"]
+ok ""
+== ["section", "## R\n", "R"]
+ok ""
+== ["section", "### R\u2028```\u0085## R\fx\n", "R"]
+ok null
+== ["section", "x\nnot available\r\n### R\n## R\n```\n", "R"]
+ok "```"
+== ["section", "## Rx\n```sh\n```sh\n## R\r", "R"]
+ok ""
+== ["section", "## S\fx\n", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "\r\n## R\n```sh\rnot available\nx\r\n~~~\n x \u0085## R\n## Rx\r\n", "R"]
+ok "```sh"
+ok "not available"
+ok "x"
+ok "~~~"
+ok " x "
+ok "## R"
+ok "## Rx"
+== ["section", "not available\u2028\n## R\n## R\n## Rx\r\n", "R"]
+ok ""
+== ["section", "## S\n```\u0085## Rx\n```\u0085### R\n### R\f", "R"]
+ok null
+== ["section", "~~~\u0085```\n\n~~~\n## R\u2028```sh\nx\r\n## R\n", "R"]
+ok ""
+== ["section", "```sh\n## S\r\n~~~\n```\n\n x \n", "R"]
+ok null
+== ["section", "## R\nnot available\u2028```\r## R\n### R\n## S\n x \u0085~~~\r```sh\r##  R\n", "R"]
+ok "not available"
+ok "```"
+ok "## R"
+ok "### R"
+ok "## S"
+ok " x "
+ok "~~~"
+ok "```sh"
+== ["section", "```\n\n\n x \r\n~~~\n", "R"]
+ok null
+== ["section", "##  R\n", "R"]
+ok null
+== ["section", "### R\n## Rx\n```sh\nnot available\u0085", "R"]
+ok null
+== ["section", "## Rx\n##  R\n## S\r x \n## R \r\n", "R"]
+ok null
+== ["section", "## R\r x \u2028 x \nnot available\r\n## R\f\u0085", "R"]
+ok ""
+== ["section", "```\n", "R"]
+ok null
+== ["section", "## Rx\nx\r## R\u0085## R\u2028## R\n### R\u0085x\n## S\f## S\n## R\u0085", "R"]
+ok ""
+== ["section", "## R\r\n```\f##  R\n```\n##  R\r\n```sh\n## R\n", "R"]
+ok "```"
+ok "##  R"
+ok "```"
+== ["section", "x\n```\u2028## R\u0085~~~\n### R\n##  R\n## Rx\nx\n\r\n", "R"]
+ok null
+== ["section", "x\n## R\r\n## R\n## R\r\n", "R"]
+ok ""
+== ["section", "## R\n```\r\n### R\n## R\n## Rx\u0085", "R"]
+ok "```"
+ok "### R"
+ok "## R"
+ok "## Rx"
+== ["section", "## R\fnot available\u2028not available\n", "R"]
+ok "not available"
+ok "not available"
+== ["section", "x\r```sh\n", "R"]
+ok null
+== ["section", "```sh\n", "R"]
+ok null
+== ["section", "```\n x \n## R\n## R\f```sh\f", "R"]
+ok null
+== ["section", "##  R\n", "R"]
+ok null
+== ["section", "## R\f## R \n~~~\n x \n## S\r## R\n", "R"]
+ok ""
+== ["section", "## R\n", "R"]
+ok ""
+== ["section", "```sh\f##  R\u2028##  R\u0085~~~\n```\n x \n##  R\n### R\n```sh\n", "R"]
+ok null
+== ["section", "\n### R\n\r~~~\u0085## S\r## R\n## R\nnot available\nnot available\n", "R"]
+ok "not available"
+ok "not available"
+== ["section", "##  R\n##  R\r## R\nx\n## S\nx\u2028not available\n", "R"]
+ok "x"
+== ["section", "", "R"]
+ok null
+== ["section", "\n", "R"]
+ok null
+== ["section", "## R\n x \n## S\u0085## R\f```sh\n## R\r\n", "R"]
+ok "```sh"
+ok "## R"
+== ["section", "x\n## S\n```\n### R\n x \u2028x\r\n```sh\n## R \r\n## S\n## R\u2028", "R"]
+ok ""
+== ["section", "## R\n x \r## Rx\u2028 x \nnot available\n", "R"]
+ok "x"
+== ["section", "##  R\n## R\n~~~\r\n### R\nnot available\n```\f```sh\n", "R"]
+ok "~~~"
+ok "### R"
+ok "not available"
+ok "```"
+ok "```sh"
+== ["section", "## S\r\n```sh\nnot available\n## R \u2028~~~\u0085", "R"]
+ok null
+== ["section", "\n### R\n## R \f```\n## R \n\u2028not available\n## R\r", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "## R\u2028not available\r##  R\n### R\f", "R"]
+ok "not available"
+== ["section", "## R \n\n### R\n### R\n### R\n\n", "R"]
+ok null
+== ["section", "##  R\u0085### R\n", "R"]
+ok null
+== ["section", "```\r\n## R\u2028## R\nx\n## R\n##  R\n##  R\n## R\f```sh\n", "R"]
+ok null
+== ["section", "##  R\u0085", "R"]
+ok null
+== ["section", "", "R"]
+ok null
+== ["section", "not available\r\n##  R\r~~~\n```sh\nnot available\n## R\n## R\n### R\nx\n", "R"]
+ok null
+== ["section", " x \n x \f\u0085```\n##  R\nx\n## Rx\r", "R"]
+ok null
+== ["section", "## R \n## R\u0085## R \n```sh\nx\n## R\fx\n", "R"]
+ok ""
+== ["section", "## R\n~~~\f## R\nnot available\r\nx\n## S\u0085", "R"]
+ok "not available"
+ok "x"
+== ["section", "### R\n x \n x \f### R\u2028## Rx\r\n## S\u0085", "R"]
+ok null
+== ["section", "~~~\r~~~\n## R\n x \n", "R"]
+ok "x"
+== ["section", "", "R"]
+ok null
+== ["section", "## R \u0085### R\n##  R\n## R\u2028## Rx\r```sh\u0085```sh\r## Rx\u0085## R\n", "R"]
+ok ""
+== ["section", "```sh\n## R\r\n##  R\n## R\u2028### R\u2028## R\u2028### R\f```\r", "R"]
+ok null
+== ["section", "```\n\n## R\u2028## S\u2028", "R"]
+ok null
+== ["section", "```\n##  R\n```sh\r## R\n```\nx\r```\n### R\n##  R\u2028", "R"]
+ok "```"
+ok "x"
+ok "```"
+ok "### R"

@@ -37,7 +37,8 @@ weekly main audit and `force_full` dispatches run both commands over the
 whole corpus, including the dispatch for the integrated merge-queue candidate.
 See [Trusted recordings and live runs](parity/README.md#trusted-recordings-and-live-runs).
 Run the Rust tests locally with `cd rust && cargo test --locked`. The process tests of
-`workflow-platform` run in PID namespaces (`unshare`) and fail where none can be made.
+`workflow-platform` and `workflow-controller` (the files of `tests/` with `mod namespace`) run in
+PID namespaces (`unshare`) and fail where none can be made.
 
 The golden set that cutover criterion (b) requires green, and how the private trailer corpus
 runs in CI from an encrypted copy, are defined in

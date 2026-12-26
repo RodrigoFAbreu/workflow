@@ -1,0 +1,27 @@
+{
+  "id": "c17c-cache",
+  "kind": "cli",
+  "note": "Cache shape, Python equality and strptime, future timestamps and the 24-hour boundary.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-cache/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "model_discovery_wrappers.lookups"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-cache/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

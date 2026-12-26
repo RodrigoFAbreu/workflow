@@ -1,0 +1,80 @@
+== ["effective_policy", ["/r", "job1"], [], {}]
+ok [["model_provider", "openai"], ["approval_policy", "never"], ["web_search", "disabled"], ["notify", []], ["mcp_servers", {}], ["hooks", {}], ["project_root_markers", [".git"]], ["skills.bundled.enabled", false], ["model", "gpt-6.1-sol"], ["model_reasoning_effort", "high"], ["service_tier", "default"], ["projects", {"/r/functional/job1/tree": {"trust_level": "untrusted"}}], ["default_permissions", "tester"], ["shell_environment_policy", {"inherit": "none", "set": {"PATH": "/r/functional/job1/bin:/usr/local/bin:/usr/bin:/bin", "HOME": "/r/functional/job1/home", "TMPDIR": "/r/functional/job1/scratch/tmp", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}}], ["permissions", {"tester": {"filesystem": {":minimal": "read", "/r/functional/job1/scratch": "write", "/r/functional/job1/tree": "read"}, "network": {"enabled": false}}}], ["sandbox_mode", null], ["sandbox_workspace_write", null]]
+== ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "m2", "effort": "low"}]
+ok [["model_provider", "openai"], ["approval_policy", "never"], ["web_search", "disabled"], ["notify", []], ["mcp_servers", {}], ["hooks", {}], ["project_root_markers", [".git"]], ["skills.bundled.enabled", false], ["model", "m2"], ["model_reasoning_effort", "low"], ["service_tier", "default"], ["projects", {"/r/functional/job1/tree": {"trust_level": "untrusted"}}], ["default_permissions", "tester"], ["shell_environment_policy", {"inherit": "none", "set": {"PATH": "/r/functional/job1/bin:/usr/local/bin:/usr/bin:/bin", "HOME": "/r/functional/job1/home", "TMPDIR": "/r/functional/job1/scratch/tmp", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}}], ["permissions", {"tester": {"filesystem": {":minimal": "read", "/bin": "read", "/r/functional/job1/scratch": "write", "/r/functional/job1/tree": "read", "/usr": "read"}, "network": {"enabled": false}}}], ["sandbox_mode", null], ["sandbox_workspace_write", null]]
+== ["effective_policy", ["/r", "job1"], ["/x.y/z", "/\u00e9"], {}]
+ok [["model_provider", "openai"], ["approval_policy", "never"], ["web_search", "disabled"], ["notify", []], ["mcp_servers", {}], ["hooks", {}], ["project_root_markers", [".git"]], ["skills.bundled.enabled", false], ["model", "gpt-6.1-sol"], ["model_reasoning_effort", "high"], ["service_tier", "default"], ["projects", {"/r/functional/job1/tree": {"trust_level": "untrusted"}}], ["default_permissions", "tester"], ["shell_environment_policy", {"inherit": "none", "set": {"PATH": "/r/functional/job1/bin:/usr/local/bin:/usr/bin:/bin", "HOME": "/r/functional/job1/home", "TMPDIR": "/r/functional/job1/scratch/tmp", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}}], ["permissions", {"tester": {"filesystem": {":minimal": "read", "/r/functional/job1/scratch": "write", "/r/functional/job1/tree": "read", "/x.y/z": "read", "/\u00e9": "read"}, "network": {"enabled": false}}}], ["sandbox_mode", null], ["sandbox_workspace_write", null]]
+== ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "a\\tb\\u00e9", "effort": "x=y.z"}]
+ok [["model_provider", "openai"], ["approval_policy", "never"], ["web_search", "disabled"], ["notify", []], ["mcp_servers", {}], ["hooks", {}], ["project_root_markers", [".git"]], ["skills.bundled.enabled", false], ["model", "a\tb\u00e9"], ["model_reasoning_effort", "x=y.z"], ["service_tier", "default"], ["projects", {"/r/functional/job1/tree": {"trust_level": "untrusted"}}], ["default_permissions", "tester"], ["shell_environment_policy", {"inherit": "none", "set": {"PATH": "/r/functional/job1/bin:/usr/local/bin:/usr/bin:/bin", "HOME": "/r/functional/job1/home", "TMPDIR": "/r/functional/job1/scratch/tmp", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}}], ["permissions", {"tester": {"filesystem": {":minimal": "read", "/bin": "read", "/r/functional/job1/scratch": "write", "/r/functional/job1/tree": "read", "/usr": "read"}, "network": {"enabled": false}}}], ["sandbox_mode", null], ["sandbox_workspace_write", null]]
+== ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "a\"b"}]
+raised "TOMLDecodeError: Expected newline or end of document after a statement (at line 1, column 10)"
+== ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "a\\q"}]
+raised "TOMLDecodeError: Unescaped '\\' in a string (at line 1, column 11)"
+== ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "a\nb"}]
+raised "TOMLDecodeError: Illegal character '\\n' (at line 1, column 9)"
+== ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "x\"\nnotify=[\"y\"]\nz=\""}]
+ok [["model_provider", "openai"], ["approval_policy", "never"], ["web_search", "disabled"], ["notify", []], ["mcp_servers", {}], ["hooks", {}], ["project_root_markers", [".git"]], ["skills.bundled.enabled", false], ["model", "x"], ["model_reasoning_effort", "high"], ["service_tier", "default"], ["projects", {"/r/functional/job1/tree": {"trust_level": "untrusted"}}], ["default_permissions", "tester"], ["shell_environment_policy", {"inherit": "none", "set": {"PATH": "/r/functional/job1/bin:/usr/local/bin:/usr/bin:/bin", "HOME": "/r/functional/job1/home", "TMPDIR": "/r/functional/job1/scratch/tmp", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}}], ["permissions", {"tester": {"filesystem": {":minimal": "read", "/bin": "read", "/r/functional/job1/scratch": "write", "/r/functional/job1/tree": "read", "/usr": "read"}, "network": {"enabled": false}}}], ["sandbox_mode", null], ["sandbox_workspace_write", null]]
+== ["effective_policy", ["/r", "job1"], ["/a\"b"], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\"b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\"b"}}
+== ["effective_policy", ["/r", "job1"], ["rel"], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the path 'rel' is not absolute", "evidence": {"check": "path", "entry": "rel"}}
+== ["effective_policy", ["/r.s/t=u", "j.k"], ["/usr"], {}]
+ok [["model_provider", "openai"], ["approval_policy", "never"], ["web_search", "disabled"], ["notify", []], ["mcp_servers", {}], ["hooks", {}], ["project_root_markers", [".git"]], ["skills.bundled.enabled", false], ["model", "gpt-6.1-sol"], ["model_reasoning_effort", "high"], ["service_tier", "default"], ["projects", {"/r.s/t=u/functional/j.k/tree": {"trust_level": "untrusted"}}], ["default_permissions", "tester"], ["shell_environment_policy", {"inherit": "none", "set": {"PATH": "/r.s/t=u/functional/j.k/bin:/usr/local/bin:/usr/bin:/bin", "HOME": "/r.s/t=u/functional/j.k/home", "TMPDIR": "/r.s/t=u/functional/j.k/scratch/tmp", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}}], ["permissions", {"tester": {"filesystem": {":minimal": "read", "/r.s/t=u/functional/j.k/scratch": "write", "/r.s/t=u/functional/j.k/tree": "read", "/usr": "read"}, "network": {"enabled": false}}}], ["sandbox_mode", null], ["sandbox_workspace_write", null]]
+== ["set_leaves", null, "k"]
+ok []
+== ["set_leaves", {}, "k"]
+ok []
+== ["set_leaves", [], "k"]
+ok []
+== ["set_leaves", "", "k"]
+ok [["k", ""]]
+== ["set_leaves", 0, "k"]
+ok [["k", 0]]
+== ["set_leaves", false, "k"]
+ok [["k", false]]
+== ["set_leaves", {"a": null}, "k"]
+ok []
+== ["set_leaves", {"a": {}}, "k"]
+ok [["k.a", {}]]
+== ["set_leaves", {"a": []}, "k"]
+ok [["k.a", []]]
+== ["set_leaves", {"a": {"b": null, "c": [null, {}, [], 1]}}, "k"]
+ok [["k.a.c.1", {}], ["k.a.c.2", []], ["k.a.c.3", 1]]
+== ["set_leaves", [[], null, {"x": 1}], "k"]
+ok [["k.0", []], ["k.2.x", 1]]
+== ["set_leaves", "text", "k"]
+ok [["k", "text"]]
+== ["set_leaves", {"a.b": 1, "a": {"b": 2}}, "k"]
+ok [["k.a.b", 2]]
+== ["set_leaves", {"": 1}, "k"]
+ok [["k.", 1]]
+== ["set_leaves", {"": {}}, "k"]
+ok [["k.", {}]]
+== ["origin_of", {}, "a.b"]
+ok null
+== ["origin_of", {"a.b": 1}, "a.b"]
+ok 1
+== ["origin_of", {"a.b.c": 1, "a.b.a": 2}, "a.b"]
+ok 2
+== ["origin_of", {"a": 1}, "a.b.c"]
+ok 1
+== ["origin_of", {"a": 1, "a.b": 2}, "a.b.c"]
+ok 2
+== ["origin_of", {"a": 1, "a.b": null}, "a.b.c"]
+ok 1
+== ["origin_of", {"a.bc": 1}, "a.b"]
+ok null
+== ["origin_of", {"b": 1}, "a.b"]
+ok null
+== ["origin_of", {"a.x": 1}, "a.b"]
+ok null
+== ["origin_of", {"": 1}, "a"]
+ok null
+== ["origin_of", {"": 1}, ".a"]
+ok 1
+== ["origin_of", {"a": {"type": "x"}}, "a"]
+ok {"type": "x"}
+== ["origin_of", {"projects": 5}, "projects./x.y/z.trust_level"]
+ok 5
+== ["origin_of", {"a": null}, "a"]
+ok null

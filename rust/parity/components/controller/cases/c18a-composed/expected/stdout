@@ -1,0 +1,248 @@
+== ["sh", "cat a/first a/nl a/good a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["sh", "cat bin/log; rm bin/log; touch bin/quiet"]
+ok "- 110 arguments: app-server --strict-config"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok "  [app-server]"
+ok "  [--strict-config]"
+ok "  [--disable]"
+ok "  [api_key_cyber_access_programs]"
+ok "  [--disable]"
+ok "  [apps]"
+ok "  [--disable]"
+ok "  [browser_annotation_api]"
+ok "  [--disable]"
+ok "  [browser_use]"
+ok "  [--disable]"
+ok "  [browser_use_external]"
+ok "  [--disable]"
+ok "  [browser_use_full_cdp_access]"
+ok "  [--disable]"
+ok "  [cli_daybreak]"
+ok "  [--disable]"
+ok "  [code_mode_interrupt]"
+ok "  [--disable]"
+ok "  [computer_use]"
+ok "  [--disable]"
+ok "  [daemon_auto_start]"
+ok "  [--disable]"
+ok "  [fast_mode]"
+ok "  [--disable]"
+ok "  [goals]"
+ok "  [--disable]"
+ok "  [guardian_approval]"
+ok "  [--disable]"
+ok "  [guardian_reuse_parent_compaction]"
+ok "  [--disable]"
+ok "  [hooks]"
+ok "  [--disable]"
+ok "  [image_generation]"
+ok "  [--disable]"
+ok "  [in_app_browser]"
+ok "  [--disable]"
+ok "  [in_app_chat]"
+ok "  [--disable]"
+ok "  [in_app_dictation]"
+ok "  [--disable]"
+ok "  [in_app_local_automation]"
+ok "  [--disable]"
+ok "  [in_app_updates]"
+ok "  [--disable]"
+ok "  [in_app_voice]"
+ok "  [--disable]"
+ok "  [instant_interrupt]"
+ok "  [--disable]"
+ok "  [multi_agent]"
+ok "  [--disable]"
+ok "  [plugin_sharing]"
+ok "  [--disable]"
+ok "  [plugins]"
+ok "  [--disable]"
+ok "  [realtime_conversation]"
+ok "  [--disable]"
+ok "  [remote_plugin]"
+ok "  [--disable]"
+ok "  [shell_snapshot]"
+ok "  [--disable]"
+ok "  [skill_mcp_dependency_install]"
+ok "  [--disable]"
+ok "  [skill_search]"
+ok "  [--disable]"
+ok "  [sleep_tool]"
+ok "  [--disable]"
+ok "  [system_proxy_fallback]"
+ok "  [--disable]"
+ok "  [tool_call_mcp_elicitation]"
+ok "  [--disable]"
+ok "  [tool_suggest]"
+ok "  [--disable]"
+ok "  [ultrafast_mode]"
+ok "  [--disable]"
+ok "  [unbounded_connection_retries]"
+ok "  [--disable]"
+ok "  [workspace_dependencies]"
+ok "  [--disable]"
+ok "  [worktrees]"
+ok "  [--disable]"
+ok "  [write_stdin_approval]"
+ok "  [-c]"
+ok "  [model_provider=\"openai\"]"
+ok "  [-c]"
+ok "  [notify=[]]"
+ok "  [-c]"
+ok "  [web_search=\"disabled\"]"
+ok "  [-c]"
+ok "  [project_root_markers=[\".git\"]]"
+ok "  [-c]"
+ok "  [model=\"gpt-6.1-sol\"]"
+ok "  [-c]"
+ok "  [model_reasoning_effort=\"high\"]"
+ok "  [-c]"
+ok "  [service_tier=\"default\"]"
+ok "  [-c]"
+ok "  [approval_policy=\"never\"]"
+ok "  [-c]"
+ok "  [projects={\"<ROOT>/rt/functional/job1/tree\"={trust_level=\"untrusted\"}}]"
+ok "  [-c]"
+ok "  [skills.bundled.enabled=false]"
+ok "  [-c]"
+ok "  [default_permissions=\"tester\"]"
+ok "  [-c]"
+ok "  [shell_environment_policy.inherit=\"none\"]"
+ok "  [-c]"
+ok "  [shell_environment_policy.set={PATH=\"<ROOT>/rt/functional/job1/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/functional/job1/home\", TMPDIR=\"<ROOT>/rt/functional/job1/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\"}]"
+ok "  [--listen]"
+ok "  [stdio://]"
+ok "  < {\"id\": 1, \"method\": \"initialize\", \"params\": {\"clientInfo\": {\"name\": \"workflow-controller\", \"version\": \"1\"}}}"
+ok "  < {\"method\": \"initialized\"}"
+ok "  < {\"id\": 2, \"method\": \"config/read\", \"params\": {\"includeLayers\": true, \"cwd\": \"<ROOT>/rt/functional/job1/tree\"}}"
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets permissions.tester.filesystem./bin to 'read', expected '<unset>'", "evidence": {"check": "effective", "key": "permissions.tester.filesystem./bin", "value": "read", "source": {"type": "user", "file": "<ROOT>/rt/functional/job1/codex-home/config.toml", "profile": null}}}
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {"model": "m2", "effort": "low"}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets model to 'gpt-6.1-sol', expected 'm2'", "evidence": {"check": "effective", "key": "model", "value": "gpt-6.1-sol", "source": {"name": {"type": "sessionFlags"}, "version": "sha256:0"}}}
+== ["check_composed", ["<ROOT>/rt", "job1"], "other", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/functional/job1/codex-home/config.toml"}}
+== ["sh", "cat a/bad a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets approval_policy to 'on-request', expected 'never'", "evidence": {"check": "effective", "key": "approval_policy", "value": "on-request", "source": {"name": {"type": "sessionFlags"}, "version": "sha256:0"}}}
+== ["sh", "cat a/error a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "{\"message\": \"n\\u00f6\", \"code\": -1}"}}
+== ["sh", "cat a/noerror a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "null"}}
+== ["sh", "cat a/text a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "null"}}
+== ["sh", "cat a/null a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "null"}}
+== ["sh", "cat a/empty a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration is not a config/read result with layers", "evidence": {"check": "effective"}}
+== ["sh", "cat a/both a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["sh", "cat a/long a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "\"<399 times x>"}}
+== ["sh", "cat a/float a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration is not a config/read result with layers", "evidence": {"check": "effective"}}
+== ["sh", "cat a/note a/nl a/good a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["sh", "cat a/true a/nl a/string a/nl a/good a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["sh", "cat a/garbage a/nl a/bytes a/nl a/good a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["sh", "cat a/good a/cr a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["sh", "cat a/garbage a/ls a/good a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["sh", "cat a/error a/nl a/good a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command answered config/read with an error", "evidence": {"check": "effective", "value": "{\"message\": \"n\\u00f6\", \"code\": -1}"}}
+== ["sh", "cat a/good a/nl a/error a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["sh", "cat a/first a/nl a/nl a/good a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["sh", "cat a/first a/nl > bin/answer.txt; cat > bin/then.sh <<'E'\nexit 0\nE"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command printed no config/read answer", "evidence": {"check": "effective", "value": ""}}
+== ["sh", "cat a/garbage > bin/answer.txt; cat > bin/then.sh <<'E'\nprintf \" a\\\\377 \" >&2; exit 0\nE"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command printed no config/read answer", "evidence": {"check": "effective", "value": "a\ufffd"}}
+== ["sh", "cat a/good a/nl > bin/answer.txt; cat > bin/then.sh <<'E'\necho \"  boom  \" >&2; exit 2\nE"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command did not run", "evidence": {"check": "effective", "value": "boom"}}
+== ["sh", "cat a/good a/nl > bin/answer.txt; cat > bin/then.sh <<'E'\nkill -9 $$\nE"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command did not run", "evidence": {"check": "effective", "value": ""}}
+== ["sh", "cat a/first a/nl > bin/answer.txt; cat > bin/then.sh <<'E'\nhead -c 500 /dev/zero | tr \"\\\\0\" y >&2; echo \u00e9 >&2; exit 0\nE"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command printed no config/read answer", "evidence": {"check": "effective", "value": "<399 times y>\u00e9"}}
+== ["sh", "cat a/first a/nl > bin/answer.txt; echo 'echo late >&2; sleep 60' > bin/then.sh"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 3]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command did not run", "evidence": {"check": "effective", "value": ""}}
+== ["sh", "cat a/good a/nl > bin/answer.txt; echo 'echo > \"$CODEX_HOME/hooks.json\"' > bin/then.sh"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home holds the startup-loaded entry 'hooks.json'", "evidence": {"check": "home", "entry": "hooks.json"}}
+== ["sh", "cat a/bad a/nl > bin/answer.txt; rm rt/functional/job1/codex-home/hooks.json"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home holds the startup-loaded entry 'hooks.json'", "evidence": {"check": "home", "entry": "hooks.json"}}
+== ["sh", "rm rt/functional/job1/codex-home/hooks.json; echo 'echo > \"$CODEX_HOME/state.sqlite\"' > bin/then.sh"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets approval_policy to 'on-request', expected 'never'", "evidence": {"check": "effective", "key": "approval_policy", "value": "on-request", "source": {"name": {"type": "sessionFlags"}, "version": "sha256:0"}}}
+== ["sh", "cat a/good a/nl > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+ok null
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/none", {}, 60]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/bin/none'"
+== ["check_composed", ["rel", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the path 'rel/functional/job1/tree' is not absolute", "evidence": {"check": "path", "entry": "rel/functional/job1/tree"}}
+== ["check_composed", ["<ROOT>/\"", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '<ROOT>/\"/functional/job1/tree' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "<ROOT>/\"/functional/job1/tree"}}
+== ["check_composed", ["<ROOT>/rt", "job2"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+raised "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<ROOT>/rt/functional/job2/tree')"
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {"model": "a\"b"}, 60]
+raised "TOMLDecodeError: Expected newline or end of document after a statement (at line 1, column 10)"
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["rel"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the path 'rel' is not absolute", "evidence": {"check": "path", "entry": "rel"}}

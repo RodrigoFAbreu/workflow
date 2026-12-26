@@ -1,0 +1,33 @@
+{"files": [
+    {"write": "p/lib/node_modules/@openai/codex/package.json", "text": "{\"name\": \"@openai/codex\", \"optionalDependencies\": {\"@openai/codex-linux-x64\": \"1\"}}"},
+    {"write": "p/lib/node_modules/@openai/codex/bin/codex.js", "text": "#!/usr/bin/env node\n// launcher\n", "mode": "755"},
+    {"link": "p/bin/codex", "to": "../lib/node_modules/@openai/codex/bin/codex.js"},
+    {"dir": "sys"},
+    {"dir": "sys/usr"},
+    {"write": "py/bin/python3", "text": "", "mode": "755"},
+    {"dir": "opt"},
+    {"dir": "opt/controller"},
+    {"dir": "layers"},
+    {"write": "op/codex/auth.json", "text": "{\"token\": \"secret\"}", "mode": "600"},
+    {"dir": "rt", "mode": "700"}
+], "env": {"XDG_RUNTIME_DIR": null}, "given": {"operator": "$root/op/codex", "binary": "$root/p/bin/codex", "system_dir": "$root/layers", "python": "$root/py/bin/python3", "prefixes": ["$root/py", "$root/py"], "package_parent": "$root/opt", "system_dirs": ["$root/sys/usr", "$root/opt/controller"], "root": "$root/rt", "bwrap": "/usr/bin/bwrap", "tmp_roots": ["/tmp"]}, "runs": {
+    "version": {"out": "codex-cli 9.9.9\n"},
+    "mcp": {"out": "No MCP servers configured yet.\n"},
+    "features": {"out": "shell_tool    stable    true\nbrowser_use   stable    false\n"},
+    "sandbox": {"probe": {}},
+    "exec": {"probe": {}}
+}, "calls": [
+    ["verify_build", {"runs": {"version": {"out": "codex-cli 9.9.9\nmore\n", "whole": true, "do": "ls -A @BASE@ > $root/at-version"}, "mcp": {"out": "No MCP servers configured yet.\n", "whole": true}, "features": {"out": "shell_tool    stable    true\nbrowser_use   stable    false\n", "whole": true}, "sandbox": {"probe": {}, "whole": true, "do": "cd @BASE@; { find . -path ./tree/.git -prune -o -printf '%P %y %m %l\\n' | LC_ALL=C sort; cat tree/src.txt standin/canary codex-home/auth.json; git -C tree log --format='%s %an %ae %at' main; git -C tree status --porcelain; } > $root/tree-sandbox\n"}, "exec": {"probe": {}, "whole": true, "do": "cd @BASE@; { find . -path ./tree/.git -prune -o -printf '%P %y %m %l\\n' | LC_ALL=C sort; cat tree/src.txt standin/canary codex-home/auth.json; git -C tree log --format='%s %an %ae %at' main; git -C tree status --porcelain; } > $root/tree-exec\n"}}}],
+    ["sh", "cat at-version"],
+    ["sh", "cat tree-sandbox"],
+    ["sh", "cat tree-exec"],
+    ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"],
+    ["verify_build", {"probes": ["exec"]}],
+    ["verify_build", {"probes": ["sandbox"]}],
+    ["verify_build", {"probes": []}],
+    ["verify_build", {"probes": ["exec", "sandbox", "other"]}],
+    ["verify_build", {"binary": "p/bin/codex", "root": "rt", "operator": "op/codex"}],
+    ["verify_build", {"tmp_roots": null}],
+    ["verify_build", {"root": "$root/new/rt"}],
+    ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+]}

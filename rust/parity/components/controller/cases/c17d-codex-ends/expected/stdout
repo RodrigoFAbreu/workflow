@@ -1,0 +1,881 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && gi
+ok ""
+== ["sh", "cat > bin/run <<'END'\necho ' some words '; echo more >&2\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "empty", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "empty"
+  credentials: "unchanged"
+  detail: "some words \nmore"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nprintf '  \\n' > \"$job/verdict.md\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "blank", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "empty"
+  credentials: "unchanged"
+  detail: ""
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\ni=0; while [ $i -lt 100 ]; do printf '\\303\\251word '; i=$((i+1)); done; exit 7\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "failed", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: "word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word \u00e9word"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE; exit 3\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "failed-verdict", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: ""
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "not-ingested: exit 3", "path": "reviews/failed-verdict-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE; kill -9 $$\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "killed", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: ""
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "not-ingested: exit -9", "path": "reviews/killed-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nrollout 1 '{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"t1\", \"source\": \"exec\", \"originator\": \"codex_exec\"}}\n{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_cou
+ok ""
+== ["launch_review", {"job_id": "limit", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "limit"
+  credentials: "unchanged"
+  detail: "Codex reported a limit (\"usage_limit_exceeded\")"
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "3.0"}, "resets_at": 1900500000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"}]
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}]
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nrollout 1 '{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"t1\", \"source\": \"exec\", \"originator\": \"codex_exec\"}}\n{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_cou
+ok ""
+== ["launch_review", {"job_id": "limit-verdict", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "3.0"}, "resets_at": 1900500000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"}]
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/limit-verdict-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}]
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit-verdict"
+ok "./limit-verdict-verdict-1.md"
+ok "./limit-verdict/codex-home"
+ok "./limit-verdict/codex-home/sessions"
+ok "./limit-verdict/codex-home/sessions/2026"
+ok "./limit-verdict/codex-home/sessions/2026/10"
+ok "./limit-verdict/codex-home/sessions/2026/10/15"
+ok "./limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\necho 'usage limit reached'; exit 1\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "words", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: "usage limit reached"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit-verdict"
+ok "./limit-verdict-verdict-1.md"
+ok "./limit-verdict/codex-home"
+ok "./limit-verdict/codex-home/sessions"
+ok "./limit-verdict/codex-home/sessions/2026"
+ok "./limit-verdict/codex-home/sessions/2026/10"
+ok "./limit-verdict/codex-home/sessions/2026/10/15"
+ok "./limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./words"
+ok "./words/codex-home"
+ok "./words/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nrollout 1 '{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"t1\", \"source\": \"exec\", \"originator\": \"codex_exec\"}}\n{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_cou
+ok ""
+== ["launch_review", {"job_id": "subagent", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "BLOCK"
+  verdict: "# Review Decision\n\nStatus: BLOCK\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "BLOCK", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "8.5"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "3.0"}, "resets_at": 1900500000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"}]
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "0806a871c94393226138de84fd5fbdae1bf2d8b26351e7c142c4edc07cb9bac4", "status": "BLOCK", "disposition": "returned", "path": "reviews/subagent-verdict-1.md"}]
+  subagents: [{"rollout": "2026/10/15/rollout-2026-10-15T08-00-02.jsonl", "total_tokens": 11}]
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, {"subagent": true, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}]
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit-verdict"
+ok "./limit-verdict-verdict-1.md"
+ok "./limit-verdict/codex-home"
+ok "./limit-verdict/codex-home/sessions"
+ok "./limit-verdict/codex-home/sessions/2026"
+ok "./limit-verdict/codex-home/sessions/2026/10"
+ok "./limit-verdict/codex-home/sessions/2026/10/15"
+ok "./limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./subagent"
+ok "./subagent-verdict-1.md"
+ok "./subagent/codex-home"
+ok "./subagent/codex-home/sessions"
+ok "./subagent/codex-home/sessions/2026"
+ok "./subagent/codex-home/sessions/2026/10"
+ok "./subagent/codex-home/sessions/2026/10/15"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./words"
+ok "./words/codex-home"
+ok "./words/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run.1 <<'END'\nrollout 1 '{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"t1\", \"source\": \"exec\", \"originator\": \"codex_exec\"}}\n{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_c
+ok ""
+== ["sh", "cat > bin/run.2 <<'END'\nrollout 2 '{\"timestamp\": \"2026-10-15T08:00:02Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"t2\", \"source\": \"exec\", \"originator\": \"codex_exec\"}}\n{\"timestamp\": \"2026-10-15T08:00:02Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_c
+ok ""
+== ["launch_review", {"job_id": "rollouts", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "9.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "3.0"}, "resets_at": 1900500000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"}]
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "f2ac2bba3880951973758b939a85a2e4c4ae9e23f9b0a56ae5e51061bf279652", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/rollouts-verdict-1.md"}, {"attempt": 2, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/rollouts-verdict-2.md"}]
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, {"subagent": false, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}]
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit-verdict"
+ok "./limit-verdict-verdict-1.md"
+ok "./limit-verdict/codex-home"
+ok "./limit-verdict/codex-home/sessions"
+ok "./limit-verdict/codex-home/sessions/2026"
+ok "./limit-verdict/codex-home/sessions/2026/10"
+ok "./limit-verdict/codex-home/sessions/2026/10/15"
+ok "./limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./rollouts"
+ok "./rollouts-verdict-1.md"
+ok "./rollouts-verdict-2.md"
+ok "./rollouts/codex-home"
+ok "./rollouts/codex-home/sessions"
+ok "./rollouts/codex-home/sessions/2026"
+ok "./rollouts/codex-home/sessions/2026/10"
+ok "./rollouts/codex-home/sessions/2026/10/15"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./subagent"
+ok "./subagent-verdict-1.md"
+ok "./subagent/codex-home"
+ok "./subagent/codex-home/sessions"
+ok "./subagent/codex-home/sessions/2026"
+ok "./subagent/codex-home/sessions/2026/10"
+ok "./subagent/codex-home/sessions/2026/10/15"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./words"
+ok "./words/codex-home"
+ok "./words/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run.1 <<'END'\nrollout 1 '{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"t1\", \"source\": \"exec\", \"originator\": \"codex_exec\"}}\n{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_c
+ok ""
+== ["sh", "cat > bin/run.2 <<'END'\nrollout 3 '{\"timestamp\": \"2026-10-15T08:00:03Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"t3\", \"source\": \"exec\", \"originator\": \"codex_exec\"}}\n{\"timestamp\": \"2026-10-15T08:00:03Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_c
+ok ""
+== ["launch_review", {"job_id": "two-subagents", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "9.5"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-04.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "3.0"}, "resets_at": 1900500000, "observed_at": "<TIME>", "source": "<ROOT>/repo/.controller/runtime/reviews/two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-04.jsonl"}]
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "f2ac2bba3880951973758b939a85a2e4c4ae9e23f9b0a56ae5e51061bf279652", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/two-subagents-verdict-1.md"}, {"attempt": 2, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/two-subagents-verdict-2.md"}]
+  subagents: [{"rollout": "2026/10/15/rollout-2026-10-15T08-00-02.jsonl", "total_tokens": 11}, {"rollout": "2026/10/15/rollout-2026-10-15T08-00-04.jsonl", "total_tokens": 11}]
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, {"subagent": true, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, {"subagent": false, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, {"subagent": true, "usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}]
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit-verdict"
+ok "./limit-verdict-verdict-1.md"
+ok "./limit-verdict/codex-home"
+ok "./limit-verdict/codex-home/sessions"
+ok "./limit-verdict/codex-home/sessions/2026"
+ok "./limit-verdict/codex-home/sessions/2026/10"
+ok "./limit-verdict/codex-home/sessions/2026/10/15"
+ok "./limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./rollouts"
+ok "./rollouts-verdict-1.md"
+ok "./rollouts-verdict-2.md"
+ok "./rollouts/codex-home"
+ok "./rollouts/codex-home/sessions"
+ok "./rollouts/codex-home/sessions/2026"
+ok "./rollouts/codex-home/sessions/2026/10"
+ok "./rollouts/codex-home/sessions/2026/10/15"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./subagent"
+ok "./subagent-verdict-1.md"
+ok "./subagent/codex-home"
+ok "./subagent/codex-home/sessions"
+ok "./subagent/codex-home/sessions/2026"
+ok "./subagent/codex-home/sessions/2026/10"
+ok "./subagent/codex-home/sessions/2026/10/15"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents"
+ok "./two-subagents-verdict-1.md"
+ok "./two-subagents-verdict-2.md"
+ok "./two-subagents/codex-home"
+ok "./two-subagents/codex-home/sessions"
+ok "./two-subagents/codex-home/sessions/2026"
+ok "./two-subagents/codex-home/sessions/2026/10"
+ok "./two-subagents/codex-home/sessions/2026/10/15"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-03.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-04.jsonl"
+ok "./words"
+ok "./words/codex-home"
+ok "./words/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\ngit update-ref refs/heads/evil HEAD; git config evil.k 1; verdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "own-git", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/own-git-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit-verdict"
+ok "./limit-verdict-verdict-1.md"
+ok "./limit-verdict/codex-home"
+ok "./limit-verdict/codex-home/sessions"
+ok "./limit-verdict/codex-home/sessions/2026"
+ok "./limit-verdict/codex-home/sessions/2026/10"
+ok "./limit-verdict/codex-home/sessions/2026/10/15"
+ok "./limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./own-git"
+ok "./own-git-verdict-1.md"
+ok "./own-git/codex-home"
+ok "./own-git/codex-home/sessions"
+ok "./rollouts"
+ok "./rollouts-verdict-1.md"
+ok "./rollouts-verdict-2.md"
+ok "./rollouts/codex-home"
+ok "./rollouts/codex-home/sessions"
+ok "./rollouts/codex-home/sessions/2026"
+ok "./rollouts/codex-home/sessions/2026/10"
+ok "./rollouts/codex-home/sessions/2026/10/15"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./subagent"
+ok "./subagent-verdict-1.md"
+ok "./subagent/codex-home"
+ok "./subagent/codex-home/sessions"
+ok "./subagent/codex-home/sessions/2026"
+ok "./subagent/codex-home/sessions/2026/10"
+ok "./subagent/codex-home/sessions/2026/10/15"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents"
+ok "./two-subagents-verdict-1.md"
+ok "./two-subagents-verdict-2.md"
+ok "./two-subagents/codex-home"
+ok "./two-subagents/codex-home/sessions"
+ok "./two-subagents/codex-home/sessions/2026"
+ok "./two-subagents/codex-home/sessions/2026/10"
+ok "./two-subagents/codex-home/sessions/2026/10/15"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-03.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-04.jsonl"
+ok "./words"
+ok "./words/codex-home"
+ok "./words/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "git -C repo for-each-ref; git -C repo config --get evil.k; true"]
+ok "7a5af4d622378bc0e09901fb19211b1b2eb0fe41 commit\trefs/heads/main"
+ok ""
+== ["sh", "cat > bin/run <<'END'\nprintf '\\377' > \"$job/verdict.md\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "not-text", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"raised": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit-verdict"
+ok "./limit-verdict-verdict-1.md"
+ok "./limit-verdict/codex-home"
+ok "./limit-verdict/codex-home/sessions"
+ok "./limit-verdict/codex-home/sessions/2026"
+ok "./limit-verdict/codex-home/sessions/2026/10"
+ok "./limit-verdict/codex-home/sessions/2026/10/15"
+ok "./limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./not-text"
+ok "./not-text/codex-home"
+ok "./not-text/codex-home/sessions"
+ok "./own-git"
+ok "./own-git-verdict-1.md"
+ok "./own-git/codex-home"
+ok "./own-git/codex-home/sessions"
+ok "./rollouts"
+ok "./rollouts-verdict-1.md"
+ok "./rollouts-verdict-2.md"
+ok "./rollouts/codex-home"
+ok "./rollouts/codex-home/sessions"
+ok "./rollouts/codex-home/sessions/2026"
+ok "./rollouts/codex-home/sessions/2026/10"
+ok "./rollouts/codex-home/sessions/2026/10/15"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./subagent"
+ok "./subagent-verdict-1.md"
+ok "./subagent/codex-home"
+ok "./subagent/codex-home/sessions"
+ok "./subagent/codex-home/sessions/2026"
+ok "./subagent/codex-home/sessions/2026/10"
+ok "./subagent/codex-home/sessions/2026/10/15"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents"
+ok "./two-subagents-verdict-1.md"
+ok "./two-subagents-verdict-2.md"
+ok "./two-subagents/codex-home"
+ok "./two-subagents/codex-home/sessions"
+ok "./two-subagents/codex-home/sessions/2026"
+ok "./two-subagents/codex-home/sessions/2026/10"
+ok "./two-subagents/codex-home/sessions/2026/10/15"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-03.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-04.jsonl"
+ok "./words"
+ok "./words/codex-home"
+ok "./words/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nmkdir \"$job/verdict.md\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "folder", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "empty"
+  credentials: "unchanged"
+  detail: ""
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./folder"
+ok "./folder/codex-home"
+ok "./folder/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit-verdict"
+ok "./limit-verdict-verdict-1.md"
+ok "./limit-verdict/codex-home"
+ok "./limit-verdict/codex-home/sessions"
+ok "./limit-verdict/codex-home/sessions/2026"
+ok "./limit-verdict/codex-home/sessions/2026/10"
+ok "./limit-verdict/codex-home/sessions/2026/10/15"
+ok "./limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./not-text"
+ok "./not-text/codex-home"
+ok "./not-text/codex-home/sessions"
+ok "./own-git"
+ok "./own-git-verdict-1.md"
+ok "./own-git/codex-home"
+ok "./own-git/codex-home/sessions"
+ok "./rollouts"
+ok "./rollouts-verdict-1.md"
+ok "./rollouts-verdict-2.md"
+ok "./rollouts/codex-home"
+ok "./rollouts/codex-home/sessions"
+ok "./rollouts/codex-home/sessions/2026"
+ok "./rollouts/codex-home/sessions/2026/10"
+ok "./rollouts/codex-home/sessions/2026/10/15"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./subagent"
+ok "./subagent-verdict-1.md"
+ok "./subagent/codex-home"
+ok "./subagent/codex-home/sessions"
+ok "./subagent/codex-home/sessions/2026"
+ok "./subagent/codex-home/sessions/2026/10"
+ok "./subagent/codex-home/sessions/2026/10/15"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents"
+ok "./two-subagents-verdict-1.md"
+ok "./two-subagents-verdict-2.md"
+ok "./two-subagents/codex-home"
+ok "./two-subagents/codex-home/sessions"
+ok "./two-subagents/codex-home/sessions/2026"
+ok "./two-subagents/codex-home/sessions/2026/10"
+ok "./two-subagents/codex-home/sessions/2026/10/15"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-03.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-04.jsonl"
+ok "./words"
+ok "./words/codex-home"
+ok "./words/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\necho x > \"$job/tree/a.txt\"; verdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "copy", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/copy-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./blank"
+ok "./blank/codex-home"
+ok "./blank/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./copy"
+ok "./copy-verdict-1.md"
+ok "./copy/codex-home"
+ok "./copy/codex-home/sessions"
+ok "./empty"
+ok "./empty/codex-home"
+ok "./empty/codex-home/sessions"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./failed-verdict/codex-home"
+ok "./failed-verdict/codex-home/sessions"
+ok "./failed/codex-home"
+ok "./failed/codex-home/sessions"
+ok "./folder"
+ok "./folder/codex-home"
+ok "./folder/codex-home/sessions"
+ok "./killed"
+ok "./killed-verdict-1.md"
+ok "./killed/codex-home"
+ok "./killed/codex-home/sessions"
+ok "./limit"
+ok "./limit-verdict"
+ok "./limit-verdict-verdict-1.md"
+ok "./limit-verdict/codex-home"
+ok "./limit-verdict/codex-home/sessions"
+ok "./limit-verdict/codex-home/sessions/2026"
+ok "./limit-verdict/codex-home/sessions/2026/10"
+ok "./limit-verdict/codex-home/sessions/2026/10/15"
+ok "./limit-verdict/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./limit/codex-home"
+ok "./limit/codex-home/sessions"
+ok "./limit/codex-home/sessions/2026"
+ok "./limit/codex-home/sessions/2026/10"
+ok "./limit/codex-home/sessions/2026/10/15"
+ok "./limit/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./not-text"
+ok "./not-text/codex-home"
+ok "./not-text/codex-home/sessions"
+ok "./own-git"
+ok "./own-git-verdict-1.md"
+ok "./own-git/codex-home"
+ok "./own-git/codex-home/sessions"
+ok "./rollouts"
+ok "./rollouts-verdict-1.md"
+ok "./rollouts-verdict-2.md"
+ok "./rollouts/codex-home"
+ok "./rollouts/codex-home/sessions"
+ok "./rollouts/codex-home/sessions/2026"
+ok "./rollouts/codex-home/sessions/2026/10"
+ok "./rollouts/codex-home/sessions/2026/10/15"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./rollouts/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./subagent"
+ok "./subagent-verdict-1.md"
+ok "./subagent/codex-home"
+ok "./subagent/codex-home/sessions"
+ok "./subagent/codex-home/sessions/2026"
+ok "./subagent/codex-home/sessions/2026/10"
+ok "./subagent/codex-home/sessions/2026/10/15"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./subagent/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents"
+ok "./two-subagents-verdict-1.md"
+ok "./two-subagents-verdict-2.md"
+ok "./two-subagents/codex-home"
+ok "./two-subagents/codex-home/sessions"
+ok "./two-subagents/codex-home/sessions/2026"
+ok "./two-subagents/codex-home/sessions/2026/10"
+ok "./two-subagents/codex-home/sessions/2026/10/15"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-03.jsonl"
+ok "./two-subagents/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-04.jsonl"
+ok "./words"
+ok "./words/codex-home"
+ok "./words/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"

@@ -1,0 +1,570 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && gi
+ok ""
+== ["sh", "cat > bin/run <<'END'\necho x > $here/../repo/a.txt; verdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "changed", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "changed"
+  credentials: "unchanged"
+  detail: "changed during the review: status, file:a.txt"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "void: the repository or the state identity changed", "path": "reviews/changed-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "git -C repo checkout -q a.txt"]
+ok ""
+== ["sh", "cat > bin/run <<'END'\ni=10; while [ $i -lt 35 ]; do echo x > $here/../repo/new$i; i=$((i+1)); done; verdict REVISE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "many", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "REVISE"
+  verdict: null
+  check: {"status": "REVISE", "mismatches": []}
+  outcome: "changed"
+  credentials: "unchanged"
+  detail: "changed during the review: status, file:new10, file:new11, file:new12, file:new13, file:new14, file:new15, file:new16, file:new17, file:new18, file:new19, file:new20, file:new21, file:new22, file:new23, file:new24, file:new25, file:new26, file:new27, file:new28"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "b09fa98f653e8870903682c21a4a10f4c657ef0c57fd75fd98920b95609ed252", "status": "REVISE", "disposition": "void: the repository or the state identity changed", "path": "reviews/many-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cd repo; rm new*"]
+ok ""
+== ["sh", "cat > bin/run <<'END'\necho x > $here/../feedback/new; verdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "feedback", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "changed"
+  credentials: "unchanged"
+  detail: "changed during the review: feedback"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "void: the repository or the state identity changed", "path": "reviews/feedback-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run.1 <<'END'\nverdict APPROVE '/Reviewed bundle ID/d'\n\nEND"]
+ok ""
+== ["sh", "cat > bin/run.2 <<'END'\necho x > $here/../repo/b; exit 2\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "fails-too", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": [{"label": "Reviewed bundle ID:", "expected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "found": []}]}
+  outcome: "changed"
+  credentials: "unchanged"
+  detail: "changed during the review: status, file:b"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "f2ac2bba3880951973758b939a85a2e4c4ae9e23f9b0a56ae5e51061bf279652", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/fails-too-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "rm repo/b"]
+ok ""
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "state-same", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/state-same-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "./state-same"
+ok "./state-same-verdict-1.md"
+ok "./state-same/codex-home"
+ok "./state-same/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "state", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "changed"
+  credentials: "unchanged"
+  detail: "changed during the review: state_identity"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "void: the repository or the state identity changed", "path": "reviews/state-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "./state"
+ok "./state-same"
+ok "./state-same-verdict-1.md"
+ok "./state-same/codex-home"
+ok "./state-same/codex-home/sessions"
+ok "./state-verdict-1.md"
+ok "./state/codex-home"
+ok "./state/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "state-gone", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "changed"
+  credentials: "unchanged"
+  detail: "changed during the review: state_identity"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "void: the repository or the state identity changed", "path": "reviews/state-gone-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "./state"
+ok "./state-gone"
+ok "./state-gone-verdict-1.md"
+ok "./state-gone/codex-home"
+ok "./state-gone/codex-home/sessions"
+ok "./state-same"
+ok "./state-same-verdict-1.md"
+ok "./state-same/codex-home"
+ok "./state-same/codex-home/sessions"
+ok "./state-verdict-1.md"
+ok "./state/codex-home"
+ok "./state/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "state-first", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"raised": "ValueError: no state"}, called back 0
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "./state"
+ok "./state-gone"
+ok "./state-gone-verdict-1.md"
+ok "./state-gone/codex-home"
+ok "./state-gone/codex-home/sessions"
+ok "./state-same"
+ok "./state-same-verdict-1.md"
+ok "./state-same/codex-home"
+ok "./state-same/codex-home/sessions"
+ok "./state-verdict-1.md"
+ok "./state/codex-home"
+ok "./state/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "state-second", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"raised": "ValueError: no state"}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/state-second-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "./state"
+ok "./state-gone"
+ok "./state-gone-verdict-1.md"
+ok "./state-gone/codex-home"
+ok "./state-gone/codex-home/sessions"
+ok "./state-same"
+ok "./state-same-verdict-1.md"
+ok "./state-same/codex-home"
+ok "./state-same/codex-home/sessions"
+ok "./state-second"
+ok "./state-second-verdict-1.md"
+ok "./state-second/codex-home"
+ok "./state-second/codex-home/sessions"
+ok "./state-verdict-1.md"
+ok "./state/codex-home"
+ok "./state/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "state-stop", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"raised": "KeyboardInterrupt: "}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/state-stop-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "./state"
+ok "./state-gone"
+ok "./state-gone-verdict-1.md"
+ok "./state-gone/codex-home"
+ok "./state-gone/codex-home/sessions"
+ok "./state-same"
+ok "./state-same-verdict-1.md"
+ok "./state-same/codex-home"
+ok "./state-same/codex-home/sessions"
+ok "./state-second"
+ok "./state-second-verdict-1.md"
+ok "./state-second/codex-home"
+ok "./state-second/codex-home/sessions"
+ok "./state-stop"
+ok "./state-stop-verdict-1.md"
+ok "./state-stop/codex-home"
+ok "./state-stop/codex-home/sessions"
+ok "./state-verdict-1.md"
+ok "./state/codex-home"
+ok "./state/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["launch_review", {"job_id": "spawn-error", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"raised": "ValueError: no record"}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "./spawn-error"
+ok "./spawn-error/codex-home"
+ok "./spawn-error/codex-home/sessions"
+ok "./state"
+ok "./state-gone"
+ok "./state-gone-verdict-1.md"
+ok "./state-gone/codex-home"
+ok "./state-gone/codex-home/sessions"
+ok "./state-same"
+ok "./state-same-verdict-1.md"
+ok "./state-same/codex-home"
+ok "./state-same/codex-home/sessions"
+ok "./state-second"
+ok "./state-second-verdict-1.md"
+ok "./state-second/codex-home"
+ok "./state-second/codex-home/sessions"
+ok "./state-stop"
+ok "./state-stop-verdict-1.md"
+ok "./state-stop/codex-home"
+ok "./state-stop/codex-home/sessions"
+ok "./state-verdict-1.md"
+ok "./state/codex-home"
+ok "./state/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["launch_review", {"job_id": "spawn-stop", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"raised": "KeyboardInterrupt: "}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "./spawn-error"
+ok "./spawn-error/codex-home"
+ok "./spawn-error/codex-home/sessions"
+ok "./spawn-stop"
+ok "./spawn-stop/codex-home"
+ok "./spawn-stop/codex-home/sessions"
+ok "./state"
+ok "./state-gone"
+ok "./state-gone-verdict-1.md"
+ok "./state-gone/codex-home"
+ok "./state-gone/codex-home/sessions"
+ok "./state-same"
+ok "./state-same-verdict-1.md"
+ok "./state-same/codex-home"
+ok "./state-same/codex-home/sessions"
+ok "./state-second"
+ok "./state-second-verdict-1.md"
+ok "./state-second/codex-home"
+ok "./state-second/codex-home/sessions"
+ok "./state-stop"
+ok "./state-stop-verdict-1.md"
+ok "./state-stop/codex-home"
+ok "./state-stop/codex-home/sessions"
+ok "./state-verdict-1.md"
+ok "./state/codex-home"
+ok "./state/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run.1 <<'END'\nverdict APPROVE '/Reviewed bundle ID/d'\n\nEND"]
+ok ""
+== ["sh", "cat > bin/run.2 <<'END'\nverdict APPROVE\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "spawn-once", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "f2ac2bba3880951973758b939a85a2e4c4ae9e23f9b0a56ae5e51061bf279652", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/spawn-once-verdict-1.md"}, {"attempt": 2, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "returned", "path": "reviews/spawn-once-verdict-2.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cat spawns"]
+ok "called"
+ok ""
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./changed/codex-home"
+ok "./changed/codex-home/sessions"
+ok "./codex-auth.lock"
+ok "./fails-too"
+ok "./fails-too-verdict-1.md"
+ok "./fails-too/codex-home"
+ok "./fails-too/codex-home/sessions"
+ok "./feedback"
+ok "./feedback-verdict-1.md"
+ok "./feedback/codex-home"
+ok "./feedback/codex-home/sessions"
+ok "./many"
+ok "./many-verdict-1.md"
+ok "./many/codex-home"
+ok "./many/codex-home/sessions"
+ok "./spawn-error"
+ok "./spawn-error/codex-home"
+ok "./spawn-error/codex-home/sessions"
+ok "./spawn-once"
+ok "./spawn-once-verdict-1.md"
+ok "./spawn-once-verdict-2.md"
+ok "./spawn-once/codex-home"
+ok "./spawn-once/codex-home/sessions"
+ok "./spawn-stop"
+ok "./spawn-stop/codex-home"
+ok "./spawn-stop/codex-home/sessions"
+ok "./state"
+ok "./state-gone"
+ok "./state-gone-verdict-1.md"
+ok "./state-gone/codex-home"
+ok "./state-gone/codex-home/sessions"
+ok "./state-same"
+ok "./state-same-verdict-1.md"
+ok "./state-same/codex-home"
+ok "./state-same/codex-home/sessions"
+ok "./state-second"
+ok "./state-second-verdict-1.md"
+ok "./state-second/codex-home"
+ok "./state-second/codex-home/sessions"
+ok "./state-stop"
+ok "./state-stop-verdict-1.md"
+ok "./state-stop/codex-home"
+ok "./state-stop/codex-home/sessions"
+ok "./state-verdict-1.md"
+ok "./state/codex-home"
+ok "./state/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"

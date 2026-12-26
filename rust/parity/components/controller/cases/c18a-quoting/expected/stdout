@@ -1,0 +1,220 @@
+== ["string", "/a/b"]
+ok "\"/a/b\""
+== ["quote", "/a/b"]
+ok "\"/a/b\""
+== ["string", "/a b"]
+ok "\"/a b\""
+== ["quote", "/a b"]
+ok "\"/a b\""
+== ["string", "/a'b"]
+ok "\"/a'b\""
+== ["quote", "/a'b"]
+ok "\"/a'b\""
+== ["string", ""]
+ok "\"\""
+== ["quote", ""]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the path '.' is not absolute", "evidence": {"check": "path", "entry": "."}}
+== ["string", "."]
+ok "\".\""
+== ["quote", "."]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the path '.' is not absolute", "evidence": {"check": "path", "entry": "."}}
+== ["string", "a/b"]
+ok "\"a/b\""
+== ["quote", "a/b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the path 'a/b' is not absolute", "evidence": {"check": "path", "entry": "a/b"}}
+== ["string", "./a"]
+ok "\"./a\""
+== ["quote", "./a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the path 'a' is not absolute", "evidence": {"check": "path", "entry": "a"}}
+== ["string", "/"]
+ok "\"/\""
+== ["quote", "/"]
+ok "\"/\""
+== ["string", "//a//b/./c/"]
+ok "\"//a//b/./c/\""
+== ["quote", "//a//b/./c/"]
+ok "\"//a/b/c\""
+== ["string", "///a"]
+ok "\"///a\""
+== ["quote", "///a"]
+ok "\"/a\""
+== ["string", "/a/../b"]
+ok "\"/a/../b\""
+== ["quote", "/a/../b"]
+ok "\"/a/../b\""
+== ["string", "/a\"b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\"b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\"b"}}
+== ["quote", "/a\"b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\"b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\"b"}}
+== ["string", "/a\\b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\\\b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\\b"}}
+== ["quote", "/a\\b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\\\b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\\b"}}
+== ["string", "a\"b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value 'a\"b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "a\"b"}}
+== ["quote", "a\"b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the path 'a\"b' is not absolute", "evidence": {"check": "path", "entry": "a\"b"}}
+== ["string", "/\u0080\u009f\u00a0"]
+ok "\"/\u0080\u009f\u00a0\""
+== ["quote", "/\u0080\u009f\u00a0"]
+ok "\"/\u0080\u009f\u00a0\""
+== ["string", "/\u2028\u2029\ufeff\ufffd"]
+ok "\"/\u2028\u2029\ufeff\ufffd\""
+== ["quote", "/\u2028\u2029\ufeff\ufffd"]
+ok "\"/\u2028\u2029\ufeff\ufffd\""
+== ["string", "/\ud83d\ude00-\u00e9"]
+ok "\"/\ud83d\ude00-\u00e9\""
+== ["quote", "/\ud83d\ude00-\u00e9"]
+ok "\"/\ud83d\ude00-\u00e9\""
+== ["string", "/a\u007fb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x7fb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u007fb"}}
+== ["quote", "/a\u007fb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x7fb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u007fb"}}
+== ["string", "/a#b=c[d]"]
+ok "\"/a#b=c[d]\""
+== ["quote", "/a#b=c[d]"]
+ok "\"/a#b=c[d]\""
+== ["string", {"hex": "2f722fff61"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/r/\\udcffa' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/r/\\udcffa"}}
+== ["quote", {"hex": "2f722fff61"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/r/\\udcffa' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/r/\\udcffa"}}
+== ["string", {"hex": "61ff"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value 'a\\udcff' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "a\\udcff"}}
+== ["quote", {"hex": "61ff"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the path 'a\\udcff' is not absolute", "evidence": {"check": "path", "entry": "a\\udcff"}}
+== ["string", {"hex": "2fc328"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/\\udcc3(' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/\\udcc3("}}
+== ["quote", {"hex": "2fc328"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/\\udcc3(' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/\\udcc3("}}
+== ["string", {"hex": "2feda080"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/\\udced\\udca0\\udc80' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/\\udced\\udca0\\udc80"}}
+== ["quote", {"hex": "2feda080"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/\\udced\\udca0\\udc80' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/\\udced\\udca0\\udc80"}}
+== ["string", "/a\u0000b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x00b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0000b"}}
+== ["quote", "/a\u0000b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x00b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0000b"}}
+== ["string", "/a\u0001b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x01b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0001b"}}
+== ["quote", "/a\u0001b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x01b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0001b"}}
+== ["string", "/a\u0002b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x02b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0002b"}}
+== ["quote", "/a\u0002b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x02b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0002b"}}
+== ["string", "/a\u0003b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x03b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0003b"}}
+== ["quote", "/a\u0003b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x03b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0003b"}}
+== ["string", "/a\u0004b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x04b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0004b"}}
+== ["quote", "/a\u0004b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x04b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0004b"}}
+== ["string", "/a\u0005b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x05b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0005b"}}
+== ["quote", "/a\u0005b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x05b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0005b"}}
+== ["string", "/a\u0006b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x06b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0006b"}}
+== ["quote", "/a\u0006b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x06b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0006b"}}
+== ["string", "/a\u0007b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x07b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0007b"}}
+== ["quote", "/a\u0007b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x07b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0007b"}}
+== ["string", "/a\bb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x08b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\bb"}}
+== ["quote", "/a\bb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x08b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\bb"}}
+== ["string", "/a\tb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\tb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\tb"}}
+== ["quote", "/a\tb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\tb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\tb"}}
+== ["string", "/a\nb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\nb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\nb"}}
+== ["quote", "/a\nb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\nb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\nb"}}
+== ["string", "/a\u000bb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x0bb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u000bb"}}
+== ["quote", "/a\u000bb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x0bb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u000bb"}}
+== ["string", "/a\fb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x0cb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\fb"}}
+== ["quote", "/a\fb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x0cb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\fb"}}
+== ["string", "/a\rb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\rb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\rb"}}
+== ["quote", "/a\rb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\rb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\rb"}}
+== ["string", "/a\u000eb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x0eb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u000eb"}}
+== ["quote", "/a\u000eb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x0eb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u000eb"}}
+== ["string", "/a\u000fb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x0fb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u000fb"}}
+== ["quote", "/a\u000fb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x0fb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u000fb"}}
+== ["string", "/a\u0010b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x10b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0010b"}}
+== ["quote", "/a\u0010b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x10b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0010b"}}
+== ["string", "/a\u0011b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x11b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0011b"}}
+== ["quote", "/a\u0011b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x11b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0011b"}}
+== ["string", "/a\u0012b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x12b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0012b"}}
+== ["quote", "/a\u0012b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x12b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0012b"}}
+== ["string", "/a\u0013b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x13b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0013b"}}
+== ["quote", "/a\u0013b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x13b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0013b"}}
+== ["string", "/a\u0014b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x14b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0014b"}}
+== ["quote", "/a\u0014b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x14b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0014b"}}
+== ["string", "/a\u0015b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x15b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0015b"}}
+== ["quote", "/a\u0015b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x15b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0015b"}}
+== ["string", "/a\u0016b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x16b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0016b"}}
+== ["quote", "/a\u0016b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x16b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0016b"}}
+== ["string", "/a\u0017b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x17b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0017b"}}
+== ["quote", "/a\u0017b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x17b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0017b"}}
+== ["string", "/a\u0018b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x18b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0018b"}}
+== ["quote", "/a\u0018b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x18b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0018b"}}
+== ["string", "/a\u0019b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x19b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0019b"}}
+== ["quote", "/a\u0019b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x19b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u0019b"}}
+== ["string", "/a\u001ab"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1ab' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001ab"}}
+== ["quote", "/a\u001ab"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1ab' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001ab"}}
+== ["string", "/a\u001bb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1bb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001bb"}}
+== ["quote", "/a\u001bb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1bb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001bb"}}
+== ["string", "/a\u001cb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1cb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001cb"}}
+== ["quote", "/a\u001cb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1cb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001cb"}}
+== ["string", "/a\u001db"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1db' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001db"}}
+== ["quote", "/a\u001db"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1db' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001db"}}
+== ["string", "/a\u001eb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1eb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001eb"}}
+== ["quote", "/a\u001eb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1eb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001eb"}}
+== ["string", "/a\u001fb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1fb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001fb"}}
+== ["quote", "/a\u001fb"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '/a\\x1fb' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "/a\u001fb"}}

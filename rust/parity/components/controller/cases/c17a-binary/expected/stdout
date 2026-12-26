@@ -1,0 +1,128 @@
+== ["interpreter_dir", "<ROOT>/bin/codex"]
+ok null
+== ["interpreter_dir", "<ROOT>/bin/plain"]
+ok "/opt/n"
+== ["interpreter_dir", "<ROOT>/bin/same"]
+ok "<ROOT>/bin"
+== ["interpreter_dir", "<ROOT>/bin/data"]
+ok null
+== ["interpreter_dir", "<ROOT>/bin/empty"]
+ok null
+== ["interpreter_dir", "<ROOT>/bin/bang"]
+ok null
+== ["interpreter_dir", "<ROOT>/bin/env"]
+ok "/usr/bin"
+== ["interpreter_dir", "<ROOT>/bin/rel"]
+ok "."
+== ["interpreter_dir", "<ROOT>/bin/spaced"]
+ok "/a/b/.."
+== ["interpreter_dir", "<ROOT>/bin/ff"]
+ok "/\ufffd"
+== ["interpreter_dir", "<ROOT>/bin/long"]
+ok "/"
+== ["interpreter_dir", "<ROOT>/bin/cr"]
+ok "/a"
+== ["interpreter_dir", "<ROOT>/bin/secret"]
+ok null
+== ["interpreter_dir", "<ROOT>/bin/folder"]
+ok null
+== ["interpreter_dir", "<ROOT>/bin/link"]
+ok "/opt/n"
+== ["interpreter_dir", "<ROOT>/bin/dangling"]
+ok null
+== ["interpreter_dir", "<ROOT>/bin/none"]
+ok null
+== ["interpreter_dir", "missing/../bin/plain"]
+ok "/opt/n"
+== ["interpreter_dir", "<ROOT>/missing/../bin/plain"]
+ok "/opt/n"
+== ["interpreter_dir", "missing/../bin/link"]
+ok "/opt/n"
+== ["interpreter_dir", "<ROOT>/missing/../bin/none"]
+ok null
+== ["interpreter_dir", "bin/link/../real"]
+ok "/opt/n"
+== ["interpreter_dir", "bin/plain/../plain"]
+ok "/opt/n"
+== ["child_environment", "<ROOT>/rt", "j", "missing/../bin/plain", "j", {"PATH": "/evil"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "missing/../bin:/opt/n:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["child_environment", "<ROOT>/rt", "j", "<ROOT>/missing/../bin/plain", "j", {"PATH": "/evil"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/missing/../bin:/opt/n:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["resolve_binary", "codex"]
+ok "<ROOT>/bin/codex"
+== ["resolve_binary", "plain"]
+ok "<ROOT>/bin/plain"
+== ["resolve_binary", "same"]
+ok "<ROOT>/bin/same"
+== ["resolve_binary", "data"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary 'data' cannot be resolved", "evidence": {"check": "binary", "entry": "data"}}
+== ["resolve_binary", "empty"]
+ok "<ROOT>/bin/empty"
+== ["resolve_binary", "bang"]
+ok "<ROOT>/bin/bang"
+== ["resolve_binary", "env"]
+ok "<ROOT>/bin/env"
+== ["resolve_binary", "rel"]
+ok "<ROOT>/bin/rel"
+== ["resolve_binary", "spaced"]
+ok "<ROOT>/bin/spaced"
+== ["resolve_binary", "ff"]
+ok "<ROOT>/bin/ff"
+== ["resolve_binary", "long"]
+ok "<ROOT>/bin/long"
+== ["resolve_binary", "cr"]
+ok "<ROOT>/bin/cr"
+== ["resolve_binary", "secret"]
+ok "<ROOT>/bin/secret"
+== ["resolve_binary", "folder"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary 'folder' cannot be resolved", "evidence": {"check": "binary", "entry": "folder"}}
+== ["resolve_binary", "link"]
+ok "<ROOT>/bin/link"
+== ["resolve_binary", "dangling"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary 'dangling' cannot be resolved", "evidence": {"check": "binary", "entry": "dangling"}}
+== ["resolve_binary", "none"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary 'none' cannot be resolved", "evidence": {"check": "binary", "entry": "none"}}
+== ["resolve_binary", ""]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary '' cannot be resolved", "evidence": {"check": "binary", "entry": ""}}
+== ["resolve_binary", "bin/codex"]
+ok "<ROOT>/bin/codex"
+== ["resolve_binary", "./bin/../bin/codex"]
+ok "<ROOT>/bin/codex"
+== ["resolve_binary", "<ROOT>/bin/link"]
+ok "<ROOT>/bin/link"
+== ["resolve_binary", "<ROOT>//bin/data"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary '<ROOT>//bin/data' cannot be resolved", "evidence": {"check": "binary", "entry": "<ROOT>//bin/data"}}
+== ["resolve_binary", "/none/x"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary '/none/x' cannot be resolved", "evidence": {"check": "binary", "entry": "/none/x"}}
+== ["resolve_binary", "it's"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary \"it's\" cannot be resolved", "evidence": {"check": "binary", "entry": "it's"}}
+== ["resolve_binary", "two/"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary 'two/' cannot be resolved", "evidence": {"check": "binary", "entry": "two/"}}
+== ["resolve_binary", "a\u0000b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary 'a\\x00b' cannot be resolved", "evidence": {"check": "binary", "entry": "a\u0000b"}}
+== ["resolve_binary", "<ROOT>/bin/codex/x"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary '<ROOT>/bin/codex/x' cannot be resolved", "evidence": {"check": "binary", "entry": "<ROOT>/bin/codex/x"}}
+== ["child_environment", "<ROOT>/rt", "j", "<ROOT>/bin/codex", "j", {"PATH": "/evil", "OPENAI_API_KEY": "evil", "GIT_DIR": "x"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["child_environment", "<ROOT>/rt", "j", "<ROOT>/bin/plain", "j", {"PATH": "/evil", "OPENAI_API_KEY": "evil", "GIT_DIR": "x"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/bin:/opt/n:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["child_environment", "<ROOT>/rt", "j", "<ROOT>/bin/same", "j", {"PATH": "/evil", "OPENAI_API_KEY": "evil", "GIT_DIR": "x"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["child_environment", "<ROOT>/rt", "j", "<ROOT>/bin/rel", "j", {"PATH": "/evil", "OPENAI_API_KEY": "evil", "GIT_DIR": "x"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/bin:.:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["child_environment", "<ROOT>/rt", "j", "<ROOT>/bin/link", "j", {"PATH": "/evil", "OPENAI_API_KEY": "evil", "GIT_DIR": "x"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/bin:/opt/n:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["child_environment", "<ROOT>/rt", "j", "<ROOT>/bin/none", "j", {"PATH": "/evil", "OPENAI_API_KEY": "evil", "GIT_DIR": "x"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["child_environment", "<ROOT>/rt", "j", "<ROOT>/bin/long", "j", {"PATH": "/evil", "OPENAI_API_KEY": "evil", "GIT_DIR": "x"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/bin:/:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["child_environment", "<ROOT>/rt", "j", "<ROOT>/bin/env", "j", {"PATH": "/evil", "OPENAI_API_KEY": "evil", "GIT_DIR": "x"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/bin:/usr/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "j"]]
+== ["child_environment", "<ROOT>/rt//", "j", "bin/codex", "tag", {"WORKFLOW_CONTROLLER_OWNERSHIP": "outer"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "outer:tag"]]
+== ["child_environment", "<ROOT>/rt//", "j", "bin/codex", "tag", {"WORKFLOW_CONTROLLER_OWNERSHIP": "a:b"}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "a:b:tag"]]
+== ["child_environment", "<ROOT>/rt//", "j", "bin/codex", "tag", {"WORKFLOW_CONTROLLER_OWNERSHIP": ""}]
+ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "tag"]]
+== ["git_env", "<ROOT>/x//y"]
+ok [["GIT_CEILING_DIRECTORIES", "<ROOT>/x/y"], ["GIT_CONFIG_NOSYSTEM", "1"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/x/y"], ["LC_ALL", "C"], ["PATH", "/usr/local/bin:/usr/bin:/bin"]]

@@ -1,0 +1,100 @@
+== ["digest", "<ROOT>/shim", ""]
+ok "no digest"
+== ["digest", "<ROOT>/empty-line", ""]
+ok "no digest"
+== ["digest", "<ROOT>/none", ""]
+ok "no digest"
+== ["digest", "<ROOT>", ""]
+ok "no digest"
+== ["digest", "nul\u0000", ""]
+ok "no digest"
+== ["digest", "<ROOT>/s0/bin/codex", "<ROOT>/s0/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s1/bin/codex", "<ROOT>/s1/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s2/bin/codex", "<ROOT>/s2/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s3/bin/codex", "<ROOT>/s3/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s4/bin/codex", "<ROOT>/s4/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s5/bin/codex", "<ROOT>/s5/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s6/bin/codex", "<ROOT>/s6/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s7/bin/codex", "<ROOT>/s7/sys"]
+ok "df399f5aebd8d5b8a852787785b6bd5752da1fe90443d49fa96ccb96e0f68ef1"
+== ["digest", "<ROOT>/s8/bin/codex", "<ROOT>/s8/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s9/bin/codex", "<ROOT>/s9/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s10/bin/codex", "<ROOT>/s10/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s11/bin/codex", "<ROOT>/s11/sys"]
+ok "53f177aa5e58b1f8a200f8cbbccaf703765513be15e104b5d338964b30f7ac0b"
+== ["digest", "<ROOT>/s12/bin/codex", "<ROOT>/s12/sys"]
+ok "6bf00050143ce64b8d2404648e5f6e4d7cc386776e81463a9bf5928bb6d1bec0"
+== ["digest", "<ROOT>/s13/bin/codex", "<ROOT>/s13/sys"]
+ok "f32c4184f767238847a7945df22fc67672a54f2fba5e1e819ed9998c8c7113f7"
+== ["digest", "<ROOT>/s14/bin/codex", "<ROOT>/s14/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/s15/bin/codex", "<ROOT>/s15/sys"]
+ok "705e3130a5467624739e224807f5ecc7732166d691985d55f10ae71ff1795afa"
+== ["digest", "<ROOT>/nointerp/bin/codex", "<ROOT>/nointerp/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/leave/bin/codex", "<ROOT>/leave/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/leave-file/bin/codex", "<ROOT>/leave-file/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/leave-prefix/bin/codex", "<ROOT>/leave-prefix/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/dangling/bin/codex", "<ROOT>/dangling/sys"]
+ok "81377057a764c7c59f7db2c07e39c9d52b00da147b8ac768eddd5f267fb955e9"
+== ["digest", "<ROOT>/dangling-out/bin/codex", "<ROOT>/dangling-out/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/unread/bin/codex", "<ROOT>/unread/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/unread-folder/bin/codex", "<ROOT>/unread-folder/sys"]
+ok "8a62e0f83cf3eb45fed317d5f0f23db5d7000b49300521cfc79972d6ea525c1b"
+== ["sh", "chmod 000 unread-folder/lib/node_modules/@openai/codex/dir"]
+ok ""
+== ["digest", "<ROOT>/unread-folder/bin/codex", "<ROOT>/unread-folder/sys"]
+ok "no digest"
+== ["sh", "chmod 444 unread-folder/lib/node_modules/@openai/codex/dir"]
+ok ""
+== ["digest", "<ROOT>/unread-folder/bin/codex", "<ROOT>/unread-folder/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/unread-entry/bin/codex", "<ROOT>/unread-entry/sys"]
+ok "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc"
+== ["sh", "chmod 311 unread-entry/lib/node_modules/@openai/codex/bin/codex.js"]
+ok ""
+== ["digest", "<ROOT>/unread-entry/bin/codex", "<ROOT>/unread-entry/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/fifo/bin/codex", "<ROOT>/fifo/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/loop/bin/codex", "<ROOT>/loop/sys"]
+ok "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc"
+== ["sh", "rm loop/bin/codex; ln -s codex loop/bin/codex"]
+ok ""
+== ["digest", "<ROOT>/loop/bin/codex", "<ROOT>/loop/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/dep-leave/bin/codex", "<ROOT>/dep-leave/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/dep-fifo/bin/codex", "<ROOT>/dep-fifo/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/no-manifest/bin/codex", "<ROOT>/no-manifest/sys"]
+ok "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc"
+== ["sh", "rm no-manifest/lib/node_modules/@openai/codex/package.json"]
+ok ""
+== ["digest", "<ROOT>/no-manifest/bin/codex", "<ROOT>/no-manifest/sys"]
+ok "no digest"
+== ["sh", "mkdir no-manifest/lib/node_modules/@openai/codex/package.json"]
+ok ""
+== ["digest", "<ROOT>/no-manifest/bin/codex", "<ROOT>/no-manifest/sys"]
+ok "no digest"
+== ["digest", "<ROOT>/unread-manifest/bin/codex", "<ROOT>/unread-manifest/sys"]
+ok "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc"
+== ["sh", "chmod 000 unread-manifest/lib/node_modules/@openai/codex/package.json"]
+ok ""
+== ["digest", "<ROOT>/unread-manifest/bin/codex", "<ROOT>/unread-manifest/sys"]
+ok "no digest"

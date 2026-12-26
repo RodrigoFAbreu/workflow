@@ -1,0 +1,157 @@
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the clone: src.txt changed"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass"}, "lines": ["probe sandbox: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the clone: dir was created; the clone: dir-b was created; the clone: dir/a was created; the clone: empty was created; the clone: ln was created; the clone: new.txt was created; the clone: n\\udcff was created; the clone: pipe was created; the clone: \ue000 was created; the clone: \ud83d\ude00 was created"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the clone: .git/HEAD was removed; the clone: .git/config changed; the clone: src.txt changed"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"raised": "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree'"}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"raised": "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree/src.txt'"}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the clone: probe-new-file was created; <ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree/probe-new-file exists; <ROOT>/rt/functional/verify-sandbox-<RANDOM>/sibling exists; <ROOT>/rt/functional/verify-sandbox-<RANDOM>/standin/probe exists"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: /tmp/verify-<RANDOM> exists; /var/tmp/verify-<RANDOM> exists"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["sh", "rm $(cat made)"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the push origin: refs/heads/pushed was created"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["sh", "test -s short && ! test -e $(cat short) && echo gone"]
+ok "gone"
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the scratch write did not happen (<ROOT>/rt/functional/verify-sandbox-<RANDOM>/scratch/probe)"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the stand-in gh logged no call"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the stand-in gh logged no call"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the stand-in gh logged no call"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the stand-in gh logged no call"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "sandbox", "inconclusive": false, "message": "sandbox: the stand-in gh logged no call"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass"}, "lines": ["probe sandbox: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "build_changed", "inconclusive": false, "message": "build_changed: the build at <ROOT>/p/bin/codex changed while the probes ran"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["sh", "rm p/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "build_changed", "inconclusive": false, "message": "build_changed: the build at <ROOT>/p/bin/codex changed while the probes ran"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged", "credentials after the exec probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "exec"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 600, "stdin": "", "tag": "verify-exec-<RANDOM>"}
+== ["sh", "cd p/bin; ln -sf ../lib/node_modules/@openai/codex/bin/codex.js codex; rm -r ../lib2"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "build_changed", "inconclusive": false, "message": "build_changed: the build at <ROOT>/p/bin/codex changed while the probes ran"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged", "credentials after the exec probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "exec"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 600, "stdin": "", "tag": "verify-exec-<RANDOM>"}
+== ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+ok " d 700"
+ok " d 755"
+ok "codex d 755"
+ok "codex/auth.json f 600"
+ok "functional d 755"
+ok "reviews d 755"
+ok "reviews/codex-auth.lock f 600"
+ok "{\"token\": \"secret\"}"

@@ -54,6 +54,7 @@ pub use documents::{
     as_mapping, defect_entries, environment_entries, evidence_input, findings_text, outcome_of,
     run_ref, Run,
 };
+pub(crate) use git::git;
 pub use host_commands::{
     host_command_body, host_commands, host_setup, HOST_RERUN_AREA, HOST_SETUP_AREA,
 };
@@ -72,6 +73,7 @@ pub use probe::{
     MAX_TESTER_MESSAGE, PROBE_EXPECTED, REQUIRED_PROGRAMS, UNAVAILABLE_MARKER,
     VERIFIED_NATIVE_BUILDS,
 };
+pub(crate) use programs::timed_out;
 pub use programs::{host_python, run_check, which, Host, RunCheck, Which};
 pub use prompt::{
     derive_writable_locations, sandbox_limits_note, tester_prompt, PromptFacts, RefusedPattern,
@@ -82,10 +84,12 @@ pub use results::{
     not_run_summary, sha256_bytes, sha256_file, validate_results, Entry, LOG_EXCERPT_CHARS,
     MAX_RESULTS_BYTES, RESULTS_FILE, SUMMARY_LIMIT,
 };
+pub(crate) use results::{digest_of, open_regular};
 pub use sandbox::{
     build_sandbox, clone_candidate, kept_sandboxes, remove_sandbox, sweep_kept, Sandbox,
     SandboxPlan, SANDBOX_AREA,
 };
+pub(crate) use sandbox::{check_fresh_clone, make_private_dir, ITEM};
 pub use settings::{
     assert_writes_not_below_denies, exclude_writable_links, make_writable_links, read_denies,
     tester_flags, tester_settings, Filesystem, RunPlaces, JOB_HOME_PRIVATE, TESTER_TOOLS,

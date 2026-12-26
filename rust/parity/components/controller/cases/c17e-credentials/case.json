@@ -1,0 +1,27 @@
+{
+  "id": "c17e-credentials",
+  "kind": "cli",
+  "note": "Credential dispositions and cleanup before recording.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-credentials/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "usage_probe_wrappers.scenes"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-credentials/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && gi
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok null
+== ["sh", "cd repo; git remote add origin x"]
+ok ""
+== ["local_origin_refs", "<ROOT>/none"]
+ok null
+== ["local_origin_refs", "repo"]
+raised "OSError: the origin <ROOT>/repo/x cannot be read: fatal: cannot change to '<ROOT>/repo/x': No such file or directory"
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '<ROOT>/origin.git'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok "refs/heads/main 7a5af4d622378bc0e09901fb19211b1b2eb0fe41"
+ok ""
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '../origin.git'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok "refs/heads/main 7a5af4d622378bc0e09901fb19211b1b2eb0fe41"
+ok ""
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '<ROOT>/origin.git/'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok "refs/heads/main 7a5af4d622378bc0e09901fb19211b1b2eb0fe41"
+ok ""
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://<ROOT>/origin.git'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok "refs/heads/main 7a5af4d622378bc0e09901fb19211b1b2eb0fe41"
+ok ""
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://localhost<ROOT>/origin.git'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok "refs/heads/main 7a5af4d622378bc0e09901fb19211b1b2eb0fe41"
+ok ""
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://otherhost<ROOT>/origin.git'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok "refs/heads/main 7a5af4d622378bc0e09901fb19211b1b2eb0fe41"
+ok ""
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://<ROOT>/an%20origin%2egit'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok "refs/heads/main 7a5af4d622378bc0e09901fb19211b1b2eb0fe41"
+ok ""
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://otherhost'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+raised "OSError: the origin file://otherhost names no absolute path"
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://<ROOT>/a%00b'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+raised "OSError: the origin file://<ROOT>/a%00b names a path with a NUL byte"
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://<ROOT>/gone.git'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+raised "OSError: the origin <ROOT>/gone.git cannot be read: fatal: cannot change to '<ROOT>/gone.git': No such file or directory"
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '<ROOT>/gone.git'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+raised "OSError: the origin <ROOT>/gone.git cannot be read: fatal: cannot change to '<ROOT>/gone.git': No such file or directory"
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'gone'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+raised "OSError: the origin <ROOT>/repo/gone cannot be read: fatal: cannot change to '<ROOT>/repo/gone': No such file or directory"
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'https://example.invalid/r.git'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok null
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'git@example.invalid:r.git'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok null
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '/a://b'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok null
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '/a:b'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+raised "OSError: the origin /a:b cannot be read: fatal: cannot change to '/a:b': No such file or directory"
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'a:b'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok null
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'ssh://x/y'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok null
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin ' '"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok null
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '  ../origin.git '"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok "refs/heads/main 7a5af4d622378bc0e09901fb19211b1b2eb0fe41"
+ok ""
+== ["sh", "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://'"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+raised "OSError: the origin file:// names no absolute path"
+== ["sh", "cd repo; git remote remove origin; git config remote.origin.url ''"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok null
+== ["sh", "rm -rf repo/.git/HEAD"]
+ok ""
+== ["local_origin_refs", "<ROOT>/repo"]
+ok null

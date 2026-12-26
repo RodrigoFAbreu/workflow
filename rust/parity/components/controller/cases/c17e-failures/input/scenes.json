@@ -1,0 +1,138 @@
+[
+  {
+    "id": "missing-program",
+    "codex_binary": "missing"
+  },
+  {
+    "id": "broken-program",
+    "codex_broken": true
+  },
+  {
+    "id": "missing-credentials",
+    "setup": {
+      "operator-codex/auth.json": null,
+      "operator-claude/.credentials.json": null
+    }
+  },
+  {
+    "id": "exit-failures",
+    "fake": {
+      "exec": {
+        "exit": 3,
+        "stderr": {
+          "hex": "20657272ff"
+        },
+        "stdout": "  then output "
+      },
+      "-p": {
+        "exit": 9,
+        "stderr": "\t\u001c",
+        "stdout": " "
+      }
+    }
+  },
+  {
+    "id": "no-reading",
+    "old_rollout": true,
+    "fake": {
+      "exec": {
+        "reading": false
+      },
+      "-p": {
+        "reading": false
+      }
+    }
+  },
+  {
+    "id": "tree-error",
+    "providers": [
+      "codex"
+    ],
+    "setup": {
+      "runtime/usage-probe/codex-000000000001/tree": "file"
+    }
+  },
+  {
+    "id": "oserror-from-runner",
+    "providers": [
+      "claude"
+    ],
+    "script": {
+      "-p": {
+        "error": "permission"
+      }
+    }
+  },
+  {
+    "id": "other-error-from-runner",
+    "providers": [
+      "claude"
+    ],
+    "script": {
+      "-p": {
+        "error": "value"
+      }
+    }
+  },
+  {
+    "id": "reading-error-before-failed-exit",
+    "providers": [
+      "claude"
+    ],
+    "fake": {
+      "-p": {
+        "exit": 9,
+        "stdout": "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"rateLimitType\":[]}}\n"
+      }
+    }
+  },
+  {
+    "id": "skip-reading-on-failed-exit",
+    "providers": [
+      "codex"
+    ],
+    "fake": {
+      "exec": {
+        "exit": 3,
+        "rollout": "{\"timestamp\":\"2023-11-14T22:13:20Z\",\"rate_limits\":{\"primary\":{\"window_minutes\":[]}}}\n"
+      }
+    }
+  },
+  {
+    "id": "nonzero-signal",
+    "providers": [
+      "claude"
+    ],
+    "fake": {
+      "-p": {
+        "reading": false,
+        "self_signal": 15
+      }
+    }
+  },
+  {
+    "id": "no-exit-code",
+    "providers": [
+      "claude"
+    ],
+    "script": {
+      "-p": {
+        "exit": null,
+        "stderr": "no exit"
+      }
+    }
+  },
+  {
+    "id": "tail-by-characters",
+    "providers": [
+      "claude"
+    ],
+    "script": {
+      "-p": {
+        "exit": 4,
+        "stdout": " beginööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööööø終 \n",
+        "stderr": "αβγ "
+      }
+    }
+  }
+]

@@ -1,0 +1,123 @@
+== ["harnesses"]
+ok [{"name": "codex", "verdict_family": "openai", "display": "Codex", "home_name": "codex-home", "credential_file": "auth.json", "credential_lock": "reviews/codex-auth.lock", "strip_paths": [".codex", ".agents/skills", ".agents/plugins", "AGENTS.override.md"], "default_binary": "codex", "system_dir": "/etc/codex", "keeps_sessions": true}, {"name": "claude", "verdict_family": "anthropic", "display": "Claude", "home_name": "claude-home", "credential_file": ".credentials.json", "credential_lock": "reviews/claude-auth.lock", "strip_paths": [".claude", ".mcp.json"], "default_binary": "claude", "system_dir": "/etc/claude-code", "keeps_sessions": false}]
+== ["harness", "codex"]
+ok "codex"
+== ["harness", "claude"]
+ok "claude"
+== ["harness", "it's"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "no review harness is registered as \"it's\"", "evidence": {"check": "harness", "entry": "it's", "registered": ["claude", "codex"]}}
+== ["harness", ""]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "no review harness is registered as ''", "evidence": {"check": "harness", "entry": "", "registered": ["claude", "codex"]}}
+== ["retry_changed_status", [], 2, "APPROVE"]
+ok false
+== ["retry_changed_status", [{"status": "REVISE"}], 2, "APPROVE"]
+ok true
+== ["retry_changed_status", [{"status": "REVISE"}], 1, "APPROVE"]
+ok false
+== ["retry_changed_status", [{"status": "REVISE"}], 2, "REVISE"]
+ok false
+== ["retry_changed_status", [{"status": null}], 2, "REVISE"]
+ok false
+== ["retry_changed_status", [{"status": "REVISE"}], 2, null]
+ok true
+== ["retry_changed_status", [{"status": "REVISE"}, {"status": "BLOCK"}], 2, "REVISE"]
+ok false
+== ["sh", "mkdir rt"]
+ok ""
+== ["retain_verdict", "<ROOT>/rt", "j", 1, "a\u00e9\n", "APPROVE", "pending"]
+ok {"attempt": 1, "sha256": "3861dc9bc835a3c290fb1650fe4d8c319d901d41c20e0bb6af00b037c33d2fc3", "status": "APPROVE", "disposition": "pending", "path": "reviews/j-verdict-1.md"}
+== ["retain_verdict", "<ROOT>/rt", "j", 1, "b", null, "returned"]
+ok {"attempt": 2, "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d", "status": null, "disposition": "returned", "path": "reviews/j-verdict-2.md"}
+== ["retain_verdict", "<ROOT>/rt", "j", 4, "c", null, "x"]
+ok {"attempt": 4, "sha256": "2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6", "status": null, "disposition": "x", "path": "reviews/j-verdict-4.md"}
+== ["sh", "cd rt/reviews; mkdir j-verdict-5.md; ln -s none j-verdict-6.md; tail -n +1 j-verdict-[1-4].md; stat -c '%a %n' . j-verdict-1.md"]
+ok "==> j-verdict-1.md <=="
+ok "a\u00e9"
+ok ""
+ok "==> j-verdict-2.md <=="
+ok "b"
+ok "==> j-verdict-4.md <=="
+ok "c755 ."
+ok "644 j-verdict-1.md"
+ok ""
+== ["retain_verdict", "<ROOT>/rt", "j", 5, "d", null, "x"]
+ok {"attempt": 6, "sha256": "18ac3e7343f016890c510e93f935261169d9e3f565436429830faf0934f4f8e4", "status": null, "disposition": "x", "path": "reviews/j-verdict-6.md"}
+== ["sh", "chmod 500 rt/reviews"]
+ok ""
+== ["retain_verdict", "<ROOT>/rt", "j", 9, "e", "BLOCK", "x"]
+ok {"attempt": 9, "sha256": "3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea", "status": "BLOCK", "disposition": "x", "path": null, "write_error": "[Errno 13] Permission denied: '<ROOT>/rt/reviews/.j-verdict-9.md.<RANDOM>.tmp'"}
+== ["retain_verdict", "<ROOT>/rt", "j", 1, "e", "BLOCK", "x"]
+ok {"attempt": 3, "sha256": "3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea", "status": "BLOCK", "disposition": "x", "path": null, "write_error": "[Errno 13] Permission denied: '<ROOT>/rt/reviews/.j-verdict-3.md.<RANDOM>.tmp'"}
+== ["retain_verdict", "<ROOT>/none", "j", 1, "e", "BLOCK", "x"]
+ok {"attempt": 1, "sha256": "3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea", "status": "BLOCK", "disposition": "x", "path": "reviews/j-verdict-1.md"}
+== ["sh", "chmod 700 rt/reviews; find . | sort"]
+ok "."
+ok "./none"
+ok "./none/reviews"
+ok "./none/reviews/j-verdict-1.md"
+ok "./rt"
+ok "./rt/reviews"
+ok "./rt/reviews/j-verdict-1.md"
+ok "./rt/reviews/j-verdict-2.md"
+ok "./rt/reviews/j-verdict-4.md"
+ok "./rt/reviews/j-verdict-5.md"
+ok "./rt/reviews/j-verdict-6.md"
+ok "./rt/reviews/none"
+ok ""
+== ["retain_pending_verdict", "<ROOT>/rt", "j", 1]
+ok [{"attempt": 1, "sha256": "3861dc9bc835a3c290fb1650fe4d8c319d901d41c20e0bb6af00b037c33d2fc3", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/j-verdict-1.md"}, {"attempt": 2, "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/j-verdict-2.md"}, {"attempt": 4, "sha256": "2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/j-verdict-4.md"}, {"attempt": 6, "sha256": "18ac3e7343f016890c510e93f935261169d9e3f565436429830faf0934f4f8e4", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/j-verdict-6.md"}]
+== ["retain_pending_verdict", "<ROOT>/rt", "none", 1]
+ok []
+== ["retain_pending_verdict", "<ROOT>/absent", "j", 1]
+ok []
+== ["sh", "mkdir -p rt/reviews/p1; printf 'Status: APPROVE\\n' > rt/reviews/p1/verdict.md"]
+ok ""
+== ["retain_pending_verdict", "<ROOT>/rt", "p1", 2]
+ok [{"attempt": 1, "sha256": "3f85dfe011ef4d32e59b67b8c73b7da0b34c4bafd5978b9af0f2a71d8858968a", "status": "APPROVE", "disposition": "not-ingested: interrupted", "path": "reviews/p1-verdict-1.md"}]
+== ["retain_pending_verdict", "<ROOT>/rt", "p1", 1]
+ok [{"attempt": 1, "sha256": "3f85dfe011ef4d32e59b67b8c73b7da0b34c4bafd5978b9af0f2a71d8858968a", "status": "APPROVE", "disposition": "not-ingested: interrupted", "path": "reviews/p1-verdict-1.md"}]
+== ["sh", "ls rt/reviews | grep '^p1-' || true"]
+ok "p1-verdict-1.md"
+ok ""
+== ["sh", "mkdir -p rt/reviews/p2; printf 'words\\nStatus: maybe\\n Status: BLOCK\\n## Next\\nStatus: APPROVE\\n' > rt/reviews/p2/verdict.md"]
+ok ""
+== ["retain_pending_verdict", "<ROOT>/rt", "p2", 2]
+ok [{"attempt": 1, "sha256": "1dd757d9e19e90bda1d3446b2062a6231369f7edea9e4a0daf1973d3b8e951d5", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/p2-verdict-1.md"}]
+== ["retain_pending_verdict", "<ROOT>/rt", "p2", 1]
+ok [{"attempt": 1, "sha256": "1dd757d9e19e90bda1d3446b2062a6231369f7edea9e4a0daf1973d3b8e951d5", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/p2-verdict-1.md"}]
+== ["sh", "ls rt/reviews | grep '^p2-' || true"]
+ok "p2-verdict-1.md"
+ok ""
+== ["sh", "mkdir -p rt/reviews/p3; printf '  \\n' > rt/reviews/p3/verdict.md"]
+ok ""
+== ["retain_pending_verdict", "<ROOT>/rt", "p3", 2]
+ok []
+== ["retain_pending_verdict", "<ROOT>/rt", "p3", 1]
+ok []
+== ["sh", "ls rt/reviews | grep '^p3-' || true"]
+ok ""
+== ["sh", "mkdir -p rt/reviews/p4; printf '\\377' > rt/reviews/p4/verdict.md"]
+ok ""
+== ["retain_pending_verdict", "<ROOT>/rt", "p4", 2]
+ok []
+== ["retain_pending_verdict", "<ROOT>/rt", "p4", 1]
+ok []
+== ["sh", "ls rt/reviews | grep '^p4-' || true"]
+ok ""
+== ["sh", "mkdir -p rt/reviews/p5; printf 'Status:\\tREVISE \\r\\nStatus: BLOCK\\r\\n' > rt/reviews/p5/verdict.md"]
+ok ""
+== ["retain_pending_verdict", "<ROOT>/rt", "p5", 2]
+ok [{"attempt": 1, "sha256": "7340b00b96380cdc55f0b117bf2f817b554640b722db17eb7dcdb93491a61f95", "status": "REVISE", "disposition": "not-ingested: interrupted", "path": "reviews/p5-verdict-1.md"}]
+== ["retain_pending_verdict", "<ROOT>/rt", "p5", 1]
+ok [{"attempt": 1, "sha256": "7340b00b96380cdc55f0b117bf2f817b554640b722db17eb7dcdb93491a61f95", "status": "REVISE", "disposition": "not-ingested: interrupted", "path": "reviews/p5-verdict-1.md"}]
+== ["sh", "ls rt/reviews | grep '^p5-' || true"]
+ok "p5-verdict-1.md"
+ok ""
+== ["sh", "cd rt/reviews; printf 'Status: BLOCK\\377' > u-verdict-01.md; echo 2 > u-verdict-10.md; echo 3 > u-verdict-2.md; echo 4 > u-verdict-\u0663.md; echo 5 > u-verdict--1.md; echo 6 > u-verdict-1.txt; echo 7 > u-verdict-7.md; chmod 000 u-verdict-7.md; echo 8 > \"$(printf 'u-verdict-\\377.md')\""]
+ok ""
+== ["retain_pending_verdict", "<ROOT>/rt", "u", 2]
+ok [{"attempt": 1, "sha256": "55baa0a7b3008c02dcc25fb898e6eb8c9c64f107b4d29d0787a8fb17d94013b8", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/u-verdict-01.md"}, {"attempt": 10, "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/u-verdict-10.md"}, {"attempt": 2, "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/u-verdict-2.md"}, {"attempt": 3, "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d", "status": null, "disposition": "not-ingested: interrupted", "path": "reviews/u-verdict-\u0663.md"}]
+== ["sh", "echo 9 > rt/reviews/v-verdict-\u00b2.md"]
+ok ""
+== ["retain_pending_verdict", "<ROOT>/rt", "v", 1]
+raised "ValueError: invalid literal for int() with base 10: '\u00b2'"

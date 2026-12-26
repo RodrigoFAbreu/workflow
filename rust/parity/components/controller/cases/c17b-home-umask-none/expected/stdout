@@ -1,0 +1,15 @@
+== ["build_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "j"}, "<ROOT>/op"]
+ok "fbf7612302afd65c06009618d5144fcb3957387bd75bd9b9d232a27293d9c072"
+== ["sh", "cd <ROOT>/rt && find . -printf '%y %m %p\\n' | sort"]
+ok "d 700 ./reviews/j/tmp"
+ok "d 777 ."
+ok "d 777 ./reviews"
+ok "d 777 ./reviews/j"
+ok "d 777 ./reviews/j/claude-home"
+ok "d 777 ./reviews/j/home"
+ok "d 777 ./reviews/j/<HOME>/.cache"
+ok "d 777 ./reviews/j/<HOME>/.config"
+ok "d 777 ./reviews/j/<HOME>/.local"
+ok "d 777 ./reviews/j/<HOME>/.local/state"
+ok "f 600 ./reviews/j/claude-home/.credentials.json"
+ok ""

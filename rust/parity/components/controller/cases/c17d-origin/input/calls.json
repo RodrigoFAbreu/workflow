@@ -1,0 +1,210 @@
+{
+ "umask": "022",
+ "files": [],
+ "calls": [
+  [
+   "sh",
+   "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && git add -A && git commit -q -m init && git clone -q --bare . ../origin.git && git clone -q --bare . '../an origin.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x"
+  ],
+  [
+   "local_origin_refs",
+   "$root/none"
+  ],
+  [
+   "local_origin_refs",
+   "repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '$root/origin.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '../origin.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '$root/origin.git/'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://$root/origin.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://localhost$root/origin.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://otherhost$root/origin.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://$root/an%20origin%2egit'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://otherhost'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://$root/a%00b'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://$root/gone.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '$root/gone.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'gone'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'https://example.invalid/r.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'git@example.invalid:r.git'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '/a://b'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '/a:b'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'a:b'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'ssh://x/y'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin ' '"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin '  ../origin.git '"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote add origin x 2>/dev/null; git remote set-url origin 'file://'"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "cd repo; git remote remove origin; git config remote.origin.url ''"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ],
+  [
+   "sh",
+   "rm -rf repo/.git/HEAD"
+  ],
+  [
+   "local_origin_refs",
+   "$root/repo"
+  ]
+ ]
+}

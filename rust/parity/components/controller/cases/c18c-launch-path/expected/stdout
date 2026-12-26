@@ -1,0 +1,46 @@
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/app.py; git add -A; git commit -q -m one; git init -q --bar
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["launch", {"binary": "codex"}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: []
+  refused: []
+  tester_message: "All flows ran."
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["launch", {"binary": "none"}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary 'none' cannot be resolved", "evidence": {"cause": "no_binary"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok ""

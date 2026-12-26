@@ -1,0 +1,96 @@
+# Slice C17, first half: `controller/review.py` up to `RunResult`: the verdict, the prompts, the copy
+# of the worktree, the snapshot, the environment, the command line, the private home, the composed
+# configuration and the way back of the credentials. The `c17a-*` parity cases compare every value,
+# refusal and file.
+#
+# Left without a verdict:
+# - test_review.py::FakeLaunchTest: it has no verdict here.
+
+["test_review.py::BuildDirTest"]
+verdict = "exempt"
+reason = "it checks the build folder of the Python tests' own fixtures"
+
+["test_review.py::VerifyVerdictTest"]
+verdict = "mirrored"
+reason = "the exact header, every label wrong, missing or repeated, the statuses, the manifest and seeded texts"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-verdict",
+    "rust/parity/components/controller/cases/c17a-headers",
+    "rust/parity/components/controller/cases/c17a-manifest",
+    "rust/parity/components/controller/cases/c17a-prompts",
+]
+
+["test_review.py::ChangesFileTest"]
+verdict = "mirrored"
+reason = "the verified file, every problem that leaves it out, fences and seeded texts"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-changes-file",
+    "rust/parity/components/controller/cases/c17a-section",
+]
+
+["test_review.py::RoundPromptTest"]
+verdict = "mirrored"
+reason = "both prompts for every round, role and changes path, byte by byte, with the pinned paragraphs"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-prompts",
+    "rust/parity/components/controller/cases/c17a-constants",
+    "rust/parity/components/controller/cases/c17a-changes-file",
+]
+
+["test_review.py::BriefPromptTest"]
+verdict = "mirrored"
+reason = "the default brief, an operator's brief, hostile briefs and the note, byte by byte, with the pinned paragraphs"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-prompts",
+    "rust/parity/components/controller/cases/c17a-constants",
+]
+
+["test_review.py::CopyTest"]
+verdict = "mirrored"
+reason = "the bytes, links, modes and exclusions of the copy, its private repository, a linked worktree and the settling"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-copy",
+    "rust/parity/components/controller/cases/c17a-copy-errors",
+    "rust/parity/components/controller/cases/c17a-copy-umask",
+    "rust/parity/components/controller/cases/c17a-settle",
+    "rust/crates/workflow-controller/tests/review.rs",
+]
+
+["test_review.py::GuardTest"]
+verdict = "mirrored"
+reason = "every kind of change between two snapshots, the excluded folder, and an index that is not written"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-snapshot",
+    "rust/parity/components/controller/cases/c17a-snapshot-exclude",
+    "rust/parity/components/controller/cases/c17a-snapshot-errors",
+    "rust/crates/workflow-controller/tests/review.rs",
+]
+
+["test_review.py::EnvironmentAndHomeTest"]
+verdict = "mirrored"
+reason = "the environment, the program and its interpreter, the private home and each entry of it, the system's files, the composed configuration and its layers"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-binary",
+    "rust/parity/components/controller/cases/c17a-binary-no-path",
+    "rust/parity/components/controller/cases/c17a-build-home",
+    "rust/parity/components/controller/cases/c17a-build-home-umask",
+    "rust/parity/components/controller/cases/c17a-check-home",
+    "rust/parity/components/controller/cases/c17a-transient-entry",
+    "rust/parity/components/controller/cases/c17a-outside-layers",
+    "rust/parity/components/controller/cases/c17a-effective",
+    "rust/parity/components/controller/cases/c17a-effective-seeded",
+    "rust/parity/components/controller/cases/c17a-layers",
+    "rust/parity/components/controller/cases/c17a-leaves",
+    "rust/parity/components/controller/cases/c17a-constants",
+]
+
+["test_review.py::CredentialTest"]
+verdict = "mirrored"
+reason = "each outcome of the way back, modes, links, and a change by another review under the lock"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-copy-back",
+    "rust/parity/components/controller/cases/c17a-copy-back-domain",
+    "rust/parity/components/controller/cases/c17a-copy-back-umask-000",
+    "rust/parity/components/controller/cases/c17a-copy-back-umask-077",
+    "rust/crates/workflow-controller/tests/review.rs",
+]

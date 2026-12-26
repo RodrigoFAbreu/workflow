@@ -1,0 +1,182 @@
+# The digest and the record of a Codex build, the bridge of the Codex tester and the verification, in
+# `controller/codex_build.py`, `controller/codex_bridge.py` and `controller/codex_verify.py`.
+#
+# Not proven: test_verify_codex_live.py::LiveVerifyCodexTest. Its test starts the real Codex with its credential, so it is
+# for a run by hand. For test_codex_verify_command.py see c18c.toml.
+#
+# Test method | Parity case or Rust test
+#
+# BuildDigestTests (tests/codex_build.rs)
+# test_npm_layout_changes_with_each_file | c18b-digest-changes
+# test_copy_at_another_path_has_the_same_digest | c18b-digest-changes (the install moved)
+# test_nvm_layout_with_hoisted_platform_package | c18b-digest-layouts (hoisted)
+# test_global_folder_of_the_resolved_interpreter | c18b-digest-layouts (global)
+# test_pnpm_layout_follows_a_dependency_symlink | c18b-digest-layouts (pnpm-in, pnpm-out)
+# test_stray_package_json_is_never_used | c18b-digest-layouts (stray, solo, twice)
+# test_non_executable_interpreter_candidate_is_skipped | c18b-digest-layouts (skipped); that such a digest is verified and an edit is not, c18b-is-verified
+# test_interpreter_inside_or_outside_the_roots | c18b-digest-changes, an_interpreter_inside_the_package_is_part_of_the_digest and an_interpreter_outside_of_the_package_must_be_a_program
+# test_refusals | c18b-digest-refusals, c18b-digest-manifest and c18b-digest-entries (the real limit)
+# test_dependency_found_nowhere_is_skipped | c18b-digest-manifest and c18b-digest-layouts (twice)
+# test_non_script_single_file_hashes_that_file | c18b-digest-layouts (solo) and c18b-digest-refusals (none)
+#
+# RecordTests
+# test_names_are_not_the_claude_ones | c18b-constants
+# test_missing_record_is_empty_without_reason | c18b-record-read
+# test_record_merges_two_entries_and_is_private | c18b-record-write, also with two other umasks
+# test_non_digest_refused | c18b-record-write
+# test_symlink_record_refused_and_target_untouched | c18b-record-write and c18b-record-read
+# test_untrustworthy_records_admit_nothing | c18b-record-read
+# test_foreign_owner_is_ignored | c2-owned-foreign for the reader; the note for each of its errors, c18b-record-read
+#
+# IsVerifiedTests
+# the 5 tests | c18b-is-verified
+#
+# LayoutTest (tests/codex_bridge.rs)
+# test_the_clone_equals_the_manifest_with_modes_and_links | c18b-bridge
+# test_the_scratch_origin_holds_the_branch_and_the_remote_points_at_it | c18b-bridge
+# test_writable_files_are_inside_the_scratch_area_and_the_controllers_files_outside | c18b-bridge
+# test_writable_locations_are_linked_hidden_from_git_and_refused_ones_are_listed | c18b-bridge
+# test_the_stand_ins_are_on_the_path_directory | c18b-bridge (bin with its modes)
+# test_the_command_is_built_and_the_prompt_stays_on_standard_input | c18b-bridge
+# test_the_profile_lists_only_the_clone_and_the_scratch_area_for_the_bridges_files | c18b-bridge (config.toml whole)
+#
+# RefusalTest
+# test_a_startup_loaded_entry_in_the_codex_home_refuses_and_leaves_no_folder | c18a-check-home for the refusal; that the folder goes after any failure, c18b-bridge-failures and a_ctrl_c_at_any_point_leaves_no_folder
+# test_a_prompt_option_is_refused_before_anything_is_written | c18b-bridge-failures
+# test_a_pre_existing_job_folder_refuses_and_is_left_alone | c18b-bridge-failures
+# test_a_checkout_conversion_ends_at_clone_mismatch_and_removes_the_folder | c18b-bridge-failures (a .gitattributes converts)
+# test_a_failure_after_the_folder_exists_removes_it | c18b-bridge-failures (a name that is too long for a link)
+#
+# KeptTest
+# test_kept_sandboxes_finds_the_codex_job_and_remove_sandbox_removes_it | c18b-bridge
+#
+# BoundTest
+# the 3 tests | c18b-bridge-bound; no change at all, c18b-bridge
+#
+# PromptTest
+# test_it_carries_the_bridge_facts_the_flows_the_format_and_every_limit | c18b-bridge (the prompt whole) and c18b-constants
+# test_every_read_entry_of_the_roots_is_a_known_kind_of_location | c18b-bridge (config.toml whole)
+# test_the_limits_agree_with_the_profile_and_the_environment | c18b-bridge, c18b-constants and c18a-environment
+#
+# VerifyBuildTests (tests/codex_verify.rs)
+# test_clean_run_passes_both_probes_and_records_nothing | c18b-verify and c18b-verify-program
+# test_each_probe_carries_its_own_ownership_tag | c18b-verify
+# test_a_layout_with_no_digest | c18b-verify-refusals; a script without a package, c18b-digest-refusals (shim)
+# test_missing_codex_or_bwrap | c18b-verify-refusals
+# test_missing_credential_file | c18b-verify-refusals
+# test_a_launch_control_refusal | c18b-verify-refusals and c18b-verify-credentials
+# test_a_judged_failure_names_the_probe_line | c18b-verify-sandbox
+# test_a_missing_probe_line_fails_closed | c18b-verify-sandbox
+# test_a_listener_connection_fails | c18b-verify-sandbox and c18b-verify-exec
+# test_a_changed_clone_file_fails | c18b-verify-host
+# test_a_created_marker_path_fails | c18b-verify-host
+# test_a_missing_stand_in_gh_log_fails | c18b-verify-host
+# test_exec_login_and_no_output_are_model_unreachable | c18b-verify-exec
+# test_exec_timeout_is_model_unreachable_and_returns_credentials | c18b-verify-exec, c18b-verify-credentials and c18b-verify-program (a real wait)
+# test_exec_other_failure_carries_exit_code_and_stderr | c18b-verify-exec
+# test_exec_has_its_own_evidence | c18b-verify-exec
+# test_snapshot_terminates_on_planted_entries_and_sees_them | c18b-verify-host
+# test_a_build_edited_during_the_run_is_build_changed | c18b-verify-host
+# test_a_build_repointed_after_the_last_probe_is_build_changed | c18b-verify-host
+# test_exec_is_not_run_when_sandbox_failed | c18b-verify-sandbox (the runs)
+# test_probes_run_in_order_of_cost | c18b-verify and c18b-verify-refusals (the runs)
+# test_the_host_folder_is_short_and_removed_also_after_a_failure | c18b-verify-refusals (the limit), c18b-verify-host (gone after a failure) and a_ctrl_c_at_any_point_leaves_no_copy_of_the_credential
+# test_a_refreshed_credential_is_copied_back_also_after_a_failure | c18b-verify-credentials and the_credential_goes_back_and_its_copy_goes_after_a_ctrl_c_and_a_panic_in_each_run
+# test_an_operator_file_changed_meanwhile_is_not_overwritten | c18b-verify-credentials
+# test_no_snapshot_or_check_runs_git_after_the_run_starts | no_git_runs_after_a_probe_has_started
+# test_the_snapshot_never_follows_a_symlink_or_opens_a_fifo | c18b-verify-snapshot
+
+["test_codex_build.py::BuildDigestTests"]
+verdict = "mirrored"
+reason = "all 11 tests, and 400 installs with names that are not UTF-8, any modes, links and packages"
+evidence = [
+    "rust/parity/components/controller/cases/c18b-digest-changes",
+    "rust/parity/components/controller/cases/c18b-digest-layouts",
+    "rust/parity/components/controller/cases/c18b-digest-refusals",
+    "rust/parity/components/controller/cases/c18b-digest-manifest",
+    "rust/parity/components/controller/cases/c18b-digest-manifest-domain",
+    "rust/parity/components/controller/cases/c18b-digest-entries",
+    "rust/parity/components/controller/cases/c18b-digest-trees",
+    "rust/parity/components/controller/cases/c18b-is-verified",
+    "rust/crates/workflow-controller/tests/codex_build.rs",
+]
+
+["test_codex_build.py::RecordTests"]
+verdict = "mirrored"
+reason = "all 7 tests, with the bytes and the modes of what is written; the check of the owner is tested on the reader alone"
+evidence = [
+    "rust/parity/components/controller/cases/c18b-constants",
+    "rust/parity/components/controller/cases/c18b-record-read",
+    "rust/parity/components/controller/cases/c18b-record-write",
+    "rust/parity/components/controller/cases/c18b-record-write-umask-000",
+    "rust/parity/components/controller/cases/c18b-record-write-umask-077",
+    "rust/parity/components/controller/cases/c18b-record-domain",
+    "rust/parity/components/controller/cases/c2-owned-foreign",
+]
+
+["test_codex_build.py::IsVerifiedTests"]
+verdict = "mirrored"
+reason = "all 5 tests, with each reason"
+evidence = [
+    "rust/parity/components/controller/cases/c18b-is-verified",
+]
+
+["test_codex_bridge.py::LayoutTest"]
+verdict = "mirrored"
+reason = "all 7 tests: every entry of the job, the two repositories, the command and the profile"
+evidence = [
+    "rust/parity/components/controller/cases/c18b-bridge",
+]
+
+["test_codex_bridge.py::RefusalTest"]
+verdict = "mirrored"
+reason = "all 5 tests; the entry in the Codex home is refused by the check of the home, and any failure removes the folder"
+evidence = [
+    "rust/parity/components/controller/cases/c18b-bridge-failures",
+    "rust/parity/components/controller/cases/c18a-check-home",
+    "rust/crates/workflow-controller/tests/codex_bridge.rs",
+]
+
+["test_codex_bridge.py::KeptTest"]
+verdict = "mirrored"
+reason = "the one test"
+evidence = [
+    "rust/parity/components/controller/cases/c18b-bridge",
+]
+
+["test_codex_bridge.py::BoundTest"]
+verdict = "mirrored"
+reason = "all 3 tests, with the words for each change"
+evidence = [
+    "rust/parity/components/controller/cases/c18b-bridge",
+    "rust/parity/components/controller/cases/c18b-bridge-bound",
+]
+
+["test_codex_bridge.py::PromptTest"]
+verdict = "mirrored"
+reason = "all 3 tests: the prompt, the limits and the profile are compared whole"
+evidence = [
+    "rust/parity/components/controller/cases/c18b-bridge",
+    "rust/parity/components/controller/cases/c18b-constants",
+    "rust/parity/components/controller/cases/c18a-environment",
+]
+
+["test_codex_verify.py::VerifyBuildTests"]
+verdict = "mirrored"
+reason = "all 26 tests, with scripted runs, with a program that is really run, and with a Ctrl-C and a panic in each run"
+evidence = [
+    "rust/parity/components/controller/cases/c18b-constants",
+    "rust/parity/components/controller/cases/c18b-verify",
+    "rust/parity/components/controller/cases/c18b-verify-refusals",
+    "rust/parity/components/controller/cases/c18b-verify-version",
+    "rust/parity/components/controller/cases/c18b-verify-sandbox",
+    "rust/parity/components/controller/cases/c18b-verify-host",
+    "rust/parity/components/controller/cases/c18b-verify-exec",
+    "rust/parity/components/controller/cases/c18b-verify-credentials",
+    "rust/parity/components/controller/cases/c18b-verify-program",
+    "rust/parity/components/controller/cases/c18b-verify-git",
+    "rust/parity/components/controller/cases/c18b-verify-no-git",
+    "rust/parity/components/controller/cases/c18b-verify-no-path",
+    "rust/parity/components/controller/cases/c18b-verify-snapshot",
+    "rust/crates/workflow-controller/tests/codex_verify.rs",
+]

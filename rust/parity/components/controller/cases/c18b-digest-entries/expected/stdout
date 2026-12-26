@@ -1,0 +1,22 @@
+== ["digest", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok "d23df81c269e8f04883078e70246882a86675570481086178092c3408abf36bc"
+== ["sh", "mkdir a/lib/node_modules/@openai/codex/m; cd a/lib/node_modules/@openai/codex/m; seq 1 19995 | xargs touch"]
+ok ""
+== ["digest", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok "no digest"
+== ["sh", "touch a/lib/node_modules/@openai/codex/m/19996"]
+ok ""
+== ["digest", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok "no digest"
+== ["sh", "rm a/lib/node_modules/@openai/codex/m/19996; ln -s 1 a/lib/node_modules/@openai/codex/m/19996"]
+ok ""
+== ["digest", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok "no digest"
+== ["sh", "rm a/lib/node_modules/@openai/codex/m/19996; mkdir a/lib/node_modules/@openai/codex/m/19996"]
+ok ""
+== ["digest", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok "no digest"
+== ["sh", "touch a/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/x"]
+ok ""
+== ["digest", "<ROOT>/a/bin/codex", "<ROOT>/a/sys"]
+ok "no digest"

@@ -1,0 +1,174 @@
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, null]
+== ["sh", "cat r/0 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not valid JSON (Expecting value: line 1 column 1 (char 0))"]
+== ["sh", "cat r/1 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not valid JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))"]
+== ["sh", "cat r/2 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/3 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/4 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/5 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/6 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/7 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"version": "1"}}, null]
+== ["sh", "cat r/8 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/9 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/10 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/11 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, null]
+== ["sh", "cat r/12 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {}}, null]
+== ["sh", "cat r/13 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/14 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/15 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/16 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/17 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not a schema_version 1 record"]
+== ["sh", "cat r/18 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "cat r/19 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "cat r/20 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "cat r/21 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "cat r/22 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef": {"b": 1, "a": [{"__float__": "1.5"}, "\u00e9"]}, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {}}, null]
+== ["sh", "cat r/23 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"x": 2}}, null]
+== ["sh", "cat r/24 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: an entry is not a SHA-256 digest with an object"]
+== ["sh", "cat r/25 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not valid JSON (Extra data: line 1 column 37 (char 36))"]
+== ["sh", "cat r/26 > rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not valid JSON (Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0))"]
+== ["sh", "cat r/bad > rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not valid JSON ('utf-8' codec can't decode byte 0xff in position 2: invalid start byte)"]
+== ["sh", "cat r/7 > rt/verified-codex-builds.json"]
+ok ""
+== ["sh", "chmod 660 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: <ROOT>/rt/verified-codex-builds.json is writable by group or others"]
+== ["sh", "chmod 606 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: <ROOT>/rt/verified-codex-builds.json is writable by group or others"]
+== ["sh", "chmod 644 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"version": "1"}}, null]
+== ["sh", "chmod 400 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"version": "1"}}, null]
+== ["sh", "chmod 000 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: [Errno 13] Permission denied: '<ROOT>/rt/verified-codex-builds.json'"]
+== ["sh", "chmod 700 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"version": "1"}}, null]
+== ["sh", "chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"version": "1"}}, null]
+== ["read_verified", "rt"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"version": "1"}}, null]
+== ["read_verified", "<ROOT>/./rt//"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"version": "1"}}, null]
+== ["sh", "ln -s rt rt-link"]
+ok ""
+== ["read_verified", "<ROOT>/rt-link"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"version": "1"}}, null]
+== ["read_verified", "nul\u0000"]
+raised "ValueError: lstat: embedded null character in path"
+== ["sh", "ln rt/verified-codex-builds.json rt/hard"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"version": "1"}}, null]
+== ["sh", "mv rt/verified-codex-builds.json rt/other; ln -s other rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: [Errno 40] Too many levels of symbolic links: '<ROOT>/rt/verified-codex-builds.json'"]
+== ["sh", "ln -sf none rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: [Errno 40] Too many levels of symbolic links: '<ROOT>/rt/verified-codex-builds.json'"]
+== ["sh", "ln -sf verified-codex-builds.json rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: [Errno 40] Too many levels of symbolic links: '<ROOT>/rt/verified-codex-builds.json'"]
+== ["sh", "rm rt/verified-codex-builds.json; mkdir rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: <ROOT>/rt/verified-codex-builds.json is not a regular file"]

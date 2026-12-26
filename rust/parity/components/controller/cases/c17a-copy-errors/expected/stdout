@@ -1,0 +1,74 @@
+== ["sh", "mkdir a; cd a; echo 1 > a; echo 2 > b; echo 3 > c; chmod 000 b"]
+ok ""
+== ["build_copy", "a", "rt", "a"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/a/b'"
+== ["sh", "find rt/reviews/a -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "tree d 755 "
+ok "tree/a f 644 "
+ok ""
+== ["sh", "mkdir b; cd b; mkdir a b c; echo 1 > a/x; echo 1 > c/x; chmod 000 b"]
+ok ""
+== ["build_copy", "b", "rt", "b"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/b/b'"
+== ["sh", "find rt/reviews/b -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "tree d 755 "
+ok "tree/a d 755 "
+ok "tree/a/x f 644 "
+ok "tree/b d 700 "
+ok ""
+== ["sh", "mkdir c; cd c; mkdir x; ln -s x .agents; echo 1 > x/skills; mkdir y; ln -s y .codex"]
+ok ""
+== ["build_copy", "c", "rt", "c"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to remove rt/reviews/c/tree/.agents/skills -- <ROOT>/rt/reviews/c/tree/.agents is a symbolic link", "evidence": {"path": "rt/reviews/c/tree/.agents/skills", "root": "rt", "link": "<ROOT>/rt/reviews/c/tree/.agents"}}
+== ["sh", "find rt/reviews/c -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "tree d 755 "
+ok "tree/.agents l 777 x"
+ok "tree/x d 755 "
+ok "tree/x/skills f 644 "
+ok "tree/y d 755 "
+ok ""
+== ["sh", "mkdir c2; cd c2; mkdir y; echo 1 > y/keep; ln -s y .codex; ln -s /none AGENTS.override.md"]
+ok ""
+== ["build_copy", "c2", "rt", "c2"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/reviews/c2/tree/AGENTS.override.md -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/reviews/c2/tree/AGENTS.override.md", "root": "<ROOT>/rt"}}
+== ["sh", "cd rt/reviews/c2/tree; find . -path ./.git -prune -o -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "AGENTS.override.md l 777 /none"
+ok "y d 755 "
+ok "y/keep f 644 "
+ok ""
+== ["sh", "mkdir d; cd d; echo 1 > a; mkdir -p ../rt/reviews/d/tree; echo garbage > ../rt/reviews/d/tree/.git"]
+ok ""
+== ["build_copy", "d", "rt", "d"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "could not make the review copy's private repository", "evidence": {"check": "copy", "value": "fatal: invalid gitfile format: <ROOT>/rt/reviews/d/tree/.git"}}
+== ["sh", "find rt/reviews/d -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "tree d 755 "
+ok "tree/.git f 644 "
+ok "tree/a f 644 "
+ok ""
+== ["sh", "mkdir empty; mkdir -p out rx; ln -s ../../out rx/reviews"]
+ok ""
+== ["build_copy", "empty", "rt", "e"]
+ok "<ROOT>/rt/reviews/e/tree"
+== ["sh", "git -C rt/reviews/e/tree log --format=%s"]
+ok "review copy"
+ok ""
+== ["build_copy", "empty", "rx", "e"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write rx/reviews/e/tree -- it is outside the permitted root <ROOT>/rx", "evidence": {"path": "rx/reviews/e/tree", "root": "<ROOT>/rx"}}
+== ["sh", "ls -A out"]
+ok ""
+== ["sh", "mkdir -p out2 ry; ln -s ../out2 ry/reviews"]
+ok ""
+== ["build_copy", "empty", "ry", "e"]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write ry/reviews/e/tree -- it is outside the permitted root <ROOT>/ry", "evidence": {"path": "ry/reviews/e/tree", "root": "<ROOT>/ry"}}
+== ["sh", "mkdir -p rz/reviews; chmod 500 rz/reviews"]
+ok ""
+== ["build_copy", "empty", "rz", "e"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rz/reviews/e'"
+== ["sh", "mkdir n; : > \"$(printf 'n/x\\377')\"; ln -s \"$(printf 't\\377')\" n/l"]
+ok ""
+== ["build_copy", "n", "rt", "n"]
+ok "<ROOT>/rt/reviews/n/tree"
+== ["sh", "git -C rt/reviews/n/tree ls-files"]
+ok "l"
+ok "\"x\\377\""
+ok ""

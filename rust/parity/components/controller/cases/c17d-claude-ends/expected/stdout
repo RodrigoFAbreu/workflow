@@ -1,0 +1,598 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && gi
+ok ""
+== ["sh", "cat > cbin/run <<'END'\ninit; exit 0\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "no-result", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "empty"
+  credentials: "unchanged"
+  detail: "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\", \"tools\": [\"Glob\", \"Grep\", \"Read\"], \"mcp_servers\": [], \"model\": \"claude-opus-5-5\", \"permissionMode\": \"dontAsk\", \"slash_commands\": [], \"apiKeySource\": \"none\", \"skills\": [], \"plugins\": []}"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; result \"\" \"\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "empty", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "empty"
+  credentials: "unchanged"
+  detail: "ds\": [], \"apiKeySource\": \"none\", \"skills\": [], \"plugins\": []}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"result\": \"\", \"total_cost_usd\": 0.5, \"usage\": {\"input_tokens\": 3, \"output_tokens\": 4, \"cache_read_input_tokens\": 5, \"cache_creation_input_tokens\": 6}, \"num_turns\": 2, \"duration_ms\": 10, \"duration_api_ms\": 9, \"modelUsage\": {\"claude-opus-5-5\": {\"inputTokens\": 1, \"costUSD\": 0.1}}}"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning_unknown: true
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; result \"$(verdict APPROVE)\"; echo problem >&2; exit 3\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "failed-verdict", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: ": 3\\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\\nReviewer model: anthropic/claude-opus-5-5\\n\\n## Blocking findings\\n\\nNone.\\n\", \"total_cost_usd\": 0.5, \"usage\": {\"input_tokens\": 3, \"output_tokens\": 4, \"cache_read_input_tokens\": 5, \"cache_creation_input_tokens\": 6}, \"num_turns\": 2, \"duration_ms\": 10, \"duration_api_ms\": 9, \"modelUsage\": {\"claude-opus-5-5\": {\"inputTokens\": 1, \"costUSD\": 0.1}}}\nproblem"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "ee96e88b7ea62e5e9c60ce174ec288439da28113ed4de1d77db630d8242b1ecd", "status": "APPROVE", "disposition": "not-ingested: exit 3", "path": "reviews/failed-verdict-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning_unknown: true
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\necho \"  not started  \" >&2; exit 1\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "failed", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: "not started"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; window five_hour allowed 1900000000 0.25; window five_hour rejected 1900000000; result \"You have hit your limit\" \"\" true; exit 1\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "limit", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "limit"
+  credentials: "unchanged"
+  detail: "Claude reported a limit (five_hour, resets at 1900000000)"
+  readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  first_readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  verdicts: []
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning_unknown: true
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./limit"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\nresult \"$(verdict APPROVE)\" \"$thought\"\nexit 3\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "no-init-failed", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: "REVIEW\\nReviewer model: anthropic/claude-opus-5-5\\n\\n## Blocking findings\\n\\nNone.\\n\", \"total_cost_usd\": 0.5, \"usage\": {\"input_tokens\": 3, \"output_tokens\": 4, \"cache_read_input_tokens\": 5, \"cache_creation_input_tokens\": 6, \"output_tokens_details\": {\"thinking_tokens\": 7}}, \"num_turns\": 2, \"duration_ms\": 10, \"duration_api_ms\": 9, \"modelUsage\": {\"claude-opus-5-5\": {\"inputTokens\": 1, \"costUSD\": 0.1}}}"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "ee96e88b7ea62e5e9c60ce174ec288439da28113ed4de1d77db630d8242b1ecd", "status": "APPROVE", "disposition": "not-ingested: exit 3", "path": "reviews/no-init-failed-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./limit"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\nresult \"$(verdict APPROVE)\" \"$thought\"\nkill -9 $$\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "no-init-killed", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: "REVIEW\\nReviewer model: anthropic/claude-opus-5-5\\n\\n## Blocking findings\\n\\nNone.\\n\", \"total_cost_usd\": 0.5, \"usage\": {\"input_tokens\": 3, \"output_tokens\": 4, \"cache_read_input_tokens\": 5, \"cache_creation_input_tokens\": 6, \"output_tokens_details\": {\"thinking_tokens\": 7}}, \"num_turns\": 2, \"duration_ms\": 10, \"duration_api_ms\": 9, \"modelUsage\": {\"claude-opus-5-5\": {\"inputTokens\": 1, \"costUSD\": 0.1}}}"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "ee96e88b7ea62e5e9c60ce174ec288439da28113ed4de1d77db630d8242b1ecd", "status": "APPROVE", "disposition": "not-ingested: exit -9", "path": "reviews/no-init-killed-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./limit"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\nresult \"$(verdict APPROVE)\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "no-init", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "Claude's stream carries no init event, so its boundary cannot be checked", "evidence": {"check": "init", "entry": "init"}}}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./limit"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\nresult \"$(verdict APPROVE)\" \"$thought\"; sleep 100\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "no-init-late", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "timeout"
+  credentials: "unchanged"
+  detail: "the review passed its deadline"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./limit"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; result \"$(verdict APPROVE)\" \"$thought\"; sleep 100\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "late", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "timeout"
+  credentials: "unchanged"
+  detail: "the review passed its deadline"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./limit"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\nsleep 100\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "late-empty", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "timeout"
+  credentials: "unchanged"
+  detail: "the review passed its deadline"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./late-empty"
+ok "./limit"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Read\\\", \\\"Bash\\\"\"; window five_hour allowed 1900000000 0.25; result \"$(verdict APPROVE)\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "tools", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "Claude's init event reports tools = ['Bash', 'Read'], expected ['Glob', 'Grep', 'Read']", "evidence": {"check": "init", "entry": "tools"}}}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./late-empty"
+ok "./limit"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "./tools"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit \"\" claude-other; result \"$(verdict APPROVE)\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "model", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "Claude's init event reports model = 'claude-other', expected 'claude-opus-5-5'", "evidence": {"check": "init", "entry": "model"}}}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./late-empty"
+ok "./limit"
+ok "./model"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "./tools"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; result \"Overloaded\" \"\" true; exit 1\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "error", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: "Overloaded"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning_unknown: true
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./error"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./late-empty"
+ok "./limit"
+ok "./model"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "./tools"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\nrm $CLAUDE_CONFIG_DIR/.credentials.json; result \"Not logged in\" \"\" true; exit 1\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "not-logged-in", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "missing"
+  detail: "Not logged in"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning_unknown: true
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./error"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./late-empty"
+ok "./limit"
+ok "./model"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "./not-logged-in"
+ok "./tools"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; result \"$(verdict BLOCK)\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "block", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "BLOCK"
+  verdict: "# Review Decision\n\nStatus: BLOCK\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "BLOCK", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "57e0fa183de4f1619d8b576205a5276cc38e0b5a7f78e697b520ddbce5b80e49", "status": "BLOCK", "disposition": "returned", "path": "reviews/block-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./block"
+ok "./block-verdict-1.md"
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./error"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./late-empty"
+ok "./limit"
+ok "./model"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "./not-logged-in"
+ok "./tools"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; result \"$(verdict APPROVE)\" \"$thought\"\necho x > $here/../repo/b\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "changed", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "changed"
+  credentials: "unchanged"
+  detail: "changed during the review: status, file:b"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "ee96e88b7ea62e5e9c60ce174ec288439da28113ed4de1d77db630d8242b1ecd", "status": "APPROVE", "disposition": "void: the repository or the state identity changed", "path": "reviews/changed-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./block"
+ok "./block-verdict-1.md"
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./error"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./late-empty"
+ok "./limit"
+ok "./model"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "./not-logged-in"
+ok "./tools"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "rm repo/b"]
+ok ""
+== ["sh", "cat > cbin/run <<'END'\ninit; result \"$(verdict APPROVE)\" \"$thought\"\nprintf '%s' '{\"claudeAiOauth\": {\"accessToken\": \"new\"}}' > $CLAUDE_CONFIG_DIR/.credentials.json\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "refreshed", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "copied"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "ee96e88b7ea62e5e9c60ce174ec288439da28113ed4de1d77db630d8242b1ecd", "status": "APPROVE", "disposition": "returned", "path": "reviews/refreshed-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./block"
+ok "./block-verdict-1.md"
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./error"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./late-empty"
+ok "./limit"
+ok "./model"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "./not-logged-in"
+ok "./refreshed"
+ok "./refreshed-verdict-1.md"
+ok "./tools"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"new\"}}"
+== ["launch_review", {"job_id": "spawn-stop", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"raised": "KeyboardInterrupt: "}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./block"
+ok "./block-verdict-1.md"
+ok "./changed"
+ok "./changed-verdict-1.md"
+ok "./claude-auth.lock"
+ok "./empty"
+ok "./error"
+ok "./failed"
+ok "./failed-verdict"
+ok "./failed-verdict-verdict-1.md"
+ok "./late"
+ok "./late-empty"
+ok "./limit"
+ok "./model"
+ok "./no-init"
+ok "./no-init-failed"
+ok "./no-init-failed-verdict-1.md"
+ok "./no-init-killed"
+ok "./no-init-killed-verdict-1.md"
+ok "./no-init-late"
+ok "./no-result"
+ok "./not-logged-in"
+ok "./refreshed"
+ok "./refreshed-verdict-1.md"
+ok "./spawn-stop"
+ok "./tools"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"new\"}}"

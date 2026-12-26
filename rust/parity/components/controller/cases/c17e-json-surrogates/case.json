@@ -1,0 +1,28 @@
+{
+  "id": "c17e-json-surrogates",
+  "kind": "cli",
+  "note": "A lone surrogate in a complete configuration answer.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-json-surrogates/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "usage_probe_wrappers.scenes"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/usage_probe_wrappers.py",
+      "{COMPONENT}/cases/c17e-json-surrogates/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "defect": "DIV-CONTROLLER-USAGE-PROBE-SURROGATE"
+}

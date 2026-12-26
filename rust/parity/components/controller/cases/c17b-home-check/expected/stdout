@@ -1,0 +1,76 @@
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "state"}]
+ok null
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "statedirs"}]
+ok null
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s0"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'settings.json'", "evidence": {"check": "home", "entry": "settings.json"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s1"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'settings.local.json'", "evidence": {"check": "home", "entry": "settings.local.json"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s2"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'CLAUDE.md'", "evidence": {"check": "home", "entry": "CLAUDE.md"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s3"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'commands'", "evidence": {"check": "home", "entry": "commands"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s4"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'agents'", "evidence": {"check": "home", "entry": "agents"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s5"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'skills'", "evidence": {"check": "home", "entry": "skills"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s6"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'hooks'", "evidence": {"check": "home", "entry": "hooks"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s7"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'plugins'", "evidence": {"check": "home", "entry": "plugins"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s8"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'rules'", "evidence": {"check": "home", "entry": "rules"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s9"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry '.mcp.json'", "evidence": {"check": "home", "entry": ".mcp.json"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s10"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'output-styles'", "evidence": {"check": "home", "entry": "output-styles"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "s11"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'keybindings.json'", "evidence": {"check": "home", "entry": "keybindings.json"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "u0"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry 'odd'", "evidence": {"check": "home", "entry": "odd"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "u1"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry 'Settings.json'", "evidence": {"check": "home", "entry": "Settings.json"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "u2"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry '.credentials.json.bak'", "evidence": {"check": "home", "entry": ".credentials.json.bak"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "u3"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry '\u00e9'", "evidence": {"check": "home", "entry": "\u00e9"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "u4"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry \"it's\"", "evidence": {"check": "home", "entry": "it's"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "u5"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry ' '", "evidence": {"check": "home", "entry": " "}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "order"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'CLAUDE.md'", "evidence": {"check": "home", "entry": "CLAUDE.md"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "order2"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry '\u00e9'", "evidence": {"check": "home", "entry": "\u00e9"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "h0"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's HOME holds the user-level Claude entry '.claude'", "evidence": {"check": "home", "entry": ".claude"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "h1"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's HOME holds the user-level Claude entry '.claude.json'", "evidence": {"check": "home", "entry": ".claude.json"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "h2"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's HOME holds the user-level Claude entry 'CLAUDE.md'", "evidence": {"check": "home", "entry": "CLAUDE.md"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "h3"}]
+ok null
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "h4"}]
+ok null
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "both"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry 'odd'", "evidence": {"check": "home", "entry": "odd"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "all"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's HOME holds the user-level Claude entry '.claude'", "evidence": {"check": "home", "entry": ".claude"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "absent"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home cannot be read: [Errno 2] No such file or directory: '<ROOT>/rt/reviews/absent/claude-home'", "evidence": {"check": "home", "source": "<ROOT>/rt/reviews/absent/claude-home"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "file"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home cannot be read: [Errno 20] Not a directory: '<ROOT>/rt/reviews/file/claude-home'", "evidence": {"check": "home", "source": "<ROOT>/rt/reviews/file/claude-home"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "shut"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home cannot be read: [Errno 13] Permission denied: '<ROOT>/rt/reviews/shut/claude-home'", "evidence": {"check": "home", "source": "<ROOT>/rt/reviews/shut/claude-home"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "dangling"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'hooks'", "evidence": {"check": "home", "entry": "hooks"}}
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "dangling2"}]
+ok null
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "nohome"}]
+ok null
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "a\u0000b"}]
+raised "ValueError: scandir: embedded null character in path"
+== ["sh", "cd <ROOT>/rt/reviews && mkdir -p b/home b/claude-home && touch \"$(printf 'b/claude-home/z\\377')\""]
+ok ""
+== ["check_claude_home", {"runtime_root": "<ROOT>/rt", "job_id": "b"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry 'z\\udcff'", "evidence": {"check": "home", "entry": "z\\udcff"}}

@@ -18,11 +18,12 @@
 #   tests/functional_sandbox.rs.
 # - SandboxPathTest: a test of the fake sandbox of Python's test suite.
 # - RunTest, UnavailableTest, SelectionErrorTest, OriginTest, ArgvAndSettingsTest and LayoutTest: they need the run
-#   itself (`review`).
+#   itself (`review`), see c17d.toml.
 #
 # Third part: the rerun on the host and the record of verified Claude builds (the `c16c-*` cases). Left without
 # a verdict in test_claude_build.py:
-# - LaunchTests and VerifyClaudeCommandTests: they need the run itself.
+# - LaunchTests: they need the run itself.
+# - VerifyClaudeCommandTests: see c18c.toml.
 
 ["test_functional_review.py::SectionTest"]
 verdict = "mirrored"

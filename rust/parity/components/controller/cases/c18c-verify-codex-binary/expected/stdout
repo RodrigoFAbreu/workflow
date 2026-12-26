@@ -1,0 +1,129 @@
+== ["sh", "mkdir other; cp -r p/lib p/bin other; echo other > other/lib/node_modules/@openai/codex/extra.txt"]
+ok ""
+== ["verify_codex", {"binary": "<ROOT>/other/bin/codex"}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/other/bin/codex
+  | digest: 90b06088dcfdf7e81eda79b100616eaf8a208e382a5dae8542abedce20ba7afb
+  | note: a launch runs <ROOT>/p/bin/codex (codex on PATH), which stays unverified until it is verified or PATH is changed
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: 90b06088dcfdf7e81eda79b100616eaf8a208e382a5dae8542abedce20ba7afb in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/other/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/other/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/other/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/other/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/other/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/other/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/other/bin/codex", "exec"], "timeout": 600}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-codex-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt rt/functional 2>/dev/null || true"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"90b06088dcfdf7e81eda79b100616eaf8a208e382a5dae8542abedce20ba7afb\": {"
+ok "      \"controller_version\": \"9.9.9\","
+ok "      \"probes\": {"
+ok "        \"exec\": \"pass\","
+ok "        \"sandbox\": \"pass\""
+ok "      },"
+ok "      \"verified_at\": \"TIME\","
+ok "      \"version\": \"codex-cli 9.9.9\""
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "rt:"
+ok "functional"
+ok "reviews"
+ok "verified-codex-builds.json"
+ok "verified-codex-builds.lock"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["verify_codex", {"binary": "<ROOT>/other/bin/codex"}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/other/bin/codex
+  | digest: 90b06088dcfdf7e81eda79b100616eaf8a208e382a5dae8542abedce20ba7afb
+  | note: a launch runs <ROOT>/p/bin/codex (codex on PATH), which stays unverified until it is verified or PATH is changed
+  | already verified: 90b06088dcfdf7e81eda79b100616eaf8a208e382a5dae8542abedce20ba7afb; not probed (--force probes again)
+== ["verify_codex", {"binary": "<ROOT>/p/bin/../bin/codex"}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["verify_codex", {"binary": "<ROOT>/p/bin/codex"}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | already verified: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c; not probed (--force probes again)
+== ["verify_codex", {"binary": "<ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js"}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | note: a launch runs <ROOT>/p/bin/codex (codex on PATH), which stays unverified until it is verified or PATH is changed
+  | already verified: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c; not probed (--force probes again)
+== ["verify_codex", {"binary": "<ROOT>/loose"}]
+ok ended {"refused": {"class": "ControllerError", "code": "CONTROLLER_ERROR", "message": "identity: <ROOT>/loose cannot be bound to a digest (the Codex build cannot be bound to a digest)", "evidence": {"raised_by": "cli.cmd_verify_codex"}}}
+  error: "identity: <ROOT>/loose cannot be bound to a digest (the Codex build cannot be bound to a digest)"
+  | codex: <ROOT>/loose
+== ["verify_codex", {"binary": "<ROOT>/plain"}]
+ok ended {"refused": {"class": "ControllerError", "code": "CONTROLLER_ERROR", "message": "host: the reviewer binary '<ROOT>/plain' cannot be resolved", "evidence": {"raised_by": "cli.cmd_verify_codex"}}}
+  error: "host: the reviewer binary '<ROOT>/plain' cannot be resolved"
+== ["verify_codex", {"binary": "none"}]
+ok ended {"refused": {"class": "ControllerError", "code": "CONTROLLER_ERROR", "message": "host: the reviewer binary 'none' cannot be resolved", "evidence": {"raised_by": "cli.cmd_verify_codex"}}}
+  error: "host: the reviewer binary 'none' cannot be resolved"
+== ["verify_codex", {"binary": "<ROOT>/none"}]
+ok ended {"refused": {"class": "ControllerError", "code": "CONTROLLER_ERROR", "message": "host: the reviewer binary '<ROOT>/none' cannot be resolved", "evidence": {"raised_by": "cli.cmd_verify_codex"}}}
+  error: "host: the reviewer binary '<ROOT>/none' cannot be resolved"
+== ["sh", "mv p/bin/codex p/bin/away"]
+ok ""
+== ["verify_codex", {}]
+ok ended {"refused": {"class": "ControllerError", "code": "CONTROLLER_ERROR", "message": "host: the reviewer binary 'codex' cannot be resolved", "evidence": {"raised_by": "cli.cmd_verify_codex"}}}
+  error: "host: the reviewer binary 'codex' cannot be resolved"
+== ["verify_codex", {"binary": "<ROOT>/p/bin/away"}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/away
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | note: a launch finds no codex on PATH (for example link the verified build there)
+  | already verified: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c; not probed (--force probes again)
+== ["verify_codex", {"binary": "<ROOT>/other/bin/codex", "force": true}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/other/bin/codex
+  | digest: 90b06088dcfdf7e81eda79b100616eaf8a208e382a5dae8542abedce20ba7afb
+  | note: a launch finds no codex on PATH (for example link the verified build there)
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: 90b06088dcfdf7e81eda79b100616eaf8a208e382a5dae8542abedce20ba7afb in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/other/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/other/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/other/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/other/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/other/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/other/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/other/bin/codex", "exec"], "timeout": 600}

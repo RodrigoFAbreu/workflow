@@ -1,0 +1,22 @@
+{
+  "digest": false,
+  "scenes": [
+    {"id": "resolver-refusal", "calls": [{"resolve": {"error": {"class": "ReviewLaunchRefusedError", "message": "codex cannot be resolved"}}}]},
+    {"id": "resolver-value", "calls": [{"resolve": {"error": {"class": "ValueError", "message": "can't find executable"}}}]},
+    {"id": "resolver-memory", "calls": [{"resolve": {"error": {"class": "MemoryError", "message": "no memory"}}}]},
+    {"id": "resolver-stale", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"resolve": {"error": {"class": "PermissionError", "message": "denied"}}}]},
+    {"id": "resolver-interrupt", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"resolve": {"error": {"class": "KeyboardInterrupt", "message": ""}}}]},
+    {"id": "permission", "calls": [{"run": {"error": {"class": "PermissionError", "message": "EACCES"}}}]},
+    {"id": "start-stale", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"run": {"error": {"class": "FileNotFoundError", "message": "fake executable"}}}]},
+    {"id": "runner-value", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"run": {"error": {"class": "ValueError", "message": "embedded null byte"}}}]},
+    {"id": "runner-runtime", "calls": [{"run": {"error": {"class": "RuntimeError", "message": "runner defect"}}}]},
+    {"id": "runner-refusal", "calls": [{"run": {"error": {"class": "ReviewLaunchRefusedError", "message": "runner refused"}}}]},
+    {"id": "runner-interrupt", "calls": [{"run": {"error": {"class": "KeyboardInterrupt", "message": ""}}}]},
+    {"id": "timeout", "calls": [{"run": {"exit_code": null, "timed_out": true}}]},
+    {"id": "timeout-beats-exit-and-output", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"run": {"exit_code": -9, "timed_out": true, "stdout": {"hex": "ff"}}}]},
+    {"id": "exit-beats-output", "calls": [{"run": {"exit_code": 2, "stdout": {"repeat": " ", "count": 1048577}}}]},
+    {"id": "no-exit-code", "calls": [{"run": {"exit_code": null}}]},
+    {"id": "negative-exit", "calls": [{"run": {"exit_code": -2}}]},
+    {"id": "stderr-ignored", "calls": [{"run": {"stderr": {"hex": "ff00fe"}}}]}
+  ]
+}

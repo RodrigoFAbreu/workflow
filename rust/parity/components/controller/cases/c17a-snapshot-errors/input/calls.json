@@ -1,0 +1,23 @@
+{"calls": [
+    ["snapshot", "0", "$root/none", {}],
+    ["snapshot", "0", "$root", {}],
+    ["sh", "mkdir e; cd e; git init -q -b main"],
+    ["snapshot", "0", "$root/e", {}],
+    ["sh", "mkdir repo; cd repo; git init -q -b main; echo a > a; git add -A; git commit -q -m init; mkdir fb; : > \"$(printf 'fb/x\\377')\"; : > fb/a; mkdir fb2; : > \"$(printf 'fb2/x\\377\\376')\"; git worktree add -q ../linked; git init -q ../sub"],
+    ["snapshot", "0", "$root/repo", {"feedback": "repo/fb"}],
+    ["snapshot", "0", "$root/repo", {"feedback": "repo/fb2"}],
+    ["snapshot", "0", "$root/linked", {}],
+    ["sh", "git -C linked config z.z 1"],
+    ["snapshot", "1", "$root/linked", {}],
+    ["compare", "0", "1"],
+    ["sh", "echo b > linked/b"],
+    ["snapshot", "2", "$root/linked/", {}],
+    ["compare", "1", "2"],
+    ["sh", "cd repo; echo '#!/bin/sh' > ../mon; echo 'echo ran >> $0.ran' >> ../mon; chmod 755 ../mon; git config core.fsmonitor \"$PWD/../mon\"; chmod 000 .git/config"],
+    ["snapshot", "0", "$root/repo", {}],
+    ["sh", "chmod 644 repo/.git/config"],
+    ["snapshot", "0", "$root/repo", {}],
+    ["sh", "ls -A . | grep ran || echo 'not run'"],
+    ["sh", "mkdir repo/dir; echo 1 > repo/dir/x; git -C repo add dir; chmod 000 repo/dir"],
+    ["snapshot", "3", "$root/repo", {}]
+]}

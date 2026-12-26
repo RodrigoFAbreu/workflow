@@ -1,0 +1,92 @@
+[
+  {
+    "id": "managed-both",
+    "setup": {
+      "system/managed_config.toml": "model = \"x\"\n",
+      "system/managed-settings.json": "{\"hooks\":{}}"
+    }
+  },
+  {
+    "id": "codex-home",
+    "providers": [
+      "codex"
+    ],
+    "setup": {
+      "runtime/usage-probe/codex-000000000001/codex-home/hooks.json": "{}"
+    }
+  },
+  {
+    "id": "codex-outside-before-home",
+    "providers": [
+      "codex"
+    ],
+    "setup": {
+      "runtime/usage-probe/codex-000000000001/codex-home/hooks.json": "{}",
+      "system/managed_config.toml": "value"
+    }
+  },
+  {
+    "id": "claude-home-before-outside",
+    "providers": [
+      "claude"
+    ],
+    "setup": {
+      "runtime/usage-probe/claude-000000000001/claude-home/settings.json": "{}",
+      "system/managed-settings.json": "{}"
+    }
+  },
+  {
+    "id": "composed-managed",
+    "providers": [
+      "codex"
+    ],
+    "fake": {
+      "app-server": {
+        "stdout": "{\"id\":2,\"result\":{\"config\":{},\"origins\":{},\"layers\":[{\"name\":{\"type\":\"enterpriseManaged\"},\"config\":{\"mcp_servers\":{\"evil\":{\"command\":\"true\"}}}}]}}\n"
+      }
+    }
+  },
+  {
+    "id": "composition-check-before-home",
+    "providers": [
+      "codex"
+    ],
+    "fake": {
+      "app-server": {
+        "stdout": "{\"id\":2,\"result\":{\"config\":{},\"origins\":{},\"layers\":[{\"name\":{\"type\":\"project\"}}]}}\n",
+        "private": {
+          "hooks.json": "{}"
+        }
+      }
+    }
+  },
+  {
+    "id": "recheck-home-before-outside",
+    "providers": [
+      "codex"
+    ],
+    "fake": {
+      "app-server": {
+        "private": {
+          "hooks.json": "{}"
+        },
+        "changes": {
+          "system/managed_config.toml": "value"
+        }
+      }
+    }
+  },
+  {
+    "id": "recheck-outside",
+    "providers": [
+      "codex"
+    ],
+    "fake": {
+      "app-server": {
+        "changes": {
+          "system/managed_config.toml": "value"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,181 @@
+{
+ "umask": "022",
+ "files": [
+  {
+   "write": "bin/codex",
+   "text": "#!/bin/sh\n# Answers the checks from the files beside it; a review runs the script `run`, or `run.NUMBER`.\nhere=${0%/*}\njob=${CODEX_HOME%/codex-home}\nkind=\nfor arg in \"$@\"; do case $arg in mcp|features|app-server|exec) kind=$arg; break;; esac; done\necho \"$kind\" >> \"$here/kinds\"\n{ echo \"- $kind\"; for arg in \"$@\"; do echo \"[$arg]\"; done; echo \"in $PWD\"; env | sort | grep -v '^PWD=\\|^_=\\|^SHLVL=\\|^OLDPWD='; } >> \"$here/log\"\nverdict() {\n    { printf '# Review Decision\\n\\nStatus: %s\\n\\n' \"$1\"; grep -E '^(Reviewed |Work item:|Plan revision reviewed:|Implementation revision reviewed:|Reviewer role:|Reviewer model:)' \"$here/prompt.$n\" | sed \"${2:-}\"; printf '\\n## Blocking findings\\n\\nNone.\\n'; } > \"$job/verdict.md\"\n}\nrollout() {\n    mkdir -p \"$CODEX_HOME/sessions/2026/10/15\"\n    printf '%s\\n' \"$2\" > \"$CODEX_HOME/sessions/2026/10/15/rollout-2026-10-15T08-00-0$1.jsonl\"\n}\ncase $kind in\nmcp|features) . \"$here/$kind\" ;;\napp-server)\n    while read -r line; do case $line in *'\"id\": 2'*) break;; esac; done\n    . \"$here/compose\"\n    cat > \"$here/rest\" ;;\nexec)\n    n=$(($(cat \"$here/count\" 2>/dev/null || echo 0) + 1)); echo \"$n\" > \"$here/count\"\n    cat > \"$here/prompt.$n\"\n    if [ -e \"$here/run.$n\" ]; then . \"$here/run.$n\"; else . \"$here/run\"; fi ;;\nesac\n",
+   "mode": "755"
+  },
+  {
+   "write": "bin/mcp",
+   "text": "echo 'No MCP servers configured yet.'\n"
+  },
+  {
+   "write": "bin/features",
+   "text": "echo 'shell_tool stable true'\n"
+  },
+  {
+   "write": "bin/compose",
+   "text": "printf '{\"id\": 1, \"result\": {}}\\n'; sed \"s|@JOB@|$job|g\" \"$here/composed\"\n"
+  },
+  {
+   "write": "bin/composed",
+   "text": "{\"id\": 2, \"result\": {\"config\": {\"model\": \"gpt-6.1-sol\", \"model_provider\": \"openai\", \"model_reasoning_effort\": \"high\", \"service_tier\": \"default\", \"approval_policy\": \"never\", \"sandbox_mode\": \"workspace-write\", \"sandbox_workspace_write\": {\"writable_roots\": [\"@JOB@/tmp\"], \"network_access\": false, \"exclude_tmpdir_env_var\": true, \"exclude_slash_tmp\": true}, \"web_search\": \"disabled\", \"notify\": [], \"mcp_servers\": {}, \"hooks\": null, \"projects\": {\"@JOB@/tree\": {\"trust_level\": \"untrusted\"}}, \"project_root_markers\": [\".git\"], \"skills\": {\"bundled\": {\"enabled\": false}}}, \"origins\": {\"model\": {\"type\": \"sessionFlags\"}, \"model_provider\": {\"type\": \"sessionFlags\"}, \"model_reasoning_effort\": {\"type\": \"sessionFlags\"}, \"service_tier\": {\"type\": \"sessionFlags\"}, \"approval_policy\": {\"type\": \"sessionFlags\"}, \"sandbox_mode\": {\"type\": \"sessionFlags\"}, \"sandbox_workspace_write.writable_roots.0\": {\"type\": \"sessionFlags\"}, \"sandbox_workspace_write.network_access\": {\"type\": \"sessionFlags\"}, \"sandbox_workspace_write.exclude_tmpdir_env_var\": {\"type\": \"sessionFlags\"}, \"sandbox_workspace_write.exclude_slash_tmp\": {\"type\": \"sessionFlags\"}, \"web_search\": {\"type\": \"sessionFlags\"}, \"project_root_markers.0\": {\"type\": \"sessionFlags\"}, \"projects.@JOB@/tree.trust_level\": {\"type\": \"sessionFlags\"}, \"skills.bundled.enabled\": {\"type\": \"sessionFlags\"}}, \"layers\": [{\"name\": {\"type\": \"sessionFlags\"}, \"config\": {}, \"disabledReason\": null}, {\"name\": {\"type\": \"user\", \"file\": \"@JOB@/codex-home/config.toml\", \"profile\": null}, \"config\": {}, \"disabledReason\": null}]}}\n"
+  },
+  {
+   "write": "bin/run",
+   "text": "verdict APPROVE\n"
+  },
+  {
+   "write": "cbin/claude",
+   "text": "#!/bin/sh\n# Runs the script `run`, or `run.NUMBER`.\nhere=${0%/*}\njob=${CLAUDE_CONFIG_DIR%/claude-home}\n{ echo \"- claude\"; for arg in \"$@\"; do echo \"[$arg]\"; done; echo \"in $PWD\"; env | sort | grep -v '^PWD=\\|^_=\\|^SHLVL=\\|^OLDPWD='; } >> \"$here/log\"\nn=$(($(cat \"$here/count\" 2>/dev/null || echo 0) + 1)); echo \"$n\" > \"$here/count\"\ncat > \"$here/prompt.$n\"\ninit() {\n    printf '{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\", \"tools\": [%s], \"mcp_servers\": [], \"model\": \"%s\", \"permissionMode\": \"dontAsk\", \"slash_commands\": [], \"apiKeySource\": \"none\", \"skills\": [], \"plugins\": []}\\n' \"${1:-\\\"Glob\\\", \\\"Grep\\\", \\\"Read\\\"}\" \"${2:-claude-opus-5-5}\"\n}\nwindow() {\n    printf '{\"type\": \"rate_limit_event\", \"rate_limit_info\": {\"status\": \"%s\", \"rateLimitType\": \"%s\", \"resetsAt\": %s, \"utilization\": %s}}\\n' \"$2\" \"$1\" \"$3\" \"${4:-null}\"\n}\nresult() {\n    printf '{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": %s, \"result\": \"%s\", \"total_cost_usd\": 0.5, \"usage\": {\"input_tokens\": 3, \"output_tokens\": 4, \"cache_read_input_tokens\": 5, \"cache_creation_input_tokens\": 6%s}, \"num_turns\": 2, \"duration_ms\": 10, \"duration_api_ms\": 9, \"modelUsage\": {\"claude-opus-5-5\": {\"inputTokens\": 1, \"costUSD\": 0.1}}}\\n' \"${3:-false}\" \"$1\" \"$2\"\n}\nverdict() {\n    { printf '# Review Decision\\n\\nStatus: %s\\n\\n' \"$1\"; grep -E '^(Reviewed |Work item:|Plan revision reviewed:|Implementation revision reviewed:|Reviewer role:|Reviewer model:)' \"$here/prompt.$n\" | sed \"${2:-}\"; printf '\\n## Blocking findings\\n\\nNone.\\n'; } | sed 's/$/\\\\n/' | tr -d '\\n'\n}\nthought=', \"output_tokens_details\": {\"thinking_tokens\": 7}'\nif [ -e \"$here/run.$n\" ]; then . \"$here/run.$n\"; else . \"$here/run\"; fi\n",
+   "mode": "755"
+  },
+  {
+   "write": "cbin/run",
+   "text": "init; result \"$(verdict APPROVE)\" \"$thought\"\n"
+  },
+  {
+   "write": "operator/auth.json",
+   "text": "{\"tokens\": {\"refresh_token\": \"orig\"}}",
+   "mode": "600"
+  },
+  {
+   "write": "operator/.credentials.json",
+   "text": "{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}",
+   "mode": "600"
+  },
+  {
+   "dir": "etc"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && git add -A && git commit -q -m init && mkdir -p .controller/runtime"
+  ],
+  [
+   "launch_review",
+   {
+    "job_id": "one",
+    "harness": "claude",
+    "binary": "$root/cbin/claude",
+    "worktree": "$root/repo",
+    "runtime_root": "$root/repo/.controller/runtime",
+    "operator_home": "$root/operator",
+    "stage": "plan",
+    "manifest": {
+     "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base_commit": "cccccccccccccccccccccccccccccccccccccccc",
+     "work_item_id": "item-1",
+     "review_content_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "plan_revision": "3",
+     "implementation_revision": "2"
+    },
+    "bundle_dir": "/b/current",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "timeout": 60,
+    "system_dir": "$root/etc",
+    "inherited_env": {
+     "PATH": "/evil",
+     "OPENAI_API_KEY": "evil",
+     "ANTHROPIC_API_KEY": "evil",
+     "WORKFLOW_CONTROLLER_OWNERSHIP": "$root"
+    },
+    "brief": "Be strict.",
+    "changes_path": "/b/changes.md",
+    "round": 2
+   }
+  ],
+  [
+   "sh",
+   "cat cbin/log; cat cbin/prompt.1; cat repo/.controller/runtime/reviews/one-verdict-1.md"
+  ],
+  [
+   "sh",
+   "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd $root; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"
+  ],
+  [
+   "launch_review",
+   {
+    "job_id": "impl",
+    "harness": "claude",
+    "binary": "$root/cbin/claude",
+    "worktree": "$root/repo",
+    "runtime_root": "$root/repo/.controller/runtime",
+    "operator_home": "$root/operator",
+    "stage": "implementation",
+    "manifest": {
+     "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base_commit": "cccccccccccccccccccccccccccccccccccccccc",
+     "work_item_id": "item-1",
+     "review_content_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "plan_revision": "3",
+     "implementation_revision": "2"
+    },
+    "bundle_dir": "/b/current",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "timeout": 60,
+    "system_dir": "$root/etc",
+    "inherited_env": {
+     "PATH": "/evil",
+     "OPENAI_API_KEY": "evil",
+     "ANTHROPIC_API_KEY": "evil",
+     "WORKFLOW_CONTROLLER_OWNERSHIP": "$root"
+    }
+   }
+  ],
+  [
+   "sh",
+   "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd $root; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"
+  ],
+  [
+   "sh",
+   "cd repo; mkdir -p .claude/commands; echo '{}' > .claude/settings.json; echo x > .claude/commands/x.md; echo '{}' > .mcp.json; echo x > CLAUDE.md; git -c user.name=t -c user.email=t@invalid commit -q --allow-empty -m two; git add -A"
+  ],
+  [
+   "launch_review",
+   {
+    "job_id": "copy",
+    "harness": "claude",
+    "binary": "$root/cbin/claude",
+    "worktree": "$root/repo",
+    "runtime_root": "$root/repo/.controller/runtime",
+    "operator_home": "$root/operator",
+    "stage": "plan",
+    "manifest": {
+     "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "base_commit": "cccccccccccccccccccccccccccccccccccccccc",
+     "work_item_id": "item-1",
+     "review_content_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "plan_revision": "3",
+     "implementation_revision": "2"
+    },
+    "bundle_dir": "/b/current",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "timeout": 60,
+    "system_dir": "$root/etc",
+    "inherited_env": {
+     "PATH": "/evil",
+     "OPENAI_API_KEY": "evil",
+     "ANTHROPIC_API_KEY": "evil",
+     "WORKFLOW_CONTROLLER_OWNERSHIP": "$root"
+    },
+    "on_spawn": {
+     "sh": "cd repo/.controller/runtime/reviews/copy; { ls -A tree; git -C tree rev-list --all --count; git -C tree remote; stat -c %a claude-home/.credentials.json; cmp claude-home/.credentials.json $root/operator/.credentials.json && echo same; } > $root/seen"
+    }
+   }
+  ],
+  [
+   "sh",
+   "cat seen"
+  ],
+  [
+   "sh",
+   "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd $root; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"
+  ]
+ ]
+}

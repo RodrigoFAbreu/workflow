@@ -1,0 +1,65 @@
+{
+ "umask": "022",
+ "files": [],
+ "calls": [
+  [
+   "retained_codex_homes",
+   "$root/rt"
+  ],
+  [
+   "sweep_retained",
+   "$root/rt",
+   1000
+  ],
+  [
+   "sh",
+   "mkdir -p rt/reviews; cd rt/reviews; touch file; for j in a b c d e .f g h; do mkdir -p $j/codex-home/sessions/2026/10/15; done; mkdir empty k k/tree m m/codex-home n; touch n/codex-home; echo x > d/codex-home/auth.json; mkdir e/tree; ln -s a link; rm -r g/codex-home/sessions; touch g/codex-home/sessions; ln -s ../../a/codex-home/sessions k/codex-home; put() { printf '%s\\n' \"$2\" > $1/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-00-x.jsonl; }; put a '{\"timestamp\": \"2026-10-15T08:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"rate_limits\": {\"primary\": {\"used_percent\": 1.0, \"window_minutes\": 300, \"resets_at\": 1000}, \"secondary\": {\"used_percent\": 2.0, \"window_minutes\": 10080, \"resets_at\": 2000}}}}'; put b '{\"timestamp\": \"2026-10-15T08:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"rate_limits\": {\"primary\": {\"used_percent\": 1.0, \"window_minutes\": 300, \"resets_at\": 1000}, \"secondary\": {\"used_percent\": 2.0, \"window_minutes\": 10080, \"resets_at\": 2001}}}}'; put d '{\"timestamp\": \"2026-10-15T08:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"rate_limits\": {\"primary\": {\"used_percent\": 1.0, \"window_minutes\": 300, \"resets_at\": 1}, \"secondary\": {\"used_percent\": 2.0, \"window_minutes\": 10080, \"resets_at\": 2}}}}'; put h words; chmod 000 c/codex-home; ls -A"
+  ],
+  [
+   "retained_codex_homes",
+   "$root/rt"
+  ],
+  [
+   "sweep_retained",
+   "$root/rt",
+   2000
+  ],
+  [
+   "sh",
+   "chmod 700 rt/reviews/c/codex-home; ls -A rt/reviews"
+  ],
+  [
+   "sweep_retained",
+   "$root/rt",
+   {
+    "__float__": "2000.5"
+   }
+  ],
+  [
+   "sweep_retained",
+   "$root/rt",
+   2001
+  ],
+  [
+   "retained_codex_homes",
+   "$root/rt"
+  ],
+  [
+   "sh",
+   "ls -A rt/reviews"
+  ],
+  [
+   "sh",
+   "rm -r rt/reviews; touch rt/reviews"
+  ],
+  [
+   "retained_codex_homes",
+   "$root/rt"
+  ],
+  [
+   "sweep_retained",
+   "$root/rt",
+   1000
+  ]
+ ]
+}

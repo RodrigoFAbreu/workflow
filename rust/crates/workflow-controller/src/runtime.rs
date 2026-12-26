@@ -808,9 +808,9 @@ pub fn copy_tree(
     Ok(dst)
 }
 
-/// `repr` of a path's text as given.
-fn path_repr(path: &Path) -> String {
-    py_repr_code_points(&str_units(path.as_os_str().as_bytes()))
+/// `repr` of a path or another text of the system, as given.
+pub(crate) fn path_repr(path: impl AsRef<OsStr>) -> String {
+    py_repr_code_points(&str_units(path.as_ref().as_bytes()))
 }
 
 /// `os.scandir`: names and entry types. The directory is closed before anything is done with them.
@@ -857,7 +857,7 @@ fn copy_directory(
                 let to = oserror(&e, Some(&link), Some(&target));
                 // The first name is the link's text as it is, not a path spelled by pathlib.
                 let shown = path_repr(&link);
-                let normal = path_repr(&py_normalize(&link));
+                let normal = path_repr(py_normalize(&link));
                 WorkflowError::builtin(to.class(), to.message().replacen(&normal, &shown, 1))
             })?;
         } else if kind.is_dir() {
@@ -979,6 +979,43 @@ pub fn remove_tree(root: &Path, rel_path: impl AsRef<Path>, keep: &[&str]) -> Re
     assert_contained(&root, &target)?;
     clear(&target, keep)?;
     Ok(())
+}
+
+/// A folder that this process made and removes, however its owner ends, also when it panics.
+#[derive(Debug)]
+pub(crate) struct OwnFolder {
+    root: PathBuf,
+    rel: PathBuf,
+    is_done: bool,
+}
+
+impl OwnFolder {
+    pub(crate) fn new(root: &Path, rel: impl Into<PathBuf>) -> Self {
+        OwnFolder {
+            root: root.to_owned(),
+            rel: rel.into(),
+            is_done: false,
+        }
+    }
+
+    /// Leaves the folder to the caller.
+    pub(crate) fn keep(mut self) {
+        self.is_done = true;
+    }
+
+    /// [`remove_tree`]
+    pub(crate) fn remove(&mut self) -> Result<()> {
+        self.is_done = true;
+        remove_tree(&self.root, &self.rel, &[])
+    }
+}
+
+impl Drop for OwnFolder {
+    fn drop(&mut self) {
+        if !self.is_done {
+            let _ = self.remove();
+        }
+    }
 }
 
 /// `os.lstat`, `None` on `FileNotFoundError`.

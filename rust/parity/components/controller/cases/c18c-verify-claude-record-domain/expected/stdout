@@ -1,0 +1,22 @@
+== ["sh", "d=$(echo 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a); { printf '{\"schema_version\": 1, \"builds\": {\"%s\": {\"note\": ' \"$d\"; cat lone; printf '}}}'; } > rt/verified-claude-builds.json; chmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version unknown (recorded); not probed (--force probes again)
+== ["sh", "grep -c verified_at rt/verified-claude-builds.json || true"]
+ok "0"
+ok ""
+== ["sh", "d=$(echo 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a); { printf '{\"schema_version\": 1, \"builds\": {\"%s\": {\"note\": ' \"$d\"; cat deep; printf '}}}'; } > rt/verified-claude-builds.json; chmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version unknown (recorded); not probed (--force probes again)
+== ["sh", "grep -c verified_at rt/verified-claude-builds.json || true"]
+ok "0"
+ok ""

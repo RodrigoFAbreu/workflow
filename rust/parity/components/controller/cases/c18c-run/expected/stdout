@@ -1,0 +1,233 @@
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/app.py; git add -A; git commit -q -m one; git init -q --bar
+ok ""
+== ["run_tester", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  detail: ""
+  tester_message: "All flows ran."
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  credentials: "unchanged"
+  telemetry: null
+  exit_code: 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["run_tester", {"change": {"recorded": "<ROOT>/other"}}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the launch binary differs from the one the bridge was built with", "evidence": {"check": "binary", "entry": "binary"}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["run_tester", {"change": {"recorded": ""}}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  detail: ""
+  tester_message: "All flows ran."
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  credentials: "unchanged"
+  telemetry: null
+  exit_code: 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["run_tester", {"change": {"recorded": "<ROOT>/other", "argument": "--x"}}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the launch binary differs from the one the bridge was built with", "evidence": {"check": "binary", "entry": "binary"}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["run_tester", {"change": {"argument": "--extra"}}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the recorded command line does not reproduce from the bridge's binary, model and effort", "evidence": {"check": "argv", "entry": "argv"}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["run_tester", {"change": {"model": "other"}}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the recorded command line does not reproduce from the bridge's binary, model and effort", "evidence": {"check": "argv", "entry": "argv"}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["run_tester", {"change": {"effort": "low"}}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the recorded command line does not reproduce from the bridge's binary, model and effort", "evidence": {"check": "argv", "entry": "argv"}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["run_tester", {"change": {"config": "other"}}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/functional/job1/codex-home/config.toml"}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["run_tester", {"change": {"roots": ["/other"]}}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets permissions.tester.filesystem./bin to 'read', expected '<unset>'", "evidence": {"check": "effective", "key": "permissions.tester.filesystem./bin", "value": "read", "source": {"type": "user", "file": "<ROOT>/rt/functional/job1/codex-home/config.toml", "profile": null}}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["run_tester", {"before": "printf 'zz   enabled   stdio\\n' > <ROOT>/fake/mcp.txt"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`mcp list` reports configured servers", "evidence": {"check": "mcp", "value": "zz   enabled   stdio"}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["sh", "echo 'No MCP servers configured yet.' > fake/mcp.txt"]
+ok ""
+== ["run_tester", {"before": "echo 'x = 1' > <ROOT>/layers/config.toml", "change": {"roots": []}}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/layers/config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/layers/config.toml"}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"
+== ["sh", "rm layers/config.toml"]
+ok ""
+== ["run_tester", {"before": "echo '{\"token\": \"new\"}' > <ROOT>/rt/functional/job1/codex-home/auth.json", "change": {"model": "other"}}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the recorded command line does not reproduce from the bridge's binary, model and effort", "evidence": {"check": "argv", "entry": "argv"}}}, called back 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"new\"}"
+ok ""
+== ["run_tester", {"before": "mkdir -p <ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17; cp <ROOT>/fake/main.jsonl <ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-9.jsonl"}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  detail: ""
+  tester_message: "All flows ran."
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-9.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-9.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  credentials: "unchanged"
+  telemetry: null
+  exit_code: 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"new\"}"
+ok ""
+== ["run_tester", {"before": "rm <ROOT>/rt/functional/job1/codex-home/auth.json"}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  detail: ""
+  tester_message: "All flows ran."
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  credentials: "missing"
+  telemetry: null
+  exit_code: 0
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"new\"}"
+ok ""
+== ["run_tester", {"on_spawn": {"sh": "rm <ROOT>/rt/functional/job1/codex-home/auth.json"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  detail: ""
+  tester_message: "All flows ran."
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  credentials: "missing"
+  telemetry: null
+  exit_code: 0
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"new\"}"
+ok ""
+== ["run_tester", {"on_spawn": {"sh": "rm <ROOT>/rt/functional/job1/codex-home/auth.json; mkdir <ROOT>/rt/functional/job1/codex-home/auth.json"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  detail: ""
+  tester_message: "All flows ran."
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  credentials: "missing"
+  telemetry: null
+  exit_code: 0
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"new\"}"
+ok ""
+== ["run_tester", {"on_spawn": {"interrupt": true}}]
+ok ended {"raised": "KeyboardInterrupt: "}, called back 1
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"new\"}"
+ok ""
+== ["run_tester", {"on_spawn": {"error": "no"}}]
+ok ended {"raised": "ValueError: no"}, called back 1
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"new\"}"
+ok ""
+== ["run_tester", {"on_spawn": {"sh": "rm -f <ROOT>/rt/reviews/codex-auth.lock; mkdir -p <ROOT>/rt/reviews/codex-auth.lock"}}]
+ok ended {"raised": "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/reviews/codex-auth.lock'"}, called back 1
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"new\"}"
+ok ""
+== ["run_tester", {"on_spawn": {"error": "first"}}]
+ok ended {"raised": "ValueError: first"}, called back 1
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"new\"}"
+ok ""

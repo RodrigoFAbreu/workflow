@@ -1,8 +1,8 @@
-# The Controller's defect register: the commands of the probe of a sandbox.
+# The Controller's defect register: the commands of the probes of the sandboxes.
 
 [[defect]]
 id = "DIV-CONTROLLER-PROBE-TOOLS"
 kind = "divergence"
 description = "D-009: the text of the probes' commands. Rust's probe first shows that its tools work inside the sandbox, and a line of its output can say that a tool did not work or that nothing was there to try. The lines, their order and what each must say are those of Python."
 link = "docs/rust-port/DECISIONS.md"
-cases = ["c16b-probe", "c16c-build-launch", "c16c-build-verify"]
+cases = ["c16b-probe", "c16c-build-launch", "c16c-build-verify", "c18a-probe-command", "c18b-verify"]
