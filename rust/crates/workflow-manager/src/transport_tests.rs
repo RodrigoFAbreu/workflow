@@ -341,6 +341,19 @@ fn a_loopback_server_is_asked_once() {
     assert_eq!(server.connections(), 2);
 }
 
+/// `urllib` raises `HTTPError` for every status but 2xx that it does not follow.
+#[test]
+fn only_a_2xx_answer_is_a_file() {
+    for status in ["300 Many", "302 Found", "304 Not Modified", "399 Odd"] {
+        let server =
+            Server::new(move |_| format!("HTTP/1.1 {status}\r\nContent-Length: 0\r\n\r\n"));
+        let url = format!("http://127.0.0.1:{}/x", server.port);
+        let error = plain().read(&url, 5, None, None).unwrap_err().to_string();
+        let expected = format!("HTTP Error {}: ", &status[..3]);
+        assert!(error.contains(&expected), "{error}");
+    }
+}
+
 /// The connection of an expired read is closed, whether it is one to the server or to a proxy.
 #[test]
 fn an_expired_read_ends_in_time_and_hangs_up() {
