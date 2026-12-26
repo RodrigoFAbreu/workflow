@@ -1,0 +1,64 @@
+{
+  "id": "g2-archive-changes-of-plan",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "{{sha:base}}",
+      "functional-review",
+      "wi"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "{{sha:base}}",
+      "functional-review",
+      "wi"
+    ]
+  },
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base",
+        "files": {
+          ".gitignore": "/.ai-review/\n",
+          "old.txt": "old\n",
+          "same.txt": "same\n",
+          "rename.txt": "unchanged renamed bytes\n",
+          "fifo": "was a regular file\n",
+          "directory/keep.txt": "kept\n",
+          "script.sh": "old script\n"
+        }
+      },
+      {
+        "id": "tip",
+        "message": "tip",
+        "files": {
+          "old.txt": null,
+          "rename.txt": null,
+          "renamed.txt": "unchanged renamed bytes\n"
+        }
+      }
+    ]
+  },
+  "normalize": [
+    {
+      "name": "utc-now",
+      "where": "file:.ai-review/wi/current/CHANGED_FILES.txt:re:^generated:"
+    }
+  ],
+  "env": {
+    "PARITY_G2_STABLE_ROOT": "1",
+    "PARITY_G2_FAULT": "stable-archive",
+    "PARITY_G2_MEMBER_LIST": ".ai-review/wi/review-bundle.tar.gz"
+  }
+}

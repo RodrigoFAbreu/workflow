@@ -202,6 +202,26 @@ def cases():
                files={".ai-review/current/CONTEXT_FILES.txt": "\n".join(paths).encode("utf-8", "surrogateescape"),
                       ".ai-review/source/proposal": "excluded even when tracked\n"})
 
+    yield spec("archive-changes-of-plan", ["{{sha:base}}", "functional-review", "wi"], fixture=repo(),
+               norm=(date(".ai-review/wi/current"),),
+               env={"PARITY_G2_STABLE_ROOT": "1", "PARITY_G2_FAULT": "stable-archive",
+                    "PARITY_G2_MEMBER_LIST": ".ai-review/wi/review-bundle.tar.gz"},
+               files={".ai-review/wi/CHANGES_SINCE_REVIEW.md": "stage: plan\n"})
+    fixture = repo()
+    fixture["untracked"] = {"new.txt": "untracked\n"}
+    case, files = spec("copy-index-restored", ["{{sha:base}}", "implementation"], fixture=fixture,
+                       norm=(date(),), env={"PARITY_G2_FAULT": "archive"})
+    # The run marks new.txt in the index for its diff; index.txt shows what it leaves there.
+    listed = ["sh", "-c", '"$@"; s=$?; git ls-files --stage > index.txt; exit $s', "sh"]
+    case["argv"] = {side: listed + argv for side, argv in case["argv"].items()}
+    yield case, files
+    fixture = repo()
+    fixture["commits"][0]["files"][".gitignore"] += "/private.txt\n"
+    fixture["untracked"] = {"private.txt": "ignored by Git\n"}
+    yield spec("copy-ignored-context", ["{{sha:base}}", "implementation"], fixture=fixture,
+               norm=(date(),), env={"PARITY_G2_FAULT": "archive"},
+               files={".ai-review/current/CONTEXT_FILES.txt": "private.txt\nsame.txt\n"})
+
     yield spec("copy-special-file", ["{{sha:base}}", "implementation"], fixture=repo(),
                norm=(date(),), env={"PARITY_G2_SPECIAL": "1"})
     fixture = containment()

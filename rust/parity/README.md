@@ -21,6 +21,12 @@ python3 rust/parity/parity.py scrub-meta <dir>    # strip absolute paths from re
 python3 -m unittest discover -s rust/parity -p 'test_*.py'   # the harness self-tests
 ```
 
+`both` compares the two programs with each other, not with the recording: a scene
+that is broken itself passes. A change is proven by `check`; `both` comes on top
+of it when a recording is new or Python's side is in doubt. A case may hold a
+`.gitignore` of its own: add a new one with `git add -f`, or recorded files stay
+out of the commit.
+
 Everything below describes the Workflow's corpus. A second product with its own
 corpus is a component ("Components", below).
 

@@ -319,6 +319,10 @@ def window_cases(g):
       pre=gitw("update-index*", REFUSE))
     c("ap-cas-stale", "the state file changes between the journal and 6.2: PlanApprovalStateStale, rolled back",
       APPROVE, repo=b("h22"), pre=gitw("*'literal-pathspecs add'*", then("printf '\\n' >> " + WSJ)))
+    c("ap-member-changed", "the plan changes once the journal is open: the members are looked at again before the "
+      "staging, nothing is staged, rolled back", APPROVE, repo=b("h22"),
+      pre=gitw("*", "[ -f " + RUNTIME + "/PLAN_APPROVAL_JOURNAL.json ] && [ ! -e .git/once ] && { : > .git/once; "
+                    "printf 'later\\n' >> " + PLAN_DOC + "; }"))
     c("ap-staged-extra", "a path outside the members staged with them: UnexpectedStagedPathSetError (6.3), rolled back",
       APPROVE, repo=b("h22"), pre="printf 'more\\n' >> README.md && " + gitw("*'literal-pathspecs add'*",
                                                                            then('"$REAL" add -- README.md')))
