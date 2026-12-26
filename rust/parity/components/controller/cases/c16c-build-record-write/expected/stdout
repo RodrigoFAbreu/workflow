@@ -1,0 +1,202 @@
+== ["record_verified", "<ROOT>/rt", "abababababababababababababababababababababababababababababababab", {"version": "9.9.9", "probes": {"boundary": "pass"}}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["sh", "cat rt/verified-claude-builds.json"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"abababababababababababababababababababababababababababababababab\": {"
+ok "      \"probes\": {"
+ok "        \"boundary\": \"pass\""
+ok "      },"
+ok "      \"version\": \"9.9.9\""
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""
+== ["sh", "find rt -printf '%y %m %n %p\\n' | sort"]
+ok "d 755 2 rt"
+ok "f 600 1 rt/verified-claude-builds.json"
+ok "f 600 1 rt/verified-claude-builds.lock"
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {"probes": {"boundary": "pass"}, "version": "9.9.9"}}, null]
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {"version": "\u00e9"}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["record_verified", "<ROOT>/rt", "abababababababababababababababababababababababababababababababab", {"version": "2"}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["sh", "cat rt/verified-claude-builds.json"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"abababababababababababababababababababababababababababababababab\": {"
+ok "      \"version\": \"2\""
+ok "    },"
+ok "    \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {"
+ok "      \"version\": \"\\u00e9\""
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{"abababababababababababababababababababababababababababababababab": {"version": "2"}, "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd": {"version": "\u00e9"}}, null]
+== ["record_verified", "<ROOT>/rt", "", {}]
+raised "ValueError: not a SHA-256 digest: ''"
+== ["record_verified", "<ROOT>/rt", "bababababababababababababababababababababababababababababababab", {}]
+raised "ValueError: not a SHA-256 digest: 'bababababababababababababababababababababababababababababababab'"
+== ["record_verified", "<ROOT>/rt", "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB", {}]
+raised "ValueError: not a SHA-256 digest: 'ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB'"
+== ["record_verified", "<ROOT>/rt", "abababababababababababababababababababababababababababababababab\n", {}]
+raised "ValueError: not a SHA-256 digest: 'abababababababababababababababababababababababababababababababab\\n'"
+== ["record_verified", "<ROOT>/rt", "it's", {}]
+raised "ValueError: not a SHA-256 digest: \"it's\""
+== ["record_verified", "<ROOT>/rt", "\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661", {}]
+raised "ValueError: not a SHA-256 digest: '\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661'"
+== ["sh", "cat rt/verified-claude-builds.json"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"abababababababababababababababababababababababababababababababab\": {"
+ok "      \"version\": \"2\""
+ok "    },"
+ok "    \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {"
+ok "      \"version\": \"\\u00e9\""
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}, \"more\": 1}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["sh", "cat rt/verified-claude-builds.json"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"abababababababababababababababababababababababababababababababab\": {"
+ok "      \"version\": \"1\""
+ok "    },"
+ok "    \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""
+== ["sh", "find rt -printf '%y %m %n %p\\n' | sort"]
+ok "d 755 2 rt"
+ok "f 600 1 rt/verified-claude-builds.json"
+ok "f 600 1 rt/verified-claude-builds.lock"
+ok ""
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": true, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["sh", "cat rt/verified-claude-builds.json"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"abababababababababababababababababababababababababababababababab\": {"
+ok "      \"version\": \"1\""
+ok "    },"
+ok "    \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""
+== ["sh", "find rt -printf '%y %m %n %p\\n' | sort"]
+ok "d 755 2 rt"
+ok "f 600 1 rt/verified-claude-builds.json"
+ok "f 600 1 rt/verified-claude-builds.lock"
+ok ""
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {}, \"bad\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["sh", "cat rt/verified-claude-builds.json"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""
+== ["sh", "find rt -printf '%y %m %n %p\\n' | sort"]
+ok "d 755 2 rt"
+ok "f 600 1 rt/verified-claude-builds.json"
+ok "f 600 1 rt/verified-claude-builds.lock"
+ok ""
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{{\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["sh", "cat rt/verified-claude-builds.json"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""
+== ["sh", "find rt -printf '%y %m %n %p\\n' | sort"]
+ok "d 755 2 rt"
+ok "f 600 1 rt/verified-claude-builds.json"
+ok "f 600 1 rt/verified-claude-builds.lock"
+ok ""
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 666 rt/verified-claude-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["sh", "cat rt/verified-claude-builds.json"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""
+== ["sh", "find rt -printf '%y %m %n %p\\n' | sort"]
+ok "d 755 2 rt"
+ok "f 600 1 rt/verified-claude-builds.json"
+ok "f 600 1 rt/verified-claude-builds.lock"
+ok ""
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"1\"}}}\nEND\nchmod 640 rt/verified-claude-builds.json"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["sh", "cat rt/verified-claude-builds.json"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"abababababababababababababababababababababababababababababababab\": {"
+ok "      \"version\": \"1\""
+ok "    },"
+ok "    \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""
+== ["sh", "find rt -printf '%y %m %n %p\\n' | sort"]
+ok "d 755 2 rt"
+ok "f 600 1 rt/verified-claude-builds.json"
+ok "f 600 1 rt/verified-claude-builds.lock"
+ok ""
+== ["record_verified", "<ROOT>/new/deep", "abababababababababababababababababababababababababababababababab", {}]
+ok "<ROOT>/new/deep/verified-claude-builds.json"
+== ["sh", "find new -printf '%y %m %p\\n' | sort"]
+ok "d 755 new"
+ok "d 755 new/deep"
+ok "f 600 new/deep/verified-claude-builds.json"
+ok "f 600 new/deep/verified-claude-builds.lock"
+ok ""
+== ["sh", "rm rt/*.lock; ln -s ../stolen rt/verified-claude-builds.lock"]
+ok ""
+== ["record_verified", "<ROOT>/rt", "abababababababababababababababababababababababababababababababab", {}]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/verified-claude-builds.lock -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/verified-claude-builds.lock", "root": "<ROOT>/rt"}}
+== ["sh", "ls; cat rt/verified-claude-builds.json"]
+ok "new"
+ok "rt"
+ok "{"
+ok "  \"builds\": {"
+ok "    \"abababababababababababababababababababababababababababababababab\": {"
+ok "      \"version\": \"1\""
+ok "    },"
+ok "    \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\": {}"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok ""

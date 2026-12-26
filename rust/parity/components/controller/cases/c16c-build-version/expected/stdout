@@ -1,0 +1,33 @@
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": ""}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "unknown", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": " \n"}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "unknown", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "\u00a0"}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "unknown", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "\u001c"}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "unknown", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "  1.2\t3"}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "1.2", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": {"hex": "ff20"}}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "\ufffd", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "x", "exit": 3, "err": "e"}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "x", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"err": "x"}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "unknown", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"raise": ["OSError", "t"]}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "unknown", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"raise": ["SubprocessError", "t"]}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "unknown", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"raise": ["TimeoutExpired", "t"]}, "launches": [], "probes": []}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "unknown", "results": {}, "lines": []}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"raise": ["ValueError", "t"]}, "launches": [], "probes": []}]
+raised "ValueError: t"
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"raise": ["RuntimeError", "t"]}, "launches": [], "probes": []}]
+raised "RuntimeError: t"
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"raise": ["ControllerError", "t"]}, "launches": [], "probes": []}]
+refused {"class": "ControllerError", "code": "CONTROLLER_ERROR", "message": "t", "evidence": {}}
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"raise": ["KeyboardInterrupt", "t"]}, "launches": [], "probes": []}]
+raised "KeyboardInterrupt: "
+== ["sh", "find rt | sort; ls -d /tmp/$(cat marker 2>/dev/null || echo none) 2>/dev/null || true"]
+ok "rt"
+ok ""

@@ -1,0 +1,68 @@
+== ["validate_results", "o0", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o0/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}]
+== ["validate_results", "o1", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o1/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}]
+== ["validate_results", "o2", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o2/sub/x.log", "log_digest": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8", "log_content": null, "rerun": null}]
+== ["validate_results", "o3", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o3/sub/x.log", "log_digest": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8", "log_content": null, "rerun": null}]
+== ["validate_results", "o4", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o4/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}]
+== ["validate_results", "o5", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o5/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}]
+== ["validate_results", "o6", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o6/caf\u00e9 'x'.log", "log_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "log_content": null, "rerun": null}]
+== ["validate_results", "o7", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log cannot be read ([Errno 13] Permission denied: 'o7/closed.log')", "evidence": {"detail": "flow-1: log cannot be read ([Errno 13] Permission denied: 'o7/closed.log')", "flow_id": "flow-1"}}
+== ["validate_results", "o8", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log '../outside.log' is outside the output folder", "evidence": {"detail": "flow-1: log '../outside.log' is outside the output folder", "name": "../outside.log"}}
+== ["validate_results", "o9", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log '../o/f.log' is outside the output folder", "evidence": {"detail": "flow-1: log '../o/f.log' is outside the output folder", "name": "../o/f.log"}}
+== ["validate_results", "o10", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log '/etc/hostname' is outside the output folder", "evidence": {"detail": "flow-1: log '/etc/hostname' is outside the output folder", "name": "/etc/hostname"}}
+== ["validate_results", "o11", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log '//etc' is outside the output folder", "evidence": {"detail": "flow-1: log '//etc' is outside the output folder", "name": "//etc"}}
+== ["validate_results", "o12", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log '..' is outside the output folder", "evidence": {"detail": "flow-1: log '..' is outside the output folder", "name": ".."}}
+== ["validate_results", "o13", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log '.' is outside the output folder", "evidence": {"detail": "flow-1: log '.' is outside the output folder", "name": "."}}
+== ["validate_results", "o14", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'sub/..' is outside the output folder", "evidence": {"detail": "flow-1: log 'sub/..' is outside the output folder", "name": "sub/.."}}
+== ["validate_results", "o15", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'sub' is not a regular file", "evidence": {"detail": "flow-1: log 'sub' is not a regular file", "name": "sub"}}
+== ["validate_results", "o16", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'missing.log' cannot be read ([Errno 2] No such file or directory: 'o16/missing.log')", "evidence": {"detail": "flow-1: log 'missing.log' cannot be read ([Errno 2] No such file or directory: 'o16/missing.log')", "name": "missing.log"}}
+== ["validate_results", "o17", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'missing/x.log' cannot be read ([Errno 2] No such file or directory: 'o17/missing')", "evidence": {"detail": "flow-1: log 'missing/x.log' cannot be read ([Errno 2] No such file or directory: 'o17/missing')", "name": "missing/x.log"}}
+== ["validate_results", "o18", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'f.log/x' cannot be read ([Errno 20] Not a directory: 'o18/f.log/x')", "evidence": {"detail": "flow-1: log 'f.log/x' cannot be read ([Errno 20] Not a directory: 'o18/f.log/x')", "name": "f.log/x"}}
+== ["validate_results", "o19", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'link.log' is, or passes through, a symlink", "evidence": {"detail": "flow-1: log 'link.log' is, or passes through, a symlink", "name": "link.log"}}
+== ["validate_results", "o20", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'out.log' is, or passes through, a symlink", "evidence": {"detail": "flow-1: log 'out.log' is, or passes through, a symlink", "name": "out.log"}}
+== ["validate_results", "o21", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'linked/x.log' is, or passes through, a symlink", "evidence": {"detail": "flow-1: log 'linked/x.log' is, or passes through, a symlink", "name": "linked/x.log"}}
+== ["validate_results", "o22", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o22/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}]
+== ["validate_results", "o23", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'gone.log' is, or passes through, a symlink", "evidence": {"detail": "flow-1: log 'gone.log' is, or passes through, a symlink", "name": "gone.log"}}
+== ["validate_results", "o24", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'pipe' is not a regular file", "evidence": {"detail": "flow-1: log 'pipe' is not a regular file", "name": "pipe"}}
+== ["validate_results", "o25", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 'a\\x00b' is not a file name", "evidence": {"detail": "flow-1: log 'a\\x00b' is not a file name"}}
+== ["validate_results", "o26", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log '' is not a file name", "evidence": {"detail": "flow-1: log '' is not a file name"}}
+== ["validate_results", "o27", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log None is not a file name", "evidence": {"detail": "flow-1: log None is not a file name"}}
+== ["validate_results", "o28", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 1 is not a file name", "evidence": {"detail": "flow-1: log 1 is not a file name"}}
+== ["validate_results", "o29", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log True is not a file name", "evidence": {"detail": "flow-1: log True is not a file name"}}
+== ["validate_results", "o30", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log 2.5 is not a file name", "evidence": {"detail": "flow-1: log 2.5 is not a file name"}}
+== ["validate_results", "o31", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log ['f.log'] is not a file name", "evidence": {"detail": "flow-1: log ['f.log'] is not a file name"}}
+== ["validate_results", "o32", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log {'a': 'b'} is not a file name", "evidence": {"detail": "flow-1: log {'a': 'b'} is not a file name"}}
+== ["validate_results", "o33", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: log '<256 times x>' cannot be read ([Errno 36] File name too long: 'o33/<256 times x>')", "evidence": {"detail": "flow-1: log '<256 times x>' cannot be read ([Errno 36] File name too long: 'o33/<256 times x>')", "name": "<256 times x>"}}

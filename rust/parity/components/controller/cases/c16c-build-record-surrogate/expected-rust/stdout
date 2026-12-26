@@ -1,0 +1,8 @@
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"version\": \"\\ud800\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-claude-builds.json was ignored: it is not valid JSON (the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \\ud800 at line 1 column 115 (char 114))"]
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["recorded_digests", "<ROOT>/rt"]
+ok [["cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"], null]

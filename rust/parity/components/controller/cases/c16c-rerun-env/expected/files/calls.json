@@ -1,0 +1,9 @@
+{
+  "env": {"PATH": "$root/bin:/usr/bin:/bin"}, "files": [{"fake": "unshare"}],
+  "calls": [
+    ["host_rerun_env", "/h", "/p:/q", "OWNER", "t"],
+    ["host_rerun_env", "/h/./x//y/", "", "PATH", "t"],
+    ["host_rerun_env", "rel", {"hex": "2fff"}, "O", "\u00e9"],
+    ["host_rerun_env", "/h/../i", "p", "TMPDIR", ""]
+  ]
+}

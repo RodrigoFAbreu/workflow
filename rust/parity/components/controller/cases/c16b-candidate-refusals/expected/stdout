@@ -1,0 +1,36 @@
+== ["capture_candidate", "c", "plain", "HEAD"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git ls-tree -r -z` failed for the sandbox: fatal: not a git repository (or any of the parent directories): .git", "evidence": {"cause": "enforcement"}}
+== ["capture_candidate", "c", "none", "HEAD"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "git could not be run for the sandbox: [Errno 2] No such file or directory: PosixPath('none')", "evidence": {"cause": "enforcement"}}
+== ["capture_candidate", "c", {"hex": "6eff"}, "HEAD"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "git could not be run for the sandbox: [Errno 2] No such file or directory: PosixPath('n\\udcff')", "evidence": {"cause": "enforcement"}}
+== ["capture_candidate", "c", "file", "HEAD"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "git could not be run for the sandbox: [Errno 20] Not a directory: PosixPath('file')", "evidence": {"cause": "enforcement"}}
+== ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "repo", "no-such"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git ls-tree -r -z` failed for the sandbox: fatal: Not a valid object name no-such", "evidence": {"cause": "enforcement"}}
+== ["capture_candidate", "c", "repo", "a\u0000b"]
+raised "ValueError: embedded null byte"
+== ["capture_candidate", "c", "repo", ""]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git ls-tree -r -z` failed for the sandbox: fatal: Not a valid object name", "evidence": {"cause": "enforcement"}}
+== ["capture_candidate", "c", "repo", "HEAD:src/app.py"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git ls-tree -r -z` failed for the sandbox: fatal: not a tree object", "evidence": {"cause": "enforcement"}}
+== ["sh", "cd repo; git tag empty $(git commit-tree -m e $(git hash-object -t tree -w --stdin < /dev/null))"]
+ok ""
+== ["capture_candidate", "c", "repo", "empty"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "docs/ACTIVE_MILESTONE.md is not tracked at empty", "evidence": {"cause": "enforcement"}}
+== ["sh", "cd repo; git rm -q docs/ACTIVE_MILESTONE.md; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "repo", "HEAD"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "docs/ACTIVE_MILESTONE.md is not tracked at HEAD", "evidence": {"cause": "enforcement"}}
+== ["sh", "cd repo; git reset -q --hard HEAD~1; git update-index --add --cacheinfo 160000,$(git rev-parse HEAD),\"$(printf \"ven'dor\\377\")\"; git commit -q -m sub"]
+ok ""
+== ["capture_candidate", "c", "repo", "HEAD"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the tree holds commit entry \"ven'dor\ufffd\", which the sandbox does not support (a submodule)", "evidence": {"cause": "enforcement"}}
+== ["sh", "cd repo; git reset -q --hard HEAD~1; blob=$(git rev-parse HEAD:src/app.py); rm -f .git/objects/$(echo $blob | cut -c1-2)/$(echo $blob | cut -c3-)"]
+ok ""
+== ["capture_candidate", "c", "repo", "HEAD"]
+raised "IndexError: list index out of range"
+== ["capture_candidate", "c", "repo/src", "HEAD"]
+raised "IndexError: list index out of range"

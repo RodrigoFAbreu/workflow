@@ -1,0 +1,26 @@
+{
+  "files": [
+    {"dir": "plain"},
+    {"write": "file", "text": ""}
+  ],
+  "calls": [
+    ["capture_candidate", "c", "plain", "HEAD"],
+    ["capture_candidate", "c", "none", "HEAD"],
+    ["capture_candidate", "c", {"hex": "6eff"}, "HEAD"],
+    ["capture_candidate", "c", "file", "HEAD"],
+    ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"],
+    ["capture_candidate", "c", "repo", "no-such"],
+    ["capture_candidate", "c", "repo", "a\u0000b"],
+    ["capture_candidate", "c", "repo", ""],
+    ["capture_candidate", "c", "repo", "HEAD:src/app.py"],
+    ["sh", "cd repo; git tag empty $(git commit-tree -m e $(git hash-object -t tree -w --stdin < /dev/null))"],
+    ["capture_candidate", "c", "repo", "empty"],
+    ["sh", "cd repo; git rm -q docs/ACTIVE_MILESTONE.md; git add -A; git commit -q -m one"],
+    ["capture_candidate", "c", "repo", "HEAD"],
+    ["sh", "cd repo; git reset -q --hard HEAD~1; git update-index --add --cacheinfo 160000,$(git rev-parse HEAD),\"$(printf \"ven'dor\\377\")\"; git commit -q -m sub"],
+    ["capture_candidate", "c", "repo", "HEAD"],
+    ["sh", "cd repo; git reset -q --hard HEAD~1; blob=$(git rev-parse HEAD:src/app.py); rm -f .git/objects/$(echo $blob | cut -c1-2)/$(echo $blob | cut -c3-)"],
+    ["capture_candidate", "c", "repo", "HEAD"],
+    ["capture_candidate", "c", "repo/src", "HEAD"]
+  ]
+}

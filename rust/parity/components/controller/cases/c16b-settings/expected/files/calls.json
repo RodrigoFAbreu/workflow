@@ -1,0 +1,17 @@
+{
+  "calls": [
+    ["constants"],
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/out", "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["build", ".venv"], "deny_read": ["/operator/.claude", "/operator/.claude.json"]}],
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/out", "scratch_dirs": [], "writable_dir": "/work/writable", "writable": [], "deny_read": []}],
+    ["tester_settings", {"clone_dir": "/work//clone/.", "output_dir": "out/", "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["caf\u00e9 \ud83d\ude00\"\\"], "deny_read": ["/operator/.claude", "/operator/.claude.json"]}],
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/clone/out", "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["build", ".venv"], "deny_read": ["/operator/.claude", "/operator/.claude.json"]}],
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/out", "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/clone/.git", "writable": ["build", ".venv"], "deny_read": ["/operator/.claude", "/operator/.claude.json"]}],
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/out", "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["../clone/x"], "deny_read": ["/operator/.claude", "/operator/.claude.json"]}],
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/out", "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["/operator/.claude"], "deny_read": ["/operator/.claude", "/operator/.claude.json"]}],
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/out", "scratch_dirs": ["/operator/.claude/x"], "writable_dir": "/work/writable", "writable": ["build", ".venv"], "deny_read": ["/operator/.claude", "/operator/.claude.json"]}],
+    ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/out", "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["build", ".venv"], "deny_read": ["/"]}],
+    ["tester_flags", "/s/settings.json"],
+    ["tester_flags", "a//b/./c/"],
+    ["tester_flags", ""]
+  ]
+}

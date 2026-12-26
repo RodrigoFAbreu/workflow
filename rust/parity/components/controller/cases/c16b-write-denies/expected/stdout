@@ -1,0 +1,58 @@
+== ["assert_writes_not_below_denies", [], ["/a"], []]
+ok null
+== ["assert_writes_not_below_denies", ["/a"], [], []]
+ok null
+== ["assert_writes_not_below_denies", ["/a/b"], ["/a"], []]
+raised "ValueError: the write allowance /a/b equals or lies below the denied path /a"
+== ["assert_writes_not_below_denies", ["/a"], ["/a"], []]
+raised "ValueError: the write allowance /a equals or lies below the denied path /a"
+== ["assert_writes_not_below_denies", ["/ab"], ["/a"], ["/b"]]
+ok null
+== ["assert_writes_not_below_denies", ["/a/b"], [], ["/a"]]
+raised "ValueError: the write allowance /a/b equals or lies below the denied path /a"
+== ["assert_writes_not_below_denies", ["/x", "/a/b"], ["/c"], ["/a"]]
+raised "ValueError: the write allowance /a/b equals or lies below the denied path /a"
+== ["assert_writes_not_below_denies", ["/a//b/./c/"], ["//a", "/a/b/"], []]
+raised "ValueError: the write allowance /a//b/./c/ equals or lies below the denied path /a/b"
+== ["assert_writes_not_below_denies", ["//a/b"], ["/a"], []]
+raised "ValueError: the write allowance //a/b equals or lies below the denied path /a"
+== ["assert_writes_not_below_denies", ["//a/b"], ["//a"], []]
+raised "ValueError: the write allowance //a/b equals or lies below the denied path //a"
+== ["assert_writes_not_below_denies", ["///a/b"], ["/a"], []]
+raised "ValueError: the write allowance ///a/b equals or lies below the denied path /a"
+== ["assert_writes_not_below_denies", ["/a/../b"], ["/a"], []]
+ok null
+== ["assert_writes_not_below_denies", ["/b/../a/c"], ["/a"], []]
+raised "ValueError: the write allowance /b/../a/c equals or lies below the denied path /a"
+== ["assert_writes_not_below_denies", ["/a"], ["/"], []]
+raised "ValueError: the write allowance /a equals or lies below the denied path /"
+== ["assert_writes_not_below_denies", ["//a"], ["/"], []]
+raised "ValueError: the write allowance //a equals or lies below the denied path /"
+== ["assert_writes_not_below_denies", ["/a"], ["/a/b"], []]
+ok null
+== ["assert_writes_not_below_denies", ["<ROOT>/outside/alias/build"], ["<ROOT>/clone"], []]
+raised "ValueError: the write allowance <ROOT>/outside/alias/build equals or lies below the denied path <ROOT>/clone"
+== ["assert_writes_not_below_denies", ["<ROOT>/outside/bridge/../build"], ["<ROOT>/clone"], []]
+raised "ValueError: the write allowance <ROOT>/outside/bridge/../build equals or lies below the denied path <ROOT>/clone"
+== ["assert_writes_not_below_denies", ["<ROOT>/outside/bridge"], ["<ROOT>/clone"], []]
+raised "ValueError: the write allowance <ROOT>/outside/bridge equals or lies below the denied path <ROOT>/clone"
+== ["assert_writes_not_below_denies", ["<ROOT>/clone/build"], ["<ROOT>/denial-alias"], []]
+raised "ValueError: the write allowance <ROOT>/clone/build equals or lies below the denied path <ROOT>/clone"
+== ["assert_writes_not_below_denies", ["<ROOT>/outside/plain"], ["<ROOT>/clone"], []]
+ok null
+== ["assert_writes_not_below_denies", ["<ROOT>/outside/loop/x"], ["<ROOT>/clone", "<ROOT>/outside/loop"], []]
+raised "ValueError: the write allowance <ROOT>/outside/loop/x equals or lies below the denied path <ROOT>/outside/loop"
+== ["assert_writes_not_below_denies", ["clone/x"], ["<ROOT>/clone"], []]
+raised "ValueError: the write allowance clone/x equals or lies below the denied path <ROOT>/clone"
+== ["assert_writes_not_below_denies", [""], ["."], []]
+raised "ValueError: the write allowance  equals or lies below the denied path <ROOT>"
+== ["assert_writes_not_below_denies", ["outside"], ["clone"], []]
+ok null
+== ["assert_writes_not_below_denies", ["/a\u0000/b"], ["/a"], []]
+raised "ValueError: lstat: embedded null character in path"
+== ["assert_writes_not_below_denies", ["/a/b"], ["/a", "/z\u0000"], []]
+raised "ValueError: lstat: embedded null character in path"
+== ["assert_writes_not_below_denies", [{"hex": "2f61ff2f62"}], [{"hex": "2f61ff"}], []]
+raised "ValueError: the write allowance /a\\udcff/b equals or lies below the denied path /a\\udcff"
+== ["assert_writes_not_below_denies", [{"hex": "2f61ff2f62"}], [{"hex": "2f61fe"}], []]
+ok null

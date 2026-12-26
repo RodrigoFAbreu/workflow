@@ -1,0 +1,7 @@
+== ["record_verified", "<ROOT>/rt", "abababababababababababababababababababababababababababababababab", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["sh", "find rt -printf '%y %m %n %p\\n' | sort"]
+ok "d 777 2 rt"
+ok "f 600 1 rt/verified-claude-builds.json"
+ok "f 600 1 rt/verified-claude-builds.lock"
+ok ""

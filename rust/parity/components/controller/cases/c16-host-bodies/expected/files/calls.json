@@ -1,0 +1,23 @@
+{
+  "calls": [
+    ["host_command_body", "false; echo rc=$?"],
+    ["host_command_body", "true;echo rc=$?  "],
+    ["host_command_body", "make test"],
+    ["host_command_body", "a; echo rc=$?; b"],
+    ["host_command_body", "; echo rc=$?"],
+    ["host_command_body", ""],
+    ["host_command_body", " "],
+    ["host_command_body", "a; echo rc=$?"],
+    ["host_command_body", "a ;echo  rc=$? "],
+    ["host_command_body", "a; echo rc=$?; echo rc=$?"],
+    ["host_command_body", "; echo rc=$?"],
+    ["host_command_body", "echo rc=$?"],
+    ["host_command_body", "a; echo \"rc=$?\""],
+    ["host_command_body", "a; echo rc=$?\n"],
+    ["host_command_body", "a;\u00a0echo\u2003rc=$?"],
+    ["host_command_body", "a; echo rc=$? b"],
+    ["host_command_body", "a && echo rc=$?"],
+    ["host_command_body", "rc=$?"],
+    ["host_command_body", "a;; echo rc=$?"]
+  ]
+}

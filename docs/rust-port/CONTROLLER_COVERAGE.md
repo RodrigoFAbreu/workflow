@@ -10,12 +10,12 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 151 | 943 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 180 | 1189 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 0 | 0 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 0 | 0 | it checks something the port does not replace; an exemption is the owner's decision |
 | `exempt` | 0 | 0 | the port does not replace what it checks; the owner exempted it (D-033) |
 | `dropped` | 6 | 34 | it tests only Workflow 2.5.1 or 2.6.0, whose support the owner dropped (D-031) |
-| `not-ported` | 1182 | 6017 | open: its slice has not landed, or left it for later |
+| `not-ported` | 1153 | 5771 | open: its slice has not landed, or left it for later |
 | Total | 1339 | 6994 | 151 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -74,10 +74,10 @@ in its own setting, so it needs its own verdict.
 | `test_ci_workflows.py` | `RunnerLimitTest` | 10 | 0 | `not-ported` |  |
 | `test_ci_workflows.py` | `TimingsRefreshWorkflowTest` | 8 | 0 | `not-ported` |  |
 | `test_ci_workflows.py` | `ValidatePlanTest` | 9 | 0 | `not-ported` |  |
-| `test_claude_build.py` | `IdentityTests` | 4 | 0 | `not-ported` |  |
+| `test_claude_build.py` | `IdentityTests` | 4 | 0 | `mirrored` | a recorded digest admits a native build and nothing else, and the refusal says why a record was ignored `rust/parity/components/controller/cases/c16b-identity`, `rust/parity/components/controller/cases/c16c-build-digest`, `rust/parity/components/controller/cases/c16c-build-record-read`, `rust/crates/workflow-controller/tests/claude_build.rs` |
 | `test_claude_build.py` | `LaunchTests` | 5 | 0 | `not-ported` |  |
-| `test_claude_build.py` | `RecordTests` | 8 | 0 | `not-ported` |  |
-| `test_claude_build.py` | `VerifyBuildTests` | 16 | 0 | `not-ported` |  |
+| `test_claude_build.py` | `RecordTests` | 8 | 0 | `mirrored` | what the record admits, its mode, the merge under its lock, and every record that is ignored with a note; the check of the owner is tested on the reader alone `rust/parity/components/controller/cases/c16c-build-record-read`, `rust/parity/components/controller/cases/c16c-build-record-file`, `rust/parity/components/controller/cases/c16c-build-record-write`, `rust/parity/components/controller/cases/c16c-build-record-umask`, `rust/crates/workflow-controller/tests/claude_build.rs` |
+| `test_claude_build.py` | `VerifyBuildTests` | 16 | 0 | `mirrored` | every end of the three probes with a stand-in for the build, the refusals before a launch, and what is left; an output folder or a listener that alone cannot be made is not forced, and the port has no ambient TMPDIR here `rust/parity/components/controller/cases/c16c-build-verify`, `rust/parity/components/controller/cases/c16c-build-boundary`, `rust/parity/components/controller/cases/c16c-build-retry`, `rust/parity/components/controller/cases/c16c-build-missing`, `rust/parity/components/controller/cases/c16c-build-launch`, `rust/parity/components/controller/cases/c16c-build-host`, `rust/parity/components/controller/cases/c16c-build-version`, `rust/parity/components/controller/cases/c16c-build-stream`, `rust/parity/components/controller/cases/c16c-build-short-tmp`, `rust/crates/workflow-controller/tests/claude_build.rs` |
 | `test_claude_build.py` | `VerifyClaudeCommandTests` | 12 | 0 | `not-ported` |  |
 | `test_cli.py` | `ApplyingReviewFeedbackCliTest` | 3 | 0 | `not-ported` |  |
 | `test_cli.py` | `ChildReapingCliTest` | 3 | 0 | `not-ported` |  |
@@ -384,42 +384,42 @@ in its own setting, so it needs its own verdict.
 | `test_functional_codex_route.py` | `CodexRouteTest` | 7 | 0 | `not-ported` |  |
 | `test_functional_codex_route.py` | `ReconcileTest` | 3 | 0 | `not-ported` |  |
 | `test_functional_codex_route.py` | `UsageAndTelemetryTest` | 5 | 0 | `not-ported` |  |
-| `test_functional_enforcement.py` | `ExcludeLinesTests` | 1 | 0 | `not-ported` |  |
+| `test_functional_enforcement.py` | `ExcludeLinesTests` | 1 | 0 | `mirrored` | the lines that are added to an exclude file `rust/parity/components/controller/cases/c16b-writable-links`, `rust/crates/workflow-controller/tests/functional_enforcement.rs` |
 | `test_functional_enforcement.py` | `FakeSandboxEmulationTests` | 8 | 0 | `not-ported` |  |
-| `test_functional_enforcement.py` | `JudgeTests` | 7 | 0 | `not-ported` |  |
+| `test_functional_enforcement.py` | `JudgeTests` | 7 | 0 | `mirrored` | the verdict on the probe's output, its command as a shell reads it, and the lines that write where nothing refuses them `rust/parity/components/controller/cases/c16b-probe`, `rust/crates/workflow-controller/tests/functional_enforcement.rs` |
 | `test_functional_enforcement.py` | `LiveEnforcementTests` | 6 | 0 | `not-ported` |  |
-| `test_functional_enforcement.py` | `SettingsTests` | 12 | 0 | `not-ported` |  |
-| `test_functional_enforcement.py` | `StaticProbeTests` | 15 | 0 | `not-ported` |  |
+| `test_functional_enforcement.py` | `SettingsTests` | 12 | 0 | `mirrored` | the settings document, the rule of the denials by text and through links, the read denials and the flags `rust/parity/components/controller/cases/c16b-settings`, `rust/parity/components/controller/cases/c16b-write-denies`, `rust/parity/components/controller/cases/c16b-read-denies`, `rust/crates/workflow-controller/tests/functional_enforcement.rs` |
+| `test_functional_enforcement.py` | `StaticProbeTests` | 15 | 0 | `mirrored` | every end of the host's checks and of the identity check; the test that runs the installed claude has no counterpart `rust/parity/components/controller/cases/c16b-host-probe`, `rust/parity/components/controller/cases/c16b-identity`, `rust/parity/components/controller/cases/c16b-messages`, `rust/crates/workflow-controller/tests/functional_enforcement.rs` |
 | `test_functional_lifecycle.py` | `CycleClosesTest` | 1 | 0 | `not-ported` |  |
 | `test_functional_lifecycle.py` | `IsolationTest` | 1 | 0 | `not-ported` |  |
 | `test_functional_lifecycle.py` | `NoRunTest` | 1 | 0 | `not-ported` |  |
 | `test_functional_lifecycle.py` | `PersonStopsTest` | 1 | 0 | `not-ported` |  |
 | `test_functional_review.py` | `BoldFlowHeaderTest` | 23 | 0 | `not-ported` |  |
 | `test_functional_review.py` | `CommittedChecklistsTest` | 5 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `CompletenessTest` | 6 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `ConstantsTest` | 2 | 0 | `not-ported` |  |
+| `test_functional_review.py` | `CompletenessTest` | 6 | 0 | `mirrored` | a shape that recognises some items recognises all or refuses `rust/parity/components/controller/cases/c16-refusals`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `ConstantsTest` | 2 | 0 | `mirrored` | the vocabulary and the digests `rust/parity/components/controller/cases/c16-constants`, `rust/parity/components/controller/cases/c16-digests`, `rust/crates/workflow-controller/tests/functional_review.rs` |
 | `test_functional_review.py` | `CrossShapeTest` | 10 | 0 | `not-ported` |  |
 | `test_functional_review.py` | `DroppedRowsTest` | 1 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `EvidenceInputTest` | 3 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `FindingsTextTest` | 7 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `FlowEndsTest` | 17 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `FlowShapesTest` | 11 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `HostCommandsTest` | 13 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `HostRerunTest` | 22 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `HostSetupTest` | 10 | 0 | `not-ported` |  |
+| `test_functional_review.py` | `EvidenceInputTest` | 3 | 0 | `mirrored` | the evidence input against the published schema and the recorder's fields `rust/parity/components/controller/cases/c16-documents`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `FindingsTextTest` | 7 | 0 | `mirrored` | the findings text, its fence and the end of a log `rust/parity/components/controller/cases/c16-documents`, `rust/parity/components/controller/cases/c16-log-excerpts`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `FlowEndsTest` | 17 | 0 | `mirrored` | qualified headers and the lines between two flows that no flow holds `rust/parity/components/controller/cases/c16-flow-ends`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `FlowShapesTest` | 11 | 0 | `mirrored` | the four shapes, which one decides, and a checklist without a flow `rust/parity/components/controller/cases/c16-shapes`, `rust/parity/components/controller/cases/c16-generated`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `HostCommandsTest` | 13 | 0 | `mirrored` | the host-rerun block, near misses and lines that swallow others; the test that names of the old prose reader are gone has no counterpart `rust/parity/components/controller/cases/c16-host-commands`, `rust/parity/components/controller/cases/c16-host-bodies`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `HostRerunTest` | 22 | 0 | `mirrored` | which entries are run again, the script and its marker, the launcher, the one deadline, the environment, a breach, and what is removed on every path `rust/parity/components/controller/cases/c16c-rerun`, `rust/parity/components/controller/cases/c16c-rerun-selection`, `rust/parity/components/controller/cases/c16c-rerun-markers`, `rust/parity/components/controller/cases/c16c-rerun-shell`, `rust/parity/components/controller/cases/c16c-rerun-time`, `rust/parity/components/controller/cases/c16c-rerun-launcher`, `rust/parity/components/controller/cases/c16c-rerun-errors`, `rust/parity/components/controller/cases/c16c-rerun-breach`, `rust/crates/workflow-controller/tests/functional_host_rerun.rs` |
+| `test_functional_review.py` | `HostSetupTest` | 10 | 0 | `mirrored` | the host-setup block of a text and of a committed tree; an unreadable checklist is one that is not tracked instead of a mock `rust/parity/components/controller/cases/c16-host-setup`, `rust/parity/components/controller/cases/c16b-candidate-links`, `rust/crates/workflow-controller/tests/functional_review.rs` |
 | `test_functional_review.py` | `LabelGrammarTest` | 8 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `LinkedChecklistTest` | 9 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `MissingSectionTest` | 2 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `NotRunTest` | 4 | 0 | `not-ported` |  |
+| `test_functional_review.py` | `LinkedChecklistTest` | 9 | 0 | `mirrored` | a checklist that is only a link, and links that leave a committed tree `rust/parity/components/controller/cases/c16-linked`, `rust/parity/components/controller/cases/c16b-candidate-links`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `MissingSectionTest` | 2 | 0 | `mirrored` | a missing section with the headings that nearly match `rust/parity/components/controller/cases/c16-sections`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `NotRunTest` | 4 | 0 | `mirrored` | the entries of flows that were left out, and the outcome of all entries `rust/parity/components/controller/cases/c16-not-run`, `rust/parity/components/controller/cases/c16-documents`, `rust/crates/workflow-controller/tests/functional_review.rs` |
 | `test_functional_review.py` | `PromptTest` | 10 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `SectionTest` | 3 | 0 | `not-ported` |  |
+| `test_functional_review.py` | `SectionTest` | 3 | 0 | `mirrored` | where the section starts and ends, and fenced headings `rust/parity/components/controller/cases/c16-sections`, `rust/crates/workflow-controller/tests/functional_review.rs` |
 | `test_functional_review.py` | `ShapeChoiceTest` | 8 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `SummaryBoundTest` | 5 | 8 | `not-ported` |  |
-| `test_functional_review.py` | `ValidatorTest` | 8 | 0 | `not-ported` |  |
-| `test_functional_review.py` | `WritableLocationsTest` | 5 | 0 | `not-ported` |  |
+| `test_functional_review.py` | `SummaryBoundTest` | 5 | 8 | `mirrored` | the bound of a summary in the entry, the evidence input and the findings text `rust/parity/components/controller/cases/c16-not-run`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `ValidatorTest` | 8 | 0 | `mirrored` | every structural fault of a results file, and each file that is a link or not regular `rust/parity/components/controller/cases/c16-entries`, `rust/parity/components/controller/cases/c16-results-file`, `rust/parity/components/controller/cases/c16-log-paths`, `rust/crates/workflow-controller/tests/functional_review.rs` |
+| `test_functional_review.py` | `WritableLocationsTest` | 5 | 0 | `mirrored` | the admitted locations and the reason of every refused line; the manifest of the Controller's repository is an excerpt `rust/parity/components/controller/cases/c16-writable`, `rust/crates/workflow-controller/tests/functional_review.rs` |
 | `test_functional_sandbox.py` | `ArgvAndSettingsTest` | 8 | 0 | `not-ported` |  |
-| `test_functional_sandbox.py` | `BindingTest` | 15 | 0 | `not-ported` |  |
-| `test_functional_sandbox.py` | `CandidateTest` | 4 | 0 | `not-ported` |  |
+| `test_functional_sandbox.py` | `BindingTest` | 15 | 0 | `mirrored` | every change to a clone, its links and its Git folder that a run may or may not make `rust/parity/components/controller/cases/c16b-bound`, `rust/parity/components/controller/cases/c16b-git-dir`, `rust/parity/components/controller/cases/c16b-walk`, `rust/parity/components/controller/cases/c16b-walk-links`, `rust/parity/components/controller/cases/c16b-walk-unsearchable`, `rust/crates/workflow-controller/tests/functional_sandbox.rs` |
+| `test_functional_sandbox.py` | `CandidateTest` | 4 | 0 | `mirrored` | the manifest, the checklist and its flows of a committed tree, and a submodule `rust/parity/components/controller/cases/c16b-candidate`, `rust/parity/components/controller/cases/c16b-candidate-refusals`, `rust/crates/workflow-controller/tests/functional_sandbox.rs` |
 | `test_functional_sandbox.py` | `LayoutTest` | 3 | 0 | `not-ported` |  |
 | `test_functional_sandbox.py` | `OriginTest` | 7 | 0 | `not-ported` |  |
 | `test_functional_sandbox.py` | `RunTest` | 22 | 0 | `not-ported` |  |
@@ -755,12 +755,12 @@ in its own setting, so it needs its own verdict.
 | `test_protocol.py` | `ScriptSetTest` | 11 | 0 | `mirrored` | which files are read, copied and digested, each refusal, and the expected digests `rust/parity/components/controller/cases/c8-protocol-script-set`, `rust/parity/components/controller/cases/c8-protocol-run`, `rust/crates/workflow-controller/tests/protocol.rs` |
 | `test_protocol.py` | `TypedOperationsTest` | 4 | 0 | `mirrored` | the arguments of each operation and the refusal that carries the code `rust/parity/components/controller/cases/c8-protocol-operations`, `rust/crates/workflow-controller/tests/protocol.rs` |
 | `test_protocol_decision.py` | `ActionTableTest` | 18 | 0 | `not-ported` |  |
-| `test_protocol_decision.py` | `CommittedStateGateTest` | 6 | 0 | `not-ported` |  |
-| `test_protocol_decision.py` | `DispositionTest` | 12 | 0 | `not-ported` |  |
-| `test_protocol_decision.py` | `InvocationRenderingTest` | 7 | 0 | `not-ported` |  |
+| `test_protocol_decision.py` | `CommittedStateGateTest` | 6 | 0 | `mirrored` | the gate's scope, its facts against the committed state and its failures `rust/parity/components/controller/cases/c10-decision-committed`, `rust/crates/workflow-controller/tests/protocol_decision.rs` |
+| `test_protocol_decision.py` | `DispositionTest` | 12 | 0 | `mirrored` | every disposition, the gate texts, the resume command and an answer for another item `rust/parity/components/controller/cases/c10-decision-dispositions`, `rust/crates/workflow-controller/tests/protocol_decision.rs` |
+| `test_protocol_decision.py` | `InvocationRenderingTest` | 7 | 0 | `mirrored` | the rendered command, the mismatch, plan.start with its base and the sandbox note `rust/parity/components/controller/cases/c10-decision-automatic`, `rust/parity/components/controller/cases/c10-decision-tables`, `rust/crates/workflow-controller/tests/protocol_decision.rs` |
 | `test_protocol_decision.py` | `JobWiringTest` | 10 | 0 | `not-ported` |  |
 | `test_protocol_decision.py` | `StaticTest` | 1 | 0 | `not-ported` |  |
-| `test_protocol_decision.py` | `ValidationTest` | 4 | 0 | `not-ported` |  |
+| `test_protocol_decision.py` | `ValidationTest` | 4 | 0 | `mirrored` | the three validations, every pairing that is blocked and their routes `rust/parity/components/controller/cases/c10-decision-automatic`, `rust/crates/workflow-controller/tests/protocol_decision.rs` |
 | `test_protocol_decision.py` | `WarnAdvisoryTest` | 11 | 0 | `not-ported` |  |
 | `test_protocol_equivalence.py` | `EquivalenceTest` | 12 | 0 | `not-ported` |  |
 | `test_protocol_equivalence.py` | `NonObservableNotesTest` | 2 | 0 | `not-ported` |  |

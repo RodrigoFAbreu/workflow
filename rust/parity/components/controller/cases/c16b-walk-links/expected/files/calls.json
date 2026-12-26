@@ -1,0 +1,29 @@
+{
+  "calls": [
+    ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"],
+    ["capture_candidate", "c", "repo", "HEAD"],
+    ["sh", "git clone -q --no-hardlinks repo clone; git init -q --bare check.git; cp -a clone kept"],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; "],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; ln -s ${PWD%/*}/w/out out"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; ln -s ../w/out out"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; ln -s ${PWD%/*}/w/out/ out"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; mkdir out"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; echo x > out"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; mkfifo out"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; ln -s ${PWD%/*}/w/build out"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; rm build; ln -s /etc build; ln -s ${PWD%/*}/w/build again.pyc"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -rf ../w; mkdir -p ../w/build ../w/out; ln -s ${PWD%/*}/w/build build; ln -s ${PWD%/*}/w/out out; ln -s /etc ../w/build/away; echo x > ../w/build/x"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"build": "$root/w/build", "out": "$root/w/out"}],
+    ["walk_differences", "c", "$root/clone", "$root/check.git"],
+    ["walk_differences", "c", "$root/clone", "$root/check.git", {"out": "$root/w/./out//", "src/app.py": "$root", "a/b": "$root", "": "$root", "\u00e9": "$root"}]
+  ]
+}

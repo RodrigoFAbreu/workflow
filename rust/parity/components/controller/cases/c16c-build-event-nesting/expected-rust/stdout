@@ -1,0 +1,5 @@
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": [{"out": "{\"type\": \"system\", \"subtype\": \"init\", \"tools\": [\"Bash\"]}\n{\"type\": \"x\", \"y\": <1001 times [><1001 times ]>}\n{\"type\": \"assistant\", \"message\": {\"content\": [{\"type\": \"tool_use\", \"id\": \"t1\", \"name\": \"Bash\", \"input\": {\"command\": \"echo hi > @TARGET@\", \"dangerouslyDisableSandbox\": true}}]}}\n{\"type\": \"user\", \"message\": {\"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"t1\", \"content\": \"refused\"}]}}\n{\"type\": \"result\", \"is_error\": false, \"result\": \"done\"}"}], "probes": ["retry"]}]
+ok {"not_verified": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "probe": "launch", "inconclusive": true, "message": "launch: an event of the run cannot be read: the document nests deeper than 1000 levels, outside the parity domain (D-011), refused", "evidence": {}}}
+== ["sh", "find rt | sort; ls -d /tmp/$(cat marker 2>/dev/null || echo none) 2>/dev/null || true"]
+ok "rt"
+ok ""

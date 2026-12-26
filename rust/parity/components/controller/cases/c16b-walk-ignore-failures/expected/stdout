@@ -1,0 +1,24 @@
+== ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "repo", "HEAD"]
+ok {"head": "HEAD", "branch": "functional-test", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["sh", "git clone -q --no-hardlinks repo clone; git init -q --bare check.git; cp -a clone kept"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/none"]
+ok []
+== ["sh", "echo x > clone/new"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/none"]
+raised "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<ROOT>/none')"
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/plain"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "git check-ignore failed on the Controller's own git dir: fatal: not a git repository: '<ROOT>/plain'", "evidence": {"cause": "enforcement"}}
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/repo/tool.sh"]
+raised "NotADirectoryError: [Errno 20] Not a directory: PosixPath('<ROOT>/repo/tool.sh')"
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: new"]
+== ["sh", "echo x > \"clone/a b\"; echo x > clone/:x; echo x > clone/x.pyc"]
+ok ""
+== ["walk_differences", "c", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["extra file: :x", "extra file: a b", "extra file: new"]
+== ["walk_differences", "c", "clone", "<ROOT>/check.git"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "git check-ignore failed on the Controller's own git dir: fatal: this operation must be run in a work tree", "evidence": {"cause": "enforcement"}}

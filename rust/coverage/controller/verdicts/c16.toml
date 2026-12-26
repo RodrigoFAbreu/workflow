@@ -1,0 +1,263 @@
+# Slice C16, first part: the checklist's reader, the results' validator, the texts and the host commands of
+# `controller/functional_review.py`. The `c16-*` parity cases compare every value, refusal and text. A results
+# file with a lone surrogate or more than 1000 levels is refused (D-006, D-011).
+#
+# Left without a verdict in test_functional_review.py:
+# - LabelGrammarTest and CommittedChecklistsTest: they read committed checklists of the Controller, which are not
+#   here. ShapeChoiceTest, CrossShapeTest and DroppedRowsTest also read its milestone documents. The checklists
+#   that these classes write themselves are in the cases.
+# - BoldFlowHeaderTest and PromptTest: some tests read the Controller's history or the Codex bridge, which are
+#   not here.
+#
+# Second part: what confines the tester (the `c16b-*` cases). Left without a verdict in
+# test_functional_enforcement.py:
+# - FakeSandboxEmulationTests: tests of the fake sandbox of Python's test suite.
+# - LiveEnforcementTests and the test of this host's static probe start the real CLI or need the pinned build.
+# In test_functional_sandbox.py:
+# - SandboxBuildTest: two tests run Python's stand-in programs themselves. The others are in
+#   tests/functional_sandbox.rs.
+# - SandboxPathTest: a test of the fake sandbox of Python's test suite.
+# - RunTest, UnavailableTest, SelectionErrorTest, OriginTest, ArgvAndSettingsTest and LayoutTest: they need the run
+#   itself (`review`).
+#
+# Third part: the rerun on the host and the record of verified Claude builds (the `c16c-*` cases). Left without
+# a verdict in test_claude_build.py:
+# - LaunchTests and VerifyClaudeCommandTests: they need the run itself.
+
+["test_functional_review.py::SectionTest"]
+verdict = "mirrored"
+reason = "where the section starts and ends, and fenced headings"
+evidence = [
+    "rust/parity/components/controller/cases/c16-sections",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::FlowShapesTest"]
+verdict = "mirrored"
+reason = "the four shapes, which one decides, and a checklist without a flow"
+evidence = [
+    "rust/parity/components/controller/cases/c16-shapes",
+    "rust/parity/components/controller/cases/c16-generated",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::FlowEndsTest"]
+verdict = "mirrored"
+reason = "qualified headers and the lines between two flows that no flow holds"
+evidence = [
+    "rust/parity/components/controller/cases/c16-flow-ends",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::CompletenessTest"]
+verdict = "mirrored"
+reason = "a shape that recognises some items recognises all or refuses"
+evidence = [
+    "rust/parity/components/controller/cases/c16-refusals",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::MissingSectionTest"]
+verdict = "mirrored"
+reason = "a missing section with the headings that nearly match"
+evidence = [
+    "rust/parity/components/controller/cases/c16-sections",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::ValidatorTest"]
+verdict = "mirrored"
+reason = "every structural fault of a results file, and each file that is a link or not regular"
+evidence = [
+    "rust/parity/components/controller/cases/c16-entries",
+    "rust/parity/components/controller/cases/c16-results-file",
+    "rust/parity/components/controller/cases/c16-log-paths",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::NotRunTest"]
+verdict = "mirrored"
+reason = "the entries of flows that were left out, and the outcome of all entries"
+evidence = [
+    "rust/parity/components/controller/cases/c16-not-run",
+    "rust/parity/components/controller/cases/c16-documents",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::SummaryBoundTest"]
+verdict = "mirrored"
+reason = "the bound of a summary in the entry, the evidence input and the findings text"
+evidence = [
+    "rust/parity/components/controller/cases/c16-not-run",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::EvidenceInputTest"]
+verdict = "mirrored"
+reason = "the evidence input against the published schema and the recorder's fields"
+evidence = [
+    "rust/parity/components/controller/cases/c16-documents",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::FindingsTextTest"]
+verdict = "mirrored"
+reason = "the findings text, its fence and the end of a log"
+evidence = [
+    "rust/parity/components/controller/cases/c16-documents",
+    "rust/parity/components/controller/cases/c16-log-excerpts",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::WritableLocationsTest"]
+verdict = "mirrored"
+reason = "the admitted locations and the reason of every refused line; the manifest of the Controller's repository is an excerpt"
+evidence = [
+    "rust/parity/components/controller/cases/c16-writable",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::HostCommandsTest"]
+verdict = "mirrored"
+reason = "the host-rerun block, near misses and lines that swallow others; the test that names of the old prose reader are gone has no counterpart"
+evidence = [
+    "rust/parity/components/controller/cases/c16-host-commands",
+    "rust/parity/components/controller/cases/c16-host-bodies",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::ConstantsTest"]
+verdict = "mirrored"
+reason = "the vocabulary and the digests"
+evidence = [
+    "rust/parity/components/controller/cases/c16-constants",
+    "rust/parity/components/controller/cases/c16-digests",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_enforcement.py::SettingsTests"]
+verdict = "mirrored"
+reason = "the settings document, the rule of the denials by text and through links, the read denials and the flags"
+evidence = [
+    "rust/parity/components/controller/cases/c16b-settings",
+    "rust/parity/components/controller/cases/c16b-write-denies",
+    "rust/parity/components/controller/cases/c16b-read-denies",
+    "rust/crates/workflow-controller/tests/functional_enforcement.rs",
+]
+
+["test_functional_enforcement.py::StaticProbeTests"]
+verdict = "mirrored"
+reason = "every end of the host's checks and of the identity check; the test that runs the installed claude has no counterpart"
+evidence = [
+    "rust/parity/components/controller/cases/c16b-host-probe",
+    "rust/parity/components/controller/cases/c16b-identity",
+    "rust/parity/components/controller/cases/c16b-messages",
+    "rust/crates/workflow-controller/tests/functional_enforcement.rs",
+]
+
+["test_functional_enforcement.py::JudgeTests"]
+verdict = "mirrored"
+reason = "the verdict on the probe's output, its command as a shell reads it, and the lines that write where nothing refuses them"
+evidence = [
+    "rust/parity/components/controller/cases/c16b-probe",
+    "rust/crates/workflow-controller/tests/functional_enforcement.rs",
+]
+
+["test_functional_review.py::LinkedChecklistTest"]
+verdict = "mirrored"
+reason = "a checklist that is only a link, and links that leave a committed tree"
+evidence = [
+    "rust/parity/components/controller/cases/c16-linked",
+    "rust/parity/components/controller/cases/c16b-candidate-links",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_review.py::HostSetupTest"]
+verdict = "mirrored"
+reason = "the host-setup block of a text and of a committed tree; an unreadable checklist is one that is not tracked instead of a mock"
+evidence = [
+    "rust/parity/components/controller/cases/c16-host-setup",
+    "rust/parity/components/controller/cases/c16b-candidate-links",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+["test_functional_enforcement.py::ExcludeLinesTests"]
+verdict = "mirrored"
+reason = "the lines that are added to an exclude file"
+evidence = [
+    "rust/parity/components/controller/cases/c16b-writable-links",
+    "rust/crates/workflow-controller/tests/functional_enforcement.rs",
+]
+
+["test_functional_sandbox.py::CandidateTest"]
+verdict = "mirrored"
+reason = "the manifest, the checklist and its flows of a committed tree, and a submodule"
+evidence = [
+    "rust/parity/components/controller/cases/c16b-candidate",
+    "rust/parity/components/controller/cases/c16b-candidate-refusals",
+    "rust/crates/workflow-controller/tests/functional_sandbox.rs",
+]
+
+["test_functional_sandbox.py::BindingTest"]
+verdict = "mirrored"
+reason = "every change to a clone, its links and its Git folder that a run may or may not make"
+evidence = [
+    "rust/parity/components/controller/cases/c16b-bound",
+    "rust/parity/components/controller/cases/c16b-git-dir",
+    "rust/parity/components/controller/cases/c16b-walk",
+    "rust/parity/components/controller/cases/c16b-walk-links",
+    "rust/parity/components/controller/cases/c16b-walk-unsearchable",
+    "rust/crates/workflow-controller/tests/functional_sandbox.rs",
+]
+
+["test_functional_review.py::HostRerunTest"]
+verdict = "mirrored"
+reason = "which entries are run again, the script and its marker, the launcher, the one deadline, the environment, a breach, and what is removed on every path"
+evidence = [
+    "rust/parity/components/controller/cases/c16c-rerun",
+    "rust/parity/components/controller/cases/c16c-rerun-selection",
+    "rust/parity/components/controller/cases/c16c-rerun-markers",
+    "rust/parity/components/controller/cases/c16c-rerun-shell",
+    "rust/parity/components/controller/cases/c16c-rerun-time",
+    "rust/parity/components/controller/cases/c16c-rerun-launcher",
+    "rust/parity/components/controller/cases/c16c-rerun-errors",
+    "rust/parity/components/controller/cases/c16c-rerun-breach",
+    "rust/crates/workflow-controller/tests/functional_host_rerun.rs",
+]
+
+["test_claude_build.py::RecordTests"]
+verdict = "mirrored"
+reason = "what the record admits, its mode, the merge under its lock, and every record that is ignored with a note; the check of the owner is tested on the reader alone"
+evidence = [
+    "rust/parity/components/controller/cases/c16c-build-record-read",
+    "rust/parity/components/controller/cases/c16c-build-record-file",
+    "rust/parity/components/controller/cases/c16c-build-record-write",
+    "rust/parity/components/controller/cases/c16c-build-record-umask",
+    "rust/crates/workflow-controller/tests/claude_build.rs",
+]
+
+["test_claude_build.py::IdentityTests"]
+verdict = "mirrored"
+reason = "a recorded digest admits a native build and nothing else, and the refusal says why a record was ignored"
+evidence = [
+    "rust/parity/components/controller/cases/c16b-identity",
+    "rust/parity/components/controller/cases/c16c-build-digest",
+    "rust/parity/components/controller/cases/c16c-build-record-read",
+    "rust/crates/workflow-controller/tests/claude_build.rs",
+]
+
+["test_claude_build.py::VerifyBuildTests"]
+verdict = "mirrored"
+reason = "every end of the three probes with a stand-in for the build, the refusals before a launch, and what is left; an output folder or a listener that alone cannot be made is not forced, and the port has no ambient TMPDIR here"
+evidence = [
+    "rust/parity/components/controller/cases/c16c-build-verify",
+    "rust/parity/components/controller/cases/c16c-build-boundary",
+    "rust/parity/components/controller/cases/c16c-build-retry",
+    "rust/parity/components/controller/cases/c16c-build-missing",
+    "rust/parity/components/controller/cases/c16c-build-launch",
+    "rust/parity/components/controller/cases/c16c-build-host",
+    "rust/parity/components/controller/cases/c16c-build-version",
+    "rust/parity/components/controller/cases/c16c-build-stream",
+    "rust/parity/components/controller/cases/c16c-build-short-tmp",
+    "rust/crates/workflow-controller/tests/claude_build.rs",
+]

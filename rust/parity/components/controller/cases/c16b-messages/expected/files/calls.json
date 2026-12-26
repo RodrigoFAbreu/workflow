@@ -1,0 +1,30 @@
+{
+  "calls": [
+    ["result_event_text", {}],
+    ["result_event_text", {"result": "a", "errors": ["b", 3, "c", "", null]}],
+    ["result_event_text", {"errors": "not a list"}],
+    ["result_event_text", {"result": null, "errors": ["x"]}],
+    ["result_event_text", {"result": 0}],
+    ["result_event_text", {"result": {"__float__": "1.5"}}],
+    ["result_event_text", {"result": true}],
+    ["result_event_text", {"result": ["a", {"b": null}]}],
+    ["result_event_text", {"result": [], "errors": []}],
+    ["result_event_text", {"result": "", "errors": ["", "y"]}],
+    ["tester_message_excerpt", ""],
+    ["tester_message_excerpt", " a \n\t b\u00a0c\u2003d "],
+    ["tester_message_excerpt", {"repeat": "x", "times": 600}],
+    ["tester_message_excerpt", {"repeat": "x", "times": 601}],
+    ["tester_message_excerpt", {"repeat": "\u00e9", "times": 601}],
+    ["tester_message_excerpt", {"repeat": "\ud83d\ude00 ", "times": 400}],
+    ["tester_message_excerpt", {"join": [{"repeat": "ab ", "times": 199}, "abcd"]}],
+    ["launch_refusal", "all done"],
+    ["launch_refusal", "Error: sandbox required but unavailable: no bwrap\n  more"],
+    ["launch_refusal", "  \n SANDBOX Required But Unavailable\r\nx"],
+    ["launch_refusal", "\u001c\u0085sandbox required but unavailable\u2028tail"],
+    ["launch_refusal", {"join": [{"repeat": "\u00e9", "times": 400}, " sandbox required but unavailable"]}],
+    ["launch_refusal", "first\nsandbox required but unavailable"],
+    ["launch_refusal", "sandbox required\nbut unavailable"],
+    ["launch_refusal", "\u0130 sandbox required but unavailable"],
+    ["launch_refusal", "sandbox required but unava\u0130lable"]
+  ]
+}

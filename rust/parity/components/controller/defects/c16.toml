@@ -1,0 +1,46 @@
+# The Controller's defect register, slice C16: functional_review.py and claude_build.py.
+
+[[defect]]
+id = "DIV-CONTROLLER-SURROGATE"
+kind = "divergence"
+description = "D-006: a RESULTS.json with a lone surrogate, which Python reads, is refused as invalid JSON (results_invalid)."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c16-results-surrogate"]
+
+[[defect]]
+id = "DIV-CONTROLLER-NESTING"
+kind = "divergence"
+description = "D-011: a RESULTS.json that nests deeper than 1000 levels, which Python reads, is refused as invalid JSON (results_invalid)."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c16-results-nesting"]
+
+[[defect]]
+id = "DIV-CONTROLLER-SANDBOX-NAME"
+kind = "divergence"
+description = "D-006: a path that is not UTF-8 is refused in the tester's settings, launchers and probe (functional_tester_unavailable). Python fails later: a launcher ends in a UnicodeEncodeError."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c16b-sandbox-name", "c16b-settings-name"]
+
+[[defect]]
+id = "DIV-CONTROLLER-BUILD-RECORD"
+kind = "divergence"
+description = "D-006, D-011: a record of verified Claude builds with a lone surrogate or more than 1000 levels, which Python reads, is ignored: it admits nothing, and the next recording replaces it."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c16c-build-record-surrogate", "c16c-build-record-nesting"]
+
+[[defect]]
+id = "DIV-CONTROLLER-BUILD-EVENT"
+kind = "divergence"
+description = "D-006, D-011: an event of a probed Claude build with a lone surrogate or more than 1000 levels, which Python reads, ends the verification as inconclusive. To skip the event could hide a call."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c16c-build-event-surrogate", "c16c-build-event-nesting"]
+
+[[defect]]
+id = "DIV-CONTROLLER-HOST-LAUNCHER"
+kind = "divergence"
+description = "D-009: a program that starts the host rerun and is not found is a refusal, as for the other programs of the sandbox."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c16c-rerun-no-path"]
+
+# Not pinned by a case: when a probed Claude build reaches both listeners of the host, the port names `unix` before `tcp`;
+# Python names them in the order of arrival.

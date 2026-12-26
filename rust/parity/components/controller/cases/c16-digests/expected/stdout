@@ -1,0 +1,28 @@
+== ["sha256_bytes", "a"]
+ok "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+== ["sha256_bytes", {"hex": "00ff"}]
+ok "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8"
+== ["git_blob_id", ""]
+ok "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+== ["git_blob_id", {"hex": "00ff"}]
+ok "ba01f6b05bdbb386b35f4d086e268c5d422cafb9"
+== ["sha256_file", "f"]
+ok "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+== ["sha256_file", "big"]
+ok "f2083d8bc8baf32c3146d22cced3836e8a40789456d0526a98ef5f40bfe5695e"
+== ["sha256_file", "empty"]
+ok "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+== ["sha256_file", "link"]
+raised "OSError: [Errno 40] Too many levels of symbolic links: 'link'"
+== ["sha256_file", "pipe"]
+raised "ValueError: pipe is not a regular file"
+== ["sha256_file", "dir"]
+raised "ValueError: dir is not a regular file"
+== ["sha256_file", "closed"]
+raised "PermissionError: [Errno 13] Permission denied: 'closed'"
+== ["sha256_file", "missing"]
+raised "FileNotFoundError: [Errno 2] No such file or directory: 'missing'"
+== ["sha256_file", "f/x"]
+raised "NotADirectoryError: [Errno 20] Not a directory: 'f/x'"
+== ["sha256_file", "linked/f"]
+ok "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"

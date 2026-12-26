@@ -1,0 +1,33 @@
+{
+  "calls": [
+    ["kept_sandboxes", "$root/rt", "item-1"],
+    ["sh", "mkdir rt; echo > rt/functional"],
+    ["kept_sandboxes", "$root/rt", "item-1"],
+    ["sh", "rm rt/functional; mkdir -p rt/functional/b; printf 'item-1' > rt/functional/b/ITEM; mkdir -p rt/functional/a; printf 'item-1' > rt/functional/a/ITEM; mkdir -p rt/functional/A; printf 'item-1' > rt/functional/A/ITEM; mkdir -p rt/functional/\"$(printf 'z\\377')\"; printf 'item-1' > rt/functional/\"$(printf 'z\\377')\"/ITEM; mkdir -p rt/functional/\"$(printf 'z\\356\\200\\200')\"; printf 'item-1' > rt/functional/\"$(printf 'z\\356\\200\\200')\"/ITEM; mkdir -p rt/functional/nl; printf 'item-1\\n' > rt/functional/nl/ITEM; mkdir -p rt/functional/crlf; printf 'x\\r\\ny' > rt/functional/crlf/ITEM; mkdir -p rt/functional/other; printf 'item-2' > rt/functional/other/ITEM; mkdir -p rt/functional/empty; printf '' > rt/functional/empty/ITEM; mkdir rt/functional/none rt/functional/dir rt/functional/dir/ITEM away; echo > rt/functional/file; printf item-1 > away/ITEM; ln -s ../../away rt/functional/link; ln -s nowhere rt/functional/dangling"],
+    ["kept_sandboxes", "$root/rt", "item-1"],
+    ["kept_sandboxes", "$root/rt", "item-2"],
+    ["kept_sandboxes", "$root/rt", "x\ny"],
+    ["kept_sandboxes", "$root/rt", ""],
+    ["kept_sandboxes", "$root/rt", "item-1\n"],
+    ["sh", "mkdir -p tmp/wcf-1 tmp/keep; echo $PWD/tmp/wcf-1 > rt/functional/a/TMPDIR; echo $PWD/tmp/keep > rt/functional/b/TMPDIR; mkdir -p rt/functional/a/out; ln -s $PWD/away rt/functional/a/out/l; echo x > away/f"],
+    ["sweep_kept", "$root/rt", "item-2"],
+    ["sweep_kept", "$root/rt", "item-1"],
+    ["sh", "ls rt/functional tmp away"],
+    ["kept_sandboxes", "$root/rt", "item-1"],
+    ["sh", "rm -f rt/functional/link; mkdir -p rt/functional/closed; printf 'item-1' > rt/functional/closed/ITEM; mkdir rt/functional/closed/in; echo > rt/functional/closed/in/x; chmod 000 rt/functional/closed/in"],
+    ["sweep_kept", "$root/rt", "item-1"],
+    ["sh", "ls -A rt rt/functional 2>&1; true"],
+    ["sh", "chmod -R 755 rt; rm -rf rt/functional/closed; mkdir -p rt/functional/q; printf '\\377' > rt/functional/q/ITEM; "],
+    ["kept_sandboxes", "$root/rt", "item-1"],
+    ["sweep_kept", "$root/rt", "item-1"],
+    ["sh", "rm -r rt/functional/q; chmod 444 rt/functional"],
+    ["kept_sandboxes", "$root/rt", "x\ny"],
+    ["sh", "chmod 000 rt/functional"],
+    ["kept_sandboxes", "$root/rt", "item-1"],
+    ["remove_sandbox", "$root/rt", "none"],
+    ["sh", "chmod 755 rt/functional"],
+    ["remove_sandbox", "$root/rt", "../../away"],
+    ["remove_sandbox", "$root/rt", "file"],
+    ["sh", "ls -A rt rt/functional 2>&1; true"]
+  ]
+}
