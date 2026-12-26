@@ -734,6 +734,9 @@ def approve_cases(g):
     put(staged_other, "README.md", working(staged_other, "README.md") + "staged\n", "staged")
     c("ga-pending-other-staged", "a pending approval with another path staged: not verified as the approval "
       "alone, so both write it again and commit what is staged", APPROVE, repo=staged_other)
+    c("ga-pending-index-unreadable", "a pending approval while git cannot say what is staged: not verified as the "
+      "approval alone, both write it again", APPROVE, repo=copy.deepcopy(unstaged),
+      pre=gitw("'diff --cached --name-only'", "exit 128"))
     c("ga-pending-other-confirmation", "a published approval recorded with another literal is not this call's: "
       "both write it again", APPROVE[:-1] + ["approve wi implementation now"], repo=copy.deepcopy(unstaged))
     c("ga-pending-revision-not-above", "a published approval whose state_revision is not above HEAD's: both "
