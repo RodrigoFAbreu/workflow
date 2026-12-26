@@ -47,6 +47,21 @@ pub fn loads(text: &str) -> Result<Value, LoadsError> {
     loads_decoded(text)
 }
 
+/// [`loads`] for the output of a program that names files: Python reads a byte of a name that is
+/// not UTF-8 as one surrogate, U+DC80 to U+DCFF, and prints that as an escape. Such an escape is
+/// taken, and the text holds it as it was written, `\udce9` for the byte E9, as
+/// [`path_text`](workflow_core::pyfmt::os::path_text) spells it too. Any other lone surrogate
+/// stands for no byte and is refused.
+pub fn loads_naming_files(text: &str) -> Result<Value, LoadsError> {
+    if text.starts_with('\u{feff}') {
+        return loads(text);
+    }
+    let hook = |pairs| Ok::<_, Infallible>(dict_from_pairs(pairs));
+    let mut parser = Parser::new(text, hook);
+    parser.byte_escapes = true;
+    without_hook(parser.run())
+}
+
 /// `json.loads(text, object_pairs_hook=hook)` for a `str`.
 ///
 /// Python calls the hook when an object ends, so its error comes before a syntax error further on;
@@ -112,7 +127,11 @@ pub fn duplicate_keys(pairs: &[(String, Value)]) -> Vec<String> {
 
 fn loads_decoded(text: &str) -> Result<Value, LoadsError> {
     let hook = |pairs| Ok::<_, Infallible>(dict_from_pairs(pairs));
-    Parser::new(text, hook).run().map_err(|e| match e {
+    without_hook(Parser::new(text, hook).run())
+}
+
+fn without_hook(read: Result<Value, HookError<Infallible>>) -> Result<Value, LoadsError> {
+    read.map_err(|e| match e {
         HookError::Loads(e) => e,
         HookError::Hook(never) => match never {},
     })
@@ -208,6 +227,8 @@ struct Parser<'a, H> {
     hook: H,
     /// The first refusal of what Python reads, reported if the scan ends cleanly.
     refusal: Option<JsonError>,
+    /// The escape of a byte in a file name is no refusal ([`loads_naming_files`]).
+    byte_escapes: bool,
 }
 
 impl<'a, E, H: FnMut(Pairs) -> Result<Value, E>> Parser<'a, H> {
@@ -217,6 +238,7 @@ impl<'a, E, H: FnMut(Pairs) -> Result<Value, E>> Parser<'a, H> {
             b: text.as_bytes(),
             hook,
             refusal: None,
+            byte_escapes: false,
         }
     }
 
@@ -467,6 +489,11 @@ impl<'a, E, H: FnMut(Pairs) -> Result<Value, E>> Parser<'a, H> {
                         Some(b'u') => {
                             let (code, end) = self.unicode_escape(i + 2)?;
                             i = end;
+                            if self.byte_escapes && matches!(code, 0xdc80..=0xdcff) {
+                                out.push_str(&format!("\\u{code:04x}"));
+                                run = i;
+                                continue;
+                            }
                             char::from_u32(code).unwrap_or_else(|| {
                                 lone = true;
                                 if self.refusal.is_none() {
@@ -528,6 +555,9 @@ impl<'a, E, H: FnMut(Pairs) -> Result<Value, E>> Parser<'a, H> {
 mod tests {
     use super::super::dumps;
     use super::*;
+    use std::ffi::OsStr;
+    use std::os::unix::ffi::OsStrExt;
+    use std::path::Path;
 
     fn text(source: &str) -> String {
         dumps(&loads(source).unwrap()).unwrap()
@@ -587,6 +617,39 @@ mod tests {
             assert!(matches!(loads(source), Err(LoadsError::OutOfDomain(_))));
         }
         assert!(loads(&closed[1..closed.len() - 1]).is_ok());
+    }
+
+    #[test]
+    fn a_byte_of_a_file_name_is_an_escape() {
+        use workflow_core::pyfmt::os::path_text;
+        // As Python prints it: every byte that is no UTF-8 by itself, one at a time and in a row.
+        for byte in 0x80..=0xff_u8 {
+            let name = OsStr::from_bytes(&[b'a', byte, byte, b'b']).to_owned();
+            let printed = format!(r#"["a\udc{byte:02x}\udc{byte:02X}b"]"#);
+            let read = loads_naming_files(&printed).unwrap();
+            let held = Value::Str(path_text(Path::new(&name)));
+            assert_eq!(read, Value::List(vec![held]), "{byte:x}");
+            assert!(matches!(loads(&printed), Err(LoadsError::OutOfDomain(_))));
+        }
+        // What stands for no byte is refused, wherever it is.
+        for code in [0xd800, 0xdbff, 0xdc00, 0xdc7f, 0xdd00, 0xdfff] {
+            for text in [
+                format!(r#"["\udce9\u{code:04x}"]"#),
+                format!(r#"{{"\u{code:04x}": 1}}"#),
+            ] {
+                let read = loads_naming_files(&text);
+                assert!(matches!(read, Err(LoadsError::OutOfDomain(_))), "{text}");
+            }
+        }
+        // A pair is one character, and the rest is as in the plain reader.
+        for text in [
+            r#"["\ud83d\udce9", "\\udce9", 1.5]"#,
+            "\u{feff}[]",
+            "[",
+            r#"["\udcg0"]"#,
+        ] {
+            assert_eq!(loads_naming_files(text), loads(text), "{text}");
+        }
     }
 
     #[test]

@@ -1,0 +1,12 @@
+warning: re-init: ignored --initial-branch=main
+warning: re-init: ignored --initial-branch=main
+warning: re-init: ignored --initial-branch=main
+workflow-manager: using release 91.0.0, discovered from dir:/cwd/source: this Manager has no pin for it
+retention cleanup: running plan c447e93af29a (mode cleanup, policy 25c7e91eda00), 2 items
+  1. item-1: archived 0 MiB, verified, removed
+  2. item-2: archived 0 MiB, verified, removed
+retention cleanup: done, 2 of 2 items archived and removed; Git is unchanged (the review folders were untracked)
+retention prune: nothing to prune (ttl_days 30, at most 5 per run)
+$ retention-cleanup target --unattended --json
+workflow-manager: using release 91.0.0, discovered from dir:/cwd/source: this Manager has no pin for it
+retention prune: nothing to prune (ttl_days 30, at most 5 per run)

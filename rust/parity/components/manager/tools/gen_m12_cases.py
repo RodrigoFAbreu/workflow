@@ -6,7 +6,8 @@
 
 It never touches expected/: record a new case with `parity.py record`. A function case has the world of
 `fixtures/m12_world.py`; a command case runs through `fixtures/run_case.py`. In both the retention script is
-`fixtures/m12_engine.py`, which logs each start and deletes only in the case's own folder.
+`fixtures/m12_engine.py`, which logs each start and deletes only in the case's own folder; the `real` cases have the
+published script (`fixtures/m12_real.py`), with its archives in the case's own home, and need `zstd`.
 """
 import argparse
 import hashlib
@@ -296,6 +297,10 @@ def run_cases():
         lone = ['{"work_item_id": "a", ' + document % "true" + ', "x": "\\ud800"}', '{"work_item_id": "\\udfff"}']
         runs(f"{step}-lone-surrogate", *((["a", "b"], {f"{step} a": {"stdout": text}}, {}) for text in lone),
              defect="DIV-LONE-SURROGATE")
+        # A byte of a file name is an escape, and no escape is a part of an id.
+        named = '{"work_item_id": "%s", ' + document % "true" + ', "x": {"\\udcff": ["caf\\udce9.md", "caf\\\\udce9.md"]}}'
+        runs(f"{step}-file-names", *((["a", "b"], {f"{step} a": {"stdout": named % item}}, {}) for item in (
+            "a", "a\\udce9", "\\udc80a")))
 
     adoption, policy = "t/.workflow-manager/retention-adoption.json", "t/.workflow-manager/retention-policy.json"
     ways = {"removed": ["remove", policy], "unadopted": ["remove", adoption], "changed": ["write", policy, "{}"],
@@ -648,10 +653,62 @@ def confirmed_cases():
                 defect="DIV-INTERRUPT-TRACEBACK" if call == "report" else None)
 
 
+# ------------------------------------------------------------------- the published script
+
+ORIGIN = "https://github.com/octo/example.git"
+STATE_FILE = "target/docs/ai-workflow/WORKFLOW_STATE.json"
+STORE = "home/.local/share/workflow-archive"
+REAL_TWO = right([("item-1", False), ("item-2", False)], {"finished_items": 2}, repository="octo/example")
+#: Files whose names a wrong reading of the first would take for one another, and a folder.
+NAMES = ["caf\\xe9.md", "caf\\xc3\\xa9.md", "caf\\xef\\xbf\\xbd.md", "caf\\\\udce9.md", "caf.md", "\\xff\\x80/\\xf0\\x9f.md"]
+
+
+def real(unattended=None):
+    """Three review folders that the published script may clean, the oldest with these names. Of six finished items
+    the script keeps the three newest, and the policy allows one folder."""
+    items = {f"item-{n}": {"phase": "MILESTONE_COMPLETE", "work_item_type": "process", "governing_workflow_version": "2.2",
+                           "reviewed_implementation_head": f"{n:040x}", "last_transition": f"2026-01-{n:02}T00:00:00Z"}
+             for n in range(1, 7)}
+    state = {"schema_version": 1, "active_work_item_id": None, "work_item_type": None, "work_items": items}
+    setup = ["--target", "plain", *step("release", OWN, {"engine": "real"}), *step("install", ORACLE, OWN),
+             *step("policy", ORACLE, "cleanup", {"finished_items": 2}, unattended), *write(STATE_FILE, state),
+             *step("git", "remote", "add", "origin", ORIGIN), *step("commit")]
+    for n in (1, 2, 3):
+        setup += write(f"target/.ai-review/item-{n}/REVIEW.md", f"review {n}\n")
+    for number, name in enumerate(NAMES):
+        setup += write(f"b:target/.ai-review/item-1/{name}", f"file {number}\n")
+    return [*setup, "--discard", "source", "--discard", "cache", "--listed", "target"]
+
+
+def later(*parts):
+    return ["--then", json.dumps(list(parts))]
+
+
+def twice(label, setup, *arguments, defect=None):
+    """The same run two times."""
+    command(f"real-{label}", arguments, [*real(), *setup[0], *later("run", "retention-cleanup", *arguments), *setup[1]],
+            defect=defect)
+
+
+def real_cases():
+    confirm, stored = ["--confirm", REAL_TWO], later("stored", STORE)
+    twice("names", ([], stored), "target", *confirm)
+    twice("target-not-utf-8", (step("move", "target", "b:t\\xe9"), [*stored, *later("move", "b:t\\xe9", "target")]),
+          "b:t\\xe9", *confirm)
+    twice("store-in-a-folder-not-utf-8", (
+        [*step("mkdir", "home/.local/share"), *step("mkdir", "b:s\\xe9"), *step("link", STORE, "b:../../../s\\xe9")],
+        [*later("remove", STORE), *later("move", "b:s\\xe9", STORE), *stored]), "target", *confirm)
+    # Not a name in a review folder: the report itself holds these.
+    twice("home-not-utf-8", ([*step("mkdir", "b:h\\xe9"), "--env", "b:HOME={CWD}/h\\xe9"], []), "target", *confirm,
+          defect="DIV-LONE-SURROGATE")
+    twice("other-file-in-the-store", (write(f"b:{STORE}/example/caf\\xe9.tar.zst", "x"), ["--discard", "home"]),
+          "target", *confirm, defect="DIV-LONE-SURROGATE")
+
+
 def build():
     FOUND.clear()
     for make in (small_cases, plan_cases, sentence_cases, preflight_cases, run_cases, refusal_cases, program_cases,
-                 preview_cases, confirmed_cases):
+                 preview_cases, confirmed_cases, real_cases):
         make()
     return {name: json.dumps(spec, indent=1) + "\n" for name, spec in FOUND.items()}
 

@@ -23,7 +23,8 @@ mod loads;
 
 pub use dumps::{dumps, dumps_with, DumpOptions};
 pub use loads::{
-    dict_from_pairs, duplicate_keys, loads, loads_bytes, loads_with_pairs_hook, HookError, Pairs,
+    dict_from_pairs, duplicate_keys, loads, loads_bytes, loads_naming_files, loads_with_pairs_hook,
+    HookError, Pairs,
 };
 pub use workflow_core::pyjson::{LoadsBytesError, LoadsError};
 

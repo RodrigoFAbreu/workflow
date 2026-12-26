@@ -14,7 +14,7 @@ use workflow_core::json::JsonError;
 use workflow_core::pyfmt::os::py_realpath;
 use workflow_core::pyfmt::{printable, py_repr_str, py_split_ws, splitlines};
 use workflow_platform::process::{Interrupted, Interrupts};
-use workflow_pyvalue::value::{loads, LoadsError, Value};
+use workflow_pyvalue::value::{loads_naming_files, LoadsError, Value};
 
 use crate::retention::{launch_script, refusal_cause, LaunchError, PROGRAM};
 use crate::retention_cleanup::{cleans, plan_digest, Action, Item, Plan};
@@ -314,10 +314,14 @@ fn expected(call: Call, item_id: &str, document: &Value) -> bool {
 }
 
 /// The script's JSON document, or what its output is instead.
+///
+/// It may name files that are not UTF-8. No name in it is ever used to find or delete anything:
+/// the script does that itself, and gets the item's id from the plan. A name's escape stays in the
+/// text, so that no text with one is equal to an id, which has no backslash.
 pub(crate) fn document(stdout: &[u8]) -> Result<Value, &'static str> {
     const NOT_JSON: &str = "is not one JSON object";
     let text = std::str::from_utf8(stdout).map_err(|_| NOT_JSON)?;
-    loads(text).map_err(|error| match error {
+    loads_naming_files(text).map_err(|error| match error {
         LoadsError::OutOfDomain(why) if why != JsonError::ReadNestingTooDeep.to_string() => {
             "holds text that is not valid"
         }
