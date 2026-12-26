@@ -43,7 +43,7 @@ use std::io;
 use std::time::{Duration, Instant};
 
 pub use command::{Accepts, Child, Command, Finished, Input, Place, Stop, Streams};
-pub use environment::{coerced_ctype, trusted_path};
+pub use environment::{coerced_ctype, leads_into, trusted_path};
 pub use interrupt::{end_unhandled, Interrupted, Interrupts, Waker, EXIT_INTERRUPTED};
 pub use launcher::{start_launcher_if_asked, LAUNCHER_ARGUMENT};
 pub use workflow_core::sys_access::{

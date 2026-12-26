@@ -1,0 +1,105 @@
+== {"call": "managed.managed_constants", "record": false}
+#json {"MANAGER_ENV":"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER","SUPPORTED_WORKFLOW_LINES":["2.5","2.6"],"VALIDATED_WORKFLOW_RELEASES":["2.5.1","2.6.0"],"SUPPORTED_PROFILES":["full","runtime"],"REFERENCE_WORKFLOW_RELEASE":"2.5.1"}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": true}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   env unchanged
+   git ["-C", "<ROOT>/repo", "rev-parse", "--show-toplevel"] stdin=b'' (in <ROOT>)
+   env GIT_ALLOW_PROTOCOL= GIT_CONFIG_COUNT=7 GIT_CONFIG_KEY_0=core.hookspath GIT_CONFIG_KEY_1=core.fsmonitor GIT_CONFIG_KEY_2=core.splitindex GIT_CONFIG_KEY_3=log.showsignature GIT_CONFIG_KEY_4=commit.gpgsign GIT_CONFIG_KEY_5=tag.gpgsign GIT_CONFIG_KEY_6=gpg.program GIT_CONFIG_VALUE_0=/dev/null GIT_CONFIG_VALUE_1= GIT_CONFIG_VALUE_2=false GIT_CONFIG_VALUE_3=false GIT_CONFIG_VALUE_4=false GIT_CONFIG_VALUE_5=false GIT_CONFIG_VALUE_6=false WORKFLOW_CONTROLLER_QUERY_DIR=<PRIVATE>
+   git ["rev-parse", "--git-path", "index"] stdin=null (in <ROOT>/repo)
+   env GIT_ALLOW_PROTOCOL= WORKFLOW_CONTROLLER_QUERY_DIR=<PRIVATE>
+   git ["config", "--list", "--show-scope", "--includes", "-z"] stdin=null (in <ROOT>/repo)
+   git ["rev-parse", "--git-path", "hooks"] stdin=null (in <ROOT>/repo)
+   git ["config", "--type=bool", "--get", "core.fsmonitor"] stdin=null (in <ROOT>/repo)
+   env GIT_ALLOW_PROTOCOL= GIT_CONFIG_COUNT=7 GIT_CONFIG_KEY_0=core.hookspath GIT_CONFIG_KEY_1=core.fsmonitor GIT_CONFIG_KEY_2=core.splitindex GIT_CONFIG_KEY_3=log.showsignature GIT_CONFIG_KEY_4=commit.gpgsign GIT_CONFIG_KEY_5=tag.gpgsign GIT_CONFIG_KEY_6=gpg.program GIT_CONFIG_VALUE_0=/dev/null GIT_CONFIG_VALUE_1= GIT_CONFIG_VALUE_2=false GIT_CONFIG_VALUE_3=false GIT_CONFIG_VALUE_4=false GIT_CONFIG_VALUE_5=false GIT_CONFIG_VALUE_6=false GIT_INDEX_FILE=<PRIVATE>/index WORKFLOW_CONTROLLER_QUERY_DIR=<PRIVATE>
+   git ["ls-files", "--stage", "-z"] stdin=null (in <ROOT>/repo)
+   git ["config", "--list", "--show-scope", "--includes", "-z"] stdin=null (in <ROOT>/repo)
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo/sub/deeper", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/alias/", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["repo/./sub//", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", "$root/manager/wm"], "env": {}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", "manager/wm"], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/plain"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", ""], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "", "PATH": "$root/manager:/usr/bin:/bin"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.4.0', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.4.0","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"PATH": "$root/manager:/usr/bin:/bin"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.4.0', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.4.0","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"full","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"full","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"latest","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}},"extra":{"é":[1,null,true]}},"workflow_version":"latest","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.4.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.4.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":true,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"MalformedInstallationManifestError","code":"MALFORMED_INSTALLATION_MANIFEST","message":"<ROOT>/repo/.workflow-manager/installation.json declares schema_version={'__float__': '1.0'}, expected 1","evidence":{"manifest_path":"<ROOT>/repo/.workflow-manager/installation.json","schema_version":{"___float__":"1.0"}}}
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":{"__float__":"1.0"},"workflow_version":"2.12.0","profile":"full","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"full","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.inspect", "args": ["$root/repo", "$root/manager/crlf"], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":{"__float__":"1.0"},"workflow_version":"2.12.0","profile":"full","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"full","verify":{"returncode":0,"stdout":"a\nb\nc\n","stderr":""},"status":{"returncode":0,"stdout":"a\nb\nc\n","stderr":""},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran protocol describe
+== {"call": "managed.inspect_for_resume", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":{"major":1,"version":"1.0","release":"2.12.0"},"script_digests":{"scripts/workflow_protocol.py":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"},"protocol_action_ids":["action_ids"],"drift":null}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+   ran protocol describe
+== {"call": "managed.installed_workflow_version", "args": ["$root/repo"], "record": false}
+#str 2.12.0
+== {"call": "managed.resolve_repository_root", "args": ["$root/alias/sub"], "record": false}
+#str <ROOT>/repo

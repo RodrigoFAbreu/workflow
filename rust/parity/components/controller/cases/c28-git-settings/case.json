@@ -1,0 +1,29 @@
+{
+ "id": "c28-git-settings",
+ "kind": "cli",
+ "note": "The whole environment of the Git calls of a read, of a quiet read, of a switch and of a fetch.",
+ "cwd_tree": true,
+ "defect": "DIV-CONTROLLER-GIT-SETTINGS",
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/gitops_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "gitops_wrappers.call"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/gitops_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

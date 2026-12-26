@@ -311,7 +311,8 @@ fn claims_call(name: &str, args: &Args) -> Result<Outcome, BadRequest> {
         "request_projection_sha256" => hash(claims::request_projection_sha256(any(0)?)),
         "resolution_projection_sha256" => hash(claims::resolution_projection_sha256(any(0)?)),
         "check" => {
-            let runner = gitrepo::subprocess_runner(None, None);
+            let runner =
+                gitrepo::subprocess_runner(Some(gitrepo::git_environ(gitrepo::Work::Read)), None);
             claims::check(Path::new(arg(0)?), arg(1)?, &runner)
                 .map_or_else(Outcome::from, |()| Outcome::Value(Value::None))
         }

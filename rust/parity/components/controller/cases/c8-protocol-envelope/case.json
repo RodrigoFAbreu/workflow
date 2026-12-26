@@ -1,0 +1,28 @@
+{
+  "id": "c8-protocol-envelope",
+  "kind": "cli",
+  "note": "The script prints a document of another protocol, of a wrong shape or with a wrong exit status.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "contract_wrappers.MODULE"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

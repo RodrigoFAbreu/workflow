@@ -1,0 +1,121 @@
+# Slice C10: `controller/managed_repo.py` and `target_state.py`. The
+# `c10-*` parity cases compare every value, refusal, exception and external call. Workflow 2.5.1 and 2.6.0 are
+# refused by name (D-031, DIV-CONTROLLER-LEGACY).
+#
+# Left without a verdict:
+# - test_managed_repo.py::CleanManagedRepositoryTest and InstallProfilePairTest: each has a test against
+#   the installed `workflow-manager`, which no Rust test or case runs.
+# - test_managed_repo.py::InstalledWorkflowVersionTest: one test injects an `OSError` that the port's reader
+#   cannot raise.
+# - test_managed_repo.py::ProtocolAdmissionTest and ProtocolIdentityTest: their targets carry the real
+#   scripts of vendored releases; here a script that only describes itself stands in.
+
+["test_managed_repo.py::UnmanagedRepositoryTest"]
+verdict = "mirrored"
+reason = "a repository without an installation record and a folder that is no repository"
+evidence = [
+    "rust/parity/components/controller/cases/c10-managed-manifest",
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+]
+
+["test_managed_repo.py::MalformedManifestTest"]
+verdict = "mirrored"
+reason = "every record that cannot be read, is no object or lacks a field"
+evidence = [
+    "rust/parity/components/controller/cases/c10-managed-records",
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+]
+
+["test_managed_repo.py::WorkflowManagerUnavailableTest"]
+verdict = "mirrored"
+reason = "the search order of the Manager and each way that running it fails"
+evidence = [
+    "rust/parity/components/controller/cases/c10-managed-manager",
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+]
+
+["test_managed_repo.py::DriftedInstallationTest"]
+verdict = "mirrored"
+reason = "a failed verify or status with both answers as evidence, and resume"
+evidence = [
+    "rust/parity/components/controller/cases/c10-managed-drift",
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+]
+
+["test_managed_repo.py::UnsupportedWorkflowVersionTest"]
+verdict = "mirrored"
+reason = "both refusals of a release without a protocol script; the two admitted releases are refused by name (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c10-managed-versions",
+    "rust/parity/components/controller/cases/c10-managed-dropped",
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+]
+
+# Left without a verdict in test_target_state.py: KnownPhaseSetEqualityTest (it asks the vendored releases,
+# 2.5.1 and 2.6.0, for their phases), NoPhaseSentinelTest (two of its tests ask for Python object identity)
+# and ReadOnlySourceScanTest (it scans the Python source).
+
+["test_target_state.py::ReadHappyPathTest"]
+verdict = "mirrored"
+reason = "every field of a snapshot, the configuration's two values and this repository's own state"
+evidence = [
+    "rust/parity/components/controller/cases/c10-target-read",
+    "rust/crates/workflow-controller/tests/target_state.rs",
+]
+
+["test_target_state.py::MissingStateTest"]
+verdict = "mirrored"
+reason = "no state file, and what is there in its place"
+evidence = [
+    "rust/parity/components/controller/cases/c10-target-refusals",
+    "rust/crates/workflow-controller/tests/target_state.rs",
+]
+
+["test_target_state.py::MalformedStateTest"]
+verdict = "mirrored"
+reason = "every damaged state file"
+evidence = [
+    "rust/parity/components/controller/cases/c10-target-refusals",
+    "rust/crates/workflow-controller/tests/target_state.rs",
+]
+
+["test_target_state.py::UnknownPhaseTest"]
+verdict = "mirrored"
+reason = "phases outside the known set, of every type, and a known non-terminal one"
+evidence = [
+    "rust/parity/components/controller/cases/c10-target-refusals",
+    "rust/crates/workflow-controller/tests/target_state.rs",
+]
+
+["test_target_state.py::SelectWorkItemTest"]
+verdict = "mirrored"
+reason = "every branch of the choice of the work item"
+evidence = [
+    "rust/parity/components/controller/cases/c10-target-select",
+    "rust/crates/workflow-controller/tests/target_state.rs",
+]
+
+["test_target_state.py::IncompleteChildrenTest"]
+verdict = "mirrored"
+reason = "the children that are not in a terminal phase"
+evidence = [
+    "rust/parity/components/controller/cases/c10-target-read",
+    "rust/crates/workflow-controller/tests/target_state.rs",
+]
+
+["test_target_state.py::RegistryCompleteTest"]
+verdict = "mirrored"
+reason = "the three outcomes and every registry that is refused"
+evidence = [
+    "rust/parity/components/controller/cases/c10-target-registry",
+    "rust/crates/workflow-controller/tests/target_state.rs",
+]
+
+["test_target_state.py::ImplementationReviewFieldsTest"]
+verdict = "mirrored"
+reason = "the ledger and the block pins read verbatim, and malformed pins refused"
+evidence = [
+    "rust/parity/components/controller/cases/c10-target-read",
+    "rust/parity/components/controller/cases/c10-target-refusals",
+    "rust/crates/workflow-controller/tests/target_state.rs",
+]

@@ -1,0 +1,101 @@
+# The local review recorder's parity cases run the same operations against the
+# Workflow scripts installed by the pinned Controller and against a scripted runner.
+#
+# PlanStageTest
+# c20a-plan-writes:
+#   test_check_returns_the_header_values_gate_round_and_digests_and_writes_nothing
+#   test_approve_leaves_what_the_in_place_command_leaves
+#   test_revise_leaves_what_the_in_place_command_leaves
+#   test_block_leaves_what_the_in_place_command_leaves
+#   test_the_reviewer_model_line_reaches_the_ledger_when_the_gate_requires_it
+#   test_a_verdict_near_the_one_mebibyte_bound_is_recorded
+# c20a-plan-guards:
+#   test_the_round_is_the_local_count_plus_one
+#   test_a_wrong_phase_is_the_workflows_own_refusal
+#   test_a_rejected_bundle_is_the_workflows_own_refusal_and_nothing_is_written
+#   test_a_foreign_feedback_directory_is_refused
+#   test_a_changed_bundle_is_an_identity_mismatch
+#   test_a_renamed_workflow_parameter_fails_closed_before_any_launch
+#   test_a_renamed_parameter_of_a_workflow_writer_is_an_interface_change
+#   test_runner_errors_propagate_unchanged
+# c20a-plan-record-refusals:
+#   test_a_malformed_verdict_is_refused_with_nothing_written
+#   test_a_header_that_differs_from_the_recomputed_values_is_an_identity_mismatch
+#   test_a_moved_state_is_state_identity_changed_and_nothing_is_written
+#   test_a_script_changed_between_check_and_record_is_workflow_release_changed
+# c20a-runner-refusals and Rust non_stale_refusals_keep_the_error_and_evidence_order:
+#   test_a_next_action_refusal_other_than_stale_decision_propagates_with_nothing_written
+#
+# ImplementationStageTest
+# c20a-implementation-writes:
+#   test_check_returns_the_implementation_values_and_writes_nothing
+#   test_approve_is_left_uncommitted_as_the_command_leaves_it
+#   test_block_changes_no_state
+#   test_revise_leaves_one_commit_holding_only_the_state_and_a_clean_index
+#   test_commit_pending_after_a_controller_recorded_revise_has_nothing_to_commit
+#   test_no_hook_runs_for_the_commit
+# c20a-commit-pending:
+#   test_commit_pending_commits_a_pending_entry_alone_and_is_then_a_no_op
+#   test_commit_pending_runs_no_signing_program_from_the_targets_configuration
+#   test_commit_pending_refusal_is_recorder_commit_pending_and_a_changed_script_set_is_release_changed
+# c20a-carry-state:
+#   test_carry_state_replaces_only_this_items_entry_and_keeps_what_is_there_now
+#   test_carry_state_is_a_no_op_when_the_entry_already_is_the_workers
+#   test_carry_state_refuses_an_entry_that_is_neither_and_writes_nothing
+# c20a-implementation-record-refusals:
+#   test_a_repository_hook_command_is_refused_before_the_driver_and_no_commit_is_made
+#   test_a_file_staged_between_check_and_record_is_recorder_index_dirty_and_nothing_is_written
+#   test_a_stray_uncommitted_field_leaves_the_state_written_and_the_commit_pending
+# c20a-implementation-guards:
+#   test_an_implementation_item_the_command_routes_to_its_advisory_branch_is_unsupported
+#   test_staged_content_is_recorder_index_dirty_at_check
+#   test_a_manifest_that_no_longer_matches_the_bundle_is_an_identity_mismatch
+#   test_a_rejected_bundle_is_the_workflows_own_refusal
+#
+# CausesTest
+# Rust driver_causes_are_named_and_unique:
+#   test_every_cause_is_listed_once
+#   test_the_driver_names_only_listed_causes
+#
+# NativeExecutableTest
+# c20a-runner:
+#   test_the_executable_is_copied_with_the_admitted_digest_and_no_handoff
+#   test_the_driver_still_runs_from_the_private_copy
+
+["test_review_recorder.py::PlanStageTest"]
+verdict = "mirrored"
+reason = "all local plan verdicts and refusal paths, the gate, feedback and state bytes, runner errors and record currency"
+evidence = [
+    "rust/crates/workflow-controller/src/review_recorder.rs",
+    "rust/parity/components/controller/cases/c20a-plan-writes",
+    "rust/parity/components/controller/cases/c20a-plan-guards",
+    "rust/parity/components/controller/cases/c20a-plan-record-refusals",
+    "rust/parity/components/controller/cases/c20a-runner-refusals",
+]
+
+["test_review_recorder.py::ImplementationStageTest"]
+verdict = "mirrored"
+reason = "all local implementation verdicts, including Git isolation and commit contents, pending commits and state carry"
+evidence = [
+    "rust/parity/components/controller/cases/c20a-implementation-writes",
+    "rust/parity/components/controller/cases/c20a-implementation-guards",
+    "rust/parity/components/controller/cases/c20a-implementation-record-refusals",
+    "rust/parity/components/controller/cases/c20a-commit-pending",
+    "rust/parity/components/controller/cases/c20a-carry-state",
+]
+
+["test_review_recorder.py::CausesTest"]
+verdict = "mirrored"
+reason = "the public causes are unique and include every cause named by the driver"
+evidence = [
+    "rust/crates/workflow-controller/src/review_recorder.rs",
+    "rust/parity/components/controller/cases/c20a-causes",
+    "rust/parity/components/controller/cases/c20a-driver-source",
+]
+
+["test_review_recorder.py::NativeExecutableTest"]
+verdict = "mirrored"
+reason = "the private executable has its admitted bytes and mode, and the private driver runs without a handoff"
+evidence = [
+    "rust/parity/components/controller/cases/c20a-runner",
+]

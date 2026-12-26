@@ -1,0 +1,187 @@
+{
+ "setup": [],
+ "calls": [
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    "b"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"a\", \"work_items\": {\"b\": {\"work_item_id\": \"b\", \"phase\": \"IMPLEMENTING\"}, \"a\": {\"work_item_id\": \"a\", \"phase\": \"PLANNING\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"a\", \"work_items\": {\"b\": {\"work_item_id\": \"b\", \"phase\": \"IMPLEMENTING\"}, \"a\": {\"work_item_id\": \"a\", \"phase\": \"PLANNING\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    "a"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"b\": {\"work_item_id\": \"b\", \"phase\": \"IMPLEMENTING\"}, \"a\": {\"work_item_id\": \"a\", \"phase\": \"PLANNING\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"b\": {\"work_item_id\": \"b\", \"phase\": \"IMPLEMENTING\"}, \"a\": {\"work_item_id\": \"a\", \"phase\": \"PLANNING\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    "c"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"b\": {\"work_item_id\": \"b\", \"phase\": \"IMPLEMENTING\"}, \"a\": {\"work_item_id\": \"a\", \"phase\": \"PLANNING\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    ""
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"b\": {\"work_item_id\": \"b\", \"phase\": \"IMPLEMENTING\"}, \"a\": {\"work_item_id\": \"a\", \"phase\": \"PLANNING\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"a\": {\"work_item_id\": \"a\", \"phase\": \"MILESTONE_COMPLETE\"}, \"b\": {\"work_item_id\": \"b\", \"phase\": \"IMPLEMENTING\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"a\": {\"work_item_id\": \"a\", \"phase\": \"MILESTONE_COMPLETE\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    "x"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"a\", \"work_items\": {\"a\": {\"work_item_id\": \"a\", \"phase\": \"MILESTONE_COMPLETE\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"é\": {\"work_item_id\": \"é\", \"phase\": \"IMPLEMENTING\"}, \"z\": {\"work_item_id\": \"z\", \"phase\": \"BLOCKED\"}, \"A\": {\"work_item_id\": \"A\", \"phase\": \"IMPLEMENTING\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "target.select_work_item",
+   "args": [
+    "$root/repo",
+    ""
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": null, \"work_items\": {\"\": {\"work_item_id\": \"\", \"phase\": \"IMPLEMENTING\"}}}"
+    }
+   ]
+  }
+ ]
+}

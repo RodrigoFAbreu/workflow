@@ -1,0 +1,108 @@
+{
+  "kind": "scripted",
+  "calls": [
+    {
+      "no_protocol": true
+    },
+    {
+      "call": "record",
+      "no_protocol": true
+    },
+    {
+      "bad_record": true
+    },
+    {
+      "missing": "scripts/workflow_protocol.py"
+    },
+    {
+      "call": "record",
+      "missing": "scripts/workflow"
+    },
+    {
+      "call": "record",
+      "protocol": {
+        "out": "",
+        "exit": 5,
+        "err": "protocol failed\n"
+      }
+    },
+    {
+      "call": "record",
+      "protocol": {
+        "out": {
+          "document": "refusal"
+        },
+        "exit": 3
+      }
+    },
+    {
+      "call": "record",
+      "protocol": {
+        "out": {
+          "document": "refusal",
+          "edit": [
+            [
+              [
+                "error",
+                "code"
+              ],
+              "stale_decision"
+            ]
+          ]
+        },
+        "exit": 3
+      }
+    },
+    {
+      "call": "record",
+      "options": {
+        "digests": {
+          "scripts/É.py": "old",
+          "scripts/😀.py": "old",
+          "scripts/workflow_protocol.py": "stale",
+          "scripts/Z.py": "old"
+        }
+      }
+    },
+    {
+      "call": "commit_pending",
+      "options": {
+        "digests": {
+          "scripts/É.py": "old",
+          "scripts/😀.py": "old",
+          "scripts/workflow_protocol.py": "stale",
+          "scripts/Z.py": "old"
+        }
+      }
+    },
+    {
+      "call": "record",
+      "protocol": {
+        "change": [
+          "scripts/workflow_protocol.py",
+          "# after the decision\n"
+        ]
+      }
+    },
+    {
+      "call": "record",
+      "protocol": {
+        "remove": "scripts/workflow_protocol.py"
+      }
+    },
+    {
+      "call": "record",
+      "protocol": {
+        "remove": ".workflow-manager/installation.json"
+      }
+    },
+    {
+      "driver": {
+        "wait": true
+      },
+      "options": {
+        "timeout": 1
+      }
+    }
+  ]
+}

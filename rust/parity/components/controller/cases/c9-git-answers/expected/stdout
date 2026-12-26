@@ -1,0 +1,75 @@
+== _committed_state ["$root/repo", "HEAD"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: 'git'
+== commit_trailers ["$root/repo", "HEAD"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: 'git'
+== _committed_state ["$root/repo", "HEAD"]
+#exception PermissionError: [Errno 13] Permission denied: 'git'
+== commit_trailers ["$root/repo", "HEAD"]
+#exception PermissionError: [Errno 13] Permission denied: 'git'
+== _committed_state ["$root/repo", "HEAD"]
+#exception OSError: [Errno 8] Exec format error: 'git'
+== commit_trailers ["$root/repo", "HEAD"]
+#exception OSError: [Errno 8] Exec format error: 'git'
+== _committed_state ["$root/repo", "HEAD"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: 'git'
+== commit_trailers ["$root/repo", "HEAD"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: 'git'
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#exception FileNotFoundError: [Errno 2] No such file or directory: 'git'
+== _committed_state ["$root/repo", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#json {"schema_version":1,"work_items":{"wi-1":{"work_item_id":"wi-1","phase":"SELF_REVIEWING_IMPLEMENTATION","checkpoints":{"CP1":{"status":"COMPLETE"}}}}}
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 0: unexpected end of data
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is 'IMPLEMENTING'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is None"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP1' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is unreadable (WORKFLOW_STATE.json cannot be read at HEAD)"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== commit_trailers ["$root/repo", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+== commit_trailers ["$root/repo", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 3: invalid start byte
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"":"empty key","A":"2","B":"3"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"A":"b"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b's\n\nA: b\n'

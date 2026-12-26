@@ -1,0 +1,28 @@
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"DriftedInstallationError","code":"DRIFTED_INSTALLATION","message":"<ROOT>/repo's Workflow installation failed verification (verify exit 1, status exit 0)","evidence":{"root":"<ROOT>/repo","verify":{"returncode":1,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"}}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect_for_resume", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":1,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":null,"script_digests":null,"protocol_action_ids":null,"drift":{"code":"DRIFTED_INSTALLATION","message":"<ROOT>/repo's Workflow installation failed verification (verify exit 1, status exit 0)","evidence":{"root":"<ROOT>/repo","verify":{"returncode":1,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":0,"stdout":"status out\n","stderr":"status err\n"}}}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"DriftedInstallationError","code":"DRIFTED_INSTALLATION","message":"<ROOT>/repo's Workflow installation failed verification (verify exit 0, status exit 3)","evidence":{"root":"<ROOT>/repo","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":3,"stdout":"status out\n","stderr":"status err\n"}}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect_for_resume", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"2.12.0","profile":"runtime","managed":{"scripts/workflow_protocol.py":{"sha256":"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"}}},"workflow_version":"2.12.0","profile":"runtime","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":3,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":null,"script_digests":null,"protocol_action_ids":null,"drift":{"code":"DRIFTED_INSTALLATION","message":"<ROOT>/repo's Workflow installation failed verification (verify exit 0, status exit 3)","evidence":{"root":"<ROOT>/repo","verify":{"returncode":0,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":3,"stdout":"status out\n","stderr":"status err\n"}}}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"DriftedInstallationError","code":"DRIFTED_INSTALLATION","message":"<ROOT>/repo's Workflow installation failed verification (verify exit 2, status exit 3)","evidence":{"root":"<ROOT>/repo","verify":{"returncode":2,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":3,"stdout":"status out\n","stderr":"status err\n"}}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect_for_resume", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#json {"root":"<ROOT>/repo","manifest":{"schema_version":1,"workflow_version":"1.0.0","profile":"other","managed":{"scripts/other.py":{"sha256":"0000000000000000000000000000000000000000000000000000000000000000"}}},"workflow_version":"1.0.0","profile":"other","verify":{"returncode":2,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":3,"stdout":"status out\n","stderr":"status err\n"},"target_protocol":null,"script_digests":null,"protocol_action_ids":null,"drift":{"code":"DRIFTED_INSTALLATION","message":"<ROOT>/repo's Workflow installation failed verification (verify exit 2, status exit 3)","evidence":{"root":"<ROOT>/repo","verify":{"returncode":2,"stdout":"verify out\n","stderr":"verify err\n"},"status":{"returncode":3,"stdout":"status out\n","stderr":"status err\n"}}}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect_for_resume", "args": ["$root/repo", "$root/manager/none"], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"WorkflowManagerUnavailableError","code":"WORKFLOW_MANAGER_UNAVAILABLE","message":"--workflow-manager '<ROOT>/manager/none' does not resolve to an executable","evidence":{"source":"--workflow-manager","requested":"<ROOT>/manager/none"}}
+== {"call": "managed.inspect_for_resume", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnmanagedRepositoryError","code":"UNMANAGED_REPOSITORY","message":"<ROOT>/repo has no .workflow-manager/installation.json -- not a Workflow-managed repository","evidence":{"root":"<ROOT>/repo","manifest_path":"<ROOT>/repo/.workflow-manager/installation.json"}}

@@ -1,0 +1,31 @@
+{"setup": [
+  {"install": "repo", "scripts": {"scripts/workflow_protocol.py": "$fake"}}
+],"calls": [
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": {"document": "describe", "edit": []}, "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": "", "exit": 1}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": " \n\t ", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": "one\ntwo\n \n", "exit": 2}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": "Traceback:\nModuleNotFoundError: No module named 'workflow_x'\n", "exit": 1}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": "ModuleNotFoundError: No module named 'a.b'; 'a' is not a package\n", "exit": 1}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": "No module named '' No module named 'z'\n", "exit": 1}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": "No module named 'x\n", "exit": 1}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": "No module named 'x'\nlater", "exit": 1}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "not json", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "{} {}", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "{\"a\": 1,}", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "[1", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "{\"a\": \"\\ud83d\\ude00\"", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "nul", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "NaN", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "[]", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "{}", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "7", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "﻿{}", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": "", "exit": 0, "out_hex": "7b22ff22"}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "", "err": " last\n", "exit": 0, "out_hex": "ff"}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": {"repeat": "a", "times": 5000}, "err": {"repeat": "é", "times": 4100}, "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": "x", "err": {"repeat": "line\n", "times": 1500}, "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": " ", "err": "", "exit": 0}, "record": false},
+  {"call": "protocol.run", "args": ["$root/repo", "describe"], "answer": {"out": " { }", "err": "", "exit": 0}, "record": false}
+]}

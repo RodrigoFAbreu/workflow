@@ -1,0 +1,348 @@
+{
+ "setup": [
+  {
+   "write": "repo/scripts/workflow_protocol.py",
+   "text": "import json, os, sys\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+  },
+  {
+   "write": "repo/.workflow-manager/installation.json",
+   "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+  },
+  {
+   "write": "manager/wm",
+   "text": "#!/bin/sh\necho \"manager $*\" >> \"$root/ops.log\"\nprintf '%s out\\n' \"$1\"\nprintf '%s err\\n' \"$1\" >&2\nif [ -f \"$root/exit-$1\" ]; then exit \"$(/bin/cat \"$root/exit-$1\")\"; fi\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/plain",
+   "text": "#!/bin/sh\necho \"manager $*\" >> \"$root/ops.log\"\nprintf '%s out\\n' \"$1\"\nprintf '%s err\\n' \"$1\" >&2\nif [ -f \"$root/exit-$1\" ]; then exit \"$(/bin/cat \"$root/exit-$1\")\"; fi\n",
+   "mode": "644"
+  },
+  {
+   "write": "manager/bare",
+   "text": "echo no\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/nointerp",
+   "text": "#!/no/such/file\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/killed",
+   "text": "#!/bin/sh\nkill -9 $$\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/crlf",
+   "text": "#!/bin/sh\nprintf 'a\\r\\nb\\rc\\n'\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/latin",
+   "text": "#!/bin/sh\nprintf '\\377'\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/workflow-manager",
+   "text": "#!/bin/sh\necho \"manager $*\" >> \"$root/ops.log\"\nprintf '%s out\\n' \"$1\"\nprintf '%s err\\n' \"$1\" >&2\nif [ -f \"$root/exit-$1\" ]; then exit \"$(/bin/cat \"$root/exit-$1\")\"; fi\n",
+   "mode": "755"
+  },
+  {
+   "mkdir": "repo/sub/deeper"
+  },
+  {
+   "link": "alias",
+   "to": "repo"
+  },
+  {
+   "mkdir": "outside"
+  },
+  {
+   "write": "answers.json",
+   "text": "{\"describe\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"describe\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"workflow_release\\\": \\\"2.12.0\\\", \\\"protocol_version\\\": \\\"1.0\\\", \\\"supported_protocol_majors\\\": [1], \\\"supported_governing_versions\\\": [\\\"2.1\\\", \\\"2.2\\\"], \\\"capabilities\\\": {\\\"operations\\\": [\\\"operations\\\"], \\\"dispositions\\\": [\\\"dispositions\\\"], \\\"action_ids\\\": [\\\"action_ids\\\"], \\\"artifact_kinds\\\": [\\\"artifact_kinds\\\"], \\\"external_result_kinds\\\": [\\\"external_result_kinds\\\"], \\\"reserved_result_kinds\\\": [\\\"reserved_result_kinds\\\"], \\\"error_codes\\\": [\\\"error_codes\\\"]}}}\", \"exit\": 0}}"
+  }
+ ],
+ "calls": [
+  {
+   "call": "managed.managed_constants",
+   "record": false
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": true
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo/sub/deeper",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/alias/",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "repo/./sub//",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    "$root/manager/wm"
+   ],
+   "env": {},
+   "record": false
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    "manager/wm"
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/plain"
+   },
+   "record": false
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    ""
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "",
+    "PATH": "$root/manager:/usr/bin:/bin"
+   },
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"2.4.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/other.py\": {\"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "PATH": "$root/manager:/usr/bin:/bin"
+   },
+   "record": false
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"full\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"latest\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}, \"extra\": {\"é\": [1, null, true]}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"2.4.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": true, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": {\"__float__\": \"1.0\"}, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1.0, \"workflow_version\": \"2.12.0\", \"profile\": \"full\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    "$root/manager/crlf"
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false
+  },
+  {
+   "call": "managed.inspect_for_resume",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {
+    "WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"
+   },
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.installed_workflow_version",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false
+  },
+  {
+   "call": "managed.resolve_repository_root",
+   "args": [
+    "$root/alias/sub"
+   ],
+   "record": false
+  }
+ ]
+}

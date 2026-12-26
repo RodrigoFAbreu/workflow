@@ -1,0 +1,39 @@
+{
+ "setup": [],
+ "calls": [
+  {
+   "call": "head_state",
+   "args": [
+    "repo"
+   ],
+   "whole": true
+  },
+  {
+   "call": "head_state",
+   "args": [
+    "repo"
+   ],
+   "options": {
+    "no_optional_locks": true
+   },
+   "whole": true
+  },
+  {
+   "call": "create_and_switch",
+   "args": [
+    "repo",
+    "next"
+   ],
+   "whole": true
+  },
+  {
+   "call": "fetch_branch",
+   "args": [
+    "repo",
+    "origin",
+    "main"
+   ],
+   "whole": true
+  }
+ ]
+}

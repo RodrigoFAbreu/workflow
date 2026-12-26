@@ -65,6 +65,13 @@ fn git(dir: &Path, args: &[&str]) {
     assert!(done.unwrap().success(), "git {args:?}");
 }
 
+/// A configuration file with which Git takes a repository of any owner.
+fn any_owner(repo: &Scratch) -> PathBuf {
+    let file = repo.0.join("any-owner");
+    std::fs::write(&file, "[safe]\n\tdirectory = *\n").unwrap();
+    file
+}
+
 /// A child that is killed at the end of the test.
 struct Running(Child);
 
@@ -290,12 +297,11 @@ fn a_probe_in_a_child_pid_namespace_never_says_free() {
         return;
     }
     let repo = Scratch::repo();
+    let any_owner = any_owner(&repo);
     let held = acquire_lifecycle_lock(&repo.0).unwrap();
     let ask = |op: &str| {
         let mut child = unshare(&[SHIM])
-            .env("GIT_CONFIG_COUNT", "1")
-            .env("GIT_CONFIG_KEY_0", "safe.directory")
-            .env("GIT_CONFIG_VALUE_0", "*")
+            .env("GIT_CONFIG_GLOBAL", &any_owner)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .spawn()
@@ -327,6 +333,7 @@ fn a_probe_in_a_child_pid_namespace_is_unknown_after_the_taker_dies() {
         return;
     }
     let repo = Scratch::repo();
+    let any_owner = any_owner(&repo);
     let git_dir = resolve_git_dir(&repo.0).unwrap();
     // `flock` takes the lock and hands it to `sleep`. The shell is the namespace's first process, so
     // its end ends `sleep` too.
@@ -349,9 +356,7 @@ fn a_probe_in_a_child_pid_namespace_is_unknown_after_the_taker_dies() {
         .env("SHIM", SHIM)
         .env("PROBE", request("lock.probe_lifecycle_lock"))
         .env("ACQUIRE", request("lock.acquire"))
-        .env("GIT_CONFIG_COUNT", "1")
-        .env("GIT_CONFIG_KEY_0", "safe.directory")
-        .env("GIT_CONFIG_VALUE_0", "*")
+        .env("GIT_CONFIG_GLOBAL", &any_owner)
         .output()
         .unwrap();
     let answers = String::from_utf8(done.stdout).unwrap();

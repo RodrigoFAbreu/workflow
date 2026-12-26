@@ -1,0 +1,45 @@
+== committed_work_item ["$root/repo", "wi-1", "HEAD"]
+#json {"work_item_id":"wi-1","phase":"IMPLEMENTING","checkpoints":{"CP1":{"status":"COMPLETE"}}}
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-2", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-3", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-4", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-5", "HEAD"]
+#json {}
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-9", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "", "HEAD"]
+#json {"phase":"empty id"}
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "é '\"", "HEAD"]
+#json {"phase":1}
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "WI-1", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-1 ", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-1", "HEAD^"]
+#json {"work_item_id":"wi-1","phase":"PLANNING","checkpoints":{}}
+   git ["-C", "<ROOT>/repo", "show", "HEAD^:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-1", "$first"]
+#json {"work_item_id":"wi-1","phase":"PLANNING","checkpoints":{}}
+   git ["-C", "<ROOT>/repo", "show", "<first>:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-1", "$base"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "<base>:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-1", "no-such-rev"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "no-such-rev:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== committed_work_item ["$root/repo", "wi-1", "$second^{tree}"]
+#json {"work_item_id":"wi-1","phase":"IMPLEMENTING","checkpoints":{"CP1":{"status":"COMPLETE"}}}
+   git ["-C", "<ROOT>/repo", "show", "<second>^{tree}:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''

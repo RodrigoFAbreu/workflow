@@ -1,0 +1,33 @@
+{
+  "setup": [
+    ["git", ".", "init", "-q", "--initial-branch=main", "unborn"]
+  ],
+  "calls": [
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"]},
+    {"call": "_committed_state", "args": ["$root/unborn", "HEAD"]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"write": "repo/docs/ai-workflow/WORKFLOW_STATE.json", "text": "{\"work_items\": {}}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "none", "raw": "null"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "list", "raw": "[1, 2]"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "text", "raw": "\"work_items\""}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "empty", "raw": ""}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "object", "raw": "{}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "itemsnull", "raw": "{\"work_items\": null}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "itemslist", "raw": "{\"work_items\": []}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "itemsfalse", "raw": "{\"work_items\": false}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "noitems", "raw": "{\"work_items\": {}}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "torn", "raw": "{\"work_items\": {"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "extra", "raw": "{\"work_items\": {}} {}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "comma", "raw": "{\"work_items\": {},}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "mark", "raw": "﻿{\"work_items\": {}}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "quotes", "raw": "{'work_items': {}}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "twice", "raw": "{\"work_items\": {\"a\": 1}, \"x\": 1, \"work_items\": {\"b\": 2, \"c\": 1, \"b\": 3}}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "twicebad", "raw": "{\"work_items\": {\"a\": 1}, \"work_items\": []}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "numbers", "raw": "{\"work_items\": {}, \"n\": [1.50, 1e400, -Infinity, NaN, -0, 123456789012345678901234567890, 1E5]}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "returns", "raw": "{\r\n\"work_items\":\r{\"a\": \" é😀\"}}\r\n"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "control", "raw": "{\"work_items\": {\"a\": \"x\ty\"}}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"state": "repo", "as": "carriage", "raw": "{\"work_items\": {\"a\": \"x\ry\"}}"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"write": "repo/docs/ai-workflow/WORKFLOW_STATE.json", "text": "{\"work_items\": {\"tree\": 1}}"}]},
+    {"call": "_committed_state", "args": ["repo", "HEAD"]},
+    {"call": "_committed_state", "args": ["repo/docs", "HEAD"]}
+  ]
+}

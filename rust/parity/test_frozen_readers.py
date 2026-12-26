@@ -268,6 +268,51 @@ ALLOWED = {
         _LEDGER,
 }
 
+#: Files of a target repository that these tests make in a temporary directory; `real_scripts` in
+#: `protocol.rs` fills one from the frozen tree.
+_TARGET_REPO_LINES = {
+    'crates/workflow-controller/tests/protocol.rs': (
+        'const STATE: &str = "scripts/workflow_state.py";',
+        'assert_eq!(keys, ["scripts/a.py", "scripts/b.py", "scripts/workflow"]);',
+        'assert_eq!(managed_word(["scripts/a.py", NATIVE]), "managed files");',
+        'assert_eq!(managed_word(["scripts/a.py"]), "managed scripts");',
+        'target.write("scripts/extra.py", "x");',
+        'symlink("extra.py", target.root.join("scripts/link.py")).unwrap();',
+        'fs::rename(&path, target.root.join("scripts/real.txt")).unwrap();',
+        'let mut managed = json!({"scripts/pkg/mod.py": {}, "scripts/../escape.py": {}});',
+        'target.install(&[(PROTOCOL, "print(\'checked\')"), ("scripts/b.py", "")]);',
+        '&& named.ends_with("/scripts/workflow\\n")',
+        'files.push((format!("scripts/{name}"), fs::read_to_string(path).unwrap()));',
+        'for folder in ["scripts", "plant"] {',
+    ),
+    'crates/workflow-controller/tests/target_repo/mod.rs': (
+        'pub const PROTOCOL: &str = "scripts/workflow_protocol.py";',
+        'pub const NATIVE: &str = "scripts/workflow";',
+        'self.private_set(json!({ "scripts/a.py": script }), options)',
+    ),
+    'crates/workflow-controller/tests/workflow_contract.rs': (
+        'for folder in ["", "scripts/"] {',
+        'json!({"scripts/a.py": "import b\\nprint(b.X, b.__cached__)", "scripts/b.py": "X = 1"});',
+        'target.write("scripts/b.py", "X = 1");',
+        'let forged = target.write("scripts/__pycache__/b.cpython-314.pyc", "forged");',
+        'target.write("scripts/a.py", "print(\'the target\')");',
+        '.private_set(json!({"scripts/a.py": script}), json!({}))',
+        'let long = format!("scripts/{}.py", "x".repeat(300));',
+        '.private_set(json!({"scripts/a.py": script, long.clone(): ""}), json!({}))',
+        'let args = json!(["run_in_private_copy", target.text(), {"scripts/a.py": script}, "scripts/a.py", []]);',
+        'json!(["run_in_private_copy", target.text(), {"scripts/a.py": "print(1)"}, "scripts/a.py", []]),',
+        'let args = json!(["run_in_private_copy", target.text(), {"scripts/a.py": ""}, "scripts/a.py", ["a\\0b"]]);',
+        'fs::remove_file(target.root.join("scripts/sitecustomize.py")).unwrap();',
+        'fs::remove_file(target.root.join("scripts/json.py")).unwrap();',
+        'let scripts = target.root.join("scripts");',
+        'let probe_file = target.write("scripts/probe.py", PROBE);',
+        'let scripts = json!(target.root.join("scripts"));',
+        'target.write("scripts/mod.py", "X = 1");',
+        'assert!(!target.root.join("scripts/__pycache__").exists());',
+    ),
+}
+ALLOWED.update(((path, line), _PATH_DATA) for path, lines in _TARGET_REPO_LINES.items() for line in lines)
+
 
 def _is_test(path):
     """Unit tests build their own fixtures; the code they exercise is what the scan covers

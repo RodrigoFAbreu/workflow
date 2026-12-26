@@ -1,0 +1,16 @@
+{"setup": [
+
+],"calls": [
+  {"call": "protocol.constants", "args": []},
+  {"call": "protocol.qualifying_script_keys", "args": [{"scripts/b.py": 1, "scripts/a.py": {}, "scripts/workflow": {}, "scripts/Workflow": 1, "scripts/workflow.sh": 1, "scripts/a_test.py": 1, "scripts/_test.py": 1, "scripts/test_a.py": 1, "scripts/.py": 1, "scripts/a.pyc": 1, "scripts/p/m.py": 1, "scripts/../x.py": 1, "scripts//a.py": 1, "/scripts/a.py": 1, "scripts/z\u0000.py": 1, "docs/a.py": 1, "scripts/é.py": 1, "scripts/😀.py": 1, "scripts/￿.py": 1, "a.py": 1, "scripts/ a.py": 1, "scripts/..py": 1, "scripts/x_test.py.py": 1}]},
+  {"call": "protocol.qualifying_script_keys", "args": [null]},
+  {"call": "protocol.qualifying_script_keys", "args": [["scripts/a.py"]]},
+  {"call": "protocol.qualifying_script_keys", "args": ["scripts/a.py"]},
+  {"call": "protocol.qualifying_script_keys", "args": [{}]},
+  {"call": "protocol.protocol_script_listed", "args": [{"scripts/workflow_protocol.py": 1}]},
+  {"call": "protocol.protocol_script_listed", "args": [{"scripts/a.py": 1}]},
+  {"call": "protocol.protocol_script_listed", "args": [null]},
+  {"call": "protocol.managed_word", "args": [["scripts/a.py"]]},
+  {"call": "protocol.managed_word", "args": [["scripts/a.py", "scripts/workflow"]]},
+  {"call": "protocol.managed_word", "args": [[]]}
+]}

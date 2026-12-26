@@ -1,0 +1,56 @@
+== {"no_protocol": true}
+#refusal
+{"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"<ROOT>/target's installation record does not list scripts/workflow_protocol.py: the Workflow does not ship the orchestration protocol","evidence":{"reason":"no_protocol","operation":"review recorder"}}
+no interpreter call
+== {"call": "record", "no_protocol": true}
+#refusal
+{"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"<ROOT>/target's installation record does not list scripts/workflow_protocol.py: the Workflow does not ship the orchestration protocol","evidence":{"reason":"no_protocol","operation":"next-action"}}
+no interpreter call
+== {"bad_record": true}
+#refusal
+{"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record <ROOT>/target/.workflow-manager/installation.json is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))","evidence":{"reason":"protocol_installation_unreadable","path":"<ROOT>/target/.workflow-manager/installation.json","error":"Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}}
+no interpreter call
+== {"missing": "scripts/workflow_protocol.py"}
+#refusal
+{"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/workflow_protocol.py cannot be opened (No such file or directory); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/workflow_protocol.py"}}
+no interpreter call
+== {"call": "record", "missing": "scripts/workflow"}
+#refusal
+{"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/workflow cannot be opened (No such file or directory); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/workflow"}}
+no interpreter call
+== {"call": "record", "protocol": {"out": "", "exit": 5, "err": "protocol failed\n"}}
+#refusal
+{"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"protocol next-action exited 5 and printed no JSON document; stderr: protocol failed","evidence":{"reason":"protocol_no_document","release":null,"operation":"next-action","cwd":"<ROOT>/target","argv":["<ROOT>/fake/python3","-B","-E","-s","<ROOT>/tmp/<PRIVATE>/scripts/workflow_protocol.py","--protocol-major","1","--repo-root","<ROOT>/target","next-action","--work-item","wi-1","--expect-state-identity","sha256:aa"],"returncode":5,"stdout_tail":"","stderr_tail":"protocol failed\n"}}
+{"script": "workflow_protocol.py", "dir": "scripts", "private": true, "script_sha256": "e9e7c2aeacde5ca519c04aef3f46a4ac74388723b39c9c7c8c6811cb09efbdfd", "args": ["--protocol-major", "1", "--repo-root", "target", "next-action", "--work-item", "wi-1", "--expect-state-identity", "sha256:aa"], "real_index": false, "native_handoff": true, "native": {"mode": "0o700", "bytes": "23212f62696e2f73680a6563686f206e61746976650a"}}
+== {"call": "record", "protocol": {"out": {"document": "refusal"}, "exit": 3}}
+#refusal
+{"class":"WorkflowProtocolRefusedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"protocol next-action was refused (unknown_work_item): no such item","evidence":{"reason":"protocol_refused","operation":"next-action","refusal":{"code":"unknown_work_item","message":"no such item","retryable":false,"native":null}}}
+{"script": "workflow_protocol.py", "dir": "scripts", "private": true, "script_sha256": "e9e7c2aeacde5ca519c04aef3f46a4ac74388723b39c9c7c8c6811cb09efbdfd", "args": ["--protocol-major", "1", "--repo-root", "target", "next-action", "--work-item", "wi-1", "--expect-state-identity", "sha256:aa"], "real_index": false, "native_handoff": true, "native": {"mode": "0o700", "bytes": "23212f62696e2f73680a6563686f206e61746976650a"}}
+== {"call": "record", "protocol": {"out": {"document": "refusal", "edit": [[["error", "code"], "stale_decision"]]}, "exit": 3}}
+#json
+{"ok":false,"cause":"state_identity_changed","workflow_class":null,"message":"protocol next-action was refused (stale_decision): no such item","values":{"evidence":{"reason":"protocol_refused","operation":"next-action","refusal":{"code":"stale_decision","message":"no such item","retryable":false,"native":null}}}}
+{"script": "workflow_protocol.py", "dir": "scripts", "private": true, "script_sha256": "e9e7c2aeacde5ca519c04aef3f46a4ac74388723b39c9c7c8c6811cb09efbdfd", "args": ["--protocol-major", "1", "--repo-root", "target", "next-action", "--work-item", "wi-1", "--expect-state-identity", "sha256:aa"], "real_index": false, "native_handoff": true, "native": {"mode": "0o700", "bytes": "23212f62696e2f73680a6563686f206e61746976650a"}}
+== {"call": "record", "options": {"digests": {"scripts/É.py": "old", "scripts/😀.py": "old", "scripts/workflow_protocol.py": "stale", "scripts/Z.py": "old"}}}
+#json
+{"ok":false,"cause":"workflow_release_changed","workflow_class":"WorkflowReleaseChangedError","message":"<ROOT>/target's managed Workflow scripts are not the ones this operation is bound to (scripts/Z.py, scripts/controller_review_recorder_driver.py, scripts/workflow, scripts/workflow_protocol.py, scripts/É.py, scripts/😀.py); protocol next-action was not run","values":{"evidence":{"reason":"protocol_script_changed","operation":"next-action","changed_scripts":["scripts/Z.py","scripts/controller_review_recorder_driver.py","scripts/workflow","scripts/workflow_protocol.py","scripts/É.py","scripts/😀.py"]}}}
+no interpreter call
+== {"call": "commit_pending", "options": {"digests": {"scripts/É.py": "old", "scripts/😀.py": "old", "scripts/workflow_protocol.py": "stale", "scripts/Z.py": "old"}}}
+#json
+{"ok":false,"cause":"workflow_release_changed","workflow_class":"WorkflowReleaseChangedError","message":"the Workflow scripts changed since the decision (scripts/Z.py, scripts/controller_review_recorder_driver.py, scripts/workflow, scripts/workflow_protocol.py, scripts/É.py, scripts/😀.py); nothing was written","values":{"changed_scripts":["scripts/Z.py","scripts/controller_review_recorder_driver.py","scripts/workflow","scripts/workflow_protocol.py","scripts/É.py","scripts/😀.py"]}}
+no interpreter call
+== {"call": "record", "protocol": {"change": ["scripts/workflow_protocol.py", "# after the decision\n"]}}
+#json
+{"ok":false,"cause":"workflow_release_changed","workflow_class":"WorkflowReleaseChangedError","message":"the Workflow scripts changed since check (scripts/workflow_protocol.py); nothing was written","values":{"changed_scripts":["scripts/workflow_protocol.py"]}}
+{"script": "workflow_protocol.py", "dir": "scripts", "private": true, "script_sha256": "e9e7c2aeacde5ca519c04aef3f46a4ac74388723b39c9c7c8c6811cb09efbdfd", "args": ["--protocol-major", "1", "--repo-root", "target", "next-action", "--work-item", "wi-1", "--expect-state-identity", "sha256:aa"], "real_index": false, "native_handoff": true, "native": {"mode": "0o700", "bytes": "23212f62696e2f73680a6563686f206e61746976650a"}}
+== {"call": "record", "protocol": {"remove": "scripts/workflow_protocol.py"}}
+#refusal
+{"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/workflow_protocol.py cannot be opened (No such file or directory); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/workflow_protocol.py"}}
+{"script": "workflow_protocol.py", "dir": "scripts", "private": true, "script_sha256": "e9e7c2aeacde5ca519c04aef3f46a4ac74388723b39c9c7c8c6811cb09efbdfd", "args": ["--protocol-major", "1", "--repo-root", "target", "next-action", "--work-item", "wi-1", "--expect-state-identity", "sha256:aa"], "real_index": false, "native_handoff": true, "native": {"mode": "0o700", "bytes": "23212f62696e2f73680a6563686f206e61746976650a"}}
+== {"call": "record", "protocol": {"remove": ".workflow-manager/installation.json"}}
+#refusal
+{"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"<ROOT>/target's installation record does not list scripts/workflow_protocol.py: the Workflow does not ship the orchestration protocol","evidence":{"reason":"no_protocol","operation":"review recorder"}}
+{"script": "workflow_protocol.py", "dir": "scripts", "private": true, "script_sha256": "e9e7c2aeacde5ca519c04aef3f46a4ac74388723b39c9c7c8c6811cb09efbdfd", "args": ["--protocol-major", "1", "--repo-root", "target", "next-action", "--work-item", "wi-1", "--expect-state-identity", "sha256:aa"], "real_index": false, "native_handoff": true, "native": {"mode": "0o700", "bytes": "23212f62696e2f73680a6563686f206e61746976650a"}}
+== {"driver": {"wait": true}, "options": {"timeout": 1}}
+#refusal
+{"class":"WorkflowQueryError","code":"WORKFLOW_QUERY_FAILED","message":"review recorder check did not finish within 1 s","evidence":{"release":null,"query":"review recorder check","work_item_id":"wi-1","operation":"check","cwd":"<ROOT>/target","argv":["<ROOT>/fake/python3","-B","-E","-s","<ROOT>/tmp/<PRIVATE>/scripts/controller_review_recorder_driver.py","check","plan","wi-1"],"returncode":null,"stdout_tail":"","stderr_tail":"","refused_filters":[],"reason":"query_timeout","timeout":1}}
+{"script": "controller_review_recorder_driver.py", "dir": "scripts", "private": true, "script_sha256": "64392b38e34acb69fa54d5213e88936ee31ecf749c0fdf9ddf74979abe062bca", "args": ["check", "plan", "wi-1"], "real_index": false, "native_handoff": false, "native": {"mode": "0o700", "bytes": "23212f62696e2f73680a6563686f206e61746976650a"}}

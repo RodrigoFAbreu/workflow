@@ -34,6 +34,7 @@ import sys
 import time
 from pathlib import Path
 
+import git_settings
 import gitops_wrappers as gitops
 
 FAILED = 97
@@ -217,14 +218,18 @@ def install(scene, spec):
     target.chmod(0o644 if kind == "denied" else 0o755)
 
 
-def processes(log, program, root):
+def shown(entry):
+    return " ".join([f"{k}={v}" for k, v in sorted(entry["env"].items())] + [f"-{k}" for k in entry["gone"]])
+
+
+def processes(log, program, root, command):
     """One line per recorded process, after a line for each change of its environment."""
     out, last = [], None
     for line in log.read_text("utf-8").splitlines() if log.exists() else []:
         entry = json.loads(line)
         if not entry.get("scripted", True):
             raise SystemExit(f"no scripted answer for gh {entry['argv']}")
-        env = " ".join([f"{k}={v}" for k, v in sorted(entry["env"].items())] + [f"-{k}" for k in entry["gone"]])
+        env = shown(entry) if program == "gh" else git_settings.line(entry, git_settings.is_port(command))
         if env != last:
             out.append(f"   env {env or 'unchanged'}")
             last = env
@@ -268,7 +273,7 @@ def perform(scene, spec, command, out):
         raise SystemExit(f"{spec['call']}: the side exited {done.returncode}")
     tag, _, payload = done.stdout.partition(b"\n")
     out.append(tag.decode() + " " + gitops.readable(payload))
-    out += processes(logs["git"], "git", scene.root) + processes(logs["gh"], "gh", scene.root)
+    out += processes(logs["git"], "git", scene.root, command) + processes(logs["gh"], "gh", scene.root, command)
     used = len(logs["gh"].read_text("utf-8").splitlines()) if logs["gh"].exists() else 0
     left = len(spec.get("gh", [])) - used
     if left:
@@ -300,10 +305,6 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main(sys.argv[1:]))
-    except SystemExit as stop:
-        if isinstance(stop.code, str):
-            sys.stderr.write(f"SETUP-FAILED: {stop.code}\n")
-            sys.exit(FAILED)
-        raise
+    import scene_setup
+
+    scene_setup.run(main, sys.argv[1:])

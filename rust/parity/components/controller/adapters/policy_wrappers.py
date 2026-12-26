@@ -33,6 +33,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import git_settings
 import gitops_wrappers as gitops
 
 POLICIES = {"legacy": {
@@ -273,7 +274,7 @@ def one_by_one(spec, command, root, out):
         last = None
         for line in log.read_text("utf-8").splitlines() if log.exists() else []:
             entry = json.loads(line)
-            changed = " ".join([f"{k}={v}" for k, v in sorted(entry["env"].items())] + [f"-{k}" for k in entry["gone"]])
+            changed = git_settings.line(entry, git_settings.is_port(command))
             if changed != last:
                 out.append(f"   env {changed or 'unchanged'}")
                 last = changed
@@ -297,10 +298,6 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main(sys.argv[1:]))
-    except SystemExit as stop:
-        if isinstance(stop.code, str):
-            sys.stderr.write(f"SETUP-FAILED: {stop.code}\n")
-            sys.exit(gitops.FAILED)
-        raise
+    import scene_setup
+
+    scene_setup.run(main, sys.argv[1:])

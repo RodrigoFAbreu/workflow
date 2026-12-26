@@ -1,0 +1,17 @@
+{
+  "setup": [
+    {"state": "repo", "as": "first", "json": {"schema_version": 1, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "IMPLEMENTING", "checkpoints": {"CP1": {"status": "COMPLETE"}, "CP2": {"status": "IN_PROGRESS"}}}, "wi-2": {"work_item_id": "wi-1", "phase": "IMPLEMENTING", "checkpoints": {"CP1": {"status": "PENDING"}}}}}},
+    {"state": "repo", "as": "second", "json": {"schema_version": 1, "work_items": {"wi-1": {"checkpoints": {"CP1": "COMPLETE", "CP2": {"status": 1}, "CP3": {"status": "COMPLETE"}, "CP4": {"status": null}, "CP5": {}, "CP6": {"status": ["COMPLETE"]}, "CP7": {"status": true}, "CP8": {"status": ""}}}, "wi-2": {"checkpoints": ["CP1"]}, "wi-3": "text", "wi-4": {"checkpoints": null}, "wi-5": {}, "wi-6": {"checkpoints": {"CP1": {"status": "IN_PROGRESS"}}}, "wi-0": null}}},
+    {"state": "repo", "as": "third", "json": {"schema_version": 1, "work_items": {}}},
+    {"state": "repo", "as": "fourth", "raw": "{\"work_items\": {\"b\": {\"checkpoints\": {\"2\": {\"status\": \"x\"}, \"1\": {\"status\": \"y\"}, \"2\": {\"status\": \"z\"}}}, \"a\": {\"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\", \"status\": \"PENDING\"}}}}}"},
+    {"state": "repo", "as": "fifth", "raw": "{"}
+  ],
+  "calls": [
+    {"call": "committed_checkpoint_statuses", "args": ["$root/repo", "$first"]},
+    {"call": "committed_checkpoint_statuses", "args": ["$root/repo", "$second"]},
+    {"call": "committed_checkpoint_statuses", "args": ["$root/repo", "$third"]},
+    {"call": "committed_checkpoint_statuses", "args": ["$root/repo", "$fourth"]},
+    {"call": "committed_checkpoint_statuses", "args": ["$root/repo", "HEAD"]},
+    {"call": "committed_checkpoint_statuses", "args": ["$root/repo", "$base"]}
+  ]
+}

@@ -1,0 +1,126 @@
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Bundle-Generation-Record":"wi-1/2","Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nbody\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Bundle-Generation-Record":"wi-1/2","Workflow-Supersedes":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Bundle-Generation-Record":"wi-1/2","Workflow-Work-Item":"wi-2"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\nWorkflow-Work-Item: wi-2\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Bundle-Generation-Record":"wi-1/2","Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record :   wi-1/2  \nWorkflow-Work-Item:wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Bundle-Generation-Record":"wi-1/2","Workflow-Work-Item":"wi-1 and more"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n  and more\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\nlast words\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\nsome prose\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nprose\nprose\nprose\nprose\nprose\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Signed-off-by":"a <a@b.invalid>","Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nprose\nSigned-off-by: a <a@b.invalid>\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'Workflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Bundle-Generation-Record":"wi-1/2","Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n---\nnot read\n\nOther: x\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Bundle-Generation-Record":"","Workflow-Work-Item":""}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record:\nWorkflow-Work-Item:\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"A":"b: c","B":": d"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nA: b: c\nB:: d\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"A":"x","B":"y","C":"z","Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nA: x\xe2\x80\xa8Workflow-Work-Item: wi-1\xc2\x85B: y\x0bC: z\x1cD\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Bundle-Generation-Record":"wi-1/2","Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nCl\xc3\xa9: \xc3\xa9\xc2\xa0\n\xc2\xa0A: \xe3\x80\x80x\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"A":"x","B":"y"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nA: \xe3\x80\x80x\xc2\xa0\xe2\x80\x83\nB:\t y \x1f\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Work-Item":"wi-2","workflow-work-item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nworkflow-work-item: wi-1\nWorkflow-Work-Item: wi-2\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\n# Workflow-Work-Item: wi-3\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\n'
+== commit_trailers ["$root/repo", "HEAD"]
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 15: invalid continuation byte
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+== commit_trailers ["$root/repo", "HEAD"]
+#json {"Name":"é"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nName: \xc3\xa9\n\n'
+== commit_trailers ["$root/repo", "$ordinary"]
+#json {"Workflow-Bundle-Generation-Record":"wi-1/2","Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<ordinary>"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nbody\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
+== commit_trailers ["$root/repo", "$ordinary^"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<ordinary>^"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'Initial commit\n\n'
+== commit_trailers ["$root/repo", "no-such-rev"]
+#json null
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "no-such-rev"] stdin=b''
+== commit_trailers ["$root/repo", "HEAD^{tree}"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD^{tree}"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b''
+== commit_trailers ["$root/repo", "HEAD:README.md"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD:README.md"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b''
+== commit_trailers ["$root/repo", ""]
+#json null
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", ""] stdin=b''
+== commit_trailers ["$root/repo", "$base..HEAD"]
+#json {"Name":"é"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<base>..HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nName: \xc3\xa9\n\n'
+== commit_trailers ["$root/repo", "HE\u0000AD"]
+#exception ValueError: embedded null byte
+== commit_trailers ["$root/repo", "--max-count=0"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "--max-count=0"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b''
+== commit_trailers ["$root/absent", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/absent", "log", "-1", "--format=%B", "HEAD"] stdin=b''

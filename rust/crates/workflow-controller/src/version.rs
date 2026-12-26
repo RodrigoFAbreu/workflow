@@ -22,7 +22,7 @@ use std::path::{Path, PathBuf};
 use workflow_core::errors::WorkflowError;
 use workflow_core::git::{
     subprocess_run, Captured, GitCommand, GitEnv, GitError, GitOutput, GitRunner, RunFailure,
-    SubprocessCall, SystemGit,
+    SubprocessCall,
 };
 use workflow_core::pyfmt::conv::py_int_from_str;
 use workflow_core::pyfmt::os::{
@@ -33,6 +33,7 @@ use workflow_core::pyfmt::{
     int_of_digits, is_decimal, is_space, py_lower, py_path_str, py_strip, splitlines,
 };
 
+use crate::gitrepo::subprocess::HostGit;
 use crate::pytoml::{self, TomlError};
 use crate::value::Value;
 
@@ -178,7 +179,7 @@ pub(crate) fn run_git_with(
 
 /// Git without the caller's `GIT_*` variables: `GIT_DIR` would point it at another repository.
 /// A name that is not UTF-8 stays; Git has no such variable.
-struct WithoutGitVariables(SystemGit);
+struct WithoutGitVariables(HostGit);
 
 impl GitRunner for WithoutGitVariables {
     fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
@@ -193,7 +194,7 @@ impl GitRunner for WithoutGitVariables {
 }
 
 fn git(root: &Path, args: &[&str]) -> Result<GitText> {
-    run_git(&WithoutGitVariables(SystemGit::default()), root, args).map_err(|e| match e {
+    run_git(&WithoutGitVariables(HostGit::default()), root, args).map_err(|e| match e {
         GitError::Spawn(e) => value_error(format!("cannot run git in {}: {e}", path_text(root))),
         e => crate::runtime::git_exception(&e),
     })
