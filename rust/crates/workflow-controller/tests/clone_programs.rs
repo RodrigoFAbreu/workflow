@@ -313,9 +313,12 @@ fn an_ordinary_clone_is_counted_as_git_status_does() {
             "--untracked-files=all",
             "--no-renames",
         ];
+        // The settings of the computer may give the filter of the scene a program.
         let done = Command::new("git")
             .args(args)
             .current_dir(scene.clone())
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .env("GIT_CONFIG_GLOBAL", "/dev/null")
             .output()
             .unwrap();
         let entries = done

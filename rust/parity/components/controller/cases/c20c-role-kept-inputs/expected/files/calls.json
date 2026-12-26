@@ -453,7 +453,7 @@
   ],
   [
    "sh",
-   "cd rt/worker/job1/tree/.ai-review\nmkfifo \"$(printf 'e\\377')\""
+   "cd rt/worker/job1/tree/.ai-review\nmkfifo p\nmv p \"$(printf 'e\\377')\""
   ],
   [
    "after_check",

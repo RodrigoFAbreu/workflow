@@ -506,7 +506,7 @@
   ],
   [
    "sh",
-   "rm repo/q/*; mkfifo \"$(printf 'repo/q/\\377')\""
+   "rm repo/q/*; mkfifo repo/q/p; mv repo/q/p \"$(printf 'repo/q/\\377')\""
   ],
   [
    "collect",

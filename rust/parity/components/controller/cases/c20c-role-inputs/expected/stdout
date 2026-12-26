@@ -260,7 +260,7 @@ refused code "CodexReviewInputRefused"
 refused message "the input path 'q/\\udcff.pem' is named like a credential"
 refused evidence path "q/\\udcff.pem"
 refused evidence cause "credential_input"
-== ["sh", "rm repo/q/*; mkfifo \"$(printf 'repo/q/\\377')\""]
+== ["sh", "rm repo/q/*; mkfifo repo/q/p; mv repo/q/p \"$(printf 'repo/q/\\377')\""]
 ok ""
 == ["collect", "<ROOT>/repo", "<ROOT>/rt", ["q"]]
 refused class "InputRefused"

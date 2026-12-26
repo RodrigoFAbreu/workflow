@@ -73,6 +73,13 @@ else:
 try:
     subprocess.run([*words, "true"], check=True, capture_output=True)
 except (OSError, subprocess.CalledProcessError) as error:
+    # Only where not even this one can be made: else the composed one is at fault.
+    plain = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--unshare-net", "true"]
+    try:
+        made = subprocess.run(plain, capture_output=True).returncode == 0
+    except OSError:
+        made = False
+    assert not made, error.stderr
     print("no sandbox can be made here:", error, getattr(error, "stderr", b""), file=sys.stderr)
     words = ["env"]
     if kind == "codex":

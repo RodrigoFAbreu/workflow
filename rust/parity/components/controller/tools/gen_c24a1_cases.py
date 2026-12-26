@@ -175,11 +175,12 @@ def cases():
         "type": "task_complete", "last_agent_message": None, "error": {"message": "limit", "codex_error_info": "usage_limit_exceeded"}}})
     renewed = """echo '{"tokens": "renewed"}' > "$CODEX_HOME/auth.json\""""
     meanwhile = """(cd "$here/.." && echo '{"tokens": "interactive"}' > home/.codex/auth.json)"""
-    limit = (f"if [ $n = 1 ]; then at=$(($(date +%s) + 20)); echo $at > $here/at; rollout 1 '{meta}\n{full}\n{over}'; exit 1; "
+    limit = (f"if [ $n = 1 ]; then at=$(($(date +%s) + 3600)); echo $at > $here/at; rollout 1 '{meta}\n{full}\n{over}'; exit 1; "
              f"else verdict APPROVE; {renewed}; {meanwhile}; fi\n")
     quick = settings(notifications={"timeout_seconds": 1, "attempts": 1, "retry_seconds": 1}, reviewer={"harness": "codex"},
                      usage={"max_wait_seconds": 2, "resume_grace_seconds": 1})
-    # The window of the second one ends far away; then its end is moved into the past, so that nothing has to wait.
+    # The windows end far away; then their end is moved into the past, so that nothing has to wait and a slow machine ends none.
+    ended = {"sh": "at=$(cat bin/at); sed -i \"s/$at/$((at - 3600))/g\" rt/usage.json rt/reviews/*/codex-home/sessions/*/*/*/*.jsonl"}
     measured = (f"if [ $n = 1 ]; then rollout 1 '{meta}\n{full.replace('100.0', '99.0')}\n{over}'; exit 1; "
                 f"else verdict APPROVE; {renewed}; {meanwhile}; fi\n").replace("'\"$at\"'", str(FAR)).replace("2026-10-15T08:00:01Z", "'$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)'")
     second = {**views.EXTERNAL, "row": "28", "satisfied_by": "implementation_review_verdict", "action": action("implementation.review.external", "external"),
@@ -222,7 +223,7 @@ def cases():
     case("review-limit", "A review by Codex meets its limit: the step, the run that is held, and the review after the end of the window.", {
         "the limit, the hold and the next review": {
             "codex": limit, "hub": "up", "files": {**signed, **quick}, "stages": [next_actions(GATE)],
-            "calls": [STEP, ["run", "--max-steps", "1", "repo"], {"sh": "while [ $(date +%s) -le $(($(cat bin/at) + 2)) ]; do sleep 1; done"}, STEP, stage(1), RUN, {"sh": "cat home/.codex/auth.json"}]},
+            "calls": [STEP, ["run", "--max-steps", "1", "repo"], ended, STEP, stage(1), RUN, {"sh": "cat home/.codex/auth.json"}]},
         "the implementation, with a reading before it, in three runs": {
             "codex": measured, "hub": "up", "files": {**signed, **quick, **reviewed}, "flow": {**next_actions(second), "record-external-result": [{"result": {
                 "stage": "implementation", "verdict": "APPROVE", "review_content_id": "d" * 64, "round": 1, "bundle_id": "b" * 64, "advisory": None}}]},
@@ -233,8 +234,9 @@ def cases():
     branch_cases()
     soon = settings(usage={"resume_grace_seconds": 1})
     one = ["run", "--max-steps", "1", "repo"]
+    # In real seconds: what looks at the lock must do so before the window ends.
     case("limit-lock", "While a run waits for the window after a job met the limit, nothing holds the lock of the target.", {
-        "the wait": {"files": soon, "claude": f"[ $n = 1 ] && {{ {limited(4).strip()}; }}; {WORK}",
+        "the wait": {"files": soon, "claude": f"[ $n = 1 ] && {{ {limited(20).strip()}; }}; {WORK}",
                      "flow": {"reconcile": [{"result": NOTHING}, {"result": {}}]},
                      "calls": [{"args": one, "when": "grep -q usage_paused rt/usage-events.jsonl", "then": LOCK["sh"] + " > free"},
                                {"sh": "cat free"}, WORKERS]},

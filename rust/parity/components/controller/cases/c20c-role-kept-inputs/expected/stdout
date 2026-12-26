@@ -146,7 +146,7 @@ ok ""
 == ["collect", "<ROOT>/repo", "<ROOT>/rt", [".ai-review/wi/current", ".ai-review/wi/CHANGES.md"], "worker/job1/tree", "in"]
 ok inputs [[".ai-review/wi/current/A.md", "644", "2d63174e212b2fdb12116ac35d5d0f51ea3884e312c93aba6a7d6b1e12fa5f48"], [".ai-review/wi/current/B.md", "644", "b5038c9fd9be6c6ff3bbd1f4e7c22823aadcc1eeb7457b3ea66a58b2ac0b7a93"], [".ai-review/wi/current/C.md", "644", "5b992d5db1b4e87561ade02375acbe8944a86abdc1eb0fb4aed2accd4f46b89e"], [".ai-review/wi/current/run.sh", "755", "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"], [".ai-review/wi/CHANGES.md", "600", "2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6"]]
 ok manifest [[".ai-review/wi/CHANGES.md", "600", "2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6"], [".ai-review/wi/current/A.md", "644", "2d63174e212b2fdb12116ac35d5d0f51ea3884e312c93aba6a7d6b1e12fa5f48"], [".ai-review/wi/current/B.md", "644", "b5038c9fd9be6c6ff3bbd1f4e7c22823aadcc1eeb7457b3ea66a58b2ac0b7a93"], [".ai-review/wi/current/C.md", "644", "5b992d5db1b4e87561ade02375acbe8944a86abdc1eb0fb4aed2accd4f46b89e"], [".ai-review/wi/current/run.sh", "755", "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"]]
-== ["sh", "cd rt/worker/job1/tree/.ai-review\nmkfifo \"$(printf 'e\\377')\""]
+== ["sh", "cd rt/worker/job1/tree/.ai-review\nmkfifo p\nmv p \"$(printf 'e\\377')\""]
 ok ""
 == ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", "in"]
 ok ["non-regular .ai-review/e\\udcff"]

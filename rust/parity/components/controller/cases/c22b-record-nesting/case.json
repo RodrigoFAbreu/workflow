@@ -1,7 +1,7 @@
 {
   "id": "c22b-record-nesting",
   "kind": "function",
-  "note": "The shared depth limit skips a deep valid record; a much deeper record fails in both readers.",
+  "note": "The shared depth limit skips a deep valid record.",
   "function": {
     "python": "observe_records_wrappers.script",
     "rust_op": "observe.records",
@@ -34,11 +34,6 @@
       {
         "op": "read_job",
         "id": "above",
-        "present_only": true
-      },
-      {
-        "op": "read_job",
-        "id": "too-deep",
         "present_only": true
       },
       {

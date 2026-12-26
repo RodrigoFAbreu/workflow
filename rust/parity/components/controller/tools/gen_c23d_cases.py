@@ -21,14 +21,16 @@ from gen_c23b_cases import (
 from job_external_wrappers import MANIFEST, RESERVATION, USAGE
 
 START = ["{PYTHON}", "{COMPONENT}/adapters/cli_step_wrappers.py", "scene.json"]
+#: Python with the time of the usage budget from a folder, when a call names one.
+CLOCK = ["--pythonpath", "{ORACLE}", "--", "{PYTHON}", "-s", "-S", "-B", "-P", "{COMPONENT}/adapters/cli_usage_clock.py"]
 FOUND = {}
 
 
-def case(label, note, runs, common=None, defect=None):
+def case(label, note, runs, common=None, defect=None, python=PYTHON):
     name = f"c23d-{label}"
     assert name not in FOUND, name
     spec = {"id": name, "kind": "cli", "note": note, "cwd_tree": True,
-            "argv": {"python": [*START, *PYTHON], "rust": [*START, *RUST]}}
+            "argv": {"python": [*START, *python], "rust": [*START, *RUST]}}
     if defect:
         spec["defect"] = defect
     text = json.dumps({"common": common or {}, "runs": [{"note": note, **run} for note, run in runs.items()]})
@@ -285,8 +287,12 @@ def reading(percent, left=FAR, provider="claude"):
     return {"sh": f"python3 reading.py {percent} {left} {provider}"}
 
 
-#: The reading of a window that ends soon is made while the command looks at the target, whatever its start took.
-ENDS_SOON = {"sh": "printf '#!/bin/sh\\ncd $root && [ -e made ] || { touch made; python3 reading.py 80 5; }\\n' > bin/workflow-manager"}
+def clocked(command):
+    """The time of the usage budget comes from the folder of `cli_usage_clock.py`: it goes on in the pauses alone, so that a
+    slow machine changes nothing. The window ends after five seconds. The script `clock/next` runs in the first pause."""
+    return [{"sh": "mkdir -p clock; date +%s > clock/now"}, reading(80, 5),
+            {"args": command, "env": {"WORKFLOW_CONTROLLER_PARITY_CLOCK": "$root/clock"}},
+            {"sh": "awk '{ all += $1 } END { print all, \"seconds of pauses\" }' clock/pauses"}]
 
 
 def rollout(home, percent, at):
@@ -317,17 +323,16 @@ def budget_cases():
         "a record that nobody can read": {"files": {"rt/usage.json": "{"}, "calls": [STEP]},
     }, {"claude": WORK})
     case("budget-run", "A run waits for the end of a window when that is soon enough, with no lock held.", {
-        "it waits, and takes its one step": {"files": soon, "calls": [ENDS_SOON, one]},
+        "it waits, and takes its one step": {"files": soon, "calls": clocked(one)},
         "too long": {"files": settings(usage={"max_wait_seconds": 60}), "calls": [reading(80, 3600), one]},
         "far away": {"calls": [reading(80), one]},
-        "the next window is full too": {"files": settings(usage={"resume_grace_seconds": 1, "max_wait_seconds": 12}), "calls": [
-            ENDS_SOON, {"args": one, "when": "grep -q usage_paused rt/usage-events.jsonl && sleep 0.5", "then": reading(90, 60)["sh"]}]},
+        "the next window is full too": {"files": {
+            **settings(usage={"resume_grace_seconds": 1, "max_wait_seconds": 12}), "clock/next": reading(90, 60)["sh"]}, "calls": clocked(one)},
         "a cap": {"calls": [["run", "--max-steps", "1", "--usage-cap", "5", "repo"]]},
-        "the lock is free": {"files": soon, "calls": [ENDS_SOON, {
-            "args": one, "when": "grep -q usage_paused rt/usage-events.jsonl", "then":
-                "python3 -c \"import fcntl, os; fcntl.flock(os.open('repo/.git', 0), 6); print('free')\" > free"}, {"sh": "cat free"}]},
-        "another decision after it": {"files": soon, "flow": next_actions({}, {}, GATE), "calls": [ENDS_SOON, RUN]},
-    }, {"claude": WORK})
+        "the lock is free": {"files": {**soon, "clock/next": "python3 -c \"import fcntl, os; fcntl.flock(os.open('repo/.git', 0), 6); "
+                                                             "print('free')\" > free"}, "calls": [*clocked(one), {"sh": "cat free"}]},
+        "another decision after it": {"files": soon, "flow": next_actions({}, {}, GATE), "calls": clocked(RUN)},
+    }, {"claude": WORK}, python=CLOCK)
     pause = "grep -q usage_paused rt/usage-events.jsonl && sleep 1"
     case("budget-ctrl-c", "A Ctrl-C in the pause: one line and 130, and no job.", {
         "in the pause": {"files": soon, "calls": [reading(80, 600), {"args": one, "when": pause, "then": "INT"}, ["status"]]},

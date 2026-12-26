@@ -127,7 +127,7 @@ made rt/usage-events.jsonl 600
    token: null
    window: "five_hour"
 changed rt/usage.json 644
-$ while [ $(date +%s) -le $(($(cat bin/at) + 2)) ]; do sleep 1; done
+$ at=$(cat bin/at); sed -i "s/$at/$((at - 3600))/g" rt/usage.json rt/reviews/*/codex-home/sessions/*/*/*/*.jsonl
 $ step repo
 exit 0
 changed home/.codex/auth.json 644

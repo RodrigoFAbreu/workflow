@@ -1,6 +1,7 @@
 == it waits, and takes its one step
-$ printf '#!/bin/sh\ncd $root && [ -e made ] || { touch made; python3 reading.py 80 5; }\n' > bin/workflow-manager
-$ run --max-steps 1 repo
+$ mkdir -p clock; date +%s > clock/now
+$ python3 reading.py 80 5 claude
+$ run --max-steps 1 repo (env {'WORKFLOW_CONTROLLER_PARITY_CLOCK': '$root/clock'})
 exit 16
 changed home/.config/workflow-controller/settings.json 644
 made rt/jobs/<ID 2>.json 644
@@ -93,14 +94,13 @@ made rt/runs/<ID 1>/events.jsonl 600
 made rt/usage-events.jsonl 600
    {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "occurrence": <NOW>, "percent": 80.0, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": <NOW>, "run_id": "<ID 1>", "token": null, "window": "five_hour"}
    {"at": "<NOW>", "event": "usage_resumed", "forecast": null, "percent": null, "provider": "claude", "reason": null, "repository": "<ROOT>/repo", "resume_at": null, "run_id": "<ID 1>", "token": "<TOKEN>", "window": null}
-made rt/usage.json 644
-   lapsed: {}
+changed rt/usage.json 644
    ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-plan", "run_id": "<ID 1>", "start_window_resets_at": <NOW>, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
-   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 80.0, "provider": "claude", "resets_at": <NOW>, "source": "stream", "window": "five_hour"}}}
-   reservations: {}
-   settled: {"<TOKEN>": <NOW>}
-   spend: {"repository": {"claude": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": <NOW>}}}, "run": {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}}
-   version: 2
+   settled.<TOKEN>: <NOW>
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": <NOW>}}}
+   spend.run: {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}
+$ awk '{ all += $1 } END { print all, "seconds of pauses" }' clock/pauses
+6 seconds of pauses
 flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
@@ -227,8 +227,9 @@ flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
 == the next window is full too
-$ printf '#!/bin/sh\ncd $root && [ -e made ] || { touch made; python3 reading.py 80 5; }\n' > bin/workflow-manager
-$ run --max-steps 1 repo (then python3 reading.py 90 60 claude)
+$ mkdir -p clock; date +%s > clock/now
+$ python3 reading.py 80 5 claude
+$ run --max-steps 1 repo (env {'WORKFLOW_CONTROLLER_PARITY_CLOCK': '$root/clock'})
 stderr workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time <LOCAL TIME> UTC (epoch <NOW>) (waiting for it would exceed usage.max_wait_seconds, 12 s)
 exit 17
 changed home/.config/workflow-controller/settings.json 644
@@ -261,14 +262,10 @@ made rt/runs/<ID 1>/events.jsonl 600
 made rt/usage-events.jsonl 600
    {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "occurrence": <NOW>, "percent": 80.0, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": <NOW>, "run_id": "<ID 1>", "token": null, "window": "five_hour"}
    {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "occurrence": <NOW>, "percent": 90.0, "provider": "claude", "reason": "claude five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": <NOW>, "run_id": "<ID 1>", "token": null, "window": "five_hour"}
-made rt/usage.json 644
-   lapsed: {}
-   ledger: []
-   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 90.0, "provider": "claude", "resets_at": <NOW>, "source": "stream", "window": "five_hour"}}}
-   reservations: {}
-   settled: {}
-   spend: {"repository": {}, "run": {}}
-   version: 2
+changed rt/usage.json 644
+   readings.claude: {"five_hour": {"observed_at": <NOW>, "percent": 90.0, "provider": "claude", "resets_at": <NOW>, "source": "stream", "window": "five_hour"}}
+$ awk '{ all += $1 } END { print all, "seconds of pauses" }' clock/pauses
+6 seconds of pauses
 flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
@@ -334,8 +331,9 @@ flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
 == the lock is free
-$ printf '#!/bin/sh\ncd $root && [ -e made ] || { touch made; python3 reading.py 80 5; }\n' > bin/workflow-manager
-$ run --max-steps 1 repo (then python3 -c "import fcntl, os; fcntl.flock(os.open('repo/.git', 0), 6); print('free')" > free)
+$ mkdir -p clock; date +%s > clock/now
+$ python3 reading.py 80 5 claude
+$ run --max-steps 1 repo (env {'WORKFLOW_CONTROLLER_PARITY_CLOCK': '$root/clock'})
 exit 16
 changed home/.config/workflow-controller/settings.json 644
 made rt/jobs/<ID 2>.json 644
@@ -428,14 +426,13 @@ made rt/runs/<ID 1>/events.jsonl 600
 made rt/usage-events.jsonl 600
    {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "occurrence": <NOW>, "percent": 80.0, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": <NOW>, "run_id": "<ID 1>", "token": null, "window": "five_hour"}
    {"at": "<NOW>", "event": "usage_resumed", "forecast": null, "percent": null, "provider": "claude", "reason": null, "repository": "<ROOT>/repo", "resume_at": null, "run_id": "<ID 1>", "token": "<TOKEN>", "window": null}
-made rt/usage.json 644
-   lapsed: {}
+changed rt/usage.json 644
    ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-plan", "run_id": "<ID 1>", "start_window_resets_at": <NOW>, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
-   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 80.0, "provider": "claude", "resets_at": <NOW>, "source": "stream", "window": "five_hour"}}}
-   reservations: {}
-   settled: {"<TOKEN>": <NOW>}
-   spend: {"repository": {"claude": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": <NOW>}}}, "run": {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}}
-   version: 2
+   settled.<TOKEN>: <NOW>
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": <NOW>}}}
+   spend.run: {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}
+$ awk '{ all += $1 } END { print all, "seconds of pauses" }' clock/pauses
+6 seconds of pauses
 $ cat free
 free
 flow {"held": [], "asked": "describe", "args": []}
@@ -466,8 +463,9 @@ work/log [CronCreate,CronDelete,RemoteTrigger]
 work/log tag <ID 2>
 work/log task {"type": "user", "message": {"role": "user", "content": "/milestone-plan wi-1"}}
 == another decision after it
-$ printf '#!/bin/sh\ncd $root && [ -e made ] || { touch made; python3 reading.py 80 5; }\n' > bin/workflow-manager
-$ run repo
+$ mkdir -p clock; date +%s > clock/now
+$ python3 reading.py 80 5 claude
+$ run repo (env {'WORKFLOW_CONTROLLER_PARITY_CLOCK': '$root/clock'})
 exit 10
 changed home/.config/workflow-controller/settings.json 644
 made rt/jobs/<ID 2>.json 644
@@ -539,14 +537,9 @@ made rt/usage-events.jsonl 600
    run_id: "<ID 1>"
    token: null
    window: "five_hour"
-made rt/usage.json 644
-   lapsed: {}
-   ledger: []
-   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 80.0, "provider": "claude", "resets_at": <NOW>, "source": "stream", "window": "five_hour"}}}
-   reservations: {}
-   settled: {}
-   spend: {"repository": {}, "run": {}}
-   version: 2
+changed rt/usage.json 644
+$ awk '{ all += $1 } END { print all, "seconds of pauses" }' clock/pauses
+6 seconds of pauses
 flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}

@@ -43,7 +43,8 @@ MARK = "C23D_SCENE"
 READING = """
 import json, os, sys, time
 percent, left, provider = float(sys.argv[1]), int(sys.argv[2]), (sys.argv[3:] or ["claude"])[0]
-at, path = int(time.time()), "rt/usage.json"
+clock = "clock/now"
+at, path = int(float(open(clock).read()) if os.path.exists(clock) else time.time()), "rt/usage.json"
 record = json.load(open(path)) if os.path.exists(path) else {
     "version": 2, "readings": {}, "reservations": {}, "lapsed": {}, "ledger": [], "settled": {}, "spend": {"run": {}, "repository": {}}}
 record["readings"][provider] = {"five_hour": {
@@ -57,7 +58,8 @@ os.rename(path + ".new", path)
 
 class Scene(views.Scene):
     def build(self, command):
-        """`reading.py PERCENT SECONDS [PROVIDER]` writes a reading of the five-hour window, which ends then."""
+        """`reading.py PERCENT SECONDS [PROVIDER]` writes a reading of the five-hour window, which ends then.
+        `clock/now` is the time when it is there: the folder of `cli_usage_clock.py`."""
         self.ids, self.names["$mark"] = {}, f"c23d-{os.urandom(8).hex()}"
         super().build(command)
         changed = subprocess.run(["git", "-C", str(self.repo), "diff", "--quiet"], capture_output=True)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""`python -m controller` with the time of the usage budget from a folder, for the cases of `usage` (`c23c-*`).
+"""`python -m controller` with the time of the usage budget from a folder, for the cases of `usage` (`c23c-*`)
+and `c23d-budget-run`.
 
     cli_usage_clock.py ARG ...
 
@@ -38,6 +39,15 @@ def install(folder):
 
     job.usage_now = now
     cli._usage_sleep = pause
+    # A `step` or a `run` starts `-m controller` of its own copy in the place of this process: that one has this clock too.
+    replace = os.execve
+
+    def again(program, argv, env):
+        at = argv.index("-m")
+        assert argv[at + 1] == "controller", argv
+        replace(program, [*argv[:at], str(Path(__file__).resolve()), *argv[at + 2:]], env)
+
+    os.execve = again
 
 
 if __name__ == "__main__":
