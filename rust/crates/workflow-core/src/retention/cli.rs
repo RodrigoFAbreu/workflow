@@ -113,12 +113,7 @@ pub(super) fn ttl_of(text: &str) -> Result<i64, RetentionError> {
     ))
 }
 
-fn subcommand_parser(
-    command: &str,
-    repo_default: &str,
-    colorize: bool,
-    prog: &str,
-) -> ArgumentParser {
+fn subcommand_parser(command: &str, colorize: bool, prog: &str) -> ArgumentParser {
     let mut report = ArgumentParser::new(format!("{prog} {command}"))
         .raise_on_error()
         .colorize(colorize);
@@ -146,7 +141,7 @@ fn subcommand_parser(
     if matches!(command, "report" | "prune") {
         report.add_argument(Arg::new(["--ttl-days"]).default("30"));
     }
-    report.add_argument(Arg::new(["--repo-root"]).default(repo_default));
+    report.add_argument(Arg::new(["--repo-root"]));
     report
 }
 
@@ -183,14 +178,16 @@ pub fn retention_command(
     colorize: bool,
     zstd: Option<&OsStr>,
 ) -> Result<CommandOutput, ReportError> {
-    retention_command_with_prog(context, argv, repo_default, now, env, colorize, zstd, PROG)
+    let repo_default = || Ok(repo_default.to_owned());
+    retention_command_with_prog(context, argv, &repo_default, now, env, colorize, zstd, PROG)
 }
 
+/// `repo_default` is asked for the repository only when `--repo-root` is not given.
 #[allow(clippy::too_many_arguments)]
 pub fn retention_command_with_prog(
     context: &ReportContext<'_>,
     argv: &[String],
-    repo_default: &str,
+    repo_default: &dyn Fn() -> Result<String, RetentionError>,
     now: i64,
     env: &FormatEnv,
     colorize: bool,
@@ -235,7 +232,7 @@ pub fn retention_command_with_prog(
     let mut parser = ArgumentParser::new(prog).add_help(false).raise_on_error();
     parser.add_subparsers("command", false);
     for command in COMMANDS {
-        *parser.add_parser(command) = subcommand_parser(command, repo_default, colorize, prog);
+        *parser.add_parser(command) = subcommand_parser(command, colorize, prog);
     }
     let parsed = match parser.parse_args(argv, env) {
         Ok(parsed) => parsed,
@@ -269,7 +266,11 @@ pub fn retention_command_with_prog(
         Err(error) => return Ok(refusal(error)),
     };
     let archive_root = Path::new(string("archive_root").unwrap_or(DEFAULT_ARCHIVE_ROOT));
-    let repo = Path::new(string("repo_root").unwrap_or(repo_default));
+    let repo = match string("repo_root").map_or_else(repo_default, |given| Ok(given.to_owned())) {
+        Ok(repo) => repo,
+        Err(error) => return Ok(refusal(error)),
+    };
+    let repo = Path::new(&repo);
     let options = ApplyOptions {
         archive_root,
         now,

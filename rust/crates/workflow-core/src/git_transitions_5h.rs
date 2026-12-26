@@ -567,7 +567,7 @@ fn rotate_under_guard(
         a.work_item_id,
         TAKEOVER_REFUSED_UNDER_GUARD,
     )?;
-    let new_token = ids.next_hex();
+    let new_token = ids.next_hex()?;
     let mut rotated = current_journal.clone();
     let takeover_count = plus_one(py_subscript(&current_journal, "takeover_count")?)?;
     let mut previous = py_iter(py_subscript(&current_journal, "previous_owner_tokens")?)?;
@@ -718,7 +718,7 @@ mod tests {
     }
 
     impl<F: Fn(u32)> IdSource for HookedIds<F> {
-        fn next_hex(&self) -> String {
+        fn next_hex(&self) -> Result<String, WorkflowError> {
             let n = {
                 let mut c = self.calls.lock().unwrap();
                 *c += 1;

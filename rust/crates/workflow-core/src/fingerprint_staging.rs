@@ -730,7 +730,7 @@ fn record_inner(
     mkdir_parents_exist_ok(&root)?;
     let staged = py_join(
         &root,
-        Path::new(&format!(".{}.staging-{}", b.role, ids.next_hex())),
+        Path::new(&format!(".{}.staging-{}", b.role, ids.next_hex()?)),
     );
     *staging = Some(staged.clone());
     mkdir_plain(&staged)?;

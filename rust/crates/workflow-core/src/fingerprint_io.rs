@@ -460,7 +460,7 @@ pub fn withdraw_bundle(
     let manifest_path = py_join(&bundle_dir, Path::new(c::MANIFEST_FILENAME));
     let quarantine_path = py_join(
         &root_dir,
-        Path::new(&format!("current.rejected-{}", ids.next_hex())),
+        Path::new(&format!("current.rejected-{}", ids.next_hex()?)),
     );
 
     let mark = |text: &str| write_text(&marker_path, text);

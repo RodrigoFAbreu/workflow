@@ -247,6 +247,70 @@ fn fingerprint_outside_a_repository_is_the_traceback_of_git() {
     );
 }
 
+/// Without `--repo-root`, `retention` works on the repository that holds the current folder.
+#[test]
+fn retention_takes_the_repository_of_the_current_folder() {
+    let dir = std::env::temp_dir().join(format!("workflow-ret-root-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let dir = dir.canonicalize().unwrap();
+    let git = |args: &[&OsStr]| {
+        let done = Command::new("git").args(args).current_dir(&dir).output();
+        assert!(done.unwrap().status.success(), "{args:?}");
+    };
+    let [here, other, plain] = ["here", "other", "plain"].map(|name| dir.join(name));
+    for repository in [&here, &other] {
+        git(&["init".as_ref(), "-q".as_ref(), repository.as_ref()]);
+    }
+    std::fs::create_dir(&plain).unwrap();
+    std::fs::create_dir(here.join("sub")).unwrap();
+    let (git_dir, sub) = (other.join(".git"), here.join("sub"));
+    let set: [(&str, &OsStr); 2] = [
+        ("GIT_WORK_TREE", other.as_ref()),
+        ("GIT_DIR", git_dir.as_ref()),
+    ];
+    let refusal = |cwd: &std::path::Path, set: &[(&str, &OsStr)], args: &[&OsStr]| {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_workflow"));
+        command.args(["retention", "report"]).args(args);
+        let done = command.envs(set.iter().copied()).current_dir(cwd).output();
+        let done = done.unwrap();
+        assert_eq!((done.status.code(), &*done.stdout), (Some(2), &b""[..]));
+        text(&done.stderr).lines().next().unwrap().to_owned()
+    };
+    let missing = |root: &std::path::Path| {
+        let state = "docs/ai-workflow/WORKFLOW_STATE.json";
+        format!(
+            "error: state_missing: {state} does not exist in {}",
+            root.display()
+        )
+    };
+    for cwd in [&here, &sub] {
+        for set in [&set[..0], &set[..1], &set[1..], &set[..]] {
+            assert_eq!(refusal(cwd, set, &[]), missing(&here));
+        }
+    }
+    assert_eq!(refusal(&plain, &set, &[]), missing(&plain));
+    let given: [&OsStr; 2] = ["--repo-root".as_ref(), other.as_ref()];
+    assert_eq!(refusal(&here, &[], &given), missing(&other));
+
+    let config = [
+        "-C".as_ref(),
+        here.as_os_str(),
+        "config".as_ref(),
+        "core.worktree".as_ref(),
+        other.as_os_str(),
+    ];
+    git(&config);
+    let mismatch = format!(
+        "error: repository_mismatch: Git names {} as the repository, which does not hold the \
+         current folder {}",
+        other.display(),
+        here.display()
+    );
+    assert_eq!(refusal(&here, &[], &[]), mismatch);
+    assert_eq!(refusal(&here, &[], &given), missing(&other));
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
 /// A caller that ignores SIGCHLD hands that on to the program.
 #[test]
 fn git_is_understood_whatever_the_caller_does_with_sigchld() {

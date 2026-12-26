@@ -36,9 +36,57 @@ cases = []
 [[defect]]
 id = "DIV-CLOSED-STDERR"
 kind = "divergence"
-description = "Without stderr (`2>&-`) Python writes usage and errors to stdout, among what a script reads; the port writes them\nnowhere. The status is the same, but `backlog` ends with 1 in Python, and where stdout takes nothing Python ends with\n120. Help with stdout closed (`>&-`): Python writes it to stderr, the port nowhere. `protocol` without stdout: Python\nends with status 1 and a traceback, the port writes nothing and ends as with a stdout (D-009)."
+description = "Without stderr (`2>&-`) Python writes usage and errors to stdout, among what a script reads; the port writes them\nnowhere. The status is the same, but `backlog` ends with 1 in Python, and where stdout takes nothing Python ends with\n120. Help with stdout closed (`>&-`): Python writes it to stderr, the port nowhere. The other commands without stdout\n(`protocol`, `backlog`, `retention`): Python ends with status 1 and a traceback, the port writes nothing and ends as with\na stdout. The work is done in both. `prepare-review` whose stderr is closed, full or a pipe without a reader: Bash ends\nat its first note there, with status 1 or by SIGPIPE; the port goes on and makes the bundle. `backlog check` that\nrefuses, with a stderr that takes nothing: 120 in Python, 1 in the port (D-009)."
 link = ""
-cases = ["reg-protocol-closed-stdout", "reg-state-closed-stderr-usage", "reg-state-closed-stdout-help"]
+cases = [
+  "reg-backlog-closed-stdout",
+  "reg-g2-closed-stderr",
+  "reg-protocol-closed-stdout",
+  "reg-state-closed-stderr-usage",
+  "reg-state-closed-stdout-help",
+]
+
+[[defect]]
+id = "DIV-UNWRITABLE-STDOUT"
+kind = "divergence"
+description = "D-009: a stdout that is open but cannot be written, because it was opened for reading only. The output is lost in\nboth. Python says so on stderr and ends with 120, the port ends with the exit code of the command. The standard library\nof Rust takes such a stream for a closed one."
+link = ""
+cases = ["reg-protocol-readonly-stdout"]
+
+[[defect]]
+id = "DIV-RETENTION-DEFAULT-ROOT"
+kind = "divergence"
+description = "D-009: `retention` without `--repo-root`. The script works on the repository that holds the script, from any folder.\nThe program lies in no repository: it works on the one that holds the current folder, and on that folder itself where\nGit finds none, which is then refused. It asks Git without the caller's `GIT_*` variables. Where `core.worktree` names a\nfolder that does not hold the current one, it refuses. A script or a scheduled job passes `--repo-root`."
+link = ""
+cases = ["reg-retention-outside"]
+
+[[defect]]
+id = "DIV-NONUTF8-REPOSITORY"
+kind = "divergence"
+description = "Outside the parity domain under D-007: a repository whose path is not UTF-8. `protocol next-action` works in Python; the\nport does not find the files below that path, so it names another reason or ends with status 1. `prepare-review` of a work item fails in both: Python cannot decode the path, the port\nnames a file that does not exist, with a replacement character, or a round that does not agree."
+link = ""
+cases = ["reg-protocol-odd-folder"]
+
+[[defect]]
+id = "DIV-NO-PROC"
+kind = "divergence"
+description = "Linux without `/proc` (see also DIV-RT1-PROCFS). The program starts and most commands work. It removes a folder only\nthrough `/proc`: temporary folders stay, and a line on stderr names them; `prepare-review` and a second pin of a plan\nfail with status 1 where they have to replace a folder; `retention archive`, `remove` and `prune` refuse. Python needs\nno `/proc` (D-009, amendment). No case: the harness cannot take `/proc` away."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-NO-PROCESS-TEXT"
+kind = "divergence"
+description = "When no further process can start, the cause is another: Python names BlockingIOError, the port PermissionError\n(`Operation not permitted: 'git'`). The port needs one process or thread more than Python, so with a limit that leaves\nroom for 3 to 5 a command can fail where Python still works (D-009, amendment). No case: the limit counts every process\nof the user, and does not hold for root."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-NO-RANDOM"
+kind = "divergence"
+description = "Random bytes come from the system call `getrandom`, as in Python. Where the system refuses that call, Python goes on to\n`/dev/urandom`; the port ends with an error that says so (D-009, amendment). No case: it needs a kernel or a filter that\nrefuses the call."
+link = ""
+cases = []
 
 [[defect]]
 id = "DIV-OUTPUT-UNBUFFERED"

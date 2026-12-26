@@ -48,7 +48,7 @@ pub struct RetentionError {
 }
 
 impl RetentionError {
-    fn new(
+    pub fn new(
         code: impl Into<String>,
         message: impl Into<String>,
         next_step: impl Into<String>,
@@ -848,6 +848,38 @@ mod tests {
             ]
         );
         assert_eq!(run.0.into_inner(), ["1", "4", "5", "3"].map(commit));
+    }
+
+    #[test]
+    fn a_query_without_random_bytes_is_an_error_and_no_reason() {
+        use crate::entropy::tests::with_no_random;
+        use crate::forge::SystemEnviron;
+        use crate::git::{FakeGit, GitOutput};
+        use crate::temp::SystemTempRoot;
+
+        let git = FakeGit::new();
+        for answer in ["https://github.com/owner/project.git\n", ""] {
+            git.push(Ok(GitOutput {
+                status: 0,
+                stdout: answer.into(),
+                stderr: Vec::new(),
+            }));
+        }
+        let context = ReportContext {
+            forge: Forge {
+                git: &git,
+                temp: &SystemTempRoot,
+                environ: &SystemEnviron,
+            },
+            run: &crate::forge::DefaultRun,
+            resolve: None,
+            platform_ok: true,
+        };
+        let commit = "1".repeat(40);
+        let asked = with_no_random(|| query(&context, Path::new("/fixture"), &commit));
+        let text = asked.unwrap_err().to_string();
+        let begin = "the system gives no random bytes: ";
+        assert!(text.starts_with(begin), "{text}");
     }
 
     #[test]

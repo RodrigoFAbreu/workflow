@@ -747,7 +747,7 @@ pub fn acquire_guard(
     work_item_id: &str,
     request: &GuardRequest<'_>,
 ) -> R<Value> {
-    let lease_id = ids.next_hex();
+    let lease_id = ids.next_hex()?;
     let git_dir = guard_preamble(git, repo_root, request.step_class)?;
     let body = object(vec![
         ("lease_id", Value::String(lease_id)),
@@ -1736,7 +1736,7 @@ mod tests {
         let temp = FixedRootTemp::new(".");
         let e = acquire_guard(&git, &temp, &ids, Path::new("/repo"), "w1", &request());
         assert!(e.is_err());
-        assert_eq!(ids.next_hex(), "00000000000000000000000000000002");
+        assert_eq!(ids.next_hex().unwrap(), "00000000000000000000000000000002");
     }
 
     #[test]

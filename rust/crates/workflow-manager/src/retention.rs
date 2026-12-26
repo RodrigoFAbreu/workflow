@@ -50,7 +50,6 @@ pub const PRUNE_FROM: [u64; 3] = [2, 24, 0];
 pub const STEP_RUN_DIRECTLY: &str =
     "run `python3 -I scripts/workflow_retention.py report` in the repository";
 pub const STEP_UPDATE_MANAGER: &str = "update workflow-manager to the newest release";
-pub const STEP_REINSTALL: &str = "reinstall workflow-manager (`pipx reinstall workflow-manager`)";
 pub const STEP_FORGE: &str = "install gh and run `gh auth login`, then run the command again";
 pub const STEP_RATE_LIMITED: &str =
     "wait for the forge's rate limit to reset, then run the command again";
@@ -60,6 +59,7 @@ pub const STEP_PYTHON: &str =
     "install Python 3.11 or later as `python3` on the PATH, then run the command again";
 
 const PYTHON: &str = "python3";
+const OWN_PROGRAM: &str = "/proc/self/exe";
 /// The Python that the Manager's own package requires.
 const OLDEST_PYTHON: (u32, u32) = (3, 11);
 const ASK_VERSION: &str = "import sys; print('%d.%d' % sys.version_info[:2])";
@@ -234,6 +234,11 @@ fn require_python(
 
 /// `folder` is where the program was to start.
 fn failure(error: Error, folder: &Path) -> LaunchError {
+    explained(error, folder, Path::new(OWN_PROGRAM).exists())
+}
+
+/// `shown` tells whether `/proc` leads to this binary.
+fn explained(error: Error, folder: &Path, shown: bool) -> LaunchError {
     let StartError { part, error } = match error {
         Error::Interrupted => return LaunchError::Interrupted,
         Error::Os(error) => return LaunchError::Lost(oserror_text(&error, None, None)),
@@ -246,6 +251,12 @@ fn failure(error: Error, folder: &Path) -> LaunchError {
     match part {
         StartPart::Directory => LaunchError::NotStarted(oserror_text(&error, Some(folder), None)),
         StartPart::Launcher => LaunchError::NotStarted(oserror_text(&error, None, None)),
+        // The program is started through this binary's own link in `/proc`.
+        StartPart::Program if !shown => LaunchError::NotStarted(
+            "/proc does not show this process, and a program cannot get a session of its own \
+             without that"
+                .to_owned(),
+        ),
         StartPart::Program => {
             let cause = if error.kind() == io::ErrorKind::NotFound {
                 format!("there is no `{PYTHON}` on the PATH that the script gets")
@@ -572,9 +583,13 @@ pub fn fetch(
         },
         Err(LaunchError::Interrupted) => return Err(FetchError::Interrupted),
         Err(LaunchError::NoPython(refusal)) => refusal,
-        Err(LaunchError::NotStarted(error) | LaunchError::Lost(error)) => NotAvailable::new(
-            format!("the Python running workflow-manager cannot start: {error}"),
-            STEP_REINSTALL,
+        Err(LaunchError::NotStarted(error)) => NotAvailable::new(
+            format!("the script could not be started: {error}"),
+            STEP_INCOMPLETE,
+        ),
+        Err(LaunchError::Lost(error)) => NotAvailable::new(
+            format!("the script's output could not be read: {error}"),
+            STEP_INCOMPLETE,
         ),
         Err(LaunchError::Timeout) => other_failure(format!(
             "the report did not finish within {} seconds",
@@ -889,5 +904,29 @@ mod tests {
         assert_eq!(text(number), "[Errno 24] Too many open files");
         let early = io::Error::other("it ended early");
         assert_eq!(text(early), "the launcher: it ended early");
+    }
+
+    #[test]
+    fn a_missing_proc_is_not_a_missing_python() {
+        let told = |shown| {
+            let (part, error) = (StartPart::Program, io::Error::from_raw_os_error(2));
+            explained(
+                Error::Start(StartError { part, error }),
+                Path::new("/f"),
+                shown,
+            )
+        };
+        let LaunchError::NoPython(missing) = told(true) else {
+            panic!("{:?}", told(true));
+        };
+        let cause = "there is no `python3` on the PATH that the script gets";
+        assert_eq!((&*missing.cause, &*missing.step), (cause, STEP_PYTHON));
+        let LaunchError::NotStarted(text) = told(false) else {
+            panic!("{:?}", told(false));
+        };
+        assert!(
+            text.starts_with("/proc does not show this process"),
+            "{text}"
+        );
     }
 }

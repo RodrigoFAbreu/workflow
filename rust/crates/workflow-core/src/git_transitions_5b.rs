@@ -546,7 +546,7 @@ pub fn build_claim_record(
 ) -> R<Value> {
     let (repo_root_id, common, worktree_root) = t::git_identity(git, repo_root)?;
     let worktree_git_dir = t::worktree_git_dir(git, repo_root)?;
-    let token = ids.next_hex();
+    let token = ids.next_hex()?;
     let previous = Value::Array(py_iter(fields.previous_owner_tokens)?);
     let mut record = Map::new();
     record.insert("schema_version".into(), Value::from(CLAIM_SCHEMA_VERSION));

@@ -12,7 +12,7 @@ use std::io;
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::{Path, PathBuf};
 
-use crate::errors::WorkflowError;
+use crate::errors::{Attr, WorkflowError, DOMAIN_REFUSAL};
 use crate::state_reader::{py_path_str, py_repr_path};
 
 /// `os.O_NOFOLLOW` on x86_64 Linux (`0o400000`), as in `temp.rs`.
@@ -209,8 +209,12 @@ pub fn strerror(errno: i32) -> String {
 /// `: 'filename'` and, for `os.link`/`os.rename`/`os.replace`, ` -> 'filename2'`.
 /// The filenames are the `str` of the `Path` (or `str`) the call received.
 pub fn oserror_text(err: &io::Error, filename: Option<&Path>, filename2: Option<&Path>) -> String {
-    let errno = err.raw_os_error().unwrap_or(0);
-    let mut out = format!("[Errno {errno}] {}", strerror(errno));
+    let mut out = match err.raw_os_error() {
+        Some(errno) => format!("[Errno {errno}] {}", strerror(errno)),
+        // `tempfile.gettempdir()` names the folders that it tried in the text itself.
+        None if err.kind() == io::ErrorKind::NotFound => return format!("[Errno 2] {err}"),
+        None => err.to_string(),
+    };
     if let Some(f) = filename {
         out.push_str(": ");
         out.push_str(&py_repr_path(f));
@@ -228,8 +232,15 @@ pub fn oserror(
     filename: Option<&Path>,
     filename2: Option<&Path>,
 ) -> WorkflowError {
-    let errno = err.raw_os_error().unwrap_or(0);
-    WorkflowError::builtin(oserror_class(errno), oserror_text(err, filename, filename2))
+    let missing = err.kind() == io::ErrorKind::NotFound;
+    let errno = err.raw_os_error().unwrap_or(if missing { 2 } else { 0 });
+    let text = oserror_text(err, filename, filename2);
+    let mut raised = WorkflowError::builtin(oserror_class(errno), text);
+    if crate::entropy::is_no_random(err) {
+        // Python raised nothing here, so no `except Exception` may turn it into a value.
+        raised.set_attr(DOMAIN_REFUSAL, Attr::Str(String::new()));
+    }
+    raised
 }
 
 /// An `io::Error` carrying only an errno (what `flock(LOCK_NB)` raises on contention).
@@ -359,8 +370,16 @@ pub fn unlink_missing_ok(path: &Path) -> Result<(), WorkflowError> {
 /// directory tree and never raises. A symbolic link, a regular file and an absent path are left
 /// alone (`rmtree` refuses them and `ignore_errors` swallows the refusal); inside the tree every
 /// failure is skipped and the removal carries on with the siblings.
+///
+/// A tree that stays because `/proc` is missing is told at the end ([`left_note`]).
 pub fn rmtree_ignore_errors(path: &Path) {
     super::rmtree::rmtree_ignore_errors(path);
+}
+
+/// One line about every tree that [`rmtree_ignore_errors`] left because `/proc` is missing, for
+/// the end of a program.
+pub fn left_note() -> Option<String> {
+    super::rmtree::left_note()
 }
 
 /// Why `Path.read_bytes()` failed: `open()` itself (the error carries the

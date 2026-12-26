@@ -280,7 +280,7 @@ pub fn dispatch(
                 || {
                     let step_class = pg::plan_approval_step_class(step)?;
                     let mut body = Map::new();
-                    body.insert("lease_id".into(), Value::String(ids.next_hex()));
+                    body.insert("lease_id".into(), Value::String(ids.next_hex()?));
                     body.insert("holder_owner_token".into(), holder.clone());
                     body.insert("stage".into(), Value::String("plan".into()));
                     body.insert("step".into(), Value::String(step.into()));

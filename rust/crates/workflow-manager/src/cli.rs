@@ -22,7 +22,7 @@ use workflow_core::errors::WorkflowError;
 use workflow_core::pyargparse::{
     can_colorize_stdout, os_args, ArgValue, FormatEnv, Namespace, ParseError,
 };
-use workflow_core::pyfmt::os;
+use workflow_core::pyfmt::os::{self, left_note};
 use workflow_core::sys_access::{keep_exit_codes, keep_open_files, outlive_file_size_limit};
 use workflow_platform::process::{end_unhandled, Interrupted, Interrupts};
 use workflow_pyvalue::value::Value;
@@ -128,6 +128,9 @@ pub fn run(
         (Ending::Reported(_), _) | (_, Ok(())) => ending,
         (_, Err(Interrupted)) => Ending::Interrupted,
     };
+    if let Some(note) = left_note() {
+        io::error_line(&format!("workflow-manager: {note}"));
+    }
     let ending = match output.flush_failure() {
         Some(failure) if ending != Ending::Interrupted => {
             io::error_text(&failure);

@@ -579,7 +579,7 @@ pub fn acquire_plan_approval_guard_values(
 ) -> Result<Value, WorkflowError> {
     let step_class = plan_approval_step_class(args.step)?;
     let mut body = Map::new();
-    body.insert("lease_id".into(), lit(&ids.next_hex()));
+    body.insert("lease_id".into(), lit(&ids.next_hex()?));
     body.insert("holder_owner_token".into(), args.holder_owner_token.clone());
     body.insert("stage".into(), lit("plan"));
     body.insert("step".into(), lit(args.step));

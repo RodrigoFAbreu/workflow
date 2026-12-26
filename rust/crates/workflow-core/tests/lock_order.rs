@@ -91,6 +91,8 @@ const SITES: &[(&str, &str, Site)] = &[
     ("ids", "next_hex", Outside("a Mutex")),
     ("linecache", "getlines", Outside("a Mutex")),
     ("linecache", "show", Outside("a Mutex and the error stream")),
+    ("rmtree", "left_note", Outside("a Mutex")),
+    ("rmtree", "rmtree_ignore_errors", Outside("a Mutex")),
     ("state_io", "registry", Outside("a Mutex")),
     ("temp", "next_name", Outside("a Mutex")),
 ];
