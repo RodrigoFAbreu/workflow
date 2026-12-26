@@ -1,0 +1,226 @@
+== the branch is pushed, the pull request is opened, and the worker starts
+the record
+   '<JOB>' 'FINISHED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   branch_binding: {"branch": "milestone/wi-1", "pre_step_tip": "<HEAD>", "work_item_id": "wi-1"}
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "IMPLEMENTING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol: {"action_id": "plan.author", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.author", "invocation": "/milestone-plan wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "planner", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "983a3bd4b4048fee99f1328084a8a41fb5548b5f130480b5c2ae93a1a3146092", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/milestone-plan wi-1", "declined": false, "evidence": ["protocol row 17: ready (automatic)", "protocol action: plan.author"], "kind": "slash_command", "reason": "ready", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.12.0"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: {"cache_read": null, "cache_write": null, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": null, "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "reported", "output": "reported", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": 1, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_outcome: "SUCCESS"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "none", "effort": null, "fresh_session": true, "harness": "claude-code", "model": null, "role": "milestone-plan", "single_agent": false, "sources": {"effort": "inherit", "harness": "default", "model": "inherit"}}
+   worker_state: {"excluded_processes": [], "owned_processes": [], "owned_processes_seen_count": 0, "scan": "verified", "since": "<TIME>", "state": "ENDED", "turns": 1, "waiting_on": {"command_lifecycles": [], "tasks": [], "wakeups": []}}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout"}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-plan wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 644 repositories/<KEY>/milestones/wi-1.json
+   {
+     "binding_generation": 1,
+     "branch": "milestone/wi-1",
+     "branch_point": "045dac24827d1083496b2dd6828c728ba13ee753",
+     "last_observation": {
+       "behind": 0,
+       "fresh": true,
+       "gate": {
+         "code": null,
+         "streak": 1
+       },
+       "observed_at": "<TIME>",
+       "push": {
+         "intent": "<HEAD>",
+         "outcome": "<HEAD>"
+       },
+       "remote_branch": "<HEAD>",
+       "remote_trunk": "045dac24827d1083496b2dd6828c728ba13ee753",
+       "tip": "<HEAD>"
+     },
+     "merged_head": null,
+     "policy": {
+       "raw": "{\n  \"schema_version\": 1,\n  \"trunk\": {\n    \"branch\": \"main\",\n    \"remote\": \"origin\"\n  },\n  \"forge\": {\n    \"kind\": \"github\",\n    \"repository\": \"owner/name\"\n  },\n  \"milestone_branches\": {\n    \"enabled\": true,\n    \"branch_format\": \"milestone/{work_item_id}\",\n    \"pull_request\": {\n      \"draft\": true,\n      \"ready_requires_green_checks\": true\n    }\n  },\n  \"release\": {\n    \"enabled\": false,\n    \"trigger\": \"conventional_commit\",\n    \"version_scheme\": \"semver\",\n    \"tag_format\": \"v{version}\",\n    \"abandoned_tags\": [],\n    \"build\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"build\",\n        \"{version}\",\n        \"{commit}\"\n      ],\n      \"env\": {\n        \"BUILD_TAG\": \"{tag}\"\n      }\n    },\n    \"verify\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"verify\",\n        \"{artifact}\",\n        \"{version}\",\n        \"{commit}\",\n        \"{tag}\"\n      ]\n    },\n    \"artifacts\": {\n      \"paths\": [\n        \"dist/pkg-{version}.txt\"\n      ],\n      \"checksums\": \"SHA256SUMS\"\n    },\n    \"publication\": {\n      \"kind\": \"github_release\",\n      \"title\": \"Release {tag}\",\n      \"notes\": \"pkg {tag}\\n\"\n    },\n    \"change_types\": {\n      \"feat\": \"minor\",\n      \"fix\": \"patch\",\n      \"docs\": \"none\",\n      \"chore\": \"none\"\n    }\n  }\n}\n",
+       "sha256": "ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809",
+       "snapshot": {
+         "forge": {
+           "kind": "github",
+           "repository": "owner/name"
+         },
+         "milestone_branches": {
+           "branch_format": "milestone/{work_item_id}",
+           "enabled": true,
+           "pull_request": {
+             "draft": true,
+             "ready_requires_green_checks": true
+           }
+         },
+         "release": {
+           "abandoned_tags": [],
+           "artifacts": {
+             "checksums": "SHA256SUMS",
+             "paths": [
+               "dist/pkg-{version}.txt"
+             ]
+           },
+           "build": {
+             "argv": [
+               "tool",
+               "build",
+               "{version}",
+               "{commit}"
+             ],
+             "env": {
+               "BUILD_TAG": "{tag}"
+             },
+             "kind": "command"
+           },
+           "change_types": {
+             "chore": "none",
+             "docs": "none",
+             "feat": "minor",
+             "fix": "patch"
+           },
+           "enabled": false,
+           "publication": {
+             "kind": "github_release",
+             "notes": "pkg {tag}\n",
+             "title": "Release {tag}"
+           },
+           "tag_format": "v{version}",
+           "trigger": "conventional_commit",
+           "verify": {
+             "argv": [
+               "tool",
+               "verify",
+               "{artifact}",
+               "{version}",
+               "{commit}",
+               "{tag}"
+             ],
+             "kind": "command"
+           },
+           "version_scheme": "semver"
+         },
+         "schema_version": 1,
+         "trunk": {
+           "branch": "main",
+           "remote": "origin"
+         }
+       }
+     },
+     "pr": {
+       "head_oid": "<HEAD>",
+       "is_draft": true,
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1"
+     },
+     "repository": {
+       "common_dir": "<ROOT>/repo/.git",
+       "forge_repository": "owner/name",
+       "remote": "origin",
+       "remote_url": "../origin.git",
+       "worktree_root": "<ROOT>/repo"
+     },
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "superseded_prs": [],
+     "trunk": "main",
+     "updated_at": "<TIME>",
+     "work_item_id": "wi-1",
+     "workflow_base_commit": "045dac24827d1083496b2dd6828c728ba13ee753"
+   }
+file 600 repositories/<KEY>/milestones/wi-1/events.jsonl
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "push_intent", "state": "BRANCH_BOUND"}
+   {"at": "<TIME>", "binding_generation": 1, "commit": "<HEAD>", "event": "pushed", "state": "BRANCH_BOUND"}
+   {"at": "<TIME>", "binding_generation": 1, "event": "pr_planned", "state": "PR_PLANNED", "tip": "<HEAD>"}
+   {"at": "<TIME>", "binding_generation": 1, "event": "pr_created", "pr": 1, "state": "PR_OPEN"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "of this process", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": <N>, "status": "FINISHED", "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.]
+work/log [--disallowedTools]
+work/log [Bash(gh:*),Bash(git push:*),Bash(git rebase:*),Bash(git switch:*),Bash(git checkout -b:*),Bash(git reset --hard:*),CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>
+work/log task {"type": "user", "message": {"role": "user", "content": "/milestone-plan wi-1"}}
+gh ["pr", "list", "--head", "milestone/wi-1", "--state", "all", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--limit", "200", "--repo", "owner/name"]
+gh ["pr", "create", "--draft", "--head", "milestone/wi-1", "--base", "main", "--title", "wi-1", "--body", "Milestone `wi-1` (plan: `plans/wi-1.md`), driven by workflow-controller. A human merges it with \"Create a merge commit\".\n\n<!-- workflow-controller: work_item=wi-1 -->\n", "--repo", "owner/name"]
+gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"]
+gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"]
+Plan wi-1
+Policy
+Workflow
+Initial commit
+  main
+* milestone/wi-1
+  remotes/origin/main
+  remotes/origin/milestone/wi-1
+045dac24827d1083496b2dd6828c728ba13ee753\x09HEAD
+045dac24827d1083496b2dd6828c728ba13ee753\x09refs/heads/main
+<HEAD>\x09refs/heads/milestone/wi-1

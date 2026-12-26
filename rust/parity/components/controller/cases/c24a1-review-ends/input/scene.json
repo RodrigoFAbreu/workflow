@@ -1,0 +1,11 @@
+{
+ "common": {"claude": "exit 0\n", "codex": "verdict APPROVE\n", "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "governing_workflow_version": "2.2", "checkpoints": {}, "current_bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}}}, "repo/docs/bundle/MANIFEST.md": "# Bundle\n\nbundle_id: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nbase_commit: cccccccccccccccccccccccccccccccccccccccc\nwork_item_id: wi-1\nreview_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nplan_revision: 3\nimplementation_revision: 2\n\n## Files\n", "repo/docs/feedback/plan.md": "none\n", "home/.config/workflow-controller/settings.json": {"reviewer": {"harness": "codex"}}, "home/.codex/auth.json": "{\"tokens\": \"made-up\"}\n"}, "flow": {"next-action": [{"result": {"row": "14", "disposition": "external_gate", "action": {"id": "plan.review.external", "invocation": null, "worker": {"role": "external", "user_only": false}}, "satisfied_by": "plan_review_verdict", "basis": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"}, "reason": {"code": "awaiting_external_review", "text": "awaiting the external review"}, "snapshot": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "review_round": {"plan_local": 1, "plan_external": 1}}}}]}, "calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "its header names another item, twice", "codex": "verdict APPROVE 's/^Work item:.*/Work item: another/'\n", "calls": [["step", "repo"], ["step", "repo"]]},
+  {"note": "its header names another item, once", "codex": "if [ $n = 1 ]; then verdict APPROVE 's/^Work item:.*/Work item: another/'; else verdict APPROVE; fi\n"},
+  {"note": "its second verdict has another status", "codex": "if [ $n = 1 ]; then verdict APPROVE 's/^Work item:.*/Work item: another/'; else verdict REVISE; fi\n"},
+  {"note": "it changes the repository", "codex": "verdict APPROVE; echo more >> \"$here/../repo/docs/feedback/plan.md\"\n"},
+  {"note": "it fails", "codex": "exit 1\n", "calls": [["step", "repo"], ["step", "repo"]]},
+  {"note": "it writes no verdict", "codex": "true\n"}
+ ]
+}

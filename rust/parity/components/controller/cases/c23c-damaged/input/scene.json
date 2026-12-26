@@ -1,0 +1,12 @@
+{
+ "common": {"calls": [["usage"], ["--json", "usage"], ["usage", "--check"], ["usage", "--wait"], ["usage", "--renew", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], ["usage", "--release", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]]},
+ "runs": [
+  {"note": "no JSON", "files": {"rt/usage.json": "{"}},
+  {"note": "a newer version", "files": {"rt/usage.json": {"version": 3}}},
+  {"note": "a list", "files": {"rt/usage.json": []}},
+  {"note": "a missing section", "files": {"rt/usage.json": {"version": 2, "readings": {}}}, "calls": [["usage"], ["usage", "--check"]]},
+  {"note": "a folder", "sh": "mkdir rt/usage.json", "calls": [["usage"], ["usage", "--check"]]},
+  {"note": "settings", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"pause_at_percent": 0}}}, "calls": [["usage"], ["--json", "usage"], ["usage", "--check"], ["usage", "--wait"], ["usage", "--renew", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], ["usage", "--release", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]]},
+  {"note": "another settings file", "files": {"rt/usage.json": {"version": 2, "readings": {"claude": {"five_hour": {"provider": "claude", "window": "five_hour", "percent": 80, "resets_at": 1767326645.0, "observed_at": 1767323045.0, "source": "test"}, "weekly": {"provider": "claude", "window": "weekly", "percent": 1, "resets_at": 1767582245.0, "observed_at": 1767323045.0, "source": "test"}}}, "reservations": {}, "lapsed": {}, "ledger": [], "settled": {}, "spend": {"run": {}, "repository": {}}}, "mine.json": {"usage": {"enabled": false}}}, "calls": [["--settings", "mine.json", "usage", "--check"]]}
+ ]
+}

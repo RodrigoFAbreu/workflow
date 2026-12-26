@@ -1,0 +1,30 @@
+{
+  "id": "c24c2-notices-branch-wait",
+  "kind": "cli",
+  "note": "A run that waited for the checks as long as it may tells the hub that it waits, and that something is blocked only when they have been running for very long.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

@@ -1,0 +1,572 @@
+== the checks run
+$ git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git && printf '%s\n' '#!/bin/sh' 'echo "gh $1 $2" >> $root/work/log; cd $root; case $2 in view) sed "s/@MERGE@/$(cat merge)/" pull ;; checks) cat checks ;; *) exit 9 ;; esac' > bin/gh && printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "@HEAD@", "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null, "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "@MERGE@"}' | sed "s/@HEAD@/$(git -C repo rev-parse HEAD)/" > pull && mkdir -p work && echo CLEAN > merge && echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 1> (notice 1)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 10: stopped at a gate.", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: stopped at a gate"}
+exit 10
+changed home/.config/workflow-controller/settings.json 644
+made repo/.git/logs/refs/remotes/origin/main 644
+made repo/.git/logs/refs/remotes/origin/milestone/wi-1 644
+made repo/.git/refs/remotes/origin/main 644
+made repo/.git/refs/remotes/origin/milestone/wi-1 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "re-run the step once the checks finish", "what_is_required": "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: checks_pending (milestone/wi-1)", "exit: re-run the step once the checks finish"], "kind": "slash_command", "reason": "pull request #12 has pending checks: ci", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "pull request #12 has pending checks: ci"
+   seq: <N>
+   v: 1
+   what_is_required: "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "gate": {"code": "checks_pending", "streak": 1}, "observed_at": "<NOW>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "tip": "<HEAD>"}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 1, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+work/log gh pr view
+work/log gh pr checks
+== the checks fail, twice
+$ git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git && printf '%s\n' '#!/bin/sh' 'echo "gh $1 $2" >> $root/work/log; cd $root; case $2 in view) sed "s/@MERGE@/$(cat merge)/" pull ;; checks) cat checks ;; *) exit 9 ;; esac' > bin/gh && printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "@HEAD@", "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null, "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "@MERGE@"}' | sed "s/@HEAD@/$(git -C repo rev-parse HEAD)/" > pull && mkdir -p work && echo CLEAN > merge && echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 1> (notice 1)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 10: stopped at a gate.", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: stopped at a gate"}
+exit 10
+changed home/.config/workflow-controller/settings.json 644
+made repo/.git/logs/refs/remotes/origin/main 644
+made repo/.git/logs/refs/remotes/origin/milestone/wi-1 644
+made repo/.git/refs/remotes/origin/main 644
+made repo/.git/refs/remotes/origin/milestone/wi-1 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "re-run the step once the checks finish", "what_is_required": "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: checks_pending (milestone/wi-1)", "exit: re-run the step once the checks finish"], "kind": "slash_command", "reason": "pull request #12 has pending checks: ci", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "pull request #12 has pending checks: ci"
+   seq: <N>
+   v: 1
+   what_is_required: "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "gate": {"code": "checks_pending", "streak": 1}, "observed_at": "<NOW>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "tip": "<HEAD>"}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 1, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+$ echo '[{"name": "ci", "state": "S", "bucket": "fail"}]' > checks
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-lane_blocked-repo-<DIGEST> (notice 2)
+hub lane_blocked CRITICAL in repo/wi-1: {"category": "BLOCKED", "context": "repo/wi-1", "link": "https://github.com/owner/name/pull/12", "message": "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step) Next: fix the failures on the branch, or re-run the checks on GitHub", "metadata": {"event_type": "lane_blocked", "kind": "blocker", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "CRITICAL", "title": "Blocked: checks_failing (wi-1)"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 3> (notice 3)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 10: stopped at a gate.", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: stopped at a gate"}
+exit 10
+made rt/jobs/<ID 4>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "fix the failures on the branch, or re-run the checks on GitHub", "what_is_required": "fix the pull request's failing checks (checks_failing): pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)", "work_item_id": "wi-1"}
+   job_id: "<ID 4>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   run_id: "<ID 3>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: checks_failing (milestone/wi-1)", "exit: fix the failures on the branch, or re-run the checks on GitHub"], "kind": "slash_command", "reason": "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 4>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 4>"
+   reason: "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)"
+   seq: <N>
+   v: 1
+   what_is_required: "fix the pull request's failing checks (checks_failing): pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation.gate: {"code": "checks_failing", "streak": 2}
+   last_observation.observed_at: "<NOW>"
+made rt/runs/<ID 3>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 4>"]
+   max_steps: null
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 3>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "lane_blocked", "http_status": 201, "idempotency_key": "wc-lane_blocked-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 3>", "status": "sent"}
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-lane_blocked-repo-<DIGEST> (notice 2)
+hub lane_blocked CRITICAL in repo/wi-1: {"category": "BLOCKED", "context": "repo/wi-1", "link": "https://github.com/owner/name/pull/12", "message": "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step) Next: fix the failures on the branch, or re-run the checks on GitHub", "metadata": {"event_type": "lane_blocked", "kind": "blocker", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "CRITICAL", "title": "Blocked: checks_failing (wi-1)"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 5> (notice 4)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 10: stopped at a gate.", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: stopped at a gate"}
+exit 10
+made rt/jobs/<ID 6>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: as before
+   job_id: "<ID 6>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   run_id: "<ID 5>"
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 6>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 6>"
+   reason: "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)"
+   seq: <N>
+   v: 1
+   what_is_required: as before
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation.observed_at: "<NOW>"
+made rt/runs/<ID 5>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 6>"]
+   max_steps: null
+   run_id: "<ID 5>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 5>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 6>", "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 6>", "run_id": "<ID 5>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 5>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 5>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 5>", "status": "sent"}
+$ echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 7> (notice 5)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 10: stopped at a gate.", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: stopped at a gate"}
+exit 10
+made rt/jobs/<ID 8>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "re-run the step once the checks finish", "what_is_required": "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci", "work_item_id": "wi-1"}
+   job_id: "<ID 8>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   run_id: "<ID 7>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: checks_pending (milestone/wi-1)", "exit: re-run the step once the checks finish"], "kind": "slash_command", "reason": "pull request #12 has pending checks: ci", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 8>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 8>"
+   reason: "pull request #12 has pending checks: ci"
+   seq: <N>
+   v: 1
+   what_is_required: "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation.gate: {"code": "checks_pending", "streak": 3}
+   last_observation.observed_at: "<NOW>"
+made rt/runs/<ID 7>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 8>"]
+   max_steps: null
+   run_id: "<ID 7>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 7>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 7>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 7>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 8>", "run_id": "<ID 7>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 8>", "run_id": "<ID 7>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 7>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 7>", "sent": 1, "seq": <N>, "v": 1}
+made rt/runs/<ID 7>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 7>", "status": "sent"}
+$ echo '[{"name": "ci", "state": "S", "bucket": "fail"}]' > checks
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-lane_blocked-repo-<DIGEST> (notice 6)
+hub lane_blocked CRITICAL in repo/wi-1: {"category": "BLOCKED", "context": "repo/wi-1", "link": "https://github.com/owner/name/pull/12", "message": "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step) Next: fix the failures on the branch, or re-run the checks on GitHub", "metadata": {"event_type": "lane_blocked", "kind": "blocker", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "CRITICAL", "title": "Blocked: checks_failing (wi-1)"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 9> (notice 7)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 10: stopped at a gate.", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: stopped at a gate"}
+exit 10
+made rt/jobs/<ID 10>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "fix the failures on the branch, or re-run the checks on GitHub", "what_is_required": "fix the pull request's failing checks (checks_failing): pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)", "work_item_id": "wi-1"}
+   job_id: "<ID 10>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   run_id: "<ID 9>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: checks_failing (milestone/wi-1)", "exit: fix the failures on the branch, or re-run the checks on GitHub"], "kind": "slash_command", "reason": "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 10>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 10>"
+   reason: "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)"
+   seq: <N>
+   v: 1
+   what_is_required: "fix the pull request's failing checks (checks_failing): pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation.gate: {"code": "checks_failing", "streak": 4}
+   last_observation.observed_at: "<NOW>"
+made rt/runs/<ID 9>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 10>"]
+   max_steps: null
+   run_id: "<ID 9>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 9>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 9>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 9>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 10>", "run_id": "<ID 9>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 10>", "run_id": "<ID 9>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 9>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 9>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 9>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "lane_blocked", "http_status": 201, "idempotency_key": "wc-lane_blocked-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 9>", "status": "sent"}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+work/log gh pr view
+work/log gh pr checks
+work/log gh pr view
+work/log gh pr checks
+work/log gh pr view
+work/log gh pr checks
+work/log gh pr view
+work/log gh pr checks
+work/log gh pr view
+work/log gh pr checks
+== a conflict
+$ git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git && printf '%s\n' '#!/bin/sh' 'echo "gh $1 $2" >> $root/work/log; cd $root; case $2 in view) sed "s/@MERGE@/$(cat merge)/" pull ;; checks) cat checks ;; *) exit 9 ;; esac' > bin/gh && printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "@HEAD@", "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null, "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "@MERGE@"}' | sed "s/@HEAD@/$(git -C repo rev-parse HEAD)/" > pull && mkdir -p work && echo CLEAN > merge && echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ echo '[{"name": "ci", "state": "S", "bucket": "pass"}]' > checks
+$ echo DIRTY > merge
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-lane_blocked-repo-<DIGEST> (notice 1)
+hub lane_blocked CRITICAL in repo/wi-1: {"category": "BLOCKED", "context": "repo/wi-1", "link": "https://github.com/owner/name/pull/12", "message": "pull request #12 cannot be merged: GitHub reports a conflict with main (DIRTY). The Controller does not integrate and sent no merge Next: resolve the conflict and merge pull request #12 on GitHub with \"Squash and merge\"", "metadata": {"event_type": "lane_blocked", "kind": "blocker", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "CRITICAL", "title": "Blocked: merge_pending (wi-1)"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 1> (notice 2)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 10: stopped at a gate.", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: stopped at a gate"}
+exit 10
+changed home/.config/workflow-controller/settings.json 644
+made repo/.git/logs/refs/remotes/origin/main 644
+made repo/.git/logs/refs/remotes/origin/milestone/wi-1 644
+made repo/.git/refs/remotes/origin/main 644
+made repo/.git/refs/remotes/origin/milestone/wi-1 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "resolve the conflict and merge pull request #12 on GitHub with \"Squash and merge\"", "what_is_required": "the Controller has not merged the ready pull request yet; wait, or merge it on GitHub with \"Squash and merge\" (merge_pending): pull request #12 cannot be merged: GitHub reports a conflict with main (DIRTY). The Controller does not integrate and sent no merge", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: merge_pending (milestone/wi-1)", "exit: resolve the conflict and merge pull request #12 on GitHub with \"Squash and merge\""], "kind": "slash_command", "reason": "pull request #12 cannot be merged: GitHub reports a conflict with main (DIRTY). The Controller does not integrate and sent no merge", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "pull request #12 cannot be merged: GitHub reports a conflict with main (DIRTY). The Controller does not integrate and sent no merge"
+   seq: <N>
+   v: 1
+   what_is_required: "the Controller has not merged the ready pull request yet; wait, or merge it on GitHub with \"Squash and merge\" (merge_pending): pull request #12 cannot be merged: GitHub reports a conflict with main (DIRTY). The Controller does not integrate and sent no merge"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "gate": {"code": "merge_pending", "streak": 1}, "observed_at": "<NOW>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "tip": "<HEAD>"}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "lane_blocked", "http_status": 201, "idempotency_key": "wc-lane_blocked-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+work/log gh pr view
+work/log gh pr checks
+== a refusal, twice
+$ git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git && printf '%s\n' '#!/bin/sh' 'echo "gh $1 $2" >> $root/work/log; cd $root; case $2 in view) sed "s/@MERGE@/$(cat merge)/" pull ;; checks) cat checks ;; *) exit 9 ;; esac' > bin/gh && printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "@HEAD@", "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null, "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "@MERGE@"}' | sed "s/@HEAD@/$(git -C repo rev-parse HEAD)/" > pull && mkdir -p work && echo CLEAN > merge && echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ git -C repo switch -q --detach
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-lane_blocked-repo-<DIGEST> (notice 1)
+hub lane_blocked CRITICAL in repo: {"category": "BLOCKED", "context": "repo", "message": "HEAD is detached; attach it to the trunk or to a milestone branch", "metadata": {"event_type": "lane_blocked", "kind": "blocker", "lane": "workflow-controller", "repository": "repo"}, "severity": "CRITICAL", "title": "Blocked: BranchBindingError"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 1> (notice 2)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 20: refused (fail closed).", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: refused (fail closed)"}
+stderr error: HEAD is detached; attach it to the trunk or to a milestone branch
+exit 20
+changed home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "lane_blocked"
+   http_status: 201
+   idempotency_key: "wc-lane_blocked-repo-<DIGEST>"
+   status: "sent"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-lane_blocked-repo-<DIGEST> (notice 1)
+hub lane_blocked CRITICAL in repo: {"category": "BLOCKED", "context": "repo", "message": "HEAD is detached; attach it to the trunk or to a milestone branch", "metadata": {"event_type": "lane_blocked", "kind": "blocker", "lane": "workflow-controller", "repository": "repo"}, "severity": "CRITICAL", "title": "Blocked: BranchBindingError"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 2> (notice 3)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 20: refused (fail closed).", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: refused (fail closed)"}
+stderr error: HEAD is detached; attach it to the trunk or to a milestone branch
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "lane_blocked", "http_status": 201, "idempotency_key": "wc-lane_blocked-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-<DIGEST>", "status": "sent"}
+made rt/runs/<ID 2>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 2>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 2>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 2>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 2>", "status": "sent"}
+$ explain repo
+lifecycle lock: free
+repository preflight: refuse -- HEAD is detached; attach it to the trunk or to a milestone branch
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}

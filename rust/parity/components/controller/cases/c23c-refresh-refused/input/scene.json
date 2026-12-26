@@ -1,0 +1,6 @@
+{
+ "common": {"fakes": {"claude": {"-p": {"stdout": "{\"type\": \"rate_limit_event\", \"rate_limit_info\": {\"rateLimitType\": \"five_hour\", \"utilization\": 0.12, \"resetsAt\": 1767326645, \"status\": \"allowed\"}}\n{\"type\": \"rate_limit_event\", \"rate_limit_info\": {\"rateLimitType\": \"seven_day\", \"utilization\": 0.03, \"resetsAt\": 1767582245, \"status\": \"allowed\"}}\n"}}, "codex": {"exec": {"rollout": "{\"timestamp\": \"2026-01-02T03:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"rate_limits\": {\"primary\": {\"used_percent\": 7, \"window_minutes\": 300, \"resets_at\": 1767326645}, \"secondary\": {\"used_percent\": 2, \"window_minutes\": 10080, \"resets_at\": 1767582245}}}}\n"}, "app-server": {}}}},
+ "runs": [
+  {"note": "every other form", "calls": [["usage", "--refresh", "--check"], ["usage", "--refresh", "--wait"], ["usage", "--refresh", "--check", "--reserve"], ["usage", "--refresh", "--renew", "t"], ["usage", "--refresh", "--release", "t"], ["usage", "--refresh", "--stream", "x"], ["usage", "--refresh", "--outcome", "ok"], ["usage", "--refresh", "--outcome", "not_started"], {"sh": "grep -o '\"kind\": *\"[^\"]*\"' launched.jsonl; rm -f launched.jsonl"}]}
+ ]
+}

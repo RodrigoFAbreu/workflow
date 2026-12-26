@@ -237,7 +237,7 @@ impl<'a> Formatter<'a> {
             .join(", ");
         match action.kind {
             Kind::Help | Kind::StoreTrue | Kind::Version => names,
-            Kind::Store => format!(
+            Kind::Store | Kind::Assignments => format!(
                 "{names} {}{}{}",
                 t.label,
                 Self::format_args(action),
@@ -305,7 +305,7 @@ impl<'a> Formatter<'a> {
                     Kind::Help | Kind::StoreTrue | Kind::Version => {
                         format!("{colour}{option_string}{}", t.reset)
                     }
-                    Kind::Store => format!(
+                    Kind::Store | Kind::Assignments => format!(
                         "{colour}{option_string} {}{}{}",
                         t.summary_label,
                         Self::format_args(action),

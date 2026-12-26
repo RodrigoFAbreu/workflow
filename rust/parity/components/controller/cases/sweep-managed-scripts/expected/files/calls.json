@@ -1,0 +1,226 @@
+{
+  "setup": [
+    {
+      "write": "manager/wm",
+      "text": "#!/bin/sh\necho \"manager $*\" >> \"$root/ops.log\"\nprintf '%s out\\n' \"$1\"\nprintf '%s err\\n' \"$1\" >&2\nif [ -f \"$root/exit-$1\" ]; then exit \"$(/bin/cat \"$root/exit-$1\")\"; fi\n",
+      "mode": "755"
+    },
+    {
+      "write": "answers.json",
+      "text": "{\"describe\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"describe\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"workflow_release\\\": \\\"2.12.0\\\", \\\"protocol_version\\\": \\\"1.0\\\", \\\"supported_protocol_majors\\\": [1], \\\"supported_governing_versions\\\": [\\\"2.1\\\", \\\"2.2\\\"], \\\"capabilities\\\": {\\\"operations\\\": [\\\"operations\\\"], \\\"dispositions\\\": [\\\"dispositions\\\"], \\\"action_ids\\\": [\\\"action_ids\\\"], \\\"artifact_kinds\\\": [\\\"artifact_kinds\\\"], \\\"external_result_kinds\\\": [\\\"external_result_kinds\\\"], \\\"reserved_result_kinds\\\": [\\\"reserved_result_kinds\\\"], \\\"error_codes\\\": [\\\"error_codes\\\"]}}}\", \"exit\": 0}}"
+    },
+    {
+      "commit": "repo",
+      "as": "first",
+      "files": {}
+    }
+  ],
+  "calls": [
+    {
+      "call": "managed.inspect",
+      "args": [
+        "$root/repo",
+        "$root/manager/wm"
+      ],
+      "env": {},
+      "record": false,
+      "before": [
+        {
+          "write": "repo/scripts/workflow_protocol.py",
+          "text": "import json, os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\nimport workflow_state, workflow_extra\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state.py",
+          "text": "A = 1\n"
+        },
+        {
+          "write": "repo/scripts/workflow_extra.py",
+          "text": "VALUE = 1\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state_test.py",
+          "text": "never\n"
+        },
+        {
+          "write": "repo/.workflow-manager/installation.json",
+          "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"50a8bee7fbdd625cebbb0a40d84fcef1949daa4b71a1ca1b360cf8933a695d07\"}, \"scripts/workflow_state.py\": {\"sha256\": \"06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325\"}, \"scripts/workflow_extra.py\": {\"sha256\": \"e13df8c44af5dea1e412403910b99cc5a48f2ccbf68a66b3374d6ab9cef9fc65\"}, \"scripts/workflow_state_test.py\": {\"sha256\": \"5373c0498ffa79468c5ee480004cfcb6946307e36a5309ff76cddeefbfbc7d73\"}}}"
+        }
+      ]
+    },
+    {
+      "call": "managed.inspect",
+      "args": [
+        "$root/repo",
+        "$root/manager/wm"
+      ],
+      "env": {},
+      "record": false,
+      "before": [
+        {
+          "write": "repo/scripts/workflow_protocol.py",
+          "text": "import json, os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\nimport workflow_state, workflow_extra\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state.py",
+          "text": "A = 1\n"
+        },
+        {
+          "write": "repo/scripts/workflow_extra.py",
+          "text": "VALUE = 1\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state_test.py",
+          "text": "never\n"
+        },
+        {
+          "write": "repo/scripts/workflow",
+          "text": "#!/bin/sh\necho native\n"
+        },
+        {
+          "write": "repo/.workflow-manager/installation.json",
+          "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"50a8bee7fbdd625cebbb0a40d84fcef1949daa4b71a1ca1b360cf8933a695d07\"}, \"scripts/workflow_state.py\": {\"sha256\": \"06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325\"}, \"scripts/workflow_extra.py\": {\"sha256\": \"e13df8c44af5dea1e412403910b99cc5a48f2ccbf68a66b3374d6ab9cef9fc65\"}, \"scripts/workflow_state_test.py\": {\"sha256\": \"5373c0498ffa79468c5ee480004cfcb6946307e36a5309ff76cddeefbfbc7d73\"}, \"scripts/workflow\": {\"sha256\": \"529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd\"}}}"
+        }
+      ]
+    },
+    {
+      "call": "managed.inspect",
+      "args": [
+        "$root/repo",
+        "$root/manager/wm"
+      ],
+      "env": {},
+      "record": false,
+      "before": [
+        {
+          "write": "repo/scripts/workflow_protocol.py",
+          "text": "import json, os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\nimport workflow_state, workflow_extra\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state.py",
+          "text": "A = 1\n"
+        },
+        {
+          "write": "repo/scripts/workflow_extra.py",
+          "text": "VALUE = 1\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state_test.py",
+          "text": "never\n"
+        },
+        {
+          "write": "repo/scripts/workflow",
+          "text": "#!/bin/sh\necho native\n"
+        },
+        {
+          "write": "repo/.workflow-manager/installation.json",
+          "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"50a8bee7fbdd625cebbb0a40d84fcef1949daa4b71a1ca1b360cf8933a695d07\"}, \"scripts/workflow_state.py\": {\"sha256\": \"06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325\"}, \"scripts/workflow_extra.py\": {\"sha256\": \"e13df8c44af5dea1e412403910b99cc5a48f2ccbf68a66b3374d6ab9cef9fc65\"}, \"scripts/workflow_state_test.py\": {\"sha256\": \"5373c0498ffa79468c5ee480004cfcb6946307e36a5309ff76cddeefbfbc7d73\"}, \"scripts/workflow\": {\"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"}}}"
+        }
+      ]
+    },
+    {
+      "call": "managed.inspect",
+      "args": [
+        "$root/repo",
+        "$root/manager/wm"
+      ],
+      "env": {},
+      "record": false,
+      "before": [
+        {
+          "remove": "repo/scripts/workflow"
+        },
+        {
+          "remove": "repo/scripts/workflow_extra.py"
+        },
+        {
+          "write": "repo/scripts/workflow_protocol.py",
+          "text": "import json, os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\nimport workflow_state, workflow_extra\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state.py",
+          "text": "A = 1\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state_test.py",
+          "text": "never\n"
+        },
+        {
+          "write": "repo/.workflow-manager/installation.json",
+          "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"50a8bee7fbdd625cebbb0a40d84fcef1949daa4b71a1ca1b360cf8933a695d07\"}, \"scripts/workflow_state.py\": {\"sha256\": \"06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325\"}, \"scripts/workflow_state_test.py\": {\"sha256\": \"5373c0498ffa79468c5ee480004cfcb6946307e36a5309ff76cddeefbfbc7d73\"}}}"
+        }
+      ]
+    },
+    {
+      "call": "managed.inspect",
+      "args": [
+        "$root/repo",
+        "$root/manager/wm"
+      ],
+      "env": {},
+      "record": false,
+      "before": [
+        {
+          "write": "repo/scripts/workflow_protocol.py",
+          "text": "import json, os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\nimport workflow_state, workflow_extra\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state.py",
+          "text": "A = 1\n"
+        },
+        {
+          "write": "repo/scripts/workflow_extra.py",
+          "text": "VALUE = 1\n"
+        },
+        {
+          "write": "repo/scripts/workflow_state_test.py",
+          "text": "never\n"
+        },
+        {
+          "write": "repo/.workflow-manager/installation.json",
+          "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"50a8bee7fbdd625cebbb0a40d84fcef1949daa4b71a1ca1b360cf8933a695d07\"}, \"scripts/workflow_state.py\": {\"sha256\": \"06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325\"}, \"scripts/workflow_extra.py\": {\"sha256\": \"e13df8c44af5dea1e412403910b99cc5a48f2ccbf68a66b3374d6ab9cef9fc65\"}, \"scripts/workflow_state_test.py\": {\"sha256\": \"5373c0498ffa79468c5ee480004cfcb6946307e36a5309ff76cddeefbfbc7d73\"}}}"
+        },
+        {
+          "link": "repo/scripts/extra.py",
+          "to": "/etc/hostname"
+        }
+      ]
+    },
+    {
+      "call": "managed.inspect",
+      "args": [
+        "$root/repo",
+        "$root/manager/wm"
+      ],
+      "env": {},
+      "record": false,
+      "before": [
+        {
+          "write": "repo/scripts/notes.py",
+          "text": "B = 2\n"
+        }
+      ]
+    },
+    {
+      "call": "managed.inspect",
+      "args": [
+        "$root/repo",
+        "$root/manager/wm"
+      ],
+      "env": {},
+      "record": false,
+      "before": [
+        {
+          "write": "repo/scripts/elsewhere.txt",
+          "text": "import json, os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\nimport workflow_state, workflow_extra\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+        },
+        {
+          "remove": "repo/scripts/workflow_protocol.py"
+        },
+        {
+          "link": "repo/scripts/workflow_protocol.py",
+          "to": "elsewhere.txt"
+        }
+      ]
+    }
+  ]
+}

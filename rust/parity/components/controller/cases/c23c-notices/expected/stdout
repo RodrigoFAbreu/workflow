@@ -1,0 +1,363 @@
+== a pause and its end
+$ usage --wait --repo repo
+go
+stderr workflow-controller: usage: held (claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold); waiting until 2026-01-02 03:04:11 UTC (epoch 1767323051)
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+made rt/notifications.jsonl 600
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_paused", "http_status": 201, "idempotency_key": "wc-usage_paused-repo-348f6cca30fe98848264a0c8d48aca4b57e47676af872722443cc4be9d30ac1d", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_resumed", "http_status": 201, "idempotency_key": "wc-usage_resumed-repo-523ee2cb48ba3b48ddee9ed74b304a854ef87be9ed2da9610a49709b7a4f0fbe", "status": "sent"}
+made rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767323050.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": 1767323050.0, "run_id": null, "token": null, "window": "five_hour"}
+   {"at": "2026-01-02T03:04:11+00:00", "event": "usage_resumed", "forecast": null, "percent": null, "provider": "claude", "reason": null, "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": null}
+changed rt/usage.json 644
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_paused-repo-348f6cca30fe98848264a0c8d48aca4b57e47676af872722443cc4be9d30ac1d
+hub {"category": "INFO", "severity": "LOW", "title": "Usage paused: claude five hour", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_paused"}, "message": "The claude five hour window is paused; jobs resume when it resets (2026-01-02T03:04:10+00:00)."}
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_resumed-repo-<HASH>
+hub {"category": "INFO", "severity": "LOW", "title": "Usage resumed", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_resumed"}, "message": "Usage resumed for claude."}
+== one hold, met twice by one command
+$ cat > clock/next <<'END'
+cat > rt/usage.json <<'RECORD'
+{"version": 2, "readings": {"claude": {"five_hour": {"provider": "claude", "window": "five_hour", "percent": 90, "resets_at": 1767323060.0, "observed_at": 1767323046.0, "source": "test"}}}, "reservations": {}, "lapsed": {}, "ledger": [], "settled": {}, "spend": {"run": {}, "repository": {}}}
+RECORD
+until grep -q '"sent"' rt/notifications.jsonl 2> /dev/null; do sleep 0.01; done
+END
+$ usage --wait
+go
+stderr workflow-controller: usage: held (claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold); waiting until 2026-01-02 03:04:11 UTC (epoch 1767323051)
+stderr workflow-controller: usage: held (claude five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold); waiting until 2026-01-02 03:04:21 UTC (epoch 1767323061)
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+made rt/notifications.jsonl 600
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_paused", "http_status": 201, "idempotency_key": "wc-usage_paused-workflow-controller-cfbdc0d98f02fd4e99dc60db18b178fce17493dce9a31433f38e145e8efaba88", "status": "sent"}
+   {"at": "<NOW>", "event_type": "usage_paused", "idempotency_key": "wc-usage_paused-workflow-controller-cfbdc0d98f02fd4e99dc60db18b178fce17493dce9a31433f38e145e8efaba88", "source": "process", "status": "duplicate"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_resumed", "http_status": 201, "idempotency_key": "wc-usage_resumed-workflow-controller-aabdd412a4367d39c93410fe22eeb268a5b55f972bf1b42265702a1fc598d59d", "status": "sent"}
+made rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767323050.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767323050.0, "run_id": null, "token": null, "window": "five_hour"}
+   {"at": "2026-01-02T03:04:11+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767323050.0, "percent": 90, "provider": "claude", "reason": "claude five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767323060.0, "run_id": null, "token": null, "window": "five_hour"}
+   {"at": "2026-01-02T03:04:21+00:00", "event": "usage_resumed", "forecast": null, "percent": null, "provider": "claude", "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+changed rt/usage.json 644
+   readings.claude: {"five_hour": {"observed_at": 1767323046.0, "percent": 90, "provider": "claude", "resets_at": 1767323060.0, "source": "test", "window": "five_hour"}}
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_paused-workflow-controller-cfbdc0d98f02fd4e99dc60db18b178fce17493dce9a31433f38e145e8efaba88
+hub {"category": "INFO", "severity": "LOW", "title": "Usage paused: claude five hour", "context": "workflow-controller", "metadata": {"lane": "workflow-controller", "repository": "workflow-controller", "kind": "state", "event_type": "usage_paused"}, "message": "The claude five hour window is paused; jobs resume when it resets (2026-01-02T03:04:10+00:00)."}
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_resumed-workflow-controller-<HASH>
+hub {"category": "INFO", "severity": "LOW", "title": "Usage resumed", "context": "workflow-controller", "metadata": {"lane": "workflow-controller", "repository": "workflow-controller", "kind": "state", "event_type": "usage_resumed"}, "message": "Usage resumed for claude."}
+== the same pause twice
+$ usage --check
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "usage_paused"
+   http_status: 201
+   idempotency_key: "wc-usage_paused-workflow-controller-6f9e64df485b832b37647587f439c8ce8def215d78742a35b6c1f3e219fc5e8a"
+   status: "sent"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767326645.0
+   percent: 80
+   provider: "claude"
+   reason: "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: null
+   resume_at: 1767326645.0
+   run_id: null
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_paused-workflow-controller-6f9e64df485b832b37647587f439c8ce8def215d78742a35b6c1f3e219fc5e8a
+hub {"category": "INFO", "severity": "LOW", "title": "Usage paused: claude five hour", "context": "workflow-controller", "metadata": {"lane": "workflow-controller", "repository": "workflow-controller", "kind": "state", "event_type": "usage_paused"}, "message": "The claude five hour window is paused; jobs resume when it resets (2026-01-02T04:04:05+00:00)."}
+$ 60 seconds later
+$ usage --check
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_paused", "http_status": 201, "idempotency_key": "wc-usage_paused-workflow-controller-6f9e64df485b832b37647587f439c8ce8def215d78742a35b6c1f3e219fc5e8a", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 200", "event_type": "usage_paused", "http_status": 200, "idempotency_key": "wc-usage_paused-workflow-controller-6f9e64df485b832b37647587f439c8ce8def215d78742a35b6c1f3e219fc5e8a", "status": "sent"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+   {"at": "2026-01-02T03:05:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+changed rt/usage.json 644
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_paused-workflow-controller-6f9e64df485b832b37647587f439c8ce8def215d78742a35b6c1f3e219fc5e8a
+hub {"category": "INFO", "severity": "LOW", "title": "Usage paused: claude five hour", "context": "workflow-controller", "metadata": {"lane": "workflow-controller", "repository": "workflow-controller", "kind": "state", "event_type": "usage_paused"}, "message": "The claude five hour window is paused; jobs resume when it resets (2026-01-02T04:04:05+00:00)."}
+== a cap
+$ usage --check --usage-cap 5 --run-id r1 --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap evaluated for run r1
+stderr workflow-controller: stopped for the usage budget, nothing was started: the run's claude spend 0% + outstanding 0% + forecast 8% exceeds the run cap 5% -- no reset will lift this; raise usage.run_cap_percent or start a new run
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "usage_paused"
+   http_status: 201
+   idempotency_key: "wc-usage_paused-repo-6d9792fb1e5d3ec13d2e3a1d8d369a584e1e260cd58162fa373d64a6419913ac"
+   status: "sent"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: null
+   percent: 0.0
+   provider: "claude"
+   reason: "the run's claude spend 0% + outstanding 0% + forecast 8% exceeds the run cap 5%"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: null
+   window: "run_cap"
+changed rt/usage.json 644
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_paused-repo-6d9792fb1e5d3ec13d2e3a1d8d369a584e1e260cd58162fa373d64a6419913ac
+hub {"category": "INFO", "severity": "LOW", "title": "Usage paused: claude run cap", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_paused"}, "message": "The claude run cap holds new jobs; it is not lifted by waiting."}
+== one window, two repositories
+$ usage --check --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "usage_paused"
+   http_status: 201
+   idempotency_key: "wc-usage_paused-repo-eb40a0ef61b2d4a4b1a36310a00ba8806fbe10709edd16ab1e308e0677b14396"
+   status: "sent"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767326645.0
+   percent: 80
+   provider: "claude"
+   reason: "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: "<ROOT>/repo"
+   resume_at: 1767326645.0
+   run_id: null
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_paused-repo-eb40a0ef61b2d4a4b1a36310a00ba8806fbe10709edd16ab1e308e0677b14396
+hub {"category": "INFO", "severity": "LOW", "title": "Usage paused: claude five hour", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_paused"}, "message": "The claude five hour window is paused; jobs resume when it resets (2026-01-02T04:04:05+00:00)."}
+$ usage --check --repo other
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/other
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_paused", "http_status": 201, "idempotency_key": "wc-usage_paused-repo-eb40a0ef61b2d4a4b1a36310a00ba8806fbe10709edd16ab1e308e0677b14396", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_paused", "http_status": 201, "idempotency_key": "wc-usage_paused-other-8849ae71c2a44fdec4107ea4f83251b6f7991af847000c5862b1d911e3b9e769", "status": "sent"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/other", "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+changed rt/usage.json 644
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_paused-other-8849ae71c2a44fdec4107ea4f83251b6f7991af847000c5862b1d911e3b9e769
+hub {"category": "INFO", "severity": "LOW", "title": "Usage paused: claude five hour", "context": "other", "metadata": {"lane": "workflow-controller", "repository": "other", "kind": "state", "event_type": "usage_paused"}, "message": "The claude five hour window is paused; jobs resume when it resets (2026-01-02T04:04:05+00:00)."}
+== a repository without a window
+$ usage --check --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the five-hour window resets (the spending then falls), or raise usage.repository_cap_percent; outstanding work (reservations of jobs not yet accounted) is part of what holds the cap
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "usage_paused"
+   http_status: 201
+   idempotency_key: "wc-usage_paused-repo-e899944d5fe882c27d6b9ab1a01f72806d2073991e57d1105ebd3bf092f551f0"
+   status: "sent"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: "2026-01-02T03:04:05+00:00"
+   percent: 8.0
+   provider: "claude"
+   reason: "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: null
+   token: null
+   window: "repository_cap"
+changed rt/usage.json 644
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_paused-repo-e899944d5fe882c27d6b9ab1a01f72806d2073991e57d1105ebd3bf092f551f0
+hub {"category": "INFO", "severity": "LOW", "title": "Usage paused: claude repository cap", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_paused"}, "message": "The claude repository cap holds new jobs; it is not lifted by waiting."}
+$ 60 seconds later
+$ usage --check --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the five-hour window resets (the spending then falls), or raise usage.repository_cap_percent; outstanding work (reservations of jobs not yet accounted) is part of what holds the cap
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_paused", "http_status": 201, "idempotency_key": "wc-usage_paused-repo-e899944d5fe882c27d6b9ab1a01f72806d2073991e57d1105ebd3bf092f551f0", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 200", "event_type": "usage_paused", "http_status": 200, "idempotency_key": "wc-usage_paused-repo-e899944d5fe882c27d6b9ab1a01f72806d2073991e57d1105ebd3bf092f551f0", "status": "sent"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:04:05+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+   {"at": "2026-01-02T03:05:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:04:05+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+changed rt/usage.json 644
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_paused-repo-e899944d5fe882c27d6b9ab1a01f72806d2073991e57d1105ebd3bf092f551f0
+hub {"category": "INFO", "severity": "LOW", "title": "Usage paused: claude repository cap", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_paused"}, "message": "The claude repository cap holds new jobs; it is not lifted by waiting."}
+== a release
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+released; measured delta, charged 5.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "usage_released"
+   http_status: 201
+   idempotency_key: "wc-usage_released-repo-d92e6045d6c1a9c3b915da7ce764d6b8b965fe999c0f8fd4e7efd5fc181f89fd"
+   status: "sent"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 5
+   provider: "claude"
+   reason: "measured"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 5, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 5, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 5, "window_resets_at": 1767326645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 5.0, "updated_at": 1767323045.0}}}
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_released-repo-<HASH>
+hub {"category": "INFO", "severity": "LOW", "title": "Usage reservation released", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_released"}, "message": "Usage reservation released for claude."}
+== a release that is not enabled
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+released; measured delta, charged 5.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "the event type is disabled"
+   event_type: "usage_released"
+   idempotency_key: "wc-usage_released-workflow-controller-3fecd0875252ec2ec9e6248b10f0bb43114285216b851327446939a769f8716a"
+   status: "disabled"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 5
+   provider: "claude"
+   reason: "measured"
+   repository: null
+   resume_at: null
+   run_id: null
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 5, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 5, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": null, "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+== a renewal
+$ usage --renew aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+revived
+exit 0
+made rt/notifications.jsonl 600
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_reservation_expired", "http_status": 201, "idempotency_key": "wc-usage_reservation_expired-repo-837d189d9ec39ba68958abc1130e8ac91ffa27878bdeb1cf23bc0b0a4ad8cf43", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_reservation_expired", "http_status": 201, "idempotency_key": "wc-usage_reservation_expired-repo-ef747f936deefcc8fc04022552872fdfae3f375a2627f42c1d0dfc68d544e2f1", "status": "sent"}
+made rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r2", "token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "window": null}
+changed rt/usage.json 644
+   lapsed.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767322445.0, "expires_at": 1767323040.0, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1767326645.0}, "job_id": "c23c-gone", "lapsed_at": 1767323040.0, "model": null, "provider": "claude", "reason": "expired", "renewed_at": 1767322445.0, "repository": "<ROOT>/repo", "role": null, "rolled_over": 0, "run_id": "r2", "weekly": {"amount": 1, "start": 1, "window_resets_at": 1767582245.0}}
+   reservations.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767322445.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1767326645.0}, "job_id": "c23c-gone", "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": "<ROOT>/repo", "role": null, "rolled_over": 0, "run_id": "r1", "weekly": {"amount": 1, "start": 1, "window_resets_at": 1767582245.0}}
+   reservations.without bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   spend.run: {"claude": {"r1": {"charged": 0.0, "updated_at": 1767323045.0}}}
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_reservation_expired-repo-<HASH>
+hub {"category": "INFO", "severity": "LOW", "title": "Usage reservation expired", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_reservation_expired"}, "message": "Usage reservation expired for claude."}
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_reservation_expired-repo-<HASH>
+hub {"category": "INFO", "severity": "LOW", "title": "Usage reservation expired", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_reservation_expired"}, "message": "Usage reservation expired for claude."}
+== the view
+$ usage
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+made rt/notifications.jsonl 600
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_reservation_expired", "http_status": 201, "idempotency_key": "wc-usage_reservation_expired-repo-837d189d9ec39ba68958abc1130e8ac91ffa27878bdeb1cf23bc0b0a4ad8cf43", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "usage_reservation_expired", "http_status": 201, "idempotency_key": "wc-usage_reservation_expired-repo-ef747f936deefcc8fc04022552872fdfae3f375a2627f42c1d0dfc68d544e2f1", "status": "sent"}
+made rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r2", "token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "window": null}
+changed rt/usage.json 644
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   reservations.without bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_reservation_expired-repo-<HASH>
+hub {"category": "INFO", "severity": "LOW", "title": "Usage reservation expired", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_reservation_expired"}, "message": "Usage reservation expired for claude."}
+hub POST /api/v1/events HTTP/1.1 with the key wc-usage_reservation_expired-repo-<HASH>
+hub {"category": "INFO", "severity": "LOW", "title": "Usage reservation expired", "context": "repo", "metadata": {"lane": "workflow-controller", "repository": "repo", "kind": "state", "event_type": "usage_reservation_expired"}, "message": "Usage reservation expired for claude."}
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== the view with nothing to tell
+$ usage
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+== turned off
+$ usage --check
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "disabled: notifications.enabled is false"
+   status: "disabled"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767326645.0
+   percent: 80
+   provider: "claude"
+   reason: "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: null
+   resume_at: 1767326645.0
+   run_id: null
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644

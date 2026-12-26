@@ -1,0 +1,33 @@
+{
+  "id": "c23a-usage-usage-codex-cap",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "usage",
+      "--usage-codex-cap",
+      "x"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "usage",
+      "--usage-codex-cap",
+      "x"
+    ]
+  },
+  "cwd_tree": true
+}

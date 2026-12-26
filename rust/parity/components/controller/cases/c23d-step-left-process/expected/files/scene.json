@@ -1,0 +1,6 @@
+{
+ "common": {"calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "it ends", "claude": "printf '%s\\n' 'import glob, time' 'for _ in range(600):' \\\n    '    if any(\"\\\"DRAINING\\\"\" in open(name).read() for name in glob.glob(\"../rt/jobs/*.json\")): break' \\\n    '    time.sleep(0.05)' > \"$here/left.py\"\nturn; eof\nsetsid python3 \"$here/left.py\" > /dev/null 2>&1 < /dev/null &\nuntil read -r what < /proc/$!/comm && [ \"$what\" = python3 ]; do :; done\n"}
+ ]
+}

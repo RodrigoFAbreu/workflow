@@ -1,0 +1,159 @@
+{
+ "bases": {
+  "launched": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "status": "LAUNCHED",
+   "selected_action": {
+    "declined": false
+   },
+   "worker_state": {
+    "state": "STARTING"
+   },
+   "expected_transition": {
+    "from": "PLANNING"
+   }
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobrecord.validate",
+   "note": "the block of the clone, and the block of the worker",
+   "args": {
+    "root": "$root/repo",
+    "generation": 5,
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": {
+        "operator_home": "$root/op/codex",
+        "captured_digest": "abababababababababababababababababababababababababababababababab",
+        "lock_inherited": false
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": {
+        "operator_home": "$root/op/codex",
+        "captured_digest": "abababababababababababababababababababababababababababababababab",
+        "lock_inherited": false,
+        "clone": {
+         "path": "$root/rt/worker/job-1/tree",
+         "branch": "main",
+         "base": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+         "guard": {}
+        }
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": {
+        "operator_home": "$root/op/codex",
+        "captured_digest": "abababababababababababababababababababababababababababababababab",
+        "lock_inherited": false,
+        "clone": "garbage"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": {
+        "operator_home": "$root/op/codex",
+        "captured_digest": "abababababababababababababababababababababababababababababababab",
+        "lock_inherited": false,
+        "clone": {}
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": {
+        "operator_home": "$root/op/codex",
+        "captured_digest": "abababababababababababababababababababababababababababababababab",
+        "lock_inherited": false,
+        "clone": null
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": {
+        "operator_home": "$root/op/codex",
+        "captured_digest": "abababababababababababababababababababababababababababababababab",
+        "lock_inherited": false,
+        "clone": []
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": {
+        "operator_home": "$root/op/codex",
+        "captured_digest": "abababababababababababababababababababababababababababababababab",
+        "lock_inherited": false,
+        "clone": 7
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": "garbage"
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": {}
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": null
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "codex_worker": []
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

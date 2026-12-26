@@ -108,6 +108,44 @@ class PrintVersion(argparse.Action):
         parser.exit()
 
 
+def percent(text):
+    """A `type=` whose messages are made for the text (`ArgumentTypeError`)."""
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"invalid percentage: {text!r}") from None
+    if not 1 <= value <= 100:
+        raise argparse.ArgumentTypeError(f"must be from 1 to 100, not {value}")
+    return value
+
+
+def word(text):
+    """A `type=` that keeps its text, or refuses it."""
+    if not text or text.startswith("-"):
+        raise argparse.ArgumentTypeError(f"{text!r} is not a word")
+    return text
+
+
+def pair(text):
+    """A `type=` that splits `NAME=VALUE`."""
+    name, equals, value = text.partition("=")
+    if not equals or not value:
+        raise argparse.ArgumentTypeError(f"expected NAME=VALUE, not {text!r}")
+    return name, value
+
+
+class Collect(argparse.Action):
+    """A repeated option that collects its pairs in a dict and refuses a name given twice."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        name, value = values
+        pairs = dict(getattr(namespace, self.dest, None) or {})
+        if name in pairs:
+            raise argparse.ArgumentError(self, f"{name!r} is given twice")
+        pairs[name] = value
+        setattr(namespace, self.dest, pairs)
+
+
 # ---------------------------------------------------------------------------
 # Spec by introspection
 # ---------------------------------------------------------------------------
@@ -119,6 +157,8 @@ def _type_name(t):
         return "int"
     if t is pathlib.Path:
         return "path"
+    if t in (percent, word, pair):
+        return t.__name__
     raise AssertionError(f"unsupported type {t!r}")
 
 
@@ -176,14 +216,19 @@ def spec_of(p, *, sub=False):
             continue
         if type(a) is argparse._StoreTrueAction:
             assert a.option_strings and a.metavar is None and a.choices is None and not a.required
-            assert a.nargs == 0 and a.const is True and a.default is False and a.type is None
+            assert a.nargs == 0 and a.const is True and a.type is None
+            assert a.default is False or a.default is argparse.SUPPRESS
             kind, nargs = "store_true", None
+        elif type(a) is Collect:
+            assert a.option_strings and a.nargs is None and a.const is None and a.type is pair
+            assert a.default is None and a.choices is None and type(a.metavar) is not tuple
+            kind, nargs = "assignments", None
         else:
             assert type(a) is argparse._StoreAction, type(a)
             assert a.const is None
             assert a.nargs is None or a.nargs == "?" or (type(a.nargs) is int and a.nargs >= 1)
             assert a.nargs != "?" or not a.option_strings, "nargs='?' on the positional only"
-            assert a.default is None or (type(a.default) is str and a.type is None)
+            assert a.default in (None, argparse.SUPPRESS) or (type(a.default) is str and a.type is None)
             assert a.choices is None or (type(a.choices) is list and a.type is None
                                          and all(type(c) is str for c in a.choices))
             assert type(a.metavar) is not tuple or a.nargs == len(a.metavar)
@@ -195,7 +240,7 @@ def spec_of(p, *, sub=False):
         else:
             assert a in p._optionals._group_actions
             inferred = next((s for s in a.option_strings if s.startswith("--")), a.option_strings[0])
-            assert a.dest == inferred.lstrip("-").replace("-", "_"), "an explicit dest is unsupported"
+            explicit_dest = a.dest != inferred.lstrip("-").replace("-", "_")
         spec = {
             "option_strings": a.option_strings, "type": _type_name(a.type), "required": a.required,
             "metavar": a.metavar, "help": a.help, "group": member[0] if member else None,
@@ -205,6 +250,10 @@ def spec_of(p, *, sub=False):
             spec.update({"kind": kind, "nargs": nargs, "default": a.default, "choices": a.choices,
                          "dest": a.dest, "metavar": list(a.metavar) if type(a.metavar) is tuple
                          else a.metavar})
+        if a.option_strings and explicit_dest:
+            spec["explicit_dest"] = a.dest
+        if a.default is argparse.SUPPRESS:
+            spec.update({"default": None, "suppressed": True})
         arguments.append(spec)
     extra = {}
     if p.epilog is not None:
@@ -332,6 +381,26 @@ def synthetic():
     sub.add_parser("x", help="the x")
     sub.add_parser("y")
     out["syn_choices"] = p
+    # Checks with a message made for the text, a repeated option that collects pairs, an explicit
+    # dest and a suppressed default beside options of the same names before the subcommand.
+    p = argparse.ArgumentParser(prog="checked")
+    p.add_argument("--cap", type=percent, metavar="PERCENT", help="a cap")
+    p.add_argument("--model", type=word, help="a model")
+    p.add_argument("--role-model", type=pair, action=Collect, metavar="ROLE=MODEL", help="one role's " + TEXT_MIX)
+    p.add_argument("--plain-pair", type=pair, action=Collect)
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--note", default="none")
+    sub = p.add_subparsers(dest="command", required=True)
+    q = sub.add_parser("use", help="use it")
+    q.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="print JSON")
+    q.add_argument("--note", default=argparse.SUPPRESS)
+    mode = q.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", default=False)
+    mode.add_argument("--pair", type=pair, action=Collect)
+    q.add_argument("--model", dest="use_model", type=word, default=None)
+    q.add_argument("-m", dest="many")
+    q.add_argument("where", nargs="?", default=".")
+    out["syn_checked"] = p
     return out
 
 
@@ -344,6 +413,8 @@ def enc(v):
         return None
     if isinstance(v, bool):
         return {"bool": v}
+    if isinstance(v, dict):
+        return {"map": [[k, x] for k, x in v.items()]}
     if isinstance(v, list):
         return {"list": [enc(x) for x in v]}
     if isinstance(v, int):
@@ -493,6 +564,9 @@ SYN_POOLS = {
                      "--root", "--ro", "r", "--version", "--vers", "--version=1", "--quiet", "--q", "-h", "--help",
                      "--confirm", "--out", "o", "--", "", "-x", "--root=r", "bogus"],
     "syn_choices": ["x", "y", "z", "-h", "--", "-x"],
+    "syn_checked": ["use", "use", "--cap", "--cap=7", "50", "0", "101", "x", "--model", "--mod=m", "m", "",
+                    "--role-model", "--role-model=a=b", "a=b", "a=c", "b=c", "=x", "a=", "--plain-pair", "--json",
+                    "--js", "--note", "--check", "--pair", "--pair=p=q", "-m", "-mm", "-h", "--", "-1", "-x"],
 }
 
 
@@ -533,6 +607,20 @@ SYN_HAND = {
                      ["--version", "--bogus"], ["--bogus", "--version"], ["--version", "bogus"],
                      ["bogus", "--version"], ["--quiet=1", "--version"], ["--version", "--quiet=1"]],
     "syn_choices": [[], ["x"], ["y"], ["z"], ["-h"]],
+    "syn_checked": [["use"], ["--json", "use"], ["use", "--json"], ["--json", "use", "--json"], ["--note", "n", "use"],
+                    ["use", "--note", "n"], ["--note", "n", "use", "--note", "o"], ["use", "x"], ["use", "x", "y"],
+                    ["use", ""], ["use", "--", "-x"], ["use", "--model", "m"], ["--model", "a", "use", "--model", "b"],
+                    ["--model", "-a", "use"], ["--model=-a", "use"], ["--model=", "use"], ["use", "--model=-1"],
+                    ["use", "-m", "k"], ["use", "--use-model", "m"], ["use", "--use_model", "m"]]
+    + [["--cap", v, "use"] for v in ("1", "100", "0", "101", "-1", "x", "", " 7 ", "1_0", "\u0667", "7.5", "+7", "007",
+                                     "it's", "\u00e9", "\n", "9" * 30, "9" * 4301)]
+    + [["--cap=" + v, "use"] for v in ("-1", "-x", "")]
+    + [["--role-model", v, "use"] for v in ("a=b", "a", "=b", "a=", "a=b=c", "", "\u00e9=\u00df", "it's")]
+    + [["--role-model", "a=b", "--role-model", w, "use"] for w in ("b=c", "a=b", "a=c", "a", "it's=1")]
+    + [["--role-model", "it's=b", "--role-model", "it's=b", "use"], ["--role-model", "a=b", "--plain-pair", "a=b", "use"],
+       ["--role", "a=b", "--role=a=c", "use"], ["use", "--check", "--pair", "a"], ["use", "--check", "--pair", "a=b"],
+       ["use", "--pair", "a=b", "--check"], ["use", "--pair", "a=b", "--pair", "c=d"], ["use", "--check", "--check"],
+       ["use", "--pair", "a=b", "--pair", "a=d"], ["-h"], ["use", "-h"], ["--role-model"], ["--cap"]],
 }
 
 
@@ -615,6 +703,8 @@ def probes(parsers):
                      ["pack", "build", "-h"], ["pack", "check", "-h"], ["--bogus"], []):
             add("syn_commands", "args", argv, str(width))
         add("syn_choices", "args", ["-h"], str(width))
+        add("syn_checked", "args", ["-h"], str(width))
+        add("syn_checked", "args", ["use", "-h"], str(width))
     for argv in SYN_HAND["syn_commands"]:
         add("syn_commands", "args", argv, colour=True)
     for width in range(1, 121, 7):

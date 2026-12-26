@@ -1,0 +1,33 @@
+{
+  "id": "c23a-notifications-url-only",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/signalhub/url\", \"http://127.0.0.1:9/\\n\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "notifications"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/signalhub/url\", \"http://127.0.0.1:9/\\n\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "notifications"
+    ]
+  },
+  "cwd_tree": true
+}

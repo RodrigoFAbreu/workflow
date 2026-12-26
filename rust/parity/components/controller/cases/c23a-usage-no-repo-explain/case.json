@@ -1,0 +1,29 @@
+{
+  "id": "c23a-usage-no-repo-explain",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "explain"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "explain"
+    ]
+  },
+  "cwd_tree": true
+}

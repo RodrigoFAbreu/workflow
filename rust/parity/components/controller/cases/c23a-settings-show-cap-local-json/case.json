@@ -1,0 +1,37 @@
+{
+  "id": "c23a-settings-show-cap-local-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"review\\\": {\\\"local_round_cap\\\": 3}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--json",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"review\\\": {\\\"local_round_cap\\\": 3}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--json",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

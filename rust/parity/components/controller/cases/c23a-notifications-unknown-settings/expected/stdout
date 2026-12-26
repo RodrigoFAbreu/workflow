@@ -1,0 +1,21 @@
+notifications.enabled: true
+url: not found
+api key: not found
+looked in: $SIGNALHUB_URL, notifications.url, /cwd/user/.config/signalhub/url, $SIGNALHUB_API_KEY, /cwd/user/.config/signalhub/api-key
+step_done                   state    on  INFO             LOW      (enabled: default, category: default, severity: default)
+usage_paused                state    on  INFO             LOW      (enabled: default, category: default, severity: default)
+usage_resumed               state    on  INFO             LOW      (enabled: default, category: default, severity: default)
+usage_released              state    off INFO             LOW      (enabled: default, category: default, severity: default)
+usage_reservation_expired   state    off INFO             LOW      (enabled: default, category: default, severity: default)
+run_finished                state    on  INFO             LOW      (enabled: default, category: default, severity: default)
+review_wait                 state    on  INFO             LOW      (enabled: default, category: default, severity: default)
+checks_wait                 state    on  INFO             LOW      (enabled: default, category: default, severity: default)
+orchestrator_wait           state    on  INFO             LOW      (enabled: default, category: default, severity: default)
+milestone_started           info     on  INFO             NORMAL   (enabled: default, category: default, severity: default)
+milestone_planned           info     on  INFO             NORMAL   (enabled: default, category: default, severity: default)
+approval_recorded           info     on  INFO             NORMAL   (enabled: default, category: default, severity: default)
+milestone_accepted          info     on  INFO             NORMAL   (enabled: default, category: default, severity: default)
+pr_merged                   info     on  INFO             NORMAL   (enabled: default, category: default, severity: default)
+release_published           info     on  INFO             NORMAL   (enabled: default, category: default, severity: default)
+user_gate                   gate     on  ACTION_REQUIRED  HIGH     (enabled: default, category: default, severity: default)
+lane_blocked                blocker  on  BLOCKED          CRITICAL (enabled: default, category: default, severity: default)

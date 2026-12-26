@@ -1,0 +1,25 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "the worker is of an earlier boot, and its process group is a stranger's",
+   "processes": {
+    "stranger": {}
+   },
+   "records": {
+    "a": {
+     "base": "worker",
+     "set": {
+      "worker_process": {
+       "process": "stranger",
+       "with": {
+        "boot_id": "00000000-0000-4000-8000-000000000000"
+       }
+      },
+      "ownership_tag": "$tag-a"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "common": {"claude": "turn; eof\n", "calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "it moved once", "flow": {"next-action": [{"result": {}}, {"error": {"code": "stale_decision", "message": "moved on", "retryable": false, "native": null}}, {"result": {"basis": {"state_identity": "sha256:bb"}}}]}},
+  {"note": "it moved at the last look", "flow": {"next-action": [{"result": {}}, {"result": {}}, {"error": {"code": "stale_decision", "message": "moved on", "retryable": false, "native": null}}]}},
+  {"note": "another action at the last look", "flow": {"next-action": [{"result": {}}, {"result": {}}, {"result": {"disposition": "human_gate", "action": {"id": "plan.approve", "invocation": "/approve-review plan wi-1", "worker": {"role": "user", "user_only": true}}, "reason": {"code": "plan_needed", "remedy": "read the plan", "text": "a person approves"}, "satisfied_by": "approval"}}]}},
+  {"note": "it never stays", "flow": {"next-action": [{"result": {"basis": {"state_identity": "sha256:00"}}}, {"error": {"code": "stale_decision", "message": "moved on", "retryable": false, "native": null}}, {"result": {"basis": {"state_identity": "sha256:01"}}}, {"error": {"code": "stale_decision", "message": "moved on", "retryable": false, "native": null}}, {"result": {"basis": {"state_identity": "sha256:02"}}}, {"error": {"code": "stale_decision", "message": "moved on", "retryable": false, "native": null}}]}}
+ ]
+}

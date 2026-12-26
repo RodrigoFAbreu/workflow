@@ -1,0 +1,9 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "while a worker runs", "claude": "init; words; exec sleep 300\n", "calls": [{"args": ["run", "repo"], "when": "grep -q worker_running rt/jobs/*/events.jsonl && sleep 1", "then": "INT"}, ["status"], ["step", "repo"]]},
+  {"note": "in a step", "claude": "init; words; exec sleep 300\n", "calls": [{"args": ["step", "repo"], "when": "grep -q worker_running rt/jobs/*/events.jsonl && sleep 1", "then": "INT"}]},
+  {"note": "while the Workflow is asked", "sh": "printf '#!/bin/sh\\n[ $1 = verify ] && { touch asked; sleep 5; }; exit 0\\n' > bin/workflow-manager", "calls": [{"args": ["run", "repo"], "when": "[ -e asked ]", "then": "INT"}]},
+  {"note": "while Git runs", "sh": "printf '#!/bin/sh\\ncase \"$*\" in *worktree*|*status*) touch asked; exec sleep 20 ;; esac; exec '$(command -v git)' \"$@\"\\n' > bin/git; chmod +x bin/git", "calls": [{"args": ["step", "repo"], "when": "[ -e asked ]", "then": "INT"}]}
+ ]
+}

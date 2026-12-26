@@ -1,0 +1,9 @@
+{
+ "common": {"flow": {"next-action": [{"result": {"row": "20", "action": {"id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"role": "implementer", "user_only": false}}, "basis": {"phase": "IMPLEMENTING"}}}]}, "calls": [["step", "repo"]], "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "IMPLEMENTING", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}}},
+ "runs": [
+  {"note": "completed in the files only", "claude": "sed -i s/PENDING/COMPLETE/ docs/ai-workflow/WORKFLOW_STATE.json; turn; eof\n"},
+  {"note": "completed and committed", "claude": "sed -i s/PENDING/COMPLETE/ docs/ai-workflow/WORKFLOW_STATE.json; GIT_AUTHOR_DATE=2026-01-01T00:00:00Z GIT_COMMITTER_DATE=2026-01-01T00:00:00Z git -c user.name=t -c user.email=t@invalid commit -q -a -m work; turn; eof\n"},
+  {"note": "nothing is completed", "claude": "turn; eof\n"},
+  {"note": "completed in the files only, and the Workflow sees no progress", "claude": "sed -i s/PENDING/COMPLETE/ docs/ai-workflow/WORKFLOW_STATE.json; turn; eof\n", "flow": {"next-action": [{"result": {"row": "20", "action": {"id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"role": "implementer", "user_only": false}}, "basis": {"phase": "IMPLEMENTING"}}}], "reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}}
+ ]
+}

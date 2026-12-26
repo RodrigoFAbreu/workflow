@@ -1,0 +1,35 @@
+{
+  "id": "c23a-settings-path-xdg",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "XDG_CONFIG_HOME={CWD}/xdg",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "settings",
+      "path"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "XDG_CONFIG_HOME={CWD}/xdg",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "settings",
+      "path"
+    ]
+  },
+  "cwd_tree": true
+}

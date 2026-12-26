@@ -1,0 +1,218 @@
+== the merge is not on the trunk any more
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-pr_merged-repo-<DIGEST> (notice 1)
+hub pr_merged NORMAL in repo/wi-1: {"category": "INFO", "context": "repo/wi-1", "link": "https://github.com/owner/name/pull/1", "message": "Pull request #1 of wi-1 was merged.", "metadata": {"event_type": "pr_merged", "kind": "info", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "NORMAL", "title": "Pull request #1 merged: wi-1"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-lane_blocked-repo-<DIGEST> (notice 2)
+hub lane_blocked CRITICAL in repo/wi-1: {"category": "BLOCKED", "context": "repo/wi-1", "message": "the squash commit $merged of the merged head $accepted is not on origin/main", "metadata": {"event_type": "lane_blocked", "kind": "blocker", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "CRITICAL", "title": "Blocked: BranchBindingError"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 1> (notice 3)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 20: refused (fail closed).", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: refused (fail closed)"}
+stderr error: the squash commit $merged of the merged head $accepted is not on origin/main
+exit 20
+changed home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "lane_blocked"
+   http_status: 201
+   idempotency_key: "wc-lane_blocked-repo-<DIGEST>"
+   status: "sent"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   merge_commit: "$merged"
+   merged_head: "$accepted"
+   state: "MERGED_SQUASHED"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   at: "<NOW>"
+   binding_generation: 1
+   event: "merged_squashed"
+   head: "$accepted"
+   merge_commit: "$merged"
+   pr: 1
+   state: "MERGED_SQUASHED"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 3, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "pr_merged", "http_status": 201, "idempotency_key": "wc-pr_merged-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+$ cat rt/notifications.jsonl rt/runs/*/notifications.jsonl 2> /dev/null | grep '"attempts"' | sed 's/.*"event_type": "\([a-z_]*\)".*"status": "\([a-z]*\)".*/\1 \2/' | sort | uniq -c | sed 's/^ *//'
+1 lane_blocked sent
+1 pr_merged sent
+1 run_finished sent
+origin.git: HEAD refs/heads/main
+origin.git: ref refs/heads/main $policy
+origin.git: ref refs/heads/milestone/wi-1 $accepted
+repo: HEAD refs/heads/milestone/wi-1
+repo: ref refs/heads/main $policy
+repo: ref refs/heads/milestone/wi-1 $accepted
+repo: ref refs/remotes/origin/main $policy
+repo: ref refs/remotes/origin/milestone/wi-1 $accepted
+repo: status '!! .workflow-manager/installation.json'
+repo: has .git/FETCH_HEAD
+pull request {"baseRefName": "main", "body": "", "checks": [["ci", "pass"]], "headRefName": "milestone/wi-1", "headRefOid": "$accepted", "isCrossRepository": false, "isDraft": false, "mergeCommit": {"oid": "$merged"}, "mergedAt": "2026-01-02T00:00:00Z", "number": 1, "state": "MERGED", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}
+flow {"held": [], "asked": "describe", "args": []}
+== the trunk here has a commit of its own
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-pr_merged-repo-<DIGEST> (notice 1)
+hub pr_merged NORMAL in repo/wi-1: {"category": "INFO", "context": "repo/wi-1", "link": "https://github.com/owner/name/pull/1", "message": "Pull request #1 of wi-1 was merged.", "metadata": {"event_type": "pr_merged", "kind": "info", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "NORMAL", "title": "Pull request #1 merged: wi-1"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-lane_blocked-repo-<DIGEST> (notice 2)
+hub lane_blocked CRITICAL in repo/wi-1: {"category": "BLOCKED", "context": "repo/wi-1", "message": "the local main ($approval) cannot fast-forward to origin/main ($merged) Exit: reconcile main with origin/main by hand.", "metadata": {"event_type": "lane_blocked", "kind": "blocker", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "CRITICAL", "title": "Blocked: BranchBindingError"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 1> (notice 3)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 20: refused (fail closed).", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: refused (fail closed)"}
+stderr error: the local main ($approval) cannot fast-forward to origin/main ($merged) Exit: reconcile main with origin/main by hand.
+exit 20
+changed home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "lane_blocked"
+   http_status: 201
+   idempotency_key: "wc-lane_blocked-repo-<DIGEST>"
+   status: "sent"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   merge_commit: "$merged"
+   merged_head: "$accepted"
+   state: "MERGED_SQUASHED"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   at: "<NOW>"
+   binding_generation: 1
+   event: "merged_squashed"
+   head: "$accepted"
+   merge_commit: "$merged"
+   pr: 1
+   state: "MERGED_SQUASHED"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 3, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "pr_merged", "http_status": 201, "idempotency_key": "wc-pr_merged-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+$ cat rt/notifications.jsonl rt/runs/*/notifications.jsonl 2> /dev/null | grep '"attempts"' | sed 's/.*"event_type": "\([a-z_]*\)".*"status": "\([a-z]*\)".*/\1 \2/' | sort | uniq -c | sed 's/^ *//'
+1 lane_blocked sent
+1 pr_merged sent
+1 run_finished sent
+origin.git: HEAD refs/heads/main
+origin.git: ref refs/heads/main $merged
+origin.git: ref refs/heads/milestone/wi-1 $accepted
+repo: HEAD refs/heads/milestone/wi-1
+repo: ref refs/heads/main $approval
+repo: ref refs/heads/milestone/wi-1 $accepted
+repo: ref refs/remotes/origin/main $merged
+repo: ref refs/remotes/origin/milestone/wi-1 $accepted
+repo: status '!! .workflow-manager/installation.json'
+repo: has .git/FETCH_HEAD
+pull request {"baseRefName": "main", "body": "", "checks": [["ci", "pass"]], "headRefName": "milestone/wi-1", "headRefOid": "$accepted", "isCrossRepository": false, "isDraft": false, "mergeCommit": {"oid": "$merged"}, "mergedAt": "2026-01-02T00:00:00Z", "number": 1, "state": "MERGED", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}
+flow {"held": [], "asked": "describe", "args": []}
+== the installed Workflow is another one after the merge
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-pr_merged-repo-<DIGEST> (notice 1)
+hub pr_merged NORMAL in repo/wi-1: {"category": "INFO", "context": "repo/wi-1", "link": "https://github.com/owner/name/pull/1", "message": "Pull request #1 of wi-1 was merged.", "metadata": {"event_type": "pr_merged", "kind": "info", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "NORMAL", "title": "Pull request #1 merged: wi-1"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-lane_blocked-repo-<DIGEST> (notice 2)
+hub lane_blocked CRITICAL in repo: {"category": "BLOCKED", "context": "repo", "message": "<ROOT>/repo now runs Workflow 2.13.0, not Workflow 2.12.0, which this step was admitted under. Only the decision was refused: nothing was decided or launched, and no job record was written. The repository preflight returned the release_pending gate, which was not recorded; the next invocation rediscovers it. Next: re-run: a fresh inspect admits the installed release, or refuses it.", "metadata": {"event_type": "lane_blocked", "kind": "blocker", "lane": "workflow-controller", "repository": "repo"}, "severity": "CRITICAL", "title": "Blocked: WorkflowReleaseChangedError"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 1> (notice 3)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 20: refused (fail closed).", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: refused (fail closed)"}
+stderr error: <ROOT>/repo now runs Workflow 2.13.0, not Workflow 2.12.0, which this step was admitted under. Only the decision was refused: nothing was decided or launched, and no job record was written. The repository preflight returned the release_pending gate, which was not recorded; the next invocation rediscovers it. Next: re-run: a fresh inspect admits the installed release, or refuses it.
+exit 20
+changed home/.config/workflow-controller/settings.json 644
+changed repo/.workflow-manager/installation.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "lane_blocked"
+   http_status: 201
+   idempotency_key: "wc-lane_blocked-repo-<DIGEST>"
+   status: "sent"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "observed_at": "<NOW>", "remote_branch": "$accepted", "remote_trunk": "$policy", "tip": "$accepted"}
+   merge: {"attempts": 1, "head": "$accepted", "last_attempt_at": "<NOW>", "state": "accepted"}
+   merge_commit: "2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd"
+   merged_head: "$accepted"
+   state: "MERGED_SQUASHED"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   {"at": "<NOW>", "binding_generation": 1, "event": "merge_sent", "head": "$accepted", "pr": 1, "state": "READY"}
+   {"at": "<NOW>", "binding_generation": 1, "event": "merge_accepted", "head": "$accepted", "pr": 1, "state": "READY"}
+   {"at": "<NOW>", "binding_generation": 1, "event": "merged_squashed", "head": "$accepted", "merge_commit": "2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd", "pr": 1, "state": "MERGED_SQUASHED"}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 3, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "pr_merged", "http_status": 201, "idempotency_key": "wc-pr_merged-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+$ cat rt/notifications.jsonl rt/runs/*/notifications.jsonl 2> /dev/null | grep '"attempts"' | sed 's/.*"event_type": "\([a-z_]*\)".*"status": "\([a-z]*\)".*/\1 \2/' | sort | uniq -c | sed 's/^ *//'
+1 lane_blocked sent
+1 pr_merged sent
+1 run_finished sent
+origin.git: HEAD refs/heads/main
+origin.git: ref refs/heads/main 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd
+origin.git: ref refs/heads/milestone/wi-1 $accepted
+repo: HEAD refs/heads/milestone/wi-1
+repo: ref refs/heads/main $policy
+repo: ref refs/heads/milestone/wi-1 $accepted
+repo: ref refs/remotes/origin/main 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd
+repo: ref refs/remotes/origin/milestone/wi-1 $accepted
+repo: status '!! .workflow-manager/installation.json'
+repo: has .git/FETCH_HEAD
+pull request {"baseRefName": "main", "body": "", "checks": [["ci", "pass"]], "headRefName": "milestone/wi-1", "headRefOid": "$accepted", "isCrossRepository": false, "isDraft": false, "mergeCommit": {"oid": "2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd"}, "mergedAt": "2026-01-02T00:00:00Z", "number": 1, "state": "MERGED", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}
+flow {"held": [], "asked": "describe", "args": []}

@@ -1,0 +1,752 @@
+== Codex
+$ step repo
+exit 30
+changed home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "acd73692f576b2f3b3023e0fa62aaacaa6f0210c2d47e9162c9f9520acdb7f83", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   reconciliation_evidence: {"code": "ReviewLaunchRefused", "evidence": {"check": "credentials", "source": "<HOME>/.codex/auth.json"}, "message": "the operator's Codex home has no credential file"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": null, "credentials": null, "detail": "the operator's Codex home has no credential file", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "<NOW>", "mode": "auto", "mode_source": "file", "not_started": true, "operator_home": "<HOME>/.codex", "outcome": "refused", "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 3600, "verdicts": []}
+   run_id: "<ID 1>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "five_hour_start": null, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly_start": null, "window_resets_at": null}
+   work_item_id: "wi-1"
+   worker_route: {"config_source": "settings", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.plan.external", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "failed", "job_id": "<ID 2>", "review": {"detail": "the operator's Codex home has no credential file", "outcome": "refused", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "not_started", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 2>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 30
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "FAILED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 30, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {"codex": {"<ID 1>": {"charged": 0.0, "updated_at": <NOW>}}}}
+   version: 2
+$ run repo
+exit 30
+made rt/jobs/<ID 4>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 4>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<ID 4>"
+   pre_state: as before
+   reconciliation_evidence: as before
+   review: as before
+   run_id: "<ID 3>"
+   schema_version: 2
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "five_hour_start": null, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 3>", "started_at": <NOW>, "token": "<TOKEN>", "weekly_start": null, "window_resets_at": null}
+   work_item_id: "wi-1"
+   worker_route: as before
+made rt/jobs/<ID 4>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.plan.external", "event": "planned", "job_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "failed", "job_id": "<ID 4>", "review": {"detail": "the operator's Codex home has no credential file", "outcome": "refused", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "not_started", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 4>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/runs/<ID 3>.json 644
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 30
+   job_ids: ["<ID 4>"]
+   max_steps: 20
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "status": "FAILED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 30, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: as before
+   status: "not_configured"
+changed rt/usage.json 644
+   spend.run: {"codex": {"<ID 1>": {"charged": 0.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 0.0, "updated_at": <NOW>}}}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== nobody is the reviewer
+$ step repo
+exit 10
+made home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "acd73692f576b2f3b3023e0fa62aaacaa6f0210c2d47e9162c9f9520acdb7f83", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol_gate: {"action_id": "plan.review.external", "code": null, "disposition": "external_gate", "reason_code": "awaiting_external_review", "row": "14"}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "slash_command", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review"
+   seq: <N>
+   v: 1
+   what_is_required: "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+== the mode asks for Claude
+$ step --review-mode single-provider repo
+exit 10
+changed home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "review_mode_unavailable: review.mode is single-provider, but the Workflow does not report the plan stage's plan_approval.require lowered (a same-provider approval is refused at APPROVE unless the policy lowered distinct_reviewer_models). Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "acd73692f576b2f3b3023e0fa62aaacaa6f0210c2d47e9162c9f9520acdb7f83", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol_gate: {"action_id": "plan.review.external", "code": "review_mode_unavailable", "disposition": "external_gate", "reason_code": "awaiting_external_review", "row": "14"}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 14: awaiting_external_review (review_mode_unavailable)"], "kind": "slash_command", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review"
+   seq: <N>
+   v: 1
+   what_is_required: "review_mode_unavailable: review.mode is single-provider, but the Workflow does not report the plan stage's plan_approval.require lowered (a same-provider approval is refused at APPROVE unless the policy lowered distinct_reviewer_models). Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review."
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+== over the cap of its rounds
+$ step --review-external-round-cap 1 repo
+exit 10
+changed home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "review_round_cap_reached: wi-1 is at plan review local round 1 and external round 1 (given by the Workflow as split counts); plan review external round 1 has reached the external round cap of 1 (review.external_round_cap), so plan.review.external is not launched. The Controller never accepts at the cap itself; you can (1) raise the cap and re-run (`--review-external-round-cap N`, or the review.external_round_cap setting; the cap applies to one command, so the next plain run stops again at the next capped action, and `explain` shows the setting's cap, not a flag's); (2) accept at the cap with /approve-review, where the Workflow's gate is reachable (after a REVISE, with the confirmation it asks for); or (3) withdraw and re-scope with /milestone-plan wi-1", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "acd73692f576b2f3b3023e0fa62aaacaa6f0210c2d47e9162c9f9520acdb7f83", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol_gate: {"action_id": "plan.review.external", "code": "review_round_cap_reached", "disposition": "external_gate", "reason_code": "awaiting_external_review", "row": "14"}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 14: awaiting_external_review (review_round_cap_reached)"], "kind": "slash_command", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review"
+   seq: <N>
+   v: 1
+   what_is_required: "review_round_cap_reached: wi-1 is at plan review local round 1 and external round 1 (given by the Workflow as split counts); plan review external round 1 has reached the external round cap of 1 (review.external_round_cap), so plan.review.external is not launched. The Controller never accepts at the cap itself; you can (1) raise the cap and re-run (`--review-external-round-cap N`, or the review.external_round_cap setting; the cap applies to one command, so the next plain run stops again at the next capped action, and `explain` shows the setting's cap, not a flag's); (2) accept at the cap with /approve-review, where the Workflow's gate is reachable (after a REVISE, with the confirmation it asks for); or (3) withdraw and re-scope with /milestone-plan wi-1"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ step repo
+exit 30
+made rt/jobs/<ID 4>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 4>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<ID 4>"
+   pre_state: as before
+   reconciliation_evidence: {"code": "ReviewLaunchRefused", "evidence": {"check": "credentials", "source": "<HOME>/.codex/auth.json"}, "message": "the operator's Codex home has no credential file"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": null, "credentials": null, "detail": "the operator's Codex home has no credential file", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "<NOW>", "mode": "auto", "mode_source": "file", "not_started": true, "operator_home": "<HOME>/.codex", "outcome": "refused", "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 3600, "verdicts": []}
+   run_id: "<ID 3>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "five_hour_start": null, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 3>", "started_at": <NOW>, "token": "<TOKEN>", "weekly_start": null, "window_resets_at": null}
+   work_item_id: "wi-1"
+   worker_route: {"config_source": "settings", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+made rt/jobs/<ID 4>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.plan.external", "event": "planned", "job_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "failed", "job_id": "<ID 4>", "review": {"detail": "the operator's Codex home has no credential file", "outcome": "refused", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "not_started", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 4>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/runs/<ID 3>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 30
+   job_ids: ["<ID 4>"]
+   max_steps: null
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "status": "FAILED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 30, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: as before
+   status: "not_configured"
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {"codex": {"<ID 3>": {"charged": 0.0, "updated_at": <NOW>}}}}
+   version: 2
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== the budget has no room
+$ python3 reading.py 90 4102444800 codex
+$ step repo
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2100-01-01 00:00:00 UTC (epoch 4102444800) (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+changed home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 17
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "percent": 90.0, "preflight_events": [], "provider": "codex", "reason": "codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": 4102444800, "run_id": "<ID 1>", "seq": <N>, "token": null, "v": 1, "waitable": true, "waiting_until": null, "window": "five_hour"}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 17, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/usage-events.jsonl 600
+   at: "<NOW>"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 4102444800.0
+   percent: 90.0
+   provider: "codex"
+   reason: "codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: "<ROOT>/repo"
+   resume_at: 4102444800
+   run_id: "<ID 1>"
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+$ run --max-steps 1 repo
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2100-01-01 00:00:00 UTC (epoch 4102444800) (waiting for it would exceed usage.max_wait_seconds, 21600 s) (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+made rt/runs/<ID 2>.json 644
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 17
+   job_ids: []
+   max_steps: 1
+   run_id: "<ID 2>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "percent": 90.0, "preflight_events": [], "provider": "codex", "reason": "codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": 4102444800, "run_id": "<ID 2>", "seq": <N>, "token": null, "v": 1, "waitable": true, "waiting_until": null, "window": "five_hour"}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 17, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+changed rt/usage-events.jsonl 600
+   {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "occurrence": 4102444800.0, "percent": 90.0, "provider": "codex", "reason": "codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": 4102444800, "run_id": "<ID 1>", "token": null, "window": "five_hour"}
+   {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "occurrence": 4102444800.0, "percent": 90.0, "provider": "codex", "reason": "codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": 4102444800, "run_id": "<ID 2>", "token": null, "window": "five_hour"}
+changed rt/usage.json 644
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+== an earlier review used it up
+$ step repo
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: codex five-hour usage 99% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2100-01-01 00:00:00 UTC (epoch 4102444800) (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+changed home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 17
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "percent": 99.0, "preflight_events": [], "provider": "codex", "reason": "codex five-hour usage 99% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": 4102444800, "run_id": "<ID 1>", "seq": <N>, "token": null, "v": 1, "waitable": true, "waiting_until": null, "window": "five_hour"}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 17, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/usage-events.jsonl 600
+   at: "<NOW>"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 4102444800.0
+   percent: 99.0
+   provider: "codex"
+   reason: "codex five-hour usage 99% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: "<ROOT>/repo"
+   resume_at: 4102444800
+   run_id: "<ID 1>"
+   token: null
+   window: "five_hour"
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {"codex": {"five_hour": {"observed_at": 1791582653.0, "percent": 99.0, "provider": "codex", "resets_at": 4102444800, "source": "<ROOT>/rt/reviews/c23d-old/codex-home/sessions/2026/10/09/rollout-2026-10-09T08-00-00-x.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1791582653.0, "percent": 1.0, "provider": "codex", "resets_at": 4102444800, "source": "<ROOT>/rt/reviews/c23d-old/codex-home/sessions/2026/10/09/rollout-2026-10-09T08-00-00-x.jsonl", "window": "weekly"}}}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+== another program used it up between two steps
+$ step repo
+exit 30
+changed home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "acd73692f576b2f3b3023e0fa62aaacaa6f0210c2d47e9162c9f9520acdb7f83", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   reconciliation_evidence: {"code": "ReviewLaunchRefused", "evidence": {"check": "credentials", "source": "<HOME>/.codex/auth.json"}, "message": "the operator's Codex home has no credential file"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": null, "credentials": null, "detail": "the operator's Codex home has no credential file", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "<NOW>", "mode": "auto", "mode_source": "file", "not_started": true, "operator_home": "<HOME>/.codex", "outcome": "refused", "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 3600, "verdicts": []}
+   run_id: "<ID 1>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "five_hour_start": null, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly_start": null, "window_resets_at": null}
+   work_item_id: "wi-1"
+   worker_route: {"config_source": "settings", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.plan.external", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "failed", "job_id": "<ID 2>", "review": {"detail": "the operator's Codex home has no credential file", "outcome": "refused", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "not_started", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 2>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 30
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "FAILED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 30, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {"codex": {"<ID 1>": {"charged": 0.0, "updated_at": <NOW>}}}}
+   version: 2
+$ mkdir -p home/.codex/sessions/2026/10/09 && cp used home/.codex/sessions/2026/10/09/rollout-2026-10-09T08-00-00-x.jsonl
+$ step repo
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: codex five-hour usage 99% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2100-01-01 00:00:00 UTC (epoch 4102444800) (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: as before
+   status: "not_configured"
+made rt/runs/<ID 3>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 17
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "percent": 99.0, "preflight_events": [], "provider": "codex", "reason": "codex five-hour usage 99% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": 4102444800, "run_id": "<ID 3>", "seq": <N>, "token": null, "v": 1, "waitable": true, "waiting_until": null, "window": "five_hour"}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 17, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+made rt/usage-events.jsonl 600
+   at: "<NOW>"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 4102444800.0
+   percent: 99.0
+   provider: "codex"
+   reason: "codex five-hour usage 99% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: "<ROOT>/repo"
+   resume_at: 4102444800
+   run_id: "<ID 3>"
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+   readings.codex: {"five_hour": {"observed_at": 1791582653.0, "percent": 99.0, "provider": "codex", "resets_at": 4102444800, "source": "<HOME>/.codex/sessions/2026/10/09/rollout-2026-10-09T08-00-00-x.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1791582653.0, "percent": 1.0, "provider": "codex", "resets_at": 4102444800, "source": "<HOME>/.codex/sessions/2026/10/09/rollout-2026-10-09T08-00-00-x.jsonl", "window": "weekly"}}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+== a tester, but there is no checklist: it cannot run
+$ step repo
+exit 10
+made home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"gate": "functional_tester_unavailable", "head": "<HEAD>"}
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (docs/ACTIVE_MILESTONE.md is not tracked at <HEAD>): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "0f1b54040da6304acbe0c4b38f468cd26fbde83abcd7abf2579e8f5174008945", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "functional_tester_unavailable", "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (functional_tester_unavailable)"], "kind": "slash_command", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence"
+   seq: <N>
+   v: 1
+   what_is_required: "functional_tester_unavailable: the functional tester cannot run here (docs/ACTIVE_MILESTONE.md is not tracked at <HEAD>): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}

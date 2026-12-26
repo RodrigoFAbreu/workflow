@@ -1,0 +1,10 @@
+{
+ "common": {"claude": "turn; eof\n", "hub": true},
+ "runs": [
+  {"note": "a step that finishes", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"attempts": 1, "retry_seconds": 1, "timeout_seconds": 2}}}, "calls": [["step", "repo"], {"sh": "cat rt/notifications.jsonl rt/runs/*/notifications.jsonl 2> /dev/null | grep -c '\"status\": *\"sent\"'; cat rt/notifications.jsonl rt/runs/*/notifications.jsonl 2> /dev/null | grep -c '\"status\"'"}]},
+  {"note": "one kind is off and another is louder", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"attempts": 1, "retry_seconds": 1, "timeout_seconds": 2, "events": {"events": {"step_done": {"enabled": false}, "milestone_planned": {"severity": "CRITICAL"}}}}}}, "calls": [["step", "repo"]]},
+  {"note": "a step that changes nothing", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"attempts": 1, "retry_seconds": 1, "timeout_seconds": 2}}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [["step", "repo"]]},
+  {"note": "a step that fails", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"attempts": 1, "retry_seconds": 1, "timeout_seconds": 2}}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "claude": "turn; eof; echo no >&2; exit 3\n", "calls": [["step", "repo"]]},
+  {"note": "the first milestone", "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {}}, "home/.config/workflow-controller/settings.json": {"notifications": {"attempts": 1, "retry_seconds": 1, "timeout_seconds": 2}}}, "flow": {"next-action": [{"result": {"row": "1", "basis": null, "snapshot": {"work_item_ids": []}, "reason": {"code": "no_work_item", "text": "nothing is planned"}, "action": {"id": "plan.start", "arguments": {}, "invocation": "/milestone-plan"}}}]}, "calls": [["step", "repo"]]}
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "common": {
+  "asks": "checkpoint",
+  "given": {
+   "routes": {
+    "schema_version": 1,
+    "roles": {
+     "milestone-implement": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+     }
+    }
+   },
+   "admit": "$root/p/bin/codex"
+  },
+  "sh": "cd repo && git add -A && git commit -q -m commands",
+  "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true",
+  "files": {
+   "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+  }
+ },
+ "runs": [
+  {
+   "note": "it says something, and its command line",
+   "codex": "printf \"[%s]\\n\" \"$@\" > \"$here/argv\"; echo the run said this; echo a transcript line >&2; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../fake/argv"
+  },
+  {
+   "note": "it says something, and then a resume reads its record",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "resume"
+     ]
+    ]
+   }
+  },
+  {
+   "note": "it gets new credentials",
+   "codex": "echo '{\"token\": \"rotated\"}' > \"$CODEX_HOME/auth.json\"; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../op/codex/auth.json; ls -A ../rt/worker/*/codex-home 2>/dev/null; true"
+  },
+  {
+   "note": "a usage limit of which no window tells",
+   "codex": "cp \"$here/limit.jsonl\" \"$here/main.jsonl\"; cp \"$here/main.jsonl\" \"$day/rollout-1.jsonl\"; echo partial > \"$say\"; exit 1\n"
+  },
+  {
+   "note": "it writes a hook, and the Workflow sees progress",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\necho x > .git/hooks/post-merge\n",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "milestone-implement",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the variable of the home of Codex is empty",
+   "env": {
+    "CODEX_HOME": ""
+   },
+   "late": "mkdir -p ../.codex && cp op/codex/auth.json ../.codex/"
+  },
+  {
+   "note": "the variable of the home of Codex is not set",
+   "env": {
+    "CODEX_HOME": null
+   },
+   "late": "mkdir -p ../.codex && cp op/codex/auth.json ../.codex/"
+  },
+  {
+   "note": "no file tells its final message",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\nrm \"$say\"; mkdir \"$say\"\n"
+  },
+  {
+   "note": "its reservation is renewed while it runs",
+   "codex": "n=0; until grep -q '\"renewed_at\": 1767323045' \"$here/../rt/usage.json\"; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the renewal' >> \"$here/..\"/work/gave-up; exit 1; fi; sleep 0.01; done; grep -o '\"renewed_at\": [0-9]*' \"$here/../rt/usage.json\" > \"$here/renewed\"; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "milestone-implement",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   },
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../fake/renewed",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "controller_settings": {
+     "path": "/s.toml",
+     "values": {
+      "usage.reservation_seconds": 1
+     }
+    }
+   }
+  },
+  {
+   "note": "no renewal comes after its end: the reservation is put back, with an old time",
+   "codex": "n=0; until grep -q '\"renewed_at\": 1767323045' \"$here/../rt/usage.json\"; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the renewal' >> \"$here/..\"/work/gave-up; exit 1; fi; sleep 0.01; done; cp \"$here/../rt/usage.json\" \"$here/reserved\"; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "milestone-implement",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   },
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "controller_settings": {
+     "path": "/s.toml",
+     "values": {
+      "usage.reservation_seconds": 1
+     }
+    },
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd $root; cp rt/usage.json work/settled; sed 's/\"renewed_at\": 1767323045/\"renewed_at\": 1767323002/' fake/reserved > rt/usage.json; grep -q 1767323002 rt/usage.json || exit 1; sleep 1.5; grep -o '\"renewed_at\": [0-9]*' rt/usage.json; cp work/settled rt/usage.json"
+     ]
+    ]
+   },
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true"
+  },
+  {
+   "note": "its figures are too big for a price",
+   "codex": "big=$(printf \"%0400d\" 0 | tr 0 9); sed -i \"s/\\\"input_tokens\\\": 5/\\\"input_tokens\\\": $big, \\\"cached_input_tokens\\\": 0, \\\"cache_write_input_tokens\\\": 0, \\\"output_tokens\\\": 1/\" \"$day/rollout-1.jsonl\"; grep -q \"$big\" \"$day/rollout-1.jsonl\" || exit 9; echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\n"
+  }
+ ]
+}

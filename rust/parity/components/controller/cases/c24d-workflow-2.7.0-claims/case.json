@@ -1,0 +1,28 @@
+{
+  "id": "c24d-workflow-2.7.0-claims",
+  "kind": "cli",
+  "note": "What guards-claims asks the scripts of 2.29.22, asked of those of 2.7.0.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/c24d_wrappers.py",
+      "claims",
+      "{COMPONENT}/fixtures/workflow-2.7.0-scripts.tar.gz",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/c24d_wrappers.py",
+      "claims",
+      "{COMPONENT}/fixtures/workflow-2.7.0-scripts.tar.gz",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

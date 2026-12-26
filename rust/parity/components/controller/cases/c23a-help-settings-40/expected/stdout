@@ -1,0 +1,20 @@
+usage: workflow-controller settings
+       [-h] {show,path,clean} ...
+
+positional arguments:
+  {show,path,clean}
+    show          print each effective
+                  setting and its
+                  source (cli, file,
+                  default)
+    path          print the settings
+                  file's path
+    clean         fill the settings
+                  file, then remove
+                  the keys this
+                  release does not
+                  know
+
+options:
+  -h, --help      show this help
+                  message and exit

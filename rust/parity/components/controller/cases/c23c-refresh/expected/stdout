@@ -1,0 +1,198 @@
+== both
+$ usage --refresh
+claude:
+  five-hour: 12% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from claude-stream
+  weekly: 3% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from claude-stream
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 12%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed <LOCAL NOW> from claude-stream
+    weekly: stored 3%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed <LOCAL NOW> from claude-stream
+codex:
+  five-hour: 7% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 245 s ago from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+  weekly: 2% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 245 s ago from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 7%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 03:00:00 UTC (epoch 1767322800) from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+    weekly: stored 2%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 03:00:00 UTC (epoch 1767322800) from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+exit 0
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 12.0, "provider": "claude", "resets_at": 1767326645, "source": "claude-stream", "window": "five_hour"}, "weekly": {"observed_at": <NOW>, "percent": 3.0, "provider": "claude", "resets_at": 1767582245, "source": "claude-stream", "window": "weekly"}}, "codex": {"five_hour": {"observed_at": 1767322800.0, "percent": 7.0, "provider": "codex", "resets_at": 1767326645, "source": "<ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1767322800.0, "percent": 2.0, "provider": "codex", "resets_at": 1767582245, "source": "<ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl", "window": "weekly"}}}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+$ --json usage --refresh
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": null, "outcome": "ok", "read": ["five_hour", "weekly"], "windows": {"five_hour": {"observed_at": <NOW>, "percent": 12.0, "reset": false, "resets_at": 1767326645, "resets_at_local": "2026-01-02 04:04:05 UTC (epoch 1767326645)", "source": "claude-stream"}, "weekly": {"observed_at": <NOW>, "percent": 3.0, "reset": false, "resets_at": 1767582245, "resets_at_local": "2026-01-05 03:04:05 UTC (epoch 1767582245)", "source": "claude-stream"}}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": <NOW>, "percent": 12.0, "resets_at": 1767326645, "source": "claude-stream", "stored_percent": 12.0}, "weekly": {"age_seconds": <AGE>.0, "observed_at": <NOW>, "percent": 3.0, "resets_at": 1767582245, "source": "claude-stream", "stored_percent": 3.0}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": null, "outcome": "ok", "read": ["five_hour", "weekly"], "windows": {"five_hour": {"observed_at": 1767322800.0, "percent": 7.0, "reset": false, "resets_at": 1767326645, "resets_at_local": "2026-01-02 04:04:05 UTC (epoch 1767326645)", "source": "<ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl"}, "weekly": {"observed_at": 1767322800.0, "percent": 2.0, "reset": false, "resets_at": 1767582245, "resets_at_local": "2026-01-05 03:04:05 UTC (epoch 1767582245)", "source": "<ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl"}}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767322800.0, "percent": 7.0, "resets_at": 1767326645, "source": "<ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl", "stored_percent": 7.0}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767322800.0, "percent": 2.0, "resets_at": 1767582245, "source": "<ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl", "stored_percent": 2.0}}}}}
+exit 0
+changed rt/usage.json 644
+   readings.claude: {"five_hour": {"observed_at": <NOW>, "percent": 12.0, "provider": "claude", "resets_at": 1767326645, "source": "claude-stream", "window": "five_hour"}, "weekly": {"observed_at": <NOW>, "percent": 3.0, "provider": "claude", "resets_at": 1767582245, "source": "claude-stream", "window": "weekly"}}
+== one of them
+$ usage --refresh --provider claude
+claude:
+  five-hour: 12% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from claude-stream
+  weekly: 3% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from claude-stream
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 12%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed <LOCAL NOW> from claude-stream
+    weekly: stored 3%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed <LOCAL NOW> from claude-stream
+exit 0
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 12.0, "provider": "claude", "resets_at": 1767326645, "source": "claude-stream", "window": "five_hour"}, "weekly": {"observed_at": <NOW>, "percent": 3.0, "provider": "claude", "resets_at": 1767582245, "source": "claude-stream", "window": "weekly"}}}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+$ grep -o '"kind": *"[^"]*"' launched.jsonl; rm -f launched.jsonl
+"kind":"-p"
+$ usage --refresh --provider codex
+codex:
+  five-hour: 7% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 245 s ago from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+  weekly: 2% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 245 s ago from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 7%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 03:00:00 UTC (epoch 1767322800) from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+    weekly: stored 2%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 03:00:00 UTC (epoch 1767322800) from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+exit 0
+changed rt/usage.json 644
+   readings.codex: {"five_hour": {"observed_at": 1767322800.0, "percent": 7.0, "provider": "codex", "resets_at": 1767326645, "source": "<ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1767322800.0, "percent": 2.0, "provider": "codex", "resets_at": 1767582245, "source": "<ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl", "window": "weekly"}}
+$ grep -o '"kind": *"[^"]*"' launched.jsonl; rm -f launched.jsonl
+"kind":"app-server"
+"kind":"exec"
+$ usage --refresh --provider all
+claude:
+  five-hour: 12% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from claude-stream
+  weekly: 3% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from claude-stream
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 12%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed <LOCAL NOW> from claude-stream
+    weekly: stored 3%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed <LOCAL NOW> from claude-stream
+codex:
+  five-hour: 7% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 245 s ago from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+  weekly: 2% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 245 s ago from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 7%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 03:00:00 UTC (epoch 1767322800) from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+    weekly: stored 2%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 03:00:00 UTC (epoch 1767322800) from <ROOT>/rt/usage-probe/codex-<RANDOM>/codex-home/sessions/2023/11/14/rollout-probe.jsonl
+exit 0
+changed rt/usage.json 644
+   readings.claude: {"five_hour": {"observed_at": <NOW>, "percent": 12.0, "provider": "claude", "resets_at": 1767326645, "source": "claude-stream", "window": "five_hour"}, "weekly": {"observed_at": <NOW>, "percent": 3.0, "provider": "claude", "resets_at": 1767582245, "source": "claude-stream", "window": "weekly"}}
+$ grep -o '"kind": *"[^"]*"' launched.jsonl; rm -f launched.jsonl
+"kind":"-p"
+"kind":"app-server"
+"kind":"exec"
+== over an older reading
+$ usage --refresh
+claude:
+  five-hour: 50% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 20% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 50%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+    weekly: stored 20%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+codex:
+  five-hour: 60% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 30% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 60%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+    weekly: stored 30%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+exit 0
+changed rt/usage.json 644
+$ --json usage --refresh
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": null, "outcome": "ok", "read": ["five_hour", "weekly"], "windows": {"five_hour": {"observed_at": 1767322445.0, "percent": 50, "reset": false, "resets_at": 1767326645.0, "resets_at_local": "2026-01-02 04:04:05 UTC (epoch 1767326645)", "source": "test"}, "weekly": {"observed_at": 1767322445.0, "percent": 20, "reset": false, "resets_at": 1767582245.0, "resets_at_local": "2026-01-05 03:04:05 UTC (epoch 1767582245)", "source": "test"}}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 50, "resets_at": 1767326645.0, "source": "test", "stored_percent": 50}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 20, "resets_at": 1767582245.0, "source": "test", "stored_percent": 20}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": null, "outcome": "ok", "read": ["five_hour", "weekly"], "windows": {"five_hour": {"observed_at": 1767322445.0, "percent": 60, "reset": false, "resets_at": 1767326645.0, "resets_at_local": "2026-01-02 04:04:05 UTC (epoch 1767326645)", "source": "test"}, "weekly": {"observed_at": 1767322445.0, "percent": 30, "reset": false, "resets_at": 1767582245.0, "resets_at_local": "2026-01-05 03:04:05 UTC (epoch 1767582245)", "source": "test"}}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 60, "resets_at": 1767326645.0, "source": "test", "stored_percent": 60}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 30, "resets_at": 1767582245.0, "source": "test", "stored_percent": 30}}}}}
+exit 0
+changed rt/usage.json 644
+== a window that ended while the probe ran
+$ --json usage --refresh --provider claude
+{"at": 1767323065.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": null, "outcome": "ok", "read": ["five_hour"], "windows": {"five_hour": {"observed_at": <NOW>, "percent": 99.0, "reset": true, "resets_at": 1767323055, "resets_at_local": "2026-01-02 03:04:15 UTC (epoch 1767323055)", "source": "claude-stream"}, "weekly": null}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": <NOW>, "percent": 0.0, "resets_at": 1767323055, "source": "claude-stream", "stored_percent": 99.0}, "weekly": null}}}}
+exit 0
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 99.0, "provider": "claude", "resets_at": 1767323055, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+== no probe without the option
+$ usage
+claude:
+  five-hour: 50% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 20% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: 60% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 30% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ grep -o '"kind": *"[^"]*"' launched.jsonl; rm -f launched.jsonl
+== after the jobs
+$ usage --refresh --provider claude
+claude:
+  five-hour: 12% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from claude-stream
+  weekly: 3% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from claude-stream
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    -/-: 8.0% five-hour, 1.0% weekly from 0 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 12%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed <LOCAL NOW> from claude-stream
+    weekly: stored 3%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed <LOCAL NOW> from claude-stream
+exit 0
+changed rt/jobs/c23c-a.json 644
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+made rt/jobs/c23c-a/events.jsonl 600
+   action: "unknown"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-a"
+   seq: 6
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   v: 1
+changed rt/usage.json 644
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": null, "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": null, "weekly_after_reset": null}]
+   readings.claude: {"five_hour": {"observed_at": <NOW>, "percent": 12.0, "provider": "claude", "resets_at": 1767326645.0, "source": "claude-stream", "window": "five_hour"}, "weekly": {"observed_at": <NOW>, "percent": 3.0, "provider": "claude", "resets_at": 1767582245.0, "source": "claude-stream", "window": "weekly"}}
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0

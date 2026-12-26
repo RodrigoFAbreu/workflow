@@ -1,0 +1,39 @@
+{
+  "id": "c23a-settings-show-option",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"s.json\", \"{\\\"run\\\": {\\\"max_steps\\\": 7}, \\\"review\\\": {\\\"local_round_cap\\\": 9, \\\"round_cap\\\": 5, \\\"mode\\\": \\\"manual\\\"}, \\\"usage\\\": {\\\"run_cap_percent\\\": 40}, \\\"notifications\\\": {\\\"enabled\\\": false}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--settings",
+      "s.json",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"s.json\", \"{\\\"run\\\": {\\\"max_steps\\\": 7}, \\\"review\\\": {\\\"local_round_cap\\\": 9, \\\"round_cap\\\": 5, \\\"mode\\\": \\\"manual\\\"}, \\\"usage\\\": {\\\"run_cap_percent\\\": 40}, \\\"notifications\\\": {\\\"enabled\\\": false}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--settings",
+      "s.json",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,34 @@
+== one
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 2 recorded
+  c23b-b FINISHED /milestone-plan wi-1 (work item wi-1): wall 0 s
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 2, "recent": [{"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-b", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 0, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (unreadable) -- it holds JSON that this Controller does not read (the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \ud800 at line 1 column 118 (char 117)), so its target cannot be read (it could be this target's record); it is removed by hand once nothing of its job runs; clear it with: remove <ROOT>/rt/jobs/c23b-a.json by hand
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0

@@ -1,0 +1,10 @@
+{
+ "common": {"calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+ "runs": [
+  {"note": "an odd final record", "records": {"c23b-a": {"base": "finished", "set": {"target_repo": "$root/repo", "created_at": 5}}, "c23b-b": {"base": "finished", "set": {"status": "ODD"}}}},
+  {"note": "a mark on disk", "records": {"c23b-a": {"base": "finished", "set": {"resume_marked": {"outcome": "worker_active", "reason": "said on disk"}}}}},
+  {"note": "a mark of another type", "records": {"c23b-a": {"base": "finished", "set": {"resume_marked": "words"}}}},
+  {"note": "a mark without a reason", "records": {"c23b-a": {"base": "finished", "set": {"resume_marked": {"outcome": "x"}}}}},
+  {"note": "a mark of this call on disk", "records": {"c23b-a": {"base": "completed", "set": {"status": "INTERRUPTED", "reconciled_this_call": true}}}}
+ ]
+}

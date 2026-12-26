@@ -1,0 +1,83 @@
+{
+ "common": {
+  "asks": "checkpoint",
+  "given": {
+   "routes": {
+    "schema_version": 1,
+    "roles": {
+     "milestone-implement": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+     }
+    }
+   },
+   "admit": "$root/p/bin/codex"
+  },
+  "sh": "cd repo && git add -A && git commit -q -m commands",
+  "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; ls -A ../rt/worker/*/codex-home 2>/dev/null; true",
+  "files": {
+   "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+  }
+ },
+ "runs": [
+  {
+   "note": "the clone has a file that is not committed",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\necho x > later.txt\n"
+  },
+  {
+   "note": "the clone has a file that is not committed, and the worker fails",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\necho x > later.txt\nexit 3\n",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "no_progress",
+       "to": {
+        "phase": "PLANNING",
+        "state_identity": "sha256:aa"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the clone has a file that is not committed, and nothing is landed",
+   "codex": "echo done > \"$say\"\necho x > later.txt\n",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "no_progress",
+       "to": {
+        "phase": "PLANNING",
+        "state_identity": "sha256:aa"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "a repository in the clone",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\ngit init -q sub\n"
+  },
+  {
+   "note": "the build of Codex changed while it ran",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\necho >> \"$here/../p/lib/node_modules/@openai/codex/package.json\"\n"
+  },
+  {
+   "note": "the worker makes 201 commits",
+   "codex": "for n in $(seq 201); do git commit -q --allow-empty -m \"$n\" || exit 9; done; echo done > \"$say\"\n",
+   "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; git -C ../rt/worker/*/tree rev-list --count HEAD"
+  },
+  {
+   "note": "the folder of the Controller comes into the managed repository while the worker runs",
+   "late": "echo /inside >> repo/.git/info/exclude",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\ntop=$(cd \"$here/..\" && pwd); mv \"$top/rt\" \"$top/repo/inside\" && ln -s repo/inside \"$top/rt\" || exit 9\n"
+  }
+ ]
+}

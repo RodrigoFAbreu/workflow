@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "[ $n = 1 ] && mkfifo $here/go; init; words; [ $n = 1 ] && echo $$ > $here/pid && read go < $here/go; result; eof\n"},
+ "runs": [
+  {"note": "the worker runs", "calls": [{"args": ["step", "repo"], "when": "[ -e work/pid ] && grep -q worker_running rt/jobs/*/events.jsonl", "then": {"args": ["step", "repo"], "after": "cat second; echo go > work/go; rm work/go"}}, {"sh": "cat second"}, ["step", "repo"]]},
+  {"note": "the worker is stopped", "calls": [{"args": ["step", "repo"], "when": "[ -e work/pid ] && grep -q worker_running rt/jobs/*/events.jsonl", "then": {"args": ["step", "repo"], "before": "kill -STOP $(cat work/pid)", "after": "cat second; kill -CONT $(cat work/pid); echo go > work/go; rm work/go"}}, {"sh": "cat second"}, ["step", "repo"]]}
+ ]
+}

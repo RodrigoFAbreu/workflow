@@ -1,0 +1,30 @@
+{
+  "common": {
+    "claude": "echo \"worker: LC_ALL=${LC_ALL-unset} LC_CTYPE=${LC_CTYPE-unset} LANG=${LANG-unset}\" >> \"$here/../seen\"\nturn; eof\n",
+    "whole": false
+  },
+  "runs": [
+    {
+      "note": "LANG",
+      "calls": [
+        {
+          "sh": "for name in git workflow-manager; do\n  real=$(PATH=\"$root/bin:$PATH\" command -v $name); [ -e bin/$name ] && mv bin/$name bin/real-$name && real=$root/bin/real-$name\n  printf '%s\\n' '#!/bin/sh' \"echo \\\"$name: LC_ALL=\\${LC_ALL-unset} LC_CTYPE=\\${LC_CTYPE-unset} LANG=\\${LANG-unset}\\\" >> $root/seen\" \"exec $real \\\"\\$@\\\"\" > bin/$name\n  chmod 755 bin/$name\ndone"
+        },
+        {
+          "args": [
+            "step",
+            "repo"
+          ],
+          "cwd": ".",
+          "env": {
+            "LC_ALL": null,
+            "LANG": "xx_YY.UTF-8"
+          }
+        },
+        {
+          "sh": "LC_ALL=C sort -u seen"
+        }
+      ]
+    }
+  ]
+}

@@ -110,6 +110,18 @@ match p.parse_args(&argv, &FormatEnv::from_process()) {
   `\U0010ffff` typed as text are shown as `\udc80` to `\udcff`, and a real character U+10FF80 to
   U+10FFFF is shown as its four bytes.
 
+## Options with checks of their own (the Controller's command line)
+
+- `Arg::check(function)`: a `type=` function that raises `ArgumentTypeError` with a message made
+  for the text (`argument --cap: must be from 1 to 100, not 0`). The value is converted afterwards
+  as the argument's type says, so `.int()` beside it gives the number.
+- `Arg::assignments(read, twice)`: an option that may be repeated with `NAME=VALUE`. The value is
+  `ArgValue::Map` in the order given; a name given again is refused with `twice(name)`, after the
+  check of the mutually exclusive group, as an action's own `ArgumentError` is.
+- `Arg::dest(name)`: `dest=` of an optional.
+- `Arg::suppress_default()`: `default=argparse.SUPPRESS`; without the option the namespace has no
+  such attribute, so a subcommand's option does not reset the parent's option of the same name.
+
 ## Raise mode contract (`raise_on_error`, the protocol's `_Parser`)
 
 Every error ends the parse with `ParseError::Raised(message)`, where `message` is `str(exc)`
@@ -143,7 +155,7 @@ More than one positional (the subparsers action counts as one); subparser keywor
 other than `help` (aliases, title, `prog`); choices and defaults other than
 strings on a plain string store; `set_defaults`; the actions `store_const`, `store_false`,
 `append`, `append_const`, `count`, `extend`, the stdlib's `version`, `BooleanOptionalAction`; `nargs`
-`'*'`, `'+'`, `REMAINDER` and `'?'` on an optional; explicit `dest=`;
+`'*'`, `'+'`, `REMAINDER` and `'?'` on an optional;
 `%` in help (its expansion) and `%(prog)` in the description or epilog; `usage=`,
 `parents=`, other formatter classes, `prefix_chars`, `fromfile_prefix_chars`,
 `argument_default`, `conflict_handler='resolve'` (a conflicting option string panics),

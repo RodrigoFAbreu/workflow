@@ -1,0 +1,5 @@
+2.1 ordinary: last_transition phase state_revision, then implementation_revision last_transition phase reviewed_implementation_head state_revision, to AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW
+2.1 same_content: last_transition phase state_revision, then last_transition phase state_revision, to AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW
+2.2 ordinary: last_transition phase state_revision, then implementation_revision last_transition phase reviewed_implementation_head state_revision, to AWAITING_LOCAL_IMPLEMENTATION_REVIEW
+2.2 same_content: last_transition phase state_revision, then last_transition phase state_revision, to AWAITING_LOCAL_IMPLEMENTATION_REVIEW
+agree the fields of a self-review: ["implementation_revision", "last_transition", "phase", "reviewed_implementation_head", "state_revision"]

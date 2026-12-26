@@ -1,0 +1,37 @@
+{
+  "id": "c23a-usage-follow-both",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "follow",
+      "--job",
+      "a",
+      "--run",
+      "b"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "follow",
+      "--job",
+      "a",
+      "--run",
+      "b"
+    ]
+  },
+  "cwd_tree": true
+}

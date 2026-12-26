@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "a value of the user", "files": {"home/.config/workflow-controller/settings.json": {"schema_version": 1, "worker": {"timeout_seconds": 90}}}, "calls": [["step", "repo"], {"sh": "python3 -c \"import json; found = json.load(open('home/.config/workflow-controller/settings.json')); print(found['worker']['timeout_seconds'], len(found))\""}, ["step", "repo"], {"sh": "python3 -c \"import json; found = json.load(open('home/.config/workflow-controller/settings.json')); print(found['worker']['timeout_seconds'], len(found))\""}]},
+  {"note": "no JSON", "files": {"home/.config/workflow-controller/settings.json": "{not json\n"}, "calls": [["step", "repo"], ["run", "repo"], {"sh": "cat home/.config/workflow-controller/settings.json"}, {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}]}
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "c23a-settings-clean-link",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"s.json\", \"{\\\"table_generation\\\": 1, \\\"run\\\": {\\\"max_steps\\\": 7, \\\"colour\\\": \\\"red\\\"}, \\\"garden\\\": {\\\"trees\\\": 3}}\"]",
+      "--step",
+      "[\"link\", \"l.json\", \"s.json\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--settings",
+      "l.json",
+      "settings",
+      "clean"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"s.json\", \"{\\\"table_generation\\\": 1, \\\"run\\\": {\\\"max_steps\\\": 7, \\\"colour\\\": \\\"red\\\"}, \\\"garden\\\": {\\\"trees\\\": 3}}\"]",
+      "--step",
+      "[\"link\", \"l.json\", \"s.json\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--settings",
+      "l.json",
+      "settings",
+      "clean"
+    ]
+  },
+  "cwd_tree": true
+}

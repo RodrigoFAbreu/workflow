@@ -1,0 +1,52 @@
+{
+  "id": "shipped-refuse-not-installed",
+  "kind": "cli",
+  "note": "A repository without the Workflow.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"git\", \"repo\"]",
+      "--discard",
+      "rt/identity.json",
+      "--then",
+      "[\"--runtime-dir\", \"rt\", \"--json\", \"inspect\", \"repo\"]",
+      "--program",
+      "7",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--runtime-dir",
+      "rt",
+      "inspect",
+      "repo"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"git\", \"repo\"]",
+      "--discard",
+      "rt/identity.json",
+      "--then",
+      "[\"--runtime-dir\", \"rt\", \"--json\", \"inspect\", \"repo\"]",
+      "--program",
+      "1",
+      "--",
+      "{RUST_TARGET}/workflow-controller",
+      "--runtime-dir",
+      "rt",
+      "inspect",
+      "repo"
+    ]
+  },
+  "cwd_tree": true
+}

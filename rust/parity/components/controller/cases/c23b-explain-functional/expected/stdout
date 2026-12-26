@@ -1,0 +1,132 @@
+== a first test
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step runs the tester on head 1c26dd224462 (checklist blob 853582376f07), flows flow-1, flow-2
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "functional": {"row": "38e", "head": "1c26dd2244623bec5aec339d5b333c787311ea09", "refused": [], "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "next": "run", "detail": null, "rounds": 0, "previous": null, "kept_sandboxes": []}}
+exit 0
+== after findings
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step runs the tester on head 1c26dd224462 (checklist blob 853582376f07), flows flow-1, flow-2
+  the previous tester job c23b-1 ended findings at head 000000000000; 1 run(s) ended with findings
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "functional": {"row": "38e", "head": "1c26dd2244623bec5aec339d5b333c787311ea09", "refused": [], "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "next": "run", "detail": null, "rounds": 1, "previous": {"job_id": "c23b-1", "outcome": "findings", "head": "0000000000000000000000000000000000000000"}, "kept_sandboxes": []}}
+exit 0
+== after four rounds
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step stops at functional_rounds_exhausted without running the tester
+  the previous tester job c23b-4 ended findings at head 000000000000; 4 run(s) ended with findings
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "functional": {"row": "38e", "head": "1c26dd2244623bec5aec339d5b333c787311ea09", "refused": [], "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "next": "functional_rounds_exhausted", "detail": null, "rounds": 4, "previous": {"job_id": "c23b-4", "outcome": "findings", "head": "0000000000000000000000000000000000000000"}, "kept_sandboxes": []}}
+exit 0
+== no checklist
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step stops at checklist_unrecognised without running the tester (no functional flow can be recognised in the 'Functional review checklist' section: the section is missing: write a heading named exactly 'Functional review checklist' (any heading level, any case). The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.)
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "functional": {"row": "38e", "head": "e991588df7e61456ee406a4bdd365fad0d1f1981", "refused": [], "checklist_blob": null, "flows": [], "next": "checklist_unrecognised", "detail": "no functional flow can be recognised in the 'Functional review checklist' section: the section is missing: write a heading named exactly 'Functional review checklist' (any heading level, any case). The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.", "rounds": 0, "previous": null, "kept_sandboxes": []}}
+exit 0
+== the setting is off
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== lines of .gitignore, and a sandbox that stays
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step runs the tester on head 174f919a0563 (checklist blob 853582376f07), flows flow-1, flow-2
+  .gitignore patterns the sandbox does not make writable: *.pyc (a glob); !keep (a negation); [a]b (a glob)
+  a sandbox kept by an earlier breach: a, b
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "functional": {"row": "38e", "head": "174f919a0563a2c0c2ce1fc300dbcdfa94cfb718", "refused": [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}, {"pattern": "[a]b", "reason": "a glob"}], "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "next": "run", "detail": null, "rounds": 0, "previous": null, "kept_sandboxes": ["a", "b"]}}
+exit 0
+== a last test that says little
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step runs the tester on head 1c26dd224462 (checklist blob 853582376f07), flows flow-1, flow-2
+  the previous tester job c23b-1 ended 7 at head None; 0 run(s) ended with findings
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "functional": {"row": "38e", "head": "1c26dd2244623bec5aec339d5b333c787311ea09", "refused": [], "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "next": "run", "detail": null, "rounds": 0, "previous": {"job_id": "c23b-1", "outcome": 7, "head": null}, "kept_sandboxes": []}}
+exit 0
+== a last test without a block
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step runs the tester on head 1c26dd224462 (checklist blob 853582376f07), flows flow-1, flow-2
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "functional": {"row": "38e", "head": "1c26dd2244623bec5aec339d5b333c787311ea09", "refused": [], "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "next": "run", "detail": null, "rounds": 0, "previous": null, "kept_sandboxes": []}}
+exit 0

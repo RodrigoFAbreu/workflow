@@ -1,0 +1,541 @@
+== the command is only for a person
+refused UserOnlyCommandError: refusing to render the user-only command 'milestone-implement': it carries the user-only flag or the confirmation guard
+   command: "milestone-implement"
+   file: "<ROOT>/rt/worker/<JOB>/tree/.claude/commands/milestone-implement.md"
+   matched_token: "milestone-implement"
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "ae286c78e3e12123b42e3ccbc09573a898fb37c8", "tracked_changes": {}}
+   protocol: {"action_id": "implementation.checkpoint", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   reconciliation_evidence: {"code": "WorkerNotStarted", "error": "UserOnlyCommandError", "evidence": {"command": "milestone-implement", "file": "<ROOT>/rt/worker/<JOB>/tree/.claude/commands/milestone-implement.md", "matched_token": "milestone-implement"}, "message": "refusing to render the user-only command 'milestone-implement': it carries the user-only flag or the confirmation guard"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/milestone-implement wi-1", "declined": false, "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"], "kind": "slash_command", "reason": "ready", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_route: {"config_source": "routing-config", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "milestone-implement", "single_agent": false, "sources": {"effort": "config-role", "harness": "config-role", "model": "config-role"}}
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout"}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "error": "UserOnlyCommandError", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file folder worker/<JOB>
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:ae286c78e3e12123b42e3ccbc09573a898fb37c8
+init:<HEAD>
+ae286c78e3e12123b42e3ccbc09573a898fb37c8 commit\x09refs/heads/main
+== there is no folder of commands
+refused MissingCommandsDirectoryError: commands directory '<ROOT>/rt/worker/<JOB>/tree/.claude/commands' does not exist or is not a directory
+   commands_dir: "<ROOT>/rt/worker/<JOB>/tree/.claude/commands"
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "bf1a71a07ebd58214b038430a5f18c698994ef3c", "tracked_changes": {}}
+   protocol: as before
+   reconciliation_evidence: {"code": "WorkerNotStarted", "error": "MissingCommandsDirectoryError", "evidence": {"commands_dir": "<ROOT>/rt/worker/<JOB>/tree/.claude/commands"}, "message": "commands directory '<ROOT>/rt/worker/<JOB>/tree/.claude/commands' does not exist or is not a directory"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "error": "MissingCommandsDirectoryError", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file folder worker/<JOB>
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+less:bf1a71a07ebd58214b038430a5f18c698994ef3c
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+bf1a71a07ebd58214b038430a5f18c698994ef3c commit\x09refs/heads/main
+== the Workflow names no command: the step stops at a gate, before a job
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "PLANNING", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "workflow_invocation_mismatch: the Workflow's invocation text 'not a command' for 'implementation.checkpoint' differs from the command this Controller renders, '/milestone-implement wi-1', under Workflow release 2.12.0; the Workflow's reconcile would refuse the decision, so no worker is launched. This is a Workflow release defect to report, not a command to run", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "6a291c01af9c56c92d032dedac798b43dd0b525b", "tracked_changes": {}}
+   protocol_gate: {"action_id": "implementation.checkpoint", "code": "workflow_invocation_mismatch", "disposition": "automatic", "reason_code": "ready", "row": "17"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 17: ready (workflow_invocation_mismatch)"], "kind": "slash_command", "reason": "PLANNING: ready: ready", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "PLANNING: ready: ready", "seq": 1, "v": 1, "what_is_required": "workflow_invocation_mismatch: the Workflow's invocation text 'not a command' for 'implementation.checkpoint' differs from the command this Controller renders, '/milestone-implement wi-1', under Workflow release 2.12.0; the Workflow's reconcile would refuse the decision, so no worker is launched. This is a Workflow release defect to report, not a command to run"}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+== the budget holds
+held {"provider": "codex", "window": "five_hour", "percent": 91.5, "forecast": 8, "resume_at": 1767330000, "reason": "five_hour_pause", "waitable": true, "resets_at": 1767329000, "outstanding": false, "preflight_events": []}
+asked [{"role": "milestone-implement", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": false, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}, "codex"]
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+== the clone cannot be checked out: Git refuses a name of the commit
+refused CodexTreeError: the clone could not be made: git -c failed (exit 1): error: invalid path 'git~1'
+   argv: ["git", "-C", "<ROOT>/rt/worker/<JOB>/tree", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "checkout", "-q", "-B", "main", "4f4f87731327b010b5fe0b1a971d114ee6b36bd8", "--"]
+   exit_code: 1
+   stderr: "error: invalid path 'git~1'"
+   cause: "clone_failed"
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "4f4f87731327b010b5fe0b1a971d114ee6b36bd8", "tracked_changes": {}}
+   protocol: as before
+   reconciliation_evidence: {"code": "WorkerNotStarted", "error": "CodexTreeError", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/<JOB>/tree", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "checkout", "-q", "-B", "main", "4f4f87731327b010b5fe0b1a971d114ee6b36bd8", "--"], "cause": "clone_failed", "exit_code": 1, "stderr": "error: invalid path 'git~1'"}, "message": "the clone could not be made: git -c failed (exit 1): error: invalid path 'git~1'"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/milestone-implement wi-1", "declined": false, "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"], "kind": "slash_command", "reason": "ready", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "error": "CodexTreeError", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file folder worker/<JOB>
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+== a file is where a folder of the job goes
+{"raised": "FileExistsError: [Errno 17] File exists: '<ROOT>/rt/worker/<JOB>/home'"}
+asked [{"role": as before
+gone jobs
+gone worker/<JOB>/home
+file 644 jobs/<JOB>.json
+   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": [], "workflow_metadata": true}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "implementer": true, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "6a291c01af9c56c92d032dedac798b43dd0b525b", "tracked_changes": {}}
+   protocol: as before
+   reconciliation_evidence: {"code": "FileExistsError", "message": "[Errno 17] File exists: '<ROOT>/rt/worker/<JOB>/home'"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: {"accounting": "done", "charged": 8, "delta": "unknown", "five_hour": null, "five_hour_after_reset": null, "five_hour_start": 10, "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "milestone-implement", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly": null, "weekly_after_reset": null, "weekly_start": 2, "window_resets_at": 1900000000}
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "error": "FileExistsError", "event": "failed", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "milestone-implement", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"codex": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file folder worker/<JOB>/codex-home/sessions
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+sessions
+== the same, and the folder cannot be cleared
+{"raised": "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/worker/<JOB>/codex-home'"}
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 5
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "PermissionError", "message": "[Errno 13] Permission denied: '<ROOT>/rt/worker/<JOB>/codex-home'"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "error": "PermissionError", "event": "failed", "job_id": "<JOB>", "seq": 5, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+tree
+== the build is not verified, and the folder cannot be cleared
+refused ReviewLaunchRefusedError: the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first
+   check: "build"
+   entry: "verify-codex"
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "WorkerNotStarted", "error": "ReviewLaunchRefusedError", "evidence": {"check": "build", "entry": "verify-codex"}, "message": "the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "error": "ReviewLaunchRefusedError", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+tree
+== after it ran its home is a link
+refused RuntimeContainmentError: refusing to remove <ROOT>/rt/worker/<JOB>/codex-home/auth.json -- <ROOT>/rt/worker/<JOB>/codex-home is a symbolic link
+   path: "<ROOT>/rt/worker/<JOB>/codex-home/auth.json"
+   root: "<ROOT>/rt"
+   link: "<ROOT>/rt/worker/<JOB>/codex-home"
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 6
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "RuntimeContainmentError", "message": "refusing to remove <ROOT>/rt/worker/<JOB>/codex-home/auth.json -- <ROOT>/rt/worker/<JOB>/codex-home is a symbolic link"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
+   {"at": "<TIME>", "error": "RuntimeContainmentError", "event": "failed", "job_id": "<JOB>", "seq": 6, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+tree
+== after it ran the file of its output is gone
+{"raised": "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/rt/jobs/<JOB>/worker.stdout'"}
+asked [{"role": as before
+gone jobs
+file 644 jobs/<JOB>.json
+   codex_worker: as before
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "FileNotFoundError", "message": "[Errno 2] No such file or directory: '<ROOT>/rt/jobs/<JOB>/worker.stdout'"}
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "error": "FileNotFoundError", "event": "failed", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 644 usage.json
+   lapsed: {}
+   ledger: as before
+   readings: {}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: as before
+   version: 2
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 worker/<JOB>/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file folder worker/<JOB>/tree
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+6a291c01af9c56c92d032dedac798b43dd0b525b commit\x09refs/heads/main
+codex-home
+tree
+sessions

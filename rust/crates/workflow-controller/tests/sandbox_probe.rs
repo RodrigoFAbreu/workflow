@@ -327,6 +327,11 @@ fn a_sandbox_that_refuses_holds() {
             .arg("true")
             .output();
         if !probed.as_ref().is_ok_and(|done| done.status.success()) {
+            // Only where not even this one can be made: else the one of the test is at fault.
+            let plain =
+                "/usr/bin/bwrap --ro-bind / / --dev /dev --proc /proc --unshare-net --unshare-pid true";
+            let made = Command::new("sh").args(["-c", plain]).output().unwrap();
+            assert!(!made.status.success(), "{probed:?}");
             eprintln!("SKIPPED: a sandbox, which bwrap cannot make here: {probed:?}");
             return;
         }

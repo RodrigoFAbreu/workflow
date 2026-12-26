@@ -1,3 +1,4 @@
+use workflow_controller::job;
 use workflow_controller::route_select::{self, Admission, Hold};
 use workflow_controller::routing::{self, RouteOverrides};
 
@@ -260,7 +261,14 @@ fn test_a_disabled_budget_chooses_the_first_available_entry_with_no_token() {
 }
 #[test]
 fn test_an_unknown_harness_raises_the_registrys_error() {
-    assert!(route_select::usage_provider("nope").is_err());
+    let actual = route_select::usage_provider("nope").unwrap_err();
+    let registry_error = workflow_controller::harness::get("nope").unwrap_err();
+    assert_eq!(
+        actual.kind,
+        workflow_controller::errors::ErrorKind::UnknownHarnessError
+    );
+    assert_eq!(actual.message, registry_error.message);
+    assert_eq!(actual.evidence, registry_error.evidence);
 }
 
 #[derive(Debug, PartialEq)]
@@ -337,5 +345,66 @@ fn test_a_waitable_hold_without_a_resume_is_not_waitable() {
         )
         .0,
         "timed"
+    );
+}
+
+#[test]
+fn test_a_chosen_entrys_family_is_in_the_worker_families() {
+    use workflow_controller::{harness, value::loads};
+
+    let section = loads(
+        r#"{
+        "default":{"model":"claude-sonnet-5-5"},
+        "roles":{"milestone-implement":{
+            "model":"claude-sonnet-5-5",
+            "fallback":[{"harness":"codex","model":"claude-sonnet-5-5"}]
+        }}
+    }"#,
+    )
+    .unwrap();
+    let (config, _) =
+        routing::validate_routing_mapping(&section, "t", "", false, routing::UnknownKeys::Ignore)
+            .unwrap();
+    let options = routing::RoutingOptions::new(routing::RoutingOptions {
+        overrides: RouteOverrides {
+            config: Some(config),
+            ..Default::default()
+        },
+        harness_models: vec![("codex".into(), vec!["claude-sonnet-5-5".into()])],
+        ..Default::default()
+    })
+    .unwrap();
+    let chain = options.chain("milestone-implement").unwrap();
+    assert_eq!(chain.len(), 2);
+
+    let held = [("claude", TestHold(true, Some(1.0)))];
+    // Check both routed families directly while review_mode is unavailable.
+    for (holds, position, family) in [(&[][..], 0, "anthropic"), (&held[..], 1, "openai")] {
+        let (selection, _) = run(&chain, holds, &[], Some("tok"));
+        assert_eq!(selection.outcome, route_select::CHOSEN);
+        assert_eq!(selection.position, Some(position));
+        let route = selection.route.unwrap();
+        assert_eq!(route, chain[position]);
+        assert_eq!(harness::get(&route.harness).unwrap().family, family);
+    }
+}
+
+#[test]
+fn test_an_entry_undeclared_for_the_role_is_skipped_by_the_probe() {
+    let claude =
+        routing::resolve_route(routing::MILESTONE_PLAN, &RouteOverrides::default()).unwrap();
+    let mut codex = claude.clone();
+    codex.harness = "codex".into();
+    // The job's own probe, as a step gives it to the walk.
+    let selected = route_select::select::<_, TestHold>(
+        &[codex, claude],
+        |route| job::launcher_error(route).unwrap(),
+        |_, _| Admission::Token(None),
+    )
+    .unwrap();
+    assert_eq!(selected.route.unwrap().harness, "claude-code");
+    assert_eq!(
+        selected.skipped,
+        [(0, "codex".into(), route_select::CAUSE_LAUNCHER_UNAVAILABLE)]
     );
 }

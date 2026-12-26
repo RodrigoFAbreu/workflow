@@ -1,6 +1,8 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # The notifications of `controller/job.py`: what a record means to the user, the send, and the recovery after a crash.
 #
-# Not proven here: the class drives a whole step, a resume, the usage budget or the command line, or it checks
+# Not proven yet: the class drives a whole step, a resume, the usage budget or the command line, or it checks
 # `milestone_branch`. The parity cases that hold the part of the notifications (c21d-*):
 # test_notifications_wiring.py::RecoveryTest | recover-jobs, recover-order, recover-limit, recover-crash; it drives
 #   `execute_step` and `resume`, and counts how often a log is read
@@ -23,8 +25,6 @@
 # test_review_same_provider.py::RunTest, ::DistinctRefusalTest | derive-failed
 #
 # Live tests: none checks a notification.
-#
-# Of the classes named here, these have their verdict in another file of this folder: RecoveryTest (c21l.toml).
 #
 # Test method | Parity case, or test of tests/job_notices.rs. All of tests/test_notifications_wiring.py.
 #

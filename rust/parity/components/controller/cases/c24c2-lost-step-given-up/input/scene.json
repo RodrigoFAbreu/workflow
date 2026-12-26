@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "[ $n = 1 ] && held; turn; eof\n"},
+ "runs": [
+  {"note": "given up", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q worker_spawned rt/jobs/*/events.jsonl && grep -q '\"worker_process\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py release"}, ["resume", "--abandon", "$id2", "repo"], {"sh": "python3 lost.py log"}, ["step", "repo"]]},
+  {"note": "a second one, given up", "claude": "[ $n = 3 ] || held; turn; eof\n", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q worker_spawned rt/jobs/*/events.jsonl && grep -q '\"worker_process\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py release"}, ["resume", "repo"], {"sh": "rm work/ready"}, {"args": ["step", "repo"], "when": "[ -e work/ready ] && [ $(grep -l worker_spawned rt/jobs/*/events.jsonl | wc -l) = 2 ] && [ $(grep -l '\"worker_process\"' rt/jobs/*.json | wc -l) = 2 ]", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py release"}, ["resume", "--abandon", "$id4", "repo"], {"sh": "python3 lost.py log"}]}
+ ]
+}

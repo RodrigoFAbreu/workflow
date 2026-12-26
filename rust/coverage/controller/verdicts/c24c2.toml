@@ -1,0 +1,328 @@
+# Part C2 of C24: the open classes of test_resume.py, test_notifications_wiring.py, test_usage_record_job.py, test_cli.py
+# and test_functional_enforcement.py. The `c24c2-*` parity cases run whole commands on both sides, one after the other
+# in one scene (`adapters/cli_lifecycle_wrappers.py`): a Controller is killed while its worker runs, a worker waits for a
+# word of the scene, and a SignalHub on the loopback says what it was sent. tests/worker_replay.rs and
+# tests/cli_notifications.rs have what a recording cannot hold.
+#
+# Left without a verdict:
+#
+# - test_functional_enforcement.py::LiveEnforcementTests: it starts the real Claude in the real sandbox, which no part
+#   of C24 may do. The same boundary with stand-ins is c16c-build-boundary, c16c-build-retry and c18b-verify*.
+
+# ----------------------------------------------------------------------------------------------- test_resume.py
+
+["test_resume.py::EndToEndInterruptionTest"]
+verdict = "mirrored"
+reason = "the Controller of a step is killed while its worker runs: the record stays open with its lock and its worker, a step and a run are refused with the group of the worker, the worker writes its whole stream alone, and `resume` then ends the job as interrupted"
+evidence = ["rust/parity/components/controller/cases/c24c2-lost-step"]
+
+["test_resume.py::BootstrapEndToEndInterruptionTest"]
+verdict = "mirrored"
+reason = "the same for the first milestone, whose record has no work item"
+evidence = ["rust/parity/components/controller/cases/c24c2-lost-step"]
+
+["test_resume.py::OrphanWorkerTest"]
+verdict = "mirrored"
+reason = "a step is refused while the worker of a lost Controller lives and starts no second worker; after `resume` the next step starts exactly one"
+evidence = ["rust/parity/components/controller/cases/c24c2-lost-step"]
+
+["test_resume.py::CrossProcessEventSeqTest"]
+verdict = "mirrored"
+reason = "the events of a job are numbered from 1 without a gap over three processes, 1 to 5 for a job that `resume` ends and 1 to 4 for a second one that is given up, and the record has the last number; the kill of the scene waits for the line of the started worker, as the second test asks of Python's own helper"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-lost-step",
+    "rust/parity/components/controller/cases/c24c2-lost-step-given-up",
+]
+
+["test_resume.py::NonTerminalCoverageTest"]
+verdict = "mirrored"
+reason = "the three open statuses and the seven final ones; a step is seen in each open one: PLANNED in the record that it leaves when it is lost before its worker (c21m-step-lost), LAUNCHED in the record of a lost Controller, COMPLETED while the Workflow judges it"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_replay.rs",
+    "rust/parity/components/controller/cases/c21m-step-lost",
+    "rust/parity/components/controller/cases/c24c2-lost-step",
+    "rust/parity/components/controller/cases/c24c2-lost-ending",
+]
+
+["test_resume.py::PreMilestoneUnreconcilableRecordTest"]
+verdict = "mirrored"
+reason = "a job that only a person can end stops a step, is given up and then one worker starts; a job that has its end, one of another target and one whose worker runs are not given up, with or without the flag. That `resume` cannot judge a record by the table is of old releases only (D-031): under the protocol the Workflow judges it"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-give-up",
+    "rust/parity/components/controller/cases/c24c2-give-up-ended",
+    "rust/parity/components/controller/cases/c23b-abandon",
+]
+
+["test_resume.py::AbandonBeyondPreMilestoneRecordsTest"]
+verdict = "mirrored"
+reason = "each file that `resume` cannot end, as whole commands: a work item that is gone, an unknown status, a file that is no JSON and is set aside from another target, a file that nobody can read, another format, a newer Controller, and every name that is no open job of the folder, after which the runtime root is as it was. A name with a NUL cannot be an argument of a command; it is c21l-abandon-names"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-give-up",
+    "rust/parity/components/controller/cases/c24c2-give-up-files",
+    "rust/parity/components/controller/cases/c24c2-give-up-refused",
+    "rust/parity/components/controller/cases/c21l-abandon-names",
+]
+
+["test_resume.py::BootKeyedLivenessResumeTest"]
+verdict = "mirrored"
+reason = "a record of another boot is ended without a look at its process, one without a boot is tested, and one of another machine, or of a machine whose id differs or is missing, needs the acknowledgement; no refusal names the process. A boot or a machine id that cannot be read now is c21f-holds-worker, because a command cannot be given another machine"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-other-boots",
+    "rust/parity/components/controller/cases/c24c2-other-machines",
+    "rust/parity/components/controller/cases/c21f-holds-worker",
+    "rust/parity/components/controller/cases/c21l-abandon-workers",
+]
+
+["test_resume.py::NoKillAdviceAcrossBootsTest"]
+verdict = "mirrored"
+reason = "while the lock is held, a step, a resume and a job that is given up name the group of the worker only for a record of this boot"
+evidence = ["rust/parity/components/controller/cases/c24c2-other-machines"]
+
+["test_resume.py::ObservationPathsNeverReadTest"]
+verdict = "mirrored"
+reason = "a pipe in the place of a record of a run, of its log, and of the log, the decision and the output of an ended job holds no step, no explain, no resume and no job that is given up, and the numbers of the events go on from the record and not from the log"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-unread-logs",
+    "rust/parity/components/controller/cases/c23b-resume-ends",
+]
+
+["test_resume.py::ReattachAfterControllerLossTest"]
+verdict = "mirrored"
+reason = "a worker that waits for a task is watched to its end by the next `resume`, while the status tells who watches and a third command is refused; with the anchor lost too the job is interrupted, or fails when the Workflow says that the state is not valid; a tool that outlives the worker is waited for, also by the `resume` that comes while it runs; an ended job with a process of its own is held until that is gone"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-lost-waiting",
+    "rust/parity/components/controller/cases/c24c2-lost-detached",
+    "rust/parity/components/controller/cases/c24c2-lost-records",
+    "rust/parity/components/controller/cases/c24c2-lost-draining",
+    "rust/parity/components/controller/cases/c21f-supervise-worker",
+]
+
+["test_resume.py::RecognisedDaemonPresentationTest"]
+verdict = "mirrored"
+reason = "a daemon that the worker left is in the record with its pattern and its command line, the status names it as not owned, and the step does not wait for it"
+evidence = ["rust/parity/components/controller/cases/c24c2-lost-daemon"]
+
+["test_resume.py::AbandonWithAnOrphanedAnchorTest"]
+verdict = "mirrored"
+reason = "the worker is ended and its group is not: the job cannot be given up, the refusal names the processes and the anchor stays; once the group is gone the job is given up and the anchor is ended with it"
+evidence = ["rust/parity/components/controller/cases/c24c2-lost-group"]
+
+["test_resume.py::IncompleteLifecyclePairTest"]
+verdict = "mirrored"
+reason = "a command of a wakeup that is open when the Controller is lost, before and after its turn, is closed by the stream under the next one; one that began and ended while nobody watched is judged from the stream, also when it began twice. One that was declared overdue before the loss is judged with that and not without it; the end that a Controller declares after its wait is c13c-reattach-facts with the clock of the case"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-lost-bracket",
+    "rust/parity/components/controller/cases/c24c2-lost-declared",
+    "rust/parity/components/controller/cases/c13c-reattach-facts",
+    "rust/parity/components/controller/cases/c21f-supervise-gone",
+    "rust/crates/workflow-controller/tests/worker_supervision.rs",
+]
+
+["test_resume.py::SettleWindowLossTest"]
+verdict = "mirrored"
+reason = "a Controller that is lost while a wakeup settles: the command that really belongs to the wakeup begins only under the next one, and the job fails for a command that fits no wakeup, as whole commands; the settlement in the record makes the job a success, and the same record without it fails; wakeups that were settled without the end of the stream make a record that nobody can judge. That the wait of 305 seconds starts again is c13c-reattach-facts with the clock of the case"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-lost-settling",
+    "rust/parity/components/controller/cases/c24c2-lost-declared",
+    "rust/parity/components/controller/cases/c24c2-lost-records",
+    "rust/parity/components/controller/cases/c13c-reattach-facts",
+]
+
+["test_resume.py::EndedSessionLossTest"]
+verdict = "mirrored"
+reason = "a Controller that is lost after it ended the session: the next one takes the stream as it is and the job finishes; as a whole command for one that is lost before the worker ends, and as a function for one that is lost at each recorded state, also after the end of the session"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-lost-ending",
+    "rust/parity/components/controller/cases/c21f-supervise-worker",
+    "rust/parity/components/controller/cases/c13c-reattach-states",
+]
+
+["test_resume.py::DrainDetachedReattachTest"]
+verdict = "mirrored"
+reason = "`resume` leaves a job to a process that outlives the worker, a second one waits again and leaves it again with a second event, a step is refused meanwhile, and a third ends the job; the same for a process that the worker let go and that the record names. A step cannot be given a bound of one second: its own leave is c21f-supervise-detach"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-lost-detached",
+    "rust/parity/components/controller/cases/c21f-supervise-detach",
+    "rust/parity/components/controller/cases/c21f-drain-bound",
+]
+
+["test_resume.py::InterruptWhileWaitingTest"]
+verdict = "mirrored"
+reason = "a Ctrl-C while the worker waits leaves the worker and its anchor, names both and the command to go on, and the run is interrupted"
+evidence = ["rust/parity/components/controller/cases/c24c2-lost-waiting"]
+
+["test_resume.py::StartingRecordTest"]
+verdict = "mirrored"
+reason = "a record of a worker that was started and never recorded: `resume` names the process that has its tag and how to end it, and ends the job once that is gone. The second test checks the helper of Python's suite that makes such a loss"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-lost-records",
+    "rust/parity/components/controller/cases/c21f-supervise-unrecorded",
+]
+
+["test_resume.py::ReplayDeterminismTest"]
+verdict = "mirrored"
+reason = "what a later Controller rebuilds from the stream is, at every line and in the middle of every line, what the first one had, and going on from there gives what the whole stream gives; an open command is matched with no wakeup and the job is not taken for quiet. The streams are the captured ones of a task in the background and of a wakeup that fires, not the ones that Python's fake worker writes"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_replay.rs",
+    "rust/parity/components/controller/cases/c13c-replay-stream",
+    "rust/crates/workflow-controller/tests/worker_stream/state.rs",
+]
+
+["test_resume.py::ParentGuardChildStepTest"]
+verdict = "exempt"
+reason = "it checks that the programs of Python's own test suite end with the process that started them"
+
+["test_resume.py::ParentGuardLostControllerTest"]
+verdict = "exempt"
+reason = "it checks that the programs of Python's own test suite end with the process that started them"
+
+# ------------------------------------------------------------------------------- test_notifications_wiring.py
+
+["test_notifications_wiring.py::FinishedJobWiringTest"]
+verdict = "mirrored"
+reason = "what a step sends to a hub on the loopback: the end of the step and the plan once, a kind that is off and one that is louder, a blocker for a job that fails, and for the same gate a second time the same identity (the number of the notice) and text, which the hub answers as known"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-notices-step",
+    "rust/parity/components/controller/cases/c24c2-notices-gate",
+]
+
+["test_notifications_wiring.py::NoSideEffectTest"]
+verdict = "mirrored"
+reason = "a hub that answers 500, an address where nothing listens and a hub that never answers: the exit code and the record of the job are those of the step without a hub, line for line but the digest of the settings and the lines of the notices"
+evidence = ["rust/parity/components/controller/cases/c24c2-notices-unheard"]
+
+["test_notifications_wiring.py::ObservationTest"]
+verdict = "mirrored"
+reason = "a step on the branch of the milestone adopts it and keeps what it saw with the gate that it found, which the commands that show it leave out; a bind on the trunk keeps nothing"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-branch-adopted",
+    "rust/parity/components/controller/cases/c15c-bind",
+]
+
+["test_notifications_wiring.py::GateStreakTest"]
+verdict = "mirrored"
+reason = "the count of a gate goes on when its code changes and stays when it does not, the write adds no event, and nothing is written without something seen, for an ended record or without a record"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-gates-repeat",
+    "rust/parity/components/controller/cases/c15c-later",
+    "rust/parity/components/controller/cases/c15c-inactive",
+    "rust/parity/components/controller/cases/c15c-matrix-branch",
+    "rust/parity/components/controller/cases/c24c2-notices-branch",
+]
+
+["test_notifications_wiring.py::RunsTextTest"]
+verdict = "mirrored"
+reason = "the attempt of a run of the release is in its text, so that a second run is another one"
+evidence = ["rust/parity/components/controller/cases/c15b-release-wait"]
+
+# ---------------------------------------------------------------------------------- test_usage_record_job.py
+
+["test_usage_record_job.py::ScanKeepsRolloutFiguresTest"]
+verdict = "mirrored"
+reason = "each rollout is kept once with its last figures, one without figures keeps none, and what Claude thought is the sum over its attempts, or unknown when one of them does not say it"
+evidence = [
+    "rust/parity/components/controller/cases/c17b-rollouts",
+    "rust/parity/components/controller/cases/c17b-rollouts-random",
+    "rust/parity/components/controller/cases/c12a-rollout-last-usage",
+    "rust/parity/components/controller/cases/c12a-reasoning-missing",
+    "rust/parity/components/controller/cases/c17d-claude-ends",
+    "rust/parity/components/controller/cases/c21e-review-evidence",
+]
+
+["test_usage_record_job.py::WorkerRecordTest"]
+verdict = "mirrored"
+reason = "the record of a step has the figures of its telemetry, and what the worker thought is the sum over its two results, or unknown; a job that fails after its result and one that prints nothing have both blocks. Figures that cannot be computed give the other key, and the step ends as it does without them; Python makes its own function fail for that, the case has costs that are too large"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-usage-step",
+    "rust/parity/components/controller/cases/c23d-step-ends",
+    "rust/parity/components/controller/cases/c23d-step-first",
+    "rust/parity/components/controller/cases/c21f-figures",
+]
+
+["test_usage_record_job.py::FailureBoundaryTest"]
+verdict = "mirrored"
+reason = "a review whose figures cannot be computed has the reason in place of them, and every other key of its record, its evidence and its log are those of the same review with figures; Python makes its own function fail for that, the case has a figure that is too large. The second test sends Python's exception for a Ctrl-C through a helper, and has no counterpart: here a Ctrl-C is no error that a function could catch"
+evidence = ["rust/parity/components/controller/cases/c24c2-usage-review"]
+
+["test_usage_record_job.py::CodexReviewRecordTest"]
+verdict = "function-covered"
+reason = "the record of what a review by Codex used, at each end in which an attempt ran, and none for a job that ended before one; Python gives the launch of its tests the figures, so the cases give them to the function of the job. An error of Python itself after the start has no counterpart: its nearest is a start that is refused"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c21j-review-outcomes",
+    "rust/parity/components/controller/cases/c21j-review-after-start",
+    "rust/parity/components/controller/cases/c21j-review-ctrl-c",
+    "rust/parity/components/controller/cases/c21j-review-not-started",
+    "rust/parity/components/controller/cases/c21f-review-usage",
+]
+
+["test_usage_record_job.py::ClaudeReviewRecordTest"]
+verdict = "function-covered"
+reason = "the record of what a review by Claude used: its figures and what it thought, unknown when it does not say it, every figure unknown for a run without a result, and the other key when the reading fails"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-claude",
+    "rust/parity/components/controller/cases/c21f-review-usage",
+    "rust/parity/components/controller/cases/c17d-claude-ends",
+]
+
+# ------------------------------------------------------------------------------------------------ test_cli.py
+
+["test_cli.py::LockErrorCliTest"]
+verdict = "mirrored"
+reason = "a lock that cannot be taken while nobody holds it: a step, a resume and a job that is given up each end with 20 and the error of the lock, for a folder of Git that cannot be opened; a lock call that fails is the test of src/lock.rs, because no file system of a test makes one"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-lock-fails",
+    "rust/parity/components/controller/cases/c2-lifecycle-open-failed",
+    "rust/crates/workflow-controller/src/lock.rs",
+]
+
+["test_cli.py::NotificationsCommandTest"]
+verdict = "function-covered"
+reason = "the table and the test notice, as whole commands; a second test is a new event, a test writes nothing under the runtime root and one that every attempt fails exits 3 (tests/cli_notifications.rs). Left out: a check of the wording of Python's own guide"
+evidence = [
+    "rust/parity/components/controller/cases/c23a-notifications-configured",
+    "rust/parity/components/controller/cases/c23a-notifications-configured-json",
+    "rust/parity/components/controller/cases/c23a-notifications-disabled",
+    "rust/parity/components/controller/cases/c23a-notifications-nothing",
+    "rust/parity/components/controller/cases/c23a-notifications-events",
+    "rust/parity/components/controller/cases/c23a-notifications-test-sent",
+    "rust/parity/components/controller/cases/c23a-notifications-test-rejected",
+    "rust/parity/components/controller/cases/c23a-notifications-test-conflict",
+    "rust/parity/components/controller/cases/c23a-notifications-test-failed",
+    "rust/parity/components/controller/cases/c23a-notifications-test-nothing",
+    "rust/parity/components/controller/cases/c23a-notifications-test-disabled",
+    "rust/parity/components/controller/cases/c23a-notifications-test-kill-switch",
+    "rust/parity/components/controller/cases/c23a-notifications-test-type-off",
+    "rust/parity/components/controller/cases/c24c2-notices-table",
+    "rust/crates/workflow-controller/tests/cli_notifications.rs",
+]
+
+["test_cli.py::VersionFlagTest"]
+verdict = "function-covered"
+reason = "the lines of a release, and a program that cannot say what it is still answers; the texts of each kind of installation are c3-describe-runtime. Left out: the source checkout and the editable installation of Python, which a program that is installed is not"
+evidence = [
+    "rust/parity/components/controller/cases/c23a-version-no-self-copy",
+    "rust/parity/components/controller/cases/c3-describe-runtime",
+    "rust/crates/workflow-controller/src/cli/tests.rs",
+    "rust/crates/workflow-controller/tests/cli_notifications.rs",
+]
+
+["test_cli.py::FollowSourceCheckoutTest"]
+verdict = "function-covered"
+reason = "without the option for it, `follow` finds the runtime root that a failed step used, tells its last run and replays it, and writes nothing. Left out: that this root is the one of a source checkout, which a program that is installed does not have"
+evidence = ["rust/parity/components/controller/cases/c24c2-follow-last-run"]
+
+# ---------------------------------------------------------------------------- test_functional_enforcement.py
+
+["test_functional_enforcement.py::FakeSandboxEmulationTests"]
+verdict = "exempt"
+reason = "it checks the fake sandbox of Python's own test suite; the settings that it is given are c16b-settings, c16b-write-denies and c16b-read-denies"
+
+["test_resume.py::SupervisorLockScopeTest"]
+verdict = "function-covered"
+reason = "A `resume` that comes while the Workflow judges an ended job is refused and leaves the record as it is. Not shown: one between the moment a job is left to its processes and the write of that; no scene can hold a command there, and that the lock is held until then is only read."
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-lost-ending",
+    "rust/parity/components/controller/cases/c21f-supervise-lock",
+    "rust/parity/components/controller/cases/c21f-supervise-detach",
+]

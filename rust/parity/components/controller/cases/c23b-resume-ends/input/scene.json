@@ -1,0 +1,16 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "no job", "calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+  {"note": "every kind", "records": {"c23b-a": {"base": "planned", "set": {}}, "c23b-b": {"base": "launched", "set": {}}, "c23b-c": {"base": "completed", "set": {}}, "c23b-d": {"base": "finished", "set": {}}, "c23b-e": {"base": "review", "set": {}}, "c23b-f": {"base": "functional", "set": {}}, "c23b-g": {"base": "planned", "set": {"target_repo": "$root/other"}}, "c23b-h": {"base": "completed", "set": {"status": "FAILED"}}, "c23b-i": {"base": "completed", "set": {"status": "GATE_BLOCKED"}}}, "calls": [["resume", "repo"], ["--json", "resume", "repo"], ["status"]]},
+  {"note": "every kind, as JSON", "records": {"c23b-a": {"base": "planned", "set": {}}, "c23b-b": {"base": "launched", "set": {}}, "c23b-c": {"base": "completed", "set": {}}, "c23b-d": {"base": "finished", "set": {}}, "c23b-e": {"base": "review", "set": {}}, "c23b-f": {"base": "functional", "set": {}}, "c23b-g": {"base": "planned", "set": {"target_repo": "$root/other"}}, "c23b-h": {"base": "completed", "set": {"status": "FAILED"}}, "c23b-i": {"base": "completed", "set": {"status": "GATE_BLOCKED"}}}, "calls": [["--json", "resume", "repo"], ["resume", "repo"]]},
+  {"note": "one that finishes", "records": {"c23b-a": {"base": "completed", "set": {}}}, "calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+  {"note": "one that was interrupted before", "records": {"c23b-a": {"base": "completed", "set": {"status": "INTERRUPTED"}}}, "calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+  {"note": "one that never started", "records": {"c23b-a": {"base": "planned", "set": {}}}, "calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+  {"note": "keys of its usage", "records": {"c23b-a": {"base": "completed", "set": {"usage_record": {"json": {"input": 1}}}}, "c23b-b": {"base": "completed", "set": {"usage_record_failed": "RuntimeError: x"}}}, "calls": [["--json", "resume", "repo"]]},
+  {"note": "logs that nobody reads", "records": {"c23b-a": {"base": "launched", "set": {}}, "c23b-b": {"base": "launched", "set": {}}, "c23b-c": {"base": "finished", "set": {}}}, "files": {"rt/jobs/c23b-a/events.jsonl": "{\"v\": 1, \"seq\": 99}\n", "rt/jobs/c23b-b/events.jsonl": "{\"v\": 1, \"seq\": 99}\n", "rt/jobs/c23b-c/events.jsonl": "{\"v\": 1, \"seq\": 99}\n"}, "sh": "mkdir -p rt/runs; mkfifo rt/runs/r1.json", "calls": [["resume", "--abandon", "c23b-b", "repo"], ["resume", "repo"]]},
+  {"note": "one that failed", "records": {"c23b-a": {"base": "completed", "set": {"worker_outcome": "FAILURE"}}}, "calls": [["resume", "repo"], ["--json", "resume", "repo"]], "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+  {"note": "an invalid end", "records": {"c23b-a": {"base": "completed", "set": {}}}, "calls": [["resume", "repo"], ["--json", "resume", "repo"]], "flow": {"reconcile": [{"result": {"class": "invalid", "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}]}}]}},
+  {"note": "from a folder below", "records": {"c23b-a": {"base": "completed", "set": {}}}, "calls": [["resume", "repo/docs"]]}
+ ]
+}

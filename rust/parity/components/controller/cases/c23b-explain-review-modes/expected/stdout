@@ -1,0 +1,263 @@
+== no reviewer
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: auto (from default), plan stage
+  the next step stops at the ordinary gate for an external verdict
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "review_mode": {"mode": "auto", "source": "default", "stage": "plan", "choice": "gate", "harness": null, "lowered": false}}
+exit 0
+$ explain --review-mode manual repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: manual (from cli), plan stage
+  the next step stops at the ordinary gate for an external verdict
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ explain --review-mode auto repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: auto (from cli), plan stage
+  the next step stops at the ordinary gate for an external verdict
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ explain --review-mode single-provider repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: single-provider (from cli), plan stage
+  the next step stops at review_mode_unavailable: review.mode is single-provider, but the Workflow does not report the plan stage's plan_approval.require lowered (a same-provider approval is refused at APPROVE unless the policy lowered distinct_reviewer_models). Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ explain --review-mode cross-model repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: cross-model (from cli), plan stage
+  the next step stops at review_mode_unavailable: review.mode is cross-model, but reviewer.harness is unset: there is no distinct provider to ask. Set reviewer.harness to a distinct provider's harness (codex), or choose --review-mode manual (or the review.mode setting)
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+== a reviewer
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: auto (from default), plan stage
+  the next step runs the codex review
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "review_mode": {"mode": "auto", "source": "default", "stage": "plan", "choice": "review", "harness": "codex", "lowered": false}}
+exit 0
+$ explain --review-mode manual repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: manual (from cli), plan stage
+  the next step stops at the ordinary gate for an external verdict
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ explain --review-mode auto repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: auto (from cli), plan stage
+  the next step runs the codex review
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ explain --review-mode single-provider repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: single-provider (from cli), plan stage
+  the next step stops at review_mode_unavailable: review.mode is single-provider, but the Workflow does not report the plan stage's plan_approval.require lowered (a same-provider approval is refused at APPROVE unless the policy lowered distinct_reviewer_models). Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ explain --review-mode cross-model repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: cross-model (from cli), plan stage
+  the next step runs the codex review
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+== a mode of the settings
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: single-provider (from file), plan stage
+  the next step stops at review_mode_unavailable: review.mode is single-provider, but the Workflow does not report the plan stage's plan_approval.require lowered (a same-provider approval is refused at APPROVE unless the policy lowered distinct_reviewer_models). Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "review_mode": {"mode": "single-provider", "source": "file", "stage": "plan", "choice": "refused", "harness": null, "lowered": false, "reason": "review.mode is single-provider, but the Workflow does not report the plan stage's plan_approval.require lowered (a same-provider approval is refused at APPROVE unless the policy lowered distinct_reviewer_models). Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review."}}
+exit 0
+== a model that nobody declared
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: auto (from default), plan stage
+  the next step runs the codex review
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "review_mode": {"mode": "auto", "source": "default", "stage": "plan", "choice": "review", "harness": "codex", "lowered": false}}
+exit 0
+== a lowered policy
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+  evidence: verify gate_policy: warn: gate-lowering event: the adoption ab12 (commit cd34) lowers plan_approval.require
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: auto (from default), plan stage
+  the next step runs the claude review, lowered policy: labelled review.lowered
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption ab12 (commit cd34) lowers plan_approval.require"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "review_mode": {"mode": "auto", "source": "default", "stage": "plan", "choice": "review", "harness": "claude", "lowered": true}}
+exit 0
+$ explain --review-mode manual repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+  evidence: verify gate_policy: warn: gate-lowering event: the adoption ab12 (commit cd34) lowers plan_approval.require
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: manual (from cli), plan stage
+  the next step stops at the ordinary gate for an external verdict
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ explain --review-mode auto repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+  evidence: verify gate_policy: warn: gate-lowering event: the adoption ab12 (commit cd34) lowers plan_approval.require
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: auto (from cli), plan stage
+  the next step runs the claude review, lowered policy: labelled review.lowered
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ explain --review-mode single-provider repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+  evidence: verify gate_policy: warn: gate-lowering event: the adoption ab12 (commit cd34) lowers plan_approval.require
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: single-provider (from cli), plan stage
+  the next step runs the claude review, lowered policy: labelled review.lowered
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ explain --review-mode cross-model repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+  evidence: verify gate_policy: warn: gate-lowering event: the adoption ab12 (commit cd34) lowers plan_approval.require
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: cross-model (from cli), plan stage
+  the next step stops at review_mode_unavailable: review.mode is cross-model, but reviewer.harness is unset: there is no distinct provider to ask. Set reviewer.harness to a distinct provider's harness (codex), or choose --review-mode manual (or the review.mode setting)
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+== a brief in the repository
+$ --settings repo/.git/s.json explain repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: auto (from default), plan stage
+  the next step runs the codex review
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+stderr workflow-controller: warning: <ROOT>/repo/.git/s.json lies inside the repository under review; its reviewer.brief is ignored and the built-in brief is used
+exit 0
+$ --settings repo/.git/s.json --json explain repo
+{"observed_phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "review_mode": {"mode": "auto", "source": "default", "stage": "plan", "choice": "review", "harness": "codex", "lowered": false}}
+stderr workflow-controller: warning: <ROOT>/repo/.git/s.json lies inside the repository under review; its reviewer.brief is ignored and the built-in brief is used
+exit 0
+== a brief of the user
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 14: disposition external_gate, action plan.review.external
+  evidence: protocol row 14: awaiting_external_review (external_gate)
+reason: AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review
+review mode: auto (from default), plan stage
+  the next step runs the codex review
+human gate -- what is required: awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "review_mode": {"mode": "auto", "source": "default", "stage": "plan", "choice": "review", "harness": "codex", "lowered": false}}
+exit 0

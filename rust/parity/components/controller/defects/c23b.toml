@@ -1,0 +1,27 @@
+[[defect]]
+id = "DIV-CONTROLLER-CLI-DROPPED-RELEASES"
+kind = "divergence"
+description = "D-031: a target of Workflow 2.5.1 or 2.6.0, which has no orchestration protocol. `inspect`, `explain`, `resume` and `resume --abandon` refuse it by name with exit code 20 and name the way out, an update of the target; no job record is touched. Python shows and judges such a target by its own tables, gives a job up and ends it. `status` and `follow` do not read the installation and are the same."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c23b-dropped-releases"]
+
+[[defect]]
+id = "DIV-CONTROLLER-CLI-RECORD-SURROGATES"
+kind = "divergence"
+description = "D-006: a job record with a lone surrogate. `status` counts it and does not show it, `inspect` does not show it, and `explain` lists it as a pending file that this Controller does not read, to be removed by hand. Python shows the job in all three."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c23b-only-python-reads-surrogates"]
+
+[[defect]]
+id = "DIV-CONTROLLER-CLI-RECORD-NESTING"
+kind = "divergence"
+description = "D-011: a job record nested deeper than 1000 levels. `status` counts it and does not show it, `inspect` does not show it, and `explain` lists it as a pending file that this Controller does not read, to be removed by hand. Python shows the job in all three."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c23b-only-python-reads-nesting"]
+
+[[defect]]
+id = "DIV-CONTROLLER-RARE-VIEWS"
+kind = "divergence"
+description = "D-009: three rare views. A Ctrl-C while `follow` replays a log ends it when the log is read, a few seconds later for hundreds of megabytes, where Python ends at once. For a damaged run record with an empty repository name `status` names `follow .`, where Python leaves the name out. With a TZ of 24 hours from UTC a time is shown as a date with its epoch, where Python shows the epoch only. No case shows them."
+link = "docs/rust-port/DECISIONS.md"
+cases = []

@@ -1,0 +1,52 @@
+{
+  "id": "shipped-refuse-no-repo",
+  "kind": "cli",
+  "note": "A folder that is in no repository.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"mkdir\", \"plain\"]",
+      "--discard",
+      "rt/identity.json",
+      "--then",
+      "[\"--runtime-dir\", \"rt\", \"--json\", \"inspect\", \"plain\"]",
+      "--program",
+      "7",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--runtime-dir",
+      "rt",
+      "inspect",
+      "plain"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"mkdir\", \"plain\"]",
+      "--discard",
+      "rt/identity.json",
+      "--then",
+      "[\"--runtime-dir\", \"rt\", \"--json\", \"inspect\", \"plain\"]",
+      "--program",
+      "1",
+      "--",
+      "{RUST_TARGET}/workflow-controller",
+      "--runtime-dir",
+      "rt",
+      "inspect",
+      "plain"
+    ]
+  },
+  "cwd_tree": true
+}

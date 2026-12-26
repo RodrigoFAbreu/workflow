@@ -1,0 +1,807 @@
+# The classes of test_job.py, test_review_job.py, test_protocol_job.py and test_protocol_outcome.py that were still open: how one
+# step starts, runs and is recorded. Most of them were proven by the cases of c21a to c21m and c23d; this file says by which,
+# test by test, and the `c24c1-*` cases run what was missing as whole commands (`step`, `resume`) on both sides.
+# `tools/gen_c24c1_cases.py` makes them.
+#
+# Case names below have no prefix when they are `c24c1-*`; others are written whole. "x / y" is the run y of the case x.
+# R: is a Rust test under rust/crates/workflow-controller/tests/.
+#
+# Three things hold for many tests here:
+# - test_job.py builds a target without the protocol (Workflow 2.5.1 and 2.6.0), which is not ported (D-031). Where a test is
+#   about the record, the launch, the locks or the log, the same is shown on a target with the protocol. Where it is about
+#   what the old table decides at a phase, the test is named as dropped in the reason of its class.
+# - A whole step hides the events of the supervision, because their number differs from run to run. step-drain and step-waits
+#   say what they have in common: the order of the kinds, the states, the numbering, and that the record and the log agree.
+# - Python's tests stop a step between two writes with a spy. A case stops the Controller at a reading of the clock instead
+#   (c21m-step-lost), or lets the worker wait (step-second).
+#
+# Left without full proof, each said in the reason of its class:
+# - A step that is refused because the launch has no route for its action (WorkerRouteTest): with the protocol an unknown action
+#   is a gate before a route is asked for. The refusal of the function is c21e-worker-route.
+# - A task for the user alone that reaches the launch (WorkerNotStartedTest): with the protocol such an action is a gate. The
+#   refusal of the launch is c13-user-only-refused, and the class is `function-covered`.
+# - A declined decision at a step (JobEventLogPathTest, NoLaunchRecordTest): only the old table declines. Its record and its one
+#   event are c21b-no-launch.
+# - A Ctrl-C between a write and its event (JobEventLogPathTest, TelemetryCompletionTest): Rust has no such moment (D-034).
+# - A launch that never tells a state (WorkerStatePersistenceTest): a double of Python's `worker.launch`.
+# - The rule that prose findings are refused (VerdictFormatIngestTest) is the Workflow's; the Controller's part is that it
+#   gives the verdict unchanged and records what the Workflow answers, and the class is `function-covered`.
+# - That the lock of the supervisor is held when the event of a detach is written (DrainDetachJobTest).
+# - Figures that cannot be made at the end of a step (TelemetryCompletionTest): shown at the end of a job that resume took up.
+# - Two whole steps with a server at one wait for a review (ReviewWaitLiveUpgradeTest), a new job and the old one after another
+#   release in one scene (IdentityRecheckTest), and explain before the step that it foretells (ThePreLaunchStopsTest): each half
+#   is shown alone.
+#
+# Test method | Case
+#
+# test_job.py::NoActionClassTest
+# test_legacy_ready_returns_decision_no_record | dropped: the phase is of the old table
+# test_milestone_complete_returns_decision_no_record | c21m-step-stop / the milestone is complete; c23d-step-stops / complete
+#
+# test_job.py::NoLaunchRecordTest
+# test_gate_phase_writes_gate_blocked_no_worker_spawned | c21m-step-stop / a person decides; c23d-step-stops / a person decides
+# test_implementing_without_a_current_plan_approval_writes_gate_blocked | dropped: the gate of the old table
+# test_declined_phase_writes_declined_no_worker_spawned | dropped: only the old table declines; c21b-no-launch has the record
+# test_pending_handoff_writes_handoff_pending_no_worker_spawned | c21m-step-stop / a newer Controller waits; c23d-handoff-waits
+#
+# test_job.py::LaunchPathTest
+# test_launched_record_present_on_disk_before_worker_starts | c21m-step-lost / before the start
+# test_an_ordinary_launch_is_the_bare_command_with_a_null_addendum | c21m-step-claude / nothing else is given
+# test_write_sequence_prefix_is_planned_launched_completed | c21m-step-lost, each run; R:job_step.rs a_worker_of_claude
+# test_the_second_launched_write_adds_only_the_worker_process | c21m-step-lost / before the start, the worker runs; step-drain
+#   (the worker leads its group, and its anchor is another process)
+# test_planned_flush_carries_and_omits_the_right_fields | c21m-step-lost / before the record is there
+# test_launched_flush_adds_only_expected_transition | c21m-step-lost / before the start
+# test_completed_record_contains_every_schema_field_cp6_owns | c21m-step-lost / the worker has ended; c21m-step-claude
+# test_controller_runtime_block_carries_every_field | c21m-step-claude; c21b-no-launch, c21b-blocks
+# test_controller_source_identity_recorded_from_identity_including_worktree_none_commit | c21m-step-claude; c21b-blocks
+#
+# test_job.py::BootstrapRowSevenTest
+# four tests of a step without a work item | c21m-step-claude / the first milestone (no work item, the phase that stands for
+#   none, no item before it, all 19 fields of the state before); c23d-step-first. Python's old table expects one phase after it,
+#   and fails a worker that left the state as it was; with the protocol the list of phases is empty and the Workflow's answer
+#   decides (c21m-step-claude-ends).
+# test_no_phase_reader_refuses_null_and_bare_none_string | R:decision.rs
+#   test_reader_refuses_null_bare_none_string_and_unrecognised_strings
+#
+# test_job.py::DefaultPermissionModeTest | c21m-step-claude; c23d-options / a permission mode
+#
+# test_job.py::WorkerRouteTest
+# test_the_planned_flush_records_the_route_and_every_later_write_keeps_it | c21m-step-lost; c21m-step-claude / the first milestone
+# test_each_role_reaches_the_record_and_the_worker_argv | step-routes; c21e-worker-route for the two roles that record a review
+# test_the_sources_name_the_winning_level | step-route-sources; c21e-worker-route
+# test_an_unroutable_action_writes_no_record_and_launches_nothing | c21e-worker-route for the refusal; see above
+#
+# test_job.py::InProcessConcurrencyTest
+# test_a_second_step_refuses_with_exit_45_and_launches_nothing | step-second / the worker runs
+# test_the_second_step_waits_for_a_delayed_spawn_flush | step-second / the worker runs: the wait is the test's own
+# test_a_sigstopped_worker_counts_as_active_and_its_exit_releases_the_lock | step-second / the worker is stopped
+#
+# test_job.py::WorkerNotStartedTest
+# test_a_nonexistent_claude_bin_is_worker_launch_error_and_a_failed_record | c21m-step-not-started / there is no such program;
+#   step-again / after a program that is not there
+# test_a_user_only_task_is_user_only_command_error_and_a_failed_record | c21m-step-not-started / a command for the user alone;
+#   c13-user-only-refused. With the protocol such a task is a gate before a launch, so neither shows a FAILED record with
+#   UserOnlyCommandError: the record of a launch that is refused is shown for the program that is not there alone
+#
+# test_job.py::PendingJobReconciliationRefusalTest | c21f-pending-records, c21f-pending-files for each text; c23d-step-pending,
+#   c21m-step-refused, c21m-step-odd and step-again (a folder of jobs that were given up, a folder with the name of a record)
+#   for the step that launches nothing
+#
+# test_job.py::BaseVersionPlannedRecordTest | step-again / a planned job of a Controller before the protocol: refused by name and
+#   status, resume, and a step that goes on; c23d-step-pending / several; c21l-old-records
+# test_job.py::SpawnFlushFailureTest | c21m-step-flush / the record, when the worker of Claude has started; R:worker_launch.rs
+#   test_on_spawn_oserror_..., test_on_spawn_failure_kills_the_whole_group_... (the group is ended and waited for before the error)
+#
+# test_job.py::CtrlCTest
+# test_the_interrupt_names_the_worker_and_propagates | c21m-step-ctrl-c / while the worker runs; c23d-run-ctrl-c / in a step
+# test_an_interrupt_during_the_group_drain_says_the_worker_exited | c21m-step-ctrl-c / while its last processes are waited for
+# test_an_interrupt_before_the_flush_prints_nothing | c21m-step-ctrl-c / while the Workflow decides
+#
+# test_job.py::UnboundedDefaultTimeoutTest | c23a-settings-show-missing for the default; R:job_rules.rs a_step_gives_its_worker_
+#   the_time_limit_that_it_was_given_and_no_other; R:worker_launch.rs test_timeout_none_waits_... with its control. No case waits
+#   longer than a limit that a step could have added: the test reads the source instead.
+#
+# test_job.py::ProseOverStateTest
+# test_a_success_claim_over_an_unchanged_state_fails | c21m-step-claude-ends / the Workflow says that the state is not valid,
+#   the Workflow sees no progress: the worker says no more than "done" in both, and the Workflow's answer decides. The first is
+#   FAILED; the second is FINISHED without progress, where Python's test on the old table expects FAILED
+# test_worker_result_prose_feeds_only_the_report | R:job_rules.rs: the same scan over the source of this crate
+#
+# test_job.py::StreamingJobTest
+# test_worker_streams_is_in_the_first_launched_flush_before_spawn | c21m-step-lost / before the start; c21m-step-claude
+# test_a_stream_file_creation_failure_is_worker_not_started | c21m-step-not-started / a folder is in the way of a stream
+# test_a_same_group_descendant_is_drained_visibly_and_verification_waits_for_it | step-drain / one that ends by itself;
+#   R:worker_launch.rs test_a_same_group_descendant_...
+# test_a_timeout_during_the_drain_is_interrupted_with_the_real_exit_code | step-drain / the time is over meanwhile;
+#   R:worker_launch.rs test_a_timeout_during_the_drain_...
+# test_a_drain_line_stderr_oserror_does_not_end_the_group | step-drain / nobody reads what is told: the job is finished. The
+#   command ends with 120 on both sides, because Python cannot write its stderr at the end; the test calls no command
+# test_the_supervisor_lock_is_held_from_the_launched_write_to_the_terminal_flush | c21m-step-claude (the locks at each call of
+#   the Workflow); c21c-supervisor-lock
+# test_a_setsid_descendant_is_owned_and_waited_for_and_the_next_step_proceeds | step-again / after a worker that left a process
+#   of its own; c23d-step-left-process; R:worker_launch.rs test_a_setsid_descendant_is_owned_and_waited_for
+#
+# test_job.py::JobEventLogPathTest
+# test_a_failed_verification_appends_each_write_in_order | step-events / a failed job: the kinds in order, the numbers, the
+#   process and the offset of the record
+# test_a_declined_decision_is_one_declined_event | c21b-no-launch / declined; see above
+# test_a_pending_handoff_is_one_handoff_pending_event | c21m-step-stop / a newer Controller waits
+# test_worker_not_started_follows_planned | c21m-step-not-started / there is no such program
+# test_a_stream_file_failure_is_worker_not_started_after_planned | c21m-step-not-started / a folder is in the way of a stream
+# test_a_record_without_event_seq_starts_at_one_and_stays_valid | c21b-persist / a new record (no number), event_seq null; that
+#   such a record is valid: c21l-old-records and step-again, where resume takes one
+# test_a_keyboard_interrupt_from_the_append_propagates_after_the_record_write | none (D-034)
+#
+# test_job.py::JobEventLogVerifiedPathTest | step-events / a finished job; c21m-step-stop / a person decides
+#
+# test_job.py::WorkerEventBestEffortTest
+# test_worker_exited_follows_worker_spawned_and_precedes_completed | step-drain / one that ends by itself
+# test_a_failing_worker_exited_append_changes_nothing | step-events / it cannot be written from the first state of the worker to
+#   its end: the job is finished, one warning, and the numbers go on after the missing ones; c21b-persist-failures. More than the
+#   one event is missing, because a case cannot make one write fail
+# test_a_failing_worker_spawned_append_neither_kills_nor_changes_the_job | c21m-step-flush / the events, when it has started:
+#   every event from then on fails. That a value which is no JSON does the same has no counterpart: Rust writes typed values
+#
+# test_job.py::WorkerStatePersistenceTest
+# test_a_waiting_worker_is_persisted_launched_through_each_state | step-waits: the record while the worker waits (LAUNCHED, the
+#   fields of its state, the task, no offset of an end), the states in the log, and the record at the end; c21b-worker-state / a
+#   whole life has the record at each other state
+# test_a_launch_double_that_never_reports_a_state_still_completes_at_ended | c21m-step-claude-ends / it says nothing; see above
+# test_a_failing_worker_state_flush_ends_the_worker_and_propagates | c21m-step-flush / the record, when the worker of Claude
+#   has started; R:worker_launch.rs a_failed_state_change_ends_everything
+#
+# test_job.py::DrainDetachJobTest
+# test_an_unrecognised_escapee_detaches_the_job_and_the_next_step_is_refused | c21m-step-detach; c21f-supervise-detach;
+#   R:worker_supervision.rs test_an_unrecognised_daemon_detaches_after_the_drain_bound_and_ends_nothing; R:job_supervise.rs
+#   a_job_with_work_that_does_not_end_is_left_open_and_taken_up_again. That the lock of the supervisor is still held when
+#   worker_drain_detached is written is not shown
+# test_a_recognised_daemon_does_not_hold_the_job_or_the_next_one | step-drain / a daemon that is known; R:worker_supervision.rs
+#   test_a_recognised_daemon_is_excluded_and_left_running
+#
+# test_job.py::ReleaseRecheckBeforeDecisionTest | c21m-plan-preflight / a gate in front of another release, another release is
+#   installed; c21a-release-refused
+#
+# test_job.py::TelemetryCompletionTest
+# test_a_four_result_session_is_recorded_as_session_totals | step-figures / four results with every figure, with the same figures;
+#   the seconds of the worker and of the job are c21f-figures: times are not shown in a whole step
+# test_a_result_with_no_figures_records_nulls_and_problems | step-figures / a result without figures
+# test_an_injected_telemetry_failure_changes_nothing_else | c21f-supervise-worker / the figures cannot be made: the worker is a
+#   success, the record COMPLETED and the event says failed. This is the end of a job that resume took up; that a step ends so
+#   too is not shown: a stream that is gone at the end stops a step before the figures are made, on both sides
+# test_keyboard_interrupt_is_not_swallowed | c21f-figures / no stream for the missing file; the Ctrl-C is D-034
+#
+# test_protocol_job.py::ExecutedBytesBindingTest | c10-decision-decide, c10-decision-preflight; c21a-resolution-release;
+#   c21m-step-not-started / a script changed since; release-moves
+#
+# test_protocol_job.py::NativeExecutableJobTest
+# test_a_job_decided_under_the_candidate_records_the_executables_digest | native-executable / a step
+# test_an_executable_edited_with_the_record_unchanged_is_refused_as_a_protocol_error_naming_the_key | native-executable / it is
+#   edited after the target was admitted: a whole step meets the check of the installation first, and nothing is run; the
+#   error of the protocol that names the key is sweep-native-executable; the refusal of a changed digest is c21a-release-refused
+# test_a_coherent_change_of_record_and_bytes_moves_the_digest_and_is_refused | native-executable / it is replaced with its record
+#   after the target was admitted
+# test_the_drift_ending_names_the_executable_in_changed_scripts | native-executable / jobs that were decided under another one,
+#   the same, and the installation is not well
+#
+# test_protocol_job.py::IdentityRecheckTest
+# test_a_managed_script_edited_after_inspect_is_refused | c21m-plan-preflight / another script; c21a-release-refused
+# test_a_changed_describe_release_is_refused | c21a-release-refused
+# test_a_non_workflow_script_edit_is_not_refused | c21a-release-refused; release-moves / a script that is not the Workflow's
+# test_a_script_that_no_longer_answers_is_refused_as_a_changed_release | c21a-release-refused
+# test_a_release_change_between_invocations_admits_a_fresh_run_and_fails_the_old_jobs_resume | c21l-judged / another release
+#   now; c23b-resume-drift; release-moves / the next step takes the scripts as they are then. The two halves are not one scene:
+#   the new job is shown with changed scripts under the same release number, the old job with another number
+#
+# test_protocol_job.py::LoopGuardTest | c21e-loop-guard, c21e-bootstrap-loop; c23d-step-stops / two jobs without progress;
+#   step-again / three without progress
+#
+# test_protocol_job.py::OutcomesEvidenceTest
+# test_every_flow_passing_records_the_evidence_and_the_workflow_moves_on | c21k-recorded / by Claude; c21m-step-functional
+# test_a_defect_is_written_as_findings_and_the_next_decision_is_the_applier | c21k-findings / one flow. Which row follows, here and
+#   in the test before, is the answer of the Workflow, which is a stand-in in the cases
+# test_a_flow_the_tester_left_out_is_an_environment_limit_with_a_valid_log_digest | c21k-ends / a flow is left out
+# test_functional_automated_false_keeps_the_old_stop | c21k-applies; c23d-functional / the setting is off
+#
+# test_protocol_job.py::OutcomesFailureTest
+# test_identical_failure_text_at_a_new_head_is_new_findings_the_workflow_does_not_skip | c21k-findings (the head is in the text);
+#   that the Workflow refuses the same bytes twice is its own rule
+# test_an_environment_limit_is_recorded_failed_without_findings_and_stops_for_a_person | c21k-environment / no rerun, with the
+#   refused patterns in the gate; that such a run does not count towards the bound: c1b-functional-rounds-matching, where only an
+#   outcome of findings counts (another outcome stands there, not this one by name)
+# test_a_tester_cut_at_the_timeout_leaves_the_unrun_flows_as_environment | c21k-ends / the time is over
+# test_a_mixed_run_writes_findings_for_the_defect_flows_only | c21k-findings / a defect and a limit of the environment
+#
+# test_protocol_job.py::ThePreLaunchStopsTest
+# test_a_checklist_with_no_recognised_flow_stops_before_any_job_sandbox_or_reservation | c21k-stops / no flow is recognised
+# test_a_repeat_at_the_tested_head_is_unchanged_and_one_blocker_not_a_second_run | c21k-stops / unchanged
+# test_a_symlink_the_tester_plants_at_a_not_run_log_name_redirects_no_controller_write | c21k-ends / a flow is left out, and a
+#   link has the name of its log
+# test_explain_lists_the_gitignore_patterns_the_derivation_refused | c23b-explain-functional
+# test_the_round_bound_stops_the_fourth_tester_run_and_names_the_remedy | c21k-stops / the bound; c23b-explain-functional
+# test_explain_equals_what_the_step_then_does | c23b-explain-functional, c21k-forecast and c21k-stops name the same next thing for
+#   the same state; no scene runs both after each other
+#
+# test_protocol_job.py::TheRowThirtySevenNoteTest | step-addendum; R:protocol_decision.rs
+#
+# test_protocol_job.py::ReviewWaitProductionPathTest, ::BlockedDispositionProductionPathTest,
+#   ::ControllerCodedGateOverARow14DecisionTest | the record of each stop is c21m-step-stop and c23d-step-stops (a review that a
+#   person does, the item is blocked) and c23d-external (the mode asks for Claude, over the cap of its rounds); what the user is
+#   told of such a record is c21d-derive-gates. The rows that follow a verdict are the Workflow's.
+# test_protocol_job.py::ReviewWaitLiveUpgradeTest | c21d-superseded / the wait for a review: a new notice after an older one with
+#   each outcome, twice; a review wait, told as a decision before; c21d-recover-jobs. These call the notices with given records;
+#   no case has two whole steps with a server at one wait
+#
+# test_protocol_outcome.py::ClassToResultTest
+# test_no_progress_after_a_successful_worker_is_a_terminal_finished_job_with_progress_none | c21m-step-claude-ends / the Workflow
+#   sees no progress; c23d-step-ends / no progress
+# test_no_progress_loops_are_counted_by_the_guard_without_a_resume_between_steps | step-again / three without progress
+# test_progress_is_verified_and_stores_the_next_decision | c21m-step-claude / nothing else is given
+# test_an_interrupted_worker_that_progressed_is_verified | step-progress / its time is over, and the Workflow sees progress
+# test_an_interrupted_worker_that_did_nothing_is_interrupted_and_not_counted_as_finished | c21m-step-claude-ends / its time is
+#   over; c23d-options / a time limit
+# test_gate_reached_is_verified | c21a-resolution-answers; c21m-step-review-plan / it approves
+# test_a_failed_or_timed_out_worker_is_failed_and_reconcile_is_not_called | c21m-step-claude-ends / it fails, it says nothing
+#
+# test_protocol_outcome.py::InvalidAndFailingTest | c21m-step-claude-ends / the Workflow says that the state is not valid,
+#   reconcile gives an error; c21a-resolution-answers (two reasons, unchanged); step-progress / a class that nobody knows, with its
+#   name. Which state is not valid is the Workflow's rule
+#
+# test_protocol_outcome.py::ReleaseIdentityTest | release-moves; c21a-resolution-release
+#
+# test_protocol_outcome.py::CheckpointCompletionTest
+# test_a_committed_completion_is_progress | step-checkpoint / completed and committed
+# test_completion_not_committed_at_head_and_last_completed_not_committed | step-checkpoint / completed in the files only;
+#   c21a-resolution-checkpoint
+# test_head_unchanged_and_no_newly_completed_checkpoint_are_never_progress | step-checkpoint / nothing is completed, completed in
+#   the files only, and the Workflow sees no progress: the Controller adds no reason of its own to the Workflow's class
+# test_the_two_capture_details_exist_only_on_the_legacy_path | c21a-resolution-checkpoint; R:job_rules.rs
+#
+# test_protocol_outcome.py::UsageLimitTest
+# test_a_limited_worker_that_moved_nothing_is_interrupted_with_the_limit_named | c23d-limit / a step
+# test_untracked_files_do_not_count_as_progress | limit-moves / a file that Git does not know
+# test_a_moved_head_or_a_changed_tracked_file_is_failed_with_the_limit_in_its_evidence | limit-moves / a file of the repository,
+#   a commit
+# test_a_dirty_file_edited_again_is_failed_and_one_left_identical_is_interrupted | limit-moves / a change from before, left
+#   alone, changed again
+# test_index_only_progress_is_failed, test_mode_only_progress_is_failed | limit-moves / only the index, only the mode
+# test_a_changed_unmerged_blob_is_not_an_unchanged_tree_in_all_seven_statuses,
+# test_a_changed_unmerged_state_file_is_failed_live_and_on_resume_in_all_seven_statuses | limit-moves / a conflict, and other
+#   sides after it, a conflict, left alone (one status). The two end alike, because a file with a conflict is never compared: the
+#   pair shows this rule, not that a change was seen; c4-digests-odd has the seven, and c21a-resolution-limit that none can be compared
+# test_a_changed_rename_source_is_not_an_unchanged_tree | c4-digests (the source is part of the entry); c21a-resolution-limit
+# test_a_limited_worker_whose_transition_verified_is_failed_not_finished | limit-moves / the Workflow sees progress
+# test_a_record_without_a_usable_baseline_fails_closed | c21a-resolution-limit
+# test_a_malformed_fact_or_an_unlimited_failure_is_an_ordinary_failure | c21a-usage-limit-fact; c21a-resolution-limit
+# test_a_non_failure_worker_that_names_the_limit_is_not_reclassified | limit-moves / a worker that ends well all the same
+# test_resume_reconciles_a_completed_limited_job_the_same_way | c23b-resume-usage-limit; c21l-judged / the usage limit, the usage
+#   limit after a step. For a file with a conflict, resume is shown by the function that step and resume share only
+#   (c21a-resolution-limit)
+#
+# test_review_job.py::HappyPathTest | c21j-review-codex; c21m-step-external / Codex approves the plan, Codex asks for changes in
+#   the implementation. Each stage is a step of its own, not one life of an item, and the phases are those of a stand-in Workflow
+# test_review_job.py::RoundPromptWiringTest | c21j-review-codex, c21m-step-external: no file of changes, and a verified one with the
+#   round in the prompt; c17a-changes-file for a file that is not verified, by function only
+# test_review_job.py::VerdictFormatIngestTest | c21j-review-codex, c21j-review-refused-verdict: the verdict is given on unchanged and
+#   a refusal is recorded. That findings in prose are refused is the rule of the real Workflow, which no case runs here
+# test_review_job.py::VerdictEvidenceTest | review-subagents for the sub-agents at each end; c21j-review-codex, c21j-review-claude,
+#   c21j-review-refused-verdict, c21j-review-ingest, c21j-review-after-start, c21j-review-ctrl-c; review-state-lost for the figures
+#   of a reviewer of Claude in the FAILED record; c21d-facts, c21d-derive-failed,
+#   c21d-derive-finished for the sentence about them
+# test_review_job.py::RecordShapeTest | c21j-review-codex, c21b-validate-kinds, c21c-never-launched;
+#   test_observers_and_the_apply_view_skip_a_review_record is dropped: the view is of the old table
+# test_review_job.py::NotificationTest | c21j-review-outcomes / the usage limit for the record; c21d-derive-failed for the words (the
+#   gate stays open, the command to record a review by hand); c21j-review-codex for the notice of a finished one
+# test_review_job.py::LinkedAgentsCopyTest | R:review_linked_agents.rs; c17a-copy-errors
+# test_review_job.py::LinkedAgentsJobTest | c21j-review-not-started / the target's folder .agents is a link
+# test_review_job.py::FakeCodexEndToEndTest | c21j-review-codex, c21j-review-outcomes / the usage limit; c23d-external / an earlier
+#   review used it up; c21m-step-external for what is left of the folders; R:cli_step.rs
+#   a_review_that_meets_its_limit_ends_with_35
+# test_review_job.py::ReplayTest
+# test_a_killed_controller_with_the_codex_group_alive_is_resumed, test_the_credentials_are_copied_back_on_the_resume_branch,
+# test_a_verdict_the_dead_run_left_is_kept_by_the_resume_branch | c21l-external-processes / a review runs, and its Controller left
+#   everything: one scene with the process, the reservation, new credentials and a verdict, and a second resume that settles
+#   nothing; c21m-step-external / lost while it runs; c21f-pending-records for the step that is refused meanwhile
+# test_a_controller_killed_between_the_spawn_and_the_process_flush_is_still_found_by_tag | c21l-external-processes / only a process
+#   with the tag runs
+# test_a_record_that_never_launched_is_released_with_no_charge | c21l-usage / a review that was never launched
+# test_a_changed_operator_file_is_never_overwritten_by_the_resume_branch | c21l-external-reviews / the operator signed in again
+# test_an_expired_deadline_ends_the_replayed_record_incomplete | c21l-external-reviews / the time was over; c21l-external-times
+# test_abandon_uses_the_same_branch | c21l-external-processes / a review is given up while it runs; c21l-abandon-refused
+# test_a_group_that_cannot_be_judged_is_refused_not_guessed | c21l-external-processes / a review on another machine, and a process
+#   with its tag here: refused, and the process still runs. Python's test cannot tell for another reason; the refusal is the same
+
+["test_job.py::NoActionClassTest"]
+verdict = "mirrored"
+reason = "a complete milestone gives a bare decision and no record; the phase LEGACY_READY is of the table for Workflow 2.5.1 (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-stop",
+    "rust/parity/components/controller/cases/c23d-step-stops",
+]
+
+["test_job.py::NoLaunchRecordTest"]
+verdict = "mirrored"
+reason = "a gate and a waiting handoff write one record and start no worker; the two tests of what the old table gates and declines are not ported (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-stop",
+    "rust/parity/components/controller/cases/c23d-step-stops",
+    "rust/parity/components/controller/cases/c23d-handoff-waits",
+    "rust/parity/components/controller/cases/c21b-no-launch",
+]
+
+["test_job.py::LaunchPathTest"]
+verdict = "mirrored"
+reason = "the record at each write from PLANNED to COMPLETED, what each adds, and the launch with the bare command"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-lost",
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c24c1-step-drain",
+    "rust/parity/components/controller/cases/c21b-no-launch",
+    "rust/parity/components/controller/cases/c21b-blocks",
+    "rust/crates/workflow-controller/tests/job_step.rs",
+]
+
+["test_job.py::BootstrapRowSevenTest"]
+verdict = "mirrored"
+reason = "a step without a work item with the whole state before it, the phase that stands for none, and what its reader refuses; which phases may follow, and that no change fails the job, was the old table (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c23d-step-first",
+    "rust/crates/workflow-controller/tests/decision.rs",
+]
+
+["test_job.py::DefaultPermissionModeTest"]
+verdict = "mirrored"
+reason = "the mode auto when none is given, and a given one unchanged"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c23d-options",
+]
+
+["test_job.py::WorkerRouteTest"]
+verdict = "mirrored"
+reason = "the route from the first write on, each role in the record and on the command line, and the level that wins; a step whose action has no route is a gate with the protocol, and the refusal of the function is c21e-worker-route"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-step-routes",
+    "rust/parity/components/controller/cases/c24c1-step-route-sources",
+    "rust/parity/components/controller/cases/c21m-step-lost",
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c21e-worker-route",
+]
+
+["test_job.py::InProcessConcurrencyTest"]
+verdict = "mirrored"
+reason = "a second step while the worker runs or is stopped: 45, the worker is named, nothing is started, and the step after its end goes on"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-step-second",
+    "rust/parity/components/controller/cases/c21f-lock-workers",
+]
+
+["test_job.py::WorkerNotStartedTest"]
+verdict = "function-covered"
+reason = "a program that is not there: a failed record, 20, and the next step starts one worker. A task for the user alone is a gate with the protocol; the launch refuses it (c13-user-only-refused), but the failed record that would name this refusal cannot be reached by a step and is not shown"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-not-started",
+    "rust/parity/components/controller/cases/c24c1-step-again",
+    "rust/parity/components/controller/cases/c23d-options",
+    "rust/parity/components/controller/cases/c13-user-only-refused",
+]
+
+["test_job.py::PendingJobReconciliationRefusalTest"]
+verdict = "mirrored"
+reason = "each kind of open or unreadable job file stops a step with its text, and nothing is started; the folder of given-up jobs does not"
+evidence = [
+    "rust/parity/components/controller/cases/c21f-pending-records",
+    "rust/parity/components/controller/cases/c21f-pending-files",
+    "rust/parity/components/controller/cases/c23d-step-pending",
+    "rust/parity/components/controller/cases/c21m-step-refused",
+    "rust/parity/components/controller/cases/c21m-step-odd",
+    "rust/parity/components/controller/cases/c24c1-step-again",
+]
+
+["test_job.py::BaseVersionPlannedRecordTest"]
+verdict = "mirrored"
+reason = "a planned record of an older Controller stops a step, resume ends it, and the step goes on; that the old table then declines is not ported (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-step-pending",
+    "rust/parity/components/controller/cases/c21l-old-records",
+    "rust/parity/components/controller/cases/c24c1-step-again",
+]
+
+["test_job.py::SpawnFlushFailureTest"]
+verdict = "mirrored"
+reason = "the record cannot be written after the start: the group is ended before the error goes on, the record stays as it was, the next step is refused, and resume ends the job"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-flush",
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_job.py::CtrlCTest"]
+verdict = "mirrored"
+reason = "a Ctrl-C while the worker runs, while its group is waited for, and before anything was started"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-ctrl-c",
+    "rust/parity/components/controller/cases/c23d-run-ctrl-c",
+    "rust/crates/workflow-controller/tests/job_supervise.rs",
+]
+
+["test_job.py::UnboundedDefaultTimeoutTest"]
+verdict = "mirrored"
+reason = "no limit unless one is given: the setting is empty, a step passes on what it was given (read in the source), and a launch without a limit waits for a silent worker"
+evidence = [
+    "rust/parity/components/controller/cases/c23a-settings-show-missing",
+    "rust/parity/components/controller/cases/c24c1-step-second",
+    "rust/parity/components/controller/cases/c21m-step-claude-ends",
+    "rust/crates/workflow-controller/tests/job_rules.rs",
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_job.py::ProseOverStateTest"]
+verdict = "mirrored"
+reason = "what the worker says at its end decides nothing: the Workflow answers, and the text has the same three readers as in Python. A state that did not move is a finished job without progress with the protocol, not a failed one as in the old table (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude-ends",
+    "rust/crates/workflow-controller/tests/job_rules.rs",
+]
+
+["test_job.py::StreamingJobTest"]
+verdict = "mirrored"
+reason = "the stream files before the start, a stream that cannot be made, the wait for the group with its line and its time limit, the supervisor lock, and a process in a session of its own"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-lost",
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c21m-step-not-started",
+    "rust/parity/components/controller/cases/c24c1-step-drain",
+    "rust/parity/components/controller/cases/c24c1-step-again",
+    "rust/parity/components/controller/cases/c23d-step-left-process",
+    "rust/parity/components/controller/cases/c21c-supervisor-lock",
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_job.py::JobEventLogPathTest"]
+verdict = "mirrored"
+reason = "the events of each kind of job in order and numbered without a gap, with the last number in the record; a declined decision is c21b-no-launch only, and a Ctrl-C between a write and its event does not exist in Rust (D-034)"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-step-drain",
+    "rust/parity/components/controller/cases/c24c1-step-waits",
+    "rust/parity/components/controller/cases/c21m-step-claude-ends",
+    "rust/parity/components/controller/cases/c21m-step-stop",
+    "rust/parity/components/controller/cases/c21m-step-not-started",
+    "rust/parity/components/controller/cases/c21b-no-launch",
+    "rust/parity/components/controller/cases/c21b-persist",
+    "rust/parity/components/controller/cases/c24c1-step-events",
+    "rust/parity/components/controller/cases/c21l-old-records",
+]
+
+["test_job.py::JobEventLogVerifiedPathTest"]
+verdict = "mirrored"
+reason = "the log of a finished job in order and with its numbers, and the one event of a gate"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c21m-step-stop",
+    "rust/parity/components/controller/cases/c24c1-step-drain",
+    "rust/parity/components/controller/cases/c24c1-step-events",
+]
+
+["test_job.py::WorkerEventBestEffortTest"]
+verdict = "mirrored"
+reason = "worker_exited between the end of the worker and the wait for its group, with the processes of the record; a log that cannot be written, for a while or to the end, changes nothing of the job, and its numbers go on"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-step-drain",
+    "rust/parity/components/controller/cases/c21m-step-flush",
+    "rust/parity/components/controller/cases/c21b-persist-failures",
+    "rust/parity/components/controller/cases/c24c1-step-events",
+]
+
+["test_job.py::WorkerStatePersistenceTest"]
+verdict = "mirrored"
+reason = "a worker that waits for its own task: the record while it waits, each state in the log in order, and the end only after ENDED; the records at the other states are shown by function; a state that cannot be written ends the worker; the double of Python that tells no state has no counterpart"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-step-waits",
+    "rust/parity/components/controller/cases/c21b-worker-state",
+    "rust/parity/components/controller/cases/c21m-step-flush",
+    "rust/parity/components/controller/cases/c21m-step-claude-ends",
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_job.py::DrainDetachJobTest"]
+verdict = "mirrored"
+reason = "a process that does not end leaves the job open and stops the next step; a known daemon holds neither. That the lock of the supervisor is still held when the event of the detach is written is not shown"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-detach",
+    "rust/parity/components/controller/cases/c21f-supervise-detach",
+    "rust/parity/components/controller/cases/c24c1-step-drain",
+    "rust/crates/workflow-controller/tests/worker_supervision.rs",
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+    "rust/crates/workflow-controller/tests/job_supervise.rs",
+]
+
+["test_job.py::ReleaseRecheckBeforeDecisionTest"]
+verdict = "mirrored"
+reason = "another release before the decision: the gate or the close-out of the preflight is named and not recorded"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-plan-preflight",
+    "rust/parity/components/controller/cases/c21a-release-refused",
+]
+
+["test_job.py::TelemetryCompletionTest"]
+verdict = "function-covered"
+reason = "the totals of a session with four results in the record and the event, of a result without figures, and a failure to make them that changes nothing else (shown for a job that was taken up again, not for a step); the Ctrl-C of one test is D-034"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-step-waits",
+    "rust/parity/components/controller/cases/c24c1-step-figures",
+    "rust/parity/components/controller/cases/c12a-telemetry-reductions",
+    "rust/parity/components/controller/cases/c21f-supervise-worker",
+    "rust/parity/components/controller/cases/c21f-figures",
+]
+
+["test_protocol_job.py::BlockedDispositionProductionPathTest"]
+verdict = "mirrored"
+reason = "the record of a blocked item, and that the user is told of a blocked lane"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-stop",
+    "rust/parity/components/controller/cases/c21d-derive-gates",
+]
+
+["test_protocol_job.py::ControllerCodedGateOverARow14DecisionTest"]
+verdict = "mirrored"
+reason = "a stop of the Controller's own at an external review has its code and is told as a gate of the user; a plain wait is told as a wait"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-external",
+    "rust/parity/components/controller/cases/c21m-plan-review",
+    "rust/parity/components/controller/cases/c21d-derive-gates",
+    "rust/parity/components/controller/cases/c21e-split-caps",
+]
+
+["test_protocol_job.py::ExecutedBytesBindingTest"]
+verdict = "mirrored"
+reason = "a script that changed after the admission is not decided under, and one that changed during the job fails it"
+evidence = [
+    "rust/parity/components/controller/cases/c10-decision-decide",
+    "rust/parity/components/controller/cases/c10-decision-preflight",
+    "rust/parity/components/controller/cases/c21a-resolution-release",
+    "rust/parity/components/controller/cases/c21m-step-not-started",
+    "rust/parity/components/controller/cases/c24c1-release-moves",
+]
+
+["test_protocol_job.py::IdentityRecheckTest"]
+verdict = "mirrored"
+reason = "a managed script or the release that changed since the admission is refused, as is a script that no longer answers; another file is not; a later step takes the scripts as they are then, and the job of another release fails at resume (two scenes)"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-plan-preflight",
+    "rust/parity/components/controller/cases/c21a-release-refused",
+    "rust/parity/components/controller/cases/c24c1-release-moves",
+    "rust/parity/components/controller/cases/c21l-judged",
+    "rust/parity/components/controller/cases/c23b-resume-drift",
+]
+
+["test_protocol_job.py::LoopGuardTest"]
+verdict = "mirrored"
+reason = "two jobs without progress stop a third, for each rule of the count, and a whole command counts the records that it wrote itself"
+evidence = [
+    "rust/parity/components/controller/cases/c21e-loop-guard",
+    "rust/parity/components/controller/cases/c21e-bootstrap-loop",
+    "rust/parity/components/controller/cases/c23d-step-stops",
+    "rust/parity/components/controller/cases/c24c1-step-again",
+]
+
+["test_protocol_job.py::NativeExecutableJobTest"]
+verdict = "mirrored"
+reason = "the native executable is in the record of a job, an edit or a replacement after the admission is refused, and resume names it for jobs decided under another one"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-native-executable",
+    "rust/parity/components/controller/cases/sweep-native-executable",
+    "rust/parity/components/controller/cases/c21a-release-refused",
+]
+
+["test_protocol_job.py::OutcomesEvidenceTest"]
+verdict = "mirrored"
+reason = "passed flows, findings, a flow that was left out, and the setting that is off; the rows that follow are the answers of the Workflow"
+evidence = [
+    "rust/parity/components/controller/cases/c21k-recorded",
+    "rust/parity/components/controller/cases/c21k-findings",
+    "rust/parity/components/controller/cases/c21k-ends",
+    "rust/parity/components/controller/cases/c21k-applies",
+    "rust/parity/components/controller/cases/c23d-functional",
+    "rust/parity/components/controller/cases/c21m-step-functional",
+]
+
+["test_protocol_job.py::OutcomesFailureTest"]
+verdict = "function-covered"
+reason = "findings name the tested head, a limit of the environment stops for a person (that it is no round is shown only by the count of rounds, where findings alone count), a cut at the time limit, and a mixed run"
+evidence = [
+    "rust/parity/components/controller/cases/c21k-findings",
+    "rust/parity/components/controller/cases/c21k-environment",
+    "rust/parity/components/controller/cases/c21k-ends",
+    "rust/parity/components/controller/cases/c1b-functional-rounds-matching",
+]
+
+["test_protocol_job.py::ReviewWaitLiveUpgradeTest"]
+verdict = "function-covered"
+reason = "a wait for a review is told anew after an older notice that did not arrive, not after one that did, and not twice; shown for the notices of given records, not over two whole steps"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-superseded",
+    "rust/parity/components/controller/cases/c21d-recover-jobs",
+]
+
+["test_protocol_job.py::ReviewWaitProductionPathTest"]
+verdict = "mirrored"
+reason = "the record of a wait for an external review is told as a wait, and a record without the gate of the protocol as a gate of the user"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-stop",
+    "rust/parity/components/controller/cases/c23d-step-stops",
+    "rust/parity/components/controller/cases/c21d-derive-gates",
+]
+
+["test_protocol_job.py::ThePreLaunchStopsTest"]
+verdict = "mirrored"
+reason = "what stops a test before a tester starts, the planted link, and that explain says what the step does"
+evidence = [
+    "rust/parity/components/controller/cases/c21k-stops",
+    "rust/parity/components/controller/cases/c21k-ends",
+    "rust/parity/components/controller/cases/c23b-explain-functional",
+    "rust/parity/components/controller/cases/c21k-forecast",
+]
+
+["test_protocol_job.py::TheRowThirtySevenNoteTest"]
+verdict = "mirrored"
+reason = "the writer of the checklist gets the limits of the sandbox in its task"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-step-addendum",
+    "rust/crates/workflow-controller/tests/protocol_decision.rs",
+]
+
+["test_protocol_outcome.py::CheckpointCompletionTest"]
+verdict = "mirrored"
+reason = "a completed checkpoint counts when it is committed, and only the Workflow's class makes progress; the details of the old path are named nowhere in the judgement (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-step-checkpoint",
+    "rust/parity/components/controller/cases/c21a-resolution-checkpoint",
+    "rust/crates/workflow-controller/tests/job_rules.rs",
+]
+
+["test_protocol_outcome.py::ClassToResultTest"]
+verdict = "mirrored"
+reason = "each class of the Workflow's answer with each end of the worker, and the count of jobs without progress over real steps"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude-ends",
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c23d-step-ends",
+    "rust/parity/components/controller/cases/c24c1-step-again",
+    "rust/parity/components/controller/cases/c24c1-step-progress",
+    "rust/parity/components/controller/cases/c21a-resolution-answers",
+    "rust/parity/components/controller/cases/c21m-step-review-plan",
+    "rust/parity/components/controller/cases/c23d-options",
+]
+
+["test_protocol_outcome.py::InvalidAndFailingTest"]
+verdict = "mirrored"
+reason = "a state that is not valid with its reasons, a reconcile that fails, and a class that nobody knows"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude-ends",
+    "rust/parity/components/controller/cases/c21a-resolution-answers",
+    "rust/parity/components/controller/cases/c24c1-step-progress",
+    "rust/parity/components/controller/cases/c23d-step-ends",
+]
+
+["test_protocol_outcome.py::ReleaseIdentityTest"]
+verdict = "mirrored"
+reason = "a worker that changes a script of the Workflow fails the job with one reason and no reconcile; another file does not"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-release-moves",
+    "rust/parity/components/controller/cases/c21a-resolution-release",
+]
+
+["test_protocol_outcome.py::UsageLimitTest"]
+verdict = "mirrored"
+reason = "a worker at the usage limit: nothing moved is a job to repeat, and any change of the head, the files, the index or the mode, or a file with a conflict, fails it with the limit in its evidence; resume judges the same for an unmoved and a moved head, and a conflict there is shown by function only"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-limit-moves",
+    "rust/parity/components/controller/cases/c23d-limit",
+    "rust/parity/components/controller/cases/c21a-resolution-limit",
+    "rust/parity/components/controller/cases/c21a-usage-limit-fact",
+    "rust/parity/components/controller/cases/c4-digests",
+    "rust/parity/components/controller/cases/c4-digests-odd",
+    "rust/parity/components/controller/cases/c23b-resume-usage-limit",
+    "rust/parity/components/controller/cases/c21l-judged",
+]
+
+["test_review_job.py::FakeCodexEndToEndTest"]
+verdict = "mirrored"
+reason = "a whole review with the measured use, and a limit that ends it and holds the next one"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c21j-review-outcomes",
+    "rust/parity/components/controller/cases/c23d-external",
+    "rust/crates/workflow-controller/tests/cli_step.rs",
+    "rust/parity/components/controller/cases/c21m-step-external",
+]
+
+["test_review_job.py::HappyPathTest"]
+verdict = "mirrored"
+reason = "a verdict is given to the Workflow and its next phase is recorded, for both stages in steps of their own, with the intent written before the start"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c21m-step-external",
+]
+
+["test_review_job.py::LinkedAgentsCopyTest"]
+verdict = "mirrored"
+reason = "a linked .agents is refused for each entry that is taken out, and what it links to is untouched"
+evidence = [
+    "rust/crates/workflow-controller/tests/review_linked_agents.rs",
+    "rust/parity/components/controller/cases/c17a-copy-errors",
+]
+
+["test_review_job.py::LinkedAgentsJobTest"]
+verdict = "mirrored"
+reason = "a linked .agents ends the review failed, not started, with no reservation left"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-not-started",
+]
+
+["test_review_job.py::NotificationTest"]
+verdict = "mirrored"
+reason = "a failed or incomplete review names the open gate; a finished one is no gate of the user"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-outcomes",
+    "rust/parity/components/controller/cases/c21d-derive-failed",
+    "rust/parity/components/controller/cases/c21j-review-codex",
+]
+
+["test_review_job.py::RecordShapeTest"]
+verdict = "mirrored"
+reason = "the record of a review, its validity and when it counts as never launched; the view of the applies is of the old table (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c21b-validate-kinds",
+    "rust/parity/components/controller/cases/c21c-never-launched",
+]
+
+["test_review_job.py::ReplayTest"]
+verdict = "mirrored"
+reason = "resume and abandon of a review that a lost Controller left, at each point: its process is ended, its credentials and verdict are kept, its reservation is settled once, and one that cannot be judged is refused and goes on"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-external",
+    "rust/parity/components/controller/cases/c21l-external-processes",
+    "rust/parity/components/controller/cases/c21l-external-reviews",
+    "rust/parity/components/controller/cases/c21l-external-times",
+    "rust/parity/components/controller/cases/c21l-usage",
+    "rust/parity/components/controller/cases/c21l-abandon-refused",
+    "rust/parity/components/controller/cases/c17d-verdicts",
+    "rust/parity/components/controller/cases/c21f-pending-records",
+]
+
+["test_review_job.py::RoundPromptWiringTest"]
+verdict = "mirrored"
+reason = "the file of changes and the round reach the prompt and the record; a file that is not verified is shown by function only"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c17a-changes-file",
+    "rust/parity/components/controller/cases/c21m-step-external",
+]
+
+["test_review_job.py::VerdictEvidenceTest"]
+verdict = "mirrored"
+reason = "every verdict, every sub-agent and the figures of the reviewer are in the record, however the review ends, and the user is told of the sub-agents"
+evidence = [
+    "rust/parity/components/controller/cases/c24c1-review-subagents",
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c21j-review-claude",
+    "rust/parity/components/controller/cases/c21j-review-refused-verdict",
+    "rust/parity/components/controller/cases/c21j-review-ingest",
+    "rust/parity/components/controller/cases/c21j-review-after-start",
+    "rust/parity/components/controller/cases/c21j-review-ctrl-c",
+    "rust/parity/components/controller/cases/c21d-facts",
+    "rust/parity/components/controller/cases/c21d-derive-failed",
+    "rust/parity/components/controller/cases/c21d-derive-finished",
+    "rust/parity/components/controller/cases/c24c1-review-state-lost",
+]
+
+["test_review_job.py::VerdictFormatIngestTest"]
+verdict = "function-covered"
+reason = "a verdict goes to the Workflow unchanged and its answer is recorded; that findings in prose are refused is the rule of the real Workflow, and the cases have a stand-in"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c21j-review-refused-verdict",
+]

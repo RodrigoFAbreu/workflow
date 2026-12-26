@@ -1,0 +1,146 @@
+== claude fails
+$ usage --refresh
+claude:
+  five-hour: 50% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 20% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: failed: exit 3: no turn today
+    five-hour: stored 50%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+    weekly: stored 20%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+codex:
+  five-hour: 60% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 30% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 60%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+    weekly: stored 30%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+exit 1
+changed rt/usage.json 644
+$ --json usage --refresh
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": "exit 3: no turn today", "outcome": "failed", "read": [], "windows": {"five_hour": {"observed_at": 1767322445.0, "percent": 50, "reset": false, "resets_at": 1767326645.0, "resets_at_local": "2026-01-02 04:04:05 UTC (epoch 1767326645)", "source": "test"}, "weekly": {"observed_at": 1767322445.0, "percent": 20, "reset": false, "resets_at": 1767582245.0, "resets_at_local": "2026-01-05 03:04:05 UTC (epoch 1767582245)", "source": "test"}}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 50, "resets_at": 1767326645.0, "source": "test", "stored_percent": 50}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 20, "resets_at": 1767582245.0, "source": "test", "stored_percent": 20}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": null, "outcome": "ok", "read": ["five_hour", "weekly"], "windows": {"five_hour": {"observed_at": 1767322445.0, "percent": 60, "reset": false, "resets_at": 1767326645.0, "resets_at_local": "2026-01-02 04:04:05 UTC (epoch 1767326645)", "source": "test"}, "weekly": {"observed_at": 1767322445.0, "percent": 30, "reset": false, "resets_at": 1767582245.0, "resets_at_local": "2026-01-05 03:04:05 UTC (epoch 1767582245)", "source": "test"}}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 60, "resets_at": 1767326645.0, "source": "test", "stored_percent": 60}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 30, "resets_at": 1767582245.0, "source": "test", "stored_percent": 30}}}}}
+exit 1
+changed rt/usage.json 644
+== codex fails
+$ usage --refresh
+claude:
+  five-hour: 50% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 20% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: ok
+    five-hour: stored 50%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+    weekly: stored 20%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+codex:
+  five-hour: 60% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 30% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: failed: exit 3: no turn today
+    five-hour: stored 60%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+    weekly: stored 30%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+exit 1
+changed rt/usage.json 644
+$ --json usage --refresh
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": null, "outcome": "ok", "read": ["five_hour", "weekly"], "windows": {"five_hour": {"observed_at": 1767322445.0, "percent": 50, "reset": false, "resets_at": 1767326645.0, "resets_at_local": "2026-01-02 04:04:05 UTC (epoch 1767326645)", "source": "test"}, "weekly": {"observed_at": 1767322445.0, "percent": 20, "reset": false, "resets_at": 1767582245.0, "resets_at_local": "2026-01-05 03:04:05 UTC (epoch 1767582245)", "source": "test"}}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 50, "resets_at": 1767326645.0, "source": "test", "stored_percent": 50}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 20, "resets_at": 1767582245.0, "source": "test", "stored_percent": 20}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": "exit 3: no turn today", "outcome": "failed", "read": [], "windows": {"five_hour": {"observed_at": 1767322445.0, "percent": 60, "reset": false, "resets_at": 1767326645.0, "resets_at_local": "2026-01-02 04:04:05 UTC (epoch 1767326645)", "source": "test"}, "weekly": {"observed_at": 1767322445.0, "percent": 30, "reset": false, "resets_at": 1767582245.0, "resets_at_local": "2026-01-05 03:04:05 UTC (epoch 1767582245)", "source": "test"}}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 60, "resets_at": 1767326645.0, "source": "test", "stored_percent": 60}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767322445.0, "percent": 30, "resets_at": 1767582245.0, "source": "test", "stored_percent": 30}}}}}
+exit 1
+changed rt/usage.json 644
+== no reading
+$ usage --refresh --provider claude
+claude:
+  five-hour: 50% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 20% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: no_reading: the probe's own record holds no rate limit
+    five-hour: stored 50%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+    weekly: stored 20%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+exit 1
+== a stored 99 whose window has ended
+$ usage --refresh --provider claude
+claude:
+  five-hour: 0% (threshold 85%), resets 2026-01-02 03:03:05 UTC (epoch 1767322985), read 0 s ago from test
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: no_reading: the probe's own record holds no rate limit
+    five-hour: stored 99%, window already reset, resets 2026-01-02 03:03:05 UTC (epoch 1767322985), observed 2026-01-02 03:04:05 UTC (epoch 1767323045) from test
+    weekly: no reading
+exit 1
+$ --json usage --refresh --provider claude
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": "the probe's own record holds no rate limit", "outcome": "no_reading", "read": [], "windows": {"five_hour": {"observed_at": 1767323045.0, "percent": 99, "reset": true, "resets_at": 1767322985.0, "resets_at_local": "2026-01-02 03:03:05 UTC (epoch 1767322985)", "source": "test"}, "weekly": null}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 0.0, "resets_at": 1767322985.0, "source": "test", "stored_percent": 99}, "weekly": null}}}}
+exit 1
+== no time of the stored reading
+$ usage --refresh --provider claude
+claude:
+  five-hour: 30% (threshold 85%), resets 2026-01-02 03:04:14 UTC (epoch 1767323054), read at an unknown time from None
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: failed: exit 3: no turn today
+    five-hour: stored 30%, resets 2026-01-02 03:04:14 UTC (epoch 1767323054), observed an unknown time from None
+    weekly: no reading
+exit 1
+$ --json usage --refresh --provider claude
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "refresh": {"detail": "exit 3: no turn today", "outcome": "failed", "read": [], "windows": {"five_hour": {"observed_at": null, "percent": 30, "reset": false, "resets_at": 1767323054.0, "resets_at_local": "2026-01-02 03:04:14 UTC (epoch 1767323054)", "source": null}, "weekly": null}}, "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": null, "observed_at": null, "percent": 30, "resets_at": 1767323054.0, "source": null, "stored_percent": 30}, "weekly": null}}}}
+exit 1
+== no program
+$ rm bin/claude
+$ usage --refresh --provider claude (env {'PATH': '$root/bin:/nonexistent'})
+claude:
+  five-hour: 50% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 600 s ago from test
+  weekly: 20% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 600 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: not_found: the reviewer binary 'claude' cannot be resolved
+    five-hour: stored 50%, resets 2026-01-02 04:04:05 UTC (epoch 1767326645), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+    weekly: stored 20%, resets 2026-01-05 03:04:05 UTC (epoch 1767582245), observed 2026-01-02 02:54:05 UTC (epoch 1767322445) from test
+exit 1
+== no login
+$ rm home/.claude/.credentials.json
+$ usage --refresh --provider claude
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+  refresh: failed: the operator's Claude home has no credential file
+    five-hour: no reading
+    weekly: no reading
+exit 1
+== a damaged record
+$ usage --refresh --provider claude
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   error: "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget"
+   event: "usage_record_unreadable"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: null
+   window: null

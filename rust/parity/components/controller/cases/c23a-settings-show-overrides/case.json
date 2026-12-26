@@ -1,0 +1,43 @@
+{
+  "id": "c23a-settings-show-overrides",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"r.json\", \"{\\\"schema_version\\\": 1, \\\"default\\\": {\\\"model\\\": \\\"opus\\\"}, \\\"roles\\\": {}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--timeout",
+      "77",
+      "--routing-config",
+      "r.json",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"r.json\", \"{\\\"schema_version\\\": 1, \\\"default\\\": {\\\"model\\\": \\\"opus\\\"}, \\\"roles\\\": {}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--timeout",
+      "77",
+      "--routing-config",
+      "r.json",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

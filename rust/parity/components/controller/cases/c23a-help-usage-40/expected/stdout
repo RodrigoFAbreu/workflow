@@ -1,0 +1,94 @@
+usage: workflow-controller usage
+       [-h]
+       [--provider {claude,codex,all}]
+       [--json] [--check | --wait]
+       [--reserve] [--role ROLE]
+       [--model MODEL] [--repo PATH]
+       [--run-id ID] [--renew TOKEN]
+       [--release TOKEN]
+       [--outcome {ok,not_started}]
+       [--refresh] [--stream PATH]
+       [--usage-cap PERCENT]
+       [--usage-codex-cap PERCENT]
+
+options:
+  -h, --help      show this help
+                  message and exit
+  --provider {claude,codex,all}
+                  the provider to show
+                  or gate (default:
+                  all to show, claude
+                  to gate)
+  --json          print one JSON
+                  object (also
+                  accepted before the
+                  subcommand)
+  --check         evaluate the budget
+                  once: exit 17 on a
+                  hold, else 0
+                  (reserves nothing
+                  unless --reserve)
+  --wait          wait while the
+                  budget holds, re-
+                  evaluating after
+                  each wait; exit 0
+                  only on go, 17 on a
+                  cap or when usage.ma
+                  x_wait_seconds is
+                  exhausted
+  --reserve       with --check/--wait:
+                  reserve the forecast
+                  on go and print the
+                  token
+  --role ROLE     the worker's role
+                  (selects the
+                  forecast)
+  --model MODEL   the worker's model
+                  (selects the
+                  forecast)
+  --repo PATH     the target
+                  repository (selects
+                  the repository cap
+                  and its spend)
+  --run-id ID     the run (selects the
+                  run cap and its
+                  spend)
+  --renew TOKEN   extend a
+                  reservation's lease,
+                  reviving a lapsed
+                  one
+  --release TOKEN
+                  account a
+                  reservation and
+                  release it
+  --outcome {ok,not_started}
+                  with --release:
+                  not_started releases
+                  without charging
+                  (default: ok)
+  --refresh       first re-read the
+                  provider's limit by
+                  one cheap probe call
+                  (a few tokens of
+                  your own allowance),
+                  record it, then show
+                  the view; exit 1
+                  when a probe read
+                  nothing (use
+                  --provider to probe
+                  one)
+  --stream PATH   with --release:
+                  measure the worker's
+                  stream-json output
+  --usage-cap PERCENT
+                  cap the run's Claude
+                  usage at PERCENT
+                  (default: the usage.
+                  run_cap_percent
+                  setting)
+  --usage-codex-cap PERCENT
+                  cap the run's Codex
+                  usage at PERCENT
+                  (default: the usage.
+                  codex_run_cap_percen
+                  t setting)

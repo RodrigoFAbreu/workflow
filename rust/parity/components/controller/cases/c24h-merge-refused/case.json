@@ -1,0 +1,31 @@
+{
+  "id": "c24h-merge-refused",
+  "kind": "cli",
+  "note": "A step sees the merge and is refused after it: the hub is told of the merge and of the refusal, and the refusal is the end of the step.",
+  "cwd_tree": true,
+  "timeout": 600,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/merge_notice_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/merge_notice_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

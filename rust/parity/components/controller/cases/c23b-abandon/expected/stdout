@@ -1,0 +1,231 @@
+== each status
+$ resume --abandon c23b-a repo
+c23b-a: FAILED (OperatorAbandoned; was LAUNCHED; validity=None)
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   abandoned_status: "LAUNCHED"
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c23b-a"
+   seq: 4
+   v: 1
+$ --json resume --abandon c23b-b repo
+{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 2, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-b", "observed_phase_before": "PLANNING", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FAILED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1", "transition_verified": false, "reconciliation_evidence": {"code": "OperatorAbandoned", "abandoned_status": "PLANNED", "validity": null}, "reconciled_at": "<NOW>"}
+exit 0
+changed rt/jobs/c23b-b.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "PLANNED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/events.jsonl 600
+   abandoned_status: "PLANNED"
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c23b-b"
+   seq: 2
+   v: 1
+$ resume --abandon c23b-a repo
+stderr error: `resume --abandon 'c23b-a'` refused: job c23b-a is already terminal (FAILED) -- it is history, not a pending job
+exit 20
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== a file that is no record
+$ resume --abandon c23b-a repo
+c23b-a: FAILED (OperatorAbandoned) -- the file was not a job record this Controller can read, so its target could not be read and it was abandoned for every target; its original bytes are at <ROOT>/rt/jobs/abandoned/c23b-a.json
+exit 0
+made home/.config/workflow-controller/settings.json 644
+made rt/jobs/abandoned/c23b-a.json 644
+   {
+changed rt/jobs/c23b-a.json 644
+   event_seq: 1
+   job_id: "c23b-a"
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/c23b-a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c23b-a"
+   original: "jobs/abandoned/c23b-a.json"
+   seq: 1
+   v: 1
+$ --json resume --abandon c23b-b repo
+{"schema_version": 1, "job_id": "c23b-b", "target_repo": null, "status": "FAILED", "reconciliation_evidence": {"code": "OperatorAbandoned", "original": "jobs/abandoned/c23b-b.json"}, "reconciled_at": "<NOW>", "updated_at": "<NOW>", "event_seq": 1}
+exit 0
+made rt/jobs/abandoned/c23b-b.json 644
+   []
+changed rt/jobs/c23b-b.json 644
+   event_seq: 1
+   job_id: "c23b-b"
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/c23b-b.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/events.jsonl 600
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c23b-b"
+   original: "jobs/abandoned/c23b-b.json"
+   seq: 1
+   v: 1
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 2 recorded
+  c23b-b FAILED no command (work item none): wall unknown
+  c23b-a FAILED no command (work item none): wall unknown
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+== nobody can check the worker
+$ resume --abandon c23b-a repo
+stderr error: `resume --abandon 'c23b-a'` refused without --acknowledge-unverifiable-worker: Job c23b-a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon c23b-a --acknowledge-unverifiable-worker <ROOT>/repo`.
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ resume --abandon c23b-a --acknowledge-unverifiable-worker repo
+c23b-a: FAILED (OperatorAbandoned; was LAUNCHED; validity=None); recorded worker liveness: unverifiable (acknowledged)
+exit 0
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+   worker_liveness: {"acknowledged": true, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": null, "process_basis": null, "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "recorded": {"boot_id": "b", "hostname": "other", "machine_id": "m", "pgid": 7, "pid": 7, "pid_namespace": "pid:[1]", "start_ticks": 7}, "row": "other_host", "verdict": "unverifiable"}
+made rt/jobs/c23b-a/events.jsonl 600
+   abandoned_status: "LAUNCHED"
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c23b-a"
+   seq: 4
+   v: 1
+== nobody can check it, as JSON
+$ --json resume --abandon c23b-a --acknowledge-unverifiable-worker repo
+{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FAILED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_process": {"boot_id": "b", "hostname": "other", "machine_id": "m", "pgid": 7, "pid": 7, "pid_namespace": "pid:[1]", "start_ticks": 7}, "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}, "transition_verified": false, "reconciliation_evidence": {"code": "OperatorAbandoned", "abandoned_status": "LAUNCHED", "validity": null}, "reconciled_at": "<NOW>", "worker_liveness": {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "acknowledged": true}}
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+   worker_liveness: {"acknowledged": true, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": null, "process_basis": null, "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "recorded": {"boot_id": "b", "hostname": "other", "machine_id": "m", "pgid": 7, "pid": 7, "pid_namespace": "pid:[1]", "start_ticks": 7}, "row": "other_host", "verdict": "unverifiable"}
+made rt/jobs/c23b-a/events.jsonl 600
+   abandoned_status: "LAUNCHED"
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c23b-a"
+   seq: 4
+   v: 1
+== the worker is gone
+$ resume --abandon c23b-a --acknowledge-unverifiable-worker repo
+c23b-a: FAILED (OperatorAbandoned; was LAUNCHED; validity=None); recorded worker liveness: inactive
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+   worker_liveness: {"acknowledged": false, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": "not live", "process_basis": "leader_pid_reused", "reason": "no running member of the recorded process group exists in this boot and pid namespace", "recorded": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": 1}, "row": "same_boot", "verdict": "inactive"}
+made rt/jobs/c23b-a/events.jsonl 600
+   abandoned_status: "LAUNCHED"
+   at: "<NOW>"
+   event: "abandoned"
+   job_id: "c23b-a"
+   seq: 4
+   v: 1
+process w has ended
+== the worker runs
+$ resume --abandon c23b-a repo
+stderr error: `resume --abandon 'c23b-a'` refused, and no flag overrides it: Job c23b-a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ resume --abandon c23b-a --acknowledge-unverifiable-worker repo
+stderr error: `resume --abandon 'c23b-a'` refused, and no flag overrides it: Job c23b-a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+process w runs
+== a tool still runs
+$ resume --abandon c23b-a --acknowledge-unverifiable-worker repo
+stderr error: `resume --abandon 'c23b-a'` refused, and no flag overrides it: Job c23b-a's worker has ended, but 2 process(es) it owns are still running: pid <w> (sleep 300), pid <t> (sleep 300). Wait for them, or end them (`kill <w> <t>`); then run `workflow-controller resume --abandon c23b-a <ROOT>/repo`.
+exit 45
+made home/.config/workflow-controller/settings.json 644
+process w runs
+process t runs
+== the lock is held
+$ resume --abandon c23b-a repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made home/.config/workflow-controller/settings.json 644
+process h runs
+== no such job
+$ resume --abandon c23b-a repo
+stderr error: `resume --abandon 'c23b-a'` refused: there is no job file <ROOT>/rt/jobs/c23b-a.json. JOB_ID must name a pending job file directly: the non-empty, bare stem (no '/', no NUL, not '.' or '..') of a regular file <runtime>/jobs/<JOB_ID>.json -- not a symlink, and not under jobs/abandoned/. Pending job files for <ROOT>/repo: c23b-b
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ resume --abandon ../x repo
+stderr error: `resume --abandon '../x'` refused: it is not a bare job-file stem. JOB_ID must name a pending job file directly: the non-empty, bare stem (no '/', no NUL, not '.' or '..') of a regular file <runtime>/jobs/<JOB_ID>.json -- not a symlink, and not under jobs/abandoned/. Pending job files for <ROOT>/repo: c23b-b
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+$ resume --abandon  repo
+stderr error: `resume --abandon ''` refused: it is not a bare job-file stem. JOB_ID must name a pending job file directly: the non-empty, bare stem (no '/', no NUL, not '.' or '..') of a regular file <runtime>/jobs/<JOB_ID>.json -- not a symlink, and not under jobs/abandoned/. Pending job files for <ROOT>/repo: c23b-b
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+$ resume --abandon c23b-b.json repo
+stderr error: `resume --abandon 'c23b-b.json'` refused: there is no job file <ROOT>/rt/jobs/c23b-b.json.json. JOB_ID must name a pending job file directly: the non-empty, bare stem (no '/', no NUL, not '.' or '..') of a regular file <runtime>/jobs/<JOB_ID>.json -- not a symlink, and not under jobs/abandoned/. Pending job files for <ROOT>/repo: c23b-b
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+== of another target
+$ resume --abandon c23b-a repo
+stderr error: `resume --abandon 'c23b-a'` refused: job c23b-a belongs to target '<ROOT>/other', not <ROOT>/repo
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== of a newer Controller
+$ resume --abandon c23b-a repo
+stderr error: `resume --abandon 'c23b-a'` refused: job c23b-a was written by Controller generation 9, newer than this one (1); it is left untouched, and `workflow-controller resume <ROOT>/repo, run by Controller generation 9` clears it
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"

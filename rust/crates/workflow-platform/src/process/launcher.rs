@@ -89,18 +89,7 @@ fn launch(mut args: impl Iterator<Item = OsString>, hand_over: bool) {
 /// Keep everything but the standard streams from the program. Unless `input` is [`NOTHING`], pass
 /// on the lock from the standard input and open `input` in its place.
 fn arrange_descriptors(input: &OsStr) -> io::Result<()> {
-    const EBADF: i32 = 9;
-    let open: Vec<_> = std::fs::read_dir("/proc/self/fd")?.collect::<Result<_, _>>()?;
-    let numbers = open
-        .iter()
-        .filter_map(|fd| fd.file_name().to_str()?.parse().ok());
-    for fd in numbers.filter(|fd| *fd > 2) {
-        match sys_access::close_on_exec(fd) {
-            // The listing itself had it.
-            Err(e) if e.raw_os_error() != Some(EBADF) => return Err(e),
-            _ => {}
-        }
-    }
+    sys_access::keep_open_files()?;
     if input != NOTHING {
         sys_access::duplicate_for_exec(&io::stdin())?;
         sys_access::replace_inherited(0, &File::open(input)?)?;

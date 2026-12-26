@@ -1,0 +1,11 @@
+{
+ "common": {"calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+ "runs": [
+  {"note": "a newer Controller", "records": {"c23b-a": {"base": "planned", "set": {}}, "c23b-b": {"base": "launched", "set": {"controller_generation": 9}}, "c23b-c": {"base": "launched", "set": {}}}},
+  {"note": "an unknown status", "records": {"c23b-a": {"base": "planned", "set": {}}, "c23b-b": {"base": "launched", "set": {"status": "RUNNING"}}}},
+  {"note": "no JSON", "records": {"c23b-a": {"base": "planned", "set": {}}}, "files": {"rt/jobs/c23b-b.json": "{"}},
+  {"note": "the Workflow refuses", "records": {"c23b-a": {"base": "launched", "set": {}}, "c23b-b": {"base": "planned", "set": {}}}, "flow": {"reconcile": [{"error": {"code": "invalid_state", "message": "the state is odd", "retryable": false, "native": null}}]}},
+  {"note": "the release changed", "records": {"c23b-a": {"base": "launched", "set": {"target_workflow_version": "2.11.0"}}}},
+  {"note": "output that nobody reads", "records": {"c23b-a": {"base": "planned", "set": {}}}, "calls": [{"args": ["resume", "repo"], "stdout": "closed"}, {"args": ["resume", "repo"], "stdout": "full"}]}
+ ]
+}

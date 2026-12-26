@@ -1,0 +1,8 @@
+{
+ "common": {"processes": {"c": {"tag": "$tag-c"}}},
+ "runs": [
+  {"note": "no such record", "calls": [["follow", "--run", "c23b-x", "repo"], ["follow", "--job", "c23b-x", "repo"], ["--json", "follow", "--job", "it's", "repo"], ["follow", "--run", "../runs/c23b-r", "repo"], ["follow", "--run", "", "repo"], ["follow", "--job", "", "repo"]]},
+  {"note": "another target", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "/elsewhere", "state": "running", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": null}}, "records": {"c23b-a": {"base": "launched", "set": {"target_repo": null}}}, "calls": [["follow", "--run", "c23b-r", "repo"], ["follow", "--job", "c23b-a", "repo"]]},
+  {"note": "no target", "files": {"rt/runs/c23b-r.json": {"run_id": "c23b-r"}, "rt/runs/c23b-s.json": "{", "rt/runs/c23b-t.json": "[]"}, "calls": [["follow", "--run", "c23b-r", "repo"], ["follow", "--run", "c23b-s", "repo"], ["follow", "--run", "c23b-t", "repo"]]}
+ ]
+}

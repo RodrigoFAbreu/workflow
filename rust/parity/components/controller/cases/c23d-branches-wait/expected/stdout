@@ -1,0 +1,327 @@
+== a step
+$ git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git && printf '%s\n' '#!/bin/sh' 'echo "gh $1 $2" >> $root/work/log; cd $root; case $2 in view) cat pull ;; checks) cat checks ;; *) exit 9 ;; esac' > bin/gh && printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "@HEAD@", "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null, "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "CLEAN"}' | sed "s/@HEAD@/$(git -C repo rev-parse HEAD)/" > pull && mkdir -p work && echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ step repo
+exit 10
+made home/.config/workflow-controller/settings.json 644
+made repo/.git/logs/refs/remotes/origin/main 644
+made repo/.git/logs/refs/remotes/origin/milestone/wi-1 644
+made repo/.git/refs/remotes/origin/main 644
+made repo/.git/refs/remotes/origin/milestone/wi-1 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "re-run the step once the checks finish", "what_is_required": "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: checks_pending (milestone/wi-1)", "exit: re-run the step once the checks finish"], "kind": "slash_command", "reason": "pull request #12 has pending checks: ci", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "pull request #12 has pending checks: ci"
+   seq: <N>
+   v: 1
+   what_is_required: "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "gate": {"code": "checks_pending", "streak": 1}, "observed_at": "<NOW>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "tip": "<HEAD>"}
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+work/log gh pr view
+work/log gh pr checks
+== a check fails meanwhile
+$ git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git && printf '%s\n' '#!/bin/sh' 'echo "gh $1 $2" >> $root/work/log; cd $root; case $2 in view) cat pull ;; checks) cat checks ;; *) exit 9 ;; esac' > bin/gh && printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "@HEAD@", "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null, "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "CLEAN"}' | sed "s/@HEAD@/$(git -C repo rev-parse HEAD)/" > pull && mkdir -p work && echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ run repo (then echo '[{"name": "ci", "state": "S", "bucket": "fail"}]' > checks)
+exit 10
+changed home/.config/workflow-controller/settings.json 644
+made repo/.git/logs/refs/remotes/origin/main 644
+made repo/.git/logs/refs/remotes/origin/milestone/wi-1 644
+made repo/.git/refs/remotes/origin/main 644
+made repo/.git/refs/remotes/origin/milestone/wi-1 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "fix the failures on the branch, or re-run the checks on GitHub", "what_is_required": "fix the pull request's failing checks (checks_failing): pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: checks_failing (milestone/wi-1)", "exit: fix the failures on the branch, or re-run the checks on GitHub"], "kind": "slash_command", "reason": "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)"
+   seq: <N>
+   v: 1
+   what_is_required: "fix the pull request's failing checks (checks_failing): pull request #12 has failing checks: ci. The Controller merges the pull request once a re-run turns the checks green (the next step)"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "gate": {"code": "checks_failing", "streak": 2}, "observed_at": "<NOW>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "tip": "<HEAD>"}
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>.json 644
+   command: "run"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: 20
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "deadline": "<NOW>", "event": "waiting", "gate": "checks_pending", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+work/log gh pr view
+work/log gh pr checks
+work/log gh pr view
+work/log gh pr checks
+== the time is over
+$ git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git && printf '%s\n' '#!/bin/sh' 'echo "gh $1 $2" >> $root/work/log; cd $root; case $2 in view) cat pull ;; checks) cat checks ;; *) exit 9 ;; esac' > bin/gh && printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "@HEAD@", "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null, "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "CLEAN"}' | sed "s/@HEAD@/$(git -C repo rev-parse HEAD)/" > pull && mkdir -p work && echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ run repo
+exit 10
+changed home/.config/workflow-controller/settings.json 644
+made repo/.git/logs/refs/remotes/origin/main 644
+made repo/.git/logs/refs/remotes/origin/milestone/wi-1 644
+made repo/.git/refs/remotes/origin/main 644
+made repo/.git/refs/remotes/origin/milestone/wi-1 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "re-run the step once the checks finish", "what_is_required": "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: checks_pending (milestone/wi-1)", "exit: re-run the step once the checks finish"], "kind": "slash_command", "reason": "pull request #12 has pending checks: ci", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "pull request #12 has pending checks: ci"
+   seq: <N>
+   v: 1
+   what_is_required: "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "gate": {"code": "checks_pending", "streak": 1}, "observed_at": "<NOW>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "tip": "<HEAD>"}
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>.json 644
+   command: "run"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: 20
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "deadline": "<NOW>", "event": "waiting", "gate": "checks_pending", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+work/log gh pr view
+work/log gh pr checks
+work/log gh pr view
+work/log gh pr checks
+== a Ctrl-C
+$ git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git && printf '%s\n' '#!/bin/sh' 'echo "gh $1 $2" >> $root/work/log; cd $root; case $2 in view) cat pull ;; checks) cat checks ;; *) exit 9 ;; esac' > bin/gh && printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "@HEAD@", "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null, "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "CLEAN"}' | sed "s/@HEAD@/$(git -C repo rev-parse HEAD)/" > pull && mkdir -p work && echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ run repo (then INT)
+stderr error: interrupted while waiting at checks_pending (the wait would have ended at <NOW>); the next step continues from the binding's last state
+exit 130
+made home/.config/workflow-controller/settings.json 644
+made repo/.git/logs/refs/remotes/origin/main 644
+made repo/.git/logs/refs/remotes/origin/milestone/wi-1 644
+made repo/.git/refs/remotes/origin/main 644
+made repo/.git/refs/remotes/origin/milestone/wi-1 644
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "gate": {"code": "checks_pending", "streak": 1}, "observed_at": "<NOW>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "tip": "<HEAD>"}
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>.json 644
+   command: "run"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: null
+   job_ids: []
+   max_steps: 20
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "interrupted"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "deadline": "<NOW>", "event": "waiting", "gate": "checks_pending", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_interrupted", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+milestone: wi-1 READY on milestone/wi-1, pull request #12 (worktree <ROOT>/repo)
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+flow {"held": [], "asked": "describe", "args": []}
+work/log gh pr view
+work/log gh pr checks
+== no wait
+$ git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git && printf '%s\n' '#!/bin/sh' 'echo "gh $1 $2" >> $root/work/log; cd $root; case $2 in view) cat pull ;; checks) cat checks ;; *) exit 9 ;; esac' > bin/gh && printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "@HEAD@", "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null, "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "CLEAN"}' | sed "s/@HEAD@/$(git -C repo rev-parse HEAD)/" > pull && mkdir -p work && echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+$ run repo
+exit 10
+changed home/.config/workflow-controller/settings.json 644
+made repo/.git/logs/refs/remotes/origin/main 644
+made repo/.git/logs/refs/remotes/origin/milestone/wi-1 644
+made repo/.git/refs/remotes/origin/main 644
+made repo/.git/refs/remotes/origin/milestone/wi-1 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "re-run the step once the checks finish", "what_is_required": "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: checks_pending (milestone/wi-1)", "exit: re-run the step once the checks finish"], "kind": "slash_command", "reason": "pull request #12 has pending checks: ci", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "pull request #12 has pending checks: ci"
+   seq: <N>
+   v: 1
+   what_is_required: "wait for the pull request's checks to finish (checks_pending): pull request #12 has pending checks: ci"
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "gate": {"code": "checks_pending", "streak": 1}, "observed_at": "<NOW>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "tip": "<HEAD>"}
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>.json 644
+   command: "run"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: 20
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+work/log gh pr view
+work/log gh pr checks

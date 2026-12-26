@@ -1,0 +1,333 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
+# The frame of the command line, `controller/cli.py`: the parser, the restart as a copy of the program, and the
+# commands `settings`, `notifications`, `telemetry`, `verify-claude`, `verify-codex` and `--version`. The `c23a-*`
+# parity cases run whole commands on both sides. What Rust does differently on purpose is
+# DIV-CONTROLLER-SELF-COPY and DIV-CONTROLLER-CLOSED-STDERR.
+#
+# Left without a verdict:
+# - test_cli.py::NotificationsCommandTest: 14 of its 15 tests are the c23a-notifications-* cases; the last reads a guide
+#   of the Python repository.
+# - test_cli.py::VersionFlagTest: the lines of a release are c23a-version-no-self-copy; the source checkout and the
+#   editable installation have no counterpart, and the texts of their kinds are c3-*.
+# - test_cli.py::RoutingOptionsParserTest: what the parser reads and refuses is in src/cli/tests.rs; two tests also resolve
+#   a route from the options, which `step` and `run` need first.
+# - test_cli.py::SettingsWiringTest, test_review_mode.py::FlagTest: the options are in src/cli/tests.rs; the rest is what
+#   `step`, `run`, `resume` and `follow` pass on.
+# - test_hints_parse.py::HintsParseTest: the hints are texts of the other commands.
+# - test_usage_command.py::UsageParserTest: the usage errors are c23a-usage-usage-*; its last test runs `usage`.
+# - test_settings.py::MergeRowsTest, UsageRowsTest, FunctionalRowsTest, RoutingHarnessTest, NotificationsRowsTest and
+#   SharedRoutingTest: each has a test that gives the Controller the table of another release. The rest is c14-* and
+#   c23a-settings-*.
+# - test_settings.py::RoundCapsInForceTest: what `settings show` prints is proven (c23a-settings-show-cap-*,
+#   src/cli/tests.rs); that a run uses the same caps is not wired yet.
+# - test_settings.py::ProcessDefaultsTest: its last test runs `follow`.
+# - test_identity.py::GuardTest: `status`, `step`, `run` and `resume` are not part of this slice. That a command which writes
+#   nothing makes no copy is c23a-version-no-self-copy and every case of the reading commands.
+# - test_identity.py::PinCachingTest: it counts calls of Git; Rust asks none, and one value holds the identity.
+# - test_identity.py::DirectoryCreationOrderingTest: the containment of the copy is
+#   nothing_is_written_through_a_link_out_of_the_runtime_root in tests/self_copy.rs; the other test is about files
+#   of a checkout.
+# - test_identity.py::MaterialisePackageTest: tests/self_copy.rs has the pin, the reuse, the option and the handoff
+#   variable; an edited installation and a link inside the package have no counterpart in one file.
+# - test_packaged_runtime.py::TamperedInstallTest: on purpose different, an edited binary is not noticed; see c24g.toml.
+# - test_packaged_runtime.py::UpgradeHandoffTest, ReproducedDefectTest, CheckoutAbsentTest, CheckoutModifiedTest,
+#   CheckoutRenamedTest, VenvInsideCheckoutTest: they run `step`, `run` or `status`. What an upgraded binary says is
+#   a_handoff_is_read_from_the_bytes_of_the_installed_program in tests/self_copy.rs.
+# - test_packaged_runtime.py::VersionEqualsArtifactTest: it compares with the wheel's metadata.
+# - test_handoff.py: its open classes run the loop of `run`.
+# - test_telemetry.py::PresentationTest and InspectLastJobTest: `status` and `inspect`.
+#
+# Test method | Parity case (without c23a-) or Rust test
+#
+# LocationTest
+# test_the_location_order | settings-path-*, tests/settings.rs
+# test_a_relative_path_is_made_absolute | settings-path-option, settings-path-variable-relative
+# test_settings_is_passed_on_absolute_across_the_re_exec |
+#   the_copy_gets_the_environment_the_arguments_and_the_streams_and_nothing_else and
+#   no_settings_option_is_added_to_a_command_that_had_none (tests/cli_restart.rs)
+#
+# ValidationTest
+# test_every_malformed_file_is_refused_and_left_alone | c14-structure, c14-types, c14-mappings; settings-clean-*
+# test_a_routing_refusal_is_a_settings_error_naming_the_dotted_key | settings-show-harness, c14-mappings
+# test_the_cli_refuses_a_bad_file_with_exit_20 | settings-show-out-of-steps, settings-clean-out-of-steps
+# test_a_missing_file_is_never_an_error | settings-show-missing, c14-files
+#
+# SplitRoundCapRowsTest
+# test_unset_by_default_and_bounded_when_set | c14-types, c14-table
+# test_the_fill_of_a_generation_11_file_adds_exactly_the_two_rows | settings-clean-generation-11
+# test_settings_show_prints_both_and_the_deprecation | settings-show-cap-local
+#
+# ReviewerBriefRowTest
+# test_default_source_and_the_bounds | c14-types, c14-strings, c14-table
+# test_a_control_character_is_refused_but_newline_and_tab_are_not | c14-strings
+# test_settings_show_lists_it_with_its_source | settings-show-missing, settings-show-brief
+# test_the_fill_of_a_generation_13_file_adds_exactly_the_row | settings-clean-generation-13
+#
+# HarnessModelsRowTest
+# test_default_source_and_no_flag, test_settings_show_prints_it | settings-show-missing, c14-table
+# test_a_valid_row_loads_and_fills_nothing_else, test_a_bad_shape_is_refused_naming_the_key,
+#   test_an_unknown_harness_is_left_out_reported_and_cleaned | c14-mappings, c14-clean
+# test_the_fill_of_a_generation_15_file_adds_exactly_the_row | settings-clean-generation-15
+#
+# ShowAndPathTest
+# test_path | settings-path-*
+# test_show_names_each_source_and_writes_nothing | settings-show-overrides, settings-show-changed(-json)
+# test_show_of_a_missing_file_does_not_create_it | settings-show-missing
+#
+# ParserTest | src/cli/tests.rs, usage-*
+#
+# VerifyCodexCommandTests and VerifyClaudeCommandTests: c18c.toml has the others
+# test_the_settings_file_is_neither_created_nor_changed, test_the_settings_file_is_never_created_filled_or_updated |
+#   verify-*-nothing, verify-*-unknown-settings
+# test_the_command_is_classified, test_the_command_is_not_read_only_and_the_help_states_the_cost | verify-self-copy,
+#   verify-*-unknown-settings, help-verify-*
+# test_the_help_states_the_cost | help-verify-codex-*
+#
+# GroupingTest (test_telemetry.py)
+# test_filters, test_groups_total_and_mean_and_count_the_unavailable | c12c-rows-and-filters, c12c-group-figures
+# test_the_command_json, test_the_command_text | telemetry-by-model-json, telemetry-work-item, telemetry-since*
+# test_a_missing_model_or_role_reads_as_a_word_in_text_and_null_in_json | telemetry-by-role-model(-json)
+# test_the_by_usage_names_one_grouping_and_the_values_are_unchanged | help-telemetry-*, usage-telemetry-by, telemetry-by-*
+# test_the_command_writes_nothing_and_refuses_a_bad_since | telemetry-all, usage-telemetry-since
+#
+# RoundsTest: the rounds are in tests/telemetry.rs (rounds_test) and c12c-*; the outputs in telemetry-by-*
+#
+# HarnessGroupingTest: the groups are c12c-group-keys and telemetry-by-harness, -by-role-harness, -by-role-harness-model,
+#   each in text and JSON; the help and the usage error help-telemetry-*, usage-telemetry-by-order
+#
+# TamperedSnapshotRefusalTest (tests/self_copy.rs)
+# the first two | a_copy_that_somebody_changed_is_refused_and_left_alone
+# test_altered_snapshot_run_directly_refuses_from_pin | a_copy_refuses_to_run_when_its_name_its_pin_or_its_bytes_changed
+#
+# MaterialiseReuseTest (tests/self_copy.rs)
+# test_reuse_same_bytes_and_divergence_on_a_changed_byte | a_second_start_uses_the_copy_again_and_names_its_own_origin,
+#   an_upgrade_makes_a_copy_beside_the_old_one
+# test_reuse_survives_a_real_pinned_execution_with_no_pycache_left_behind | a_command_that_writes_goes_on_as_the_copy
+# test_interrupted_reuse_rewrite_leaves_the_snapshot_untouched_and_still_reusable |
+#   a_pin_that_cannot_be_renewed_leaves_the_copy_as_it_was
+#
+# SandboxFakesPackagingTest (tests/cli_restart.rs)
+# both | the_launchers_of_a_sandbox_start_the_program_itself, a_stand_in_logs_its_call_and_refuses
+
+["test_settings.py::LocationTest"]
+verdict = "mirrored"
+reason = "the order of the places, relative paths, and the absolute path across the restart"
+evidence = [
+    "rust/parity/components/controller/cases/c23a-settings-path-all",
+    "rust/parity/components/controller/cases/c23a-settings-path-variable",
+    "rust/parity/components/controller/cases/c23a-settings-path-variable-empty",
+    "rust/parity/components/controller/cases/c23a-settings-path-variable-relative",
+    "rust/parity/components/controller/cases/c23a-settings-path-xdg",
+    "rust/parity/components/controller/cases/c23a-settings-path-text",
+    "rust/parity/components/controller/cases/c23a-settings-path-option",
+    "rust/crates/workflow-controller/tests/settings.rs",
+    "rust/crates/workflow-controller/tests/cli_restart.rs",
+]
+
+["test_settings.py::ValidationTest"]
+verdict = "mirrored"
+reason = "every malformed file is refused with its key and left alone, also by the command with exit code 20"
+evidence = [
+    "rust/parity/components/controller/cases/c14-structure",
+    "rust/parity/components/controller/cases/c14-types",
+    "rust/parity/components/controller/cases/c14-mappings",
+    "rust/parity/components/controller/cases/c14-files",
+    "rust/parity/components/controller/cases/c23a-settings-show-harness",
+    "rust/parity/components/controller/cases/c23a-settings-show-out-of-steps",
+    "rust/parity/components/controller/cases/c23a-settings-clean-out-of-steps",
+    "rust/parity/components/controller/cases/c23a-settings-show-missing",
+]
+
+["test_settings.py::SplitRoundCapRowsTest"]
+verdict = "mirrored"
+reason = "the bounds, the fill of an older file, and the lines of the command"
+evidence = [
+    "rust/parity/components/controller/cases/c14-types",
+    "rust/parity/components/controller/cases/c14-table",
+    "rust/parity/components/controller/cases/c23a-settings-clean-generation-11",
+    "rust/parity/components/controller/cases/c23a-settings-show-cap-local",
+]
+
+["test_settings.py::ReviewerBriefRowTest"]
+verdict = "mirrored"
+reason = "the bounds, the control characters, the fill of an older file, and the line of the command"
+evidence = [
+    "rust/parity/components/controller/cases/c14-types",
+    "rust/parity/components/controller/cases/c14-strings",
+    "rust/parity/components/controller/cases/c14-table",
+    "rust/parity/components/controller/cases/c23a-settings-clean-generation-13",
+    "rust/parity/components/controller/cases/c23a-settings-show-brief",
+    "rust/parity/components/controller/cases/c23a-settings-show-missing",
+]
+
+["test_settings.py::HarnessModelsRowTest"]
+verdict = "mirrored"
+reason = "the shapes, an unknown harness, the fill of an older file, and the line of the command"
+evidence = [
+    "rust/parity/components/controller/cases/c14-mappings",
+    "rust/parity/components/controller/cases/c14-clean",
+    "rust/parity/components/controller/cases/c14-table",
+    "rust/parity/components/controller/cases/c23a-settings-clean-generation-15",
+    "rust/parity/components/controller/cases/c23a-settings-show-missing",
+]
+
+["test_settings.py::ShowAndPathTest"]
+verdict = "mirrored"
+reason = "the path and the values with their sources, in text and JSON; nothing is written"
+evidence = [
+    "rust/parity/components/controller/cases/c23a-settings-path-option-absolute",
+    "rust/parity/components/controller/cases/c23a-settings-path-option-absolute-json",
+    "rust/parity/components/controller/cases/c23a-settings-path-variable",
+    "rust/parity/components/controller/cases/c23a-settings-show-overrides",
+    "rust/parity/components/controller/cases/c23a-settings-show-changed",
+    "rust/parity/components/controller/cases/c23a-settings-show-changed-json",
+    "rust/parity/components/controller/cases/c23a-settings-show-missing",
+]
+
+["test_cli.py::ParserTest"]
+verdict = "mirrored"
+reason = "all 9 tests: the commands, the place of global options, and the options of `run`, `status` and `follow`"
+evidence = [
+    "rust/crates/workflow-controller/src/cli/tests.rs",
+    "rust/parity/components/controller/cases/c23a-usage-nothing",
+    "rust/parity/components/controller/cases/c23a-usage-unknown-command",
+    "rust/parity/components/controller/cases/c23a-usage-global-after-repo",
+    "rust/parity/components/controller/cases/c23a-usage-step-max-steps",
+    "rust/parity/components/controller/cases/c23a-usage-follow-both",
+]
+
+["test_codex_verify_command.py::VerifyCodexCommandTests"]
+verdict = "mirrored"
+reason = "the probes and the record are c18c-*; here the settings file, the help and the restart of the whole command"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-verify-codex-record-domain",
+    "rust/parity/components/controller/cases/c23a-verify-codex-nothing",
+    "rust/parity/components/controller/cases/c23a-verify-codex-admitted",
+    "rust/parity/components/controller/cases/c23a-verify-codex-damaged-record",
+    "rust/parity/components/controller/cases/c23a-verify-codex-named",
+    "rust/parity/components/controller/cases/c23a-verify-codex-named-alone",
+    "rust/parity/components/controller/cases/c23a-verify-codex-unknown-settings",
+    "rust/parity/components/controller/cases/c23a-help-verify-codex-80",
+    "rust/crates/workflow-controller/tests/verify_command.rs",
+]
+
+["test_claude_build.py::VerifyClaudeCommandTests"]
+verdict = "mirrored"
+reason = "the probes and the record are c18c-*; here the settings file, the help and the restart of the whole command"
+evidence = [
+    "rust/parity/components/controller/cases/c23a-verify-claude-nothing",
+    "rust/parity/components/controller/cases/c23a-verify-claude-admitted",
+    "rust/parity/components/controller/cases/c23a-verify-claude-script",
+    "rust/parity/components/controller/cases/c23a-verify-claude-named-other",
+    "rust/parity/components/controller/cases/c23a-verify-claude-named-alone",
+    "rust/parity/components/controller/cases/c23a-verify-claude-unknown-settings",
+    "rust/parity/components/controller/cases/c23a-verify-self-copy",
+    "rust/parity/components/controller/cases/c23a-help-verify-claude-80",
+    "rust/crates/workflow-controller/tests/verify_command.rs",
+]
+
+["test_telemetry.py::GroupingTest"]
+verdict = "mirrored"
+reason = "the filters and figures, and the command with each grouping in text and JSON"
+evidence = [
+    "rust/parity/components/controller/cases/c12c-rows-and-filters",
+    "rust/parity/components/controller/cases/c12c-group-figures",
+    "rust/parity/components/controller/cases/c12c-group-keys",
+    "rust/parity/components/controller/cases/c23a-telemetry-all",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-model-json",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-role-model",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-role-model-json",
+    "rust/parity/components/controller/cases/c23a-telemetry-since-time",
+    "rust/parity/components/controller/cases/c23a-telemetry-work-item",
+    "rust/parity/components/controller/cases/c23a-help-telemetry-80",
+    "rust/parity/components/controller/cases/c23a-usage-telemetry-by",
+    "rust/parity/components/controller/cases/c23a-usage-telemetry-since",
+]
+
+["test_telemetry.py::RoundsTest"]
+verdict = "mirrored"
+reason = "the rounds of all records in one pass, and the command's groupings by action, stage, round and review mode"
+evidence = [
+    "rust/crates/workflow-controller/tests/telemetry.rs",
+    "rust/parity/components/controller/cases/c12c-all-groupings",
+    "rust/parity/components/controller/cases/c12c-row-errors-and-round-labels",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-stage",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-stage-round",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-action",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-work_item-action",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-review_mode",
+    "rust/parity/components/controller/cases/c23a-telemetry-all-json",
+]
+
+["test_telemetry_harness.py::HarnessGroupingTest"]
+verdict = "mirrored"
+reason = "the three groupings with a harness in text and JSON, with a Codex review without figures"
+evidence = [
+    "rust/parity/components/controller/cases/c12c-group-keys",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-harness",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-harness-json",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-role-harness",
+    "rust/parity/components/controller/cases/c23a-telemetry-by-role-harness-model",
+    "rust/parity/components/controller/cases/c23a-help-telemetry-80",
+    "rust/parity/components/controller/cases/c23a-usage-telemetry-by-order",
+]
+
+["test_identity.py::TamperedSnapshotRefusalTest"]
+verdict = "mirrored"
+reason = "a changed copy is refused and left alone, by the start that finds it and by the copy itself"
+evidence = [
+    "rust/crates/workflow-controller/tests/self_copy.rs",
+]
+
+["test_identity.py::MaterialiseReuseTest"]
+verdict = "mirrored"
+reason = "the same bytes share one copy, other bytes get their own, and a failed renewal of the pin changes nothing"
+evidence = [
+    "rust/crates/workflow-controller/tests/self_copy.rs",
+    "rust/crates/workflow-controller/tests/cli_restart.rs",
+]
+
+["test_packaged_runtime.py::SandboxFakesPackagingTest"]
+verdict = "mirrored"
+reason = "the stand-ins are a part of the program, and each launcher starts it"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_restart.rs",
+    "rust/crates/workflow-controller/src/stand_in.rs",
+]
+
+["test_identity.py::MaterialiseCleanTreeTest"]
+verdict = "exempt"
+reason = "a snapshot of a source checkout; the binary has none"
+
+["test_identity.py::MaterialiseDirtyTreeTest"]
+verdict = "exempt"
+reason = "a snapshot of a source checkout; a build from uncommitted changes is refused in tests/self_copy.rs"
+
+["test_identity.py::GenerationSourceRuleTest"]
+verdict = "exempt"
+reason = "the generation file of a source checkout; the binary's is a constant"
+
+["test_identity.py::DecoyAndRealRouteTest"]
+verdict = "exempt"
+reason = "which Python package an editable installation imports; the binary imports none"
+
+["test_packaged_runtime.py::EditableSourceRetainedTest"]
+verdict = "exempt"
+reason = "an editable installation of a source checkout"
+
+["test_buildinfo.py::BuildHookTest"]
+verdict = "exempt"
+reason = "the hook that builds Python's wheel"
+
+["test_buildinfo.py::DynamicVersionBuildTest"]
+verdict = "exempt"
+reason = "the version that Python's wheel gets"
+
+["test_buildinfo.py::EditableModeEarlyReturnTest"]
+verdict = "exempt"
+reason = "the hook that builds Python's wheel"
+
+["test_settings.py::IsolationTest"]
+verdict = "exempt"
+reason = "the isolation of Python's own test process"

@@ -1,0 +1,37 @@
+{
+  "id": "c23a-notifications-other-settings",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"s.json\", \"{\\\"notifications\\\": {\\\"enabled\\\": false}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--settings",
+      "s.json",
+      "notifications"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"s.json\", \"{\\\"notifications\\\": {\\\"enabled\\\": false}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--settings",
+      "s.json",
+      "notifications"
+    ]
+  },
+  "cwd_tree": true
+}

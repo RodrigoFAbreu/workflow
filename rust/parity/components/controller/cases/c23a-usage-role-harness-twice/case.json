@@ -1,0 +1,37 @@
+{
+  "id": "c23a-usage-role-harness-twice",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--role-harness",
+      "review-plan=claude-code",
+      "--role-harness",
+      "review-plan=codex",
+      "status"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--role-harness",
+      "review-plan=claude-code",
+      "--role-harness",
+      "review-plan=codex",
+      "status"
+    ]
+  },
+  "cwd_tree": true
+}

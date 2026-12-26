@@ -1,0 +1,2437 @@
+== the limit, the hold and the next review
+$ step repo
+exit 35
+changed home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "1ee570456ce3cac9"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "acd73692f576b2f3b3023e0fa62aaacaa6f0210c2d47e9162c9f9520acdb7f83", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   reconciliation_evidence: {"code": "ReviewLimit", "message": "Codex reported a limit (\"usage_limit_exceeded\")"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "21e700e93511152e5d1277ba25e5b1a0b6d2233fbc2cd9fce045090ff4acb947", "credentials": "unchanged", "detail": "Codex reported a limit (\"usage_limit_exceeded\")", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "<NOW>", "mode": "auto", "mode_source": "file", "operator_home": "<HOME>/.codex", "outcome": "limit", "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 3600, "verdict_status": null, "verdicts": []}
+   run_id: "<ID 1>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "INCOMPLETE"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": 1792051201.0, "end_window_resets_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": 100.0, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": 3.0, "weekly_end_resets_at": 4102444800, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": 2, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "derived", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "settings", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.plan.external", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 2>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "incomplete", "job_id": "<ID 2>", "review": {"detail": "Codex reported a limit (\"usage_limit_exceeded\")", "outcome": "limit", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 2>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/reviews/<ID 2>/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl 644
+   {"timestamp": "2026-10-15T08:00:01Z", "type": "session_meta", "payload": {"id": "t1", "source": "exec", "originator": "codex_exec"}}
+   {"timestamp": "2026-10-15T08:00:01Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, "rate_limits": {"primary": {"used_percent": 100.0, "window_minutes": 300, "resets_at": <NOW>}, "secondary": {"used_percent": 3.0, "window_minutes": 10080, "resets_at": 4102444800}}}}
+   {"timestamp": "2026-10-15T08:00:01Z", "type": "event_msg", "payload": {"type": "task_complete", "last_agent_message": null, "error": {"message": "limit", "codex_error_info": "usage_limit_exceeded"}}}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 35
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "INCOMPLETE", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 35, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "lane_blocked", "http_status": 201, "idempotency_key": "wc-lane_blocked-repo-<ID 2>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+made rt/usage.json 644
+   lapsed: {}
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": <NOW>, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   readings: {"codex": {"five_hour": {"observed_at": 1792051201.0, "percent": 100.0, "provider": "codex", "resets_at": <NOW>, "source": "<ROOT>/rt/reviews/<ID 2>/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1792051201.0, "percent": 3.0, "provider": "codex", "resets_at": 4102444800, "source": "<ROOT>/rt/reviews/<ID 2>/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl", "window": "weekly"}}}
+   reservations: {}
+   settled: {"<TOKEN>": <NOW>}
+   spend: {"repository": {"codex": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": <NOW>}}}, "run": {"codex": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}}
+   version: 2
+$ run --max-steps 1 repo
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: codex five-hour usage 100% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time <LOCAL TIME> UTC (epoch <NOW>) (waiting for it would exceed usage.max_wait_seconds, 2 s) (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "usage_paused"
+   http_status: 201
+   idempotency_key: "wc-usage_paused-repo-<DIGEST>"
+   status: "sent"
+made rt/runs/<ID 3>.json 644
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 17
+   job_ids: []
+   max_steps: 1
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "usage_paused", "forecast": 8.0, "percent": 100.0, "preflight_events": [], "provider": "codex", "reason": "codex five-hour usage 100% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": <NOW>, "run_id": "<ID 3>", "seq": <N>, "token": null, "v": 1, "waitable": true, "waiting_until": null, "window": "five_hour"}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 17, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 3>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 3>", "status": "sent"}
+made rt/usage-events.jsonl 600
+   at: "<NOW>"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: <NOW>
+   percent: 100.0
+   provider: "codex"
+   reason: "codex five-hour usage 100% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: "<ROOT>/repo"
+   resume_at: <NOW>
+   run_id: "<ID 3>"
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+$ at=$(cat bin/at); sed -i "s/$at/$((at - 3600))/g" rt/usage.json rt/reviews/*/codex-home/sessions/*/*/*/*.jsonl
+$ step repo
+exit 0
+changed home/.codex/auth.json 644
+made rt/jobs/<ID 5>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 5>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<ID 5>"
+   pre_state: as before
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "21e700e93511152e5d1277ba25e5b1a0b6d2233fbc2cd9fce045090ff4acb947", "credentials": "operator-changed", "detail": null, "external_round": 2, "harness": "codex", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<NOW>", "mode": "auto", "mode_source": "file", "operator_home": "<HOME>/.codex", "outcome": "verdict", "round": 2, "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 3600, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<ID 5>-verdict-1.md", "sha256": "954398d198545b9438f9062c18598e345bfc4cd59b783e65f69730f145be6e96", "status": "APPROVE"}]}
+   run_id: "<ID 4>"
+   schema_version: 2
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 0.0, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 4>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 3.0, "window_resets_at": <NOW>}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+made rt/jobs/<ID 5>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.plan.external", "event": "planned", "job_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 5>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "finished", "job_id": "<ID 5>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 5>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/reviews/<ID 5>-verdict-1.md 644
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+made rt/runs/<ID 4>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 5>"]
+   max_steps: null
+   run_id: "<ID 4>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 4>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 5>", "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 5>", "run_id": "<ID 4>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 4>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 4>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 5>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 4>", "status": "sent"}
+changed rt/usage.json 644
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": <NOW>, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 4>", "start_window_resets_at": <NOW>, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   settled.<TOKEN>: <NOW>
+   spend.repository: {"codex": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": <NOW>}}}
+   spend.run: {"codex": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 4>": {"charged": 8.0, "updated_at": <NOW>}}}
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.1.json flow.json
+$ run repo
+exit 10
+made rt/jobs/<ID 7>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "PLANNING", "repository": "<ROOT>/repo", "safe_resume_command": "/approve-review plan wi-1", "what_is_required": "a person approves; remedy: read the plan; action: plan.approve (/approve-review plan wi-1); satisfied by: approval", "work_item_id": "wi-1"}
+   job_id: "<ID 7>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol_gate: {"action_id": "plan.approve", "code": null, "disposition": "human_gate", "reason_code": "plan_needed", "row": "7"}
+   run_id: "<ID 6>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 7: plan_needed (human_gate)"], "kind": "slash_command", "reason": "PLANNING: plan_needed: a person approves", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 7>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 7>"
+   reason: "PLANNING: plan_needed: a person approves"
+   seq: <N>
+   v: 1
+   what_is_required: "a person approves; remedy: read the plan; action: plan.approve (/approve-review plan wi-1); satisfied by: approval"
+made rt/runs/<ID 6>.json 644
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 7>"]
+   max_steps: 20
+   run_id: "<ID 6>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 6>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 6>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 6>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 7>", "run_id": "<ID 6>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 7>", "run_id": "<ID 6>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 6>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 6>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 6>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "user_gate", "http_status": 201, "idempotency_key": "wc-user_gate-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 6>", "status": "sent"}
+$ cat home/.codex/auth.json
+{"tokens": "interactive"}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<ID 5>-verdict.md", "--run-ref", "codex:<ID 5>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+codex - mcp
+codex [mcp]
+codex [list]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex in <ROOT>/rt/reviews/<ID 2>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+codex HOME=<ROOT>/rt/reviews/<ID 2>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex - features
+codex [features]
+codex [list]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex in <ROOT>/rt/reviews/<ID 2>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+codex HOME=<ROOT>/rt/reviews/<ID 2>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex - app-server
+codex [app-server]
+codex [--strict-config]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex [-c]
+codex [model="gpt-6.1-sol"]
+codex [-c]
+codex [model_reasoning_effort="high"]
+codex [-c]
+codex [service_tier="default"]
+codex [-c]
+codex [approval_policy="never"]
+codex [-c]
+codex [sandbox_mode="workspace-write"]
+codex [-c]
+codex [sandbox_workspace_write.network_access=false]
+codex [-c]
+codex [sandbox_workspace_write.exclude_slash_tmp=true]
+codex [-c]
+codex [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+codex [-c]
+codex [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 2>/tmp"]]
+codex [-c]
+codex [projects={"<ROOT>/rt/reviews/<ID 2>/tree"={trust_level="untrusted"}}]
+codex [-c]
+codex [skills.bundled.enabled=false]
+codex [--listen]
+codex [stdio://]
+codex in <ROOT>/rt/reviews/<ID 2>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+codex HOME=<ROOT>/rt/reviews/<ID 2>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex - exec
+codex [exec]
+codex [--strict-config]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex [-c]
+codex [model="gpt-6.1-sol"]
+codex [-c]
+codex [model_reasoning_effort="high"]
+codex [-c]
+codex [service_tier="default"]
+codex [-c]
+codex [approval_policy="never"]
+codex [-c]
+codex [sandbox_mode="workspace-write"]
+codex [-c]
+codex [sandbox_workspace_write.network_access=false]
+codex [-c]
+codex [sandbox_workspace_write.exclude_slash_tmp=true]
+codex [-c]
+codex [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+codex [-c]
+codex [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 2>/tmp"]]
+codex [-c]
+codex [projects={"<ROOT>/rt/reviews/<ID 2>/tree"={trust_level="untrusted"}}]
+codex [-c]
+codex [skills.bundled.enabled=false]
+codex [-s]
+codex [workspace-write]
+codex [-C]
+codex [<ROOT>/rt/reviews/<ID 2>/tree]
+codex [--ignore-rules]
+codex [--color]
+codex [never]
+codex [-o]
+codex [<ROOT>/rt/reviews/<ID 2>/verdict.md]
+codex [-]
+codex in <ROOT>/rt/reviews/<ID 2>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+codex HOME=<ROOT>/rt/reviews/<ID 2>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex - mcp
+codex [mcp]
+codex [list]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex in <ROOT>/rt/reviews/<ID 5>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 5>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 5>
+codex HOME=<ROOT>/rt/reviews/<ID 5>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex - features
+codex [features]
+codex [list]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex in <ROOT>/rt/reviews/<ID 5>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 5>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 5>
+codex HOME=<ROOT>/rt/reviews/<ID 5>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex - app-server
+codex [app-server]
+codex [--strict-config]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex [-c]
+codex [model="gpt-6.1-sol"]
+codex [-c]
+codex [model_reasoning_effort="high"]
+codex [-c]
+codex [service_tier="default"]
+codex [-c]
+codex [approval_policy="never"]
+codex [-c]
+codex [sandbox_mode="workspace-write"]
+codex [-c]
+codex [sandbox_workspace_write.network_access=false]
+codex [-c]
+codex [sandbox_workspace_write.exclude_slash_tmp=true]
+codex [-c]
+codex [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+codex [-c]
+codex [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 5>/tmp"]]
+codex [-c]
+codex [projects={"<ROOT>/rt/reviews/<ID 5>/tree"={trust_level="untrusted"}}]
+codex [-c]
+codex [skills.bundled.enabled=false]
+codex [--listen]
+codex [stdio://]
+codex in <ROOT>/rt/reviews/<ID 5>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 5>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 5>
+codex HOME=<ROOT>/rt/reviews/<ID 5>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex - exec
+codex [exec]
+codex [--strict-config]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex [-c]
+codex [model="gpt-6.1-sol"]
+codex [-c]
+codex [model_reasoning_effort="high"]
+codex [-c]
+codex [service_tier="default"]
+codex [-c]
+codex [approval_policy="never"]
+codex [-c]
+codex [sandbox_mode="workspace-write"]
+codex [-c]
+codex [sandbox_workspace_write.network_access=false]
+codex [-c]
+codex [sandbox_workspace_write.exclude_slash_tmp=true]
+codex [-c]
+codex [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+codex [-c]
+codex [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 5>/tmp"]]
+codex [-c]
+codex [projects={"<ROOT>/rt/reviews/<ID 5>/tree"={trust_level="untrusted"}}]
+codex [-c]
+codex [skills.bundled.enabled=false]
+codex [-s]
+codex [workspace-write]
+codex [-C]
+codex [<ROOT>/rt/reviews/<ID 5>/tree]
+codex [--ignore-rules]
+codex [--color]
+codex [never]
+codex [-o]
+codex [<ROOT>/rt/reviews/<ID 5>/verdict.md]
+codex [-]
+codex in <ROOT>/rt/reviews/<ID 5>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 5>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 5>
+codex HOME=<ROOT>/rt/reviews/<ID 5>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+hub POST /api/v1/events HTTP/1.1 with the key: lane_blocked
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: usage_paused
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: user_gate
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub 8 requests, 8 different keys of them
+the key is in 0 files and 0 lines
+== the implementation, with a reading before it, in three runs
+$ python3 reading.py 70 4102444800 codex
+$ run repo
+exit 35
+changed home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "1ee570456ce3cac9"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "009551133fd8024e1f28ceeaa1699135ba9755bfe8cc9703dfc975c438dfeb96", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   reconciliation_evidence: {"code": "ReviewLimit", "message": "Codex reported a limit (\"usage_limit_exceeded\")"}
+   review: {"action_id": "implementation.review.external", "bundle": "docs/bundle", "captured_digest": "21e700e93511152e5d1277ba25e5b1a0b6d2233fbc2cd9fce045090ff4acb947", "credentials": "unchanged", "detail": "Codex reported a limit (\"usage_limit_exceeded\")", "external_round": 1, "harness": "codex", "kind": "implementation_review_verdict", "launched": true, "launched_at": "<NOW>", "mode": "auto", "mode_source": "file", "operator_home": "<HOME>/.codex", "outcome": "limit", "row": "28", "stage": "implementation", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 3600, "verdict_status": null, "verdicts": []}
+   run_id: "<ID 1>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.implementation.external", "declined": false, "evidence": ["protocol row 28: awaiting_external_review (external_gate)"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "INCOMPLETE"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 29.0, "delta": "measured", "end_observed_at": <NOW>, "end_window_resets_at": 4102444800, "five_hour": 29.0, "five_hour_after_reset": null, "five_hour_end": 99.0, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 70.0, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": 3.0, "weekly_end_resets_at": 4102444800, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": 4102444800}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": 2, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "derived", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "settings", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.implementation.external", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 2>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "incomplete", "job_id": "<ID 2>", "review": {"detail": "Codex reported a limit (\"usage_limit_exceeded\")", "outcome": "limit", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "charged", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 2>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/reviews/<ID 2>/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl 644
+   {"timestamp": "<NOW>", "type": "session_meta", "payload": {"id": "t1", "source": "exec", "originator": "codex_exec"}}
+   {"timestamp": "<NOW>", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, "rate_limits": {"primary": {"used_percent": 99.0, "window_minutes": 300, "resets_at": 4102444800}, "secondary": {"used_percent": 3.0, "window_minutes": 10080, "resets_at": 4102444800}}}}
+   {"timestamp": "<NOW>", "type": "event_msg", "payload": {"type": "task_complete", "last_agent_message": null, "error": {"message": "limit", "codex_error_info": "usage_limit_exceeded"}}}
+made rt/runs/<ID 1>.json 644
+   command: "run"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 35
+   job_ids: ["<ID 2>"]
+   max_steps: 20
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "INCOMPLETE", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 35, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "lane_blocked", "http_status": 201, "idempotency_key": "wc-lane_blocked-repo-<ID 2>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+changed rt/usage.json 644
+   ledger: [{"charged": 29.0, "delta": "measured", "end_window_resets_at": 4102444800, "finished_at": <NOW>, "five_hour": 29.0, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "start_window_resets_at": 4102444800, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   readings.codex: {"five_hour": {"observed_at": <NOW>, "percent": 99.0, "provider": "codex", "resets_at": 4102444800, "source": "<ROOT>/rt/reviews/<ID 2>/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl", "window": "five_hour"}, "weekly": {"observed_at": <NOW>, "percent": 3.0, "provider": "codex", "resets_at": 4102444800, "source": "<ROOT>/rt/reviews/<ID 2>/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl", "window": "weekly"}}
+   settled.<TOKEN>: <NOW>
+   spend.repository: {"codex": {"<ROOT>/repo": {"charged": 29.0, "window_resets_at": 4102444800}}}
+   spend.run: {"codex": {"<ID 1>": {"charged": 29.0, "updated_at": <NOW>}}}
+$ python3 -c "import json; found = json.load(open('rt/usage.json')); print([e['five_hour'] for e in found['ledger']], found['reservations']); found['readings'] = {}; json.dump(found, open('rt/usage.json', 'w'))"
+[29.0] {}
+$ run repo
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: codex five-hour usage 99% + reserved 0% + forecast 29% reaches the 85% threshold -- a timed pause: run again after the resume time 2100-01-01 00:00:00 UTC (epoch 4102444800) (waiting for it would exceed usage.max_wait_seconds, 2 s) (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   attempts: 1
+   detail: "HTTP 201"
+   event_type: "usage_paused"
+   http_status: 201
+   idempotency_key: "wc-usage_paused-repo-<DIGEST>"
+   status: "sent"
+made rt/runs/<ID 3>.json 644
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 17
+   job_ids: []
+   max_steps: 20
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "usage_paused", "forecast": 29.0, "percent": 99.0, "preflight_events": [], "provider": "codex", "reason": "codex five-hour usage 99% + reserved 0% + forecast 29% reaches the 85% threshold", "repository": "<ROOT>/repo", "resume_at": 4102444800, "run_id": "<ID 3>", "seq": <N>, "token": null, "v": 1, "waitable": true, "waiting_until": null, "window": "five_hour"}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 17, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 3>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 3>", "status": "sent"}
+made rt/usage-events.jsonl 600
+   at: "<NOW>"
+   event: "usage_paused"
+   forecast: 29.0
+   occurrence: 4102444800.0
+   percent: 99.0
+   provider: "codex"
+   reason: "codex five-hour usage 99% + reserved 0% + forecast 29% reaches the 85% threshold"
+   repository: "<ROOT>/repo"
+   resume_at: 4102444800
+   run_id: "<ID 3>"
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+   readings.codex: {"five_hour": {"observed_at": <NOW>, "percent": 99.0, "provider": "codex", "resets_at": 4102444800, "source": "<ROOT>/rt/reviews/<ID 2>/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl", "window": "five_hour"}, "weekly": {"observed_at": <NOW>, "percent": 3.0, "provider": "codex", "resets_at": 4102444800, "source": "<ROOT>/rt/reviews/<ID 2>/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl", "window": "weekly"}}
+$ sed -i 's/4102444800/1792051300/g' rt/usage.json rt/reviews/*/codex-home/sessions/*/*/*/*.jsonl
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.1.json flow.json
+$ run repo
+exit 10
+changed home/.codex/auth.json 644
+made rt/jobs/<ID 5>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 5>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+   ownership_tag: "<ID 5>"
+   pre_state: as before
+   review: {"action_id": "implementation.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "21e700e93511152e5d1277ba25e5b1a0b6d2233fbc2cd9fce045090ff4acb947", "credentials": "operator-changed", "detail": null, "external_round": 1, "harness": "codex", "ingested": "recorded", "kind": "implementation_review_verdict", "launched": true, "launched_at": "<NOW>", "mode": "auto", "mode_source": "file", "operator_home": "<HOME>/.codex", "outcome": "verdict", "round": 1, "row": "28", "stage": "implementation", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 3600, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<ID 5>-verdict-1.md", "sha256": "cf646d491c6833be37c42142ae07adf1c5de211dcfd6c47b64640c1f0378d3ce", "status": "APPROVE"}]}
+   run_id: "<ID 4>"
+   schema_version: 2
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 29.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 0.0, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 29.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 4>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 0.0, "window_resets_at": 1792051300}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+made rt/jobs/<ID 5>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.implementation.external", "event": "planned", "job_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 5>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "finished", "job_id": "<ID 5>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 5>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 6>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "PLANNING", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "gate_evidence_unmet: no evidence; remedy: repair it", "work_item_id": "wi-1"}
+   job_id: "<ID 6>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "gate_evidence_unmet", "row": "7"}
+   run_id: "<ID 4>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 7: gate_evidence_unmet (blocked)"], "kind": "slash_command", "reason": "PLANNING: gate_evidence_unmet: no evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 6>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 6>"
+   reason: "PLANNING: gate_evidence_unmet: no evidence"
+   seq: <N>
+   v: 1
+   what_is_required: "gate_evidence_unmet: no evidence; remedy: repair it"
+gone rt/reviews/<ID 2>/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl
+made rt/reviews/<ID 5>-verdict-1.md 644
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Implementation revision reviewed: 2
+   Reviewer role: MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+made rt/runs/<ID 4>.json 644
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 5>", "<ID 6>"]
+   max_steps: 20
+   run_id: "<ID 4>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 4>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 5>", "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 5>", "run_id": "<ID 4>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 2, "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 6>", "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 6>", "run_id": "<ID 4>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 4>", "sent": 3, "seq": <N>, "v": 1}
+made rt/runs/<ID 4>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 5>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "lane_blocked", "http_status": 201, "idempotency_key": "wc-lane_blocked-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 4>", "status": "sent"}
+changed rt/usage.json 644
+   ledger: [{"charged": 29.0, "delta": "measured", "end_window_resets_at": 1792051300, "finished_at": <NOW>, "five_hour": 29.0, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "start_window_resets_at": 1792051300, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 29.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 29.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 4>", "start_window_resets_at": 1792051300, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   settled.<TOKEN>: <NOW>
+   spend.repository: {"codex": {"<ROOT>/repo": {"charged": 29.0, "window_resets_at": <NOW>}}}
+   spend.run: {"codex": {"<ID 1>": {"charged": 29.0, "updated_at": <NOW>}, "<ID 4>": {"charged": 29.0, "updated_at": <NOW>}}}
+$ cat home/.codex/auth.json
+{"tokens": "interactive"}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "implementation_review_verdict", "--input", "<ROOT>/rt/reviews/<ID 5>-verdict.md", "--run-ref", "codex:<ID 5>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nImplementation revision reviewed: 2\nReviewer role: MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+codex - mcp
+codex [mcp]
+codex [list]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex in <ROOT>/rt/reviews/<ID 2>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+codex HOME=<ROOT>/rt/reviews/<ID 2>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex - features
+codex [features]
+codex [list]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex in <ROOT>/rt/reviews/<ID 2>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+codex HOME=<ROOT>/rt/reviews/<ID 2>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex - app-server
+codex [app-server]
+codex [--strict-config]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex [-c]
+codex [model="gpt-6.1-sol"]
+codex [-c]
+codex [model_reasoning_effort="high"]
+codex [-c]
+codex [service_tier="default"]
+codex [-c]
+codex [approval_policy="never"]
+codex [-c]
+codex [sandbox_mode="workspace-write"]
+codex [-c]
+codex [sandbox_workspace_write.network_access=false]
+codex [-c]
+codex [sandbox_workspace_write.exclude_slash_tmp=true]
+codex [-c]
+codex [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+codex [-c]
+codex [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 2>/tmp"]]
+codex [-c]
+codex [projects={"<ROOT>/rt/reviews/<ID 2>/tree"={trust_level="untrusted"}}]
+codex [-c]
+codex [skills.bundled.enabled=false]
+codex [--listen]
+codex [stdio://]
+codex in <ROOT>/rt/reviews/<ID 2>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+codex HOME=<ROOT>/rt/reviews/<ID 2>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex - exec
+codex [exec]
+codex [--strict-config]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex [-c]
+codex [model="gpt-6.1-sol"]
+codex [-c]
+codex [model_reasoning_effort="high"]
+codex [-c]
+codex [service_tier="default"]
+codex [-c]
+codex [approval_policy="never"]
+codex [-c]
+codex [sandbox_mode="workspace-write"]
+codex [-c]
+codex [sandbox_workspace_write.network_access=false]
+codex [-c]
+codex [sandbox_workspace_write.exclude_slash_tmp=true]
+codex [-c]
+codex [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+codex [-c]
+codex [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 2>/tmp"]]
+codex [-c]
+codex [projects={"<ROOT>/rt/reviews/<ID 2>/tree"={trust_level="untrusted"}}]
+codex [-c]
+codex [skills.bundled.enabled=false]
+codex [-s]
+codex [workspace-write]
+codex [-C]
+codex [<ROOT>/rt/reviews/<ID 2>/tree]
+codex [--ignore-rules]
+codex [--color]
+codex [never]
+codex [-o]
+codex [<ROOT>/rt/reviews/<ID 2>/verdict.md]
+codex [-]
+codex in <ROOT>/rt/reviews/<ID 2>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+codex HOME=<ROOT>/rt/reviews/<ID 2>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex - mcp
+codex [mcp]
+codex [list]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex in <ROOT>/rt/reviews/<ID 5>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 5>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 5>
+codex HOME=<ROOT>/rt/reviews/<ID 5>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex - features
+codex [features]
+codex [list]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex in <ROOT>/rt/reviews/<ID 5>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 5>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 5>
+codex HOME=<ROOT>/rt/reviews/<ID 5>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex - app-server
+codex [app-server]
+codex [--strict-config]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex [-c]
+codex [model="gpt-6.1-sol"]
+codex [-c]
+codex [model_reasoning_effort="high"]
+codex [-c]
+codex [service_tier="default"]
+codex [-c]
+codex [approval_policy="never"]
+codex [-c]
+codex [sandbox_mode="workspace-write"]
+codex [-c]
+codex [sandbox_workspace_write.network_access=false]
+codex [-c]
+codex [sandbox_workspace_write.exclude_slash_tmp=true]
+codex [-c]
+codex [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+codex [-c]
+codex [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 5>/tmp"]]
+codex [-c]
+codex [projects={"<ROOT>/rt/reviews/<ID 5>/tree"={trust_level="untrusted"}}]
+codex [-c]
+codex [skills.bundled.enabled=false]
+codex [--listen]
+codex [stdio://]
+codex in <ROOT>/rt/reviews/<ID 5>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 5>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 5>
+codex HOME=<ROOT>/rt/reviews/<ID 5>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex - exec
+codex [exec]
+codex [--strict-config]
+codex [--disable]
+codex [api_key_cyber_access_programs]
+codex [--disable]
+codex [apps]
+codex [--disable]
+codex [browser_annotation_api]
+codex [--disable]
+codex [browser_use]
+codex [--disable]
+codex [browser_use_external]
+codex [--disable]
+codex [browser_use_full_cdp_access]
+codex [--disable]
+codex [cli_daybreak]
+codex [--disable]
+codex [code_mode_interrupt]
+codex [--disable]
+codex [computer_use]
+codex [--disable]
+codex [daemon_auto_start]
+codex [--disable]
+codex [fast_mode]
+codex [--disable]
+codex [goals]
+codex [--disable]
+codex [guardian_approval]
+codex [--disable]
+codex [guardian_reuse_parent_compaction]
+codex [--disable]
+codex [hooks]
+codex [--disable]
+codex [image_generation]
+codex [--disable]
+codex [in_app_browser]
+codex [--disable]
+codex [in_app_chat]
+codex [--disable]
+codex [in_app_dictation]
+codex [--disable]
+codex [in_app_local_automation]
+codex [--disable]
+codex [in_app_updates]
+codex [--disable]
+codex [in_app_voice]
+codex [--disable]
+codex [instant_interrupt]
+codex [--disable]
+codex [multi_agent]
+codex [--disable]
+codex [plugin_sharing]
+codex [--disable]
+codex [plugins]
+codex [--disable]
+codex [realtime_conversation]
+codex [--disable]
+codex [remote_plugin]
+codex [--disable]
+codex [shell_snapshot]
+codex [--disable]
+codex [skill_mcp_dependency_install]
+codex [--disable]
+codex [skill_search]
+codex [--disable]
+codex [sleep_tool]
+codex [--disable]
+codex [system_proxy_fallback]
+codex [--disable]
+codex [tool_call_mcp_elicitation]
+codex [--disable]
+codex [tool_suggest]
+codex [--disable]
+codex [ultrafast_mode]
+codex [--disable]
+codex [unbounded_connection_retries]
+codex [--disable]
+codex [workspace_dependencies]
+codex [--disable]
+codex [worktrees]
+codex [--disable]
+codex [write_stdin_approval]
+codex [-c]
+codex [model_provider="openai"]
+codex [-c]
+codex [notify=[]]
+codex [-c]
+codex [web_search="disabled"]
+codex [-c]
+codex [project_root_markers=[".git"]]
+codex [-c]
+codex [model="gpt-6.1-sol"]
+codex [-c]
+codex [model_reasoning_effort="high"]
+codex [-c]
+codex [service_tier="default"]
+codex [-c]
+codex [approval_policy="never"]
+codex [-c]
+codex [sandbox_mode="workspace-write"]
+codex [-c]
+codex [sandbox_workspace_write.network_access=false]
+codex [-c]
+codex [sandbox_workspace_write.exclude_slash_tmp=true]
+codex [-c]
+codex [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+codex [-c]
+codex [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 5>/tmp"]]
+codex [-c]
+codex [projects={"<ROOT>/rt/reviews/<ID 5>/tree"={trust_level="untrusted"}}]
+codex [-c]
+codex [skills.bundled.enabled=false]
+codex [-s]
+codex [workspace-write]
+codex [-C]
+codex [<ROOT>/rt/reviews/<ID 5>/tree]
+codex [--ignore-rules]
+codex [--color]
+codex [never]
+codex [-o]
+codex [<ROOT>/rt/reviews/<ID 5>/verdict.md]
+codex [-]
+codex in <ROOT>/rt/reviews/<ID 5>/tree
+codex CODEX_HOME=<ROOT>/rt/reviews/<ID 5>/codex-home
+codex GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 5>
+codex HOME=<ROOT>/rt/reviews/<ID 5>/home
+codex LANG=C.UTF-8
+codex LC_ALL=C.UTF-8
+codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+hub POST /api/v1/events HTTP/1.1 with the key: lane_blocked
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: usage_paused
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: lane_blocked
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub 7 requests, 7 different keys of them
+the key is in 0 files and 0 lines

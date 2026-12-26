@@ -1,0 +1,11 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "no folder", "calls": [{"sh": "rm -rf rt"}, ["status"], {"sh": "rm -rf rt"}, ["--json", "status"]]},
+  {"note": "an empty folder", "calls": [{"sh": "rm -rf rt; mkdir rt"}, ["status"], {"sh": "rm -rf rt; mkdir rt"}, ["--json", "status"]]},
+  {"note": "a file", "calls": [{"sh": "rm -rf rt; echo x > rt"}, ["status"], ["--json", "status"]]},
+  {"note": "a link to a folder", "calls": [{"sh": "rm -rf rt; mkdir other; ln -s other rt"}, ["status"], ["--json", "status"]]},
+  {"note": "from the environment", "calls": [{"args": ["status"], "runtime_dir": false, "env": {"WORKFLOW_CONTROLLER_HOME": "$root/rt2"}}, {"args": ["status"], "runtime_dir": false, "env": {"XDG_STATE_HOME": "$root/state"}}, {"args": ["status"], "runtime_dir": false}]},
+  {"note": "output that nobody reads", "calls": [{"args": ["status"], "stdout": "closed"}, {"args": ["status"], "stdout": "full"}, {"args": ["--json", "status"], "stdout": "full"}]}
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "sweep-routing-chain-role-effort",
+  "kind": "function",
+  "note": "An option of the command line changes only the first route of a chain.",
+  "function": {
+    "python": "routing_wrappers.options",
+    "rust_op": "routing.options",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "review-plan",
+    {
+      "config": {
+        "roles": {
+          "review-plan": {
+            "model": "claude-opus-5-5",
+            "effort": "medium",
+            "fallback": [
+              {
+                "harness": "claude-code",
+                "model": "claude-sonnet-5-5",
+                "effort": "low"
+              }
+            ]
+          }
+        }
+      },
+      "cli_role_efforts": {
+        "review-plan": "high"
+      }
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+== measured
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+released; measured delta, charged 5.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 5
+   provider: "claude"
+   reason: "measured"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 5, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 5, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 5, "window_resets_at": 1767326645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 5.0, "updated_at": 1767323045.0}}}
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+already accounted; nothing changed
+exit 0
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_released", "forecast": 8, "percent": 5, "provider": "claude", "reason": "measured", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_already_settled", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+changed rt/usage.json 644
+$ --json usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"message": "already accounted; nothing changed", "reason": "already_settled", "status": "noop", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+exit 0
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_released", "forecast": 8, "percent": 5, "provider": "claude", "reason": "measured", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_already_settled", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_already_settled", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+changed rt/usage.json 644
+$ usage
+claude:
+  five-hour: 15% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 2% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    plan/m: 5.0% five-hour, 1.0% weekly from 1 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+== measured, as JSON
+$ --json usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"entry": {"charged": 5.25, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 5.25, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1, "weekly_after_reset": null}, "status": "charged", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 5.25
+   provider: "claude"
+   reason: "measured"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 5.25, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 5.25, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 5.25, "window_resets_at": 1767326645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 5.25, "updated_at": 1767323045.0}}}
+== no newer reading
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+released; unknown delta, charged 8.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 8
+   provider: "claude"
+   reason: "unknown"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": null, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 8, "window_resets_at": 1767326645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 8.0, "updated_at": 1767323045.0}}}
+$ usage --check --role plan --model m
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+$ --json usage --check --role plan --model m
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644
+== no reading
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+released; unknown delta, charged 8.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 8
+   provider: "claude"
+   reason: "unknown"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": null, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 8, "window_resets_at": 1767326645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 8.0, "updated_at": 1767323045.0}}}
+== after a reset
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+released; after_reset delta, charged 8.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 8
+   provider: "claude"
+   reason: "after_reset"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 8, "delta": "after_reset", "end_window_resets_at": 1767344645.0, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": 3, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767322985.0, "started_at": 1767322445.0, "weekly": 1, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 3, "window_resets_at": 1767344645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 8.0, "updated_at": 1767323045.0}}}
+== lapsed
+$ --json usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+{"entry": {"charged": 4, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 4, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767314045.0, "weekly": 0.0, "weekly_after_reset": null}, "status": "charged", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 4
+   provider: "claude"
+   reason: "measured"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   lapsed.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   ledger: [{"charged": 4, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 4, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767314045.0, "weekly": 0.0, "weekly_after_reset": null}]
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 4, "window_resets_at": 1767326645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 4.0, "updated_at": 1767323045.0}}}
+== lapsed just now
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+released; measured delta, charged 4.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_released", "forecast": 8, "percent": 4, "provider": "claude", "reason": "measured", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+changed rt/usage.json 644
+   ledger: [{"charged": 4, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 4, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 0.0, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 4, "window_resets_at": 1767326645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 4.0, "updated_at": 1767323045.0}}}
+== nothing was started
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --outcome not_started
+released; nothing charged
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: null
+   percent: null
+   provider: "claude"
+   reason: "not_started"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --outcome not_started
+stderr error: the token aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is unknown; nothing was accounted
+exit 1
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_released", "forecast": null, "percent": null, "provider": "claude", "reason": "not_started", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_unknown_token", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+changed rt/usage.json 644
+== nothing was started, as JSON
+$ --json usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --outcome not_started
+{"entry": null, "status": "not_started", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: null
+   percent: null
+   provider: "claude"
+   reason: "not_started"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+== it was given up
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+already accounted; nothing changed
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_reservation_abandoned", "forecast": null, "percent": null, "provider": "claude", "reason": "abandoned", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_already_settled", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+changed rt/usage.json 644
+   ledger: [{"charged": 8, "delta": "abandoned", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1766545445.0, "weekly": null, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 8, "window_resets_at": 1767326645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 8.0, "updated_at": 1767323045.0}}}
+== codex
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+released; measured delta, charged 6.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 6.0
+   provider: "codex"
+   reason: "measured"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: "r1"
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 6.0, "delta": "measured", "end_window_resets_at": 1767326645, "finished_at": 1767323045.0, "five_hour": 6.0, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 4.0, "weekly_after_reset": null}]
+   readings.codex: {"five_hour": {"observed_at": 1767322800.0, "percent": 16.0, "provider": "codex", "resets_at": 1767326645, "source": "<HOME>/.codex/sessions/2026/01/02/rollout-a.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1767322800.0, "percent": 5.0, "provider": "codex", "resets_at": 1767582245, "source": "<HOME>/.codex/sessions/2026/01/02/rollout-a.jsonl", "window": "weekly"}}
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"codex": {"<ROOT>/repo": {"charged": 6.0, "window_resets_at": 1767326645}}}
+   spend.run: {"codex": {"r1": {"charged": 6.0, "updated_at": 1767323045.0}}}
+== only the one that is named
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+released; measured delta, charged 5.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": null, "resume_at": null, "run_id": null, "token": "cccccccccccccccccccccccccccccccc", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_released", "forecast": 8, "percent": 5, "provider": "claude", "reason": "measured", "repository": "<ROOT>/repo", "resume_at": null, "run_id": "r1", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "window": null}
+changed rt/usage.json 644
+   lapsed.cccccccccccccccccccccccccccccccc: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767314045.0, "expires_at": 1767321245.0, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "lapsed_at": 1767321245.0, "model": null, "provider": "claude", "reason": "expired", "renewed_at": 1767314045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1, "start": 1, "window_resets_at": 1767582245.0}}
+   ledger: [{"charged": 5, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 5, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": "m", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "plan", "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   reservations.without cccccccccccccccccccccccccccccccc
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 5, "window_resets_at": 1767326645.0}}}
+   spend.run: {"claude": {"r1": {"charged": 5.0, "updated_at": 1767323045.0}}}
+== made by this program
+$ usage --check --reserve --run-id r1
+<TOKEN 1>
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap evaluated for run r1
+exit 0
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": "r1", "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+   spend.run: {"claude": {"r1": {"charged": 0.0, "updated_at": 1767323045.0}}}
+$ 120 seconds later
+$ usage --release $token1
+released; unknown delta, charged 8.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:06:05+00:00"
+   event: "usage_released"
+   forecast: 8.0
+   percent: 8.0
+   provider: "claude"
+   reason: "unknown"
+   repository: null
+   resume_at: null
+   run_id: "r1"
+   token: "<TOKEN 1>"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1767326645.0, "finished_at": 1767323165.0, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN 1>", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767323045.0, "weekly": null, "weekly_after_reset": null}]
+   reservations.without <TOKEN 1>
+   settled.<TOKEN 1>: 1767323165.0
+   spend.run: {"claude": {"r1": {"charged": 8.0, "updated_at": 1767323165.0}}}
+$ usage --release $token1
+already accounted; nothing changed
+exit 0
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:06:05+00:00", "event": "usage_released", "forecast": 8.0, "percent": 8.0, "provider": "claude", "reason": "unknown", "repository": null, "resume_at": null, "run_id": "r1", "token": "<TOKEN 1>", "window": null}
+   {"at": "2026-01-02T03:06:05+00:00", "event": "usage_complete_already_settled", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "<TOKEN 1>", "window": null}
+changed rt/usage.json 644
+$ usage --renew $token1
+stderr error: the token <TOKEN 1> is unknown or already accounted; nothing was renewed, and `usage --release` cannot account an unknown manual token or further work behind an already-settled token
+exit 1
+changed rt/usage.json 644

@@ -1,0 +1,95 @@
+== no repository
+$ inspect home
+stderr error: home is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+$ inspect nowhere
+stderr error: nowhere is not a Git repository (or none of its parents is): fatal: cannot change to 'nowhere': No such file or directory
+exit 20
+$ --json inspect home
+stderr error: home is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+== no installation
+$ inspect repo
+stderr error: <ROOT>/repo has no .workflow-manager/installation.json -- not a Workflow-managed repository
+exit 20
+== an installation that is no JSON
+$ inspect repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 20
+== an installation that is a list
+$ inspect repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json does not contain a JSON object
+exit 20
+== another format
+$ inspect repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json declares schema_version=2, expected 1
+exit 20
+== no version
+$ inspect repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json does not declare a workflow_version
+exit 20
+== no profile
+$ inspect repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json does not declare a profile
+exit 20
+== another profile
+$ inspect repo
+stderr error: <ROOT>/repo runs Workflow '2.12.0' with profile 'odd', which is not in the Controller's supported profile set ['full', 'runtime']
+exit 20
+== an odd version
+$ inspect repo
+stderr error: <ROOT>/repo runs Workflow 'latest', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])
+exit 20
+== a release without the protocol
+$ inspect repo
+stderr error: <ROOT>/repo runs Workflow '99.1.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol
+exit 20
+== an unknown release of a known line
+$ inspect repo
+stderr error: <ROOT>/repo runs Workflow '2.6.1', which is in the Controller's supported line '2.6' but has not been individually validated (validated releases: ['2.5.1', '2.6.0'])
+exit 20
+== another protocol
+$ inspect repo
+stderr error: <ROOT>/repo runs Workflow '2.12.0', which supports protocol majors [2], not 1
+exit 20
+== the Workflow fails
+$ inspect repo
+stderr error: protocol describe exited 5 and stdout is not exactly one JSON document (Expecting value: line 1 column 1 (char 0)); stderr: (empty)
+exit 20
+== no manager
+$ --workflow-manager bin/none inspect repo
+stderr error: --workflow-manager 'bin/none' does not resolve to an executable
+exit 20
+$ inspect repo (env {'WORKFLOW_CONTROLLER_WORKFLOW_MANAGER': 'none'})
+stderr error: WORKFLOW_CONTROLLER_WORKFLOW_MANAGER='none' does not resolve to an executable
+exit 20
+== a manager by its name
+$ --workflow-manager $root/bin/workflow-manager inspect repo
+exit 0
+== the manager finds a drift
+$ inspect repo
+stderr error: <ROOT>/repo's Workflow installation failed verification (verify exit 3, status exit 3)
+exit 20
+== no state
+$ inspect repo
+stderr error: <ROOT>/repo has no docs/ai-workflow/WORKFLOW_STATE.json
+exit 20
+== a state that is no JSON
+$ inspect repo
+stderr error: <ROOT>/repo/docs/ai-workflow/WORKFLOW_STATE.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 20
+== a state without items
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: none -- no non-terminal work item exists and none was explicitly named
+exit 0
+== an item that is not there
+$ --work-item wi-9 inspect repo
+stderr error: requested work item 'wi-9' is not present in the target repository's Workflow state
+exit 20
+== several items
+$ inspect repo
+stderr error: no active_work_item_id is set and the target repository's Workflow state does not resolve to exactly one non-terminal work item (2 found)
+exit 20
