@@ -69,6 +69,38 @@ def product_repo():
         "app/src/main/kotlin/Existing.kt": "class Existing\n"}}]}
 
 
+def new_file_repo(attributes=None):
+    """`product_repo`, with a committed `.gitattributes` when `attributes` is given."""
+    repo = product_repo()
+    if attributes is not None:
+        repo["commits"][0]["files"][".gitattributes"] = attributes
+    return repo
+
+
+#: Text to git (no NUL byte, whose binary patch would depend on the zlib build), but not UTF-8,
+#: with a CRLF line and no newline at the end.
+RAW = "Companion notes, brand new.\nA \xff byte and a CRLF line.\r\nNo newline at the end"
+COMPANION = "docs/ai-workflow/requirements/milestone-9-companion.txt"
+SHOUT = "tr a-z A-Z"
+
+#: id, what the companion is, FILE of `new_protected_file.py`, `.gitattributes`. `core.safecrlf` is
+#: off for "eol": the warning it prints differs between Git versions.
+NEW_FILES = (
+    ("bytes", "a plain file", {"content": RAW}, None),
+    ("executable", "an executable file", {"content": RAW, "executable": True}, None),
+    ("eol", "a CRLF file that .gitattributes stores with LF is refused before the approval, the LF file is approved",
+     {"content": "one\r\ntwo\r\n", "stored": "one\ntwo\n",
+      "config": {"core.safecrlf": "false"}}, COMPANION + " text eol=crlf\n"),
+    ("filter", "a file that a .gitattributes filter changes is refused before the approval, the filtered file is approved",
+     {"content": RAW, "stored": "".join(c.upper() if c.isascii() else c for c in RAW),
+      "config": {"filter.shout.clean": SHOUT, "filter.shout.required": "true"}}, COMPANION + " filter=shout\n"),
+    ("late-attributes", "the approval is refused while attributes added after the reviews change the file",
+     {"content": RAW, "late": COMPANION + " text eol=crlf\n"}, None),
+    ("takeover", "an executable file, the approval killed after its commit and taken over",
+     {"content": RAW, "executable": True, "crash": True}, None),
+)
+
+
 def cases():
     yield case("w4b-durability-interrupted-local-revise",
                "a local REVISE interrupted after staging is committed once by the apply step and the "
@@ -100,6 +132,32 @@ def cases():
                    f'a "{version}" item at each automatic protocol row: next-action, then the step that runs '
                    "that action's guards, which accepts it",
                    product_repo(), "product_common.py", "scenarios/guard_walk.py", head=f'VERSION = "{version}"\n')
+
+    for name, what, new_file, attributes in NEW_FILES:
+        yield case(f"w4b-approval-new-file-{name}",
+                   f"the plan approval over a protected file that was never tracked: {what}; the committed "
+                   "mode, blob and bytes",
+                   new_file_repo(attributes), "product_common.py", "scenarios/new_protected_file.py",
+                   head=f"FILE = {new_file!r}\n")
+    yield case("w4b-amendment-bundle-archive",
+               "the plan bundles of an open amendment: AMENDMENT_DIFF.patch and every other member read out of "
+               "review-bundle.tar.gz",
+               product_repo(), "product_common.py", "scenarios/amendment_bundle.py")
+    for name, what in (("review-request", "REVIEW_REQUEST.md"), ("test-results", "TEST_RESULTS.md")):
+        yield case(f"w4b-stale-generation-{name}",
+                   f"a local plan REVISE whose next generation is refused for a stale {what}: current/ and the "
+                   "archive are kept, no staging folder is left, and the re-run binds the same revision",
+                   product_repo(), "product_common.py", "scenarios/stale_generation.py", head=f'VARIANT = "{name}"\n')
+    yield case("w4b-first-approval-without-committed-state",
+               "the first plan approval of a repository whose state file was never committed, then the "
+               "verifier on its commit",
+               product_repo(), "product_common.py", "scenarios/first_approval.py")
+    for clone, name in ((False, "pruned"), (True, "clone")):
+        yield case(f"w4b-squashed-item-{name}",
+                   "a finished item squash-merged, its recorded commits gone from the repository"
+                   + (" (a fresh clone)" if clone else "") + ": its id is refused, a new item is routed, "
+                   "published, approved and completes a checkpoint",
+                   product_repo(), "product_common.py", "scenarios/squashed_item.py", head=f"CLONE = {clone}\n")
 
 
 def main():

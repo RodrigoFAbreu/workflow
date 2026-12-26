@@ -373,14 +373,14 @@ reason = "Workflow: the installation record is outside the review identity, and 
 evidence = ["rust/parity/cases/fp-classify-ambient", "rust/parity/cases/fg-iid-tooling-ambient", "rust/parity/cases/fg-fwi-ambient-excluded", "rust/parity/components/manager/tools/compare_releases.py", "rust/parity/components/manager/README.md", "rust/parity/cases/fg-fwi-unclassified-sorted-first", "rust/parity/cases/fg-imc-unclassified-first-sorted"]
 
 ["test_workflow_2_6_0_hardening_disposable_repo.py::TestScenario5RemediationSurvivesForcedGenerationFailures"]
-verdict = "not-ported"
-reason = "open: a failed generation that leaves current/, the archive and the pin is shown for stale TEST_RESULTS.md (fg1-staged-failed-test-results-stale), and the bind that ends BOUND by ps5n-bind-ok-revising-plan-legacy-above. A stale REVIEW_REQUEST.md is refused when the manifest is written, but no case runs a generation to that refusal and shows that current/ is kept and no staging is left"
-evidence = ["rust/parity/cases/fg1-staged-failed-test-results-stale", "rust/parity/cases/fg1-wm-rr-other-id", "rust/parity/cases/p5b2-decide-durable-published-no-consumed-v22", "rust/parity/cases/fg1-wfwi-staged-pin-differs", "rust/parity/cases/ps5n-bind-ok-revising-plan-legacy-above"]
+verdict = "mirrored"
+reason = "both variants from start to end: the generation that is refused for a stale REVIEW_REQUEST.md or TEST_RESULTS.md keeps current/, the archive and the pin, leaves no staging folder and stays unbound, and the next run binds revision 2"
+evidence = ["rust/parity/cases/w4b-stale-generation-review-request", "rust/parity/cases/w4b-stale-generation-test-results"]
 
 ["test_workflow_2_6_0_hardening_disposable_repo.py::TestScenario6ApprovalClosesOverANewCompanion"]
-verdict = "not-ported"
-reason = "open: a takeover after the approval commit is proven (a2b2-to-committed) and a new protected file without a capture is refused, but no case approves a plan with a new, untracked protected file and checks its bytes in the commit."
-evidence = ["rust/parity/cases/a2b2-to-committed", "rust/parity/cases/git5f-members-fresh-protected-new-not-at-base"]
+verdict = "function-covered"
+reason = "a plan with a new, untracked protected file is approved and the commit holds its bytes and mode; a takeover after the approval commit. The verify of the clean installation at the end is shown on another repository"
+evidence = ["rust/parity/cases/w4b-approval-new-file-bytes", "rust/parity/cases/w4b-approval-new-file-executable", "rust/parity/cases/w4b-approval-new-file-takeover", "rust/parity/cases/a2b2-to-committed", "rust/parity/cases/git5f-members-fresh-protected-new-not-at-base", "rust/parity/components/manager/cases/m15-discovery-round-trip"]
 
 ["test_workflow_2_6_0_hardening_disposable_repo.py::TestScenario7CrossWorktreeContentionOnAFreshInstall"]
 verdict = "function-covered"
@@ -393,9 +393,9 @@ reason = "Workflow: an amendment in a lagging worktree refuses the claim and no 
 evidence = ["rust/parity/cases/git5e-claim-checkpoint-lagging-worktree-unrecorded-amendment-refuses", "rust/parity/cases/git5e-evaluate-lifecycle-absent-lagging-worktree-does-not-write-none", "rust/parity/cases/a2c-start-resolution-reserved", "rust/parity/cases/git5e-release-amendment-resolution-resolver-detached-null-branch-rolled-back", "rust/parity/cases/git5e-reserve-amendment-resolution-witness-resolved-stale-without-unrecorded", "rust/parity/cases/git5e-evaluate-lifecycle-lagging-head-carries-different-resolution", "rust/parity/components/manager/tools/compare_releases.py", "rust/parity/components/manager/README.md", "rust/parity/cases/git5e-reserve-amendment-resolution-open-reserves-resolving"]
 
 ["test_workflow_2_6_0_hardening_disposable_repo.py::TestScenario8AmendmentDiffReflectsTheUncommittedAmendment"]
-verdict = "not-ported"
-reason = "open: the diff against the working tree is proven (g1-plan-amendment-diff-open), but no case generates a bundle of an open amendment and reads AMENDMENT_DIFF.patch out of review-bundle.tar.gz."
-evidence = ["rust/parity/cases/g1-plan-amendment-diff-open"]
+verdict = "function-covered"
+reason = "the bundle of an open amendment is generated and AMENDMENT_DIFF.patch is read out of review-bundle.tar.gz. The verify of the clean installation at the end is shown on another repository"
+evidence = ["rust/parity/cases/w4b-amendment-bundle-archive", "rust/parity/cases/g1-plan-amendment-diff-open", "rust/parity/components/manager/cases/m15-discovery-round-trip"]
 
 ["test_workflow_2_6_0_hardening_disposable_repo.py::TestScenario9UpdateWithItemsInFlight"]
 verdict = "function-covered"
@@ -404,13 +404,13 @@ evidence = ["rust/parity/cases/ps-assert-plan-review-bundle-bound-bound-r3-legac
 
 ["test_workflow_2_6_0_hardening_disposable_repo.py::TestClosedDefectCensus"]
 verdict = "exempt"
-reason = "three tests check names and runs of tests in the 2.6.0 release's Python scripts and in the Python repository's own test files. The fourth, a first approval with no state file at HEAD, is shown in parts: the Workflow cases cited stage and pin a state that HEAD does not have, and git5g2-verify-ok verifies an approval commit whose parent has none. No case runs that approval from start to end, so its journal being cleared and the phase after it stay unproven there"
-evidence = ["rust/parity/cases/git-pin-state-blob-no-state-at-head", "rust/parity/cases/git5a-stage-state-for-commit-no-head-state-adds-plain", "rust/parity/cases/git5g2-verify-ok"]
+reason = "three tests check names and runs of tests in the 2.6.0 release's Python scripts and in the Python repository's own test files. The fourth, a first approval with no state file at HEAD, is shown from start to end by w4b-first-approval-without-committed-state"
+evidence = ["rust/parity/cases/w4b-first-approval-without-committed-state", "rust/parity/cases/git-pin-state-blob-no-state-at-head", "rust/parity/cases/git5a-stage-state-for-commit-no-head-state-adds-plain", "rust/parity/cases/git5g2-verify-ok"]
 
 ["test_squash_merge_compat.py::TestSquashMergedItemOnMain"]
-verdict = "not-ported"
-reason = "open: reuse of a finished item's id is refused (a2b-route-terminal), but no case has a finished item whose recorded commits are not in the repository and takes a new item through plan, approval and a checkpoint there."
-evidence = ["rust/parity/cases/a2b-route-terminal"]
+verdict = "function-covered"
+reason = "a finished item whose recorded commits are not in the repository, in a clone and after a prune, and a new item beside it through plan, approval and a checkpoint. The verify of the clean installation at the end is shown on another repository"
+evidence = ["rust/parity/cases/w4b-squashed-item-clone", "rust/parity/cases/w4b-squashed-item-pruned", "rust/parity/cases/a2b-route-terminal", "rust/parity/components/manager/cases/m15-discovery-round-trip"]
 
 ["test_discovery.py::TestTestsStayHermetic"]
 verdict = "exempt"
