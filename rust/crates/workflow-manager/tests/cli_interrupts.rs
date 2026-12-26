@@ -2,7 +2,8 @@
 //! retention script or for the release source, while it writes an installation and while it
 //! unpacks a package. It ends the program as a Ctrl-C does, and nothing is reported as a
 //! finding. Once an installation is being written it is written completely.
-//! And that no program which it starts gets a file that it inherited.
+//! And that no program which it starts gets a file that it inherited, and that a caller which
+//! ignores SIGCHLD changes nothing.
 
 use std::fs;
 use std::io::Read;
@@ -384,4 +385,24 @@ fn a_ctrl_c_during_a_download_ends_the_resolve() {
     let arguments = ["--release-source", &source, "status", "target"];
     let printed = interrupted(&scratch, &arguments, &[], true, asked(&listener));
     assert!(!printed.contains("matches"), "{printed}");
+}
+
+#[test]
+fn a_caller_that_ignores_sigchld_changes_nothing() {
+    let scratch = installed("sigchld");
+    let doctor = |action: &str| {
+        let program = env!("CARGO_BIN_EXE_workflow-manager-parity-cli");
+        let done = Command::new("env")
+            .args([action, program, "--pins", "pins.json"])
+            .args(["--release-cache", "cache", "--release-dir", "release"])
+            .args(["doctor", "target"])
+            .current_dir(&scratch.0)
+            .env("HOME", &scratch.0)
+            .output()
+            .unwrap();
+        (done.status.code(), done.stdout, done.stderr)
+    };
+    let usual = doctor("--default-signal=CHLD");
+    assert!(!usual.1.is_empty(), "{usual:?}");
+    assert_eq!(doctor("--ignore-signal=CHLD"), usual);
 }
