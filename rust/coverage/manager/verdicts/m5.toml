@@ -27,17 +27,17 @@ evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
 
 ["test_bootstrap.py::TestUpdate"]
 verdict = "mirrored"
-reason = "no change, a refused and a forced edit, kept and recreated state, both profile changes, the kept time and one CLAUDE.md section: the m5-update-* cases"
+reason = "no change, a refused and a forced edit, kept and recreated state, both profile changes, the kept time and one CLAUDE.md section: the m5-update-* cases, with a repository's own state in m5-update-own-state"
 evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
 
 ["test_bootstrap.py::TestUninstall"]
 verdict = "mirrored"
-reason = "the m5-uninstall-* and m5-update-prunes* cases list what is left, folders included"
+reason = "the m5-uninstall-* and m5-update-prunes* cases list what is left, folders included; own state is kept in m5-update-own-state, and a folder with the repository's own file at an installed path in m5-uninstall-link-out"
 evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
 
 ["test_bootstrap.py::TestReleaseToReleaseUpdate"]
 verdict = "mirrored"
-reason = "the version, added, changed and dropped files, state and a changed state template, the check against both releases, an edit and the way back: the m5-update-newer, m5-update-older, m5-update-changed-templates, m5-update-edited and m5-verify-another-release cases"
+reason = "the version, added, changed and dropped files, state and a changed state template, the check against both releases, an edit and the way back: the m5-update-newer, m5-update-older, m5-update-changed-templates, m5-update-own-state, m5-update-edited, m5-rerun-after-an-edit and m5-verify-another-release cases"
 evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
 
 ["test_bootstrap.py::TestReleaseContentIsCheckedBeforeItIsInstalled"]
@@ -67,7 +67,7 @@ evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py", "rust/crates
 
 ["test_bootstrap.py::TestNothingOutsideTheRepositoryIsTouched"]
 verdict = "mirrored"
-reason = "links and recorded paths that lead out of the repository or into its Git data, for bootstrap, update and uninstall, each form of a worktree, no answer from Git, and the links that are allowed: the m5-refused-*, m5-recorded-*, m5-git-folder-*, m5-worktree*, m5-record-write-links, m5-bootstrap-through-links and m5-uninstall-folder-links cases"
+reason = "links and recorded paths that lead out of the repository or into its Git data, for bootstrap, update and uninstall, each form of a worktree, no answer from Git, and the links that are allowed: the m5-refused-*, m5-recorded-*, m5-git-folder-*, m5-worktree*, m5-record-write-links, m5-bootstrap-through-links and m5-uninstall-folder-links cases; an update through the allowed links, over a link at the temporary record and to a linked state file, a recorded path outside whose file is unedited, and Git's own files before and after: m5-update-through-links, m5-update-record-links, m5-update-state-link, m5-uninstall-link-out, m5-recorded-outside-unedited and m5-git-folder-unchanged"
 evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
 
 ["test_child_env.py::TestThePath"]
@@ -82,12 +82,12 @@ evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
 
 ["test_update_plan.py::TestPlanThenApplyEqualsUpdate"]
 verdict = "mirrored"
-reason = "the plan and the update of the same repository: the m5-update-newer, m5-update-edited, m5-update-half-done, m5-update-modes and m5-update-plan-for-another cases"
+reason = "the plan and the update of the same repository: the m5-update-newer, m5-update-edited, m5-update-half-done, m5-update-modes, m5-update-plan-for-another and m5-plan-variants cases"
 evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
 
 ["test_update_plan.py::TestRefusalsAreRaisedIdentically"]
 verdict = "mirrored"
-reason = "the plan and the update refuse with one text: the m5-update-edited, m5-collision-update* and m5-update-not-managed cases"
+reason = "the plan and the update refuse with one text: the m5-update-edited, m5-collision-update, m5-plan-refused, m5-update-not-managed and m5-update-profile-refused cases"
 evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py"]
 
 ["test_update_plan.py::TestLeftAlone"]

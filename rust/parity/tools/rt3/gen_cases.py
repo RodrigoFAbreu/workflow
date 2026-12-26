@@ -224,6 +224,16 @@ def prepare():
             files=fixture(index='{"work_item_id":"old"}\n'))
     command("archive", "apply-folder-changed", apply=True, setup=stamp_plain, fault=failure(
         "archive.rescan", None, actions=[{"write": ITEM + "a", "text": "later"}]))
+    # another run ended between the selection and the lock: its archive with its line, its line alone, half a line
+    line = {"write": INDEX, "text": '{"work_item_id":"item"}\n'}
+    for name, actions in (("archived", [{"write": FINAL, "text": "another run's"}, line]), ("indexed", [line]),
+                          ("half-line", [{"write": INDEX, "text": '{"work_item_id":'}])):
+        command("archive", f"another-run-{name}-before-the-lock", apply=True, setup=stamp_plain,
+                files=fixture(**{DIR + "keep": ""}), fault=failure("archive.rescan", None, actions=actions))
+    # an index that breaks after the check under the lock gets no line, and the archive goes again
+    command("archive", "index-half-line-before-the-append", apply=True, setup=stamp_plain,
+            files=fixture(index='{"work_item_id":"old"}\n'), fault=failure(
+                "index.open", None, actions=[{"write": INDEX, "text": '{"work_item_id":"old"}\nhalf'}]))
     command("archive", "apply-index-no-write", apply=True, setup=stamp_plain, files=fixture(index=""),
             chmod={INDEX: "0o400"})
     command("archive", "apply-temp-no-write", apply=True, setup=stamp_plain, files=fixture(**{DIR + "keep": ""}),
@@ -308,6 +318,33 @@ def prepare():
         "remove.rescan", None, actions=[{"write": LEFT + "a", "text": "changed"}]))
     command("remove", "changed-after-verification", apply=True, files=fixture(archive=True), fault=failure(
         "remove.delete", None, actions=[{"write": LEFT + "b", "text": "changed"}]))
+    # what lies in the place of the moved folder is not that folder: another one with the same files, a link to it
+    aside = "archives/project/aside"
+    for name, actions in (("folder", [{"mkdir": LEFT}, {"write": LEFT + "a", "text": "abc"}]),
+                          ("link", [{"symlink": LEFT.rstrip("/"), "to": "../aside"}])):
+        command("remove", f"another-{name}-in-the-moved-place", apply=True, files=fixture(archive=True), fault=failure(
+            "remove.examine", None, actions=[{"rename": aside, "from": LEFT.rstrip("/")}, *actions]))
+    # an archive is a regular file of the archive directory, not a link to a good one and not a folder
+    good = {name: data for name, data in fixture(archive=True).items() if name != FINAL}
+    for name, extra, step in (("link", {"outside/good": tar_sample()}, {"symlink": FINAL, "to": "../../outside/good"}),
+                              ("folder", {}, {"mkdir": FINAL})):
+        for apply in (False, True):
+            command("remove", f"archive-is-a-{name}{'-apply' if apply else ''}", apply=apply, files={**good, **extra},
+                    setup=[step])
+    # a verified file that changed since the comparison stays: other text of the same length, the same text
+    # with its old time, a link in its place, and one below a folder
+    for name, actions in (("text", [{"write": LEFT + "a", "text": "abd"}, stamp(LEFT + "a")]),
+                          ("change-time", [{"write": LEFT + "a", "text": "abc"}, stamp(LEFT + "a")]),
+                          ("link", [{"unlink": LEFT + "a"}, {"symlink": LEFT + "a", "to": "../../old"}])):
+        command("remove", f"file-{name}-changed-after-verification", apply=True, files=fixture(archive=True),
+                setup=[stamp(ITEM + "a")], fault=failure("remove.delete", None, actions=actions))
+    command("remove", "nested-file-changed-after-verification", apply=True, files=fixture(archive=True, nested=True),
+            setup=links, fault=failure("remove.delete", None, actions=[{"write": LEFT + "nested/z", "text": "zy"}]))
+    # a folder that is new since the comparison stays, also where the archive has a file
+    command("remove", "folder-added-after-verification", apply=True, files=fixture(archive=True), fault=failure(
+        "remove.delete", None, actions=[{"mkdir": LEFT + "b"}]))
+    command("remove", "file-became-folder-after-verification", apply=True, files=fixture(archive=True), fault=failure(
+        "remove.delete", None, actions=[{"unlink": LEFT + "a"}, {"mkdir": LEFT + "a"}]))
     command("remove", "reselect-leftover-appeared", apply=True, files=fixture(archive=True), fault=failure(
         "remove.reselect", None, actions=[{"mkdir": DIR + ".removing"}, {"rename": LEFT.rstrip("/"), "from": ITEM.rstrip("/")}]))
     command("remove", "reselect-leftover-gone", apply=True, files=left, setup=[{"mkdir": "repo/.ai-review"}], fault=failure(

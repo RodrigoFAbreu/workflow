@@ -338,8 +338,9 @@ fn a_reset_before_the_body_tells_whether_the_request_was_sent() {
 fn every_address_of_a_host_is_tried_in_order() {
     let server = Server::fixed(ok("hello"));
     let good = SocketAddr::from(([127, 0, 0, 1], server.port));
+    // No server of another test takes the port that is free again: they all use 127.0.0.1.
     let closed = {
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let listener = TcpListener::bind("127.0.0.2:0").unwrap();
         listener.local_addr().unwrap()
     };
     // The broadcast address of the loopback network: unreachable, at once.
