@@ -556,6 +556,8 @@ def refusal_cases():
              [*PLAIN, *step("write", "target/.workflow-manager", "a file\n"), "--still"])
     case("update-folder-link-force", ["update", "target", "--force"],
          [*OLD, *link("scripts", "../outside"), "--still"])
+    case("update-folder-at-a-release-file-force", ["update", "target", "--force"],
+         [*OLD, *step("remove", "target/scripts/parity_state.py"), *step("mkdir", "target/scripts/parity_state.py"), "--still"])
     case("update-record-tmp-folder", ["update", "target"], [*OLD, *step("mkdir", RECORD + ".tmp"), "--still"])
     leftover = step("write", RECORD + ".tmp", "left over\n")
     case("update-record-tmp-left", ["update", "target"], [*OLD, *leftover])

@@ -1,0 +1,40 @@
+{
+  "id": "m9a-retention-json-refuses-release-version-unmanaged",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "--release-version",
+      "not-one",
+      "doctor",
+      "target",
+      "--retention",
+      "--json"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--target",
+      "plain",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "--release-version",
+      "not-one",
+      "doctor",
+      "target",
+      "--retention",
+      "--json"
+    ]
+  },
+  "cwd_tree": true
+}

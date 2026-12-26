@@ -6,7 +6,8 @@ A step is a JSON list. A path is relative to the working directory; one that sta
     ["release", VERSION, {...}]     a synthetic release with the retention scripts in source/; with
                                     "engine" the script is m12_engine.py, or that of m13_engine.py
                                     when it is "prune", or the published one behind m12_real.py when it is
-                                    "real"
+                                    "real"; with "whole_calls" its log has each call to the last word,
+                                    the absolute path of target/ as TARGET
     ["unpack", VERSION, FOLDER]     that release's directory, for --release-dir
     ["install", ORACLE, VERSION]    the published Manager bootstraps target/ from source/, committed
     ["policy", ORACLE, MODE, {...}, {...}]
@@ -37,6 +38,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 import generate
@@ -76,6 +78,11 @@ def release(version, options):
             files[f"scripts/published/{path.name}"] = (generate.DIST, False, path.read_text("utf-8"))
     elif options.get("engine"):
         script = (HERE / "m12_engine.py").read_text("utf-8")
+    if options.get("whole_calls"):
+        # Not in the engine itself: its digest is in every recording that has an installation.
+        short, whole = '" ".join(words)', '" ".join("TARGET" if w == os.path.realpath(root) else w for w in argv)'
+        assert short in script
+        script = script.replace(short, whole)
     files["scripts/workflow_retention.py"] = (generate.DIST, False, script)
     files["scripts/workflow_forge.py"] = (generate.DIST, False, "# the forge\n")
     generate.FILES[version], generate.TEMPLATES[version] = files, generate.TEMPLATES[like]
@@ -230,6 +237,8 @@ def apply(text, commit):
         elif kind == "move":
             path.rename(decoded(args[1]))
         elif kind == "chmod":
+            # Git compares whole seconds: in the second of the file's last change it would not see this one.
+            time.sleep(max(0, int(path.stat().st_ctime) + 1.05 - time.time()))
             path.chmod(int(args[1], 8))
         elif kind == "age":
             os.utime(path, (1_000_000_000, 1_000_000_000))

@@ -22,8 +22,8 @@ evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parit
 
 ["test_operator_ux.py::TestRefusals"]
 verdict = "mirrored"
-reason = "every refusal and its step through the commands: the m9b-update-edited*, m9b-bootstrap-way-*, -force-*, -file-at-*, m9b-update-file-at-*, -folder-link*, -record-* and m9b-uninstall-* cases"
-evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py"]
+reason = "every refusal and its step through the commands: the m9b-update-edited*, m9b-bootstrap-way-*, -force-*, -file-at-*, m9b-update-file-at-*, -folder-link*, -record-* and m9b-uninstall-* cases, and m9b-update-folder-at-a-release-file-force for a folder at a path the release already had"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/cases/m9b-update-folder-at-a-release-file-force"]
 
 ["test_operator_ux_report.py::TestCollisionAndDriftFindings"]
 verdict = "mirrored"
@@ -32,13 +32,13 @@ evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py"]
 
 ["test_update_path.py::TestCliUpdateToTheNewestRelease"]
 verdict = "mirrored"
-reason = "an older release by name, then a bare update and verify, with synthetic releases: the m9b-sequence-pins-newest case"
-evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py"]
+reason = "an older release by name, then a bare update and verify, with synthetic releases: the m9b-sequence-pins-newest case; that the time of the installation stays is in m9b-update-newest"
+evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/cases/m9b-update-newest"]
 
 ["test_release_source.py::TestCache"]
 verdict = "mirrored"
-reason = "entries, hits, misses and broken entries: the m3-pinned-* and m3-discard-* cases; a stopped server: m4-mirror-stopped; the command that names an undeletable entry: m9b-bootstrap-cache-undeletable"
-evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/parity/components/manager/tools/gen_m4_cases.py", "rust/parity/components/manager/tools/gen_m9b_cases.py"]
+reason = "entries, hits, misses and broken entries: the m3-pinned-* and m3-discard-* cases; each breakage offline, where a broken entry is refused and a pinned one is also deleted: m3-pinned-each-broken-offline (a missing SHA256SUMS does not break a pinned entry) and m3-discovered-each-broken-offline; ensure makes no snapshot: m3-ensure-copies-nothing; a stopped server: m4-mirror-stopped; the command that names an undeletable entry: m9b-bootstrap-cache-undeletable, and ensure for it: m3-discard-closed-ensure"
+evidence = ["rust/parity/components/manager/tools/gen_m3_cases.py", "rust/parity/components/manager/tools/gen_m4_cases.py", "rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/cases/m3-pinned-each-broken-offline", "rust/parity/components/manager/cases/m3-discovered-each-broken-offline", "rust/parity/components/manager/cases/m3-ensure-copies-nothing", "rust/parity/components/manager/cases/m3-discard-closed-ensure"]
 
 ["test_retention_policy.py::TestAdopt"]
 verdict = "mirrored"

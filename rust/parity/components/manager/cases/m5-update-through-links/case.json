@@ -1,0 +1,83 @@
+{
+ "id": "m5-update-through-links",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true
+   },
+   {
+    "do": "drift",
+    "release": "r2"
+   },
+   {
+    "do": "verify",
+    "release": "r2"
+   },
+   {
+    "do": "sh",
+    "script": "cat t/AGENTS.md"
+   },
+   {
+    "do": "uninstall"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "mkdir",
+    "t/tools"
+   ],
+   [
+    "symlink",
+    "tools",
+    "t/scripts"
+   ],
+   [
+    "rm",
+    "t/CLAUDE.md"
+   ],
+   [
+    "write",
+    "t/AGENTS.md",
+    "# Mine\n"
+   ],
+   [
+    "symlink",
+    "AGENTS.md",
+    "t/CLAUDE.md"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ]
+  ]
+ }
+}

@@ -79,6 +79,7 @@ def parser_cases():
             case(f"help-{label}-{columns}", [*command, "--help"], setup=["--env", f"COLUMNS={columns}"])
     usage = {
         "nothing": [], "empty-word": [""], "unknown-command": ["stat"], "command-case": ["Status", "target"],
+        "no-target-bootstrap": ["bootstrap"],
         "no-target-status": ["status"], "no-target-verify": ["verify"], "no-target-doctor": ["doctor"],
         "extra-word": ["status", "target", "more"], "extra-empty": ["verify", "target", ""],
         "global-after-release-version": ["status", "target", "--release-version", "90.1.0"],
@@ -361,12 +362,31 @@ def retention_cases():
              setup=installed_own(policy=policy))
     # Without the option and without a policy no script is started, whatever it holds.
     for command in ("status", "doctor"):
-        for label in ("good", "script-changed"):
+        for label in ("good", "script-changed", "script-missing"):
             case(f"retention-{command}-plain-{label}", [command, "target"], setup=installed_own(*CHANGES[label]),
                  pins=NO_PINS if command == "doctor" else None)
+    # Only an adopted policy starts the script.
+    file, record = (f"target/.workflow-manager/retention-{name}.json" for name in ("policy", "adoption"))
+    states = {"not-adopted": step("remove", record), "invalid": step("write", file, "{"),
+              "record-invalid": step("write", record, "{}"), "file-missing": step("remove", file),
+              "changed": step("write", file, json.dumps({"schema_version": 1, "mode": "both", "thresholds": {"finished_items": 2}}))}
+    for label, change in states.items():
+        case(f"retention-verify-policy-{label}", ["verify", "target"], setup=installed_own(*change, policy=NOTIFY))
+        case(f"retention-doctor-policy-{label}", ["doctor", "target"], setup=installed_own(*change, policy=NOTIFY), pins=NO_PINS)
+    young = report(finished=[entry("young", "2026-10-26T00:00:00Z"), entry("old")], totals={
+        "finished": 2, "finished_folder_bytes": 14, "archives": 0, "prunable": 0})
+    case("retention-verify-one-old-item", ["verify", "target"],
+         setup=installed_own(found=young, policy=("notify", {"finished_max_age_days": 30})))
+    case("retention-status-script-fails", ["status", "target", "--retention"],
+         setup=installed_own(*step("remove", "target/report.json")))
+    case("retention-status-report-not-json", ["status", "target", "--retention"],
+         setup=installed_own(*step("write", "target/report.json", "nope")))
     unadopted = step("write", "target/.workflow-manager/retention-policy.json", "{}")
     case("retention-status-policy-invalid", ["status", "target", "--retention"], setup=installed_own(*unadopted))
     case("retention-status-policy-adopted", ["status", "target", "--retention"], setup=installed_own(policy=NOTIFY))
+    unattended = {"cleanup": True, "prune": True, "keep_recent": 5, "ttl_days": 30, "prune_max_per_run": 3}
+    case("retention-status-policy-unattended", ["status", "target", "--retention"],
+         setup=installed_own(policy=("both", {"finished_items": 2}, unattended)))
     for label, found in (("incomplete", report(complete=False, read_errors=[{"path": "p", "error": "denied"}])),
                          ("wrong-kind", report(kind="other")), ("not-object", [1])):
         case(f"retention-verify-report-{label}", ["verify", "target"],
@@ -398,6 +418,13 @@ def retention_cases():
     for option, value in (("--release-version", "90.1.0"), ("--release-dir", "release"), ("--manager-root", "x")):
         case(f"retention-json-refuses-{option[2:]}", [option, value, "doctor", "target", "--retention", "--json"],
              setup=["--target", "installed-90.1.0"])
+    # That refusal comes before the target is looked at.
+    named = ["--release-version", "not-one", "doctor", "target", "--retention", "--json"]
+    case("retention-json-refuses-release-version-unmanaged", named, setup=["--target", "plain"])
+    case("retention-json-refuses-release-version-record-broken", named,
+         setup=[*INSTALLED, *step("write", "target/.workflow-manager/installation.json", "{")])
+    case("retention-json-record-word", ["doctor", "target", "--retention", "--json"],
+         setup=[*INSTALLED, *step("record", {"workflow_version": "not-a-version"})])
     case("retention-json-record-broken", ["doctor", "target", "--retention", "--json"],
          setup=[*INSTALLED, *step("write", "target/.workflow-manager/installation.json", "{")])
     case("retention-json-cache-inside", ["--release-cache", "target/c", "doctor", "target", "--retention", "--json"],

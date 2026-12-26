@@ -262,6 +262,8 @@ RESUM = f"(cd source/{OLD} && sha256sum workflow-* > SHA256SUMS)"
 TREE = f"{ENTRY}/tree"
 SCRIPT = f"{TREE}/payload/scripts/parity-tool.sh"
 
+ALTERED = (f"old=$(sha256sum < {SCRIPT} | cut -c1-64) && echo >> {SCRIPT} && grep -q $old {TREE}/manifest.json && "
+           f"sed -i s/$old/$(sha256sum < {SCRIPT} | cut -c1-64)/ {TREE}/manifest.json")
 DAMAGE = {
     "complete-missing": f"rm {ENTRY}/complete", "complete-other": f"echo x > {ENTRY}/complete",
     "complete-spaces": f"printf ' \\r\\n%s\\034' $(cat {ENTRY}/complete) > {ENTRY}/x && mv {ENTRY}/x {ENTRY}/complete",
@@ -281,6 +283,8 @@ DAMAGE = {
     "entry-link-broken": f"mv {ENTRY} moved && rm moved/complete && ln -s ../moved {ENTRY}",
     "sums-missing": f"rm {ENTRY}/SHA256SUMS", "sums-repeated": f"head -1 {ENTRY}/SHA256SUMS >> {ENTRY}/SHA256SUMS",
     "sums-other": f"sed -i s/^./0/ {ENTRY}/SHA256SUMS",
+    # The file and its digest in the tree's manifest agree again; then also in the manifest beside the tree.
+    "file-and-manifest": ALTERED, "file-and-both-manifests": f"{ALTERED} && cp {TREE}/manifest.json {ENTRY}/{MANIFEST}",
 }
 RECORDS = {
     "missing": f"rm {ENTRY}/SOURCE", "empty": f": > {ENTRY}/SOURCE", "list": f"echo [] > {ENTRY}/SOURCE",
@@ -303,6 +307,10 @@ def entries():
             run(f"{trust}-{label}", call("ensure", OLD), sh(command), *LOOK, call("resolve", OLD), pinned=pinned)
         run(f"{trust}-broken-offline", call("ensure", OLD), sh(f"rm {ENTRY}/complete; rm -r source"), call("resolve", OLD),
             pinned=pinned, paths="")
+        offline = [step for name in ("complete-missing", "complete-other", "archive-changed", "file-changed", "file-added",
+                                     "manifest-changed", "file-and-manifest", "file-and-both-manifests", "sums-missing")
+                   for step in (call("ensure", OLD), sh(DAMAGE[name]), call("resolve", OLD, source="none"))]
+        run(f"{trust}-each-broken-offline", *offline, pinned=pinned, paths="")
         run(f"{trust}-offline", call("resolve", OLD), pinned=pinned, releases=(), paths="")
         run(f"{trust}-no-source", call("resolve", OLD), call("ensure", OLD), sh(f"mkdir -p {ENTRY}"), call("resolve", OLD),
             pinned=pinned, source=None, paths="")
@@ -415,6 +423,9 @@ def roots():
         sh(f"flock -n {lock} echo free"))
     stuck = f"chmod 555 {ENTRY}; rm -f {ENTRY}/complete"
     run("discard-closed", call("ensure", OLD), sh(f"rm {ENTRY}/complete; {stuck}"), *resolve, closed=True)
+    run("discard-closed-ensure", call("ensure", OLD), sh(f"rm {ENTRY}/complete; {stuck}"), call("ensure", OLD), closed=True)
+    copied = {"after_copy": "echo x >> copied"}
+    run("ensure-copies-nothing", call("ensure", OLD, **copied), call("ensure", OLD, **copied), call("resolve", OLD, **copied))
     run("discard-closed-root", call("ensure", OLD), sh(f"rm -r {ENTRY}; ln -s none {ENTRY}; chmod 555 cache"), *resolve, closed=True)
     # One folder per level: which of several goes first depends on the file system.
     chain = f"rm -r {ENTRY}/complete {TREE}/fixtures {TREE}/templates {TREE}/payload/.claude {TREE}/payload/scripts"

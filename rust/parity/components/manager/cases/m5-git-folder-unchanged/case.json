@@ -1,0 +1,172 @@
+{
+ "id": "m5-git-folder-unchanged",
+ "kind": "function",
+ "function": {
+  "python": "install_wrappers.run",
+  "rust_op": "install.run",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m5_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "do": "sh",
+    "script": "cp -a t/.git t.before; cp -a i/.git i.before"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1"
+   },
+   {
+    "do": "bootstrap",
+    "release": "r1",
+    "force": true
+   },
+   {
+    "do": "drift",
+    "release": "r1",
+    "target": "i"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "target": "i"
+   },
+   {
+    "do": "update",
+    "release": "r2",
+    "report": true,
+    "force": true,
+    "target": "i"
+   },
+   {
+    "do": "uninstall",
+    "target": "i"
+   },
+   {
+    "do": "sh",
+    "script": "diff -r t.before t/.git && diff -r i.before i/.git && echo same"
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "release",
+    "r1",
+    "90.1.0"
+   ],
+   [
+    "release",
+    "r2",
+    "90.2.0"
+   ],
+   [
+    "target",
+    "i",
+    "installed-90.1.0"
+   ],
+   [
+    "target",
+    "t",
+    "plain"
+   ],
+   [
+    "mkdir",
+    "t/.git/hooks"
+   ],
+   [
+    "symlink",
+    "config",
+    "t/.git/config-link"
+   ],
+   [
+    "rm",
+    "t/.gitignore"
+   ],
+   [
+    "rm",
+    "t/CLAUDE.md"
+   ],
+   [
+    "symlink",
+    ".git/config",
+    "t/.gitignore"
+   ],
+   [
+    "symlink",
+    ".git/config-link",
+    "t/CLAUDE.md"
+   ],
+   [
+    "symlink",
+    ".git/hooks",
+    "t/scripts"
+   ],
+   [
+    "mkdir",
+    "i/x"
+   ],
+   [
+    "symlink",
+    ".git",
+    "i/into"
+   ],
+   [
+    "record",
+    "i",
+    [
+     [
+      [
+       "managed",
+       ".git/HEAD"
+      ],
+      {
+       "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+       "executable": false
+      }
+     ],
+     [
+      [
+       "managed",
+       "x/../.git/HEAD"
+      ],
+      {
+       "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+       "executable": false
+      }
+     ],
+     [
+      [
+       "managed",
+       "into/HEAD"
+      ],
+      {
+       "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+       "executable": false
+      }
+     ],
+     [
+      [
+       "managed",
+       "into/hooks/absent"
+      ],
+      {
+       "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+       "executable": false
+      }
+     ]
+    ]
+   ],
+   [
+    "trees",
+    "t",
+    "i"
+   ]
+  ]
+ }
+}

@@ -2,13 +2,13 @@
 
 ["test_retention_run.py::TestEndToEnd"]
 verdict = "mirrored"
-reason = "the frozen script cleans and prunes in a scratch home, and only the release's copy is started"
+reason = "the frozen script cleans and prunes in a scratch home; every call of a run starts one copy of the release's script outside the repository, and that copy is gone afterwards"
 evidence = ["rust/crates/workflow-manager/tests/retention_engine.rs"]
 
 ["test_retention_unattended_run.py::TestPreflightAuthority"]
 verdict = "mirrored"
-reason = "each refusal and its place in the order, below the command and through it, and the one report call before the plan"
-evidence = ["rust/parity/components/manager/cases/m12-preflight-policies", "rust/parity/components/manager/cases/m12-preflight-order", "rust/parity/components/manager/cases/m13-unattended-not-allowed-without-the-key", "rust/parity/components/manager/cases/m13-unattended-not-allowed-by-the-ordinary-sentence", "rust/parity/components/manager/cases/m13-unattended-not-allowed-without-cleanup", "rust/parity/components/manager/cases/m13-unattended-run-2"]
+reason = "each refusal and its place in the order, below the command and through it, the one report call before the plan, and no Git call for a refused authority or policy"
+evidence = ["rust/parity/components/manager/cases/m12-preflight-policies", "rust/parity/components/manager/cases/m12-preflight-order", "rust/parity/components/manager/cases/m13-unattended-not-allowed-without-the-key", "rust/parity/components/manager/cases/m13-unattended-not-allowed-by-the-ordinary-sentence", "rust/parity/components/manager/cases/m13-unattended-not-allowed-without-cleanup", "rust/parity/components/manager/cases/m13-unattended-run-2", "rust/parity/components/manager/cases/m12-preflight-policies-git-asked"]
 
 ["test_retention_unattended_run.py::TestArgumentRefusals"]
 verdict = "mirrored"
@@ -27,8 +27,8 @@ evidence = ["rust/parity/components/manager/cases/m13-unattended-run-2-without-p
 
 ["test_retention_unattended_run.py::TestRefusalsAreAudited"]
 verdict = "mirrored"
-reason = "one line for each refusal of the checks, no call after it, and a line that cannot be written: the m13-unattended-not-allowed-* cases; the refusals that need a failing Git are m12 cases of the same function"
-evidence = ["rust/parity/components/manager/cases/m13-unattended-not-allowed-no-policy", "rust/parity/components/manager/cases/m13-unattended-not-allowed-mode", "rust/parity/components/manager/cases/m13-unattended-not-allowed-changed-file", "rust/parity/components/manager/cases/m13-unattended-not-allowed-old-release", "rust/parity/components/manager/cases/m13-unattended-not-allowed-incomplete", "rust/parity/components/manager/cases/m13-unattended-not-allowed-removing", "rust/parity/components/manager/cases/m13-unattended-no-line-for-a-refused-report", "rust/parity/components/manager/cases/m12-preflight-order"]
+reason = "one line for each refusal of the checks, a policy that is not adopted and a Git that cannot be started included, no call after it, and a line that cannot be written: the m13-unattended-not-allowed-* cases; the other refusals of Git are m12 cases of the same function"
+evidence = ["rust/parity/components/manager/cases/m13-unattended-not-allowed-no-policy", "rust/parity/components/manager/cases/m13-unattended-not-allowed-mode", "rust/parity/components/manager/cases/m13-unattended-not-allowed-changed-file", "rust/parity/components/manager/cases/m13-unattended-not-allowed-old-release", "rust/parity/components/manager/cases/m13-unattended-not-allowed-incomplete", "rust/parity/components/manager/cases/m13-unattended-not-allowed-removing", "rust/parity/components/manager/cases/m13-unattended-no-line-for-a-refused-report", "rust/parity/components/manager/cases/m12-preflight-order", "rust/parity/components/manager/cases/m13-unattended-not-allowed-not-adopted", "rust/parity/components/manager/cases/m13-unattended-not-allowed-without-git"]
 
 ["test_retention_unattended_run.py::TestAuditRefusals"]
 verdict = "mirrored"
@@ -37,8 +37,8 @@ evidence = ["rust/parity/components/manager/cases/m13-unattended-audit-base-is-a
 
 ["test_retention_unattended_run.py::TestFailuresAreAudited"]
 verdict = "mirrored"
-reason = "a refusal, a Ctrl-C, a changed policy, another adopted policy, an ordinary record and a failing line at each step; the time limit is a Rust test"
-evidence = ["rust/parity/components/manager/cases/m13-unattended-refused-at-archive-item-2", "rust/parity/components/manager/cases/m13-unattended-interrupted-at-verify-item-2", "rust/parity/components/manager/cases/m13-unattended-policy-changes-at-remove-item-1", "rust/parity/components/manager/cases/m13-unattended-another-policy-adopted-at-remove-item-1", "rust/parity/components/manager/cases/m13-unattended-ordinary-record-at-remove-item-1", "rust/parity/components/manager/cases/m13-unattended-no-line-after-verify-item-1", "rust/crates/workflow-manager/tests/retention_run.rs"]
+reason = "a refusal, a verification that does not match, a Ctrl-C, a changed policy, another adopted policy, an ordinary record and a failing line at each step; the event of a time limit at each step is m12-run-too-long-observed"
+evidence = ["rust/parity/components/manager/cases/m13-unattended-refused-at-archive-item-2", "rust/parity/components/manager/cases/m13-unattended-interrupted-at-verify-item-2", "rust/parity/components/manager/cases/m13-unattended-policy-changes-at-remove-item-1", "rust/parity/components/manager/cases/m13-unattended-another-policy-adopted-at-remove-item-1", "rust/parity/components/manager/cases/m13-unattended-ordinary-record-at-remove-item-1", "rust/parity/components/manager/cases/m13-unattended-no-line-after-verify-item-1", "rust/crates/workflow-manager/tests/retention_run.rs", "rust/parity/components/manager/cases/m13-unattended-verify-says-otherwise", "rust/parity/components/manager/cases/m12-run-too-long-observed"]
 
 ["test_retention_unattended_run.py::TestNothingToRun"]
 verdict = "mirrored"
@@ -122,13 +122,13 @@ evidence = ["rust/parity/components/manager/cases/m13-unattended-run-2", "rust/p
 
 ["test_retention_unattended_prune.py::TestRunHelpers"]
 verdict = "mirrored"
-reason = "the last line of the confirmed run and of both phases, and a policy that no longer allows the prune"
-evidence = ["rust/parity/components/manager/cases/m12-cleanup-run-five", "rust/parity/components/manager/cases/m13-unattended-run-2", "rust/parity/components/manager/cases/m13-unattended-prune-switched-off-at-dry-run", "rust/parity/components/manager/cases/m13-unattended-policy-changes-at-dry-run"]
+reason = "the last line of the confirmed run and of both phases, and a policy that no longer allows the prune; the extra condition of policy_holds alone is in m12-policy-holds"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-run-five", "rust/parity/components/manager/cases/m13-unattended-run-2", "rust/parity/components/manager/cases/m13-unattended-prune-switched-off-at-dry-run", "rust/parity/components/manager/cases/m13-unattended-policy-changes-at-dry-run", "rust/parity/components/manager/cases/m12-policy-holds"]
 
 ["test_retention_unattended_prune.py::TestCleansAndPrunes"]
 verdict = "mirrored"
-reason = "calls, text and audit file of both phases, with nothing to clean, nothing eligible and nothing to prune"
-evidence = ["rust/parity/components/manager/cases/m13-unattended-run-2", "rust/parity/components/manager/cases/m13-unattended-prunes-2-with-nothing-to-clean", "rust/parity/components/manager/cases/m13-unattended-nothing-eligible-then-prune", "rust/parity/components/manager/cases/m13-unattended-nothing-to-prune", "rust/parity/components/manager/cases/m13-unattended-skips-archives", "rust/parity/components/manager/cases/m13-unattended-not-allowed-without-cleanup", "rust/parity/components/manager/cases/m12-cleanup-run-unattended-policy"]
+reason = "calls, text and audit file of both phases, with nothing to clean, nothing eligible and nothing to prune; the confirmed run and the preview prune nothing under a policy that allows it, and the old archives stay"
+evidence = ["rust/parity/components/manager/cases/m13-unattended-run-2", "rust/parity/components/manager/cases/m13-unattended-prunes-2-with-nothing-to-clean", "rust/parity/components/manager/cases/m13-unattended-nothing-eligible-then-prune", "rust/parity/components/manager/cases/m13-unattended-nothing-to-prune", "rust/parity/components/manager/cases/m13-unattended-skips-archives", "rust/parity/components/manager/cases/m13-unattended-not-allowed-without-cleanup", "rust/parity/components/manager/cases/m13-unattended-confirmed-never-prunes", "rust/parity/components/manager/cases/m13-unattended-preview-never-prunes"]
 
 ["test_retention_unattended_prune.py::TestPruneDisabled"]
 verdict = "mirrored"

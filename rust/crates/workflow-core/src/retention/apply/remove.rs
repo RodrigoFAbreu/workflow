@@ -819,4 +819,32 @@ mod tests {
             }
         }
     }
+
+    /// `_remove_tree` compares a link's target too, not only what `lstat` says of the link.
+    #[test]
+    fn a_link_with_another_target_than_the_verified_one_stays() {
+        let removing = TestDir::new("remove-target");
+        let folder = removing.join("w00");
+        fs::create_dir(&folder).unwrap();
+        std::os::unix::fs::symlink("new", folder.join("link")).unwrap();
+        let parent = File::open(&*removing).unwrap();
+        let mut records = tar::hash_folder(&parent, OsStr::new("w00")).unwrap();
+        for record in &mut records {
+            if record.kind == Kind::Symlink {
+                record.target = Some(b"old".to_vec());
+            }
+        }
+        let result = remove_tree(&parent, "w00", &records, "PLACE");
+        let Err(Failure::Report(ReportError::Refused(error))) = result else {
+            panic!("not a refusal");
+        };
+        assert_eq!(error.code, "folder_changed");
+        assert!(error
+            .message
+            .starts_with("link is not the entry that was verified; "));
+        assert_eq!(
+            fs::read_link(folder.join("link")).unwrap(),
+            Path::new("new")
+        );
+    }
 }

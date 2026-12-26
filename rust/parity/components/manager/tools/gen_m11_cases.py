@@ -436,6 +436,9 @@ def printing():
         case(f"block-{state}-keyed", "block", problems | held, "/a b")
         case(f"lines-{state}", "unattended_lines", problems | held, "/a b")
         case(f"lines-{state}-adopting", "unattended_lines", problems | held, "/a b", True)
+        if state in ("not-adopted", "changed", "adopted"):
+            kept = changed(KEYED, unattended=changed(SETTINGS, prune=False))
+            case(f"lines-{state}-without-prune", "unattended_lines", problems | held | {"policy": kept}, "/a b")
     for count in (0, 5, 6, 12):
         case(f"block-problems-{count}", "block", {"state": "invalid", "problems": [f"p{i}" for i in range(count)]}, "/t")
     for mode in ("off", "cleanup", "both"):

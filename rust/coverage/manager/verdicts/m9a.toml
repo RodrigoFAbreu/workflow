@@ -3,13 +3,13 @@
 
 ["test_retention_status.py::TestDefaultOff"]
 verdict = "mirrored"
-reason = "status and doctor without the option start no script, whatever it holds; the option is in the help of those two commands only"
-evidence = ["rust/parity/components/manager/cases/m9a-retention-status-plain-good", "rust/parity/components/manager/cases/m9a-retention-status-plain-script-changed", "rust/parity/components/manager/cases/m9a-retention-doctor-plain-good", "rust/parity/components/manager/cases/m9a-retention-doctor-plain-script-changed", "rust/parity/components/manager/cases/m9a-help-status-80", "rust/parity/components/manager/cases/m9a-help-doctor-80", "rust/parity/components/manager/cases/m9a-help-verify-80"]
+reason = "status and doctor without the option start no script, whatever it holds, and need none; the option is in the help of those two commands only"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-status-plain-good", "rust/parity/components/manager/cases/m9a-retention-status-plain-script-changed", "rust/parity/components/manager/cases/m9a-retention-doctor-plain-good", "rust/parity/components/manager/cases/m9a-retention-doctor-plain-script-changed", "rust/parity/components/manager/cases/m9a-help-status-80", "rust/parity/components/manager/cases/m9a-help-doctor-80", "rust/parity/components/manager/cases/m9a-help-verify-80", "rust/parity/components/manager/cases/m9a-retention-status-plain-script-missing", "rust/parity/components/manager/cases/m9a-retention-doctor-plain-script-missing"]
 
 ["test_retention_status.py::TestNoWrites"]
 verdict = "mirrored"
-reason = "every case compares the whole tree after the command, with each cause and with a report that cannot be read"
-evidence = ["rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-status-script-changed", "rust/parity/components/manager/cases/m9a-retention-doctor-unresolvable", "rust/parity/components/manager/cases/m9a-retention-json-report-not-object", "rust/parity/components/manager/cases/m9a-retention-verify-good"]
+reason = "every case compares the whole tree after the command, with each cause, a script that fails and a report that cannot be read"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-status-good", "rust/parity/components/manager/cases/m9a-retention-status-script-changed", "rust/parity/components/manager/cases/m9a-retention-doctor-unresolvable", "rust/parity/components/manager/cases/m9a-retention-json-report-not-object", "rust/parity/components/manager/cases/m9a-retention-verify-good", "rust/parity/components/manager/cases/m9a-retention-status-script-fails", "rust/parity/components/manager/cases/m9a-retention-status-report-not-json"]
 
 ["test_retention_status.py::TestRendering"]
 verdict = "function-covered"
@@ -62,13 +62,13 @@ reason = "checks the Manager's documentation page, which the port does not repla
 
 ["test_retention_alert.py::TestGate"]
 verdict = "mirrored"
-reason = "notify and both start the script once; off, cleanup and no policy start nothing, through verify and doctor; the other states in the alert cases"
-evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-both", "rust/parity/components/manager/cases/m9a-retention-verify-policy-off", "rust/parity/components/manager/cases/m9a-retention-verify-policy-cleanup", "rust/parity/components/manager/cases/m9a-retention-verify-policy-none", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-off", "rust/parity/components/manager/cases/m10b-alerts-notify"]
+reason = "notify and both start the script once; off, cleanup, no policy and each state but adopted start nothing, through verify and doctor (the m9a-retention-verify-policy-* and -doctor-policy-* cases)"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-both", "rust/parity/components/manager/cases/m9a-retention-verify-policy-off", "rust/parity/components/manager/cases/m9a-retention-verify-policy-cleanup", "rust/parity/components/manager/cases/m9a-retention-verify-policy-none", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-off", "rust/parity/components/manager/cases/m10b-alerts-notify", "rust/parity/components/manager/cases/m9a-retention-verify-policy-not-adopted", "rust/parity/components/manager/cases/m9a-retention-verify-policy-changed", "rust/parity/components/manager/cases/m9a-retention-verify-policy-invalid", "rust/parity/components/manager/cases/m9a-retention-verify-policy-record-invalid", "rust/parity/components/manager/cases/m9a-retention-verify-policy-file-missing", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-not-adopted"]
 
 ["test_retention_alert.py::TestOutput"]
 verdict = "mirrored"
-reason = "the blocks are compared below the command; where verify and doctor print them, with and without problems and the option, through the commands"
-evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-good", "rust/parity/components/manager/cases/m9a-retention-verify-policy-both", "rust/parity/components/manager/cases/m9a-retention-verify-policy-within", "rust/parity/components/manager/cases/m9a-retention-verify-forge-changed", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-both", "rust/parity/components/manager/cases/m9a-retention-doctor-section-both"]
+reason = "the blocks are compared below the command (m10b-alerts-*, a folder size below 1 MiB of an incomplete report in m10b-alerts-folder-in-mib-incomplete, and the prune line in m10b-views-prune-line); where verify and doctor print them, with and without problems and the option, through the commands"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-good", "rust/parity/components/manager/cases/m9a-retention-verify-policy-both", "rust/parity/components/manager/cases/m9a-retention-verify-policy-within", "rust/parity/components/manager/cases/m9a-retention-verify-forge-changed", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-both", "rust/parity/components/manager/cases/m9a-retention-doctor-section-both", "rust/parity/components/manager/cases/m10b-alerts-notify", "rust/parity/components/manager/cases/m10b-alerts-folder-in-mib-incomplete", "rust/parity/components/manager/cases/m10b-views-prune-line"]
 
 ["test_retention_alert.py::TestExitCodes"]
 verdict = "mirrored"
@@ -82,8 +82,8 @@ evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-good", "r
 
 ["test_retention_alert.py::TestAgeStepEndToEnd"]
 verdict = "mirrored"
-reason = "verify prints the old item and writes nothing"
-evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-both"]
+reason = "verify prints the one old item of a policy with only an age limit and writes nothing"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-both", "rust/parity/components/manager/cases/m9a-retention-verify-one-old-item"]
 
 ["test_retention_alert.py::TestUnavailable"]
 verdict = "function-covered"
@@ -137,12 +137,12 @@ evidence = ["rust/parity/components/manager/cases/m10b-alerts-notify", "rust/par
 
 ["test_retention_alert_json.py::TestCommand"]
 verdict = "mirrored"
-reason = "every kind of document in key order, exit 0 where the text exits 1, each refusal before a document, the usage error without the option, an unchanged tree and no script before the gate"
-evidence = ["rust/parity/components/manager/cases/m9a-retention-json-good", "rust/parity/components/manager/cases/m9a-retention-json-forge-changed", "rust/parity/components/manager/cases/m9a-retention-json-unmanaged", "rust/parity/components/manager/cases/m9a-retention-json-record-broken", "rust/parity/components/manager/cases/m9a-retention-json-refuses-release-version", "rust/parity/components/manager/cases/m9a-retention-json-refuses-release-dir", "rust/parity/components/manager/cases/m9a-retention-json-refuses-manager-root", "rust/parity/components/manager/cases/m9a-retention-json-policy-off", "rust/parity/components/manager/cases/m9a-usage-json-without-retention"]
+reason = "every kind of document in key order, exit 0 where the text exits 1, each refusal before a document (--release-version also before the target is looked at), a record whose version is a word, the usage error without the option, an unchanged tree and no script before the gate"
+evidence = ["rust/parity/components/manager/cases/m9a-retention-json-good", "rust/parity/components/manager/cases/m9a-retention-json-forge-changed", "rust/parity/components/manager/cases/m9a-retention-json-unmanaged", "rust/parity/components/manager/cases/m9a-retention-json-record-broken", "rust/parity/components/manager/cases/m9a-retention-json-refuses-release-version", "rust/parity/components/manager/cases/m9a-retention-json-refuses-release-dir", "rust/parity/components/manager/cases/m9a-retention-json-refuses-manager-root", "rust/parity/components/manager/cases/m9a-retention-json-policy-off", "rust/parity/components/manager/cases/m9a-usage-json-without-retention", "rust/parity/components/manager/cases/m9a-retention-json-refuses-release-version-unmanaged", "rust/parity/components/manager/cases/m9a-retention-json-refuses-release-version-record-broken", "rust/parity/components/manager/cases/m9a-retention-json-record-word"]
 
 ["test_manager_version.py::VersionFlagTest"]
 verdict = "mirrored"
-reason = "--version needs no command, wins over one and prints one line; no other command shows it"
+reason = "--version needs no command, wins over one and prints one line; that no other command computes the version is about the Python function"
 evidence = ["rust/parity/components/manager/cases/m9a-version", "rust/parity/components/manager/cases/m9a-version-before-a-command", "rust/parity/components/manager/cases/m9a-version-no-checkout"]
 
 ["test_manager_version.py::InstalledMetadataTest"]
@@ -160,7 +160,7 @@ reason = "describes the checkout the Python runs from; a binary has none (the DI
 ["test_operator_ux.py::TestProgramName"]
 verdict = "mirrored"
 reason = "usage, errors and help name workflow-manager"
-evidence = ["rust/parity/components/manager/cases/m9a-help-top-80", "rust/parity/components/manager/cases/m9a-usage-nothing"]
+evidence = ["rust/parity/components/manager/cases/m9a-help-top-80", "rust/parity/components/manager/cases/m9a-usage-nothing", "rust/parity/components/manager/cases/m9a-usage-no-target-bootstrap", "rust/parity/components/manager/cases/m9a-usage-unknown-command"]
 
 ["test_operator_ux.py::TestHelpText"]
 verdict = "mirrored"

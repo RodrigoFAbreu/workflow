@@ -1,0 +1,8 @@
+report --json --repo-root TARGET (in scripts)
+archive item-1 --apply --json --repo-root TARGET (in scripts)
+remove item-1 --json --repo-root TARGET (in scripts)
+remove item-1 --apply --json --repo-root TARGET (in scripts)
+report --json --repo-root TARGET (in scripts)
+prune old-1 old-2 --json --ttl-days 30 --repo-root TARGET (in scripts)
+prune old-1 --apply --json --ttl-days 30 --repo-root TARGET (in scripts)
+prune old-2 --apply --json --ttl-days 30 --repo-root TARGET (in scripts)

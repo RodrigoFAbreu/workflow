@@ -1,0 +1,6 @@
+workflow 91.0.0 (full profile) — clean
+  source: package workflow-91.0.0.tar.gz from RodrigoFAbreu/workflow (sha256 48246f992465f43a1fa84e445bfcbccb0c8724bfd45783ea4aa5427f3a614b51) (discovered from dir:/the/source; no pin, verified by its SHA256SUMS)
+  work in flight: none
+retention: not available: the script's output is not one JSON object
+  next: run `python3 -I scripts/workflow_retention.py report` in the repository
+next: `workflow-manager doctor target` reports what an update would meet
