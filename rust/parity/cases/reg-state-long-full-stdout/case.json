@@ -1,0 +1,40 @@
+{
+  "id": "reg-state-long-full-stdout",
+  "kind": "cli",
+  "description": "state, more output than a stdout buffer into a device that takes nothing",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "A=$(printf '%030000d' 0 | sed 's/0/\u00e9/g'); \"$@\" \"$A\" > /dev/full",
+      "sh",
+      "{PYTHON}",
+      "-c",
+      "import os, sys, traceback\nimport __main__\nscript = sys.argv[1]\nsys.argv = ['workflow state'] + sys.argv[2:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\ntry:\n    exec(code, __main__.__dict__)\nexcept Exception as exc:\n    sys.stderr.write('Traceback (most recent call last):\\n' + traceback.format_exception_only(exc)[-1])\n    sys.exit(1)\n",
+      "{WF}/scripts/workflow_state.py",
+      "--finding-dispositions"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "A=$(printf '%030000d' 0 | sed 's/0/\u00e9/g'); \"$@\" \"$A\" > /dev/full",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "state",
+      "--finding-dispositions"
+    ]
+  },
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "message": "base\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"work_items\": {}}\n"
+        }
+      }
+    ]
+  },
+  "defect": "DIV-OUTPUT-LONG"
+}

@@ -24,6 +24,6 @@ cases = [
 [[defect]]
 id = "DIV-MANAGER-GIT-CHILD"
 kind = "divergence"
-description = "How Git is started and stopped. Python closes every other file descriptor in the child. The port starts Git with the standard library and without unsafe code (D-020), so a descriptor that the Manager inherited without close-on-exec reaches Git. The port does not look at which locales are installed (D-009): when LANG or LC_CTYPE names one that is not, Python gives Git and the retention script LC_CTYPE=C.UTF-8, as both do for the C locale, and the port does not; where C.UTF-8 itself is missing, only the port gives it. When Git runs too long, Python closes its own ends of the pipes at once; the port reads for up to two more seconds while a child of Git holds them. The call has failed either way."
+description = "How Git is started and stopped. Python closes every other file descriptor in the child. The port starts Git with the standard library and without unsafe code (D-020), so a descriptor that the Manager inherited without close-on-exec reaches Git. The port does not look at which locales are installed (D-009, amendment): when LANG or LC_CTYPE names one that is not, Python gives Git and the retention script LC_CTYPE=C.UTF-8, as both do for the C locale, and the port does not; where C.UTF-8 itself is missing, only the port gives it. When Git runs too long, Python closes its own ends of the pipes at once; the port reads for up to two more seconds while a child of Git holds them. The call has failed either way."
 link = "docs/rust-port/DECISIONS.md"
 cases = []

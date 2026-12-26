@@ -1,0 +1,63 @@
+{
+  "id": "reg-g2-context-nonutf8",
+  "kind": "cli",
+  "description": "a context file whose path is not UTF-8, under en_US.UTF-8",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "umask 022; chmod -R go-w .; LC_ALL=en_US.UTF-8 exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "HEAD",
+      "functional-review"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "umask 022; chmod -R go-w .; LC_ALL=en_US.UTF-8 exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "HEAD",
+      "functional-review"
+    ]
+  },
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base",
+        "files": {
+          ".gitignore": "/.ai-review/\n",
+          "\udce9/a.txt": "context\n"
+        }
+      },
+      {
+        "id": "tip",
+        "message": "tip",
+        "files": {
+          "README.md": "tip\n"
+        }
+      }
+    ]
+  },
+  "env": {
+    "PARITY_G2_FAULT": "stable-archive"
+  },
+  "normalize": [
+    {
+      "name": "utc-now",
+      "where": "file:.ai-review/current/CHANGED_FILES.txt:re:^generated:"
+    }
+  ],
+  "defect": "DIV-G1-REALPATH-LOCALE"
+}

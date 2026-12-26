@@ -1,0 +1,29 @@
+{
+  "id": "reg-state-closed-stdout-help",
+  "kind": "cli",
+  "description": "state -h without a stdout",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "\"$@\" >&-",
+      "sh",
+      "{PYTHON}",
+      "-c",
+      "import os, sys, traceback\nimport __main__\nscript = sys.argv[1]\nsys.argv = ['workflow state'] + sys.argv[2:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\ntry:\n    exec(code, __main__.__dict__)\nexcept Exception as exc:\n    sys.stderr.write('Traceback (most recent call last):\\n' + traceback.format_exception_only(exc)[-1])\n    sys.exit(1)\n",
+      "{WF}/scripts/workflow_state.py",
+      "-h"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "\"$@\" >&-",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "state",
+      "-h"
+    ]
+  },
+  "cwd_tree": false,
+  "defect": "DIV-CLOSED-STDERR"
+}

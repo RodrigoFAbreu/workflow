@@ -93,6 +93,15 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Outcome: the defect register has two entry kinds, `reproduce` (the default: Rust must reproduce the recorded Python output) and `divergence`. A divergence case keeps both sides pinned: `check` and `both` compare the Python side against `expected/` (a change in the frozen Python is still caught) and the Rust side against a committed `expected-rust/` directory in the same format; the report prints `DIVERGED <id>` with a count, never a silent PASS. The harness refuses a divergence case without `expected-rust/`, a divergence entry whose description cites no decision id (D-0xx), and a divergence id used by a `reproduce` case or the other way round. Divergence cases are the cases listed for the owner at cutover (D-007).
 - Implementation: the Controller lane (the harness's area owner), in a small follow-up pull request after the parity harness lands.
 - Decided by: both lanes (proposal: Manager lane).
+- Amendment (AGREED, joint, 2026-12-26): this decision defines the kind of an entry, not why a difference is right. The register's entries that cite this amendment have these reasons:
+  - `DIV-HOME-NOT-ABSOLUTE`: the Manager refuses a relative HOME before a clean-up starts.
+  - D-007 asks for a case. These entries have none:
+    - `DIV-HELP-WIDTH`: the harness gives no terminal.
+    - `DIV-C-LOCALE-RECORD` and `DIV-INT-DIGITS-SETTING`: they are about settings of the Python interpreter, which the port does not have.
+    - `DIV-ENVIRONMENT-NO-NAME`: no shell makes such an entry.
+    - `DIV-NO-PROCESS-TEXT`, `DIV-FEW-DESCRIPTORS` and `DIV-NO-DESCRIPTOR-TEXT`: the limits depend on the user, the machine and the build.
+    - `DIV-MANAGER-GIT-CHILD`: it depends on the installed locales and on time.
+    - `DIV-AUDIT-CLOSE`: the harness cannot make the closing of a file fail.
 
 ## D-010: the state reader on a corrupt or non-UTF-8 state file, SUPERSEDED by D-011
 

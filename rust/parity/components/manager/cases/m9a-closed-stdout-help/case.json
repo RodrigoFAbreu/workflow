@@ -1,0 +1,35 @@
+{
+  "id": "m9a-closed-stdout-help",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=80",
+      "--without-stdout",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "status",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--env",
+      "COLUMNS=80",
+      "--without-stdout",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "status",
+      "--help"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-CLOSED-STDERR"
+}
