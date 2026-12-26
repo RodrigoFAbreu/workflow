@@ -15,7 +15,8 @@ directory it makes:
 --step runs one of `m9a_steps.py`'s changes after all of that, in the order given; --env
 NAME=VALUE adds to the command's environment; --discard PATH deletes it after the command, to keep
 a recording small; --full-stdout and --full-stderr give the command a stream that takes nothing;
---no-room lets it write no byte to any file, so that no folder of any machine is usable for temporary files.
+--no-room lets it write no byte to any file, so that no folder of any machine is usable for temporary files;
+--file-limit BYTES lets no file grow beyond that; --without-stderr starts the command with its stderr closed.
 An argument of COMMAND or --env that starts with `b:` holds `\\xNN` escapes of bytes.
 
 A file of the case's own `input/` wins over the same file of a state, and --remove PATH deletes
@@ -240,9 +241,9 @@ def scrub(cwd):
             os.rename(os.path.join(directory, b".git"), os.path.join(directory, b"git-file"))
 
 
-def no_room():
+def limit_files(size):
     signal.signal(signal.SIGXFSZ, signal.SIG_IGN)  # so that a write fails instead
-    resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (size, size))
 
 
 def invoke(args, command, env, cwd, still):
@@ -262,9 +263,12 @@ def invoke(args, command, env, cwd, still):
     elif args.full_stderr:
         with open("/dev/full", "wb") as stderr:
             done = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=stderr)
+    elif args.without_stderr:
+        done = subprocess.run(command, env=env, stdout=subprocess.PIPE, preexec_fn=lambda: os.close(2))
     else:
+        limit = 0 if args.no_room else args.file_limit
         done = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                              preexec_fn=no_room if args.no_room else None)
+                              preexec_fn=None if limit is None else lambda: limit_files(limit))
     for stream, data in ((sys.stdout, done.stdout), (sys.stderr, done.stderr)):
         stream.flush()
         stream.buffer.write(scrubbed(data, cwd) if args.scrub and data else data or b"")
@@ -369,6 +373,8 @@ def main(argv=None):
     parser.add_argument("--restore", action="append", default=[], metavar="PATH")
     parser.add_argument("--full-stderr", action="store_true")
     parser.add_argument("--no-room", action="store_true")
+    parser.add_argument("--file-limit", type=int, metavar="BYTES")
+    parser.add_argument("--without-stderr", action="store_true")
     parser.add_argument("command", nargs="+")
     args = parser.parse_args(argv)
     try:

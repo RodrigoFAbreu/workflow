@@ -1,0 +1,35 @@
+{
+  "id": "m9a-closed-stderr-usage",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--without-stderr",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "{ORACLE}",
+      "status"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--without-stderr",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "--manager-version",
+      "1.23.3",
+      "status"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-CLOSED-STDERR"
+}

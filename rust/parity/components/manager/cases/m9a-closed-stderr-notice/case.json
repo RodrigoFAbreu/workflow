@@ -1,0 +1,55 @@
+{
+  "id": "m9a-closed-stderr-notice",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--without-stderr",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "{ORACLE}",
+      "--manager-root",
+      "nowhere",
+      "verify",
+      "target"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--cache",
+      "90.1.0",
+      "--target",
+      "installed-90.1.0",
+      "--without-stderr",
+      "--",
+      "{RUST_TARGET}/workflow-manager-parity-cli",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "--manager-version",
+      "1.23.3",
+      "--manager-root",
+      "nowhere",
+      "verify",
+      "target"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-CLOSED-STDERR",
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:target/.workflow-manager/installation.json:$.source.from"
+    }
+  ]
+}

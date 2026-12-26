@@ -42,7 +42,7 @@ def then(*parts):
     return ["--then", json.dumps(list(parts))]
 
 
-def case(label, command, setup=(), pins=None):
+def case(label, command, setup=(), pins=None, normalize=None):
     """`pins` runs both sides with that pin file, the Rust one with the Manager's version too."""
     name = f"m9b-{label}"
     assert name not in FOUND, name
@@ -55,6 +55,8 @@ def case(label, command, setup=(), pins=None):
     FOUND[name] = {"id": name, "kind": "cli", "cwd_tree": True, "argv": {
         "python": [*start, "--program", str(len(python) + 1), "--", *python, ORACLE, *command],
         "rust": [*start, "--program", str(len(ours)), "--", *ours, *command]}}
+    if normalize:
+        FOUND[name]["normalize"] = normalize
 
 
 # ------------------------------------------------------------------- bootstrap
@@ -490,6 +492,9 @@ def release_cases():
     offline = ["--cache", "90.1.0", "--target", "plain"]
     boot("pins-offline", [*offline, *verify, *then("run", "releases")])
     boot("broken-cache", [*PLAIN, *step("append", "cache/90.2.0/tree/manifest.json", " "), *verify])
+    # The copy of the cached release ends within its first file.
+    case("bootstrap-cache-copy-cut-short", ["bootstrap", "target"], [*PLAIN, "--file-limit", "512"], PINS,
+         normalize=[{"name": "temporary-name", "where": "stderr:re:discarding cache entry"}])
     entry = "cache/90.2.0"
     boot("cache-undeletable", [*PLAIN, *step("write", f"{entry}/complete", "0" * 64 + "\n"),
                                *step("chmod", f"{entry}/tree", "555"), "--restore", f"{entry}/tree"])

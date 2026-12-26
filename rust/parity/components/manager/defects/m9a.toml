@@ -42,3 +42,10 @@ kind = "divergence"
 description = "PYTHONUNBUFFERED is not read. With it, Python stops at the first line that stdout or stderr does not take, and ends with status 1. The port does as Python does without it: the status is 120, and most commands go on after a lost line on stdout (D-009)."
 link = ""
 cases = []
+
+[[defect]]
+id = "DIV-CLOSED-STDERR"
+kind = "divergence"
+description = "A Manager that starts with stderr closed (`2>&-`). Python then has no `sys.stderr`, and `print` and argparse write the notices and refusals to stdout, among the output that a script reads. The port writes them nowhere (D-009). The exit status is the same, unless stdout does not take what is written to it, as on a full disk: Python then ends with 120, the port with the status of the command where it had nothing of its own to write."
+link = ""
+cases = ["m9a-closed-stderr-notice", "m9a-closed-stderr-unmanaged", "m9a-closed-stderr-usage"]

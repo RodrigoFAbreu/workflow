@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::{OsStr, OsString};
 use std::fmt;
 use std::fs::{self, File, OpenOptions, TryLockError};
-use std::io::{ErrorKind, Read, Write};
+use std::io::{ErrorKind, Read, Seek, Write};
 use std::ops::Deref;
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::{FileTypeExt, OpenOptionsExt, PermissionsExt};
@@ -955,15 +955,32 @@ impl Deref for SnapshotRelease {
     }
 }
 
+const EISDIR: i32 = 21;
+const ENOSPC: i32 = 28;
+
 /// `shutil.copyfile(source, dest)` into a new private directory.
+///
+/// CPython copies with `copy_file_range`, then with `sendfile`, and where the kernel can do neither
+/// with `read` and `write`. Only the first two put the names on their error, and they leave one
+/// that comes before the first byte to the next, unless the disk is full. So for regular files an
+/// error has both names when something was copied or the error is `ENOSPC`, and none otherwise.
 fn copyfile(source: &Path, dest: &Path) -> std::result::Result<(), WorkflowError> {
     refuse_nul_path(source, Some("stat"))?;
     if fs::metadata(source).is_ok_and(|m| m.file_type().is_fifo()) {
         let message = format!("`{}` is a named pipe", os::path_text(source));
         return Err(WorkflowError::stdlib("SpecialFileError", message));
     }
-    let data = os::read_bytes(source).map_err(|e| e.exception(source))?;
-    os::write_bytes(dest, &data)
+    let mut input = File::open(source).map_err(|e| os::oserror(&e, Some(source), None))?;
+    if input.metadata().is_ok_and(|m| m.is_dir()) {
+        return Err(os::oserror(&os::errno_error(EISDIR), Some(source), None));
+    }
+    let mut output = File::create(dest).map_err(|e| os::oserror(&e, Some(dest), None))?;
+    let copied = std::io::copy(&mut input, &mut output);
+    copied.map(drop).map_err(|error| {
+        let begun = output.stream_position().is_ok_and(|position| position > 0);
+        let named = begun || error.raw_os_error() == Some(ENOSPC);
+        os::oserror(&error, named.then_some(source), named.then_some(dest))
+    })
 }
 
 fn set_mode(path: &Path, mode: u32) -> std::result::Result<(), WorkflowError> {
