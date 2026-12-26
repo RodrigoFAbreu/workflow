@@ -109,9 +109,7 @@ fails with EACCES, ENOEXEC or ELOOP, and the first-error report.
 The runner omits filenames for resource errnos 11, 12, 23 and 24, which
 originate in the parent in Python's own reports. A child-side exec error with
 one of these errnos names the program in Python; Rust cannot tell the two apart.
-`DIV-SPAWN-PARENT-FILENAME` records that ambiguity for every caller, and
-`DIV-SPAWN-INHERITED-FDS` records that Rust leaves inherited descriptors 3 and
-above open in the child where Python closes them.
+`DIV-SPAWN-PARENT-FILENAME` records that ambiguity for every caller.
 
 Temporary names are drawn at random in both implementations. The seam fixes the
 draw for the cases, so the names and paths in error text are identical; this is
@@ -131,13 +129,12 @@ SIGINT to its parent, which makes the delivery deterministic.
 | `DIV-NESTING` | `cli-declaration-nesting` | The Rust JSON reader returns its explicit depth refusal. |
 | `DIV-NONUTF8-ARGV` | `cli-nonutf8-argv` | Rust refuses the argument before parsing. |
 | `DIV-SPAWN-PARENT-FILENAME` | `generator-child-spawn-error` | A child-side exec error with errno 11, 12, 23 or 24 loses the filename because the spawn API does not expose its origin. Shared with every `SystemGit` caller. |
-| `DIV-SPAWN-INHERITED-FDS` | `cli-generate-gen-inherited-fd` | Rust leaves inherited descriptors 3 and above open in the generator; Python closes them. Shared. |
 | `DIV-NO-SIGNAL-HANDLERS` | `cli-generate-gen-sigint`, `cli-accept-gen-sigint` | After SIGINT Python restores the files and exits 130 with `KeyboardInterrupt`; Rust exits 130 at once, leaving the accepted item `done`. Shared. |
 
 ## Evidence
 
-- 332 cases, including 247 CLI cases. `both` and `check` each report 323 PASS,
-  9 DIVERGED and 0 FAIL. The filesystem cases include publication modes, denied
+- 332 cases, including 247 CLI cases. `both` and `check` each report 324 PASS,
+  8 DIVERGED and 0 FAIL. The filesystem cases include publication modes, denied
   reads and directory creation, wrong entry types, and injected write,
   rename and temporary-cleanup failures.
 - CPython 3.14 monitoring covers 399 of 399 function body lines and 245 of
