@@ -1,0 +1,43 @@
+{
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir -p .git/ll && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; echo \"D=$PWD/.git/ll\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'rev-parse --show-toplevel'\"'\"') echo >> \"$D/n\"; if [ \"$(wc -l < \"$D/n\")\" -eq 2 ]; then { for f in .git/ai-workflow/checkpoint-claims/*.lease; do echo other > \"$f\"; done; } > /dev/null 2>&1 && : > \"$D/done\"; fi;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/ll/git && chmod +x .git/ll/git && PATH=\"$PWD/.git/ll:$PATH\" && \"$@\"; s=$?; [ -f .git/ll/done ] || { echo SETUP-FAILED >&2; exit 97; }; exit $s",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/adapters/py_call.py",
+      "--path",
+      "{WF}/scripts",
+      "--path",
+      "{PARITY}/adapters",
+      "parity_wrappers.g5d_clear_malformed_guard"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir -p .git/ll && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; echo \"D=$PWD/.git/ll\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'rev-parse --show-toplevel'\"'\"') echo >> \"$D/n\"; if [ \"$(wc -l < \"$D/n\")\" -eq 2 ]; then { for f in .git/ai-workflow/checkpoint-claims/*.lease; do echo other > \"$f\"; done; } > /dev/null 2>&1 && : > \"$D/done\"; fi;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/ll/git && chmod +x .git/ll/git && PATH=\"$PWD/.git/ll:$PATH\" && \"$@\"; s=$?; [ -f .git/ll/done ] || { echo SETUP-FAILED >&2; exit 97; }; exit $s",
+      "sh",
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "cwd_tree": false,
+  "description": "a malformed guard is replaced after its evidence was compared and before the lock: nothing is removed",
+  "env": {},
+  "id": "ll-guard-clear-changed",
+  "kind": "cli",
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "c0.txt": "c0"
+        },
+        "id": "c0",
+        "message": "c0\n"
+      }
+    ],
+    "default_branch": "main"
+  },
+  "stdin": "{\"op\": \"git.clear_malformed_guard\", \"args\": [\".\", \"w1\", \"clear malformed checkpoint guard w1 observation e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"], \"kwargs\": {\"setup\": [{\"write\": \"{claims}/{token:w1}.lease\", \"text\": \"\"}]}}"
+}

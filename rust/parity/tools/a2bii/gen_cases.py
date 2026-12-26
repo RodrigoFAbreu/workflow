@@ -746,6 +746,9 @@ def amendment_cases(g):
     c("req-commit-refused", "the commit refused by a hook: Python leaves AMENDING_PLAN published and staged; Rust "
       "restores the state file and its index entry (the OPEN witness is an orphan the next request rolls back)",
       REQUEST, repo=b("impl"), hook=True, defect=OQ2_RESTORE, evidence=W)
+    c("req-commit-refused-state-changed", "another session writes the state file while the commit is being "
+      "refused: that file, its index entry and the witness of the request it holds all stay", REQUEST, repo=b("impl"),
+      pre=HOOK.replace("exit 1", "echo >> " + WSJ + "; exit 1"), evidence=W)
     c("req-restored-then-again", "after the refused commit, the request again: Python refuses (its own request "
       "is open); Rust rolls the orphan witness back and requests", REQUEST, repo=b("impl"),
       pre=HOOK + '"$@" > /dev/null 2>&1; rm -f .git/hooks/pre-commit && ', defect=OQ2_RESTORE, evidence=W)

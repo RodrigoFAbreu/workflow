@@ -2070,6 +2070,9 @@ mod tests {
             publish_amendment_witness(&git, &temp, &root, "w1", &witness(seq, "OPEN", previous))
                 .unwrap();
             let opened = std::fs::read(&path).unwrap();
+            // the file is no longer what the request wrote: it stays
+            withdraw_opened_witness(&git, &temp, &root, "w1", b"{}", None).unwrap();
+            assert_eq!(std::fs::read(&path).unwrap(), opened);
             withdraw_opened_witness(&git, &temp, &root, "w1", &opened, None).unwrap();
             let now = std::fs::read(&path).ok();
             let now = now.map(|raw| serde_json::from_slice::<Value>(&raw).unwrap());
