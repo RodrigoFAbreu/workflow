@@ -1,0 +1,15 @@
+{"op": "codex_worker_landing.run", "calls": [
+    ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"],
+    ["sh", "cp -r t s1"],
+    ["prepare", "s1", "$root/s1/m", "$root/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false],
+    ["sh", "cd s1/rt/worker/job1/tree && { for i in $(seq 200); do printf 'commit refs/heads/trunk\\ncommitter t <t@invalid> %s +0000\\ndata 1\\nx\\n' $((1700000000+i)); [ $i -gt 1 ] || echo \"from $(git rev-parse HEAD)\"; printf 'M 100644 inline n\\ndata <<E\\n%s\\nE\\n\\n' $i; done; } | git fast-import --quiet && git reset -q --hard"],
+    ["sh", "cd s1/m && cp .git/index .git/config .."],
+    ["land", "$root/s1/m", "s1", "$root/s1/rt", "job1", {}],
+    ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/worker/job1"],
+    ["sh", "cp -r t s2"],
+    ["prepare", "s2", "$root/s2/m", "$root/s2/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false],
+    ["sh", "cd s2/rt/worker/job1/tree && { for i in $(seq 201); do printf 'commit refs/heads/trunk\\ncommitter t <t@invalid> %s +0000\\ndata 1\\nx\\n' $((1700000000+i)); [ $i -gt 1 ] || echo \"from $(git rev-parse HEAD)\"; printf 'M 100644 inline n\\ndata <<E\\n%s\\nE\\n\\n' $i; done; } | git fast-import --quiet && git reset -q --hard"],
+    ["sh", "cd s2/m && cp .git/index .git/config .."],
+    ["land", "$root/s2/m", "s2", "$root/s2/rt", "job1", {}],
+    ["sh", "cd s2/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/worker/job1"]
+]}

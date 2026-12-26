@@ -1,0 +1,392 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && mkdir -p $(dirname ign/file) && echo 'w' > ign/file && git add -f ign/file && git commit -q -m work"]
+ok ""
+== ["sh", "cd s1/m && mkdir ign && echo mine > ign/file && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s1/m", "s1", "<ROOT>/s1/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "would_overwrite_ignored", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "70804cc3defb14f80d8bb63626cd3107dc80074c", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range would overwrite an ignored file of the managed repository: <STDERR>"}, "intents": ["70804cc3defb14f80d8bb63626cd3107dc80074c"]}
+== ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "!! ign/file"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s2/rt/worker/job1/tree && mkdir -p $(dirname ign) && echo 'w' > ign && git add -f ign && git commit -q -m work"]
+ok ""
+== ["sh", "cd s2/m && mkdir ign && echo mine > ign/file && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s2/m", "s2", "<ROOT>/s2/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "would_overwrite_ignored", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "0e5cf81b59162206ca8b31ed3fb99748f8664c24", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range would overwrite an ignored file of the managed repository: <STDERR>"}, "intents": ["0e5cf81b59162206ca8b31ed3fb99748f8664c24"]}
+== ["sh", "cd s2/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "!! ign/file"
+ok "tree"
+ok ""
+== ["sh", "cat s1/m/ign/file s2/m/ign/file"]
+ok "mine"
+ok "mine"
+ok ""
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s3/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s3/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s3/m", "s3", "<ROOT>/s3/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 1, "stderr": "kept: error: would be overwritten by merge \n"}]}]
+ok {"landing": {"outcome": "refused", "cause": "would_overwrite_ignored", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range would overwrite an ignored file of the managed repository: kept: error: would be overwritten by merge"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s3/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s4"]
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s4/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s4/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s4/m", "s4", "<ROOT>/s4/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 1, "stderr": "kept: would lose untracked files"}]}]
+ok {"landing": {"outcome": "refused", "cause": "would_overwrite_ignored", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range would overwrite an ignored file of the managed repository: kept: would lose untracked files"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s4/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s5"]
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s5/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s5/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s5/m", "s5", "<ROOT>/s5/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: would be overwritten"}]}]
+ok {"landing": {"outcome": "refused", "cause": "fast_forward_failed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the merge failed with the branch at the base: git merge failed (exit 128): kept: would be overwritten"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s5/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s6"]
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s6/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s6/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s6/m", "s6", "<ROOT>/s6/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 1, "stderr": "kept: other"}]}]
+ok {"landing": {"outcome": "refused", "cause": "fast_forward_failed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the merge failed with the branch at the base: git merge failed (exit 1): kept: other"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s6/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s7"]
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s7/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s7/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s7/m", "s7", "<ROOT>/s7/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 1, "stderr": ""}]}]
+ok {"landing": {"outcome": "refused", "cause": "fast_forward_failed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the merge failed with the branch at the base: git merge failed (exit 1): "}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s7/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s8"]
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s8/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s8/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s8/m", "s8", "<ROOT>/s8/rt", "job1", {"faults": [{"when": "merge --ff-only", "missing": true}]}]
+ok {"landing": {"outcome": "refused", "cause": "fast_forward_failed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the merge failed with the branch at the base: git merge could not run: [Errno 2] No such file or directory: 'git'"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s8/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s9"]
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s9/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s9/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s9/m", "s9", "<ROOT>/s9/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 1, "stderr": "kept: half", "before": "echo half > s9/m/work.txt"}]}]
+ok {"landing": {"outcome": "refused", "cause": "merge_left_tree_dirty", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": ["work.txt"], "message": "the merge failed (git merge failed (exit 1): kept: half) with the branch at the base and the managed tree changed; nothing was repaired"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s9/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "?? work.txt"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s10"]
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s10/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s10/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s10/m", "s10", "<ROOT>/s10/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 1, "stderr": "kept: half", "before": "echo half > s10/m/src.txt && echo half > s10/m/work.txt"}]}]
+ok {"landing": {"outcome": "refused", "cause": "merge_left_tree_dirty", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [" M src.txt", "work.txt"], "message": "the merge failed (git merge failed (exit 1): kept: half) with the branch at the base and the managed tree changed; nothing was repaired"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s10/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok " M src.txt"
+ok "?? work.txt"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s11"]
+ok ""
+== ["prepare", "s11", "<ROOT>/s11/m", "<ROOT>/s11/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s11/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s11/m && touch .git/refs/heads/trunk.lock && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s11/m", "s11", "<ROOT>/s11/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "merge_left_tree_dirty", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": ["A  work.txt"], "message": "the merge failed (git merge failed (exit <N>): <STDERR>) with the branch at the base and the managed tree changed; nothing was repaired"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s11/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "other index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "A  work.txt"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s12"]
+ok ""
+== ["prepare", "s12", "<ROOT>/s12/m", "<ROOT>/s12/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s12/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s12/m && touch .git/index.lock && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s12/m", "s12", "<ROOT>/s12/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "fast_forward_failed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the merge failed with the branch at the base: git merge failed (exit <N>): <STDERR>"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s12/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s13"]
+ok ""
+== ["prepare", "s13", "<ROOT>/s13/m", "<ROOT>/s13/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s13/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s13/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s13/m", "s13", "<ROOT>/s13/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: late", "after": "true"}]}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s13/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "other index"
+ok "same config"
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s14"]
+ok ""
+== ["prepare", "s14", "<ROOT>/s14/m", "<ROOT>/s14/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s14/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s14/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s14/m", "s14", "<ROOT>/s14/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: late", "after": "echo d > s14/m/src.txt"}]}]
+ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the managed tree is not clean after the move: [' M src.txt']"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s14/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "other index"
+ok "same config"
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok " M src.txt"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s15"]
+ok ""
+== ["prepare", "s15", "<ROOT>/s15/m", "<ROOT>/s15/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s15/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s15/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s15/m", "s15", "<ROOT>/s15/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: gone", "before": "cd s15/m && git commit -q --allow-empty -m other"}]}]
+ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the managed branch is at 8fa9c015796b7f2d6bad75fbd3b68b3d72628c63, neither the base nor c8fb211d13cceb47f53688152a3e3d5954a24a25"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s15/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "other index"
+ok "same config"
+ok "8fa9c015796b7f2d6bad75fbd3b68b3d72628c63"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 8fa9c015796b7f2d6bad75fbd3b68b3d72628c63"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s16"]
+ok ""
+== ["prepare", "s16", "<ROOT>/s16/m", "<ROOT>/s16/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s16/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s16/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s16/m", "s16", "<ROOT>/s16/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: gone", "before": "cd s16/m && git update-ref -d refs/heads/trunk"}]}]
+ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the managed branch is at None, neither the base nor c8fb211d13cceb47f53688152a3e3d5954a24a25"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s16/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "HEAD"
+ok "HEAD"
+ok "A  .gitignore"
+ok "A  src.txt"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s17"]
+ok ""
+== ["prepare", "s17", "<ROOT>/s17/m", "<ROOT>/s17/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s17/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s17/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s17/m", "s17", "<ROOT>/s17/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "m -c core.fsmonitor=false rev-parse -q --verify --end-of-options refs/heads/trunk", "nth": 2, "exit": 128, "stderr": "kept: b"}]}]
+ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the merge did not report success (git merge failed (exit 128): kept: a) and the branch could not be read afterwards: git rev-parse failed (exit 128): kept: b"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s17/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s18"]
+ok ""
+== ["prepare", "s18", "<ROOT>/s18/m", "<ROOT>/s18/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s18/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s18/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s18/m", "s18", "<ROOT>/s18/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "m -c core.fsmonitor=false rev-parse -q --verify --end-of-options refs/heads/trunk", "nth": 2, "missing": true}]}]
+ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the merge did not report success (git merge failed (exit 128): kept: a) and the branch could not be read afterwards: git rev-parse could not run: [Errno 2] No such file or directory: 'git'"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s18/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s19"]
+ok ""
+== ["prepare", "s19", "<ROOT>/s19/m", "<ROOT>/s19/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s19/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s19/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s19/m", "s19", "<ROOT>/s19/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "/m -c core.fsmonitor=false status", "nth": 2, "exit": 128, "stderr": "kept: c"}]}]
+ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the merge failed (git merge failed (exit 128): kept: a) and the managed tree could not be read afterwards: git status failed (exit 128): kept: c"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s19/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s20"]
+ok ""
+== ["prepare", "s20", "<ROOT>/s20/m", "<ROOT>/s20/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s20/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s20/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s20/m", "s20", "<ROOT>/s20/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "/m -c core.fsmonitor=false ls-files", "nth": 2, "missing": true}]}]
+ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the merge failed (git merge failed (exit 128): kept: a) and the managed tree could not be read afterwards: git ls-files could not run: [Errno 2] No such file or directory: 'git'"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s20/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s21"]
+ok ""
+== ["prepare", "s21", "<ROOT>/s21/m", "<ROOT>/s21/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s21/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s21/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s21/m", "s21", "<ROOT>/s21/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: late", "after": "true"}, {"when": "/m -c core.fsmonitor=false status", "nth": 2, "exit": 128, "stderr": "kept: c"}]}]
+ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the managed repository could not be read: git status failed (exit 128): kept: c"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s21/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "other index"
+ok "same config"
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "tree"
+ok ""

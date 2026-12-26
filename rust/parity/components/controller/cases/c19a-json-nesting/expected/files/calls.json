@@ -1,0 +1,11 @@
+{"op": "codex_worker_sandbox.run", "files": [
+    {"write": "bin/codex", "text": "#!/bin/sh\nhere=\"${0%/*}\"\n{\n  echo \"- $# arguments: $1 $2\"\n  echo \"  in $PWD\"\n  echo \"  PATH=$PATH HOME=$HOME TMPDIR=$TMPDIR CODEX_HOME=$CODEX_HOME CANARY=$CANARY\"\n} >> \"$here/log\"\n[ ! -f \"$here/$1.sh\" ] || . \"$here/$1.sh\"\n", "mode": "755"},
+    {"write": "bin/app-server.sh", "text": "[ -f \"$here/quiet\" ] || for one in \"$@\"; do echo \"  [$one]\" >> \"$here/log\"; done\nwhile read -r line; do\n  echo \"  < $line\" >> \"$here/log\"\n  case \"$line\" in *config/read*) break;; esac\ndone\ncat \"$here/answer.txt\"\n[ ! -f \"$here/then.sh\" ] || . \"$here/then.sh\"\ncat >> \"$here/log\"\n"},
+    {"write": "rt/worker/job1/codex-home/config.toml", "text": "text\n"},
+    {"dir": "rt/worker/job1/tree"},
+    {"write": "a/other", "json": {"id": 2, "result": {"composed": {"base": "$root/rt/worker/job1", "roots": ["/usr", "/bin"], "edits": [[["config", "tui"], "@"]], "role": "worker"}}}},
+    {"write": "a/deep", "text": {"join": [{"repeat": "[", "times": 2000}, {"repeat": "]", "times": 2000}]}}
+], "calls": [
+    ["sh", "sed \"s/\\\"@\\\"/$(cat a/deep)/\" a/other > bin/answer.txt; touch bin/quiet"],
+    ["check_composed", ["$root/rt", "job1"], "text\n", ["/usr", "/bin"], "$root/bin/codex", {}, 10]
+]}

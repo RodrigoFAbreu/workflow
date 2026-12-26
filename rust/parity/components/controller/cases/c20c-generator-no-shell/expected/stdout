@@ -1,0 +1,13 @@
+== ["sh", "PATH=/usr/bin:/bin:$PATH; sh new.sh; ln -s \"$(command -v git)\" bin/git"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "generator_failed: the review bundle generator could not be started: [Errno 2] No such file or directory: 'bash'"
+ended refused evidence reason "query_launch_failed"
+ended refused evidence stdout_tail ""
+ended refused evidence stderr_tail ""
+ended refused evidence cause "generator_failed"
+ended refused evidence detail "the review bundle generator could not be started: [Errno 2] No such file or directory: 'bash'"
+event "checked"
+event "started"

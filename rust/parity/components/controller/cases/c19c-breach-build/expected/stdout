@@ -1,0 +1,202 @@
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\nmv <ROOT>/rt/verified-codex-builds.json <ROOT>/record\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["codex build: no verified-codex-builds.json record exists"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "mv record rt/verified-codex-builds.json"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\nchmod 666 <ROOT>/rt/verified-codex-builds.json\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["codex build: verified-codex-builds.json was ignored: <ROOT>/rt/verified-codex-builds.json is writable by group or others"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\necho other > <ROOT>/p/lib/node_modules/@openai/codex/extra\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["codex build: this build's digest is not recorded"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "rm p/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["sh", "echo more > p/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "rm p/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\necho more > <ROOT>/p/lib/node_modules/@openai/codex/extra\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["codex build: the build's digest changed during the run"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "rm p/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\ncp -r <ROOT>/p/lib <ROOT>/p/lib2; ln -sfn ../lib2/node_modules/@openai/codex/bin/codex.js <ROOT>/p/bin/codex\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["codex build: the launcher now resolves to <ROOT>/p/lib2/node_modules/@openai/codex/bin/codex.js, not <ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "ln -sfn ../lib/node_modules/@openai/codex/bin/codex.js p/bin/codex"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\nrm <ROOT>/p/bin/codex; echo x > \"$clone/.git/hooks/x\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "sandbox_breach"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: ["guard: .git/hooks/x was added during the run", "codex build: the Codex build cannot be bound to a digest", "codex build: the launcher now resolves to <ROOT>/p/bin/codex, not <ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js"]
+  diagnosis.detail: ""
+  diagnosis.subtype: "sandbox_breach"
+== ["sh", "ln -sfn ../lib/node_modules/@openai/codex/bin/codex.js p/bin/codex"]
+ok ""

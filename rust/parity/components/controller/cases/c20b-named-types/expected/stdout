@@ -1,0 +1,26 @@
+== ["sh", ". ./lib.sh; managed m"]
+ok ""
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": null, \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+ok {"role": "apply-plan-review", "stage": "plan", "work_item_id": "wi-1", "members": [null, "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "named": [null, "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": 5, \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+ok {"role": "apply-plan-review", "stage": "plan", "work_item_id": "wi-1", "members": [5, "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "named": [5, "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": null}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+ok {"role": "apply-plan-review", "stage": "plan", "work_item_id": "wi-1", "members": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", null, "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"], "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", null, "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": \"docs/ai-workflow/registry/wi-1-registry.json\", \"mapping_path\": []}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+raised "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": [], \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+raised "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"
+== ["sh", ". ./lib.sh; cat > m/docs/ai-workflow/WORKFLOW_STATE.json <<'EOF'\n{\"work_items\": {\"wi-1\": {\"plan_path\": \"docs/ai-workflow/PLAN.md\", \"registry_path\": {\"/\": 1}, \"mapping_path\": \"docs/ai-workflow/requirements/wi-1-mapping.json\"}}}\nEOF"]
+ok ""
+== ["compute", "x", "<ROOT>/m", "wi-1", "apply-plan-review", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the state file does not give 'wi-1''s carry paths: 'dict' object has no attribute 'rsplit'", "evidence": {"work_item_id": "wi-1", "cause": "carry_managed_changed"}}

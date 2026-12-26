@@ -1,0 +1,30 @@
+{
+  "id": "c20c-generator-copies-word",
+  "kind": "cli",
+  "note": "An unreadable list whose path holds the word that the error of a link has.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/generator_run_wrappers.py",
+      "calls.json",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "generator_run_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/generator_run_wrappers.py",
+      "calls.json",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{"calls": [
+  ["sh", "target m; sed -i 's/^generated: .*/generated: then/' m/.ai-review/wi-1/current/CHANGED_FILES.txt; git -C m rev-parse HEAD"],
+  ["compute", "plan", "$root/m", "wi-1", "apply-plan-review", {"verified": true}],
+  ["compute", "bare", "$root/m", "wi-1", "apply-plan-review", {}],
+  ["sh", "cd m/scripts; grep -ohE '(item_root|root_dir|dest_root|outgoing_root) */ *\"[^\"{]+\"' workflow_fingerprint.py prepare-ai-review.sh | sed 's/.*\"\\(.*\\)\"/\\1/' | LC_ALL=C sort -u; echo; grep -ohE '\\$ROOT_DIR/[A-Za-z0-9_.-]+' workflow_fingerprint.py prepare-ai-review.sh | sed 's/.*ROOT_DIR.//' | LC_ALL=C sort -u"],
+  ["is_derived", "bare", [".pin", "AMENDMENT_DIFF.patch", "current", "review-bundle.tar.gz", ".pin", ".pin.staging-", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "current", "current.staging-", "plan-inputs", "review-bundle.tar.gz"]],
+  ["check_dirty", "$root/m", "plan"],
+  ["start_block", "b", "plan", "69306c848997b2c0c0ac4180e303a5fccff37558", "69306c848997b2c0c0ac4180e303a5fccff37558"],
+  ["carry_in", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],
+  ["sh", "PATH=$PWD/bin:$PATH; cd r/worker/job1/tree; ./scripts/prepare-ai-review.sh 69306c848997b2c0c0ac4180e303a5fccff37558 plan wi-1 > ../out 2>&1 || { cat ../out; exit 1; }; cd scripts; python3 -c 'import workflow_state as ws; from pathlib import Path; print(sorted(ws.verify_plan_review_bundle(Path.cwd().parent, \"wi-1\")))'"],
+  ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}]
+]}

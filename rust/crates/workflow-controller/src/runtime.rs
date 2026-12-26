@@ -1134,20 +1134,26 @@ pub fn replace_external_file(target: &Path, data: &[u8], mode: u32) -> Result<()
 /// Atomically write the regular file `<root>/<rel>`. Every directory below `root` is made when it
 /// is missing and refused when it is a symlink; a target that is a symlink or a directory is
 /// refused. Each check directly precedes the use of what it checked, one component at a time.
-pub fn write_carried_file(root: &Path, rel: &str, data: &[u8], mode: u32) -> Result<()> {
+pub fn write_carried_file(
+    root: &Path,
+    rel: impl AsRef<OsStr>,
+    data: &[u8],
+    mode: u32,
+) -> Result<()> {
     let refuse =
         |message: String| -> Result<()> { Err(WorkflowError::builtin("OSError", message).into()) };
-    let parts: Vec<&str> = rel.split('/').collect();
-    if parts.contains(&"") || parts.contains(&"..") {
+    let rel = rel.as_ref();
+    let mut above: Vec<&[u8]> = rel.as_bytes().split(|b| *b == b'/').collect();
+    if above.contains(&&b""[..]) || above.contains(&&b".."[..]) {
         return refuse(format!(
             "{} is not a relative path inside the root",
-            py_repr_str(rel)
+            path_repr(Path::new(rel))
         ));
     }
-    let (last, above) = parts.split_last().expect("split gives at least one part");
+    let last = above.pop().unwrap_or_default();
     let mut directory = py_normalize(root);
     for part in above {
-        directory = py_join(&directory, Path::new(part));
+        directory = py_join(&directory, Path::new(OsStr::from_bytes(part)));
         if py_is_symlink(&directory) {
             return refuse(format!(
                 "refusing to write through the symlink {}",
@@ -1158,7 +1164,7 @@ pub fn write_carried_file(root: &Path, rel: &str, data: &[u8], mode: u32) -> Res
             mkdir_plain(&directory)?;
         }
     }
-    let target = py_join(&directory, Path::new(last));
+    let target = py_join(&directory, Path::new(OsStr::from_bytes(last)));
     if py_is_symlink(&target) || py_is_dir(&target) {
         return refuse(format!(
             "refusing to replace {}: a symlink or a directory",

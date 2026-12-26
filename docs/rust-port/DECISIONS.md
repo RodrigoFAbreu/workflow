@@ -392,6 +392,7 @@ merge instead of before it.
 - Outcome: `main` installs a SIGINT handler, with `SA_RESTART`, and only when SIGINT has its default action. The handler records the signal; the code looks at it at named points: in every wait, before each external call and before each step, never between an action and its record. `workflow` installs nothing, and SIGTERM is left alone.
   - Only the main thread takes a Ctrl-C. A waker thread serves the waits without a descriptor, such as an HTTPS request.
   - A child that ended first counts, and the next check sees the Ctrl-C. When a child of the terminal's process group failed, the Ctrl-C is the reason given.
+  - Some work also starts while a Ctrl-C is pending, because it must follow an action: looking at what a landing or a carry did, deleting the ref of a landing, and telling a merge that has happened. The next check then sees the Ctrl-C.
   - Children of the terminal's group get up to 0.25 s to end by themselves and are then killed. Others have a session of their own, which is ended as a whole.
   - A handled Ctrl-C exits 130. An unhandled one returns to `main`, which restores the default action and sends SIGINT to itself.
 - A new session: no code of ours runs between fork and exec, so a hidden launcher mode of the same binary calls `setsid` and then becomes the program. It reports a failed start with its errno over a pipe that it opens through `/proc`, so starting a program in its own session needs `/proc`.

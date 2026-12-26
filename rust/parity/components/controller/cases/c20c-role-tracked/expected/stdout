@@ -1,0 +1,165 @@
+== ["sh", "rm -rf origin; git init -q -b main --template=  origin; cd origin; git config core.autocrlf false\necho one > README.md; mkdir -p a/b; echo x > a/b/x; printf '#!/bin/sh\\n' > run; chmod 755 run; ln -s README.md link; ln -s none dead; : > empty\nmkdir .ai-review; echo in > .ai-review/tracked\ngit add -A -f; git commit -q --allow-empty -m c"]
+ok ""
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\n"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok [".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho hidden > README.md; git update-index --skip-worktree README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho hidden > README.md; git update-index --assume-unchanged README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho two > README.md; git add README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho hidden > README.md; git update-index --refresh -q; git config core.fsmonitor true"]
+ok "ok"
+ok "README.md: needs update"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\npython3 <ROOT>/craft.py"]
+ok "ok"
+ok "Git sees no change"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nchmod 755 README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nchmod 644 run"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path run", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nchmod 654 README.md; chmod 711 run"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok [".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nchmod 000 README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm README.md; mkdir README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm README.md; mkfifo README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ncp README.md ../same; rm README.md; ln -s ../same README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nln -sfn none link"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path link", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm link; echo README.md > link"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path link", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm link; printf README.md > link"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path link", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm dead; ln -s nonf dead"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path dead", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm -r a"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path a/b/x", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm -r a; echo x > a"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path a", "changed or new path a/b/x", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nmv a c; ln -s c a"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path a", "changed or new path c/b/x", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nchmod 000 a/b"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path a/b/x", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ntruncate -s 1T README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf 'one\\r\\n' > README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok [".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf 'one\\r\\r\\n' > README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf 'one\\r' > README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho x > empty"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path empty", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nprintf ' ' >> run"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path run", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho 'README.md filter=evil diff=evil' > .git/info/attributes 2>/dev/null || { mkdir -p .git/info; echo '* filter=evil' > .git/info/attributes; }\ngit config filter.evil.clean 'touch <ROOT>/ran'; git config filter.evil.required true; echo bad > README.md"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path README.md", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm .ai-review/tracked"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok []
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho changed > .ai-review/tracked"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok [".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "ls"]
+ok "craft.py"
+ok "new.sh"
+ok "origin"
+ok "rt"
+ok ""

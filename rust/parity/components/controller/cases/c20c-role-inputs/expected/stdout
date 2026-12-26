@@ -1,0 +1,284 @@
+== ["sh", "cd repo/b; mkfifo ../p/z; printf x > \"$(printf 'n\\377')\"; printf y > \"$(printf 'n\\360\\237\\230\\200')\"; printf w > \"$(printf 'n\\356\\200\\200')\""]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["b", "README.md"], "worker/job1/tree", "first"]
+ok inputs [["b/A.md", "600", "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"], ["b/n\\udcff", "644", "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"], ["b/n\ue000", "644", "50e721e49c013f00c62cf59f2163542a9d8df02464efeb615d31051b0fddc326"], ["b/n\ud83d\ude00", "644", "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"], ["b/sub/x.md", "444", "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"], ["b/sub-1", "644", "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112"], ["b/z.md", "755", "594e519ae499312b29433b7dd8a97ff068defcba9755b6d5d00e84c524d67b06"], ["b/\u00e9.md", "644", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"], ["README.md", "644", "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"]]
+ok manifest [["README.md", "644", "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"], ["b/A.md", "600", "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"], ["b/n\ue000", "644", "50e721e49c013f00c62cf59f2163542a9d8df02464efeb615d31051b0fddc326"], ["b/n\ud83d\ude00", "644", "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"], ["b/n\\udcff", "644", "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"], ["b/sub-1", "644", "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112"], ["b/sub/x.md", "444", "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"], ["b/z.md", "755", "594e519ae499312b29433b7dd8a97ff068defcba9755b6d5d00e84c524d67b06"], ["b/\u00e9.md", "644", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"]]
+== ["sh", "cd rt/worker/job1/tree; find . -type f -printf '%m %s %p\\n' | LC_ALL=C sort | cat -v"]
+ok "444 1 ./b/sub/x.md"
+ok "600 1 ./b/A.md"
+ok "644 0 ./b/M-CM-).md"
+ok "644 1 ./b/nM-nM-^@M-^@"
+ok "644 1 ./b/nM-pM-^_M-^XM-^@"
+ok "644 1 ./b/nM-^?"
+ok "644 1 ./b/sub-1"
+ok "644 4 ./README.md"
+ok "755 1 ./b/z.md"
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", []]
+ok inputs []
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["./b/./sub/x.md", "b//sub-1", "b/sub/"]]
+ok inputs [["./b/./sub/x.md", "444", "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"], ["b//sub-1", "644", "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112"], ["b/sub//x.md", "444", "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"]]
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["README.md", "README.md"]]
+ok inputs [["README.md", "644", "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"], ["README.md", "644", "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"]]
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["/README.md"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path '/README.md' is absolute or has a '..' component"
+refused evidence path "/README.md"
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["<ROOT>/repo/README.md"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path '<ROOT>/repo/README.md' is absolute or has a '..' component"
+refused evidence path "<ROOT>/repo/README.md"
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", [""]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path '' is absolute or has a '..' component"
+refused evidence path ""
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", [".."]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path '..' is absolute or has a '..' component"
+refused evidence path ".."
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["b/../README.md"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'b/../README.md' is absolute or has a '..' component"
+refused evidence path "b/../README.md"
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["../outside.txt"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path '../outside.txt' is absolute or has a '..' component"
+refused evidence path "../outside.txt"
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["b/.."]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'b/..' is absolute or has a '..' component"
+refused evidence path "b/.."
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["l/out/f"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'l/out/f' resolves outside the repository or into the Controller's runtime root"
+refused evidence path "l/out/f"
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["l/dir/z.md"]]
+ok inputs [["l/dir/z.md", "755", "594e519ae499312b29433b7dd8a97ff068defcba9755b6d5d00e84c524d67b06"]]
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["l/loop/x"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'l/loop/x' cannot be read: [Errno 40] Too many levels of symbolic links: '<ROOT>/repo/l/loop/x'"
+refused evidence path "l/loop/x"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["l/link"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'l/link' is not a regular file or a directory"
+refused evidence path "l/link"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["l/in"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'l/in' is not a regular file or a directory"
+refused evidence path "l/in"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["l/dir"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'l/dir' is not a regular file or a directory"
+refused evidence path "l/dir"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["l"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'l/dir' is not a regular file or a directory"
+refused evidence path "l/dir"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/repo/rt2", ["rt2/x"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'rt2/x' resolves outside the repository or into the Controller's runtime root"
+refused evidence path "rt2/x"
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/repo/rt2", ["rt2"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'rt2' resolves outside the repository or into the Controller's runtime root"
+refused evidence path "rt2"
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>/repo/rt2", ["rt2x", "b/A.md"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'rt2x' cannot be read: [Errno 2] No such file or directory: '<ROOT>/repo/rt2x'"
+refused evidence path "rt2x"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/repo/l/dir", ["b/A.md"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'b/A.md' resolves outside the repository or into the Controller's runtime root"
+refused evidence path "b/A.md"
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo", "<ROOT>", ["README.md"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'README.md' resolves outside the repository or into the Controller's runtime root"
+refused evidence path "README.md"
+refused evidence cause "path_escape"
+== ["collect", "<ROOT>/repo/l/dir", "<ROOT>/rt", ["A.md"]]
+ok inputs [["A.md", "600", "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"]]
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["m"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'm/.gitmodules' is a Git metadata path"
+refused evidence path "m/.gitmodules"
+refused evidence cause "submodule"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["m/.gitmodules"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'm/.gitmodules' is a Git metadata path"
+refused evidence path "m/.gitmodules"
+refused evidence cause "submodule"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["g"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'g/.git' is a Git metadata path"
+refused evidence path "g/.git"
+refused evidence cause "submodule"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["g/.git"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'g/.git' is a Git metadata path"
+refused evidence path "g/.git"
+refused evidence cause "submodule"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["n"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'n/.gitmodules' is a Git metadata path"
+refused evidence path "n/.gitmodules"
+refused evidence cause "submodule"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["c"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'c/auth.json' is named like a credential"
+refused evidence path "c/auth.json"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["c/auth.json"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'c/auth.json' is named like a credential"
+refused evidence path "c/auth.json"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["d"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'd/.ssh/x' is named like a credential"
+refused evidence path "d/.ssh/x"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["s"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 's/.claude/settings.json' is named like a credential"
+refused evidence path "s/.claude/settings.json"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["missing"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'missing' cannot be read: [Errno 2] No such file or directory: '<ROOT>/repo/missing'"
+refused evidence path "missing"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["missing/x"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'missing/x' cannot be read: [Errno 2] No such file or directory: '<ROOT>/repo/missing/x'"
+refused evidence path "missing/x"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["README.md/x"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'README.md/x' cannot be read: [Errno 20] Not a directory: '<ROOT>/repo/README.md/x'"
+refused evidence path "README.md/x"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["c/.env"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'c/.env' is named like a credential"
+refused evidence path "c/.env"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["p"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'p/fifo' is not a regular file or a directory"
+refused evidence path "p/fifo"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["p/fifo"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'p/fifo' is not a regular file or a directory"
+refused evidence path "p/fifo"
+refused evidence cause "special_file"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["e"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'e/key' holds a private-key armour line"
+refused evidence path "e/key"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["b/\u00e9.md", "e/key"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'e/key' holds a private-key armour line"
+refused evidence path "e/key"
+refused evidence cause "credential_input"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["x\u0000y"]]
+raised "ValueError: lstat: embedded null character in path"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["x\u0000y/z"]]
+raised "ValueError: lstat: embedded null character in path"
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["missing.pem"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'missing.pem' is named like a credential"
+refused evidence path "missing.pem"
+refused evidence cause "credential_input"
+== ["sh", "chmod 000 repo/b/zz"]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["b/zz"]]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/repo/b/zz'"
+== ["sh", "chmod 700 repo/b/zz; chmod 000 repo/b/A.md"]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["b/A.md"]]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/repo/b/A.md'"
+== ["sh", "chmod 600 repo/b/A.md; mkdir repo/q; : > \"$(printf 'repo/q/\\377.pem')\""]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["q"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input path 'q/\\udcff.pem' is named like a credential"
+refused evidence path "q/\\udcff.pem"
+refused evidence cause "credential_input"
+== ["sh", "rm repo/q/*; mkfifo repo/q/p; mv repo/q/p \"$(printf 'repo/q/\\377')\""]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["q"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'q/\\udcff' is not a regular file or a directory"
+refused evidence path "q/\\udcff"
+refused evidence cause "special_file"
+== ["sh", "chmod 500 rt/worker/job1/tree/b"]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["b/A.md"], "worker/job1/tree", "second"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/worker/job1/tree/b/.A.md.<RANDOM>.tmp'"
+== ["sh", "rm -rf rt/worker/job1/tree/l; ln -s <ROOT>/outside rt/worker/job1/tree/l"]
+ok ""
+== ["sh", "rm repo/l/*; echo x > repo/l/x"]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["l/x"], "worker/job1/tree", "third"]
+refused class "RuntimeContainmentError"
+refused code "RUNTIME_CONTAINMENT_VIOLATION"
+refused message "refusing to write <ROOT>/rt/worker/job1/tree/l/x -- it is outside the permitted root <ROOT>/rt"
+refused evidence path "<ROOT>/rt/worker/job1/tree/l/x"
+refused evidence root "<ROOT>/rt"

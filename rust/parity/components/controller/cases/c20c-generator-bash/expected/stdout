@@ -1,0 +1,19 @@
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\npython3 -c 'print(1)'; env | grep -c -E '^(BASH_FUNC|BASH_ENV|ENV=)' || true\nEND"]
+ok ""
+== ["run", {}]
+ended ok returncode 0
+ended ok stdout_tail "1\n0\n"
+ended ok stderr_tail ""
+event "checked"
+event "started"
+== ["sh", "ls"]
+ok "bin"
+ok "evil.sh"
+ok "gitconfig"
+ok "new.sh"
+ok "outside"
+ok "record.py"
+ok "repo"
+ok "stub.sh"
+ok "tmp"
+ok ""

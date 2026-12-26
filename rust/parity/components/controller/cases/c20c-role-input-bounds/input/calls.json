@@ -1,0 +1,78 @@
+{
+ "files": [
+  {
+   "dir": "rt",
+   "mode": "700"
+  },
+  {
+   "dir": "repo"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "cd repo; mkdir many big; i=0; while [ $i -lt 1990 ]; do : > many/$i; i=$((i+1)); done; for i in 1 2 3 4 5 6 7 8 9 a b; do : > many/x$i; done"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "many"
+   ]
+  ],
+  [
+   "sh",
+   "rm repo/many/x*; echo ok"
+  ],
+  [
+   "sh",
+   "cd repo/big; truncate -s 8388609 over; for i in 1 2 3 4 5 6 7 8; do truncate -s 8388608 $i; done"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "big/over"
+   ]
+  ],
+  [
+   "sh",
+   "rm repo/big/over; echo x > repo/big/9"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "big"
+   ]
+  ],
+  [
+   "sh",
+   "rm repo/big/9; : > repo/big/9"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "big/1",
+    "big/9"
+   ]
+  ],
+  [
+   "sh",
+   "rm repo/big/8; printf x > repo/big/8"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "big"
+   ]
+  ]
+ ]
+}

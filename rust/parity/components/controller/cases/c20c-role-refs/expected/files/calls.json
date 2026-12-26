@@ -1,0 +1,355 @@
+{
+ "files": [
+  {
+   "write": "craft.py",
+   "text": "import hashlib, os, subprocess\ndef git(*args): return subprocess.run([\"git\", *args], check=True, capture_output=True, text=True).stdout.strip()\nopen(\"README.md\", \"w\").write(\"crafted edit\\n\")\ngit(\"add\", \"README.md\")\nedited, kept = git(\"rev-parse\", \":README.md\"), git(\"rev-parse\", \"HEAD:README.md\")\nraw = open(\".git/index\", \"rb\").read()[:-20].replace(bytes.fromhex(edited), bytes.fromhex(kept))\nopen(\".git/index\", \"wb\").write(raw + hashlib.sha1(raw).digest())\nlater = os.stat(\"README.md\").st_mtime + 5\nos.utime(\".git/index\", (later, later))\nprint(git(\"status\", \"--porcelain\") or \"Git sees no change\")\n"
+  },
+  {
+   "write": "new.sh",
+   "text": "set -e\ncd \"$(dirname \"$0\")\"\nchmod -R u+rwX rt; rm -rf rt/worker/job1\nmkdir -p rt/worker/job1\nchmod 700 rt\ngit -c core.autocrlf=false clone -q --local --template= --branch main origin rt/worker/job1/tree\ncd rt/worker/job1/tree\ngit remote remove origin\necho ok\n"
+  },
+  {
+   "dir": "rt",
+   "mode": "700"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "rm -rf origin; git init -q -b main --template=  origin; cd origin; git config core.autocrlf false\necho one > README.md; mkdir -p a/b; echo x > a/b/x; printf '#!/bin/sh\\n' > run; chmod 755 run; ln -s README.md link; ln -s none dead; : > empty\nmkdir .ai-review; echo in > .ai-review/tracked\ngit add -A -f; git commit -q --allow-empty -m c"
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\necho x > new; mkdir -p d/e; echo x > d/e/f; mkdir hollow"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\nmkdir sub; echo '*' > sub/.gitignore; echo x > sub/hidden"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\nmkdir -p .git/info; echo '*' > .git/info/exclude; echo x > hidden"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit config core.excludesFile $root/all; echo '*' > $root/all; echo x > hidden"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\nln -s x new; mkfifo pipe"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\nmkdir in; cd in; git init -q --template= .; echo x > x"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\necho x > .ai-reviews; echo x > .ai-review/more"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\nrm -r .ai-review; echo x > .ai-review"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit update-ref refs/heads/evil HEAD"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit tag t; git tag -a -m t u"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit commit -q --allow-empty -m x"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit commit -q --allow-empty -m x; git update-ref --no-deref HEAD HEAD"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit update-ref \"refs/heads/$(printf 'e\\342\\200\\250x')\" HEAD"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit update-ref \"refs/heads/$(printf 'e\\377x')\" HEAD"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit checkout -q --detach"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit symbolic-ref HEAD refs/heads/none"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit branch -m other"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\ngit symbolic-ref HEAD refs/heads/none; echo two > README.md; echo x > new"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\nrm .git/refs/heads/main .git/packed-refs"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\nrm -r .git; echo x > new"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\necho broken > .git/config"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\nrm -r .git; cp -r $root/origin/.git .git"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; cd rt/worker/job1/tree\nrm .git/index; echo x > .git/index"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "sh new.sh; mkdir other; mv rt/worker/job1 other/job1; ln -s $root/other/job1 rt/worker/job1"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "rm rt/worker/job1"
+  ],
+  [
+   "sh",
+   "sh new.sh; echo x > rt/worker/job1/tree/new; chmod 500 rt/worker/job1"
+  ],
+  [
+   "after_check",
+   "$root/rt/worker/job1/tree",
+   "$root/rt",
+   "job1",
+   "main",
+   "$root/origin",
+   null
+  ],
+  [
+   "sh",
+   "chmod 700 rt/worker/job1; ls -A rt/worker/job1"
+  ]
+ ]
+}

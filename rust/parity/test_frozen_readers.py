@@ -271,6 +271,9 @@ ALLOWED = {
 #: Files of a target repository that these tests make in a temporary directory; `real_scripts` in
 #: `protocol.rs` fills one from the frozen tree.
 _TARGET_REPO_LINES = {
+    'crates/workflow-controller/tests/codex_carry.rs': (
+        'for name in ["scripts/a.py", "scripts/b.py", NATIVE_EXECUTABLE_KEY] {',
+    ),
     'crates/workflow-controller/tests/protocol.rs': (
         'const STATE: &str = "scripts/workflow_state.py";',
         'assert_eq!(keys, ["scripts/a.py", "scripts/b.py", "scripts/workflow"]);',

@@ -5,15 +5,21 @@
 mod build;
 mod client;
 mod codex_build;
+mod codex_carry;
+mod codex_landing;
+mod codex_review_role;
 mod codex_sandbox;
 mod codex_tester;
 mod codex_verify;
+mod codex_worker;
+mod codex_worker_launch;
 mod contract;
 mod decision;
 mod evidence;
 mod forge;
 mod functional;
 mod functional_run;
+mod generator_run;
 mod gitops;
 mod host;
 mod identity;
@@ -87,9 +93,15 @@ const GROUPS: &[&[(&str, Op)]] = &[
     settings::OPS,
     review_run::OPS,
     review_launch::OPS,
+    codex_review_role::OPS,
+    generator_run::OPS,
     codex_sandbox::OPS,
     codex_build::OPS,
+    codex_worker::OPS,
+    codex_worker_launch::OPS,
     codex_tester::OPS,
+    codex_carry::OPS,
+    codex_landing::OPS,
 ];
 
 fn ops() -> impl Iterator<Item = &'static (&'static str, Op)> {

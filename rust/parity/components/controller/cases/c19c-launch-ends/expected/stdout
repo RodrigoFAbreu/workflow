@@ -1,0 +1,580 @@
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nsleep 60 & echo late > \"$say\"; cp \"$here/limit.jsonl\" \"$day/rollout-1.jsonl\"; exec sleep 60\nEND"]
+ok ""
+== ["launch", {"timeout": 4}]
+ok ended {"ok": null}, called back 1
+  outcome: "INTERRUPTED"
+  returncode: -9
+  session_id: null
+  is_error: true
+  subtype: "timeout"
+  terminal_reason: null
+  stop_reason: null
+  result: "late"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "the worker did not finish within 4 seconds"
+  diagnosis.subtype: "timeout"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nsleep 60\nEND"]
+ok ""
+== ["launch", {"timeout": {"__float__": "4.5"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "INTERRUPTED"
+  returncode: -9
+  session_id: null
+  is_error: true
+  subtype: "timeout"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "the worker did not finish within 4.5 seconds"
+  diagnosis.subtype: "timeout"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"; cp \"$here/limit.jsonl\" \"$day/rollout-1.jsonl\"; echo bad; kill -9 $$\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "INTERRUPTED"
+  returncode: -9
+  session_id: null
+  is_error: true
+  subtype: "terminated_by_signal"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: "bad\n"
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "codex exec was terminated by signal 9"
+  diagnosis.subtype: "terminated_by_signal"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nkill -15 $$\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "INTERRUPTED"
+  returncode: -15
+  session_id: null
+  is_error: true
+  subtype: "terminated_by_signal"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "codex exec was terminated by signal 15"
+  diagnosis.subtype: "terminated_by_signal"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho partial > \"$say\"; cp \"$here/limit.jsonl\" \"$day/rollout-1.jsonl\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "usage_limit"
+  terminal_reason: null
+  stop_reason: null
+  result: "partial"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "\"usage_limit_exceeded\""
+  diagnosis.subtype: "usage_limit"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"; cp \"$here/limit-full.jsonl\" \"$day/rollout-1.jsonl\"; rm \"$day/rollout-2.jsonl\"; echo bad >&2; exit 3\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 3
+  session_id: null
+  is_error: true
+  subtype: "usage_limit"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: "bad\n"
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  diagnosis.subagents: []
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "\"usage_limit_exceeded\""
+  diagnosis.subtype: "usage_limit"
+  diagnosis.usage_limit: {"resets_at": 1792300000, "window": "five_hour", "rate_limit_type": null}
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\ncp \"$here/both-full.jsonl\" \"$day/rollout-1.jsonl\"; rm \"$day/rollout-2.jsonl\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "usage_limit"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "100.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  diagnosis.subagents: []
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "\"usage_limit_exceeded\""
+  diagnosis.subtype: "usage_limit"
+  diagnosis.usage_limit: {"resets_at": 1792800000, "window": "weekly", "rate_limit_type": null}
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"; cp \"$here/full.jsonl\" \"$day/rollout-1.jsonl\"; rm \"$day/rollout-2.jsonl\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  diagnosis.subagents: []
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\ncp \"$here/full.jsonl\" \"$day/rollout-1.jsonl\"; rm \"$day/rollout-2.jsonl\"; exit 1\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 1
+  session_id: null
+  is_error: true
+  subtype: "non_zero_exit"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "100.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  diagnosis.subagents: []
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "codex exec exited 1"
+  diagnosis.subtype: "non_zero_exit"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho partial > \"$say\"; echo out; echo ' boom ' >&2; exit 3\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 3
+  session_id: null
+  is_error: true
+  subtype: "non_zero_exit"
+  terminal_reason: null
+  stop_reason: null
+  result: "partial"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: "out\n"
+  stderr: " boom \n"
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "out\n boom"
+  diagnosis.subtype: "non_zero_exit"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nexit 7\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 7
+  session_id: null
+  is_error: true
+  subtype: "non_zero_exit"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "codex exec exited 7"
+  diagnosis.subtype: "non_zero_exit"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nprintf '%0500d' 0; printf '\\303' >&2; exit 1\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "FAILURE"
+  returncode: 1
+  session_id: null
+  is_error: true
+  subtype: "non_zero_exit"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: "<500 times 0>"
+  stderr: "\ufffd"
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "<399 times 0>\ufffd"
+  diagnosis.subtype: "non_zero_exit"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nexit 0\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "AMBIGUOUS"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "no_final_message"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "codex exec exited 0 but wrote no final message"
+  diagnosis.subtype: "no_final_message"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nprintf ' \\n\\t ' > \"$say\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "AMBIGUOUS"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "no_final_message"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "codex exec exited 0 but wrote no final message"
+  diagnosis.subtype: "no_final_message"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nmkdir \"$say\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "AMBIGUOUS"
+  returncode: 0
+  session_id: null
+  is_error: true
+  subtype: "no_final_message"
+  terminal_reason: null
+  stop_reason: null
+  result: ""
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: "codex exec exited 0 but wrote no final message"
+  diagnosis.subtype: "no_final_message"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nprintf 'a\\r\\nb\\377\\r' > \"$say\"; printf '\\377 o\\r\\n'\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "a\nb\ufffd"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: "\ufffd o\r\n"
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nrm -r \"$CODEX_HOME/sessions\"; echo ok > \"$say\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: []
+  diagnosis.subagents: []
+  diagnosis.usage_rollouts: []
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\nrm \"$CODEX_HOME/auth.json\"; echo ok > \"$say\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "missing"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho [] > \"$CODEX_HOME/auth.json\"; echo ok > \"$say\"\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "ok"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "invalid"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "ls rt/worker/job1/codex-home; cat op/codex/auth.json"]
+ok "config.toml"
+ok "sessions"
+ok "{\"token\": \"secret\"}"

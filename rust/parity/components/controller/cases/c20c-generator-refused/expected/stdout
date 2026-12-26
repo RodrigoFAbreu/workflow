@@ -1,0 +1,199 @@
+== ["sh", "sh new.sh; cd repo\necho x > scripts/new; git add -A; git commit -q -m new"]
+ok ""
+== ["run", {"landed": ["base", "HEAD"]}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_landing_touched: the landing changed the execution surface: A scripts/new"
+ended refused evidence paths ["A scripts/new"]
+ended refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+ended refused evidence head "03ba32ba078968925bce2523605bc573acbf7e04"
+ended refused evidence cause "surface_landing_touched"
+ended refused evidence detail "the landing changed the execution surface: A scripts/new"
+== ["sh", "sh new.sh; cd repo\necho x > scripts/new; echo ../x > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: new"
+ended refused evidence paths ["new"]
+ended refused evidence cause "surface_foreign_entry"
+ended refused evidence detail "scripts/ holds entries the installed release does not: new"
+== ["sh", "cd repo; ls .ai-review; git status --porcelain"]
+ok "keep"
+ok "wi-1"
+ok "?? scripts/new"
+ok ""
+== ["sh", "sh new.sh; cd repo\necho ../x > .ai-review/wi-1/current/CONTEXT_FILES.txt"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+ended refused evidence source ".ai-review/wi-1/current/CONTEXT_FILES.txt"
+ended refused evidence path "../x"
+ended refused evidence reason "traversal"
+ended refused evidence cause "copy_source_unsafe"
+ended refused evidence detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+== ["sh", "cd repo; ls .ai-review; git status --porcelain"]
+ok "keep"
+ok "wi-1"
+ok ""
+== ["sh", "sh new.sh; cd repo\nrm .workflow-manager/installation.json"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "generator_not_managed: .workflow-manager/installation.json is absent, so no file of scripts/ is the installed release's"
+ended refused evidence cause "generator_not_managed"
+ended refused evidence detail ".workflow-manager/installation.json is absent, so no file of scripts/ is the installed release's"
+== ["sh", "sh new.sh; cd repo\necho ../x > .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]
+ok ""
+== ["run", {"stage": "plan"}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "copy_source_unsafe: .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+ended refused evidence source ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"
+ended refused evidence path "../x"
+ended refused evidence reason "traversal"
+ended refused evidence cause "copy_source_unsafe"
+ended refused evidence detail ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt names '../x', which the generator would copy unsafely (traversal)"
+== ["sh", "sh new.sh; cd repo"]
+ok ""
+== ["run", {"progress": {"checked": {"error": ["RuntimeError", "no record"]}}}]
+ended raised "RuntimeError: no record"
+event "checked"
+== ["sh", "sh new.sh; cd repo"]
+ok ""
+== ["run", {"progress": {"started": {"error": ["OSError", "no record"]}}}]
+ended raised "OSError: no record"
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo"]
+ok ""
+== ["run", {"progress": {"checked": {"error": ["KeyboardInterrupt", ""]}}}]
+ended raised "KeyboardInterrupt: "
+event "checked"
+== ["sh", "cd repo; ls .ai-review; git status --porcelain"]
+ok "keep"
+ok "wi-1"
+ok ""
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\n: > scripts/sitecustomize.py\nEND"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_changed_during_run: after the generator ran, surface_foreign_entry: scripts/ holds entries the installed release does not: sitecustomize.py; the bundle is not trusted and is left for the operator to remove"
+ended refused evidence was "surface_foreign_entry"
+ended refused evidence was_detail "scripts/ holds entries the installed release does not: sitecustomize.py"
+ended refused evidence cause "surface_changed_during_run"
+ended refused evidence detail "after the generator ran, surface_foreign_entry: scripts/ holds entries the installed release does not: sitecustomize.py; the bundle is not trusted and is left for the operator to remove"
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho x >> scripts/workflow_x.py; exit 7\nEND"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_changed_during_run: after the generator ran, surface_script_modified: not the installed release's bytes: scripts/workflow_x.py (digest differs); the bundle is not trusted and is left for the operator to remove"
+ended refused evidence was "surface_script_modified"
+ended refused evidence was_detail "not the installed release's bytes: scripts/workflow_x.py (digest differs)"
+ended refused evidence cause "surface_changed_during_run"
+ended refused evidence detail "after the generator ran, surface_script_modified: not the installed release's bytes: scripts/workflow_x.py (digest differs); the bundle is not trusted and is left for the operator to remove"
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho /etc/x > .ai-review/wi-1/current/CONTEXT_FILES.txt; echo out\nEND"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_changed_during_run: after the generator ran, copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '/etc/x', which the generator would copy unsafely (absolute); the bundle is not trusted and is left for the operator to remove"
+ended refused evidence was "copy_source_unsafe"
+ended refused evidence was_detail ".ai-review/wi-1/current/CONTEXT_FILES.txt names '/etc/x', which the generator would copy unsafely (absolute)"
+ended refused evidence cause "surface_changed_during_run"
+ended refused evidence detail "after the generator ran, copy_source_unsafe: .ai-review/wi-1/current/CONTEXT_FILES.txt names '/etc/x', which the generator would copy unsafely (absolute); the bundle is not trusted and is left for the operator to remove"
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\nln -s x src/link\nEND"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_changed_during_run: after the generator ran, copy_source_unsafe: the changed-file list names 'src/link', which the generator would copy unsafely (link); the bundle is not trusted and is left for the operator to remove"
+ended refused evidence was "copy_source_unsafe"
+ended refused evidence was_detail "the changed-file list names 'src/link', which the generator would copy unsafely (link)"
+ended refused evidence cause "surface_changed_during_run"
+ended refused evidence detail "after the generator ran, copy_source_unsafe: the changed-file list names 'src/link', which the generator would copy unsafely (link); the bundle is not trusted and is left for the operator to remove"
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho '{}' > .workflow-manager/installation.json\nEND"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_changed_during_run: after the generator ran, generator_not_managed: the installation record has no managed map; the bundle is not trusted and is left for the operator to remove"
+ended refused evidence was "generator_not_managed"
+ended refused evidence was_detail "the installation record has no managed map"
+ended refused evidence cause "surface_changed_during_run"
+ended refused evidence detail "after the generator ran, generator_not_managed: the installation record has no managed map; the bundle is not trusted and is left for the operator to remove"
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\necho broken > .git/index; exit 1\nEND"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_changed_during_run: after the generator ran, copy_source_unsafe: the changed paths cannot be read (git -c failed (exit 128): fatal: <GIT>); the bundle is not trusted and is left for the operator to remove"
+ended refused evidence was "copy_source_unsafe"
+ended refused evidence was_detail "the changed paths cannot be read (git -c failed (exit 128): fatal: <GIT>)"
+ended refused evidence cause "surface_changed_during_run"
+ended refused evidence detail "after the generator ran, copy_source_unsafe: the changed paths cannot be read (git -c failed (exit 128): fatal: <GIT>); the bundle is not trusted and is left for the operator to remove"
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\nmkdir -p .git/hooks; printf '#!/bin/sh\\n' > .git/hooks/post-index-change; chmod 755 .git/hooks/post-index-change"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "git_not_isolated: the review bundle generator was not run: its Git cannot be isolated from the target (the hook '<ROOT>/repo/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes)"
+ended refused evidence reason "query_git_not_isolated"
+ended refused evidence stdout_tail ""
+ended refused evidence stderr_tail ""
+ended refused evidence cause "git_not_isolated"
+ended refused evidence detail "the review bundle generator was not run: its Git cannot be isolated from the target (the hook '<ROOT>/repo/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes)"
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\ngit config filter.evil.clean cat; echo '* filter=evil' > .gitattributes"]
+ok ""
+== ["run", {}]
+ended ok returncode 0
+ended ok stdout_tail ""
+ended ok stderr_tail ""
+event "checked"
+event "started"
+== ["sh", "cd repo; ls .ai-review; git status --porcelain"]
+ok "args"
+ok "keep"
+ok "wi-1"
+ok "?? .gitattributes"
+ok ""
+== ["sh", "sh new.sh; cd repo\ngit config core.fsmonitor <ROOT>/evil"]
+ok ""
+== ["run", {}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "git_not_isolated: the review bundle generator was not run: its Git cannot be isolated from the target (core.fsmonitor, which Git reads as no boolean (fatal: <GIT>), names the fsmonitor program '<ROOT>/evil', which Workflow's Git would run during the query, and the Controller cannot know what it reports or changes)"
+ended refused evidence reason "query_git_not_isolated"
+ended refused evidence stdout_tail ""
+ended refused evidence stderr_tail ""
+ended refused evidence cause "git_not_isolated"
+ended refused evidence detail "the review bundle generator was not run: its Git cannot be isolated from the target (core.fsmonitor, which Git reads as no boolean (fatal: <GIT>), names the fsmonitor program '<ROOT>/evil', which Workflow's Git would run during the query, and the Controller cannot know what it reports or changes)"
+event "checked"
+event "started"
+== ["sh", "sh new.sh; cd repo\ngit config core.hooksPath <ROOT>/hooks\ncat > .ai-review/do.sh <<'END'\ngit config --get core.hooksPath\nEND"]
+ok ""
+== ["run", {}]
+ended ok returncode 0
+ended ok stdout_tail "/dev/null\n"
+ended ok stderr_tail ""
+event "checked"
+event "started"

@@ -1,0 +1,290 @@
+# The landing of a Codex worker's commits and what a job records of its run, in `controller/codex_worker_landing.py` and
+# `controller/codex_worker_job.py`.
+#
+# Not proven:
+# test_codex_worker_landing.py::CheckpointWrittenFieldsTest and ::SelfReviewWrittenFieldsTest run the Workflow's own writers of
+#   the state file and compare the fields that they change with the two profiles. The port has the same profiles (case
+#   constants), and the cases guards-*-fields compare them with what the published writers change.
+# test_codex_worker_job.py::LaunchOptionsTest and ::WorkflowMetadataOptionTest are in c19c.toml, with the launcher.
+# test_codex_worker_job.py::ModuleShapeTest reads the source of the Python module.
+#
+# Test method | Parity case (c19b-*) or, after R:, Rust test of tests/codex_worker_landing.rs
+#
+# LandedTest
+# test_one_commit_lands_byte_for_byte | land-lands
+# test_several_commits_land_with_every_id_unchanged | land-lands
+# test_an_unchanged_clone_is_nothing_and_writes_nothing | land-lands and land-commands, which has no write
+# test_a_committed_symlink_lands_as_a_link_and_the_target_is_untouched | land-lands
+# test_the_worker_author_survives_the_landing | land-lands
+#
+# CheckRefusalTest
+# test_a_recorded_breach_is_refused_before_anything_whatever_the_commits_look_like | land-clone-refused
+# test_clone_git_changed_for_a_planted_hook | land-clone-refused
+# test_clone_git_changed_for_a_changed_config_key | land-clone-refused
+# test_clone_git_changed_for_a_changed_identity | land-clone-refused
+# test_clone_git_changed_for_a_symlink_under_dot_git | land-clone-refused
+# test_clone_git_changed_for_an_alternates_file | land-clone-refused
+# test_extra_refs_for_a_tag_a_branch_and_a_stash | land-clone-refused
+# test_extra_refs_for_a_head_that_is_not_the_branch | land-clone-refused
+# test_managed_branch_moved | land-managed-refused
+# test_managed_head_on_another_branch | land-managed-refused
+# test_managed_tree_not_clean_for_a_tracked_and_an_untracked_change | land-managed-refused
+# test_managed_hooks_configured_for_a_config_hook_and_one_reached_by_include_path | land-managed-refused
+# test_runtime_inside_managed_refused_before_the_fetch_with_nothing_forged_landing | land-runtime-inside
+#
+# RangeRefusalTest
+# test_not_a_descendant_for_a_rewritten_history_that_drops_the_base | land-range
+# test_a_missing_branch_is_not_a_descendant | land-range
+# test_merge_commit | land-range
+# test_too_many_commits | land-many (200 land, 201 do not, without a smaller limit for the test)
+# test_submodule_for_a_gitlink_a_gitmodules_change_and_a_gitlink_added_then_removed | land-range
+# test_submodule_for_removing_or_replacing_a_gitlink_the_base_holds | land-range
+# test_submodule_for_a_gitlink_under_ignore_all_in_the_committed_gitmodules | land-range
+# test_the_clone_side_check_sees_a_gitlink_hidden_by_the_workers_uncommitted_gitmodules | land-range
+# test_a_forged_commit_graph_cannot_hide_a_merge_commit | R:a_forged_commit_graph_does_not_hide_a_merge
+#
+# FetchAndMergeRefusalTest
+# test_fetch_failed_for_a_crafted_tree_entry_that_names_dot_git | land-fetch-fails
+# test_a_base_object_overlaid_in_the_clone_cannot_hide_a_gitlink_addition | land-second-check
+# test_the_fetch_leaves_an_existing_submodule_alone_whatever_the_recursion_config | land-submodule-alone
+# test_a_planted_pack_objects_hook_is_refused_at_the_guard_before_any_fetch | land-clone-refused
+# test_tip_moved_between_the_checks_and_the_fetch | land-fetch-fails
+# test_would_overwrite_ignored_for_an_ignored_managed_file | land-merge-fails
+# test_would_overwrite_ignored_for_an_ignored_directory_replaced_by_a_file | land-merge-fails
+# test_a_fast_forward_that_fails_leaves_the_branch_at_base_and_a_clean_tree | land-merge-fails
+# test_merge_left_tree_dirty_when_the_ref_update_fails | land-merge-fails
+# test_a_range_that_removes_the_ignore_rule_is_landing_unverified_and_moved | land-unverified
+# test_on_intent_is_called_once_with_the_checked_tip_before_the_fetch | land-commands (once, with the tip) and land-fetch-fails (nothing is fetched when it fails)
+# test_on_intent_is_not_called_for_a_refusal_at_the_checks_or_for_nothing | land-clone-refused, land-range and land-lands: "intents" is empty
+# test_an_intent_that_raises_is_landing_error_with_nothing_fetched | land-fetch-fails
+# test_landing_error_for_an_unexpected_git_failure_inside_land | land-fetch-fails
+# test_an_os_error_is_landing_error_not_an_exception | land-fetch-fails
+#
+# AfterMergeTest
+# test_a_failed_report_with_the_branch_at_the_tip_is_landed_through_verify_move | land-merge-fails
+# test_a_failed_report_with_a_dirty_tree_is_landing_unverified | land-merge-fails
+# test_a_branch_at_neither_commit_is_landing_unverified | land-merge-fails
+# test_a_read_that_fails_inside_verify_move_after_a_successful_merge_is_landing_unverified | land-unverified
+# test_an_unreadable_branch_after_a_failed_merge_is_landing_unverified_and_moved | land-merge-fails
+# test_a_failed_landing_ref_delete_after_a_verified_move_stays_landed_with_ref_left | land-fetch-fails and land-unverified
+#
+# HardeningTest
+# test_each_write_runs_no_file_hook_and_no_config_hook | land-programs-off (hooks of files) and land-commands (the options that turn off the hooks of a configuration, for the three writes)
+# test_the_planted_hooks_do_fire_without_the_hardened_options | land-programs-off
+# test_a_config_hook_named_like_an_event_makes_the_delete_fail | land-fetch-fails (a delete that fails is `ref_left`); such a hook is refused before, in land-managed-refused
+# test_a_stale_index_fires_no_post_index_change_through_a_whole_land | land-programs-off
+# test_a_managed_fsmonitor_program_does_not_run | land-programs-off
+# test_no_automatic_maintenance_runs_through_a_whole_land | land-programs-off
+# test_the_gc_arrangement_does_trigger_maintenance_without_the_hardened_options | land-programs-off
+#
+# DecideTest
+# test_a_final_landed_or_nothing_block_goes_to_the_reconciliation_and_removes_the_tree | recover
+# test_window_a_with_and_without_the_intent_block_and_a_clean_and_dirty_tree | recover
+# test_window_b_a_verified_move_is_landed_recovered_and_removes_the_tree | recover
+# test_window_b_a_range_that_removes_the_ignore_rule_is_landing_unverified_like_the_live_path | recover
+# test_window_b_a_head_left_on_another_branch_is_landing_unverified | recover
+# test_window_b_a_filter_that_rewrites_bytes_is_landing_unverified | recover-filter
+# test_window_c_a_branch_at_neither_commit_with_and_without_an_intent_block | recover
+# test_unreadable_for_a_missing_root_and_malformed_blocks_without_raising | recover-malformed
+# test_a_garbage_branch_ref_is_unreadable_not_window_c | recover-malformed
+# test_a_garbage_index_makes_window_a_unreadable | recover-malformed
+# test_recover_is_the_decision_part | recover: the port has one function
+#
+# SurfaceLandsTest
+# test_a_clean_checkpoint_lands_with_its_state_fields | surface
+# test_both_passes_of_the_range_check_carry_the_surface | land-commands
+# test_without_a_surface_nothing_is_judged | land-lands
+# test_a_surface_without_a_work_item_is_a_caller_error | surface
+# test_a_path_added_and_removed_in_the_range_is_not_judged | surface
+# test_a_new_executable_outside_the_surface_is_not_refused | surface
+# test_an_edit_of_the_instruction_files_is_not_refused | surface
+#
+# SurfaceRefusalTest
+# test_every_status_under_every_surface_directory_is_refused | surface
+# test_the_root_mcp_configuration_is_refused_for_every_status | surface
+# test_a_nested_mcp_json_is_not_the_root_configuration | surface
+# test_deep_paths_and_commands_are_refused | surface
+# test_a_link_is_refused_wherever_it_is | surface
+# test_a_file_replaced_by_a_link_is_refused | surface
+# test_an_executable_bit_change_is_refused | surface
+# test_an_unreadable_diff_is_refused | surface
+# test_one_clean_and_one_touching_commit_is_refused_whole | surface
+# test_the_managed_side_pass_decides | surface (the second check alone sees the change)
+#
+# StateRefusalTest
+# test_each_class_of_state_change_is_refused | state-fields and state-json
+# test_a_deleted_state_file_is_refused | state-fields
+# test_an_oversized_state_file_is_refused | state-json
+# test_only_the_checkpoint_fields_may_change | state-fields
+#
+# StateProfileTest
+# test_the_default_is_the_checkpoint_profile | constants and state-fields
+# test_a_generation_record_is_refused_for_the_checkpoint_profile_with_its_name | state-fields
+# test_a_generation_record_lands_for_the_self_review_profile | state-fields
+# test_the_phase_commit_alone_lands_for_the_self_review_profile | state-fields
+# test_the_self_review_profile_refuses_every_other_field_with_its_name | state-fields
+# test_the_surface_check_applies_to_every_profile | surface, for the default profile, and the code has one check for both
+# test_the_profile_names_no_approval_review_binding_or_policy_field | constants
+# test_the_profiles_differ_where_the_roles_differ | constants
+#
+# UnfinishedWorkTest
+# test_a_clean_clone_and_a_clone_with_only_commits_hold_none | unfinished-work
+# test_an_ignored_file_is_not_unfinished_work | unfinished-work
+# test_a_tracked_change_a_staged_change_and_an_untracked_file_each_count | unfinished-work
+# test_a_partial_commit_leaves_the_rest_as_unfinished_work | unfinished-work
+# test_the_counts_never_carry_file_contents | unfinished-work
+# test_no_clone_at_the_path_holds_nothing_to_keep | unfinished-work
+# test_a_clone_path_that_is_a_link_is_unreadable_unfinished_work | unfinished-work
+# test_a_directory_git_cannot_read_is_unfinished_work_with_the_reason | unfinished-work
+# test_a_clean_filter_in_the_clone_config_does_not_run_and_the_managed_tree_is_untouched | unfinished-work
+# test_a_clean_filter_in_the_clone_worktree_config_does_not_run | unfinished-work
+# test_a_clean_filter_in_a_worktree_conditional_include_does_not_run | unfinished-work
+# test_a_clean_clone_with_the_worktree_extension_and_no_worktree_config_holds_none | unfinished-work
+# test_a_hook_in_the_clone_does_not_run | unfinished-work
+#
+# StreamTextsTest
+# test_each_of_the_seven_subtypes_gives_the_decoded_streams | job-streams-and-usage (the subtype is not read)
+# test_empty_streams_are_empty_text | job-streams-and-usage
+#
+# UsageBuilderTest
+# test_one_root_rollout_builds_a_derived_record_with_the_tokens | job-streams-and-usage
+# test_no_rollout_builds_the_unknown_record | job-streams-and-usage
+# test_a_result_with_no_diagnosis_builds_the_unknown_record | job-streams-and-usage
+# test_nothing_is_built_until_the_builder_is_called | the port has a plain function: nothing runs before its call
+# test_a_builder_that_raises_propagates_unchanged | the function gives the error of `from_codex_rollouts` on; a rollout is a JSON value there, so its fields can always be read
+#
+# LimitFactTest
+# test_a_window_at_100_percent_gives_the_fact_with_a_null_rate_limit_type | job-limit-fact
+# test_over_100_percent_counts | job-limit-fact
+# test_of_several_full_windows_the_latest_reset_wins | job-limit-fact
+# test_on_a_tie_the_weekly_window_wins_in_either_order | job-limit-fact
+# test_no_full_window_non_finite_reset_or_no_readings_gives_none | job-limit-fact
+
+["test_codex_worker_landing.py::LandedTest"]
+verdict = "mirrored"
+reason = "the commits that land, with their ids and authors"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-land-lands",
+    "rust/parity/components/controller/cases/c19b-land-commands",
+]
+
+["test_codex_worker_landing.py::CheckRefusalTest"]
+verdict = "mirrored"
+reason = "each refusal before the first write, with the index, the configuration, the refs and the tree after it"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-land-clone-refused",
+    "rust/parity/components/controller/cases/c19b-land-managed-refused",
+    "rust/parity/components/controller/cases/c19b-land-runtime-inside",
+]
+
+["test_codex_worker_landing.py::RangeRefusalTest"]
+verdict = "mirrored"
+reason = "each range that is no line of ordinary commits, and what a clone does to hide it"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-land-range",
+    "rust/parity/components/controller/cases/c19b-land-many",
+    "rust/crates/workflow-controller/tests/codex_worker_landing.rs",
+]
+
+["test_codex_worker_landing.py::FetchAndMergeRefusalTest"]
+verdict = "mirrored"
+reason = "the fetch, the second check, the merge and the call that announces the tip"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-land-fetch-fails",
+    "rust/parity/components/controller/cases/c19b-land-second-check",
+    "rust/parity/components/controller/cases/c19b-land-submodule-alone",
+    "rust/parity/components/controller/cases/c19b-land-clone-refused",
+    "rust/parity/components/controller/cases/c19b-land-merge-fails",
+    "rust/parity/components/controller/cases/c19b-land-unverified",
+    "rust/parity/components/controller/cases/c19b-land-commands",
+    "rust/parity/components/controller/cases/c19b-land-range",
+    "rust/parity/components/controller/cases/c19b-land-lands",
+]
+
+["test_codex_worker_landing.py::AfterMergeTest"]
+verdict = "mirrored"
+reason = "a merge whose report and whose result differ"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-land-merge-fails",
+    "rust/parity/components/controller/cases/c19b-land-unverified",
+    "rust/parity/components/controller/cases/c19b-land-fetch-fails",
+]
+
+["test_codex_worker_landing.py::HardeningTest"]
+verdict = "mirrored"
+reason = "no hook, monitor or maintenance runs, each with a plain command that starts it"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-land-programs-off",
+    "rust/parity/components/controller/cases/c19b-land-commands",
+    "rust/parity/components/controller/cases/c19b-land-fetch-fails",
+]
+
+["test_codex_worker_landing.py::DecideTest"]
+verdict = "mirrored"
+reason = "each window of an interruption, and each malformed record"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-recover",
+    "rust/parity/components/controller/cases/c19b-recover-filter",
+    "rust/parity/components/controller/cases/c19b-recover-malformed",
+]
+
+["test_codex_worker_landing.py::SurfaceLandsTest"]
+verdict = "mirrored"
+reason = "what lands with a surface, and that both checks look at it"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-surface",
+    "rust/parity/components/controller/cases/c19b-land-commands",
+    "rust/parity/components/controller/cases/c19b-land-lands",
+]
+
+["test_codex_worker_landing.py::SurfaceRefusalTest"]
+verdict = "mirrored"
+reason = "each path and mode that is refused"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-surface",
+]
+
+["test_codex_worker_landing.py::StateRefusalTest"]
+verdict = "mirrored"
+reason = "each change of the state file that is refused"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-state-fields",
+    "rust/parity/components/controller/cases/c19b-state-json",
+]
+
+["test_codex_worker_landing.py::StateProfileTest"]
+verdict = "mirrored"
+reason = "the fields of both profiles"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-constants",
+    "rust/parity/components/controller/cases/c19b-state-fields",
+    "rust/parity/components/controller/cases/c19b-surface",
+]
+
+["test_codex_worker_landing.py::UnfinishedWorkTest"]
+verdict = "mirrored"
+reason = "the counts, what cannot be read, and programs of the clone that do not run"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-unfinished-work",
+]
+
+["test_codex_worker_job.py::StreamTextsTest"]
+verdict = "mirrored"
+reason = "both texts as they are"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-job-streams-and-usage",
+]
+
+["test_codex_worker_job.py::UsageBuilderTest"]
+verdict = "mirrored"
+reason = "the record of the session files, and the unknown one"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-job-streams-and-usage",
+]
+
+["test_codex_worker_job.py::LimitFactTest"]
+verdict = "mirrored"
+reason = "each window that counts or does not"
+evidence = [
+    "rust/parity/components/controller/cases/c19b-job-limit-fact",
+]

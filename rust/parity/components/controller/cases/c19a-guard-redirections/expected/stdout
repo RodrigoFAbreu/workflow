@@ -1,0 +1,350 @@
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git/objects; ln -s ../x g/.git/objects"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "symlink", "refs": "dir", "logs": "dir"}, "special": ["objects"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects is symlink (after the run), not a directory", "evidence": {"check": "guard", "entry": "objects"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects is symlink (before the run), not a directory", "evidence": {"check": "guard", "entry": "objects"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects is symlink (before the run), not a directory", "evidence": {"check": "guard", "entry": "objects"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git/objects/ab; ln -s /x g/.git/objects/ab"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["objects/ab"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/ab is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "objects/ab"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/ab is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "objects/ab"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/ab is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "objects/ab"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "ln -s /x g/.git/refs/heads/link"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["refs/heads/link"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/refs/heads/link is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "refs/heads/link"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/refs/heads/link is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "refs/heads/link"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/refs/heads/link is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "refs/heads/link"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "ln -s /x g/.git/logs/link"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["logs/link"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs/link is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "logs/link"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs/link is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "logs/link"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs/link is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "logs/link"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm g/.git/COMMIT_EDITMSG; ln -s /x g/.git/COMMIT_EDITMSG"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["COMMIT_EDITMSG"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/COMMIT_EDITMSG is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "COMMIT_EDITMSG"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/COMMIT_EDITMSG is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "COMMIT_EDITMSG"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/COMMIT_EDITMSG is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "COMMIT_EDITMSG"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm g/.git/index; ln -s /x g/.git/index"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["index"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/index is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "index"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/index is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "index"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/index is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "index"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm g/.git/HEAD; ln -s /x g/.git/HEAD"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["HEAD"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/HEAD is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "HEAD"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/HEAD is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "HEAD"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/HEAD is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "HEAD"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git/refs; echo x > g/.git/refs"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "file", "logs": "dir"}, "special": [], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/refs is file (after the run), not a directory", "evidence": {"check": "guard", "entry": "refs"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/refs is file (before the run), not a directory", "evidence": {"check": "guard", "entry": "refs"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/refs is file (before the run), not a directory", "evidence": {"check": "guard", "entry": "refs"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git/logs; echo x > g/.git/logs"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "file"}, "special": [], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs is file (after the run), not a directory", "evidence": {"check": "guard", "entry": "logs"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs is file (before the run), not a directory", "evidence": {"check": "guard", "entry": "logs"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs is file (before the run), not a directory", "evidence": {"check": "guard", "entry": "logs"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git/logs; mkfifo g/.git/logs"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "special"}, "special": ["logs"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs is special (after the run), not a directory", "evidence": {"check": "guard", "entry": "logs"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs is special (before the run), not a directory", "evidence": {"check": "guard", "entry": "logs"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs is special (before the run), not a directory", "evidence": {"check": "guard", "entry": "logs"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "mkfifo g/.git/refs/fifo"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["refs/fifo"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/refs/fifo is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "refs/fifo"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/refs/fifo is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "refs/fifo"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/refs/fifo is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "refs/fifo"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "mkdir -p g/.git/objects/info; echo /x > g/.git/objects/info/alternates"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": true}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates (or http-alternates) exists (after the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates (or http-alternates) exists (before the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates (or http-alternates) exists (before the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "mkdir -p g/.git/objects/info; echo /x > g/.git/objects/info/http-alternates"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": true}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates (or http-alternates) exists (after the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates (or http-alternates) exists (before the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates (or http-alternates) exists (before the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "mkdir -p g/.git/objects/info; ln -s /none g/.git/objects/info/alternates"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["objects/info/alternates"], "alternates": true}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "mkdir -p g/.git/objects/info/alternates"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": true}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates (or http-alternates) exists (after the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates (or http-alternates) exists (before the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects/info/alternates (or http-alternates) exists (before the run)", "evidence": {"check": "guard", "entry": "objects/info/alternates"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "ln -s /x g/.git/info/refs"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["info/refs"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/info/refs is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "info/refs"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/info/refs is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "info/refs"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/info/refs is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "info/refs"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "mkfifo g/.git/info/refs"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["info/refs"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/info/refs is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "info/refs"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/info/refs is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "info/refs"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/info/refs is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "info/refs"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "ln -s /x g/.git/x.lock"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["x.lock"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/x.lock is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "x.lock"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/x.lock is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "x.lock"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/x.lock is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "x.lock"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git/logs"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir"}, "special": [], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/logs changed during the run", "evidence": {"check": "guard", "entry": "logs"}}
+== ["check_guard", "b", "a"]
+ok null
+== ["check_guard", "b", "b"]
+ok null
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git/objects g/.git/refs"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"logs": "dir"}, "special": [], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/objects changed during the run", "evidence": {"check": "guard", "entry": "objects"}}
+== ["check_guard", "b", "a"]
+ok null
+== ["check_guard", "b", "b"]
+ok null
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "ln -s /x g/.git/hooks/z; ln -s /x g/.git/hooks/a; ln -s /x g/.git/b; mkfifo \"g/.git/a-b\"; mkdir g/.git/a; ln -s /x g/.git/a/b"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"a": "dir 755", "config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": ["a-b", "a/b", "b", "hooks/a", "hooks/z"], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/a-b is a symlink or a special file (after the run)", "evidence": {"check": "guard", "entry": "a-b"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/a-b is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "a-b"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": ".git/a-b is a symlink or a special file (before the run)", "evidence": {"check": "guard", "entry": "a-b"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git; echo \"gitdir: x\" > g/.git"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "file", "entries": {}, "roots": {}, "special": [], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is file (after the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is file (before the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is file (before the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "mv g/.git g/copy; ln -s copy g/.git"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "symlink", "entries": {}, "roots": {}, "special": [], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is symlink (after the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is symlink (before the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is symlink (before the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "missing", "entries": {}, "roots": {}, "special": [], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is missing (after the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is missing (before the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is missing (before the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["guard_digest", "a", "<ROOT>/g", false]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["sh", "rm -r g/.git; mkfifo g/.git"]
+ok ""
+== ["guard_digest", "b", "<ROOT>/g", false]
+ok {"git": "special", "entries": {}, "roots": {}, "special": [], "alternates": false}
+== ["check_guard", "a", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is special (after the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["check_guard", "b", "a"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is special (before the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}
+== ["check_guard", "b", "b"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the worktree's .git is special (before the run), not a directory", "evidence": {"check": "guard", "entry": ".git"}}

@@ -1,0 +1,15 @@
+{"calls": [
+  ["sh", "managed m; clean m; cd m/.ai-review/wi-1/feedback && printf a > \"$(printf 'x\\377y')\""],
+  ["compute", "impl", "$root/m", "wi-1", "apply-implementation-review", {}],
+  ["start_block", "b", "impl", "2510947ba90f6214c1d4231d478f198c7439b990", "2510947ba90f6214c1d4231d478f198c7439b990"],
+  ["carry_in", "b", {"root": "$root/m", "runtime": "$root/r", "set": "impl"}],
+  ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "impl"}],
+  ["sh", "cd r/worker/job1/tree/.ai-review/wi-1/feedback && mv \"$(printf 'x\\377y')\" 'x\\udcffy'"],
+  ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "impl"}],
+  ["sh", "cd r/worker/job1/tree/.ai-review/wi-1/feedback && mv 'x\\udcffy' \"$(printf 'x\\377y')\""],
+  ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "impl"}],
+  ["sh", "rm -r r; cd m/.ai-review/wi-1/feedback && mv \"$(printf 'x\\377y')\" 'x\\udcffy'"],
+  ["collect_in", "$root/m", "impl", "$root/r"],
+  ["sh", "cd m/.ai-review/wi-1/feedback && mv 'x\\udcffy' 'x\\udc7fy'"],
+  ["collect_in", "$root/m", "impl", "$root/r"]
+]}

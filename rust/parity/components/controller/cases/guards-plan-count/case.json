@@ -1,0 +1,28 @@
+{
+  "id": "guards-plan-count",
+  "kind": "cli",
+  "note": "The count of plan rounds is never above that of the published scripts.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/guards_wrappers.py",
+      "plan-count",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/guards_wrappers.py",
+      "plan-count",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

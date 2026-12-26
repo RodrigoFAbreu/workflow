@@ -1,0 +1,12 @@
+{"calls": [
+  ["sh", "managed m"],
+  ["compute", "plan", "$root/m", "wi-1", "apply-plan-review", {}],
+  ["compute", "impl", "$root/m", "wi-1", "apply-implementation-review", {}],
+  ["sh", "entry m/docs/ai-workflow/WORKFLOW_STATE.json 'i[\"other\"][\"note\"] = json.loads(\"[\" * 1200 + \"]\" * 1200)'"],
+  ["compute", "x", "$root/m", "wi-1", "apply-plan-review", {}],
+  ["managed_entry", "$root/m", "none"],
+  ["start_block", "b", "plan", "2510947ba90f6214c1d4231d478f198c7439b990", "2510947ba90f6214c1d4231d478f198c7439b990"],
+  ["carry_in", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],
+  ["sh", "entry r/worker/job1/tree/docs/ai-workflow/WORKFLOW_STATE.json 'i[\"wi-1\"][\"plan_revision\"] = 2'"],
+  ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}]
+]}

@@ -1,0 +1,8 @@
+== ["sh", "sh new.sh; cd repo\npython3 -c 'print(chr(123) + chr(34) + chr(120) + chr(34) + chr(58) + chr(91) * 1100 + chr(93) * 1100 + chr(125))' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: the installation record has no managed map"
+refused evidence cause "generator_not_managed"
+refused evidence detail "the installation record has no managed map"

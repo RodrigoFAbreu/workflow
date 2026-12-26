@@ -1,0 +1,15 @@
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": {"hex": "7a2f707974686f6eff"}, "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inhe
+raised "UnicodeEncodeError: 'utf-8' codec can't encode character '\\udcff' in position N: surrogates not allowed"
+== ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "worker d 755 "
+ok "worker/job1 d 755 "
+ok "worker/job1/codex-home d 755 "
+ok "worker/job1/codex-home/auth.json f 600 "
+ok "worker/job1/codex-home/config.toml f 600 "
+ok "worker/job1/codex-home/sessions d 755 "
+ok "worker/job1/home d 755 "
+ok "worker/job1/scratch d 755 "
+ok "worker/job1/scratch/fake-logs d 755 "
+ok "worker/job1/scratch/tmp d 755 "
+ok "worker/job1/tmp d 755 "
+ok ""

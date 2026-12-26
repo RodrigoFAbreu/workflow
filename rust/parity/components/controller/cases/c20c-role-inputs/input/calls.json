@@ -1,0 +1,552 @@
+{
+ "files": [
+  {
+   "write": "outside.txt",
+   "text": "x"
+  },
+  {
+   "dir": "rt",
+   "mode": "700"
+  },
+  {
+   "write": "outside/f",
+   "text": "x"
+  },
+  {
+   "write": "repo/README.md",
+   "text": "one\n"
+  },
+  {
+   "write": "repo/rt2/x",
+   "text": "x"
+  },
+  {
+   "write": "repo/b/z.md",
+   "text": "z",
+   "mode": "755"
+  },
+  {
+   "write": "repo/b/A.md",
+   "text": "a",
+   "mode": "600"
+  },
+  {
+   "write": "repo/b/sub/x.md",
+   "text": "x",
+   "mode": "444"
+  },
+  {
+   "write": "repo/b/sub-1",
+   "text": "-"
+  },
+  {
+   "write": "repo/b/\u00e9.md",
+   "text": ""
+  },
+  {
+   "dir": "repo/b/empty"
+  },
+  {
+   "dir": "repo/b/zz"
+  },
+  {
+   "write": "repo/e/key",
+   "text": "x\n-----BEGIN OPENSSH PRIVATE KEY-----\n"
+  },
+  {
+   "link": "repo/l/link",
+   "to": "../../outside.txt"
+  },
+  {
+   "link": "repo/l/in",
+   "to": "../README.md"
+  },
+  {
+   "link": "repo/l/dir",
+   "to": "../b"
+  },
+  {
+   "link": "repo/l/out",
+   "to": "../../outside"
+  },
+  {
+   "link": "repo/l/loop",
+   "to": "loop"
+  },
+  {
+   "fifo": "repo/p/fifo"
+  },
+  {
+   "write": "repo/m/.gitmodules",
+   "text": "x"
+  },
+  {
+   "write": "repo/g/.git/config",
+   "text": "x"
+  },
+  {
+   "write": "repo/c/auth.json",
+   "text": "{}"
+  },
+  {
+   "write": "repo/d/.ssh/x",
+   "text": "x"
+  },
+  {
+   "write": "repo/s/.claude/settings.json",
+   "text": "{}"
+  },
+  {
+   "write": "repo/n/.gitmodules/auth.json",
+   "text": "{}"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "cd repo/b; mkfifo ../p/z; printf x > \"$(printf 'n\\377')\"; printf y > \"$(printf 'n\\360\\237\\230\\200')\"; printf w > \"$(printf 'n\\356\\200\\200')\""
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "b",
+    "README.md"
+   ],
+   "worker/job1/tree",
+   "first"
+  ],
+  [
+   "sh",
+   "cd rt/worker/job1/tree; find . -type f -printf '%m %s %p\\n' | LC_ALL=C sort | cat -v"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   []
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "./b/./sub/x.md",
+    "b//sub-1",
+    "b/sub/"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "README.md",
+    "README.md"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "/README.md"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "$root/repo/README.md"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    ""
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    ".."
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "b/../README.md"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "../outside.txt"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "b/.."
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "l/out/f"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "l/dir/z.md"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "l/loop/x"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "l/link"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "l/in"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "l/dir"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "l"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/repo/rt2",
+   [
+    "rt2/x"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/repo/rt2",
+   [
+    "rt2"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/repo/rt2",
+   [
+    "rt2x",
+    "b/A.md"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/repo/l/dir",
+   [
+    "b/A.md"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root",
+   [
+    "README.md"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo/l/dir",
+   "$root/rt",
+   [
+    "A.md"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "m"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "m/.gitmodules"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "g"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "g/.git"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "n"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "c"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "c/auth.json"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "d"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "s"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "missing/x"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "README.md/x"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "c/.env"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "p"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "p/fifo"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "e"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "b/\u00e9.md",
+    "e/key"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "x\u0000y"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "x\u0000y/z"
+   ]
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "missing.pem"
+   ]
+  ],
+  [
+   "sh",
+   "chmod 000 repo/b/zz"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "b/zz"
+   ]
+  ],
+  [
+   "sh",
+   "chmod 700 repo/b/zz; chmod 000 repo/b/A.md"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "b/A.md"
+   ]
+  ],
+  [
+   "sh",
+   "chmod 600 repo/b/A.md; mkdir repo/q; : > \"$(printf 'repo/q/\\377.pem')\""
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "q"
+   ]
+  ],
+  [
+   "sh",
+   "rm repo/q/*; mkfifo repo/q/p; mv repo/q/p \"$(printf 'repo/q/\\377')\""
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "q"
+   ]
+  ],
+  [
+   "sh",
+   "chmod 500 rt/worker/job1/tree/b"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "b/A.md"
+   ],
+   "worker/job1/tree",
+   "second"
+  ],
+  [
+   "sh",
+   "rm -rf rt/worker/job1/tree/l; ln -s $root/outside rt/worker/job1/tree/l"
+  ],
+  [
+   "sh",
+   "rm repo/l/*; echo x > repo/l/x"
+  ],
+  [
+   "collect",
+   "$root/repo",
+   "$root/rt",
+   [
+    "l/x"
+   ],
+   "worker/job1/tree",
+   "third"
+  ]
+ ]
+}

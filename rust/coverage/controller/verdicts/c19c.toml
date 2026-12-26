@@ -1,0 +1,211 @@
+# The run of a Codex worker, in `controller/codex_worker.py`, and the rendering of the command that it gets, in
+# `controller/command_files.py`.
+#
+# Not proven:
+# test_codex_worker.py::LauncherTest tests the object that `controller/worker_launch.py` finds for a harness. The port has
+#   no such object: `harness::for_role` finds the harness and the caller calls `codex_worker::launch_codex_worker`. An
+#   option that Codex does not have does not compile. That Codex has no worker role: tests/codex_worker.rs,
+#   codex_has_no_worker_role.
+# test_codex_worker_job.py::ModuleShapeTest reads the source of the Python module.
+# test_command_files.py::WiringTest reads the source of the Python package in one of its two tests; the other is
+#   codex_has_no_worker_role.
+# test_codex_worker_live.py, test_codex_worker_job_live.py and test_codex_worker_sandbox_live.py start a real Codex,
+#   which no case may do.
+#
+# Test method | Parity case (c19c-*) or, after R:, Rust test of tests/codex_worker.rs
+#
+# CleanRunTest
+# test_a_clean_run_is_success_with_the_message_the_commit_and_no_credential_copy | launch
+# test_the_rendered_command_is_the_prompt_on_standard_input | launch
+# test_the_child_environment_carries_the_job_id_as_its_ownership_tag | launch
+# test_a_deadline_kill_leaves_a_process_tagged_with_another_job_alive | R:a_deadline_ends_the_processes_of_this_job_only
+#
+# OrderTest
+# the 8 tests | refused (what the job folder holds after each, and that no fake Codex was called)
+#
+# ControlsTest
+# test_check_argv_refuses_before_exec_and_removes_the_credential_copy | the refusals are those of c19a-check-argv; `build`
+#   makes the checked line itself, so a launch cannot reach one. That nothing runs and no copy stays: control-refused, for
+#   each other control
+# test_check_launch_refuses_before_exec_and_removes_the_credential_copy | control-refused
+# test_check_composed_refuses_before_exec_and_removes_the_credential_copy | control-refused
+# test_a_build_that_refuses_after_writing_the_copy_propagates_and_leaves_no_copy | control-refused (a file or a
+#   folder is in the way)
+#
+# OutcomeTest
+# test_a_hang_past_the_deadline_is_interrupted_and_leaves_no_process_of_the_tag | launch-ends and
+#   R:a_deadline_ends_the_processes_of_this_job_only
+# test_termination_by_a_signal_without_a_timeout_is_interrupted | launch-ends
+# test_a_prompt_replaces_the_rendered_command_and_every_control_still_runs | launch and refused
+# test_without_a_prompt_the_command_is_rendered_as_before | launch
+# test_a_prompt_does_not_excuse_a_malformed_task_or_an_unverified_build | refused
+# test_a_limit_record_is_failure | launch-ends
+# test_a_limit_record_with_a_full_window_carries_the_usage_limit_fact | launch-ends
+# test_a_non_zero_exit_is_failure_with_the_output_tail | launch-ends
+# test_a_zero_exit_with_no_final_message_is_ambiguous | launch-ends
+# test_the_precedence_is_deadline_then_signal_then_limit_then_exit_then_message | classify
+#
+# BreachTest
+# test_a_hook_written_into_the_git_directory_is_a_breach | breach
+# test_a_commondir_file_is_a_breach | breach
+# test_a_nested_git_entry_created_by_the_worker_is_a_breach | breach
+# test_a_changed_build_is_a_breach | breach-build
+# test_a_breach_turns_a_timeout_into_failure | breach
+#
+# SettlingTest
+# test_a_rotated_credential_is_copied_back_and_the_copy_removed | launch and control-refused
+# test_the_readings_and_sub_agents_are_in_the_diagnosis | launch
+# test_a_failing_step_does_not_skip_the_next_nor_replace_the_exception_in_flight | control-refused (the lock is a
+#   folder)
+# test_with_nothing_in_flight_the_first_failure_is_raised_and_the_copy_is_still_removed | control-refused (the lock
+#   is a folder)
+# test_an_exception_the_caller_is_handling_is_not_taken_for_one_in_flight | a Rust error is a value: the settling
+#   knows only that of its own run
+#
+# WorkflowMetadataLaunchTest
+# the 4 tests | breach (a folder that is there before the run is clean only when both digests leave it out)
+#
+# LaunchOptionsTest
+# test_exactly_the_eight_keys_of_the_plan | R:a_launch_takes_the_options_of_a_job
+# test_model_and_effort_are_the_routes | launch (the command line has them)
+# test_a_missing_route_value_is_passed_as_routed | launch
+# test_binds_to_the_launchers_own_signature | R:a_launch_takes_the_options_of_a_job and launch
+#
+# WorkflowMetadataOptionTest
+# test_the_default_set_stays_exactly_the_eight | R:a_launch_takes_the_options_of_a_job
+# test_the_flag_adds_the_ninth_key_and_nothing_else | R:a_launch_takes_the_options_of_a_job and breach
+#
+# SubstitutionTest
+# the 7 tests | render
+#
+# FrontmatterTest
+# test_unknown_key_is_ignored | render
+# test_state_writer_and_review_subject_are_carried | render
+# test_each_malformed_case_is_refused_with_the_line_named | render-refused
+# test_crlf_body_is_preserved_exactly | render
+# test_disable_model_invocation_false_is_not_refused | render
+#
+# UserOnlyTest
+# test_flag_guard_and_both_are_refused | render-refused
+# test_the_flag_in_any_quoting_is_refused | render-refused
+# test_a_quoted_flag_on_a_copy_of_prune_archives_is_refused | render-real
+# test_arguments_naming_any_user_only_command_are_refused | render-refused and render-real
+# test_arguments_naming_an_allowed_command_pass | render-refused
+# test_a_malformed_sibling_is_treated_as_user_only | render-refused
+# test_the_launch_scan_is_exercised_for_every_literal_name | render-real
+#
+# UserOnlySpellingTest
+# the 3 tests | render-real (every name in every spelling)
+#
+# NamesTest
+# the 4 tests | render-refused
+#
+# RealDirectoryTest
+# the 5 tests | render-real: which of the Workflow's commands are refused, and the text of the others by its digest
+
+["test_codex_worker.py::CleanRunTest"]
+verdict = "mirrored"
+reason = "all 4 tests: what a worker gets, its commit and its result, field by field"
+evidence = [
+    "rust/parity/components/controller/cases/c19c-launch",
+    "rust/crates/workflow-controller/tests/codex_worker.rs",
+]
+
+["test_codex_worker.py::OrderTest"]
+verdict = "mirrored"
+reason = "all 8 tests: each refusal, in its order, with nothing written and nothing started"
+evidence = ["rust/parity/components/controller/cases/c19c-refused"]
+
+["test_codex_worker.py::ControlsTest"]
+verdict = "mirrored"
+reason = "all 4 tests; the check of the command line cannot fail in a launch, so its refusals are tested alone"
+evidence = [
+    "rust/parity/components/controller/cases/c19c-control-refused",
+    "rust/parity/components/controller/cases/c19a-check-argv",
+    "rust/crates/workflow-controller/tests/codex_worker.rs",
+]
+
+["test_codex_worker.py::OutcomeTest"]
+verdict = "mirrored"
+reason = "all 10 tests: each outcome of a real run, and their order"
+evidence = [
+    "rust/parity/components/controller/cases/c19c-launch",
+    "rust/parity/components/controller/cases/c19c-launch-ends",
+    "rust/parity/components/controller/cases/c19c-refused",
+    "rust/parity/components/controller/cases/c19c-classify",
+    "rust/crates/workflow-controller/tests/codex_worker.rs",
+]
+
+["test_codex_worker.py::BreachTest"]
+verdict = "mirrored"
+reason = "all 5 tests, a breach over every other outcome, and what cannot be read"
+evidence = [
+    "rust/parity/components/controller/cases/c19c-breach",
+    "rust/parity/components/controller/cases/c19c-breach-build",
+]
+
+["test_codex_worker.py::SettlingTest"]
+verdict = "mirrored"
+reason = "all 5 tests, also with a Ctrl-C at each check and a panic"
+evidence = [
+    "rust/parity/components/controller/cases/c19c-launch",
+    "rust/parity/components/controller/cases/c19c-control-refused",
+    "rust/crates/workflow-controller/tests/codex_worker.rs",
+]
+
+["test_codex_worker.py::WorkflowMetadataLaunchTest"]
+verdict = "mirrored"
+reason = "all 4 tests, and the folder as a link"
+evidence = ["rust/parity/components/controller/cases/c19c-breach"]
+
+["test_codex_worker_job.py::LaunchOptionsTest"]
+verdict = "function-covered"
+reason = "the options are a struct that the launch takes; the route's values are in the command line"
+evidence = [
+    "rust/parity/components/controller/cases/c19c-launch",
+    "rust/crates/workflow-controller/tests/codex_worker.rs",
+]
+
+["test_codex_worker_job.py::WorkflowMetadataOptionTest"]
+verdict = "function-covered"
+reason = "a field of the same struct, on and off"
+evidence = [
+    "rust/parity/components/controller/cases/c19c-breach",
+    "rust/crates/workflow-controller/tests/codex_worker.rs",
+]
+
+["test_command_files.py::SubstitutionTest"]
+verdict = "mirrored"
+reason = "all 7 tests, and random files"
+evidence = ["rust/parity/components/controller/cases/c19c-render"]
+
+["test_command_files.py::FrontmatterTest"]
+verdict = "mirrored"
+reason = "all 5 tests: each value and each malformed file with its line, and random files"
+evidence = [
+    "rust/parity/components/controller/cases/c19c-render",
+    "rust/parity/components/controller/cases/c19c-render-refused",
+]
+
+["test_command_files.py::UserOnlyTest"]
+verdict = "mirrored"
+reason = "all 7 tests, for the command and for its arguments"
+evidence = [
+    "rust/parity/components/controller/cases/c19c-render-refused",
+    "rust/parity/components/controller/cases/c19c-render-real",
+]
+
+["test_command_files.py::UserOnlySpellingTest"]
+verdict = "mirrored"
+reason = "all 3 tests: the eleven names in each spelling of the Python tests"
+evidence = ["rust/parity/components/controller/cases/c19c-render-real"]
+
+["test_command_files.py::NamesTest"]
+verdict = "mirrored"
+reason = "all 4 tests, and other names"
+evidence = ["rust/parity/components/controller/cases/c19c-render-refused"]
+
+["test_command_files.py::RealDirectoryTest"]
+verdict = "mirrored"
+reason = "the commands of the release, each rendered or refused as Python does"
+evidence = ["rust/parity/components/controller/cases/c19c-render-real"]
