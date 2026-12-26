@@ -1,0 +1,8 @@
+== ["sh", "cp r/1 rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["read_verified", "<ROOT>/rt"]
+ok [{}, "verified-codex-builds.json was ignored: it is not valid JSON (the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \\ud800 at line 1 column 109 (char 108))"]
+== ["sh", "cat r/2 > rt/verified-codex-builds.json"]
+ok ""
+== ["is_verified", "<ROOT>/rt", "<ROOT>/solo", ""]
+ok [false, "d4462a1a725aa9641017a03877e6fbe2b0d318c4c94950ac1283e6771aefbd65", "verified-codex-builds.json was ignored: it is not valid JSON (the document nests deeper than 1000 levels, outside the parity domain (D-011), refused)"]

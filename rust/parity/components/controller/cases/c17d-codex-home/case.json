@@ -1,0 +1,28 @@
+{
+  "id": "c17d-codex-home",
+  "kind": "cli",
+  "note": "One unexpected file in the private Codex home is removed and the run made again, once; anything else refuses.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/review_launch_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "review_launch_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/review_launch_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

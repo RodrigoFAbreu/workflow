@@ -1,0 +1,157 @@
+== ["sh", "mkdir repo; cd repo; git init -q -b main; echo a > a.txt; echo 'ignored/' > .gitignore; git add -A; git commit -q -m init; echo a2 > a.txt; mkdir -p .ai-review/feedback"]
+ok ""
+== ["sh", "cksum < repo/.git/index > before"]
+ok ""
+== ["snapshot", "0", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "b4b084b5c80dec069a6baa6cba990addb33e51fd", "status": " M a.txt\u0000", "refs": "refs/heads/main b4b084b5c80dec069a6baa6cba990addb33e51fd\n", "files": {".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": [3, "333d36c15ed252b52c66eda5bf9c1ad3e730b6d6eef9401a336db63ccf7558e7"]}, "state_identity": "s1", "config": true, "feedback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+== ["snapshot", "1", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "b4b084b5c80dec069a6baa6cba990addb33e51fd", "status": " M a.txt\u0000", "refs": "refs/heads/main b4b084b5c80dec069a6baa6cba990addb33e51fd\n", "files": {".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": [3, "333d36c15ed252b52c66eda5bf9c1ad3e730b6d6eef9401a336db63ccf7558e7"]}, "state_identity": "s1", "config": true, "feedback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+== ["compare", "0", "1"]
+ok []
+== ["sh", "cksum < repo/.git/index | cmp - before && echo same"]
+ok "same"
+ok ""
+== ["sh", "cd repo; echo a3 > a.txt"]
+ok ""
+== ["snapshot", "2", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "b4b084b5c80dec069a6baa6cba990addb33e51fd", "status": " M a.txt\u0000", "refs": "refs/heads/main b4b084b5c80dec069a6baa6cba990addb33e51fd\n", "files": {".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": [3, "16691bb6cb08a74f1a31391b670055beae1009beeb789b8edc6a48dc97eefa66"]}, "state_identity": "s1", "config": true, "feedback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+== ["compare", "1", "2"]
+ok ["file:a.txt"]
+== ["sh", "cd repo; git add -A; git commit -q -m second"]
+ok ""
+== ["snapshot", "3", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": "", "refs": "refs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": [3, "16691bb6cb08a74f1a31391b670055beae1009beeb789b8edc6a48dc97eefa66"]}, "state_identity": "s1", "config": true, "feedback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+== ["compare", "2", "3"]
+ok ["head", "status", "refs"]
+== ["sh", "cd repo; git branch extra"]
+ok ""
+== ["snapshot", "4", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": "", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": [3, "16691bb6cb08a74f1a31391b670055beae1009beeb789b8edc6a48dc97eefa66"]}, "state_identity": "s1", "config": true, "feedback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+== ["compare", "3", "4"]
+ok ["refs"]
+== ["sh", "cd repo; git config x.y 1"]
+ok ""
+== ["snapshot", "5", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": "", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": [3, "16691bb6cb08a74f1a31391b670055beae1009beeb789b8edc6a48dc97eefa66"]}, "state_identity": "s1", "config": true, "feedback": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+== ["compare", "4", "5"]
+ok ["config"]
+== ["sh", "cd repo; echo forged > .ai-review/feedback/F.md"]
+ok ""
+== ["snapshot", "6", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": "?? .ai-review/\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "0ab55839dc48167751feca67b9256a6a088bc4d6787e91697c4f6aaae5753d7b"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": [3, "16691bb6cb08a74f1a31391b670055beae1009beeb789b8edc6a48dc97eefa66"]}, "state_identity": "s1", "config": true, "feedback": "178f968a56d3283ef60641fb36716cddafd43ad6d91768fa01e45a2630e0a450"}
+== ["compare", "5", "6"]
+ok ["status", "feedback", "file:.ai-review/feedback/F.md"]
+== ["sh", "cd repo; echo forgee > .ai-review/feedback/F.md"]
+ok ""
+== ["snapshot", "7", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": "?? .ai-review/\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": [3, "16691bb6cb08a74f1a31391b670055beae1009beeb789b8edc6a48dc97eefa66"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "6", "7"]
+ok ["feedback", "file:.ai-review/feedback/F.md"]
+== ["sh", "cd repo; echo n > new.txt"]
+ok ""
+== ["snapshot", "8", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": "?? .ai-review/\u0000?? new.txt\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": [3, "16691bb6cb08a74f1a31391b670055beae1009beeb789b8edc6a48dc97eefa66"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "7", "8"]
+ok ["status", "file:new.txt"]
+== ["sh", "cd repo; rm a.txt"]
+ok ""
+== ["snapshot", "9", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000?? .ai-review/\u0000?? new.txt\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": null, "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "8", "9"]
+ok ["status", "file:a.txt"]
+== ["sh", "cd repo; mkdir ignored; echo x > ignored/x"]
+ok ""
+== ["snapshot", "10", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000?? .ai-review/\u0000?? new.txt\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": null, "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "9", "10"]
+ok []
+== ["sh", "cd repo; chmod 755 new.txt"]
+ok ""
+== ["snapshot", "11", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000?? .ai-review/\u0000?? new.txt\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": null, "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "10", "11"]
+ok []
+== ["sh", "cd repo; chmod 000 new.txt"]
+ok ""
+== ["snapshot", "12", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000?? .ai-review/\u0000?? new.txt\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": null, "new.txt": [2, null]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "11", "12"]
+ok ["file:new.txt"]
+== ["sh", "cd repo; chmod 644 new.txt; ln -s new.txt link"]
+ok ""
+== ["snapshot", "13", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000?? .ai-review/\u0000?? link\u0000?? new.txt\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": null, "link": [7, null], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "12", "13"]
+ok ["status", "file:link", "file:new.txt"]
+== ["sh", "cd repo; rm link; ln -s none link"]
+ok ""
+== ["snapshot", "14", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000?? .ai-review/\u0000?? link\u0000?? new.txt\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": null, "link": [4, null], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "13", "14"]
+ok ["file:link"]
+== ["sh", "cd repo; ln -s .git gitlink; mkfifo pipe"]
+ok ""
+== ["snapshot", "15", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000?? .ai-review/\u0000?? gitlink\u0000?? link\u0000?? new.txt\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a.txt": null, "gitlink": [4, null], "link": [4, null], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "14", "15"]
+ok ["status", "file:gitlink"]
+== ["sh", "cd repo; echo \u00e9 > \u00e9; echo q > 'a\"b'; : > \"$(printf 'x\\377')\""]
+ok ""
+== ["snapshot", "16", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".gitignore": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "link": [4, null], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "15", "16"]
+ok ["status", "file:a\"b", "file:x\ufffd", "file:\u00e9"]
+== ["sh", "cd repo; git mv .gitignore moved"]
+ok ""
+== ["snapshot", "17", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000R  moved\u0000.gitignore\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? ignored/\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "ignored/x": [2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], "link": [4, null], "moved": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "16", "17"]
+ok ["status", "file:.gitignore", "file:ignored/x", "file:moved"]
+== ["sh", "cd repo; git stash list; git tag t"]
+ok ""
+== ["snapshot", "18", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000R  moved\u0000.gitignore\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? ignored/\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/tags/t 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "ignored/x": [2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], "link": [4, null], "moved": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": "s1", "config": true, "feedback": "175b4228e9c017b65e3f3a5abae7b5c7abc2925893cedb40c46680e020d2a76a"}
+== ["compare", "17", "18"]
+ok ["refs"]
+== ["sh", "cd repo; mkdir -p .ai-review/feedback/d/e; ln -s ../F.md .ai-review/feedback/d/l; ln -s d .ai-review/feedback/k; echo 1 > .ai-review/feedback/d/e/z; echo 2 > .ai-review/feedback/d-e; echo 3 > .ai-review/feedback/D"]
+ok ""
+== ["snapshot", "19", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000R  moved\u0000.gitignore\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? ignored/\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/tags/t 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/D": [2, "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"], ".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".ai-review/feedback/d-e": [2, "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"], ".ai-review/feedback/d/e/z": [2, "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"], ".ai-review/feedback/d/l": [7, null], ".ai-review/feedback/k": [1, null], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "ignored/x": [2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], "link": [4, null], "moved": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": "s1", "config": true, "feedback": "9fb5022111b6074eabcb27a47127ab31b9d1fbdb0dc71c83cc02228e27411820"}
+== ["compare", "18", "19"]
+ok ["feedback", "file:.ai-review/feedback/D", "file:.ai-review/feedback/d-e", "file:.ai-review/feedback/d/e/z", "file:.ai-review/feedback/d/l", "file:.ai-review/feedback/k"]
+== ["sh", "cd repo; chmod 000 .ai-review/feedback/D; chmod 000 .ai-review/feedback/d/e"]
+ok ""
+== ["snapshot", "20", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000R  moved\u0000.gitignore\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? ignored/\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/tags/t 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/D": [2, null], ".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".ai-review/feedback/d-e": [2, "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"], ".ai-review/feedback/d/l": [7, null], ".ai-review/feedback/k": [1, null], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "ignored/x": [2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], "link": [4, null], "moved": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": "s1", "config": true, "feedback": "5df9cebfc3c55b32458f700992bb3772cbd2b5bc19f4bc057c8f15ff73198f58"}
+== ["compare", "19", "20"]
+ok ["feedback", "file:.ai-review/feedback/D", "file:.ai-review/feedback/d/e/z"]
+== ["sh", "cd repo; rm .git/config; printf '[core]\\n\\trepositoryformatversion = 0\\n' > .git/config"]
+ok ""
+== ["snapshot", "21", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s1"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000R  moved\u0000.gitignore\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? ignored/\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/tags/t 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/D": [2, null], ".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".ai-review/feedback/d-e": [2, "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"], ".ai-review/feedback/d/l": [7, null], ".ai-review/feedback/k": [1, null], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "ignored/x": [2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], "link": [4, null], "moved": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": "s1", "config": true, "feedback": "5df9cebfc3c55b32458f700992bb3772cbd2b5bc19f4bc057c8f15ff73198f58"}
+== ["compare", "20", "21"]
+ok ["config"]
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "22", "<ROOT>/repo", {"feedback": "<ROOT>/repo/.ai-review/feedback", "state": "s2"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000R  moved\u0000.gitignore\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? ignored/\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/tags/t 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/D": [2, null], ".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".ai-review/feedback/d-e": [2, "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"], ".ai-review/feedback/d/l": [7, null], ".ai-review/feedback/k": [1, null], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "ignored/x": [2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], "link": [4, null], "moved": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": "s2", "config": true, "feedback": "5df9cebfc3c55b32458f700992bb3772cbd2b5bc19f4bc057c8f15ff73198f58"}
+== ["compare", "21", "22"]
+ok ["state_identity"]
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "23", "<ROOT>/repo", {}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000R  moved\u0000.gitignore\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? ignored/\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/tags/t 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/D": [2, null], ".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".ai-review/feedback/d-e": [2, "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"], ".ai-review/feedback/d/l": [7, null], ".ai-review/feedback/k": [1, null], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "ignored/x": [2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], "link": [4, null], "moved": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "22", "23"]
+ok ["feedback", "state_identity"]
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "24", "<ROOT>/repo", {"feedback": "<ROOT>/none"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000R  moved\u0000.gitignore\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? ignored/\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/tags/t 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/D": [2, null], ".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".ai-review/feedback/d-e": [2, "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"], ".ai-review/feedback/d/l": [7, null], ".ai-review/feedback/k": [1, null], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "ignored/x": [2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], "link": [4, null], "moved": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "23", "24"]
+ok []
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "25", "<ROOT>/repo", {"feedback": "<ROOT>/repo/new.txt"}]
+ok {"head": "4fb07a9667696ac55864f94113468050fbf1b2a1", "status": " D a.txt\u0000R  moved\u0000.gitignore\u0000?? .ai-review/\u0000?? a\"b\u0000?? gitlink\u0000?? ignored/\u0000?? link\u0000?? new.txt\u0000?? x\ufffd\u0000?? \u00e9\u0000", "refs": "refs/heads/extra 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/heads/main 4fb07a9667696ac55864f94113468050fbf1b2a1\nrefs/tags/t 4fb07a9667696ac55864f94113468050fbf1b2a1\n", "files": {".ai-review/feedback/D": [2, null], ".ai-review/feedback/F.md": [7, "abced34d4a8c0ccd0f1f71048d087fda55b13b7dfcc8d2729f3ae2e72d457608"], ".ai-review/feedback/d-e": [2, "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"], ".ai-review/feedback/d/l": [7, null], ".ai-review/feedback/k": [1, null], "a\"b": [2, "4adc33bd9fe74303c344be46e5916d65182fb218e248fe80452ab3f025b06c64"], "a.txt": null, "gitlink": [4, null], "ignored/x": [2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], "link": [4, null], "moved": [9, "d7d71a7189cf7613e575fb302af37136a07230acd26f439cf191251c0f0def0b"], "new.txt": [2, "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"], "x\ufffd": null, "\u00e9": [3, "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "24", "25"]
+ok []

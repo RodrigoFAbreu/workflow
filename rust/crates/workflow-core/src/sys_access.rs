@@ -7,7 +7,7 @@
 //!   `execv`, giving up an inherited descriptor, and choosing which ones the next program gets
 //!   ([`keep_open_files`] is for every program);
 //! - random bytes (`getrandom`), for every program;
-//! - the user ids, for the Manager and the Controller;
+//! - the user ids, for the Manager and the Controller, and the host's name, for the Controller;
 //! - the Controller's live display: `localtime_r` for local times, and how full a pipe is.
 //!
 //! `shutil.which` (inside `workflow_forge.resolve_gh`) asks the kernel whether a candidate is
@@ -144,6 +144,7 @@ extern "C" {
     fn getsid(pid: c_int) -> c_int;
     fn getuid() -> c_uint;
     fn geteuid() -> c_uint;
+    fn gethostname(name: *mut c_char, size: usize) -> c_int;
     fn kill(pid: c_int, signal: c_int) -> c_int;
     fn killpg(pgid: c_int, signal: c_int) -> c_int;
     fn waitid(kind: c_int, id: c_int, info: *mut SigInfo, options: c_int) -> c_int;
@@ -557,6 +558,15 @@ pub fn session_of(pid: i32) -> io::Result<i32> {
 pub fn user_id() -> u32 {
     // SAFETY: takes no argument and touches no memory.
     unsafe { getuid() }
+}
+
+/// `socket.gethostname()`, as bytes. It needs no `/proc`.
+pub fn host_name() -> io::Result<Vec<u8>> {
+    let mut name = [0_u8; 1024];
+    // SAFETY: the buffer is valid for the size given, which leaves its last byte zero.
+    checked(unsafe { gethostname(name.as_mut_ptr().cast(), name.len() - 1) })?;
+    let text = name.split(|byte| *byte == 0).next();
+    Ok(text.unwrap_or_default().to_vec())
 }
 
 /// `os.geteuid()`, which cannot fail.

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "copy-both",
+    "fake": {
+      "exec": {
+        "private": {
+          "auth.json": "{\"token\":\"new-codex\"}"
+        }
+      },
+      "-p": {
+        "private": {
+          ".credentials.json": "{\"token\":\"new-claude\"}"
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid-and-removed",
+    "fake": {
+      "exec": {
+        "private": {
+          "auth.json": "{}"
+        }
+      },
+      "-p": {
+        "private": {
+          ".credentials.json": null
+        }
+      }
+    }
+  },
+  {
+    "id": "operator-changed",
+    "providers": [
+      "codex"
+    ],
+    "fake": {
+      "exec": {
+        "private": {
+          "auth.json": "{\"token\":\"refresh\"}"
+        },
+        "changes": {
+          "operator-codex/auth.json": "{\"token\":\"external\"}"
+        }
+      }
+    }
+  },
+  {
+    "id": "copy-on-failed-exit",
+    "providers": [
+      "claude"
+    ],
+    "fake": {
+      "-p": {
+        "exit": 9,
+        "private": {
+          ".credentials.json": "{\"token\":\"refresh-before-error\"}"
+        }
+      }
+    }
+  },
+  {
+    "id": "lock-error-on-success",
+    "providers": [
+      "claude"
+    ],
+    "setup": {
+      "runtime/reviews/claude-auth.lock": {
+        "dir": true
+      }
+    }
+  },
+  {
+    "id": "cleanup-errors-on-success",
+    "providers": [
+      "claude"
+    ],
+    "setup": {
+      "runtime/reviews/claude-auth.lock": {
+        "dir": true
+      }
+    },
+    "fake": {
+      "-p": {
+        "block_remove": true
+      }
+    }
+  },
+  {
+    "id": "cleanup-errors-on-failure",
+    "providers": [
+      "claude"
+    ],
+    "setup": {
+      "runtime/reviews/claude-auth.lock": {
+        "dir": true
+      }
+    },
+    "fake": {
+      "-p": {
+        "block_remove": true,
+        "exit": 7
+      }
+    }
+  },
+  {
+    "id": "record-failure-after-cleanup",
+    "providers": [
+      "claude"
+    ],
+    "setup": {
+      "runtime/usage.json": {
+        "dir": true
+      }
+    }
+  }
+]

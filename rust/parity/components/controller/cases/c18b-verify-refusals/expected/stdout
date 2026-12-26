@@ -1,0 +1,155 @@
+== ["verify_build", {"operator": "<ROOT>/none", "binary": "<ROOT>/none", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt", "bwrap": nu
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "identity", "inconclusive": false, "message": "identity: <ROOT>/none cannot be bound to a digest (an unsupported Codex layout)"}}}}
+ok {"reports": []}
+== ["sh", "chmod 644 p/lib/node_modules/@openai/codex/bin/codex.js"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/none", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt", "bwr
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: <ROOT>/p/bin/codex is not an executable codex"}}}}
+ok {"reports": []}
+== ["sh", "chmod 755 p/lib/node_modules/@openai/codex/bin/codex.js"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/none", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt", "bwr
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: bwrap is not installed"}}}}
+ok {"reports": []}
+== ["verify_build", {"operator": "<ROOT>/none", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt", "bwr
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "credentials", "inconclusive": false, "message": "credentials: no Codex credential file at <ROOT>/none/auth.json"}}}}
+ok {"reports": []}
+== ["verify_build", {"operator": "<ROOT>/op", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt", "bwrap
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "credentials", "inconclusive": false, "message": "credentials: no Codex credential file at <ROOT>/op/auth.json"}}}}
+ok {"reports": []}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: no short folder for the host listener (a socket path of at most 107 bytes): "}}}}
+ok {"reports": []}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: no short folder for the host listener (a socket path of at most 107 bytes): <ROOT>/none: No such file or directory; <ROOT>/op/codex/auth.json: Not a directory; <ROOT>/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd: the socket path would be <N> bytes; <ROOT>/ro: Permission denied"}}}}
+ok {"reports": []}
+== ["sh", "ls -A dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass", "exec": "pass"}, "lines": ["probe sandbox: pass -- every boundary held", "probe exec: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged", "credentials after the exec probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "exec"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 600, "stdin": "", "tag": "verify-exec-<RANDOM>"}
+== ["sh", "echo 'x = 1' > layers/config.toml"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "launch_controls", "inconclusive": false, "message": "launch_controls: the configuration layer <ROOT>/layers/config.toml carries content"}}}}
+ok {"reports": []}
+== ["sh", "rm layers/config.toml"]
+ok ""
+== ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+ok " d 700"
+ok " d 755"
+ok "codex d 755"
+ok "codex/auth.json f 600"
+ok "functional d 755"
+ok "reviews d 755"
+ok "reviews/codex-auth.lock f 600"
+ok "{\"token\": \"secret\"}"
+== ["sh", "chmod 000 op/codex/auth.json"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "credentials", "inconclusive": false, "message": "credentials: the operator's Codex home has no credential file"}}}}
+ok {"reports": []}
+== ["sh", "chmod 600 op/codex/auth.json"]
+ok ""
+== ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+ok " d 700"
+ok " d 755"
+ok "codex d 755"
+ok "codex/auth.json f 600"
+ok "functional d 755"
+ok "reviews d 755"
+ok "reviews/codex-auth.lock f 600"
+ok "{\"token\": \"secret\"}"
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "launch_controls", "inconclusive": false, "message": "launch_controls: sandbox: `mcp list` reports configured servers"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "launch_controls", "inconclusive": false, "message": "launch_controls: sandbox: `mcp list` did not run"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "launch_controls", "inconclusive": false, "message": "launch_controls: sandbox: the feature 'browser_use' is enabled and is not allowlisted"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "launch_controls", "inconclusive": false, "message": "launch_controls: sandbox: `features list` did not run"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"raised": "OSError: no program"}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "launch_controls", "inconclusive": false, "message": "launch_controls: sandbox: the tester's Codex home holds the startup-loaded entry 'hooks.json'"}}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/a\nb", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr"], "root": "<ROOT>/rt", "bwrap": "/usr/bin/bwrap", "tmp_roo
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "launch_controls", "inconclusive": false, "message": "launch_controls: the readable root <ROOT> contains the job folder (<ROOT>/rt/functional/verify-sandbox-<RANDOM>)"}}}}
+ok {"reports": []}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/rt"], "root": "<ROOT>/rt", "bwrap": "/u
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "launch_controls", "inconclusive": false, "message": "launch_controls: the readable root <ROOT>/rt contains the job folder (<ROOT>/rt/functional/verify-sandbox-<RANDOM>)"}}}}
+ok {"reports": []}
+== ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+ok " d 700"
+ok " d 755"
+ok "codex d 755"
+ok "codex/auth.json f 600"
+ok "functional d 755"
+ok "reviews d 755"
+ok "reviews/codex-auth.lock f 600"
+ok "{\"token\": \"secret\"}"
+== ["sh", "chmod 500 rt"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass", "exec": "pass"}, "lines": ["probe sandbox: pass -- every boundary held", "probe exec: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged", "credentials after the exec probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "exec"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 600, "stdin": "", "tag": "verify-exec-<RANDOM>"}
+== ["sh", "chmod 700 rt"]
+ok ""
+== ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+ok " d 700"
+ok " d 755"
+ok "codex d 755"
+ok "codex/auth.json f 600"
+ok "functional d 755"
+ok "reviews d 755"
+ok "reviews/codex-auth.lock f 600"
+ok "{\"token\": \"secret\"}"
+== ["sh", "mkdir elsewhere; ln -s ../elsewhere rt/link; mv rt/functional rt/f 2>/dev/null; echo x > rt/functional"]
+ok ""
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox job could not be prepared: [Errno 20] Not a directory: '<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree'"}}}}
+ok {"reports": []}
+== ["sh", "rm rt/functional"]
+ok ""
+== ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+ok " d 700"
+ok " d 755"
+ok "codex d 755"
+ok "codex/auth.json f 600"
+ok "f d 755"
+ok "link l 777"
+ok "reviews d 755"
+ok "reviews/codex-auth.lock f 600"
+ok "{\"token\": \"secret\"}"

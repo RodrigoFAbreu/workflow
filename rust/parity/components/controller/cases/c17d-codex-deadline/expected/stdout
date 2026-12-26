@@ -1,0 +1,110 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && gi
+ok ""
+== ["sh", "cat > bin/run <<'END'\nverdict APPROVE; sleep 100\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "late", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "timeout"
+  credentials: "unchanged"
+  detail: "the review passed its deadline"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "885af03f60f184d51b520b8577b7cd3f54afbb19fe8d286d8ad1a1c26fb2b878", "status": "APPROVE", "disposition": "not-ingested: timeout", "path": "reviews/late-verdict-1.md"}]
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./late"
+ok "./late-verdict-1.md"
+ok "./late/codex-home"
+ok "./late/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/run <<'END'\nsleep 100\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "late-empty", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: null
+  verdict: null
+  check: null
+  outcome: "timeout"
+  credentials: "unchanged"
+  detail: "the review passed its deadline"
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./late"
+ok "./late-empty"
+ok "./late-empty/codex-home"
+ok "./late-empty/codex-home/sessions"
+ok "./late-verdict-1.md"
+ok "./late/codex-home"
+ok "./late/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/compose <<'END'\nsleep 100\nEND"]
+ok ""
+== ["launch_review", {"job_id": "silent", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composing command did not run", "evidence": {"check": "effective", "value": ""}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./late"
+ok "./late-empty"
+ok "./late-empty/codex-home"
+ok "./late-empty/codex-home/sessions"
+ok "./late-verdict-1.md"
+ok "./late/codex-home"
+ok "./late/codex-home/sessions"
+ok "./silent"
+ok "./silent/codex-home"
+ok "./silent/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > bin/compose <<'END'\nprintf '{\"id\": 1, \"result\": {}}\\n'; sed \"s|@JOB@|$job|g\" \"$here/composed\"\n\nEND"]
+ok ""
+== ["sh", "cat > bin/mcp <<'END'\nsleep 100\nEND"]
+ok ""
+== ["launch_review", {"job_id": "slow-mcp", "harness": "codex", "binary": "<ROOT>/bin/codex", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`mcp list` did not run", "evidence": {"check": "mcp", "value": ""}}}, called back 0
+  status: null
+  verdict: null
+  check: null
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: []
+  subagents: []
+  usage_rollouts: []
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./codex-auth.lock"
+ok "./late"
+ok "./late-empty"
+ok "./late-empty/codex-home"
+ok "./late-empty/codex-home/sessions"
+ok "./late-verdict-1.md"
+ok "./late/codex-home"
+ok "./late/codex-home/sessions"
+ok "./silent"
+ok "./silent/codex-home"
+ok "./silent/codex-home/sessions"
+ok "./slow-mcp"
+ok "./slow-mcp/codex-home"
+ok "./slow-mcp/codex-home/sessions"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"

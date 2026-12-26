@@ -1,0 +1,27 @@
+{
+  "id": "c17c-random",
+  "kind": "cli",
+  "note": "One thousand generated answers and caches with seed 1703.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-random/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "model_discovery_wrappers.lookups"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-random/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

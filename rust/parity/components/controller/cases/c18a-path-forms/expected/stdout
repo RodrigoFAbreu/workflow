@@ -1,0 +1,64 @@
+== ["forms", "<ROOT>/a"]
+ok ["<ROOT>/a"]
+== ["forms", "a"]
+ok ["<ROOT>/a"]
+== ["forms", "."]
+ok ["<ROOT>"]
+== ["forms", ""]
+ok ["<ROOT>"]
+== ["forms", "/"]
+ok ["/"]
+== ["forms", "//"]
+ok ["/", "//"]
+== ["forms", "//x"]
+ok ["//x", "/x"]
+== ["forms", "<ROOT>/link"]
+ok ["<ROOT>/a", "<ROOT>/link"]
+== ["forms", "<ROOT>/link/below"]
+ok ["<ROOT>/a/below", "<ROOT>/link/below"]
+== ["forms", "<ROOT>/link/../a"]
+ok ["<ROOT>/a"]
+== ["forms", "<ROOT>/a/../link"]
+ok ["<ROOT>/a", "<ROOT>/link"]
+== ["forms", "<ROOT>/loop"]
+ok ["<ROOT>/loop"]
+== ["forms", "<ROOT>/loop/x"]
+ok ["<ROOT>/loop/x"]
+== ["forms", "<ROOT>/none/x/.."]
+ok ["<ROOT>/none"]
+== ["forms", "<ROOT>/file/x"]
+ok ["<ROOT>/file/x"]
+== ["forms", "link"]
+ok ["<ROOT>/a", "<ROOT>/link"]
+== ["forms", "<ROOT>/top"]
+ok ["/", "<ROOT>/top"]
+== ["forms", "<ROOT>/up/x"]
+ok ["<ROOT>/none/deep/x", "<ROOT>/up/x"]
+== ["forms", {"hex": "2f61ff"}]
+ok ["/a\\udcff"]
+== ["contains", "/a", "/a"]
+ok true
+== ["contains", "/a", "/a/b"]
+ok true
+== ["contains", "/a/b", "/a"]
+ok false
+== ["contains", "/a", "/ab"]
+ok false
+== ["contains", "/", "/a"]
+ok true
+== ["contains", "/", "/"]
+ok true
+== ["contains", "/", "//a"]
+ok false
+== ["contains", "//", "//a"]
+ok true
+== ["contains", "//", "/a"]
+ok false
+== ["contains", "//a", "/a/b"]
+ok false
+== ["contains", "/a/", "/a/b/"]
+ok true
+== ["contains", "/a/b", "/a/b/c/d"]
+ok true
+== ["contains", "/a/B", "/a/b/c"]
+ok false

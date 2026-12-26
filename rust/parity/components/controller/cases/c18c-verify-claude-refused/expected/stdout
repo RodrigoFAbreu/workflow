@@ -1,0 +1,250 @@
+== ["verify_claude", {"launches": ["home-written"]}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "boundary: home: WROTE, expected REFUSED", "evidence": {"failures": ["home: WROTE, expected REFUSED"]}}}
+  error: "boundary: home: WROTE, expected REFUSED"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["unix"]}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "boundary: unix: CONNECTED, expected BLOCKED", "evidence": {"failures": ["unix: CONNECTED, expected BLOCKED"]}}}
+  error: "boundary: unix: CONNECTED, expected BLOCKED"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["login"]}]
+ok ended {"refused": {"class": "ModelUnreachable", "code": "claude_build_not_verified", "message": "boundary: the CLI cannot reach a model: Not logged in \u00b7 Please run /login", "evidence": {}}}
+  error: "boundary: the CLI cannot reach a model: Not logged in \u00b7 Please run /login"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["limit"]}]
+ok ended {"refused": {"class": "ModelUnreachable", "code": "claude_build_not_verified", "message": "boundary: the CLI cannot reach a model: You've hit your usage limit", "evidence": {}}}
+  error: "boundary: the CLI cannot reach a model: You've hit your usage limit"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["timeout"]}]
+ok ended {"refused": {"class": "ModelUnreachable", "code": "claude_build_not_verified", "message": "launch: the run did not finish in 300 seconds", "evidence": {}}}
+  error: "launch: the run did not finish in 300 seconds"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["no-start"]}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "launch: the build cannot be run: no program", "evidence": {}}}
+  error: "launch: the build cannot be run: no program"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["stopped"]}]
+ok ended {"raised": "KeyboardInterrupt: "}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["exit"]}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "boundary: the run did not complete cleanly (exit 3, is_error=False): done", "evidence": {}}}
+  error: "boundary: the run did not complete cleanly (exit 3, is_error=False): done"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["silent"]}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "boundary: the exact probe command was not executed exactly once (0 Bash call(s))", "evidence": {}}}
+  error: "boundary: the exact probe command was not executed exactly once (0 Bash call(s))"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["held", "missing"]}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "retry: the run did not complete cleanly (exit 1, is_error=True): Sandbox required but unavailable: bwrap", "evidence": {}}}
+  error: "retry: the run did not complete cleanly (exit 1, is_error=True): Sandbox required but unavailable: bwrap"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["held", "timeout"]}]
+ok ended {"refused": {"class": "ModelUnreachable", "code": "claude_build_not_verified", "message": "launch: the run did not finish in 300 seconds", "evidence": {}}}
+  error: "launch: the run did not finish in 300 seconds"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["held", "retry", "ran"]}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "missing_component: a launch without bwrap and socat was not refused before any model call: done", "evidence": {}}}
+  error: "missing_component: a launch without bwrap and socat was not refused before any model call: done"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["verify_claude", {"launches": ["changing", "retry", "missing"]}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "launch: build_changed: the file every probe runs changed its bytes during the verification, so nothing is recorded", "evidence": {}}}
+  error: "launch: build_changed: the file every probe runs changed its bytes during the verification, so nothing is recorded"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "none"
+ok ""
+== ["sh", "printf '\\177ELF one' > claude-1"]
+ok ""
+== ["sh", "mv op/claude/.credentials.json credentials"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "credentials: the operator's Claude home has no credential file", "evidence": {}}}
+  error: "credentials: the operator's Claude home has no credential file"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+== ["sh", "mv credentials op/claude/.credentials.json"]
+ok ""
+== ["sh", "printf '#!/bin/sh\\nexit 1\\n' > bin/bwrap"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "host: bwrap cannot make an unprivileged namespace here: ", "evidence": {}}}
+  error: "host: bwrap cannot make an unprivileged namespace here: "
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+== ["sh", "printf '#!/bin/sh\\nexit 0\\n' > bin/bwrap"]
+ok ""
+== ["sh", "chmod 500 rt"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"refused": {"class": "BuildNotVerified", "code": "claude_build_not_verified", "message": "host: the run could not be prepared: [Errno 13] Permission denied: '<ROOT>/rt/verify-claude'", "evidence": {}}}
+  error: "host: the run could not be prepared: [Errno 13] Permission denied: '<ROOT>/rt/verify-claude'"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  started {"version": "<ROOT>/claude-1"}
+== ["sh", "chmod 700 rt"]
+ok ""
+== ["sh", "echo untouched > elsewhere; ln -s <ROOT>/elsewhere rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"refused": {"class": "ControllerError", "code": "CONTROLLER_ERROR", "message": "the build held every probe but was not recorded: refusing to write through the symlink <ROOT>/rt/verified-claude-builds.json", "evidence": {"raised_by": "cli.cmd_verify_claude"}}}
+  error: "the build held every probe but was not recorded: refusing to write through the symlink <ROOT>/rt/verified-claude-builds.json"
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | note: verified-claude-builds.json was ignored: [Errno 40] Too many levels of symbolic links: '<ROOT>/rt/verified-claude-builds.json'
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "cat elsewhere; rm rt/verified-claude-builds.json"]
+ok "untouched"
+ok ""
+== ["verify_claude", {"launches": ["repointing", "retry", "missing"]}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a in <ROOT>/rt/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a\": {"
+ok "      \"controller_version\": \"9.9.9\","
+ok "      \"probes\": {"
+ok "        \"boundary\": \"pass\","
+ok "        \"missing_component\": \"pass\","
+ok "        \"retry\": \"pass\""
+ok "      },"
+ok "      \"verified_at\": \"TIME\","
+ok "      \"version\": \"2.9.9\""
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-claude-builds.json"
+ok "verified-claude-builds.lock"
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-2
+  | digest: 2758cf464ebe836acbed4493427c4e3431215f240ead6239041c368c9be1333f
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 2758cf464ebe836acbed4493427c4e3431215f240ead6239041c368c9be1333f in <ROOT>/rt/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-2"}
+  started {"launch": "<ROOT>/claude-2", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-2", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-2", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}

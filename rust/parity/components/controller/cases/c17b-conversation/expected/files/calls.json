@@ -1,0 +1,18 @@
+{
+ "umask": "022",
+ "files": [
+
+ ],
+ "calls": [
+  ["run", {"command": ["sh", "-c", "read -r a; echo '{\"id\": 1}'; sleep 0.1; printf '{\"id\"'; sleep 0.1; echo ': 2, \"result\": {}}'; cat; echo bye; echo e >&2"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}],
+  ["run", {"command": ["sh", "-c", "if read -r a && read -r b && ! timeout 0.3 cat; then echo open; fi; echo '{\"id\": 2}'; cat; exit 7"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}],
+  ["run", {"command": ["sh", "-c", "echo no; exec >&- 2>&-; cat >/dev/null; exit 5"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}],
+  ["run", {"command": ["sh", "-c", "echo '{\"id\": 1}'; exit 1"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}],
+  ["run", {"command": ["sh", "-c", "exit 0"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": {"repeat": "x", "times": 1000000}, "until_id": 2}],
+  ["run", {"command": ["sh", "-c", "exec 0<&-; echo '{\"id\": 2}'; sleep 0.2; echo late"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}],
+  ["run", {"command": ["sh", "-c", "cat"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": "{\"id\": 2}\n", "until_id": 2}],
+  ["run", {"command": ["sh", "-c", "echo '{\"id\": 1}'; sleep 30"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.4"}, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}],
+  ["run", {"command": ["sh", "-c", "echo '{\"id\": 2}'; cat >/dev/null; echo late; sleep 30"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": {"__float__": "0.6"}, "stdin": "{\"id\": 1}\n{\"id\": 2}\n", "until_id": 2}],
+  ["run", {"command": ["sh", "-c", "echo '{\"id\": 2}'; sleep 0.2; exit 3"], "cwd": "$root", "env": {"PATH": "/usr/bin:/bin"}, "timeout": 20, "stdin": null, "until_id": 2}]
+ ]
+}

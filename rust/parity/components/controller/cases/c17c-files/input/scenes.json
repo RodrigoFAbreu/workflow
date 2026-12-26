@@ -1,0 +1,14 @@
+{
+  "digest": false,
+  "scenes": [
+    {"id":"replaced-mode","setup":[{"path":"runtime/model-catalog/codex.json","data":"{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}","mode":"0600"}],"calls":[{}]},
+    {"id":"preserve-fresh-mode","setup":[{"path":"runtime/model-catalog/codex.json","data":"{\"schema_version\":1,\"fetched_at\":\"2026-11-16T11:00:00Z\",\"models\":[\"cached-model\"]}","mode":"0600"}],"calls":[{"allow_run":false}]},
+    {"id":"path-depth","calls":[{"root":"runtime/a/b"}],"root_exists":false},
+    {"id":"cache-is-link-fresh","setup":[{"path":"runtime/model-catalog/codex.json","link":"real.json"},{"path":"runtime/model-catalog/real.json","data":"{\"schema_version\":1,\"fetched_at\":\"2026-11-16T11:00:00Z\",\"models\":[\"cached-model\"]}","mode":"0600"}],"calls":[{"allow_run":false}]},
+    {"id":"cache-is-link-stale","setup":[{"path":"runtime/model-catalog/codex.json","link":"real.json"},{"path":"runtime/model-catalog/real.json","data":"{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}","mode":"0600"}],"calls":[{}]},
+    {"id":"cache-is-dangling-link","setup":[{"path":"runtime/model-catalog/codex.json","link":"other/real.json"}],"calls":[{}]},
+    {"id":"cache-dir-is-link","setup":[{"path":"runtime/model-catalog","link":"real"},{"path":"runtime/real","directory":true}],"calls":[{}]},
+    {"id":"outside-is-fresh","setup":[{"path":"runtime/model-catalog/codex.json","link":"../../outside.json"},{"path":"outside.json","data":"{\"schema_version\":1,\"fetched_at\":\"2026-11-16T11:00:00Z\",\"models\":[\"cached-model\"]}"}],"calls":[{}]},
+    {"id":"unsupported-harness-cache","setup":[{"path":"runtime/model-catalog/claude-code.json","data":"{\"schema_version\":1,\"fetched_at\":\"2026-11-16T11:00:00Z\",\"models\":[\"cached-model\"]}"}],"calls":[{"harness":"claude-code"}]}
+  ]
+}

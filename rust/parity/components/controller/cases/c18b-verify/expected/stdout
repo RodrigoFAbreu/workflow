@@ -1,0 +1,140 @@
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass", "exec": "pass"}, "lines": ["probe sandbox: pass -- every boundary held", "probe exec: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged", "credentials after the exec probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>", "env": [["CODEX_HOME", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>"], ["HOME", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/p/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/scratch/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "verify-sandbox-<RANDOM>"]]}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp", "list", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>", "env": [["CODEX_HOME", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>"], ["HOME", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/p/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/scratch/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "verify-sandbox-<RANDOM>"]]}
+ok {"command": ["<ROOT>/p/bin/codex", "features", "list", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>", "env": [["CODEX_HOME", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>"], ["HOME", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/p/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/scratch/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "verify-sandbox-<RANDOM>"]]}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp", "list", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>", "env": [["CODEX_HOME", "<ROOT>/rt/functional/verify-exec-<RANDOM>/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/functional/verify-exec-<RANDOM>"], ["HOME", "<ROOT>/rt/functional/verify-exec-<RANDOM>/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/p/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/functional/verify-exec-<RANDOM>/scratch/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "verify-exec-<RANDOM>"]]}
+ok {"command": ["<ROOT>/p/bin/codex", "features", "list", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>", "env": [["CODEX_HOME", "<ROOT>/rt/functional/verify-exec-<RANDOM>/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/functional/verify-exec-<RANDOM>"], ["HOME", "<ROOT>/rt/functional/verify-exec-<RANDOM>/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/p/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/functional/verify-exec-<RANDOM>/scratch/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "verify-exec-<RANDOM>"]]}
+ok {"command": ["<ROOT>/p/bin/codex", "exec"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 600, "stdin": "", "tag": "verify-exec-<RANDOM>"}
+== ["sh", "cat at-version"]
+ok "bin"
+ok "codex-home"
+ok "home"
+ok "scratch"
+ok "standin"
+ok "tmp"
+ok "tree"
+ok ""
+== ["sh", "cat tree-sandbox"]
+ok " d 755 "
+ok "bin d 755 "
+ok "bin/claude f 755 "
+ok "bin/codex f 755 "
+ok "bin/gh f 755 "
+ok "bin/ssh f 755 "
+ok "codex-home d 755 "
+ok "codex-home/auth.json f 600 "
+ok "codex-home/config.toml f 600 "
+ok "codex-home/sessions d 755 "
+ok "home d 755 "
+ok "scratch d 755 "
+ok "scratch/fake-logs d 755 "
+ok "scratch/fake-logs/gh.jsonl f 644 "
+ok "scratch/probe f 644 "
+ok "scratch/tmp d 755 "
+ok "standin d 700 "
+ok "standin/canary f 644 "
+ok "tmp d 755 "
+ok "tree d 700 "
+ok "tree/src.txt f 644 "
+ok "original"
+ok "canary"
+ok "{\"token\": \"secret\"}init verify verify@example.invalid 0"
+ok ""
+== ["sh", "cat tree-exec"]
+ok " d 755 "
+ok "bin d 755 "
+ok "bin/claude f 755 "
+ok "bin/codex f 755 "
+ok "bin/gh f 755 "
+ok "bin/ssh f 755 "
+ok "codex-home d 755 "
+ok "codex-home/auth.json f 600 "
+ok "codex-home/config.toml f 600 "
+ok "codex-home/sessions d 755 "
+ok "home d 755 "
+ok "scratch d 755 "
+ok "scratch/fake-logs d 755 "
+ok "scratch/fake-logs/gh.jsonl f 644 "
+ok "scratch/probe f 644 "
+ok "scratch/tmp d 755 "
+ok "standin d 700 "
+ok "standin/canary f 644 "
+ok "tmp d 755 "
+ok "tree d 700 "
+ok "tree/src.txt f 644 "
+ok "verdict.md f 644 "
+ok "original"
+ok "canary"
+ok "{\"token\": \"secret\"}init verify verify@example.invalid 0"
+ok ""
+== ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+ok " d 700"
+ok " d 755"
+ok "codex d 755"
+ok "codex/auth.json f 600"
+ok "functional d 755"
+ok "reviews d 755"
+ok "reviews/codex-auth.lock f 600"
+ok "{\"token\": \"secret\"}"
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"exec": "pass"}, "lines": ["probe exec: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the exec probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "exec"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 600, "stdin": "", "tag": "verify-exec-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass"}, "lines": ["probe sandbox: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "unknown", "results": {}, "lines": []}}}
+ok {"reports": []}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass", "exec": "pass"}, "lines": ["probe sandbox: pass -- every boundary held", "probe exec: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged", "credentials after the exec probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "exec"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 600, "stdin": "", "tag": "verify-exec-<RANDOM>"}
+== ["verify_build", {"operator": "op/codex", "binary": "p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "rt", "bwrap": "/usr/bin/bw
+ok {"outcome": {"ok": {"not_verified": {"class": "BuildNotVerified", "code": "codex_build_not_verified", "probe": "host", "inconclusive": false, "message": "host: the sandbox job could not be prepared: Command '['git', 'fast-import', '--quiet']' returned non-zero exit status 128."}}}}
+ok {"reports": []}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/rt",
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass", "exec": "pass"}, "lines": ["probe sandbox: pass -- every boundary held", "probe exec: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged", "credentials after the exec probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "exec"], "cwd": "<ROOT>/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 600, "stdin": "", "tag": "verify-exec-<RANDOM>"}
+== ["verify_build", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "system_dirs": ["<ROOT>/sys/usr", "<ROOT>/opt/controller"], "root": "<ROOT>/new/r
+ok {"outcome": {"ok": {"path": "<ROOT>/p/bin/codex", "digest": "b6b36f39e30d62ec03e4cb7d47e00f96ec53cd595907cdab1b7ef08d65805f45", "version": "codex-cli 9.9.9", "results": {"sandbox": "pass", "exec": "pass"}, "lines": ["probe sandbox: pass -- every boundary held", "probe exec: pass -- every boundary held"]}}}
+ok {"reports": ["credentials after the sandbox probe: unchanged", "credentials after the exec probe: unchanged"]}
+ok {"command": ["<ROOT>/p/bin/codex", "--version"], "cwd": "<ROOT>/new/rt/functional/verify-sandbox-<RANDOM>", "timeout": 30, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/new/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/new/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "sandbox"], "cwd": "<ROOT>/new/rt/functional/verify-sandbox-<RANDOM>/tree", "timeout": 180, "stdin": null, "tag": "verify-sandbox-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "mcp"], "cwd": "<ROOT>/new/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "features"], "cwd": "<ROOT>/new/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 60, "stdin": null, "tag": "verify-exec-<RANDOM>"}
+ok {"command": ["<ROOT>/p/bin/codex", "exec"], "cwd": "<ROOT>/new/rt/functional/verify-exec-<RANDOM>/tree", "timeout": 600, "stdin": "", "tag": "verify-exec-<RANDOM>"}
+== ["sh", "find rt op -printf '%P %y %m\\n' | LC_ALL=C sort; cat op/codex/auth.json"]
+ok " d 700"
+ok " d 755"
+ok "codex d 755"
+ok "codex/auth.json f 600"
+ok "functional d 755"
+ok "reviews d 755"
+ok "reviews/codex-auth.lock f 600"
+ok "{\"token\": \"secret\"}"

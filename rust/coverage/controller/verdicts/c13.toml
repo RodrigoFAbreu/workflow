@@ -1,0 +1,83 @@
+# Slice C13: the worker's identity and liveness, its launch, supervision and reattach, the stdin
+# anchor, and the worker's children: ownership, reaping and kills (`controller/worker.py`,
+# `controller/anchor.py`). The classes that the Rust tests show without a parity case.
+
+["test_unsafe_process_group.py::SignalableGroupTest"]
+verdict = "mirrored"
+reason = "every value that is no worker group, our own group, and ids that are"
+evidence = ["rust/crates/workflow-controller/tests/worker.rs"]
+
+["test_worker.py::IdleReaperTest"]
+verdict = "mirrored"
+reason = "every test by its name, the stop, and a real orphan that ends after its launch"
+evidence = [
+    "rust/crates/workflow-controller/src/worker/reaping/tests.rs",
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+]
+
+["test_worker.py::ReapingResetTest"]
+verdict = "exempt"
+reason = "it tests a helper of the Python tests that empties the module's tables; in Rust each test has tables or a process of its own"
+
+["test_worker.py::SuccessTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch of a fake worker"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_worker.py::FailureTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch of a fake worker"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_worker.py::AmbiguousTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch of a fake worker"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_worker.py::InterruptedTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch of a fake worker"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_worker.py::LaunchMechanicsTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch of a fake worker"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_worker.py::WorkerLaunchErrorTest"]
+verdict = "mirrored"
+reason = "the test by its name, and what Popen says about each start that fails"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_worker.py::TimeoutNoneTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch of a fake worker"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_worker.py::StreamFilesTest"]
+verdict = "mirrored"
+reason = "three tests by their name with a real launch; the fourth tests the fake worker of the Python tests"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+["test_worker.py::ChildReapingTest"]
+verdict = "mirrored"
+reason = "every test by its name with a real launch of a fake worker"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_supervision.rs",
+]

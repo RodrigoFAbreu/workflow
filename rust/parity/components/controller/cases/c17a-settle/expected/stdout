@@ -1,0 +1,69 @@
+== ["sh", "mkdir -p rt/reviews/a/codex-home/sessions/2026 rt/reviews/a/tree/x rt/reviews/a/home rt/reviews/a/tmp rt/reviews/a/claude-home; cd rt/reviews/a; echo 1 > verdict.md; echo 1 > prompt.md; echo 1 > other; echo 1 > codex-home/auth.json; echo 1 > codex-home/sessions/2026/r; echo 1 > claude-home/.credentials.json; chmod 500 tree"]
+ok ""
+== ["settle_job_dir", "rt", "a", true]
+ok null
+== ["sh", "find rt/reviews -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "a d 755 "
+ok "a/codex-home d 755 "
+ok "a/codex-home/sessions d 755 "
+ok "a/codex-home/sessions/2026 d 755 "
+ok "a/codex-home/sessions/2026/r f 644 "
+ok "a/other f 644 "
+ok ""
+== ["settle_job_dir", "rt", "a", true]
+ok null
+== ["sh", "find rt/reviews -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "a d 755 "
+ok "a/codex-home d 755 "
+ok "a/codex-home/sessions d 755 "
+ok "a/codex-home/sessions/2026 d 755 "
+ok "a/codex-home/sessions/2026/r f 644 "
+ok "a/other f 644 "
+ok ""
+== ["settle_job_dir", "rt", "a", false]
+ok null
+== ["sh", "find rt/reviews -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "a d 755 "
+ok "a/other f 644 "
+ok ""
+== ["settle_job_dir", "rt", "never", true]
+ok null
+== ["sh", "mkdir -p rt/reviews/b/codex-home/sessions/2026 rt/reviews/b/tree/x rt/reviews/b/home rt/reviews/b/tmp rt/reviews/b/claude-home; cd rt/reviews/b; echo 1 > verdict.md; echo 1 > prompt.md; echo 1 > other; echo 1 > codex-home/auth.json; echo 1 > codex-home/sessions/2026/r; echo 1 > claude-home/.credentials.json; chmod 500 tree; rm -r codex-home/sessions"]
+ok ""
+== ["settle_job_dir", "rt", "b", true]
+ok null
+== ["sh", "find rt/reviews -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "a d 755 "
+ok "a/other f 644 "
+ok "b d 755 "
+ok "b/other f 644 "
+ok ""
+== ["sh", "mkdir -p rt/reviews/c/codex-home/sessions/2026 rt/reviews/c/tree/x rt/reviews/c/home rt/reviews/c/tmp rt/reviews/c/claude-home; cd rt/reviews/c; echo 1 > verdict.md; echo 1 > prompt.md; echo 1 > other; echo 1 > codex-home/auth.json; echo 1 > codex-home/sessions/2026/r; echo 1 > claude-home/.credentials.json; chmod 500 tree; mkdir ../../../out; mv codex-home/sessions ../../../out/s; ln -s ../../../../out/s codex-home/sessions"]
+ok ""
+== ["settle_job_dir", "rt", "c", true]
+ok null
+== ["sh", "find rt/reviews -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "a d 755 "
+ok "a/other f 644 "
+ok "b d 755 "
+ok "b/other f 644 "
+ok "c d 755 "
+ok "c/codex-home d 755 "
+ok "c/codex-home/sessions l 777 ../../../../out/s"
+ok "c/other f 644 "
+ok ""
+== ["sh", "mkdir -p rt/reviews/d/codex-home/sessions/2026 rt/reviews/d/tree/x rt/reviews/d/home rt/reviews/d/tmp rt/reviews/d/claude-home; cd rt/reviews/d; echo 1 > verdict.md; echo 1 > prompt.md; echo 1 > other; echo 1 > codex-home/auth.json; echo 1 > codex-home/sessions/2026/r; echo 1 > claude-home/.credentials.json; chmod 500 tree; rm -r codex-home; ln -s ../../../out codex-home"]
+ok ""
+== ["settle_job_dir", "rt", "d", true]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/reviews/d/codex-home -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/reviews/d/codex-home", "root": "<ROOT>/rt"}}
+== ["sh", "find out -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "s d 755 "
+ok "s/2026 d 755 "
+ok "s/2026/r f 644 "
+ok ""
+== ["settle_job_dir", "rt", "../x", true]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to remove rt/reviews/../x/tree -- it has a '..' component", "evidence": {"path": "rt/reviews/../x/tree", "root": "rt"}}
+== ["settle_job_dir", "rt", "", true]
+ok null
+== ["settle_job_dir", "none", "a", true]
+ok null

@@ -1,0 +1,197 @@
+== ["verify_codex", {}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-codex-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt rt/functional 2>/dev/null || true"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c\": {"
+ok "      \"controller_version\": \"9.9.9\","
+ok "      \"probes\": {"
+ok "        \"exec\": \"pass\","
+ok "        \"sandbox\": \"pass\""
+ok "      },"
+ok "      \"verified_at\": \"TIME\","
+ok "      \"version\": \"codex-cli 9.9.9\""
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "rt:"
+ok "functional"
+ok "reviews"
+ok "verified-codex-builds.json"
+ok "verified-codex-builds.lock"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["verify_codex", {}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | already verified: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c; not probed (--force probes again)
+== ["verify_codex", {"force": true}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: 2d38fc59769bac49ce3f39ea45e776c7e5f6dd438ae8bd54216215fe9341a77c in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["sh", "echo changed > p/lib/node_modules/@openai/codex/extra.txt"]
+ok ""
+== ["verify_codex", {}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609 in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["sh", "grep -o '\"version\"' rt/verified-codex-builds.json | wc -l"]
+ok "2"
+ok ""
+== ["verify_codex", {}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609
+  | already verified: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609; not probed (--force probes again)
+== ["sh", "echo 'not json' > rt/verified-codex-builds.json"]
+ok ""
+== ["verify_codex", {}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609
+  | note: verified-codex-builds.json was ignored: it is not valid JSON (Expecting value: line 1 column 1 (char 0))
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609 in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["sh", "chmod 666 rt/verified-codex-builds.json"]
+ok ""
+== ["verify_codex", {}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609
+  | note: verified-codex-builds.json was ignored: <ROOT>/rt/verified-codex-builds.json is writable by group or others
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609 in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["verify_codex", {"binary": ""}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609
+  | already verified: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609; not probed (--force probes again)
+== ["verify_codex", {"runs": {"version": {"out": ""}}, "force": true}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: unknown
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609 in <ROOT>/rt/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["verify_codex", {"root": "<ROOT>/rt//./"}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609
+  | already verified: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609; not probed (--force probes again)
+== ["verify_codex", {"root": "<ROOT>/new"}]
+ok ended {"ok": 0}
+  error: null
+  | codex: <ROOT>/p/bin/codex
+  | digest: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609
+  | probing: the modelless sandbox probe, then one short model turn using your Codex credentials (the usage budget is not consulted)
+  | note: credentials after the sandbox probe: unchanged
+  | note: credentials after the exec probe: unchanged
+  | version: codex-cli 9.9.9
+  | probe sandbox: pass -- every boundary held
+  | probe exec: pass -- every boundary held
+  | recorded: ba67a60a97430f090daa818ecc3d6bea726eeec12cb44ee15fd83c025bd38609 in <ROOT>/new/verified-codex-builds.json
+  started {"command": ["<ROOT>/p/bin/codex", "--version"], "timeout": 30}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "sandbox"], "timeout": 180}
+  started {"command": ["<ROOT>/p/bin/codex", "mcp"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "features"], "timeout": 60}
+  started {"command": ["<ROOT>/p/bin/codex", "exec"], "timeout": 600}
+== ["sh", "ls new"]
+ok "functional"
+ok "reviews"
+ok "verified-codex-builds.json"
+ok "verified-codex-builds.lock"
+ok ""

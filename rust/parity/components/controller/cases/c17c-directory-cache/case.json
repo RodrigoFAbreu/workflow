@@ -1,0 +1,27 @@
+{
+  "id": "c17c-directory-cache",
+  "kind": "cli",
+  "note": "A directory at the cache filename causes read and write failures and leaves no temporary file.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-directory-cache/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "model_discovery_wrappers.lookups"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-directory-cache/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

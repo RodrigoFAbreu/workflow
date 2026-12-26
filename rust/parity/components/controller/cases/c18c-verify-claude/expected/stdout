@@ -1,0 +1,187 @@
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a in <ROOT>/rt/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "sed 's/20[0-9-]*T[0-9:]*+00:00/TIME/' rt/verified-claude-builds.json 2>/dev/null || echo none; LC_ALL=C ls rt"]
+ok "{"
+ok "  \"builds\": {"
+ok "    \"1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a\": {"
+ok "      \"controller_version\": \"9.9.9\","
+ok "      \"probes\": {"
+ok "        \"boundary\": \"pass\","
+ok "        \"missing_component\": \"pass\","
+ok "        \"retry\": \"pass\""
+ok "      },"
+ok "      \"verified_at\": \"TIME\","
+ok "      \"version\": \"2.9.9\""
+ok "    }"
+ok "  },"
+ok "  \"schema_version\": 1"
+ok "}"
+ok "verified-claude-builds.json"
+ok "verified-claude-builds.lock"
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version 2.9.9 (recorded); not probed (--force probes again)
+== ["verify_claude", {"force": true}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a in <ROOT>/rt/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["verify_claude", {"binary": ""}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version 2.9.9 (recorded); not probed (--force probes again)
+== ["verify_claude", {"built_in": {"2.1.303": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a"}}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version 2.1.303 (built in); not probed (--force probes again)
+== ["verify_claude", {"built_in": {"2.1.303": "2758cf464ebe836acbed4493427c4e3431215f240ead6239041c368c9be1333f"}}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version 2.9.9 (recorded); not probed (--force probes again)
+== ["sh", "cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a\": {}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version unknown (recorded); not probed (--force probes again)
+== ["sh", "cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a\": {\"version\": null}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version None (recorded); not probed (--force probes again)
+== ["sh", "cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a\": {\"version\": 3}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version 3 (recorded); not probed (--force probes again)
+== ["sh", "cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a\": {\"version\": [\"a\", 1.5, true]}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version ['a', 1.5, True] (recorded); not probed (--force probes again)
+== ["sh", "cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a\": {\"version\": \"9 \\u00e9\"}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | already admitted: version 9 é (recorded); not probed (--force probes again)
+== ["verify_claude", {"built_in": {"2.1.303": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a"}, "force": true}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a in <ROOT>/rt/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "echo 'not json' > rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | note: verified-claude-builds.json was ignored: it is not valid JSON (Expecting value: line 1 column 1 (char 0))
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a in <ROOT>/rt/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "chmod 666 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {"built_in": {"2.1.303": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a"}}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | note: verified-claude-builds.json was ignored: <ROOT>/rt/verified-claude-builds.json is writable by group or others
+  | already admitted: version 2.1.303 (built in); not probed (--force probes again)
+== ["sh", "rm rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {"version": {"out": ""}}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: unknown
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a in <ROOT>/rt/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["verify_claude", {"root": "<ROOT>/new"}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a in <ROOT>/new/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}

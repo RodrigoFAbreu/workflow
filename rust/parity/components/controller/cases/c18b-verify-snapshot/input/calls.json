@@ -1,0 +1,26 @@
+{"files": [
+    {"write": "s/f", "text": "a", "mode": "644"},
+    {"write": "s/g", "text": "x\n", "mode": "644"},
+    {"write": "s/d/e/x", "text": "", "mode": "644"},
+    {"write": "s/d-x", "text": "", "mode": "644"},
+    {"dir": "s/empty"},
+    {"fifo": "s/fifo"},
+    {"link": "s/dangling", "to": "/nonexistent/target"},
+    {"link": "s/ln", "to": "d"},
+    {"write": "s/z", "text": {"repeat": "0123456789", "times": 30000}}
+], "calls": [
+    ["snapshot", "$root/s"],
+    ["snapshot", "s"],
+    ["snapshot", "$root/none"],
+    ["snapshot", "$root/s/f"],
+    ["snapshot", "nul\u0000"],
+    ["sh", "cp -a s t; cd t; rm f; mkdir f; rm -r d; echo y > g; chmod 700 g; echo x > new; ln -sfn other ln; echo z > \"$(printf '\\377')\"; echo z > \"$(printf '\\360\\237\\230\\200')\"; echo z > \"$(printf '\\356\\200\\200')\""],
+    ["snapshot", "$root/t"],
+    ["snapshot_differences", "$root/s", "$root/t", "it"],
+    ["snapshot_differences", "$root/t", "$root/s", ""],
+    ["snapshot_differences", "$root/s", "$root/s", "it"],
+    ["sh", "chmod 000 s/g"],
+    ["snapshot", "$root/s"],
+    ["sh", "chmod 600 s/g; chmod 000 s/d"],
+    ["snapshot", "$root/s"]
+]}

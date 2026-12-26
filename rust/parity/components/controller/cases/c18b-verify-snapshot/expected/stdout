@@ -1,0 +1,28 @@
+== ["snapshot", "<ROOT>/s"]
+ok [["d", "D", ""], ["d-x", "F", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"], ["d/e", "D", ""], ["d/e/x", "F", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"], ["dangling", "L", "/nonexistent/target"], ["empty", "D", ""], ["f", "F", "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"], ["fifo", "S", ""], ["g", "F", "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], ["ln", "L", "d"], ["z", "F", "91c304e4daed16d1ac074867c3a7b6b25f113684822bb9cb5db2535cf6b21c8c"]]
+== ["snapshot", "s"]
+ok [["d", "D", ""], ["d-x", "F", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"], ["d/e", "D", ""], ["d/e/x", "F", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"], ["dangling", "L", "/nonexistent/target"], ["empty", "D", ""], ["f", "F", "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"], ["fifo", "S", ""], ["g", "F", "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], ["ln", "L", "d"], ["z", "F", "91c304e4daed16d1ac074867c3a7b6b25f113684822bb9cb5db2535cf6b21c8c"]]
+== ["snapshot", "<ROOT>/none"]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/none'"
+== ["snapshot", "<ROOT>/s/f"]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/s/f'"
+== ["snapshot", "nul\u0000"]
+raised "ValueError: scandir: embedded null character in path"
+== ["sh", "cp -a s t; cd t; rm f; mkdir f; rm -r d; echo y > g; chmod 700 g; echo x > new; ln -sfn other ln; echo z > \"$(printf '\\377')\"; echo z > \"$(printf '\\360\\237\\230\\200')\"; echo z > \"$(printf '\\356\\200\\200')\""]
+ok ""
+== ["snapshot", "<ROOT>/t"]
+ok [["d-x", "F", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"], ["dangling", "L", "/nonexistent/target"], ["empty", "D", ""], ["f", "D", ""], ["fifo", "S", ""], ["g", "F", "3bb2abb69ebb27fbfe63c7639624c6ec5e331b841a5bc8c3ebc10b9285e90877"], ["ln", "L", "other"], ["new", "F", "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"], ["z", "F", "91c304e4daed16d1ac074867c3a7b6b25f113684822bb9cb5db2535cf6b21c8c"], ["\ue000", "F", "c865f6c5ab8d1b0bcd383a5e1e3879d22681c96bf462c269b7581d523fbe70ab"], ["\ud83d\ude00", "F", "c865f6c5ab8d1b0bcd383a5e1e3879d22681c96bf462c269b7581d523fbe70ab"], ["\\udcff", "F", "c865f6c5ab8d1b0bcd383a5e1e3879d22681c96bf462c269b7581d523fbe70ab"]]
+== ["snapshot_differences", "<ROOT>/s", "<ROOT>/t", "it"]
+ok ["it: new was created", "it: \\udcff was created", "it: \ue000 was created", "it: \ud83d\ude00 was created", "it: d was removed", "it: d/e was removed", "it: d/e/x was removed", "it: f changed", "it: g changed", "it: ln changed"]
+== ["snapshot_differences", "<ROOT>/t", "<ROOT>/s", ""]
+ok [": d was created", ": d/e was created", ": d/e/x was created", ": new was removed", ": \\udcff was removed", ": \ue000 was removed", ": \ud83d\ude00 was removed", ": f changed", ": g changed", ": ln changed"]
+== ["snapshot_differences", "<ROOT>/s", "<ROOT>/s", "it"]
+ok []
+== ["sh", "chmod 000 s/g"]
+ok ""
+== ["snapshot", "<ROOT>/s"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/s/g'"
+== ["sh", "chmod 600 s/g; chmod 000 s/d"]
+ok ""
+== ["snapshot", "<ROOT>/s"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/s/d'"

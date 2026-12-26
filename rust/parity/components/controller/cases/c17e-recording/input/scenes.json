@@ -1,0 +1,34 @@
+[
+  {
+    "id": "both"
+  },
+  {
+    "id": "reverse-and-repeat",
+    "providers": [
+      "claude",
+      "codex",
+      "claude"
+    ]
+  },
+  {
+    "id": "merge-windows",
+    "providers": [
+      "codex"
+    ],
+    "setup": {
+      "runtime/usage.json": "{\"version\":2,\"readings\":{\"codex\":{\"weekly\":{\"provider\":\"codex\",\"window\":\"weekly\",\"percent\":90,\"resets_at\":1700000100,\"observed_at\":1699999990,\"source\":\"old\"},\"five_hour\":{\"provider\":\"codex\",\"window\":\"five_hour\",\"percent\":50,\"resets_at\":1700003600,\"observed_at\":1699999990,\"source\":\"same-window\"}}},\"reservations\":{},\"lapsed\":{},\"ledger\":[],\"settled\":{},\"spend\":{\"run\":{},\"repository\":{}}}\n"
+    }
+  },
+  {
+    "id": "empty",
+    "providers": []
+  },
+  {
+    "id": "unknown-after-success",
+    "providers": [
+      "claude",
+      "other",
+      "codex"
+    ]
+  }
+]

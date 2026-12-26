@@ -1,0 +1,8 @@
+== ["sh", "cat a/other > bin/answer.txt; touch bin/quiet"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration holds a lone surrogate", "evidence": {"check": "effective", "value": ""}}
+== ["sh", "cat a/value > bin/answer.txt"]
+ok ""
+== ["check_composed", ["<ROOT>/rt", "job1"], "text\n", ["/usr", "/bin"], "<ROOT>/bin/codex", {}, 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration holds a lone surrogate", "evidence": {"check": "effective", "value": ""}}

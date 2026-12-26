@@ -1,0 +1,15 @@
+# The Controller's defect register: the bounded run, the readings after it and the Claude reviewer.
+
+[[defect]]
+id = "DIV-CONTROLLER-REVIEW-SURROGATE"
+kind = "divergence"
+description = "D-006: a lone surrogate in a line of the reviewer's stream or of a rollout, which Python keeps, is read as U+FFFD. A verdict with one is not written on either side: the UnicodeEncodeError has another text."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c17b-surrogate"]
+
+[[defect]]
+id = "DIV-CONTROLLER-REVIEW-NESTING"
+kind = "divergence"
+description = "D-011: a line with more than 1000 levels, which Python reads until its stack ends, is left out of a rollout. In the reviewer's stream it refuses the review, because the line may be an event that the checks need."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c17b-nesting"]

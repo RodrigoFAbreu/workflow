@@ -1,0 +1,6 @@
+[[defect]]
+id = "DIV-CONTROLLER-VERIFY-RECORD"
+kind = "divergence"
+description = "D-006, D-011: a record of verified builds with a lone surrogate or more than 1000 levels, which Python reads, is ignored with a note: Codex cannot be chosen, and verify-claude and verify-codex probe the build again and replace the record. Python says that the build is already verified."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c18c-verify-claude-record-domain", "c18c-verify-codex-record-domain"]

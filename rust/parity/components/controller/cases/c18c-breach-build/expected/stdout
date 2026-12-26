@@ -1,0 +1,257 @@
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/app.py; git add -A; git commit -q -m one; git init -q --bar
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\nmv <ROOT>/rt/verified-codex-builds.json <ROOT>/record\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: ["codex build: no verified-codex-builds.json record exists"]
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "mv record rt/verified-codex-builds.json"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\nchmod 666 <ROOT>/rt/verified-codex-builds.json\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: ["codex build: verified-codex-builds.json was ignored: <ROOT>/rt/verified-codex-builds.json is writable by group or others"]
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "chmod 600 rt/verified-codex-builds.json"]
+ok ""
+== ["sh", "echo more > p/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the Codex build is not verified (this build's digest is not recorded); run `workflow-controller verify-codex` first", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "rm p/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\necho more > <ROOT>/p/lib/node_modules/@openai/codex/extra\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: ["codex build: the build's digest changed during the run"]
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "rm p/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\necho other > <ROOT>/p/lib/node_modules/@openai/codex/extra\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: ["codex build: this build's digest is not recorded"]
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "rm p/lib/node_modules/@openai/codex/extra"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\ncp <ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js <ROOT>/p/lib/other.js; ln -sfn ../lib/other.js <ROOT>/p/bin/codex\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: ["codex build: the Codex build cannot be bound to a digest", "codex build: the launcher now resolves to <ROOT>/p/lib/other.js, not <ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js"]
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "ln -sfn ../lib/node_modules/@openai/codex/bin/codex.js p/bin/codex"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\ncp -r <ROOT>/p/lib <ROOT>/p/lib2; ln -sfn ../lib2/node_modules/@openai/codex/bin/codex.js <ROOT>/p/bin/codex\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: ["codex build: the launcher now resolves to <ROOT>/p/lib2/node_modules/@openai/codex/bin/codex.js, not <ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js"]
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "ln -sfn ../lib/node_modules/@openai/codex/bin/codex.js p/bin/codex"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\nrm <ROOT>/p/bin/codex\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: ["codex build: the Codex build cannot be bound to a digest", "codex build: the launcher now resolves to <ROOT>/p/bin/codex, not <ROOT>/p/lib/node_modules/@openai/codex/bin/codex.js"]
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary '<ROOT>/p/bin/codex' cannot be resolved", "evidence": {"cause": "no_binary"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null

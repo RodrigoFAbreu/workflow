@@ -1,0 +1,336 @@
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home's config.toml differs from the pinned file", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/reviews/j/codex-home/config.toml"}}
+== ["build_home", "<ROOT>/rt", "j", "<ROOT>/op"]
+ok "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./sessions2\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'sessions2'", "evidence": {"check": "home", "entry": "sessions2", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./sessions2\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./mystery\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'mystery'", "evidence": {"check": "home", "entry": "mystery", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./mystery\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./extra.toml\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'extra.toml'", "evidence": {"check": "home", "entry": "extra.toml"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./extra.toml\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./hooks.json\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'hooks.json'", "evidence": {"check": "home", "entry": "hooks.json"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./hooks.json\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./hooks\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'hooks'", "evidence": {"check": "home", "entry": "hooks"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./hooks\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./hooks.bak\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'hooks.bak'", "evidence": {"check": "home", "entry": "hooks.bak"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./hooks.bak\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./hooksx\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'hooksx'", "evidence": {"check": "home", "entry": "hooksx"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./hooksx\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./rules\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'rules'", "evidence": {"check": "home", "entry": "rules"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./rules\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./history.jsonl\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'history.jsonl'", "evidence": {"check": "home", "entry": "history.jsonl", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./history.jsonl\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./version.json\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'version.json'", "evidence": {"check": "home", "entry": "version.json", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./version.json\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./instructions.md\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'instructions.md'", "evidence": {"check": "home", "entry": "instructions.md"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./instructions.md\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./AGENTS.md\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'AGENTS.md'", "evidence": {"check": "home", "entry": "AGENTS.md"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./AGENTS.md\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./AGENTS.override.md\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'AGENTS.override.md'", "evidence": {"check": "home", "entry": "AGENTS.override.md"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./AGENTS.override.md\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./managed_config.toml\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'managed_config.toml'", "evidence": {"check": "home", "entry": "managed_config.toml"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./managed_config.toml\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./requirements.toml\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'requirements.toml'", "evidence": {"check": "home", "entry": "requirements.toml"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./requirements.toml\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./prompts\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'prompts'", "evidence": {"check": "home", "entry": "prompts"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./prompts\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./installation_id\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./installation_id\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./models_cache.json\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./models_cache.json\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./goals_1.sqlite\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./goals_1.sqlite\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./state_5.sqlite-wal\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./state_5.sqlite-wal\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./logs_2.sqlite-shm\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./logs_2.sqlite-shm\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./x.sqlite3\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./x.sqlite3\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./x-wal\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./x-wal\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./-shm\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./-shm\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./.sqlite\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./.sqlite\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./x.SQLITE\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'x.SQLITE'", "evidence": {"check": "home", "entry": "x.SQLITE", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./x.SQLITE\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./auth.json.lock\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./auth.json.lock\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./.sqlite-maintenance.lock\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./.sqlite-maintenance.lock\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./auth.json.lock2\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'auth.json.lock2'", "evidence": {"check": "home", "entry": "auth.json.lock2", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./auth.json.lock2\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./tmp2\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'tmp2'", "evidence": {"check": "home", "entry": "tmp2", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./tmp2\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./.toml\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry '.toml'", "evidence": {"check": "home", "entry": ".toml"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./.toml\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./config.toml.bak\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'config.toml.bak'", "evidence": {"check": "home", "entry": "config.toml.bak", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./config.toml.bak\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./it's\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry \"it's\"", "evidence": {"check": "home", "entry": "it's", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./it's\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"./\u00e9\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry '\u00e9'", "evidence": {"check": "home", "entry": "\u00e9", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm \"./\u00e9\""]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"$(printf 'x\\377')\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'x\\udcff'", "evidence": {"check": "home", "entry": "x\\udcff", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm x?*"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > \"$(printf 'hooks\\377')\""]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'hooks\\udcff'", "evidence": {"check": "home", "entry": "hooks\\udcff"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm hooks*"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mkdir skills"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rmdir skills"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mkdir -p skills/evil skills/.system"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'skills/.system'", "evidence": {"check": "home", "entry": "skills/.system"}}
+== ["sh", "cd rt/reviews/j/codex-home; rmdir skills/evil skills/.system skills"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > skills"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/rt/reviews/j/codex-home/skills'"
+== ["sh", "cd rt/reviews/j/codex-home; rm skills"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; ln -s none skills"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/rt/reviews/j/codex-home/skills'"
+== ["sh", "cd rt/reviews/j/codex-home; rm skills"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mkdir skills; chmod 000 skills"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/reviews/j/codex-home/skills'"
+== ["sh", "cd rt/reviews/j/codex-home; rmdir skills"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mkdir plugins"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rmdir plugins"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mkdir -p plugins/evil plugins/.system"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'plugins/.system'", "evidence": {"check": "home", "entry": "plugins/.system"}}
+== ["sh", "cd rt/reviews/j/codex-home; rmdir plugins/evil plugins/.system plugins"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > plugins"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/rt/reviews/j/codex-home/plugins'"
+== ["sh", "cd rt/reviews/j/codex-home; rm plugins"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; ln -s none plugins"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/rt/reviews/j/codex-home/plugins'"
+== ["sh", "cd rt/reviews/j/codex-home; rm plugins"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mkdir plugins; chmod 000 plugins"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/reviews/j/codex-home/plugins'"
+== ["sh", "cd rt/reviews/j/codex-home; rmdir plugins"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mkdir skills skills/b; : > skills/a; : > abc"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'abc'", "evidence": {"check": "home", "entry": "abc", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm skills/a abc; rmdir skills/b skills"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; : > zz; : > mm.toml; mkdir plugins plugins/x"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the startup-loaded entry 'mm.toml'", "evidence": {"check": "home", "entry": "mm.toml"}}
+== ["sh", "cd rt/reviews/j/codex-home; rm zz mm.toml; rmdir plugins/x plugins"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mkdir tmp thread-writer-locks; ln -s /none installation_id"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rmdir tmp thread-writer-locks; rm installation_id"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; chmod 000 config.toml"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home's config.toml differs from the pinned file", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/reviews/j/codex-home/config.toml"}}
+== ["sh", "cd rt/reviews/j/codex-home; chmod 600 config.toml"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mv config.toml c; ln -s c config.toml"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home holds the unexpected entry 'c'", "evidence": {"check": "home", "entry": "c", "unexpected": true}}
+== ["sh", "cd rt/reviews/j/codex-home; rm config.toml; mv c config.toml"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; mv config.toml auth.json.lock; ln -s auth.json.lock config.toml"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "cd rt/reviews/j/codex-home; rm config.toml; mv auth.json.lock config.toml"]
+ok ""
+== ["sh", "cd rt/reviews/j/codex-home; cp config.toml /dev/null; echo >> config.toml"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home's config.toml differs from the pinned file", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/reviews/j/codex-home/config.toml"}}
+== ["sh", "cd rt/reviews/j/codex-home; sed -i '$d' config.toml"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+ok null
+== ["sh", "chmod 300 rt/reviews/j/codex-home"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/reviews/j/codex-home'"
+== ["sh", "chmod 700 rt/reviews/j/codex-home; rm rt/reviews/j/codex-home/config.toml"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home's config.toml differs from the pinned file", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/reviews/j/codex-home/config.toml"}}
+== ["sh", "mkdir rt/reviews/j/codex-home/config.toml"]
+ok ""
+== ["check_home", "<ROOT>/rt", "j"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the minimal Codex home's config.toml differs from the pinned file", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/reviews/j/codex-home/config.toml"}}

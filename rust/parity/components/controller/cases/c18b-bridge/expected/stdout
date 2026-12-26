@@ -1,0 +1,203 @@
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf '%s' 'build/\n*.pyc\n!keep\nnotes.log\n' > .gitignore; echo 'print(1)' > src/app.py; echo '#!/bin/sh' > tool.sh; chmod 755
+ok "20fed280a180af74add1a0f36b75a3a3cff12997"
+ok ""
+== ["capture_candidate", "c", "<ROOT>/repo", "HEAD"]
+ok {"head": "HEAD", "branch": "functional-test", "root_gitignore": "build/\n*.pyc\n!keep\nnotes.log\n", "checklist_blob": "faeee056290f54358f543702356832742a1a4353", "manifest": [[".gitignore", "100644", 29, "02bcd64f39c64ef65477d93e4be9e9b5ae9857d522896f36c58e8f3ac412c0c3", "1f6ca667356a73ecce5598b07d80f96e6c127175", null], ["docs/ACTIVE_MILESTONE.md", "100644", 53, "d79f10e62a13989b374f25b4e1e76e60d07459292f425b55cfa228132b6e1845", "faeee056290f54358f543702356832742a1a4353", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_bridge", "b", "c", "item-1", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "inherited": {}, "real_home": "<RO
+ok {"work_item_id": "item-1"}
+ok {"head": "HEAD"}
+ok {"clone": "<ROOT>/rt/functional/job1/tree"}
+ok {"origin": "<ROOT>/rt/functional/job1/scratch/origin.git"}
+ok {"out": "<ROOT>/rt/functional/job1/scratch/out"}
+ok {"writable_dir": "<ROOT>/rt/functional/job1/scratch/writable"}
+ok {"check_dir": "<ROOT>/rt/functional/job1/check.git"}
+ok {"writable": ["build"]}
+ok {"writable_links": [["build", "<ROOT>/rt/functional/job1/scratch/writable/build"]]}
+ok {"refused": [["*.pyc", "a glob"], ["!keep", "a negation"], ["notes.log", "a file pattern, not a directory (no trailing slash)"]]}
+ok {"refs": [["HEAD", "760f0d5e6b6f625e45604c333b7ee8f5398410145445550fa6c8f581e841a9a0"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/functional-test", "2a890366e25c1242ada25b9071826468a8a150661c4558b874be007b6fbfb5f9"], ["refs/heads/main", "2a890366e25c1242ada25b9071826468a8a150661c4558b874be007b6fbfb5f9"], ["refs/remotes/origin/functional-test", "2a890366e25c1242ada25b9071826468a8a150661c4558b874be007b6fbfb5f9"]]}
+ok {"git_state": ["HEAD", "config", "index"]}
+ok {"argv": ["<ROOT>/p/bin/codex", "exec", "--strict-config", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]", "-c", "model=\"gpt-6.1-sol\"", "-c", "model_reasoning_effort=\"high\"", "-c", "service_tier=\"default\"", "-c", "approval_policy=\"never\"", "-c", "projects={\"<ROOT>/rt/functional/job1/tree\"={trust_level=\"untrusted\"}}", "-c", "skills.bundled.enabled=false", "-c", "default_permissions=\"tester\"", "-c", "shell_environment_policy.inherit=\"none\"", "-c", "shell_environment_policy.set={PATH=\"<ROOT>/rt/functional/job1/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/functional/job1/home\", TMPDIR=\"<ROOT>/rt/functional/job1/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\"}", "-C", "<ROOT>/rt/functional/job1/tree", "--ignore-rules", "--color", "never", "-o", "<ROOT>/rt/functional/job1/verdict.md", "-"]}
+ok {"config": ["# Written by the Controller for one tester job; never edited.", "# Known limit: the composed configuration is read by the app-server just before the launch, so a layer that changes in that window, or a setting only exec composes differently, is not seen.", "model_provider = \"openai\"", "project_root_markers = [\".git\"]", "default_permissions = \"tester\"", "[permissions.tester.filesystem]", "\":minimal\" = \"read\"", "\"<ROOT>/opt/controller\" = \"read\"", "\"<ROOT>/p/bin\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex/bin\" = \"read\"", "\"<ROOT>/py\" = \"read\"", "\"<ROOT>/py/bin\" = \"read\"", "\"<ROOT>/rt/functional/job1/bin\" = \"read\"", "\"<ROOT>/rt/functional/job1/scratch\" = \"write\"", "\"<ROOT>/rt/functional/job1/tree\" = \"read\"", "\"<ROOT>/sys/usr\" = \"read\"", "[permissions.tester.network]", "enabled = false", ""]}
+== ["sh", "cd rt/functional/job1; find . -path ./tree/.git -prune -o -path ./scratch/origin.git -prune -o -path ./check.git -prune -o -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok " d 755 "
+ok "ITEM f 644 "
+ok "bin d 755 "
+ok "bin/claude f 755 "
+ok "bin/codex f 755 "
+ok "bin/gh f 755 "
+ok "bin/ssh f 755 "
+ok "codex-home d 755 "
+ok "codex-home/auth.json f 600 "
+ok "codex-home/config.toml f 600 "
+ok "codex-home/sessions d 755 "
+ok "home d 755 "
+ok "scratch d 755 "
+ok "scratch/fake-logs d 755 "
+ok "scratch/out d 755 "
+ok "scratch/tmp d 755 "
+ok "scratch/writable d 755 "
+ok "scratch/writable/build d 755 "
+ok "tmp d 755 "
+ok "tree d 755 "
+ok "tree/.gitignore f 644 "
+ok "tree/build l 777 <ROOT>/rt/functional/job1/scratch/writable/build"
+ok "tree/docs d 755 "
+ok "tree/docs/ACTIVE_MILESTONE.md f 644 "
+ok "tree/link l 777 src"
+ok "tree/src d 755 "
+ok "tree/src/app.py f 644 "
+ok "tree/tool.sh f 755 "
+ok ""
+== ["sh", "cat rt/functional/job1/ITEM; cat rt/functional/job1/tree/src/app.py; cd rt/functional/job1; git -C tree remote get-url origin; git -C tree status --porcelain; git -C tree rev-parse HEAD; git -C tree branch; git -C scratch/origin.git for-each-ref; git -C check.git rev-parse --is-bare-reposito
+ok "item-1print(1)"
+ok "<ROOT>/rt/functional/job1/scratch/origin.git"
+ok "20fed280a180af74add1a0f36b75a3a3cff12997"
+ok "* functional-test"
+ok "  main"
+ok "20fed280a180af74add1a0f36b75a3a3cff12997 commit\trefs/heads/functional-test"
+ok "true"
+ok "# *~"
+ok "/build"
+ok ""
+== ["bridge_bound", "b"]
+ok []
+== ["kept_sandboxes", "<ROOT>/rt", "item-1"]
+ok ["job1"]
+== ["kept_sandboxes", "<ROOT>/rt", "other"]
+ok []
+== ["bridge_prompt", "b", [["flow-1", "A", "Run the version command."], ["flow-2", "B", "Run the build."]], 900]
+ok "You are an independent functional tester. Run each flow of the checklist below against the repository clone, judge it, and report the result of every flow."
+ok ""
+ok "Clone (read-only): <ROOT>/rt/functional/job1/tree"
+ok "Tested head: HEAD"
+ok "Checklist blob: faeee056290f54358f543702356832742a1a4353"
+ok "Output folder (writable): <ROOT>/rt/functional/job1/scratch/out"
+ok "Time limit: 900 seconds for the whole run."
+ok ""
+ok "## Sandbox limits"
+ok ""
+ok "- no network access and no connection to a host socket"
+ok "- no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run"
+ok "- no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs"
+ok "- a `PATH` of the sandbox's `bin/` and the system directories, with no other tool"
+ok "- the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted"
+ok "- reads are limited to the clone, the system and install directories and the sandbox's own files: nothing of the operator's home, environment or credentials is readable"
+ok "- the product clone is read-only: no flow may write inside it, except the writable locations listed"
+ok "- a writable location in the clone is a link to a folder in the scratch area: a tool that deletes and recreates the linked folder (`shutil.rmtree('build')`, `rm -rf build`) or a write through the link that is refused is a sandbox limit (`environment`), not a product `defect`"
+ok "- writes go to the scratch area only, which holds the output folder and `TMPDIR`; `HOME` is not writable and not a readable location, so a flow that needs a writable home sets `HOME` inside `TMPDIR`"
+ok ""
+ok "Writable locations in the clone root, each a link to a folder outside the clone: build/"
+ok "Refused as writable locations (so a flow that writes there is `environment`): `*.pyc` (a glob); `!keep` (a negation); `notes.log` (a file pattern, not a directory (no trailing slash))"
+ok ""
+ok "## Rules"
+ok ""
+ok "- Use only the shell. Write `RESULTS.json` and the logs with shell redirection, inside the output folder."
+ok "- Any copy of the clone (for example to build or install) is made from the clone unchanged, with `cp -a`, under your `TMPDIR`. A writable location in the clone is a link, and a copy of it would share the clone's folder: right after `cp -a <clone> <copy>`, replace each of them in the copy with an empty directory that holds what the clone's folder holds, `rm <copy>/<name> && mkdir <copy>/<name> && cp -a <clone>/<name>/. <copy>/<name>/`, so two copies never meet in one folder. No flow edits product source, the checklist or anything under `.git`. A copy that is edited, except by that step, is a tester fault."
+ok "- Never choose flow ids: use exactly the ids below. A flow the sandbox cannot run is `failed` with `reason` `environment`, never `defect`, and its summary names what was missing."
+ok ""
+ok "## Result format"
+ok ""
+ok "Write `RESULTS.json` in the output folder: a JSON list with at most one entry per flow:"
+ok "`{\"flow_id\": \"flow-1\", \"status\": \"passed\" | \"failed\", \"summary\": \"...\", \"log\": \"flow-1.log\"}`."
+ok "`log` is the name of a file you wrote in the output folder, never a symlink. A `failed` entry also carries `reason`: `defect` (the product did not behave as the flow expects) or `environment` (the flow could not be run or judged in the sandbox). A `passed` entry carries no `reason`."
+ok ""
+ok "## Flows"
+ok ""
+ok "### flow-1 (checklist label A)"
+ok ""
+ok "Run the version command."
+ok ""
+ok "### flow-2 (checklist label B)"
+ok ""
+ok "Run the build."
+ok ""
+== ["build_bridge", "b2", "c", "item \u00e9", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {"model": "m", "effort": "low"}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt",
+ok {"work_item_id": "item \u00e9"}
+ok {"head": "HEAD"}
+ok {"clone": "<ROOT>/rt2/functional/job2/tree"}
+ok {"origin": "<ROOT>/rt2/functional/job2/scratch/origin.git"}
+ok {"out": "<ROOT>/rt2/functional/job2/scratch/out"}
+ok {"writable_dir": "<ROOT>/rt2/functional/job2/scratch/writable"}
+ok {"check_dir": "<ROOT>/rt2/functional/job2/check.git"}
+ok {"writable": ["build"]}
+ok {"writable_links": [["build", "<ROOT>/rt2/functional/job2/scratch/writable/build"]]}
+ok {"refused": [["*.pyc", "a glob"], ["!keep", "a negation"], ["notes.log", "a file pattern, not a directory (no trailing slash)"]]}
+ok {"refs": [["HEAD", "760f0d5e6b6f625e45604c333b7ee8f5398410145445550fa6c8f581e841a9a0"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/functional-test", "2a890366e25c1242ada25b9071826468a8a150661c4558b874be007b6fbfb5f9"], ["refs/heads/main", "2a890366e25c1242ada25b9071826468a8a150661c4558b874be007b6fbfb5f9"], ["refs/remotes/origin/functional-test", "2a890366e25c1242ada25b9071826468a8a150661c4558b874be007b6fbfb5f9"]]}
+ok {"git_state": ["HEAD", "config", "index"]}
+ok {"argv": ["<ROOT>/p/bin/codex", "exec", "--strict-config", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]", "-c", "model=\"m\"", "-c", "model_reasoning_effort=\"low\"", "-c", "service_tier=\"default\"", "-c", "approval_policy=\"never\"", "-c", "projects={\"<ROOT>/rt2/functional/job2/tree\"={trust_level=\"untrusted\"}}", "-c", "skills.bundled.enabled=false", "-c", "default_permissions=\"tester\"", "-c", "shell_environment_policy.inherit=\"none\"", "-c", "shell_environment_policy.set={PATH=\"<ROOT>/rt2/functional/job2/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt2/functional/job2/home\", TMPDIR=\"<ROOT>/rt2/functional/job2/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\"}", "-C", "<ROOT>/rt2/functional/job2/tree", "--ignore-rules", "--color", "never", "-o", "<ROOT>/rt2/functional/job2/verdict.md", "-"]}
+ok {"config": ["# Written by the Controller for one tester job; never edited.", "# Known limit: the composed configuration is read by the app-server just before the launch, so a layer that changes in that window, or a setting only exec composes differently, is not seen.", "model_provider = \"openai\"", "project_root_markers = [\".git\"]", "default_permissions = \"tester\"", "[permissions.tester.filesystem]", "\":minimal\" = \"read\"", "\"<ROOT>/opt\" = \"read\"", "\"<ROOT>/opt/controller\" = \"read\"", "\"<ROOT>/p/bin\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex/bin\" = \"read\"", "\"<ROOT>/py\" = \"read\"", "\"<ROOT>/py/bin\" = \"read\"", "\"<ROOT>/rt2/functional/job2/bin\" = \"read\"", "\"<ROOT>/rt2/functional/job2/scratch\" = \"write\"", "\"<ROOT>/rt2/functional/job2/tree\" = \"read\"", "\"<ROOT>/sys/usr\" = \"read\"", "[permissions.tester.network]", "enabled = false", ""]}
+== ["sh", "cat rt2/functional/job2/ITEM || true"]
+ok "item \u00e9"
+== ["bridge_bound", "b2"]
+ok []
+== ["sh", "mkdir -p plain/src plain/docs; cd plain; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf '%s' '' > .gitignore; echo 'print(1)' > src/app.py; echo '#!/bin/sh' > tool.sh; chmod 755 tool.sh; ln -s src link;  git
+ok "a17aba7d14e76c94845d6f4062cb4c908d26d644"
+ok ""
+== ["capture_candidate", "p", "<ROOT>/plain", "HEAD"]
+ok {"head": "HEAD", "branch": "functional-test", "root_gitignore": "", "checklist_blob": "faeee056290f54358f543702356832742a1a4353", "manifest": [[".gitignore", "100644", 0, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", null], ["docs/ACTIVE_MILESTONE.md", "100644", 53, "d79f10e62a13989b374f25b4e1e76e60d07459292f425b55cfa228132b6e1845", "faeee056290f54358f543702356832742a1a4353", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_bridge", "b3", "p", "item-1", {"operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/py/bin/python3", "prefixes": ["<ROOT>/py", "<ROOT>/py"], "package_parent": "<ROOT>/opt", "inherited": {}, "real_home": "<R
+ok {"work_item_id": "item-1"}
+ok {"head": "HEAD"}
+ok {"clone": "<ROOT>/rt/functional/job3/tree"}
+ok {"origin": "<ROOT>/rt/functional/job3/scratch/origin.git"}
+ok {"out": "<ROOT>/rt/functional/job3/scratch/out"}
+ok {"writable_dir": "<ROOT>/rt/functional/job3/scratch/writable"}
+ok {"check_dir": "<ROOT>/rt/functional/job3/check.git"}
+ok {"writable": []}
+ok {"writable_links": []}
+ok {"refused": []}
+ok {"refs": [["HEAD", "760f0d5e6b6f625e45604c333b7ee8f5398410145445550fa6c8f581e841a9a0"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/functional-test", "769bcdf325af2f94cb7ba89b38ce6b1c93bad06a33cfe8bb72444df96dc34765"], ["refs/heads/main", "769bcdf325af2f94cb7ba89b38ce6b1c93bad06a33cfe8bb72444df96dc34765"], ["refs/remotes/origin/functional-test", "769bcdf325af2f94cb7ba89b38ce6b1c93bad06a33cfe8bb72444df96dc34765"]]}
+ok {"git_state": ["HEAD", "config", "index"]}
+ok {"argv": ["<ROOT>/p/bin/codex", "exec", "--strict-config", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]", "-c", "model=\"gpt-6.1-sol\"", "-c", "model_reasoning_effort=\"high\"", "-c", "service_tier=\"default\"", "-c", "approval_policy=\"never\"", "-c", "projects={\"<ROOT>/rt/functional/job3/tree\"={trust_level=\"untrusted\"}}", "-c", "skills.bundled.enabled=false", "-c", "default_permissions=\"tester\"", "-c", "shell_environment_policy.inherit=\"none\"", "-c", "shell_environment_policy.set={PATH=\"<ROOT>/rt/functional/job3/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/functional/job3/home\", TMPDIR=\"<ROOT>/rt/functional/job3/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\"}", "-C", "<ROOT>/rt/functional/job3/tree", "--ignore-rules", "--color", "never", "-o", "<ROOT>/rt/functional/job3/verdict.md", "-"]}
+ok {"config": ["# Written by the Controller for one tester job; never edited.", "# Known limit: the composed configuration is read by the app-server just before the launch, so a layer that changes in that window, or a setting only exec composes differently, is not seen.", "model_provider = \"openai\"", "project_root_markers = [\".git\"]", "default_permissions = \"tester\"", "[permissions.tester.filesystem]", "\":minimal\" = \"read\"", "\"<ROOT>/opt/controller\" = \"read\"", "\"<ROOT>/p/bin\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex/bin\" = \"read\"", "\"<ROOT>/py\" = \"read\"", "\"<ROOT>/py/bin\" = \"read\"", "\"<ROOT>/rt/functional/job3/bin\" = \"read\"", "\"<ROOT>/rt/functional/job3/scratch\" = \"write\"", "\"<ROOT>/rt/functional/job3/tree\" = \"read\"", "\"<ROOT>/sys/usr\" = \"read\"", "[permissions.tester.network]", "enabled = false", ""]}
+== ["bridge_prompt", "b3", [["flow-1", "A", "Run."]], 5]
+ok "You are an independent functional tester. Run each flow of the checklist below against the repository clone, judge it, and report the result of every flow."
+ok ""
+ok "Clone (read-only): <ROOT>/rt/functional/job3/tree"
+ok "Tested head: HEAD"
+ok "Checklist blob: faeee056290f54358f543702356832742a1a4353"
+ok "Output folder (writable): <ROOT>/rt/functional/job3/scratch/out"
+ok "Time limit: 5 seconds for the whole run."
+ok ""
+ok "## Sandbox limits"
+ok ""
+ok "- no network access and no connection to a host socket"
+ok "- no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run"
+ok "- no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs"
+ok "- a `PATH` of the sandbox's `bin/` and the system directories, with no other tool"
+ok "- the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted"
+ok "- reads are limited to the clone, the system and install directories and the sandbox's own files: nothing of the operator's home, environment or credentials is readable"
+ok "- the product clone is read-only: no flow may write inside it, except the writable locations listed"
+ok "- a writable location in the clone is a link to a folder in the scratch area: a tool that deletes and recreates the linked folder (`shutil.rmtree('build')`, `rm -rf build`) or a write through the link that is refused is a sandbox limit (`environment`), not a product `defect`"
+ok "- writes go to the scratch area only, which holds the output folder and `TMPDIR`; `HOME` is not writable and not a readable location, so a flow that needs a writable home sets `HOME` inside `TMPDIR`"
+ok ""
+ok "Writable locations in the clone root, each a link to a folder outside the clone: none"
+ok "Refused as writable locations (so a flow that writes there is `environment`): none"
+ok ""
+ok "## Rules"
+ok ""
+ok "- Use only the shell. Write `RESULTS.json` and the logs with shell redirection, inside the output folder."
+ok "- Any copy of the clone (for example to build or install) is made from the clone unchanged, with `cp -a`, under your `TMPDIR`. A writable location in the clone is a link, and a copy of it would share the clone's folder: right after `cp -a <clone> <copy>`, replace each of them in the copy with an empty directory that holds what the clone's folder holds, `rm <copy>/<name> && mkdir <copy>/<name> && cp -a <clone>/<name>/. <copy>/<name>/`, so two copies never meet in one folder. No flow edits product source, the checklist or anything under `.git`. A copy that is edited, except by that step, is a tester fault."
+ok "- Never choose flow ids: use exactly the ids below. A flow the sandbox cannot run is `failed` with `reason` `environment`, never `defect`, and its summary names what was missing."
+ok ""
+ok "## Result format"
+ok ""
+ok "Write `RESULTS.json` in the output folder: a JSON list with at most one entry per flow:"
+ok "`{\"flow_id\": \"flow-1\", \"status\": \"passed\" | \"failed\", \"summary\": \"...\", \"log\": \"flow-1.log\"}`."
+ok "`log` is the name of a file you wrote in the output folder, never a symlink. A `failed` entry also carries `reason`: `defect` (the product did not behave as the flow expects) or `environment` (the flow could not be run or judged in the sandbox). A `passed` entry carries no `reason`."
+ok ""
+ok "## Flows"
+ok ""
+ok "### flow-1 (checklist label A)"
+ok ""
+ok "Run."
+ok ""
+== ["bridge_bound", "b3"]
+ok []
+== ["remove_sandbox", "<ROOT>/rt", "job1"]
+ok "removed"
+== ["kept_sandboxes", "<ROOT>/rt", "item-1"]
+ok ["job3"]
+== ["sh", "ls rt/functional"]
+ok "job3"
+ok ""

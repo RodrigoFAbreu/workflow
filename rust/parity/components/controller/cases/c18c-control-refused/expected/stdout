@@ -1,0 +1,454 @@
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/app.py; git add -A; git commit -q -m one; git init -q --bar
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "cp fake/mcp.txt mcp; printf 'zz   enabled   stdio\\n' > fake/mcp.txt"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`mcp list` reports configured servers", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok ""
+== ["sh", "mv mcp fake/mcp.txt"]
+ok ""
+== ["sh", "cp fake/features.txt features; printf 'browser_use  stable  true\\n' > fake/features.txt"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the feature 'browser_use' is enabled and is not allowlisted", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok ""
+== ["sh", "mv features fake/features.txt"]
+ok ""
+== ["sh", "cp fake/composed.json composed; sed -i 's/\"approval_policy\": \"never\"/\"approval_policy\": \"on-request\"/' fake/composed.json"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the composed configuration sets approval_policy to 'on-request', expected 'never'", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "echo '{\"id\": 2, \"result\": {}}' > fake/composed.json"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the composed configuration is not a config/read result with layers", "evidence": {"cause": "enforcement"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "mv composed fake/composed.json"]
+ok ""
+== ["launch", {"on_spawn": {"error": "at the start"}}]
+ok ended {"raised": "ValueError: at the start"}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["launch", {"on_spawn": {"interrupt": true}}]
+ok ended {"raised": "KeyboardInterrupt: "}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["launch", {"on_spawn": {"sh": "mv <ROOT>/op/codex <ROOT>/op/gone; mkdir <ROOT>/op/codex; mkdir <ROOT>/op/codex/auth.json"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "All flows ran."
+  telemetry: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "rm -r op/codex; mv op/gone op/codex"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "echo '{\"token\": 1}' > <ROOT>/rt/functional/job1/codex-home/auth.json; chmod 500 <ROOT>/op/codex"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "missing"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "All flows ran."
+  telemetry: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "chmod 700 op/codex; cat op/codex/auth.json"]
+ok "{\"token\": \"secret\"}"
+== ["launch", {"on_spawn": {"sh": "mv <ROOT>/repo <ROOT>/away", "error": "with no repository"}}]
+ok ended {"raised": "ValueError: with no repository"}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "mv away repo"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "mv <ROOT>/repo <ROOT>/away"}}]
+ok ended {"refused": {"class": "GitOperationError", "code": "GIT_OPERATION_FAILED", "message": "git --no-optional-locks failed (exit 128): fatal: cannot change to '<ROOT>/repo': No such file or directory", "evidence": {"argv": ["git", "-C", "<ROOT>/repo", "--no-optional-locks", "-c", "core.fsmonitor=false", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: cannot change to '<ROOT>/repo': No such file or directory"}}}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "All flows ran."
+  telemetry: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "mv away repo"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "rm -f <ROOT>/rt/reviews/codex-auth.lock; mkdir -p <ROOT>/rt/reviews/codex-auth.lock"}}]
+ok ended {"raised": "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/reviews/codex-auth.lock'"}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["launch", {"on_spawn": {"sh": "mv <ROOT>/repo <ROOT>/away"}}]
+ok ended {"raised": "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/reviews/codex-auth.lock'"}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "rmdir rt/reviews/codex-auth.lock; mv away repo"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "cd <ROOT>/rt; mv functional away; ln -s away functional", "error": "first"}}]
+ok ended {"raised": "ValueError: first"}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "ls rt/away/job1; rm -r rt/functional rt/away"]
+ok "ITEM"
+ok "bin"
+ok "check.git"
+ok "codex-home"
+ok "home"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok ""
+== ["launch", {"on_spawn": {"sh": "cd <ROOT>/rt; mv functional away; ln -s away functional"}}]
+ok ended {"refused": {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to remove <ROOT>/rt/functional/job1/codex-home/auth.json -- <ROOT>/rt/functional is a symbolic link", "evidence": {"path": "<ROOT>/rt/functional/job1/codex-home/auth.json", "root": "<ROOT>/rt", "link": "<ROOT>/rt/functional"}}}, called back 1
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "rm -r rt/functional rt/away"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "echo [] > <ROOT>/rt/functional/job1/codex-home/auth.json"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "invalid"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "All flows ran."
+  telemetry: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; grep -v exec fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "All flows ran."
+  telemetry: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "job1"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok ""
