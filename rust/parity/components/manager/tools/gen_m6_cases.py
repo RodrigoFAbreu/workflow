@@ -92,7 +92,8 @@ def versions():
         case(f"version-{label}", "versions", a, b)
     for label, name in (("plain", "1.2.3"), ("zero", "0.0.0"), ("leading-zero", "01.2.3"), ("two-parts", "1.2"),
                         ("four-parts", "1.2.3.4"), ("newline", "1.2.3\n"), ("other-digits", "\u0661.2.3"),
-                        ("null", None), ("integer", 5), ("text", "latest"), ("empty-part", "1..3"), ("empty", "")):
+                        ("null", None), ("integer", 5), ("text", "latest"), ("empty-part", "1..3"), ("empty", ""),
+                        ("parent", "../escaped"), ("bool", True), ("trailing-space", "1.2.3 ")):
         case(f"recorded-release-{label}", "recorded_release", name)
         case(f"strict-version-{label}", "is_strict_version", name)
 
@@ -487,6 +488,12 @@ def git_facts():
                               ("empty", "remote.origin.promisor", "")):
         read(f"partial-{label}", base + [["git", "t", "config", key, value]])
         case(f"detect-partial-{label}", "detect_partial_clone", "t", world=base + [["git", "t", "config", key, value]])
+    # Which Git commands run: no status and no log of a partial clone, nor when the detection fails.
+    partial = base + [["git", "t", "config", "extensions.partialClone", "origin"]]
+    case("read-partial-git-calls", "read_repository", "t", world=partial + stand_in(log=True), log=True)
+    for label, reply in (("failed", {"exit": 128}), ("timed-out", {"sleep": 12})):
+        case(f"read-partial-detection-{label}-git-calls", "read_repository", "t", log=True,
+             world=base + stand_in(answer("extensions.partialClone", **reply), log=True))
     case("detect-partial-no", "detect_partial_clone", "t", world=base)
     case("detect-partial-no-repository", "detect_partial_clone", "t", world=[["mkdir", "t"]])
 
