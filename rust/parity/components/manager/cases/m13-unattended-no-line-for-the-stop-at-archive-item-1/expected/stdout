@@ -1,0 +1,7 @@
+retention cleanup: running plan 891c213422d2 (mode cleanup, policy a3893dbe0ef9), 2 items
+  1. item-1: stopped at archive (busy): it is busy
+     next step (the engine's): wait
+  2. item-2: not attempted
+retention cleanup: stopped after 0 of 2 items; item-1 was not archived and its folder is untouched (a `.item-1.partial` may remain in the archive store if the script was stopped); nothing was committed or needs committing
+retention cleanup: the audit line for this stop could not be written (the audit file cannot be written: File too large); the audit file is /cwd/user/.local/state/workflow-manager/retention-audit.jsonl
+  audit: /cwd/user/.local/state/workflow-manager/retention-audit.jsonl

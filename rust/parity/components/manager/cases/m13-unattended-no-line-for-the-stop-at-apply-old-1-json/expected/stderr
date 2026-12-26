@@ -1,0 +1,11 @@
+warning: re-init: ignored --initial-branch=main
+warning: re-init: ignored --initial-branch=main
+workflow-manager: using release 91.0.0, discovered from dir:/cwd/source: this Manager has no pin for it
+retention cleanup: running plan 891c213422d2 (mode cleanup, policy a3893dbe0ef9), 2 items
+  1. item-1: archived 2 MiB, verified, removed
+  2. item-2: archived 2 MiB, verified, removed
+retention cleanup: done, 2 of 2 items archived and removed; Git is unchanged (the review folders were untracked)
+retention prune: the audit line for this stop could not be written (the audit file cannot be written: File too large); the audit file is /cwd/user/.local/state/workflow-manager/retention-audit.jsonl
+retention prune: stopped after 0 of 2 archives; old-1: the engine refused the apply for old-1 (busy): it is busy
+error: retention prune: old-1: the engine refused the apply for old-1 (busy): it is busy
+next: wait

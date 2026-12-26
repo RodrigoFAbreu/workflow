@@ -1,0 +1,48 @@
+{
+  "kind": "retention_cleanup_run",
+  "schema_version": 1,
+  "repository": "/cwd/target",
+  "run_id": "<run-1>",
+  "policy_digest": "8b31a93ae64c07d30813aa0c1f72116b8352f4c2ce2a0038edfaecf6f4c943df",
+  "plan_digest": null,
+  "outcome": "nothing-to-do",
+  "items": [],
+  "done": 0,
+  "total": 0,
+  "stopped": null,
+  "thresholds_reached": [],
+  "exit_code": 0,
+  "audit": {
+    "path": "/cwd/user/.local/state/workflow-manager/retention-audit.jsonl",
+    "lines_written": 2,
+    "error": null
+  },
+  "prune": {
+    "enabled": true,
+    "outcome": "done",
+    "ttl_days": 30,
+    "max_per_run": 5,
+    "plan_digest": "5be74577b1a078579e0ea5524e77a263b3f552c2ca950400711b8b32da147e36",
+    "ids": [
+      "moved"
+    ],
+    "results": [
+      {
+        "id": "moved",
+        "result": "done",
+        "engine_code": null,
+        "error": null
+      }
+    ],
+    "skipped": [
+      {
+        "id": "kept",
+        "reason": "review-folder-present"
+      },
+      {
+        "id": "Bad",
+        "reason": "unacceptable-id"
+      }
+    ]
+  }
+}

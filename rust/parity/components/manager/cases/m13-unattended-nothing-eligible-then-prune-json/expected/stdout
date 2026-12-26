@@ -1,0 +1,48 @@
+{
+  "kind": "retention_cleanup_run",
+  "schema_version": 1,
+  "repository": "/cwd/target",
+  "run_id": "<run-1>",
+  "policy_digest": "a3893dbe0ef923110cf8f771a575c9ddad44e68ebea353ec710933403f4f0a98",
+  "plan_digest": "f374092a7db6861ccc18d49b76bb1610455292743f714f2a22feaf56641b011d",
+  "outcome": "nothing-eligible",
+  "items": [],
+  "done": 0,
+  "total": 0,
+  "stopped": null,
+  "thresholds_reached": [
+    "finished_items"
+  ],
+  "exit_code": 0,
+  "audit": {
+    "path": "/cwd/user/.local/state/workflow-manager/retention-audit.jsonl",
+    "lines_written": 4,
+    "error": null
+  },
+  "prune": {
+    "enabled": true,
+    "outcome": "done",
+    "ttl_days": 30,
+    "max_per_run": 5,
+    "plan_digest": "abff0f2f8f335e251cf7794e35782577a9a108c68bf3af4dd22363e55be2bb19",
+    "ids": [
+      "old-1",
+      "old-2"
+    ],
+    "results": [
+      {
+        "id": "old-1",
+        "result": "done",
+        "engine_code": null,
+        "error": null
+      },
+      {
+        "id": "old-2",
+        "result": "done",
+        "engine_code": null,
+        "error": null
+      }
+    ],
+    "skipped": []
+  }
+}

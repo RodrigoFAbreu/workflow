@@ -1,0 +1,23 @@
+{
+ "id": "m13-places-home-empty",
+ "kind": "function",
+ "function": {
+  "python": "retention_prune_wrappers.places",
+  "rust_op": "retention_prune.places",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m13_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [],
+ "kwargs": {
+  "world": [
+   [
+    "env",
+    "HOME",
+    ""
+   ]
+  ]
+ }
+}

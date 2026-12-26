@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 use workflow_core::sys_access::{default_action, Signal};
 use workflow_manager::retention_cleanup::{Action, Item, Plan};
 use workflow_manager::retention_policy::digest_of;
-use workflow_manager::retention_run::{run, Call, Event, Report, Settings, Step};
+use workflow_manager::retention_run::{run, Call, Event, Report, Settings, Step, Verdict};
 use workflow_platform::process::{start_launcher_if_asked, Interrupts};
 use workflow_pyvalue::value::loads;
 
@@ -344,7 +344,7 @@ fn a_ctrl_c_after_a_step_succeeded(scratch: &Scratch, interrupts: &Interrupts) {
         .enumerate()
     {
         let mut observer = |event: &Event| {
-            if event.item_id == "a" && event.step == Step::Call(at) && event.result == "ok" {
+            if event.item_id == "a" && event.step == Step::Call(at) && event.result == Verdict::Ok {
                 ctrl_c();
             }
             Ok(())

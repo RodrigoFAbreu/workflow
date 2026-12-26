@@ -30,6 +30,10 @@ harness = false
 name = "retention_run"
 harness = false
 
+[[test]]
+name = "retention_prune"
+harness = false
+
 [dependencies]
 workflow-core = { path = "../workflow-core" }
 workflow-platform = { path = "../workflow-platform" }

@@ -3,17 +3,46 @@
 
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::process::{Command, Output, Stdio};
+use std::time::{Duration, Instant};
+
+use workflow_pyvalue::value::{loads, Value};
 
 use workflow_manager::release::{CLAUDE_TEMPLATE, GITIGNORE_TEMPLATE, STATE_TEMPLATES};
 
 #[path = "../../workflow-core/tests/frozen/mod.rs"]
 mod frozen;
 
-/// Started as the release's script: the real one, with the answers of its two seams.
+/// Started as the release's script: the real one, with the answers of its two seams. The file
+/// `hook` in the home names one call, and what comes before it: a shell command, or `hang`, which
+/// waits for SIGTERM and then says in `ended` who ended and whether it still had its file.
 const DRIVER: &str = r#"import json
+import os
+import signal
+import subprocess
 import sys
+import time
 from pathlib import Path
+
+HOME = Path(os.environ["HOME"])
+
+
+def ending(*_):
+    time.sleep(0.5)
+    (HOME / "ended").write_text(f"{os.getpid()} {os.path.isfile(__file__)}")
+    sys.exit(0)
+
+
+if (HOME / "hook").exists():
+    wanted, _, action = (HOME / "hook").read_text().partition("\n")
+    call = sys.argv[1] + (" --apply" if "--apply" in sys.argv else "")
+    if wanted == call and action == "hang":
+        signal.signal(signal.SIGTERM, ending)
+        (HOME / "hangs").touch()
+        while True:
+            time.sleep(1)
+    elif wanted == call:
+        subprocess.run(["/bin/sh", "-ec", action], cwd=HOME, check=True)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "engine"))
 sys.modules.pop("workflow_retention", None)
@@ -34,6 +63,8 @@ sys.exit(workflow_retention.main(sys.argv[1:], run=run, resolve=resolve))
 "#;
 const VERSION: &str = "2.30.0";
 const POLICY: &str = r#"{"schema_version":1,"mode":"cleanup","thresholds":{"finished_items":3}}"#;
+const UNATTENDED: &str = r#"{"schema_version":1,"mode":"cleanup","thresholds":{"finished_items":2},
+    "unattended":{"cleanup":true,"prune":true,"keep_recent":3,"ttl_days":30,"prune_max_per_run":5}}"#;
 const NO_PINS: &str = r#"{"schema_version":1,"repository":"a/b","releases":{}}"#;
 const ITEMS: u32 = 7;
 
@@ -78,6 +109,10 @@ impl Scratch {
     /// The release as a source holds it, and the repository `target` with an adopted policy and
     /// finished items. `origin` is its remote.
     fn new(name: &str, origin: Option<&str>) -> Scratch {
+        Scratch::with_policy(name, origin, POLICY)
+    }
+
+    fn with_policy(name: &str, origin: Option<&str>, policy: &str) -> Scratch {
         let folder = std::env::temp_dir().join(format!("wm-engine-{name}-{}", std::process::id()));
         fs::create_dir(&folder).unwrap();
         let scratch = Scratch(folder);
@@ -105,9 +140,10 @@ impl Scratch {
             items.join(",")
         );
         scratch.put("target/docs/ai-workflow/WORKFLOW_STATE.json", &state);
-        scratch.put("target/.workflow-manager/retention-policy.json", POLICY);
+        scratch.put("target/.workflow-manager/retention-policy.json", policy);
         let preview = scratch.good(&["adopt-retention-policy", "target"]);
-        let sentence = preview.lines().last().unwrap().trim();
+        let mut lines = preview.lines().map(str::trim);
+        let sentence = lines.rfind(|line| line.starts_with("Adopt the ")).unwrap();
         scratch.good(&["adopt-retention-policy", "target", "--confirm", sentence]);
         if let Some(origin) = origin {
             sh(
@@ -115,9 +151,9 @@ impl Scratch {
                 &scratch.0,
             );
         }
-        let commit =
-            "git -C target add -A; git -C target -c user.name=t -c user.email=t@example.com \
-                      commit -q -m state";
+        let commit = "git -C target add -A; \
+                      git -C target -c maintenance.auto=false -c gc.auto=0 \
+                      -c user.name=t -c user.email=t@example.com commit -q -m state";
         sh(commit, &scratch.0);
         scratch
     }
@@ -175,16 +211,48 @@ impl Scratch {
     }
 
     fn manager(&self, arguments: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_workflow-manager-parity-cli"))
+        self.command(arguments).output().unwrap()
+    }
+
+    fn command(&self, arguments: &[&str]) -> Command {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_workflow-manager-parity-cli"));
+        command
             .args(["--pins", "pins.json"])
             .args(["--release-source", "source", "--release-cache", "cache"])
             .args(arguments)
             .current_dir(&self.0)
             .env("HOME", self.0.join("home"))
             .env_remove("XDG_STATE_HOME")
-            .env_remove("WORKFLOW_MANAGER_PINNED_ONLY")
-            .output()
-            .unwrap()
+            .env_remove("WORKFLOW_MANAGER_PINNED_ONLY");
+        command
+    }
+
+    /// The archives in the store.
+    fn stored(&self) -> Vec<String> {
+        let mut names = self.names(STORE);
+        names.retain(|name| name.ends_with(".tar.zst"));
+        names
+    }
+
+    fn make_old(&self, item: &str, days: u32) {
+        sh(
+            &format!("touch -c -d '{days} days ago' '{STORE}/{item}.tar.zst'"),
+            &self.0,
+        );
+    }
+
+    /// The step, the result and the item of each audit line.
+    fn audit(&self) -> Vec<[String; 3]> {
+        let path = "home/.local/state/workflow-manager/retention-audit.jsonl";
+        let text = fs::read_to_string(self.0.join(path)).unwrap();
+        let line = |line: &str| {
+            let line = loads(line).unwrap();
+            ["step", "result", "item_id"].map(|key| match line.get(key) {
+                Some(Value::Str(text)) => text.clone(),
+                _ => "-".to_owned(),
+            })
+        };
+        text.lines().map(line).collect()
     }
 
     fn good(&self, arguments: &[&str]) -> String {
@@ -308,23 +376,146 @@ fn it_refuses_for_want_of_an_origin() {
     assert!(said.contains("error: repository_unknown: "), "{said}");
 }
 
-/// It is refused before the target is looked at, but after the check of the arguments.
+const RUN: [&str; 3] = ["retention-cleanup", "target", "--unattended"];
+
+fn lines(audit: &[[String; 3]]) -> Vec<String> {
+    audit.iter().map(|line| line.join(" ")).collect()
+}
+
 #[test]
-fn the_unattended_run_is_not_ported_yet() {
-    let folder = std::env::temp_dir().join(format!("wm-engine-none-{}", std::process::id()));
-    fs::create_dir(&folder).unwrap();
-    let scratch = Scratch(folder);
-    scratch.put("pins.json", NO_PINS);
-    let done = scratch.manager(&["retention-cleanup", "absent", "--unattended"]);
-    assert_eq!(done.status.code(), Some(70), "{done:?}");
-    assert!(done.stdout.is_empty());
-    let confirmed = [
-        "retention-cleanup",
-        "absent",
-        "--unattended",
-        "--confirm",
-        "x",
-    ];
-    assert_eq!(scratch.manager(&confirmed).status.code(), Some(2));
-    assert_eq!(scratch.names("."), ["pins.json"]);
+fn it_cleans_and_prunes_unattended() {
+    if let Some(why) = missing() {
+        eprintln!("skipped: {why}");
+        return;
+    }
+    let scratch = Scratch::with_policy("unattended", ORIGIN, UNATTENDED);
+    // Only the release's copy of the script is started, and it loads none of these.
+    let own = "open(__file__ + '.loaded', 'w').close()\n";
+    let argparse = "target/scripts/argparse.py";
+    scratch.put(argparse, own);
+    let before = scratch.git();
+    let done = scratch.good(&RUN);
+    let stored = scratch.stored();
+    assert!(stored.len() > 2, "{done}");
+    let total = format!("done, {0} of {0} items", stored.len());
+    assert!(done.contains(&total), "{done}");
+    assert!(done.contains("retention prune: nothing to prune"), "{done}");
+    let left = scratch.names(REVIEWS);
+    assert_eq!(left.len() + stored.len(), ITEMS as usize);
+    let mut told = vec!["plan started -".to_owned()];
+    for n in 1..=stored.len() {
+        let steps = ["archive", "verify", "remove"];
+        told.extend(steps.map(|step| format!("{step} ok item-{n}")));
+    }
+    assert_eq!(lines(&scratch.audit()), told);
+
+    // The archive that is not old enough stays.
+    scratch.make_old("item-1", 90);
+    scratch.make_old("item-2", 60);
+    scratch.make_old("item-3", 10);
+    let done = scratch.good(&[RUN[0], RUN[1], RUN[2], "--json"]);
+    let document = loads(&done).unwrap();
+    let text = |key: &str| document.get(key).cloned();
+    assert_eq!(text("outcome"), Some(Value::Str("nothing-to-do".into())));
+    let pruned = document.get("prune").unwrap();
+    let ids = ["item-1", "item-2"].map(|id| Value::Str(id.into()));
+    assert_eq!(pruned.get("ids"), Some(&Value::List(ids.to_vec())));
+    assert_eq!(scratch.stored(), &stored[2..]);
+    told.extend(["prune started -", "prune ok item-1", "prune ok item-2"].map(str::to_owned));
+    assert_eq!(lines(&scratch.audit()), told);
+    assert_eq!(scratch.names(REVIEWS), left);
+    assert_eq!(scratch.git(), before);
+    assert!(!scratch.0.join(format!("{argparse}.loaded")).exists());
+}
+
+/// The script looks at each archive again at every call.
+#[test]
+fn an_archive_that_became_young_is_not_pruned() {
+    if let Some(why) = missing() {
+        eprintln!("skipped: {why}");
+        return;
+    }
+    let scratch = Scratch::with_policy("young", ORIGIN, UNATTENDED);
+    scratch.good(&RUN);
+    let stored = scratch.stored();
+    for (item, days) in [("item-1", 90), ("item-2", 60), ("item-3", 40)] {
+        scratch.make_old(item, days);
+    }
+    let touch = |days: u32| {
+        let store = STORE.strip_prefix("home/").unwrap();
+        format!("touch -c -d '{days} days ago' '{store}/item-2.tar.zst'")
+    };
+    let refused = |hook: &str| {
+        scratch.put("home/hook", hook);
+        let done = scratch.manager(&RUN);
+        let said = String::from_utf8(done.stderr).unwrap();
+        assert!(said.contains("not_prunable"), "{said}");
+        (done.status.code(), lines(&scratch.audit()).pop().unwrap())
+    };
+
+    let (code, last) = refused(&format!("prune\n{}", touch(5)));
+    assert_eq!((code, &last[..]), (Some(2), "prune refused -"));
+    assert_eq!(scratch.stored(), stored);
+
+    // Before the first apply: that one succeeds, and the second is refused.
+    scratch.make_old("item-2", 60);
+    let (code, last) = refused(&format!("prune --apply\n{}", touch(5)));
+    assert_eq!((code, &last[..]), (Some(1), "prune failed item-2"));
+    assert_eq!(scratch.stored(), &stored[1..]);
+
+    // Another age that is old enough changes nothing.
+    scratch.make_old("item-2", 60);
+    scratch.put("home/hook", &format!("prune\n{}", touch(45)));
+    scratch.good(&RUN);
+    assert_eq!(scratch.stored(), &stored[3..]);
+}
+
+/// A script that is still ending may read its own file.
+#[test]
+fn the_copy_of_the_script_stays_until_the_script_has_ended() {
+    if let Some(why) = missing() {
+        eprintln!("skipped: {why}");
+        return;
+    }
+    let scratch = Scratch::with_policy("copy", ORIGIN, UNATTENDED);
+    let interrupted = |arguments: &[&str], call: &str| {
+        scratch.put("home/hook", &format!("{call}\nhang"));
+        let mut command = scratch.command(arguments);
+        // Whatever started this program may ignore the signal, but the Manager handles it.
+        let run = command.stdout(Stdio::piped()).stderr(Stdio::piped());
+        let run = run.spawn().unwrap();
+        let end = Instant::now() + Duration::from_secs(60);
+        while !scratch.0.join("home/hangs").exists() {
+            assert!(Instant::now() < end, "{call} was never made");
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        sh(&format!("kill -INT {}", run.id()), &scratch.0);
+        let done = run.wait_with_output().unwrap();
+        let ended = fs::read_to_string(scratch.0.join("home/ended")).unwrap();
+        let (pid, had_its_file) = ended.split_once(' ').unwrap();
+        assert_eq!(had_its_file, "True", "{call}");
+        assert!(!Path::new("/proc").join(pid).exists(), "{call}");
+        sh("rm home/hook home/hangs home/ended", &scratch.0);
+        done.status.code()
+    };
+    let sentence = quoted(&scratch.good(&["retention-cleanup", "target"]));
+    let confirmed = ["retention-cleanup", "target", "--confirm", &sentence];
+    assert_eq!(interrupted(&confirmed, "archive --apply"), Some(1));
+    // Nothing has started, so the Ctrl-C ends the program.
+    let status = ["status", "--retention", "target"];
+    assert_eq!(interrupted(&status, "report"), None);
+    assert_eq!(interrupted(&RUN, "report"), None);
+    for call in ["archive --apply", "remove", "remove --apply"] {
+        assert_eq!(interrupted(&RUN, call), Some(1), "{call}");
+        let last = lines(&scratch.audit()).pop().unwrap();
+        assert!(last.ends_with(" interrupted item-1"), "{last}");
+    }
+    scratch.good(&RUN);
+    let stored = scratch.stored();
+    scratch.make_old("item-1", 90);
+    assert_eq!(interrupted(&RUN, "prune"), Some(2));
+    assert_eq!(interrupted(&RUN, "prune --apply"), Some(1));
+    assert_eq!(scratch.stored(), stored);
+    scratch.good(&RUN);
+    assert_eq!(scratch.stored(), &stored[1..]);
 }

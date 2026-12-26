@@ -1,0 +1,7395 @@
+{
+ "id": "m13-differences-of-a-dry-run",
+ "kind": "function",
+ "function": {
+  "python": "retention_prune_wrappers.differences",
+  "rust_op": "retention_prune.differences",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m13_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     },
+     "new": [
+      1
+     ]
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "c",
+       "name": "c.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "c",
+       "name": "c.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "open",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 31,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "apply",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-remove",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [
+       "a"
+      ],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "item": "finished"
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": null,
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": true,
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": false,
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": 0,
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": 1,
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": 30,
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "__float__": "30.0"
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": "30",
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": "x",
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": [],
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {},
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": [
+     true
+    ],
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": [
+     1
+    ],
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": [
+     null
+    ],
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": [
+     "a"
+    ],
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": [
+     "a",
+     "a"
+    ],
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": [
+     [
+      "a"
+     ]
+    ],
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "a": 1
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "__float__": "nan"
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": "\u001b[31m\n'\"",
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": null,
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": true,
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": false,
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": 0,
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": 1,
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": 30,
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": {
+      "__float__": "30.0"
+     },
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "30",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "x",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": [],
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": {},
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": [
+      true
+     ],
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": [
+      1
+     ],
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": [
+      null
+     ],
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": [
+      "a"
+     ],
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": [
+      "a",
+      "a"
+     ],
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": [
+      [
+       "a"
+      ]
+     ],
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": {
+      "a": 1
+     },
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": {
+      "__float__": "nan"
+     },
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "\u001b[31m\n'\"",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": null,
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": true,
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": false,
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": 0,
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": 1,
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": 30,
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": {
+      "__float__": "30.0"
+     },
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "30",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "x",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": [],
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": {},
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": [
+      true
+     ],
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": [
+      1
+     ],
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": [
+      null
+     ],
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": [
+      "a"
+     ],
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": [
+      "a",
+      "a"
+     ],
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": [
+      [
+       "a"
+      ]
+     ],
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": {
+      "a": 1
+     },
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": {
+      "__float__": "nan"
+     },
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "\u001b[31m\n'\"",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": null,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": true,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": false,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 0,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 1,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": {
+      "__float__": "30.0"
+     },
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": "30",
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": "x",
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": [],
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": {},
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": [
+      true
+     ],
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": [
+      1
+     ],
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": [
+      null
+     ],
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": [
+      "a"
+     ],
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": [
+      "a",
+      "a"
+     ],
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": [
+      [
+       "a"
+      ]
+     ],
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": {
+      "a": 1
+     },
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": {
+      "__float__": "nan"
+     },
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": "\u001b[31m\n'\"",
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": null
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": true
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": false
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": 0
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": 1
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": 30
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "__float__": "30.0"
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": "30"
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": "x"
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": []
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {}
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": [
+      true
+     ]
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": [
+      1
+     ]
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": [
+      null
+     ]
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": [
+      "a"
+     ]
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": [
+      "a",
+      "a"
+     ]
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": [
+      [
+       "a"
+      ]
+     ]
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "a": 1
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "__float__": "nan"
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": "\u001b[31m\n'\""
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ]
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": null,
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": true,
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": false,
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": 0,
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": 1,
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": 30,
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": {
+      "__float__": "30.0"
+     },
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": "30",
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": "x",
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": {},
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      true
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      1
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      null
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      "a"
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      "a",
+      "a"
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      [
+       "a"
+      ]
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": {
+      "a": 1
+     },
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": {
+      "__float__": "nan"
+     },
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": "\u001b[31m\n'\"",
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": null
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": true
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": false
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": 1
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": 30
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": {
+       "__float__": "30.0"
+      }
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": "30"
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": "x"
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": []
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": {}
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [
+       true
+      ]
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [
+       1
+      ]
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [
+       null
+      ]
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [
+       "a"
+      ]
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [
+       "a",
+       "a"
+      ]
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [
+       [
+        "a"
+       ]
+      ]
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": {
+       "a": 1
+      }
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": {
+       "__float__": "nan"
+      }
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": "\u001b[31m\n'\""
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {}
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      null
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      true
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      false
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      0
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      1
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      30
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "__float__": "30.0"
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      "30"
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      "x"
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      []
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {}
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      [
+       true
+      ]
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      [
+       1
+      ]
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      [
+       null
+      ]
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      [
+       "a"
+      ]
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      [
+       "a",
+       "a"
+      ]
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      [
+       [
+        "a"
+       ]
+      ]
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "a": 1
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "__float__": "nan"
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      "\u001b[31m\n'\""
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": null,
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": true,
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": false,
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": 0,
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": 1,
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": 30,
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": {
+        "__float__": "30.0"
+       },
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "30",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "x",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": [],
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": {},
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": [
+        true
+       ],
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": [
+        1
+       ],
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": [
+        null
+       ],
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": [
+        "a"
+       ],
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": [
+        "a",
+        "a"
+       ],
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": [
+        [
+         "a"
+        ]
+       ],
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": {
+        "a": 1
+       },
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": {
+        "__float__": "nan"
+       },
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "\u001b[31m\n'\"",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": null,
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": true,
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": false,
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": 0,
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": 1,
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": 30,
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": {
+        "__float__": "30.0"
+       },
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "30",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "x",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": [],
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": {},
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": [
+        true
+       ],
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": [
+        1
+       ],
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": [
+        null
+       ],
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": [
+        "a"
+       ],
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": [
+        "a",
+        "a"
+       ],
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": [
+        [
+         "a"
+        ]
+       ],
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": {
+        "a": 1
+       },
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": {
+        "__float__": "nan"
+       },
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "a",
+       "name": "a.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "\u001b[31m\n'\"",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "z",
+       "name": "z.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "\uffff",
+       "name": "\uffff.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "\ud800\udc00",
+       "name": "\ud800\udc00.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "B",
+       "name": "B.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "\u00e9",
+       "name": "\u00e9.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "a\nb",
+       "name": "a\nb.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "b",
+       "name": "b.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "c",
+       "name": "c.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "d",
+       "name": "d.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "document": {
+     "schema_version": 1,
+     "kind": "retention-prune",
+     "mode": "dry-run",
+     "ttl_days": 30,
+     "archives": [
+      {
+       "work_item_id": "A",
+       "name": "A.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      },
+      {
+       "work_item_id": "B",
+       "name": "B.tar.zst",
+       "bytes": 5242880,
+       "modified": "2026-01-01T00:00:00Z",
+       "age_days": 90,
+       "item": "finished",
+       "prunable": true
+      }
+     ],
+     "result": {
+      "removed": [],
+      "bytes": 0
+     }
+    },
+    "ids": [
+     "a",
+     "b"
+    ]
+   }
+  ]
+ ]
+}

@@ -1,0 +1,9 @@
+retention cleanup: running plan 891c213422d2 (mode cleanup, policy a3893dbe0ef9), 2 items
+  1. item-1: archived 2 MiB, verified, removed
+  2. item-2: archived 2 MiB, verified, removed
+retention cleanup: done, 2 of 2 items archived and removed; Git is unchanged (the review folders were untracked)
+  old-1: pruned
+  old-2: pruned, but its audit line could not be written
+retention prune: stopped after 2 of 2 archives; the audit line for old-2 could not be written (the audit file cannot be written: File too large); the apply had succeeded; no further call was made; the audit file is /cwd/user/.local/state/workflow-manager/retention-audit.jsonl
+retention prune: 2 of 2 archives were deleted before the stop; a deleted archive cannot be undone; the archive store is ~/.local/share/workflow-archive, which the Manager does not back up
+  audit: /cwd/user/.local/state/workflow-manager/retention-audit.jsonl

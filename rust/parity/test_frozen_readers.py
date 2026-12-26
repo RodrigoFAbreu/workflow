@@ -254,6 +254,12 @@ ALLOWED = {
     ('crates/workflow-manager/tests/retention_engine.rs',
      'let installed = |name: &str| format!("scripts/{name}");'):
         _PATH_DATA,
+    ('crates/workflow-manager/tests/retention_engine.rs',
+     'let argparse = "target/scripts/argparse.py";'):
+        _PATH_DATA,
+    ('crates/workflow-manager/tests/retention_prune.rs',
+     'let installed = scratch.0.join("t/scripts/workflow_retention.py");'):
+        _PATH_DATA,
     ('coverage/ledger.py',
      'SCRIPTS_DIR = "scripts"  # its name in the ledger text; the files are read from `_frozen_scripts()`'):
         _LEDGER,

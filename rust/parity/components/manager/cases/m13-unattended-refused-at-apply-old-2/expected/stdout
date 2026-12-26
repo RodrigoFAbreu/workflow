@@ -1,0 +1,8 @@
+retention cleanup: running plan 891c213422d2 (mode cleanup, policy a3893dbe0ef9), 2 items
+  1. item-1: archived 2 MiB, verified, removed
+  2. item-2: archived 2 MiB, verified, removed
+retention cleanup: done, 2 of 2 items archived and removed; Git is unchanged (the review folders were untracked)
+  old-1: pruned
+retention prune: stopped after 1 of 2 archives; old-2: the engine refused the apply for old-2 (brand_new_code_9): never seen: at all
+retention prune: 1 of 2 archives were deleted before the stop; a deleted archive cannot be undone; the archive store is ~/.local/share/workflow-archive, which the Manager does not back up
+  audit: /cwd/user/.local/state/workflow-manager/retention-audit.jsonl

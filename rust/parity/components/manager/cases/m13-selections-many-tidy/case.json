@@ -1,0 +1,18 @@
+{
+ "id": "m13-selections-many-tidy",
+ "kind": "function",
+ "function": {
+  "python": "retention_prune_wrappers.selections",
+  "rust_op": "retention_prune.selections",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m13_world.py",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  {
+   "generate": "tidy"
+  }
+ ]
+}
