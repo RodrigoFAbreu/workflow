@@ -1,0 +1,9 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "final records", "records": {"a": {"base": "finished", "set": {"pre_state": 3}}, "b": {"base": "finished", "set": {"schema_version": 7}}, "c": {"base": "finished", "set": {"controller_generation": "5"}}, "d": {"base": "finished", "set": {"selected_action": []}}, "e": {"base": "review", "set": {"status": "FINISHED", "review": []}}, "f": {"base": "finished", "set": {"protocol": "x"}}, "g": {"base": "finished", "set": {"work_item_id": null}}, "h": {"base": "finished", "set": {"job_id": {"absent": true}}}, "i": {"base": "functional", "set": {"status": "INCOMPLETE", "functional": 7}}, "j": {"base": "planned"}}},
+  {"note": "every final status", "records": {"finished": {"base": "completed", "set": {"status": "FINISHED"}}, "failed": {"base": "completed", "set": {"status": "FAILED"}}, "gate_blocked": {"base": "completed", "set": {"status": "GATE_BLOCKED"}}, "interrupted": {"base": "completed", "set": {"status": "INTERRUPTED"}}, "incomplete": {"base": "completed", "set": {"status": "INCOMPLETE"}}, "handoff_pending": {"base": "completed", "set": {"status": "HANDOFF_PENDING"}}}},
+  {"note": "a final record that says it was not declined", "records": {"a": {"base": "completed", "set": {"status": "DECLINED", "selected_action.declined": false}}, "b": {"base": "completed", "set": {"status": "DECLINED", "selected_action.declined": true}}, "c": {"base": "finished", "set": {"selected_action.declined": true}}}},
+  {"note": "a final record whose target is gone", "records": {"a": {"base": "finished"}}, "sh": "rm -rf repo"}
+ ]
+}

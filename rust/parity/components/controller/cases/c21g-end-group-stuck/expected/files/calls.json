@@ -1,0 +1,122 @@
+{
+ "op": "jobcodex.run",
+ "calls": [
+  [
+   "end_group",
+   {
+    "job_id": "job1",
+    "codex_worker": {}
+   },
+   {
+    "scan": [
+     [
+      {
+       "pid": 4194400,
+       "start_ticks": 5,
+       "source": "group",
+       "cmdline": "codex"
+      },
+      {
+       "pid": 4194401,
+       "start_ticks": 5,
+       "source": "tag",
+       "cmdline": "codex"
+      }
+     ],
+     true
+    ]
+   }
+  ],
+  [
+   "end_group",
+   {
+    "job_id": "job1",
+    "codex_review": {}
+   },
+   {
+    "scan": [
+     [],
+     false
+    ]
+   }
+  ],
+  [
+   "sh",
+   "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"
+  ],
+  [
+   "sh",
+   "cp -r t s1"
+  ],
+  [
+   "prepare",
+   "s1",
+   "$root/s1/m",
+   "$root/s1/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s1/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"
+  ],
+  [
+   "sh",
+   "cd s1/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"
+  ],
+  [
+   "reconcile",
+   "$root/s1/m",
+   "$root/s1/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s1/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s1"
+     },
+     "implementer": false,
+     "landing": {
+      "outcome": "started",
+      "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48",
+      "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25",
+      "branch": "trunk"
+     }
+    }
+   },
+   {
+    "scan": [
+     [
+      {
+       "pid": 4194400,
+       "start_ticks": 5,
+       "source": "group",
+       "cmdline": "codex"
+      }
+     ],
+     false
+    ]
+   }
+  ],
+  [
+   "sh",
+   "cd s1/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s1/rt",
+   "job1"
+  ]
+ ]
+}

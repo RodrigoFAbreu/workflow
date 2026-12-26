@@ -1,0 +1,15 @@
+== jobnotify.bindings: each record
+#json, a list
+   [{"event": "a", "binding_generation": 1}, {"event": "float", "binding_generation": {"__float__": "1.0"}}, {"event": "true", "binding_generation": true}, {"event": "blanks", "binding_generation": 1}, {"event": "sep", "binding_generation": 1}, {"event": "after a separator", "binding_generation": 1}, {"event": "cr", "binding_generation": 1}, {"event": "after cr", "binding_generation": 1}, {"event": "nan", "binding_generation": 1, "x": {"__float__": "nan"}}, {"event": "last", "binding_generation": 1}]
+   [{"event": "b", "binding_generation": 2}]
+   [{"event": "text", "binding_generation": "1"}]
+   [{"event": "none", "binding_generation": null}, {"event": "absent"}]
+   []
+   [{"event": "none", "binding_generation": null}, {"event": "absent"}]
+   []
+   []
+   {"raised": "TypeError"}
+   {"raised": "TypeError"}
+== jobnotify.bindings: bytes that are no UTF-8
+#json, a list
+   [{"event": "a��", "binding_generation": 1}, {"event": "next", "binding_generation": 1}]

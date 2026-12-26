@@ -1,0 +1,126 @@
+{
+  "id": "c13-capture",
+  "kind": "function",
+  "note": "The identity of this process with a start from the tree, and of an id that no process has.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "capture",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "{own}/stat",
+              "text",
+              "1 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 77 0 0\n"
+            ]
+          ],
+          "own"
+        ]
+      ],
+      [
+        "capture",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ],
+            [
+              "{own}/stat",
+              "text",
+              "1 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 77 0 0\n"
+            ]
+          ],
+          "own"
+        ]
+      ],
+      [
+        "capture",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "{own}/stat",
+              "text",
+              "garbage"
+            ]
+          ],
+          "own"
+        ]
+      ],
+      [
+        "capture",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          "own"
+        ]
+      ],
+      [
+        "capture",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "{own}/stat",
+              "text",
+              "1 (odd) (name ) S 1) Z 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 +7_7 0 0\n"
+            ]
+          ],
+          "own"
+        ]
+      ],
+      [
+        "capture",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          4194400
+        ]
+      ],
+      [
+        "capture",
+        [
+          [],
+          4194400
+        ]
+      ]
+    ]
+  ]
+}

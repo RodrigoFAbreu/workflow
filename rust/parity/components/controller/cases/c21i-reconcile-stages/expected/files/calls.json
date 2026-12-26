@@ -1,0 +1,218 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"preparing\", \"read_only\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"preparing\", \"read_only\": true, \"result\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"preparing\", \"read_only\": true, \"result\": \"x\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"preparing\", \"read_only\": true, \"cause\": \"c\", \"message\": \"m\", \"verdict\": \"v\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recording\", \"read_only\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recording\", \"read_only\": true, \"result\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recording\", \"read_only\": true, \"result\": \"x\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recording\", \"read_only\": true, \"cause\": \"c\", \"message\": \"m\", \"verdict\": \"v\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recorded\", \"read_only\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recorded\", \"read_only\": true, \"result\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recorded\", \"read_only\": true, \"result\": \"x\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recorded\", \"read_only\": true, \"cause\": \"c\", \"message\": \"m\", \"verdict\": \"v\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"refused\", \"read_only\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"refused\", \"read_only\": true, \"result\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"refused\", \"read_only\": true, \"result\": \"x\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"refused\", \"read_only\": true, \"cause\": \"c\", \"message\": \"m\", \"verdict\": \"v\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ]
+ ]
+}

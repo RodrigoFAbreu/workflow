@@ -1,0 +1,383 @@
+== jobrecord.validate: review
+#json, a list
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but a review record carries schema_version 1, not 2", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": true, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but a review record carries schema_version True, not 2", "evidence": {"job_id": "job-r", "status": "FINISHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"raised": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')"}
+   {"raised": "TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')"}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its worker_route names no harness", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": null}}
+== jobrecord.validate: tester
+#json, a list
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but a tester record carries schema_version 1, not 2", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": true, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but a tester record carries schema_version True, not 2", "evidence": {"job_id": "job-t", "status": "FINISHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its functional block is absent or says nothing about a launch", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but its worker_route names no harness", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-t' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-t", "status": "LAUNCHED", "worker_state": null}}
+== jobrecord.validate: kind
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-1' is a review record but a review record carries schema_version 1, not 2", "evidence": {"job_id": "job-1", "status": "PLANNED"}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-1' is a tester record but a tester record carries schema_version 1, not 2", "evidence": {"job_id": "job-1", "status": "PLANNED"}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 2}}
+== jobrecord.validate: selected_action, planned
+#json, a list
+   "valid"
+   {"raised": "AttributeError: 'bool' object has no attribute 'get'"}
+   "valid"
+   "valid"
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'float' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'float' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'float' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   "valid"
+   {"raised": "AttributeError: 'str' object has no attribute 'get'"}
+   "valid"
+   {"raised": "AttributeError: 'list' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'list' object has no attribute 'get'"}
+   "valid"
+   "valid"
+   {"raised": "AttributeError: 'list' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'str' object has no attribute 'get'"}
+   "valid"
+   {"terminal": false, "case": 4, "reason": "declined_flag_without_status", "message": "job 'job-1' carries selected_action.declined=True but its status is 'PLANNED', not DECLINED", "evidence": {"job_id": "job-1", "status": "PLANNED", "declined": true}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: selected_action, finished
+#json, a list
+   "valid"
+   {"raised": "AttributeError: 'bool' object has no attribute 'get'"}
+   "valid"
+   "valid"
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'float' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'float' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'float' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   "valid"
+   {"raised": "AttributeError: 'str' object has no attribute 'get'"}
+   "valid"
+   {"raised": "AttributeError: 'list' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'list' object has no attribute 'get'"}
+   "valid"
+   "valid"
+   {"raised": "AttributeError: 'list' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'str' object has no attribute 'get'"}
+   "valid"
+   {"terminal": true, "case": 4, "reason": "declined_flag_without_status", "message": "job 'job-1' carries selected_action.declined=True but its status is 'FINISHED', not DECLINED", "evidence": {"job_id": "job-1", "status": "FINISHED", "declined": true}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: declined
+#json, a list
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is None, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": null}}
+   "valid"
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is False, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": false}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is 0, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": 0}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is 1, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": 1}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is 2, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": 2}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is -1, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": -1}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is 1.0, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": {"__float__": "1.0"}}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is 2.0, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": {"__float__": "2.0"}}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is nan, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": {"__float__": "nan"}}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is 1000000000000000000000000000000, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": 1000000000000000000000000000000}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is '', not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": ""}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is 'text', not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": "text"}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is [], not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": []}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is ['x'], not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": ["x"]}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is [[]], not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": [[]]}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is {}, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": {}}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is {'a': 1}, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": {"a": 1}}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is None, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": null}}
+   {"raised": "AttributeError: 'bool' object has no attribute 'get'"}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is None, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": null}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is None, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": null}}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'float' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'float' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'float' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'int' object has no attribute 'get'"}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is None, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": null}}
+   {"raised": "AttributeError: 'str' object has no attribute 'get'"}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is None, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": null}}
+   {"raised": "AttributeError: 'list' object has no attribute 'get'"}
+   {"raised": "AttributeError: 'list' object has no attribute 'get'"}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is None, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": null}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is None, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": null}}
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is None, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": null}}
+   {"terminal": false, "case": 4, "reason": "declined_flag_without_status", "message": "job 'job-1' carries selected_action.declined=True but its status is 'PLANNED', not DECLINED", "evidence": {"job_id": "job-1", "status": "PLANNED", "declined": true}}
+   {"terminal": true, "case": 4, "reason": "declined_flag_without_status", "message": "job 'job-1' carries selected_action.declined=True but its status is 'FAILED', not DECLINED", "evidence": {"job_id": "job-1", "status": "FAILED", "declined": true}}
+   {"terminal": true, "case": 4, "reason": "declined_flag_without_status", "message": "job 'job-1' carries selected_action.declined=True but its status is 'INCOMPLETE', not DECLINED", "evidence": {"job_id": "job-1", "status": "INCOMPLETE", "declined": true}}
+   {"terminal": true, "case": 4, "reason": "declined_flag_without_status", "message": "job 'job-1' carries selected_action.declined=True but its status is 'GATE_BLOCKED', not DECLINED", "evidence": {"job_id": "job-1", "status": "GATE_BLOCKED", "declined": true}}
+   {"terminal": true, "case": 4, "reason": "declined_flag_without_status", "message": "job 'job-1' carries selected_action.declined=True but its status is 'HANDOFF_PENDING', not DECLINED", "evidence": {"job_id": "job-1", "status": "HANDOFF_PENDING", "declined": true}}
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: the first of several faults
+#json, a list
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-r' was written by controller_generation=9, which is newer than this generation's own 5 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-r", "record_generation": 9, "running_generation": 5}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-r' names work_item_id 'gone', which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-r", "work_item_id": "gone"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-r' is 'LAUNCHED' but carries a worker_outcome ('SUCCESS') -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_outcome": "SUCCESS"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-r' is 'LAUNCHED' but its worker_state 1 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "worker_state": 1}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-r' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "usage_limit": 1}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 4, "reason": "declined_flag_without_status", "message": "job 'job-r' carries selected_action.declined=True but its status is 'LAUNCHED', not DECLINED", "evidence": {"job_id": "job-r", "status": "LAUNCHED", "declined": true}}

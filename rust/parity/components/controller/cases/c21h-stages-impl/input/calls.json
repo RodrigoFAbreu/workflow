@@ -1,0 +1,317 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"preparing\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"carried_in\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"carried_in\"; r[\"status\"] = \"LAUNCHED\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"carried_in\"; r[\"worker_process\"] = {\"pid\": 1}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"status\"] = \"LAUNCHED\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"worker_outcome\"] = \"FAILURE\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"worker_outcome\"] = \"INTERRUPTED\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"worker_outcome\"] = \"FAILURE\"; r[\"status\"] = \"LAUNCHED\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"worker_outcome\"] = \"FAILURE\"; c[\"stage\"] = \"carried_in\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"worker_outcome\"] = None'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"later\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\""
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\"; (cd s/m && git merge -q --ff-only $tip)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\"; (cd s/m && git merge -q --ff-only $tip && git update-ref -d refs/controller/landing/job1)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\"; (cd s/m && echo x > other.txt && commit moved)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'landed', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk', 'commits': ['a', 'b'], 'moved': True}\"; (cd s/m && git merge -q --ff-only $tip)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'landed', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk', 'commits': None}\"; (cd s/m && git merge -q --ff-only $tip); edit s 'c[\"stage\"] = \"done\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'refused', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk', 'cause': 'fetch_failed', 'moved': False}\""
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\"; (cd s/m && git merge -q --ff-only $tip); edit s 'c[\"stage\"] = \"out\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\""
+  ],
+  [
+   "complete",
+   "$root/s",
+   {
+    "commands": true
+   }
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\""
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "faults": [
+     {
+      "when": "update-ref -d",
+      "exit": 128,
+      "stderr": "kept: no"
+     }
+    ]
+   }
+  ],
+  [
+   "sh",
+   "brief s"
+  ]
+ ]
+}

@@ -1,0 +1,27 @@
+== a step
+refused UnsupportedWorkflowVersionError: <ROOT>/repo runs Workflow 2.12.0 without the orchestration protocol; this Controller does not decide for it
+   root: "<ROOT>/repo"
+   observed_workflow_version: "2.12.0"
+   reason: "no_protocol"
+== a step with a budget and a run
+refused UnsupportedWorkflowVersionError: <ROOT>/repo runs Workflow 2.12.0 without the orchestration protocol; this Controller does not decide for it
+   root: "<ROOT>/repo"
+   observed_workflow_version: "2.12.0"
+   reason: "no_protocol"
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "of this process", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}

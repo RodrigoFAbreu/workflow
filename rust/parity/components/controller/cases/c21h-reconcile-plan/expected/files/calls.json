@@ -1,0 +1,30 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s plan"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked s plan"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "show",
+   "$root/s"
+  ]
+ ]
+}

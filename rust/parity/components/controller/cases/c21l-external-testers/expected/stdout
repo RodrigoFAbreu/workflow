@@ -1,0 +1,158 @@
+== the credentials were refreshed
+1 records
+   'a' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+gone functional/a/claude-home/.credentials.json
+file folder functional
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: "copied"
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+{"claudeAiOauth": {"accessToken": "new", "refreshToken": "r", "expiresAt": 1}}
+== a tester of codex
+1 records
+   'a' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+gone functional/a/codex-home/auth.json
+gone functional/a/tree
+file folder functional
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: "copied"
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+{"tokens": "new"}
+== a list as harness
+1 records
+   'a' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== the time was over
+1 records
+   'a' 'INCOMPLETE' FunctionalInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INCOMPLETE"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INCOMPLETE", "v": 1}
+== not launched
+1 records
+   'a' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== planned
+1 records
+   'a' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "PLANNED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== no block
+refused StaleJobRecordError: job 'a' is a tester record but its functional block is absent or says nothing about a launch -- `workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED
+   job_id: "a"
+   status: "LAUNCHED"
+   clearing_command: "`workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED"
+== a block of another type
+refused StaleJobRecordError: job 'a' is a tester record but its functional block is absent or says nothing about a launch -- `workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED
+   job_id: "a"
+   status: "LAUNCHED"
+   clearing_command: "`workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED"
+== a sandbox that is a link: only the link is removed
+1 records
+   'a' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+gone functional/a
+file folder functional
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+operator:
+auth.json
+
+rt/functional:
+== a sandbox with a folder that cannot be written: it is removed
+1 records
+   'a' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+gone functional/a/kept/file
+file folder functional
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+rt/functional:
+== a sandbox that cannot be removed
+1 records
+   'a' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+gone functional/a/file
+file folder functional/a
+file 644 jobs/a.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+rt/functional:
+a
+
+rt/functional/a:

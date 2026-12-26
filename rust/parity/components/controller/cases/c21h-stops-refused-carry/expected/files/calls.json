@@ -1,0 +1,30 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place live plan"
+  ],
+  [
+   "start",
+   "$root/live",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked live plan"
+  ],
+  [
+   "sh",
+   "cd live/rt/worker/job1/tree; echo x > outside.txt"
+  ],
+  [
+   "stops",
+   [
+    "reconcile",
+    "$root/live",
+    {}
+   ],
+   {}
+  ]
+ ]
+}

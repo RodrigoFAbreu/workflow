@@ -1,0 +1,113 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "kill -INT $PPID"
+    },
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ],
+  [
+   "reconcile",
+   {
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ],
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py\ncat > fault.py <<'END'\nimport os, signal, sys, time\nif sys.argv[1:2] == ['check']:\n    os.kill(os.getppid(), signal.SIGINT)\n    time.sleep(60)\nEND"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    },
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "rm fault.py"
+  ],
+  [
+   "reconcile",
+   {
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "cat > fault.py <<'END'\nimport os, signal, sys, time\nif sys.argv[1:2] == ['record']:\n    os.kill(os.getppid(), signal.SIGINT)\n    time.sleep(60)\nEND"
+    },
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ],
+  [
+   "sh",
+   "rm fault.py"
+  ],
+  [
+   "reconcile",
+   {
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ]
+ ]
+}

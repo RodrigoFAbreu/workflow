@@ -1,0 +1,31 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "planned", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned"}}},
+  {"note": "launched", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "launched"}}},
+  {"note": "completed", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "completed"}}},
+  {"note": "old", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "old_launched"}}},
+  {"note": "an unknown status", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"status": "RUNNING"}}}},
+  {"note": "no status", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"status": {"absent": true}}}}},
+  {"note": "a list as status", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"status": [1]}}}},
+  {"note": "a dict as status", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"status": {"json": {"a": 1}}}}}},
+  {"note": "no pre-state", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "launched", "set": {"pre_state": {"absent": true}}}}},
+  {"note": "pre-state is a number", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "launched", "set": {"pre_state": 3}}}},
+  {"note": "the job_id is another's", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"job_id": "b"}}}},
+  {"note": "the job_id is a number", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"job_id": 7}}}},
+  {"note": "no job_id", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"job_id": {"absent": true}}}}},
+  {"note": "no event number", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"event_seq": {"absent": true}}}}},
+  {"note": "a text as event number", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"event_seq": "3"}}}},
+  {"note": "generation true", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"controller_generation": true}}}},
+  {"note": "schema_version is true", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"schema_version": true}}}},
+  {"note": "schema_version is 1.0", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"schema_version": 1.0}}}},
+  {"note": "a planned review", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "review", "set": {"status": "PLANNED"}}}},
+  {"note": "a completed review", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "review", "set": {"status": "COMPLETED"}}}},
+  {"note": "a review in another format", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "review", "set": {"schema_version": 1}}}},
+  {"note": "a review with an unknown status", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "review", "set": {"status": "RUNNING"}}}},
+  {"note": "a test", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "functional"}}},
+  {"note": "no target folder", "given": {"calls": [["abandon", "a"], ["abandon", "a"]]}, "records": {"a": {"base": "launched"}}, "sh": "rm -rf repo"},
+  {"note": "a drifted installation", "given": {"calls": [["abandon", "a"], ["abandon", "a"]], "drift": "the installation has drifted"}, "records": {"a": {"base": "launched"}}},
+  {"note": "the work item is gone", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "launched", "set": {"work_item_id": "gone"}}}}
+ ]
+}

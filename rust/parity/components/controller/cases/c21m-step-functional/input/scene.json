@@ -1,0 +1,542 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "Claude passes every flow",
+   "asks": "functional",
+   "given": {
+    "automated": true,
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "notifier": true
+   },
+   "outside": "test",
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "with a reservation",
+   "asks": "functional",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "automated": true
+   },
+   "outside": "test",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "functional-tester",
+       "model": "claude-sonnet-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    },
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "Codex passes every flow",
+   "asks": "functional",
+   "given": {
+    "automated": true,
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "functional-tester": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "outside": "test",
+   "role": "tester",
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "a flow fails",
+   "asks": "functional",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "automated": true
+   },
+   "outside": "test",
+   "claude": "results 'entry flow-1 passed; entry flow-2 failed \"defect\"'\nresult \"One failed.\" \"$thought\"\n",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "functional-tester",
+       "model": "claude-sonnet-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    },
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the tester fails",
+   "asks": "functional",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "automated": true
+   },
+   "outside": "test",
+   "claude": "exit 3\n",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "functional-tester",
+       "model": "claude-sonnet-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    },
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the host is not fit",
+   "asks": "functional",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "automated": true,
+    "probe": {
+     "refused": "no sandbox here"
+    }
+   },
+   "outside": "test",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "functional-tester",
+       "model": "claude-sonnet-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    },
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the test is held",
+   "asks": "functional",
+   "given": {
+    "gate": {
+     "hold": {
+      "provider": "claude",
+      "percent": 91.5,
+      "forecast": 8,
+      "resume_at": 1767330000,
+      "reason": "five_hour_pause",
+      "waitable": true,
+      "resets_at": 1767329000,
+      "outstanding": false
+     }
+    },
+    "automated": true
+   },
+   "outside": "test",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "functional-tester",
+       "model": "claude-sonnet-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    },
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "lost while it runs",
+   "asks": "functional",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "automated": true,
+    "lost": {
+     "worker_process": "there"
+    }
+   },
+   "outside": "test",
+   "claude": "sleep 1; results 'entry flow-1 passed; entry flow-2 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n",
+   "then": [
+    [
+     "resume"
+    ]
+   ],
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "functional-tester",
+       "model": "claude-sonnet-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    },
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

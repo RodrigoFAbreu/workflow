@@ -1,0 +1,345 @@
+== review: an unknown harness
+refused
+   class: "ReviewLaunchRefusedError"
+   message: "no review harness is registered as 'other'"
+   evidence: {"check": "harness", "entry": "other", "registered": ["claude", "codex"]}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the Workflow knows no bundle
+refused
+   class: "ReviewLaunchRefusedError"
+   message: "the review bundle of wi-1 has no MANIFEST.md at None; nothing was started"
+   evidence: {"check": "manifest", "entry": null}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the path of the bundle is empty
+refused
+   class: "ReviewLaunchRefusedError"
+   message: "the review bundle of wi-1 has no MANIFEST.md at ''; nothing was started"
+   evidence: {"check": "manifest", "entry": ""}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the bundle has no manifest
+refused
+   class: "ReviewLaunchRefusedError"
+   message: "the review bundle of wi-1 has no MANIFEST.md at \"docs/it's\"; nothing was started"
+   evidence: {"check": "manifest", "entry": "docs/it's"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the manifest is a folder
+refused
+   class: "ReviewLaunchRefusedError"
+   message: "the review bundle of wi-1 has no MANIFEST.md at 'docs/bundle'; nothing was started"
+   evidence: {"check": "manifest", "entry": "docs/bundle"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the manifest lacks a value
+refused
+   class: "ReviewLaunchRefusedError"
+   message: "the bundle's MANIFEST.md has no 'review_content_id' line"
+   evidence: {"check": "manifest", "entry": "review_content_id"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the manifest is not UTF-8
+raised
+   "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 11: invalid start byte"
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the Workflow refuses the bundle
+refused
+   class: "WorkflowProtocolRefusedError"
+   message: "protocol resolve-artifact was refused (unknown_work_item): no item"
+   evidence: {"reason": "protocol_refused", "operation": "resolve-artifact", "refusal": {"code": "unknown_work_item", "message": "no item", "retryable": false, "native": null}}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the Workflow refuses the feedback
+refused
+   class: "WorkflowProtocolRefusedError"
+   message: "protocol resolve-artifact was refused (state_unreadable): no state"
+   evidence: {"reason": "protocol_refused", "operation": "resolve-artifact", "refusal": {"code": "state_unreadable", "message": "no state", "retryable": false, "native": null}}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the Workflow's script is another one now
+refused
+   class: "WorkflowReleaseChangedError"
+   message: "<ROOT>/repo's managed Workflow scripts are not the ones this operation is bound to (scripts/workflow_protocol.py); protocol resolve-artifact was not run"
+   evidence: {"reason": "protocol_script_changed", "operation": "resolve-artifact", "changed_scripts": ["scripts/workflow_protocol.py"]}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the budget holds the job
+held
+   provider: "codex"
+   window: "five_hour"
+   percent: 81
+   forecast: 9
+   resume_at: 1900000000.5
+   reason: "over the line"
+   waitable: true
+   resets_at: 1900000000
+   outstanding: true
+   preflight_events: ["branch_bound"]
+asked [{"role": "external-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.model", "effort": "reviewer.effort", "harness": "reviewer.harness"}}, "codex"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: a cap holds a job of Claude
+held
+   provider: "claude"
+   window: "five_hour"
+   percent: 3
+   forecast: 1
+   resume_at: null
+   reason: "cap"
+   waitable: false
+   resets_at: null
+   outstanding: false
+   preflight_events: []
+asked [{"role": "external-review", "model": "claude-opus-5-5", "effort": "high", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.same_provider_model", "effort": "reviewer.same_provider_effort", "harness": "review.mode"}}, "claude"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}

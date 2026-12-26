@@ -1,0 +1,65 @@
+# The usage accounts of a job and the supervisor lock of `controller/job.py`.
+#
+# Not proven here: the class drives a whole step, a resume, the command line or the notifications. The parity cases that
+# hold the part of the accounts and of the lock (c21c-*):
+#
+# test_resume.py::SupervisorProbeTest: its third test resumes a record of an old Controller.
+#   test_the_recorded_anchor_holding_the_lock_reads_unattached | supervisor-probe, supervisor-judge, and
+#     tests/job_supervisor.rs::the_lock_ends_with_its_controller for the holder that is gone
+#   test_an_acquisition_racing_the_momentary_hold_retries_and_succeeds | supervisor-lock, and
+#     tests/job_supervisor.rs::a_lock_that_is_released_in_time_is_taken
+# test_usage_gate.py::GateAndLiveAccountingTest
+#   test_a_job_under_the_threshold_records_its_usage_block_and_a_measured_ledger_entry | blocks, account
+#   test_an_interrupted_limited_job_is_charged_as_a_job_that_ran | settle, account
+#   test_a_stream_with_no_rate_limit_event_is_an_unknown_delta_charged_at_the_forecast | blocks, account
+#   test_a_hold_returns_a_usage_hold_and_records_nothing, test_a_cap_dominates_a_simultaneous_window_hold | blocks
+#   test_a_launch_failure_after_admission_releases_not_started | account
+#   test_a_record_that_is_never_published_releases_its_reservation, test_without_a_gate_nothing_is_reserved_or_recorded |
+#     none: it is the step
+# test_usage_gate.py::ReplayTest
+#   test_a_crash_after_the_terminal_write_and_before_complete_is_charged_once_by_resume,
+#   test_a_crash_between_the_completed_write_and_the_terminal_write_is_measured_by_resume,
+#   test_a_crash_between_the_shared_write_and_done_then_resume_charges_nothing_more,
+#   test_then_a_pruned_settled_entry_is_an_orphan_no_op_never_a_charge,
+#   test_a_crash_during_replay_and_a_second_replay_charge_exactly_once,
+#   test_a_crashed_planned_record_is_released_not_started_through_resume,
+#   test_a_reconciled_launched_record_is_charged_unknown_and_never_released,
+#   test_a_bound_reservation_with_no_record_is_released_only_once_lapsed | crash-points
+#   test_the_sweep_releases_only_structurally_never_launched_failures | settle
+#   test_a_step_with_the_budget_off_ignores_an_unreadable_or_newer_record | none: it is the step
+#   test_resume_with_a_newer_record_reconciles_and_a_later_sweep_settles_once,
+#   test_resume_with_a_structurally_corrupt_record_keeps_the_outcome_and_the_bytes,
+#   test_a_step_whose_record_turns_unreadable_while_the_job_runs_returns_the_outcome_and_settles_later | unreadable
+#   test_the_pending_block_carries_the_streams_first_readings_and_the_weekly_reset | blocks
+#   test_a_stored_reading_without_an_observation_time_still_returns_the_outcome_and_settles | settle-figures
+# test_usage_gate.py::RenewalTest
+#   test_a_long_running_turn_keeps_its_reservation_and_a_concurrent_admission_is_held,
+#   test_a_stalled_ticker_lets_the_reservation_lapse,
+#   test_a_five_hour_reset_while_the_worker_runs_rolls_over_and_completes_after_reset | ticker, account
+# test_usage_gate.py::RunLoopTest, test_functional_select.py::SelectionTest, test_route_select_job.py::ChainStepTest,
+#   test_job_codex_apply.py::ImplRoleTest, test_job_codex_worker.py::UsageGateTest,
+#   test_job_codex_worker_usage.py::AdmissionTest, test_job_codex_review.py::UsageTests | blocks (the hold, the first block)
+# test_job_codex_worker_usage.py::AccountingTest, test_job_codex_worker_limit.py::LimitedJobTest,
+#   test_review_job.py::UsageTest | blocks, account, ticker
+# test_job_codex_worker_usage.py::ResumeSettlesTest, test_review_job.py::ReplayTest | crash-points, settle, dispatch
+# test_job.py::ApplyingReviewFeedbackExecuteTest, ::UsageLimitLegacyTest, test_protocol_outcome.py::UsageLimitTest,
+#   test_job_codex_review.py::RowTests, test_job_codex_worker_landing.py::CloneNamedLiveTest,
+#   test_review_job.py::OutcomeMappingTest, ::RecordShapeTest, test_shared_snapshot.py::ReviewRowTest | never-launched
+# test_review_job.py::RetainedReadingsTest | blocks (the hold); the rest is the message of the command line
+# test_job.py::StreamingJobTest, ::DrainDetachJobTest, test_resume.py::ReattachAfterControllerLossTest,
+#   test_worker.py::AnchorTest | supervisor-lock, supervisor-probe
+# test_observe.py::JobActivityTest, test_cli.py::JobActivitySurfacesTest | supervisor-probe, supervisor-judge
+# test_notifications_wiring.py::UsageNotificationHookTest | unreadable, ticker (the events)
+#
+# Live test, which starts the real codex: test_codex_worker_usage_live.py::LiveUsageTest.
+#
+# Of the classes named here, these have their verdict in another file of this folder: AnchorTest (c13.toml);
+# ResumeSettlesTest (c21l.toml); GateAndLiveAccountingTest, UsageGateTest, UsageTest,
+# ApplyingReviewFeedbackExecuteTest, UsageLimitLegacyTest, OutcomeMappingTest (c21m.toml).
+
+["test_usage_gate.py::NeverLaunchedPredicateTest"]
+verdict = "mirrored"
+reason = "which records prove that no worker started, for every status, both codes and every type of a field"
+evidence = [
+    "rust/parity/components/controller/cases/c21c-never-launched",
+]

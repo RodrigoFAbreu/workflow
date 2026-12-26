@@ -1,0 +1,231 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  },
+  {
+   "write": "p/lib/node_modules/@openai/codex/package.json",
+   "text": "{\"name\": \"@openai/codex\"}"
+  },
+  {
+   "write": "p/lib/node_modules/@openai/codex/bin/codex.js",
+   "text": "#!/bin/sh\nhere=\"${0%/p/bin/codex}/fake\"\necho \"$1 $2\" >> \"$here/log\"\ncase \"$1\" in\n  mcp|features) cat \"$here/$1.txt\" ;;\n  app-server)\n    while read -r line; do case \"$line\" in *config/read*) break ;; esac; done\n    cat \"$here/composed.json\"; cat > /dev/null ;;\n  exec) cat > \"$here/prompt\"; . \"$here/exec.sh\" ;;\nesac\n",
+   "mode": "755"
+  },
+  {
+   "link": "p/bin/codex",
+   "to": "../lib/node_modules/@openai/codex/bin/codex.js"
+  },
+  {
+   "dir": "sys"
+  },
+  {
+   "dir": "sys/usr"
+  },
+  {
+   "write": "py/bin/python3",
+   "text": "",
+   "mode": "755"
+  },
+  {
+   "dir": "opt"
+  },
+  {
+   "dir": "opt/controller"
+  },
+  {
+   "dir": "layers"
+  },
+  {
+   "write": "op/codex/auth.json",
+   "text": "{\"token\": \"secret\"}",
+   "mode": "600"
+  },
+  {
+   "write": "fake/git.sh",
+   "text": "export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000000 +0000' GIT_COMMITTER_DATE='1700000000 +0000'\n"
+  },
+  {
+   "write": "fake/mcp.txt",
+   "text": "No MCP servers configured yet.\n"
+  },
+  {
+   "write": "fake/features.txt",
+   "text": "shell_tool    stable    true\nbrowser_use   stable    false\n"
+  },
+  {
+   "write": "fake/composed.json",
+   "json": {
+    "id": 2,
+    "result": {
+     "composed": {
+      "role": "worker",
+      "base": "$root/rt/worker/job1",
+      "roots": [
+       "/bin",
+       "$root/opt/controller",
+       "$root/p/bin",
+       "$root/p/lib/node_modules/@openai/codex",
+       "$root/p/lib/node_modules/@openai/codex/bin",
+       "$root/py",
+       "$root/py/bin",
+       "$root/rt/worker/job1/bin",
+       "$root/sys/usr"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "write": "fake/exec.sh",
+   "text": "say=\"$CODEX_HOME/../last-message.md\"; clone=\"$CODEX_HOME/../tree\"; day=\"$CODEX_HOME/sessions/2026/10/17\"; mkdir -p \"$day\"\n[ ! -f \"$here/main.jsonl\" ] || { cp \"$here/main.jsonl\" \"$day/rollout-1.jsonl\"; touch -d @1792233000 \"$day/rollout-1.jsonl\"; }\n[ ! -f \"$here/sub.jsonl\" ] || { cp \"$here/sub.jsonl\" \"$day/rollout-2.jsonl\"; touch -d @1792233600 \"$day/rollout-2.jsonl\"; }\n[ ! -f \"$here/run.sh\" ] || . \"$here/run.sh\"\n"
+  },
+  {
+   "write": "fake/main.jsonl",
+   "text": "{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"a\", \"source\": \"cli\"}}\n{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"info\": {\"total_token_usage\": {\"input_tokens\": 5, \"total_tokens\": 40}}, \"rate_limits\": {\"primary\": {\"used_percent\": 10, \"window_minutes\": 300, \"resets_at\": 1792300000}, \"secondary\": {\"used_percent\": 20, \"window_minutes\": 10080, \"resets_at\": 1792800000}}}}\n"
+  },
+  {
+   "write": "fake/run.sh",
+   "text": "echo done > \"$say\"\n"
+  },
+  {
+   "write": "fake/sub.jsonl",
+   "text": "{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"b\", \"source\": {\"subagent\": {\"thread_spawn\": {\"parent_thread_id\": \"a\", \"depth\": 1}}}}}\n{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"info\": {\"total_token_usage\": {\"input_tokens\": 5, \"total_tokens\": 777}}, \"rate_limits\": {\"primary\": {\"used_percent\": 10, \"window_minutes\": 300, \"resets_at\": 1792300000}, \"secondary\": {\"used_percent\": 20, \"window_minutes\": 10080, \"resets_at\": 1792800000}}}}\n"
+  },
+  {
+   "write": "fake/limit.jsonl",
+   "text": "{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"a\", \"source\": \"cli\"}}\n{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"info\": {\"total_token_usage\": {\"input_tokens\": 5, \"total_tokens\": 40}}, \"rate_limits\": {\"primary\": {\"used_percent\": 10, \"window_minutes\": 300, \"resets_at\": 1792300000}, \"secondary\": {\"used_percent\": 20, \"window_minutes\": 10080, \"resets_at\": 1792800000}}}}\n{\"timestamp\": \"2026-10-17T10:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"task_complete\", \"error\": {\"message\": \"m\", \"codex_error_info\": \"usage_limit_exceeded\"}}}\n"
+  },
+  {
+   "write": "fake/limit-full.jsonl",
+   "text": "{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"a\", \"source\": \"cli\"}}\n{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"info\": {\"total_token_usage\": {\"input_tokens\": 5, \"total_tokens\": 40}}, \"rate_limits\": {\"primary\": {\"used_percent\": 100, \"window_minutes\": 300, \"resets_at\": 1792300000}, \"secondary\": {\"used_percent\": 20, \"window_minutes\": 10080, \"resets_at\": 1792800000}}}}\n{\"timestamp\": \"2026-10-17T10:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"task_complete\", \"error\": {\"message\": \"m\", \"codex_error_info\": \"usage_limit_exceeded\"}}}\n"
+  },
+  {
+   "write": "fake/both-full.jsonl",
+   "text": "{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"a\", \"source\": \"cli\"}}\n{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"info\": {\"total_token_usage\": {\"input_tokens\": 5, \"total_tokens\": 40}}, \"rate_limits\": {\"primary\": {\"used_percent\": 100, \"window_minutes\": 300, \"resets_at\": 1792300000}, \"secondary\": {\"used_percent\": 100, \"window_minutes\": 10080, \"resets_at\": 1792800000}}}}\n{\"timestamp\": \"2026-10-17T10:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"task_complete\", \"error\": {\"message\": \"m\", \"codex_error_info\": \"usage_limit_exceeded\"}}}\n"
+  },
+  {
+   "write": "fake/full.jsonl",
+   "text": "{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"a\", \"source\": \"cli\"}}\n{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"info\": {\"total_token_usage\": {\"input_tokens\": 5, \"total_tokens\": 40}}, \"rate_limits\": {\"primary\": {\"used_percent\": 100, \"window_minutes\": 300, \"resets_at\": 1792300000}, \"secondary\": {\"used_percent\": 20, \"window_minutes\": 10080, \"resets_at\": 1792800000}}}}\n"
+  },
+  {
+   "write": "fake/say.md",
+   "text": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+  },
+  {
+   "write": "fake/key.md",
+   "text": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later. -----BEGIN OPENSSH PRIVATE KEY-----\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py '{\"worker_route.model\": \"gpt-6.1-sol\", \"pre_state.tracked_changes\": {}}'\nrm -f fake/log fake/prompt\ncat > fake/run.sh <<'END'\n. \"$here/git.sh\"\ncat \"$here/say.md\" > \"$say\"\nEND"
+  ],
+  [
+   "admit",
+   "$root/rt",
+   "$root/p/bin/codex"
+  ],
+  [
+   "run",
+   {
+    "real": {
+     "operator": "$root/op/codex",
+     "binary": "$root/p/bin/codex",
+     "tag": "job1",
+     "job": "job1",
+     "launch": {},
+     "system_dir": "$root/layers",
+     "python": "$root/py/bin/python3",
+     "prefixes": [
+      "$root/py",
+      "$root/py"
+     ],
+     "package_parent": "$root/opt",
+     "inherited": {
+      "WORKFLOW_CONTROLLER_OWNERSHIP": "$root"
+     },
+     "real_home": "$root/op",
+     "system_dirs": [
+      "$root/sys/usr",
+      "$root/opt/controller"
+     ],
+     "root": "$root/rt",
+     "timeout": 60
+    },
+    "operator": "$root/op/codex",
+    "timeout": 60
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ],
+  [
+   "sh",
+   "grep -c exec fake/log; find rt/worker -name auth.json -o -name last-message.md; cat op/codex/auth.json"
+  ],
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py '{\"worker_route.model\": \"gpt-6.1-sol\", \"pre_state.tracked_changes\": {}}'\nrm -f fake/log fake/prompt\ncat > fake/run.sh <<'END'\n. \"$here/git.sh\"\nexit 3\nEND"
+  ],
+  [
+   "admit",
+   "$root/rt",
+   "$root/p/bin/codex"
+  ],
+  [
+   "run",
+   {
+    "real": {
+     "operator": "$root/op/codex",
+     "binary": "$root/p/bin/codex",
+     "tag": "job1",
+     "job": "job1",
+     "launch": {},
+     "system_dir": "$root/layers",
+     "python": "$root/py/bin/python3",
+     "prefixes": [
+      "$root/py",
+      "$root/py"
+     ],
+     "package_parent": "$root/opt",
+     "inherited": {
+      "WORKFLOW_CONTROLLER_OWNERSHIP": "$root"
+     },
+     "real_home": "$root/op",
+     "system_dirs": [
+      "$root/sys/usr",
+      "$root/opt/controller"
+     ],
+     "root": "$root/rt",
+     "timeout": 60
+    },
+    "operator": "$root/op/codex",
+    "timeout": 60
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ],
+  [
+   "sh",
+   "grep -c exec fake/log; find rt/worker -name auth.json -o -name last-message.md; cat op/codex/auth.json"
+  ]
+ ]
+}

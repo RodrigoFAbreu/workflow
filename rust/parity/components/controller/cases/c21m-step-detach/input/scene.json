@@ -1,0 +1,103 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "another Controller goes on",
+   "asks": "checkpoint",
+   "given": {
+    "drain_detach_seconds": 0.5,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ],
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "claude": "turn; until_there go > /dev/null 2>&1 < /dev/null & eof\n"
+  },
+  {
+   "note": "with a reservation",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "drain_detach_seconds": 0.5,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ]
+   },
+   "claude": "turn; until_there go > /dev/null 2>&1 < /dev/null & eof\n",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1136 @@
+== jobs that ended
+2 records
+   'a' 'FINISHED' None {}
+   'b' 'FAILED' None {}
+file 644 jobs/a.json
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 5.0
+   usage.delta: "measured"
+   usage.five_hour: 5.0
+   usage.five_hour_after_reset: null
+   usage.weekly: 1.0
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "a", "seq": 6, "token": "t-a", "v": 1}
+file 644 jobs/b.json
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/b/events.jsonl
+   {"action": "charged", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "b", "seq": 6, "token": "t-b", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 5.0, "delta": "measured", "end_window_resets_at": 1767326600, "finished_at": 1767323045.0, "five_hour": 5.0, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": 1.0, "weekly_after_reset": null}, {"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-b", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"t-a": 1767323045.0, "t-b": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 13.0, "window_resets_at": 1767326600}}}, "run": {"claude": {"run-1": {"charged": 13.0, "updated_at": 1767323045.0}}}}
+   version: 2
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 5.0,
+      "delta": "measured",
+      "end_window_resets_at": 1767326600,
+      "finished_at": 1767323045.0,
+      "five_hour": 5.0,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": 1.0,
+      "weekly_after_reset": null
+    },
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-b",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "t-a": 1767323045.0,
+    "t-b": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "/r": {
+          "charged": 13.0,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-1": {
+          "charged": 13.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+== jobs that this call ends
+3 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+   'b' 'FINISHED' None {"reconciled_this_call": true}
+   'c' 'INTERRUPTED' None {"reconciled_this_call": true}
+3 records
+   'a' 'FINISHED' None {}
+   'b' 'FINISHED' None {}
+   'c' 'INTERRUPTED' None {}
+file 644 jobs/a.json
+   event_seq: 5
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:11Z", "event": "usage_accounted", "job_id": "a", "seq": 5, "token": "t-a", "v": 1}
+file 644 jobs/b.json
+   event_seq: 7
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+   usage.accounting: "done"
+   usage.charged: 5.0
+   usage.delta: "measured"
+   usage.five_hour: 5.0
+   usage.five_hour_after_reset: null
+   usage.weekly: 1.0
+   usage.weekly_after_reset: null
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 6, "status": "FINISHED", "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:12Z", "event": "usage_accounted", "job_id": "b", "seq": 7, "token": "t-b", "v": 1}
+file 644 jobs/c.json
+   event_seq: 3
+   reconciled_at: "2026-01-02T03:04:09Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:09Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": null, "event": "reconciled", "job_id": "c", "seq": 2, "status": "INTERRUPTED", "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:13Z", "event": "usage_accounted", "job_id": "c", "seq": 3, "token": "t-c", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}, {"charged": 5.0, "delta": "measured", "end_window_resets_at": 1767326600, "finished_at": 1767323045.0, "five_hour": 5.0, "five_hour_after_reset": null, "id": "t-b", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": 1.0, "weekly_after_reset": null}, {"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-c", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"t-a": 1767323045.0, "t-b": 1767323045.0, "t-c": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 21.0, "window_resets_at": 1767326600}}}, "run": {"claude": {"run-1": {"charged": 21.0, "updated_at": 1767323045.0}}}}
+   version: 2
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    },
+    {
+      "charged": 5.0,
+      "delta": "measured",
+      "end_window_resets_at": 1767326600,
+      "finished_at": 1767323045.0,
+      "five_hour": 5.0,
+      "five_hour_after_reset": null,
+      "id": "t-b",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": 1.0,
+      "weekly_after_reset": null
+    },
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-c",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "t-a": 1767323045.0,
+    "t-b": 1767323045.0,
+    "t-c": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "/r": {
+          "charged": 21.0,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-1": {
+          "charged": 21.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+== a record that stops the call
+refused StaleJobRecordError: job 'c' has status 'RUNNING', which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon c <ROOT>/repo` marks it FAILED
+   job_id: "c"
+   status: "RUNNING"
+   clearing_command: "workflow-controller resume --abandon c <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 5.0
+   usage.delta: "measured"
+   usage.five_hour: 5.0
+   usage.five_hour_after_reset: null
+   usage.weekly: 1.0
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "a", "seq": 6, "token": "t-a", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:06Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 5.0, "delta": "measured", "end_window_resets_at": 1767326600, "finished_at": 1767323045.0, "five_hour": 5.0, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": 1.0, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {"t-b": {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326600}, "weekly": {"start": 2, "window_resets_at": 1767823000}}, "created_at": 1767322000, "expires_at": 1767329200, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1767326600}, "job_id": "b", "model": "m", "provider": "claude", "renewed_at": 1767322000, "repository": "/r", "role": "implementer", "rolled_over": 0, "run_id": "run-1", "weekly": {"amount": 1, "start": 2, "window_resets_at": 1767823000}}, "t-c": {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326600}, "weekly": {"start": 2, "window_resets_at": 1767823000}}, "created_at": 1767322000, "expires_at": 1767329200, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1767326600}, "job_id": "c", "model": "m", "provider": "claude", "renewed_at": 1767322000, "repository": "/r", "role": "implementer", "rolled_over": 0, "run_id": "run-1", "weekly": {"amount": 1, "start": 2, "window_resets_at": 1767823000}}}
+   settled: {"t-a": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 5.0, "window_resets_at": 1767326600}}}, "run": {"claude": {"run-1": {"charged": 5.0, "updated_at": 1767323045.0}}}}
+   version: 2
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 5.0,
+      "delta": "measured",
+      "end_window_resets_at": 1767326600,
+      "finished_at": 1767323045.0,
+      "five_hour": 5.0,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": 1.0,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {
+    "t-b": {
+      "baseline": {
+        "five_hour": {
+          "start": 10,
+          "window_resets_at": 1767326600
+        },
+        "weekly": {
+          "start": 2,
+          "window_resets_at": 1767823000
+        }
+      },
+      "created_at": 1767322000,
+      "expires_at": 1767329200,
+      "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1767326600
+      },
+      "job_id": "b",
+      "model": "m",
+      "provider": "claude",
+      "renewed_at": 1767322000,
+      "repository": "/r",
+      "role": "implementer",
+      "rolled_over": 0,
+      "run_id": "run-1",
+      "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1767823000
+      }
+    },
+    "t-c": {
+      "baseline": {
+        "five_hour": {
+          "start": 10,
+          "window_resets_at": 1767326600
+        },
+        "weekly": {
+          "start": 2,
+          "window_resets_at": 1767823000
+        }
+      },
+      "created_at": 1767322000,
+      "expires_at": 1767329200,
+      "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1767326600
+      },
+      "job_id": "c",
+      "model": "m",
+      "provider": "claude",
+      "renewed_at": 1767322000,
+      "repository": "/r",
+      "role": "implementer",
+      "rolled_over": 0,
+      "run_id": "run-1",
+      "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1767823000
+      }
+    }
+  },
+  "settled": {
+    "t-a": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "/r": {
+          "charged": 5.0,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-1": {
+          "charged": 5.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+== a drifted installation
+refused DriftedInstallationError: the installation has drifted
+file 644 jobs/a.json
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 5.0
+   usage.delta: "measured"
+   usage.five_hour: 5.0
+   usage.five_hour_after_reset: null
+   usage.weekly: 1.0
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "a", "seq": 6, "token": "t-a", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 5.0, "delta": "measured", "end_window_resets_at": 1767326600, "finished_at": 1767323045.0, "five_hour": 5.0, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": 1.0, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {"t-b": {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326600}, "weekly": {"start": 2, "window_resets_at": 1767823000}}, "created_at": 1767322000, "expires_at": 1767329200, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1767326600}, "job_id": "b", "model": "m", "provider": "claude", "renewed_at": 1767322000, "repository": "/r", "role": "implementer", "rolled_over": 0, "run_id": "run-1", "weekly": {"amount": 1, "start": 2, "window_resets_at": 1767823000}}}
+   settled: {"t-a": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 5.0, "window_resets_at": 1767326600}}}, "run": {"claude": {"run-1": {"charged": 5.0, "updated_at": 1767323045.0}}}}
+   version: 2
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 5.0,
+      "delta": "measured",
+      "end_window_resets_at": 1767326600,
+      "finished_at": 1767323045.0,
+      "five_hour": 5.0,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": 1.0,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {
+    "t-b": {
+      "baseline": {
+        "five_hour": {
+          "start": 10,
+          "window_resets_at": 1767326600
+        },
+        "weekly": {
+          "start": 2,
+          "window_resets_at": 1767823000
+        }
+      },
+      "created_at": 1767322000,
+      "expires_at": 1767329200,
+      "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1767326600
+      },
+      "job_id": "b",
+      "model": "m",
+      "provider": "claude",
+      "renewed_at": 1767322000,
+      "repository": "/r",
+      "role": "implementer",
+      "rolled_over": 0,
+      "run_id": "run-1",
+      "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1767823000
+      }
+    }
+  },
+  "settled": {
+    "t-a": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "/r": {
+          "charged": 5.0,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-1": {
+          "charged": 5.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+== a job that is given up
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+1 records
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 5
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "a", "seq": 5, "token": "t-a", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"t-a": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1767326600}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "t-a": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "/r": {
+          "charged": 8,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-1": {
+          "charged": 8.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+== a job whose worker runs
+1 records
+   'a' 'LAUNCHED' None {"resume_marked": {"outcome": "worker_active", "reason": "Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`.", "liveness": {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}}}
+process w runs
+{"version": 2, "readings": {}, "reservations": {"t-a": {"provider": "claude", "role": "implementer", "model": "m", "repository": "/r", "run_id": "run-1", "job_id": "a", "created_at": 1767322000, "renewed_at": 1767322000, "expires_at": 1767329200, "rolled_over": 0, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1767326600}, "weekly": {"amount": 1, "start": 2, "window_resets_at": 1767823000}, "baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326600}, "weekly": {"start": 2, "window_resets_at": 1767823000}}}}, "lapsed": {}, "ledger": [], "settled": {}, "spend": {"run": {}, "repository": {}}}
+== a lost review
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 5
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "a", "seq": 5, "token": "t-a", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"t-a": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1767326600}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "t-a": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "/r": {
+          "charged": 8,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-1": {
+          "charged": 8.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+== a usage file that is no JSON
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+stderr workflow-controller: the usage record cannot be read, so usage accounting is skipped (the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget)
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+file 600 usage-events.jsonl
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+{
+== a worker of Codex that still ran
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 5
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "a", "seq": 5, "token": "t-a", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"t-a": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 8, "window_resets_at": 1767326600}}}, "run": {"codex": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+process w has ended
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "codex",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "t-a": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "codex": {
+        "/r": {
+          "charged": 8,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "codex": {
+        "run-1": {
+          "charged": 8.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+== a review that was never launched
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 5
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "PLANNED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   usage.accounting: "done"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "a", "seq": 5, "token": "t-a", "v": 1}
+file 600 usage-events.jsonl
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_accounting_orphan", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "t-a", "window": null}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+{
+  "lapsed": {},
+  "ledger": [],
+  "readings": {},
+  "reservations": {},
+  "settled": {},
+  "spend": {
+    "repository": {},
+    "run": {}
+  },
+  "version": 2
+}
+== a usage file of a newer Controller, then the old one
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+"{\"version\": 3}"
+1 records
+   'a' 'FINISHED' None {}
+1 records
+   'a' 'FINISHED' None {}
+stderr workflow-controller: the usage record cannot be read, so usage accounting is skipped (the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget)
+file 644 jobs/a.json
+   event_seq: 5
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "a", "seq": 5, "token": "t-a", "v": 1}
+file 600 usage-events.jsonl
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"t-a": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1767326600}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "t-a": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "/r": {
+          "charged": 8,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-1": {
+          "charged": 8.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+== a usage file whose parts have other types, then the old one
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+"{\"version\": 2, \"reservations\": {\"t\": 5}}"
+1 records
+   'a' 'FINISHED' None {}
+1 records
+   'a' 'FINISHED' None {}
+stderr workflow-controller: the usage record cannot be read, so usage accounting is skipped (the usage record at <ROOT>/rt/usage.json cannot be read: the section 'readings' is missing is malformed; repair or remove it, or set usage.enabled=false to run without the budget)
+file 644 jobs/a.json
+   event_seq: 5
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "a", "seq": 5, "token": "t-a", "v": 1}
+file 600 usage-events.jsonl
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: the section 'readings' is missing is malformed; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: the section 'readings' is missing is malformed; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: the section 'readings' is missing is malformed; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"t-a": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1767326600}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "t-a": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "/r": {
+          "charged": 8,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-1": {
+          "charged": 8.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}
+== jobs that this call ends and whose figures nobody took
+3 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+   'b' 'INTERRUPTED' None {"reconciled_this_call": true}
+   'c' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 5
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:11Z", "event": "usage_accounted", "job_id": "a", "seq": 5, "token": "t-a", "v": 1}
+file 644 jobs/b.json
+   event_seq: 3
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:07Z"
+   usage.accounting: "done"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 2, "status": "INTERRUPTED", "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:12Z", "event": "usage_accounted", "job_id": "b", "seq": 3, "token": "t-b", "v": 1}
+file 644 jobs/c.json
+   event_seq: 5
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "c", "seq": 4, "status": "INTERRUPTED", "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:13Z", "event": "usage_accounted", "job_id": "c", "seq": 5, "token": "t-c", "v": 1}
+file 600 usage-events.jsonl
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_accounting_orphan", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "t-b", "window": null}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-a", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}, {"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "t-c", "model": "m", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "implementer", "run_id": "run-1", "start_window_resets_at": 1767326600, "started_at": 1767322000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"t-a": 1767323045.0, "t-c": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 16, "window_resets_at": 1767326600}}}, "run": {"claude": {"run-1": {"charged": 16.0, "updated_at": 1767323045.0}}}}
+   version: 2
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-a",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    },
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1767323045.0,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "t-c",
+      "model": "m",
+      "provider": "claude",
+      "repository": "/r",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "run-1",
+      "start_window_resets_at": 1767326600,
+      "started_at": 1767322000,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "t-a": 1767323045.0,
+    "t-c": 1767323045.0
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "/r": {
+          "charged": 16,
+          "window_resets_at": 1767326600
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-1": {
+          "charged": 16.0,
+          "updated_at": 1767323045.0
+        }
+      }
+    }
+  },
+  "version": 2
+}

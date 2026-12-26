@@ -1,0 +1,209 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "there is a pull request",
+   "asks": "pr",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "reviewed_implementation_head": "1111111111111111111111111111111111111111"
+      }
+     }
+    },
+    "rt/repositories/$key/milestones/wi-1.json": {
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "work_item_id": "wi-1",
+     "branch": "milestone/wi-1",
+     "trunk": "main",
+     "binding_generation": 1,
+     "pr": {
+      "number": 12
+     },
+     "repository": {
+      "forge_repository": "owner/name"
+     }
+    }
+   }
+  },
+  {
+   "note": "there is no record of it: the gate stays",
+   "asks": "pr",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "reviewed_implementation_head": "1111111111111111111111111111111111111111"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "no reviewed commit",
+   "asks": "pr",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "reviewed_implementation_head": null
+      }
+     }
+    },
+    "rt/repositories/$key/milestones/wi-1.json": {
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "work_item_id": "wi-1",
+     "branch": "milestone/wi-1",
+     "trunk": "main",
+     "binding_generation": 1,
+     "pr": {
+      "number": 12
+     },
+     "repository": {
+      "forge_repository": "owner/name"
+     }
+    }
+   }
+  },
+  {
+   "note": "the functional test runs by itself",
+   "asks": "functional",
+   "given": {
+    "automated": true
+   },
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "reviewed_implementation_head": "1111111111111111111111111111111111111111"
+      }
+     }
+    },
+    "rt/repositories/$key/milestones/wi-1.json": {
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "work_item_id": "wi-1",
+     "branch": "milestone/wi-1",
+     "trunk": "main",
+     "binding_generation": 1,
+     "pr": {
+      "number": 12
+     },
+     "repository": {
+      "forge_repository": "owner/name"
+     }
+    }
+   }
+  },
+  {
+   "note": "it does not",
+   "asks": "functional",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "reviewed_implementation_head": "1111111111111111111111111111111111111111"
+      }
+     }
+    },
+    "rt/repositories/$key/milestones/wi-1.json": {
+     "schema_version": 1,
+     "state": "PR_OPEN",
+     "work_item_id": "wi-1",
+     "branch": "milestone/wi-1",
+     "trunk": "main",
+     "binding_generation": 1,
+     "pr": {
+      "number": 12
+     },
+     "repository": {
+      "forge_repository": "owner/name"
+     }
+    }
+   }
+  },
+  {
+   "note": "the setting changes nothing at the gate of the pull request",
+   "asks": "pr",
+   "given": {
+    "automated": true
+   },
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "reviewed_implementation_head": "1111111111111111111111111111111111111111"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

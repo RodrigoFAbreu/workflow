@@ -1,0 +1,327 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s self"
+  ],
+  [
+   "start",
+   "$root/s",
+   "milestone-implement-self-review"
+  ],
+  [
+   "sh",
+   "worked s self"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo two > src.txt; commit work; state $state_file \"$handed\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"; echo two > src.txt; commit later)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit plain)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/2\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\nMore: x\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: other/2\nWorkflow-Work-Item: other\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; echo two > src.txt; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && git commit -q --allow-empty -m empty; state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'; i['implementation_revision'] = 0\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'; i['implementation_revision'] = '2'\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'; i['implementation_revision'] = 2.5\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'; i['implementation_revision'] = True\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'; i['implementation_revision'] = 10**30\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"del i['implementation_revision']\"; commit gone; state $state_file \"$handed\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit moved; state $state_file \"i['implementation_revision'] = 2\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_LOCAL_IMPLEMENTATION_REVIEW', implementation_revision=2, plan_revision=5)\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_LOCAL_IMPLEMENTATION_REVIEW', implementation_revision=2, state_revision=5, last_transition={}, reopenings=[], gate_evidence=1)\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_LOCAL_IMPLEMENTATION_REVIEW', implementation_revision=2); d['work_items']['other']['count'] = 2\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_LOCAL_IMPLEMENTATION_REVIEW', implementation_revision=2); d['work_items']['new'] = {}\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_LOCAL_IMPLEMENTATION_REVIEW', implementation_revision=2); d['more'] = None\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_LOCAL_IMPLEMENTATION_REVIEW', implementation_revision=2); d['schema_version'] = 1.0\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW', implementation_revision=2)\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['governing_workflow_version'] = '2.1'\"; commit older; state $state_file \"i.update(phase='AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW', implementation_revision=2)\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"del i['governing_workflow_version']\"; commit older; state $state_file \"i.update(phase='AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW', implementation_revision=2)\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['governing_workflow_version'] = 2.2\"; commit number; state $state_file \"$handed\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"; echo '{' > $state_file; commit broken; git show HEAD~1:$state_file > $state_file)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo '{' > $state_file; commit broken; git show HEAD~1:$state_file > $state_file; state $state_file \"$handed\"; commit \"record\n\n$record_line\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"; git checkout -q -b side HEAD~1; echo two > src.txt; commit side; git checkout -q trunk; git merge -q --no-ff -m merge side)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && git checkout -q -b side; state $state_file \"$handed\"; commit \"record\n\n$record_line\"; git checkout -q trunk; git merge -q --no-ff -m merge side)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); edit s 'c[\"base_commit\"] = \"\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"; git checkout -q --orphan other; commit other)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); edit s 'r[\"work_item_id\"] = \"wi-1\"; c[\"role\"] = \"apply-implementation-review\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ]
+ ]
+}

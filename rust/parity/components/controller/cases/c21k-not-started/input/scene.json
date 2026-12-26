@@ -1,0 +1,12 @@
+{"common": {"job": "c21k-not-started"},
+ "runs": [
+{"note": "the gate is stale", "given": {"watch": true}, "flow": {"next-action": [{"error": {"code": "stale_decision", "message": "moved on", "retryable": false, "native": null}}]}},
+{"note": "the gate has another answer", "flow": {"next-action": [{"result": {"row": "39"}}]}},
+{"note": "the gate cannot be asked", "given": {"watch": true}, "flow": {"next-action": [{"error": {"code": "state_unreadable", "message": "no state", "retryable": false, "native": null}}]}},
+{"note": "the gate cannot be asked, and there is no reservation", "given": {"gate": {"token": null}, "run": null}, "files": {"rt/usage.json": null}, "flow": {"next-action": [{"raw": "words", "exit": 0}]}},
+{"note": "a layer of the system refuses the start", "given": {"watch": true}, "sh": "echo x > etc/CLAUDE.md"},
+{"note": "the operator has no login", "given": {"tester": {"claude": {"operator_home": "$root/none"}}}},
+{"note": "Codex refuses its configuration", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "sh": "echo '{\"id\": 2, \"result\": {}}' > fake/composed.json"},
+{"note": "the sandbox cannot be made", "given": {"watch": true}, "sh": "echo file > rt/functional"},
+{"note": "the sandbox is there already", "sh": "mkdir -p rt/functional/@JOB@; echo mine > rt/functional/@JOB@/marker", "look": "ls rt/functional/@JOB@"}
+]}

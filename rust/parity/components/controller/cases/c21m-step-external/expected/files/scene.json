@@ -1,0 +1,606 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "Codex approves the plan",
+   "asks": "external-plan",
+   "given": {
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    },
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "notifier": true
+   },
+   "outside": "review",
+   "files": {}
+  },
+  {
+   "note": "Codex approves, with a reservation",
+   "asks": "external-plan",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    }
+   },
+   "outside": "review",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "external-review",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "Codex asks for changes in the implementation",
+   "asks": "external-implementation",
+   "given": {
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    },
+    "config_source": "settings",
+    "controller_settings": {
+     "path": "/s.toml",
+     "values": {
+      "review.mode": [
+       "auto",
+       "default"
+      ]
+     }
+    }
+   },
+   "outside": "review",
+   "reviewer": "verdict REVISE\n",
+   "flow": {
+    "record-external-result": [
+     {
+      "result": {
+       "stage": "implementation",
+       "verdict": "REVISE"
+      }
+     }
+    ]
+   },
+   "files": {}
+  },
+  {
+   "note": "Claude approves under a policy that allows one provider",
+   "asks": "external-plan",
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "single-provider",
+    "mode_source": "cli"
+   },
+   "outside": "review",
+   "claude": "init; result \"$(verdict APPROVE)\" \"$thought\"\n",
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "files": {}
+  },
+  {
+   "note": "the reviewer fails",
+   "asks": "external-plan",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    }
+   },
+   "outside": "review",
+   "reviewer": "exit 3\n",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "external-review",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the review is held",
+   "asks": "external-plan",
+   "given": {
+    "gate": {
+     "hold": {
+      "provider": "codex",
+      "percent": 91.5,
+      "forecast": 8,
+      "resume_at": 1767330000,
+      "reason": "five_hour_pause",
+      "waitable": true,
+      "resets_at": 1767329000,
+      "outstanding": false
+     }
+    },
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    }
+   },
+   "outside": "review",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "external-review",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "there are no credentials",
+   "asks": "external-plan",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    }
+   },
+   "outside": "review",
+   "late": "rm operator/auth.json",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "external-review",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the state changed since",
+   "asks": "external-plan",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    }
+   },
+   "outside": "review",
+   "flow": {
+    "record-external-result": [
+     {
+      "error": {
+       "code": "stale_basis",
+       "message": "no",
+       "class": "refusal",
+       "retryable": true,
+       "native": null
+      }
+     }
+    ]
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "external-review",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "Ctrl-C while it runs",
+   "asks": "external-plan",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    },
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "resume"
+     ]
+    ]
+   },
+   "outside": "review",
+   "reviewer": "touch \"$here/../work/at\"; interrupted=1; kill -INT \"$(cat \"$here/../work/side\")\"; sleep 20\n",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "external-review",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "lost while it runs",
+   "asks": "external-plan",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    },
+    "lost": {
+     "worker_process": "there"
+    }
+   },
+   "outside": "review",
+   "reviewer": "sleep 1; verdict APPROVE\n",
+   "then": [
+    [
+     "resume"
+    ]
+   ],
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "external-review",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

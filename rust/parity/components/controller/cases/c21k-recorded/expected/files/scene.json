@@ -1,0 +1,12 @@
+{"common": {"job": "c21k-recorded"},
+ "runs": [
+{"note": "by Claude", "given": {"watch": true}},
+{"note": "by Codex", "given": {"watch": true, "routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "look": "cat fake/prompt | head -20"},
+{"note": "by Codex, which says what it used", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "files": {"fake/main.jsonl": "{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"a\", \"source\": \"cli\"}}\n{\"timestamp\": \"2026-10-17T10:00:00Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"info\": {\"total_token_usage\": {\"input_tokens\": 1000, \"cached_input_tokens\": 200, \"output_tokens\": 50, \"reasoning_output_tokens\": 10, \"total_tokens\": 1050}}, \"rate_limits\": null}}\n"}},
+{"note": "by Codex, which says nothing of what it used", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "codex": "results 'entry flow-1 passed; entry flow-2 passed'\necho said > \"$say\"; rm \"$day\"/*\n"},
+{"note": "an answer has no basis", "flow": {"record-external-result": [{"result": {"basis": null}}]}},
+{"note": "without a reservation, a run and settings", "given": {"gate": {"token": null}, "run": null, "controller_settings": null}, "files": {"rt/usage.json": null}},
+{"note": "without a budget", "given": {"gate": null}},
+{"note": "the answer names no state", "given": {"document": null, "answer": {"basis": {"state_identity": "2222222222222222222222222222222222222222222222222222222222222222"}}}},
+{"note": "Claude says nothing of what it used", "claude": "results 'entry flow-1 passed; entry flow-2 passed'\nprintf '{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"result\": \"done\"}\\n'\n"}
+]}

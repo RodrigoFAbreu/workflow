@@ -1,0 +1,762 @@
+{
+ "bases": {},
+ "setup": [],
+ "calls": [
+  {
+   "call": "jobscan.review_usage",
+   "note": "codex, null",
+   "args": {
+    "harness": "codex",
+    "model": "gpt-5",
+    "wall_ms": null,
+    "facts": [
+     {},
+     {
+      "usage_rollouts": null
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       },
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      },
+      "usage_reasoning": 5
+     },
+     {
+      "telemetry": null,
+      "usage_reasoning": 5
+     },
+     {
+      "usage_reasoning_failed": "ValueError: x",
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "usage_reasoning_failed": ""
+     },
+     {
+      "usage_reasoning_failed": null,
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "call": "jobscan.review_usage",
+   "note": "codex, 1500",
+   "args": {
+    "harness": "codex",
+    "model": "gpt-5",
+    "wall_ms": 1500,
+    "facts": [
+     {},
+     {
+      "usage_rollouts": null
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       },
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      },
+      "usage_reasoning": 5
+     },
+     {
+      "telemetry": null,
+      "usage_reasoning": 5
+     },
+     {
+      "usage_reasoning_failed": "ValueError: x",
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "usage_reasoning_failed": ""
+     },
+     {
+      "usage_reasoning_failed": null,
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "call": "jobscan.review_usage",
+   "note": "claude, null",
+   "args": {
+    "harness": "claude",
+    "model": "claude-opus-4-6",
+    "wall_ms": null,
+    "facts": [
+     {},
+     {
+      "usage_rollouts": null
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       },
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      },
+      "usage_reasoning": 5
+     },
+     {
+      "telemetry": null,
+      "usage_reasoning": 5
+     },
+     {
+      "usage_reasoning_failed": "ValueError: x",
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "usage_reasoning_failed": ""
+     },
+     {
+      "usage_reasoning_failed": null,
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "call": "jobscan.review_usage",
+   "note": "claude, 1500",
+   "args": {
+    "harness": "claude",
+    "model": "claude-opus-4-6",
+    "wall_ms": 1500,
+    "facts": [
+     {},
+     {
+      "usage_rollouts": null
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       },
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      },
+      "usage_reasoning": 5
+     },
+     {
+      "telemetry": null,
+      "usage_reasoning": 5
+     },
+     {
+      "usage_reasoning_failed": "ValueError: x",
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "usage_reasoning_failed": ""
+     },
+     {
+      "usage_reasoning_failed": null,
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "call": "jobscan.review_usage",
+   "note": "claude, null",
+   "args": {
+    "harness": "claude",
+    "model": "",
+    "wall_ms": null,
+    "facts": [
+     {},
+     {
+      "usage_rollouts": null
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       },
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      },
+      "usage_reasoning": 5
+     },
+     {
+      "telemetry": null,
+      "usage_reasoning": 5
+     },
+     {
+      "usage_reasoning_failed": "ValueError: x",
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "usage_reasoning_failed": ""
+     },
+     {
+      "usage_reasoning_failed": null,
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "call": "jobscan.review_usage",
+   "note": "claude, 1500",
+   "args": {
+    "harness": "claude",
+    "model": "",
+    "wall_ms": 1500,
+    "facts": [
+     {},
+     {
+      "usage_rollouts": null
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "usage_rollouts": [
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       },
+       {
+        "root": "r",
+        "model": "gpt",
+        "usage": {
+         "input_tokens": 100,
+         "cached_input_tokens": 40,
+         "output_tokens": 9,
+         "reasoning_output_tokens": 3
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      },
+      "usage_reasoning": 5
+     },
+     {
+      "telemetry": null,
+      "usage_reasoning": 5
+     },
+     {
+      "usage_reasoning_failed": "ValueError: x",
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     },
+     {
+      "usage_reasoning_failed": ""
+     },
+     {
+      "usage_reasoning_failed": null,
+      "telemetry": {
+       "tokens": {
+        "input": 10,
+        "output": 20,
+        "cache_creation": 3,
+        "cache_read": 4
+       },
+       "cost_usd": {
+        "__float__": "0.25"
+       },
+       "turns": 2,
+       "results": 1
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

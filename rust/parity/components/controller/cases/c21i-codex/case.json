@@ -1,0 +1,31 @@
+{
+  "id": "c21i-codex",
+  "kind": "cli",
+  "note": "The whole job with the launch of a stand-in for Codex: what the record says of its work and its use.",
+  "cwd_tree": true,
+  "timeout": 400,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_codex_review_wrappers.py",
+      "calls.json",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "job_codex_review_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_codex_review_wrappers.py",
+      "calls.json",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

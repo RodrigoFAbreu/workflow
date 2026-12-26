@@ -1,0 +1,34 @@
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "unseen", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "sticky", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json true
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "failed", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json true
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "no-evidence", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "older-id", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json true
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "other-code", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "null-review", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "different-stage", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "different-state", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "different-signal", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "numeric-signal", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json true
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "tie-stop", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json true
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "tie-continue", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": null, "runtime": "sticky", "stage": "plan", "state_identity": "state", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_review_stop", "args": [{"repo": {"root": "$root/repo", "release": "2.12.0", "version": "1.0"}, "item": {"work_item_id": "demo", "phase": "PLANNING", "checkpoints": {}}, "runtime": "sticky", "stage": "plan", "signal_key": ["warn", true, false, false]}], "record": false}
+#json false
+== {"call": "job_gates.sticky_stop_message", "args": [{"mode": "auto", "stage": "plan"}], "record": false}
+#str The last same-provider review of this stage was refused by the Workflow for the distinct-model rule and neither the state nor the policy signal has changed, so no review is paid for twice. Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (2) turn the plan_approval gate human with an uncommitted edit of docs/ai-workflow/GATE_POLICY.json: it takes effect at once and the next step stops at the ordinary gate for a person; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.
+== {"call": "job_gates.sticky_stop_message", "args": [{"mode": "single-provider", "stage": "implementation"}], "record": false}
+#str The last same-provider review of this stage was refused by the Workflow for the distinct-model rule and neither the state nor the policy signal has changed, so no review is paid for twice. Ways out: (1) lower the implementation stage's technical_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.

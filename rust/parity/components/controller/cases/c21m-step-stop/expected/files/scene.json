@@ -1,0 +1,87 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "a person decides",
+   "asks": "human",
+   "given": {
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "notifier": true
+   }
+  },
+  {
+   "note": "the item is blocked",
+   "asks": "blocked",
+   "given": {}
+  },
+  {
+   "note": "the milestone is complete",
+   "asks": "complete",
+   "given": {
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   }
+  },
+  {
+   "note": "a newer Controller waits",
+   "asks": "checkpoint",
+   "given": {
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "files": {
+    "rt/handoff.json": {
+     "state": "PENDING",
+     "generation": 6
+    }
+   }
+  },
+  {
+   "note": "a functional test that a person does",
+   "asks": "functional",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "a review that a person does",
+   "asks": "external-plan",
+   "given": {}
+  },
+  {
+   "note": "what the budget says is not asked",
+   "asks": "human",
+   "given": {
+    "gate": {
+     "error": "no"
+    }
+   }
+  }
+ ]
+}

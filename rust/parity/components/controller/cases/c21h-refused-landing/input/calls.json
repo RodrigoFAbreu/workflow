@@ -1,0 +1,176 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && echo x > other.txt && commit moved)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && echo x > other.txt && commit moved)"
+  ],
+  [
+   "complete",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git checkout -q --detach)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "faults": [
+     {
+      "when": "fetch",
+      "exit": 128,
+      "stderr": "kept: no"
+     }
+    ]
+   }
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "complete",
+   "$root/s",
+   {
+    "faults": [
+     {
+      "when": "merge --ff-only",
+      "exit": 128,
+      "stderr": "kept: no"
+     }
+    ],
+    "commands": true
+   }
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "faults": [
+     {
+      "when": "update-ref -d",
+      "exit": 128,
+      "stderr": "kept: no"
+     }
+    ]
+   }
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && git commit -q --amend -m again --allow-empty && git checkout -q -b side)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && git reset -q --hard HEAD~2)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s; edit . 'del r[\"codex_worker\"][\"clone\"]'; cd .."
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s; edit . 'r[\"codex_worker\"] = {}'; cd .."
+  ],
+  [
+   "complete",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ]
+ ]
+}

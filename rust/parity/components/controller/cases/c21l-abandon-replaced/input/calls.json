@@ -1,0 +1,27 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "no JSON", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "{\"job_id\": "}},
+  {"note": "empty", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": ""}},
+  {"note": "not UTF-8", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": {"hex": "7b22ff00227d0d0a"}}},
+  {"note": "a byte order mark", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": {"hex": "efbbbf7b7d"}}},
+  {"note": "UTF-16", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": {"hex": "fffe7b007d00"}}},
+  {"note": "a list", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": [1]}},
+  {"note": "null", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "null"}},
+  {"note": "an empty object", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "{}"}},
+  {"note": "another format", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "records": {"a": {"base": "launched", "set": {"schema_version": 7}}}},
+  {"note": "another format, no event number", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "records": {"a": {"base": "launched", "set": {"schema_version": 7, "event_seq": {"absent": true}}}}},
+  {"note": "another format, a text as event number", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "records": {"a": {"base": "launched", "set": {"schema_version": "1", "event_seq": "x"}}}},
+  {"note": "another format, a final record", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "records": {"a": {"base": "finished", "set": {"schema_version": 7}}}},
+  {"note": "another format, another target", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "records": {"a": {"base": "planned", "set": {"schema_version": 7, "target_repo": "$root/other"}}}},
+  {"note": "a copy is there", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "new", "rt/jobs/abandoned/a.json": "old"}},
+  {"note": "two copies are there", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "new", "rt/jobs/abandoned/a.json": "old", "rt/jobs/abandoned/a.json.20260102T030405Z-abababab": "older"}},
+  {"note": "the copy's name is a broken link", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "new"}, "sh": "mkdir rt/jobs/abandoned; ln -s nowhere rt/jobs/abandoned/a.json"},
+  {"note": "the folder of copies is a file", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "new", "rt/jobs/abandoned": "file"}},
+  {"note": "the folder of copies cannot be written", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "new"}, "sh": "mkdir -m 500 rt/jobs/abandoned"},
+  {"note": "a clone stands", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "new"}, "sh": "mkdir -p rt/worker/a/tree"},
+  {"note": "no target folder", "given": {"calls": [["abandon", "a"], ["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "new"}, "sh": "rm -rf repo"},
+  {"note": "a name with a quote", "given": {"calls": [["abandon", "it's"]]}, "files": {"rt/jobs/it's.json": "new"}},
+  {"note": "from another target", "given": {"root": "$root/other", "calls": [["abandon", "a"], ["resume"]]}, "files": {"rt/jobs/a.json": "new"}, "sh": "cp -r repo other"}
+ ]
+}

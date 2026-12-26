@@ -1,0 +1,14 @@
+{"setup": [],
+"calls": [
+ {"call": "jobnotify.bindings", "note": "each record", "before": [{"write": "runtime/repositories/k/milestones/wi-1/events.jsonl", "text": "\n{\"event\": \"a\", \"binding_generation\": 1}\n{\"event\": \"b\", \"binding_generation\": 2}\n{\n[1]\n5\nnull\n﻿{\"event\": \"bom\", \"binding_generation\": 1}\n{\"event\": \"float\", \"binding_generation\": 1.0}\n{\"event\": \"true\", \"binding_generation\": true}\n{\"event\": \"text\", \"binding_generation\": \"1\"}\n{\"event\": \"none\", \"binding_generation\": null}\n{\"event\": \"absent\"}\n  {\"event\": \"blanks\", \"binding_generation\": 1} \n{\"event\": \"sep\", \"binding_generation\": 1} {\"event\": \"after a separator\", \"binding_generation\": 1}\n{\"event\": \"cr\", \"binding_generation\": 1}\r{\"event\": \"after cr\", \"binding_generation\": 1}\n{\"event\": \"nan\", \"binding_generation\": 1, \"x\": NaN}\n{\"event\": \"twice\", \"event\": \"last\", \"binding_generation\": 1}\n{\"event\": \"torn\", \"binding_generation\":"}, {"mkdir": "runtime/repositories/k/milestones/folder/events.jsonl"}], "args": {"runtime_root": "$root/runtime", "key": "k", "records": [
+  {"work_item_id": "wi-1", "binding_generation": 1},
+  {"work_item_id": "wi-1", "binding_generation": 2},
+  {"work_item_id": "wi-1", "binding_generation": "1"},
+  {"work_item_id": "wi-1", "binding_generation": null},
+  {"work_item_id": "wi-1", "binding_generation": 9},
+  {"work_item_id": "wi-1"},
+  {"work_item_id": "wi-2", "binding_generation": 1},
+  {"work_item_id": "folder", "binding_generation": 1},
+  {"work_item_id": null},
+  null]}},
+ {"call": "jobnotify.bindings", "note": "bytes that are no UTF-8", "args": {"runtime_root": "$root/runtime", "key": "k", "records": [{"work_item_id": "wi-1", "binding_generation": 1}]}, "before": [{"write": "runtime/repositories/k/milestones/wi-1/events.jsonl", "hex": "7b226576656e74223a202261ffc3222c202262696e64696e675f67656e65726174696f6e223a20317d0afe0a7b226576656e74223a20226e657874222c202262696e64696e675f67656e65726174696f6e223a20317d"}]}]}

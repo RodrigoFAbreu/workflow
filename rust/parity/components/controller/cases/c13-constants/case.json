@@ -1,0 +1,20 @@
+{
+  "id": "c13-constants",
+  "kind": "function",
+  "note": "The names, texts and times both programs share.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "constants",
+        []
+      ]
+    ]
+  ]
+}

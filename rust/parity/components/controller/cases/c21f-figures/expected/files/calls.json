@@ -1,0 +1,1361 @@
+{
+ "bases": {
+  "run": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "created_at": "2026-01-02T03:00:00Z",
+   "event_seq": 2,
+   "updated_at": "2026-01-02T03:00:05Z",
+   "kept": {
+    "by": "a newer Controller"
+   },
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "STARTING",
+    "since": "2026-01-02T03:00:05Z"
+   },
+   "worker_streams": {
+    "stdout_path": "$root/tree/stdout",
+    "stderr_path": "$root/tree/stderr",
+    "events_path": "$root/runtime/jobs/job-1/events.jsonl",
+    "format": "stream-json"
+   },
+   "worker_route": {
+    "role": "implementer",
+    "harness": "claude",
+    "model": "m",
+    "effort": "high"
+   },
+   "worker_group_drain": {
+    "direct_child_exited_at": "2026-01-02T03:04:00Z"
+   }
+  }
+ },
+ "setup": [],
+ "calls": [
+  {
+   "call": "jobscan.figures",
+   "note": "the log beside the stream",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": null
+      }
+     },
+     {
+      "base": "run",
+      "set": {},
+      "drop": [
+       "created_at",
+       "worker_group_drain",
+       "worker_route"
+      ]
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "drains of other types",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": null
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": true
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": false
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": 0
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": 1
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": -1
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": ""
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": "text"
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": []
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {}
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "a": 1
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": null
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": true
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": false
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": 0
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": 1
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": -1
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": {
+         "__float__": "1.0"
+        }
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": ""
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": "text"
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": []
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": [
+         "x"
+        ]
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": {}
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": {
+        "direct_child_exited_at": {
+         "a": 1
+        }
+       }
+      }
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "times of other types",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {
+       "created_at": null
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": true
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": false
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": 0
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": 1
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": -1
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": ""
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": "text"
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": []
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": {}
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": {
+        "a": 1
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "created_at": "2026-01-02T03:20:00Z"
+      }
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "no start is known",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": null,
+    "seconds": null,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is null",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": null
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is \"\"",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": ""
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is false",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": false
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is 0",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": 0
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is []",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": []
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is {}",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": {}
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is {\"__float__\": \"0.0\"}",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": {
+      "__float__": "0.0"
+     }
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is {\"__float__\": \"1.5\"}",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": {
+      "__float__": "1.5"
+     }
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is [\"x\"]",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": [
+      "x"
+     ]
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is {\"a\": 1}",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": {
+      "a": 1
+     }
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is \"$root/runtime/s\"",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": "$root/runtime/s"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is \"$root/runtime/none\"",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": "$root/runtime/none"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "the log is \"a\\u0000b\"",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout",
+     "events_path": "a\u0000b"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "a log with odd lines",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {
+       "worker_group_drain": null
+      }
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\n[]\n{\"event\": \"worker_spawned\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "no stream",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "a folder",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s"
+    },
+    "stdout_path": "$root/runtime//s/.",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "mkdir": "runtime/s"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "an empty stream",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": ""
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "a damaged stream",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    }
+   ]
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "a stream path with a zero byte",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {}
+     }
+    ],
+    "streams": {
+     "stdout_path": "a\u0000b"
+    },
+    "stdout_path": "a\u0000b",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.figures",
+   "note": "routes of other types",
+   "args": {
+    "records": [
+     {
+      "base": "run",
+      "set": {
+       "worker_route": null
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": true
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": false
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": 0
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": 1
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": -1
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": ""
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": "text"
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": []
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": {}
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "worker_route": {
+        "a": 1
+       }
+      }
+     },
+     {
+      "base": "run",
+      "set": {
+       "kind": "review",
+       "review": {
+        "mode": "same-provider",
+        "lowered": true
+       }
+      }
+     }
+    ],
+    "streams": {
+     "stdout_path": "$root/runtime/s/stdout"
+    },
+    "stdout_path": "$root/runtime/s/stdout",
+    "completed_at": "2026-01-02T03:10:00Z",
+    "spawned_at": "2026-01-02T03:01:00Z",
+    "seconds": 7,
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/s/stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.12,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.02,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.2,\"resetsAt\":1760003600},\"seven_day\":{\"utilization\":0.03,\"resetsAt\":1760500000}}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/s/stdout",
+     "at": 1767323100
+    },
+    {
+     "write": "runtime/s/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  }
+ ]
+}

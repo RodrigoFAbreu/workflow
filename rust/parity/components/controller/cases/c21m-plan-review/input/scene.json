@@ -1,0 +1,448 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "nothing is set, and the policy lowers nothing",
+   "asks": "external-plan",
+   "given": {}
+  },
+  {
+   "note": "Codex is the reviewer",
+   "asks": "external-plan",
+   "given": {
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   }
+  },
+  {
+   "note": "and at the implementation",
+   "asks": "external-implementation",
+   "given": {
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   }
+  },
+  {
+   "note": "a mode in which a person reviews",
+   "asks": "external-plan",
+   "given": {
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    },
+    "mode": "manual",
+    "mode_source": "settings"
+   }
+  },
+  {
+   "note": "two providers, but there is no reviewer",
+   "asks": "external-plan",
+   "given": {
+    "mode": "cross-model",
+    "mode_source": "cli"
+   }
+  },
+  {
+   "note": "one provider, and the policy lowers nothing",
+   "asks": "external-plan",
+   "given": {
+    "mode": "single-provider",
+    "same_provider": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   }
+  },
+  {
+   "note": "one provider, and the policy allows it",
+   "asks": "external-plan",
+   "given": {
+    "mode": "single-provider",
+    "same_provider": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   },
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the policy allows it at the other stage",
+   "asks": "external-implementation",
+   "given": {
+    "same_provider": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   },
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the policy allows it, but there are no settings for it",
+   "asks": "external-plan",
+   "given": {},
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the mode auto with a policy that allows it",
+   "asks": "external-plan",
+   "given": {
+    "same_provider": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    },
+    "reviewer": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   },
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the cap of the rounds is reached",
+   "asks": "external-plan",
+   "given": {
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   },
+   "answer": {
+    "snapshot": {
+     "review_round": {
+      "plan_local": 1,
+      "plan_external": 4
+     }
+    }
+   }
+  },
+  {
+   "note": "a higher cap",
+   "asks": "external-plan",
+   "given": {
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    },
+    "caps": {
+     "external": 5
+    }
+   },
+   "answer": {
+    "snapshot": {
+     "review_round": {
+      "plan_local": 1,
+      "plan_external": 4
+     }
+    }
+   }
+  },
+  {
+   "note": "the cap says nothing where nobody reviews",
+   "asks": "external-plan",
+   "given": {},
+   "answer": {
+    "snapshot": {
+     "review_round": {
+      "plan_local": 1,
+      "plan_external": 4
+     }
+    }
+   }
+  },
+  {
+   "note": "the last such review was refused",
+   "asks": "external-plan",
+   "given": {
+    "same_provider": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   },
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "files": {
+    "rt/jobs/c21m-old.json": {
+     "schema_version": 2,
+     "kind": "review",
+     "job_id": "c21m-old",
+     "target_repo": "$root/repo",
+     "work_item_id": "wi-1",
+     "status": "FAILED",
+     "created_at": "2026-01-01T00:00:00Z",
+     "review": {
+      "stage": "plan",
+      "state_identity": "sha256:aa",
+      "signal_key": [
+       "warn",
+       true,
+       false,
+       false
+      ],
+      "outcome": "record_refused",
+      "launched": true,
+      "refusal_code": "review_models_not_distinct",
+      "code": "DistinctReviewerModelsRequired"
+     },
+     "reconciliation_evidence": {
+      "code": "DistinctReviewerModelsRequired"
+     }
+    }
+   }
+  },
+  {
+   "note": "it was refused in another state",
+   "asks": "external-plan",
+   "given": {
+    "same_provider": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   },
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "files": {
+    "rt/jobs/c21m-old.json": {
+     "schema_version": 2,
+     "kind": "review",
+     "job_id": "c21m-old",
+     "target_repo": "$root/repo",
+     "work_item_id": "wi-1",
+     "status": "FAILED",
+     "created_at": "2026-01-01T00:00:00Z",
+     "review": {
+      "stage": "plan",
+      "state_identity": "sha256:bb",
+      "signal_key": [
+       "warn",
+       true,
+       false,
+       false
+      ],
+      "outcome": "record_refused",
+      "launched": true,
+      "refusal_code": "review_models_not_distinct",
+      "code": "DistinctReviewerModelsRequired"
+     },
+     "reconciliation_evidence": {
+      "code": "DistinctReviewerModelsRequired"
+     }
+    }
+   }
+  },
+  {
+   "note": "the workers are of two providers",
+   "asks": "external-plan",
+   "given": {
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the check of the policy cannot be read",
+   "asks": "external-plan",
+   "given": {
+    "same_provider": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   },
+   "flow": {
+    "verify": [
+     {},
+     {
+      "raw": "no",
+      "exit": 1
+     }
+    ]
+   }
+  },
+  {
+   "note": "the answer names another phase",
+   "asks": "external-plan",
+   "given": {
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   },
+   "answer": {
+    "snapshot": {
+     "phase": "PLANNING"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{"common": {"call": "row"},
+ "runs": [
+{"note": "38f", "given": {"answer": {}}},
+{"note": "38g", "given": {"answer": {"row": "38g"}}},
+{"note": "38e", "given": {"answer": {"row": "38e"}}},
+{"note": "a person accepts", "given": {"answer": {"policy": {"mode": "human"}}}},
+{"note": "another gate", "given": {"answer": {"policy": {"gate": "pr_review"}}}},
+{"note": "satisfied by something else", "given": {"answer": {"satisfied_by": "plan_review_verdict"}}},
+{"note": "another action", "given": {"answer": {"action": {"id": "plan.review.external"}}}},
+{"note": "a gate of a person", "given": {"answer": {"disposition": "human_gate"}}},
+{"note": "no action", "given": {"answer": {"action": null}}},
+{"note": "blocked", "given": {"answer": {"disposition": "blocked"}}},
+{"note": "no policy in the document", "given": {"document": {"satisfied_by": "pr_review_result"}}},
+{"note": "a policy that is no object", "given": {"document": {"satisfied_by": "pr_review_result", "policy": ["acceptance"]}}},
+{"note": "a mode that is no text", "given": {"document": {"satisfied_by": "pr_review_result", "policy": {"source": "p", "digest": "d", "gate": "acceptance", "mode": true}}}},
+{"note": "satisfied by nothing", "given": {"document": {"policy": {"source": "p", "digest": "d", "gate": "acceptance", "mode": "automatic"}}}}
+]}

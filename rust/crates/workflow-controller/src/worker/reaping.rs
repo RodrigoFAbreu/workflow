@@ -127,6 +127,16 @@ impl Tables {
     }
 }
 
+/// What the parity cases compare: the tables of [`Reaper`], and whether it reaps between launches.
+#[derive(Default)]
+pub(crate) struct Snapshot {
+    pub adopted: BTreeMap<i32, PyInt>,
+    pub foreign_born: BTreeMap<i32, PyInt>,
+    pub launch_children: BTreeMap<i32, Option<PyInt>>,
+    pub excluded: BTreeMap<i32, u32>,
+    pub idle_reaper: bool,
+}
+
 type Reap = dyn Fn(i32) -> io::Result<bool> + Send + Sync;
 
 /// The children of this process. A program has one, [`reaper`].
@@ -158,7 +168,6 @@ pub fn reap_adopted_children() {
 
 impl Reaper {
     /// Over the tree of a test.
-    #[cfg(test)]
     pub(crate) fn new(proc_root: &Path, reap: Box<Reap>) -> Arc<Reaper> {
         Reaper::with(proc_root, |_| true, reap)
     }
@@ -190,6 +199,25 @@ impl Reaper {
     /// Keep every sweep away. Held from a spawn until the child is registered.
     pub fn hold(&self) -> Held<'_> {
         self.gate.hold()
+    }
+
+    pub(crate) fn snapshot(&self) -> Snapshot {
+        let tables = self.tables();
+        let children = tables.launch_children.iter();
+        Snapshot {
+            adopted: tables.adopted.clone(),
+            foreign_born: tables.foreign_born.clone(),
+            launch_children: children.map(|(p, c)| (*p, c.start_ticks.clone())).collect(),
+            excluded: tables.excluded.clone(),
+            idle_reaper: tables.idle_reaper.is_some(),
+        }
+    }
+
+    /// For the parity cases: records as an earlier sweep left them.
+    pub(crate) fn plant(&self, adopted: BTreeMap<i32, PyInt>, foreign_born: BTreeMap<i32, PyInt>) {
+        let mut tables = self.tables();
+        tables.adopted.extend(adopted);
+        tables.foreign_born.extend(foreign_born);
     }
 
     fn tables(&self) -> MutexGuard<'_, Tables> {

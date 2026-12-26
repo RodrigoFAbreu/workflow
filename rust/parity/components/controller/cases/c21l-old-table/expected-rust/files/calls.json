@@ -1,0 +1,8 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the installed release is the recorded one", "records": {"a": {"base": "old_launched"}}, "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "2.6.0", "profile": "runtime", "managed": {"scripts/workflow_protocol.py": {"sha256": "$digest"}}}}},
+  {"note": "a step that the table does not have", "records": {"a": {"base": "old_launched", "set": {"selected_action.command": "/other wi-1"}}}},
+  {"note": "a step that the table does not have, given up", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "old_launched", "set": {"selected_action.command": "/other wi-1"}}}}
+ ]
+}

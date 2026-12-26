@@ -1,0 +1,4357 @@
+== jobusage.settle: every figure
+#json, a list
+   ["t-1", "five_hour_end-1", "charged"]
+   ["t-10", "end_window_resets_at-10", "charged"]
+   ["t-11", "end_window_resets_at-11", "charged"]
+   ["t-12", "end_window_resets_at-12", "charged"]
+   ["t-13", "end_window_resets_at-13", "charged"]
+   ["t-14", "end_window_resets_at-14", "charged"]
+   ["t-15", "end_window_resets_at-15", "charged"]
+   ["t-16", "end_window_resets_at-16", "charged"]
+   ["t-17", "five_hour_first-17", "charged"]
+   ["t-18", "five_hour_first-18", "charged"]
+   ["t-19", "five_hour_first-19", "charged"]
+   ["t-2", "five_hour_end-2", "charged"]
+   ["t-20", "five_hour_first-20", "charged"]
+   ["t-21", "five_hour_first-21", "charged"]
+   ["t-22", "five_hour_first-22", "charged"]
+   ["t-23", "five_hour_first-23", "charged"]
+   ["t-24", "five_hour_first-24", "charged"]
+   ["t-25", "five_hour_first_resets_at-25", "charged"]
+   ["t-26", "five_hour_first_resets_at-26", "charged"]
+   ["t-27", "five_hour_first_resets_at-27", "charged"]
+   ["t-28", "five_hour_first_resets_at-28", "charged"]
+   ["t-29", "five_hour_first_resets_at-29", "charged"]
+   ["t-3", "five_hour_end-3", "charged"]
+   ["t-30", "five_hour_first_resets_at-30", "charged"]
+   ["t-31", "five_hour_first_resets_at-31", "charged"]
+   ["t-32", "five_hour_first_resets_at-32", "charged"]
+   ["t-33", "end_observed_at-33", "charged"]
+   ["t-34", "end_observed_at-34", "charged"]
+   ["t-35", "end_observed_at-35", "charged"]
+   ["t-36", "end_observed_at-36", "charged"]
+   ["t-37", "end_observed_at-37", "charged"]
+   ["t-38", "weekly_end-38", "charged"]
+   ["t-39", "weekly_end-39", "charged"]
+   ["t-4", "five_hour_end-4", "charged"]
+   ["t-40", "weekly_end-40", "charged"]
+   ["t-41", "weekly_end-41", "charged"]
+   ["t-42", "weekly_end-42", "charged"]
+   ["t-43", "weekly_end-43", "charged"]
+   ["t-44", "weekly_end-44", "charged"]
+   ["t-45", "weekly_end-45", "charged"]
+   ["t-46", "weekly_end_resets_at-46", "charged"]
+   ["t-47", "weekly_end_resets_at-47", "charged"]
+   ["t-48", "weekly_end_resets_at-48", "charged"]
+   ["t-49", "weekly_end_resets_at-49", "charged"]
+   ["t-5", "five_hour_end-5", "charged"]
+   ["t-50", "weekly_end_resets_at-50", "charged"]
+   ["t-51", "weekly_end_resets_at-51", "charged"]
+   ["t-52", "weekly_end_resets_at-52", "charged"]
+   ["t-53", "weekly_end_resets_at-53", "charged"]
+   ["t-54", "weekly_first-54", "charged"]
+   ["t-55", "weekly_first-55", "charged"]
+   ["t-56", "weekly_first-56", "charged"]
+   ["t-57", "weekly_first-57", "charged"]
+   ["t-58", "weekly_first-58", "charged"]
+   ["t-59", "weekly_first-59", "charged"]
+   ["t-6", "five_hour_end-6", "charged"]
+   ["t-60", "weekly_first-60", "charged"]
+   ["t-61", "weekly_first-61", "charged"]
+   ["t-7", "five_hour_end-7", "charged"]
+   ["t-8", "five_hour_end-8", "charged"]
+   ["t-9", "end_window_resets_at-9", "charged"]
+   600 jobs/end_observed_at-33/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:31Z", "event": "usage_accounted", "job_id": "end_observed_at-33", "seq": 5, "token": "t-33", "v": 1}
+   644 jobs/end_observed_at-33.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/end_observed_at-34/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:32Z", "event": "usage_accounted", "job_id": "end_observed_at-34", "seq": 5, "token": "t-34", "v": 1}
+   644 jobs/end_observed_at-34.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/end_observed_at-35/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:33Z", "event": "usage_accounted", "job_id": "end_observed_at-35", "seq": 5, "token": "t-35", "v": 1}
+   644 jobs/end_observed_at-35.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/end_observed_at-36/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:34Z", "event": "usage_accounted", "job_id": "end_observed_at-36", "seq": 5, "token": "t-36", "v": 1}
+   644 jobs/end_observed_at-36.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/end_observed_at-37/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:35Z", "event": "usage_accounted", "job_id": "end_observed_at-37", "seq": 5, "token": "t-37", "v": 1}
+   644 jobs/end_observed_at-37.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -10,0 +13,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -23,0 +28,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/end_window_resets_at-10/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "end_window_resets_at-10", "seq": 5, "token": "t-10", "v": 1}
+   644 jobs/end_window_resets_at-10.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/end_window_resets_at-11/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "end_window_resets_at-11", "seq": 5, "token": "t-11", "v": 1}
+   644 jobs/end_window_resets_at-11.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/end_window_resets_at-12/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:08Z", "event": "usage_accounted", "job_id": "end_window_resets_at-12", "seq": 5, "token": "t-12", "v": 1}
+   644 jobs/end_window_resets_at-12.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/end_window_resets_at-13/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:09Z", "event": "usage_accounted", "job_id": "end_window_resets_at-13", "seq": 5, "token": "t-13", "v": 1}
+   644 jobs/end_window_resets_at-13.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/end_window_resets_at-14/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:10Z", "event": "usage_accounted", "job_id": "end_window_resets_at-14", "seq": 5, "token": "t-14", "v": 1}
+   644 jobs/end_window_resets_at-14.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/end_window_resets_at-15/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:11Z", "event": "usage_accounted", "job_id": "end_window_resets_at-15", "seq": 5, "token": "t-15", "v": 1}
+   644 jobs/end_window_resets_at-15.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/end_window_resets_at-16/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:12Z", "event": "usage_accounted", "job_id": "end_window_resets_at-16", "seq": 5, "token": "t-16", "v": 1}
+   644 jobs/end_window_resets_at-16.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -10,0 +13,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -23,0 +28,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/end_window_resets_at-9/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:05:05Z", "event": "usage_accounted", "job_id": "end_window_resets_at-9", "seq": 5, "token": "t-9", "v": 1}
+   644 jobs/end_window_resets_at-9.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_end-1/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "five_hour_end-1", "seq": 5, "token": "t-1", "v": 1}
+   644 jobs/five_hour_end-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_end-2/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:16Z", "event": "usage_accounted", "job_id": "five_hour_end-2", "seq": 5, "token": "t-2", "v": 1}
+   644 jobs/five_hour_end-2.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_end-3/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:27Z", "event": "usage_accounted", "job_id": "five_hour_end-3", "seq": 5, "token": "t-3", "v": 1}
+   644 jobs/five_hour_end-3.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_end-4/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:38Z", "event": "usage_accounted", "job_id": "five_hour_end-4", "seq": 5, "token": "t-4", "v": 1}
+   644 jobs/five_hour_end-4.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 0.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 0.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_end-5/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:49Z", "event": "usage_accounted", "job_id": "five_hour_end-5", "seq": 5, "token": "t-5", "v": 1}
+   644 jobs/five_hour_end-5.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_end-6/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:05:00Z", "event": "usage_accounted", "job_id": "five_hour_end-6", "seq": 5, "token": "t-6", "v": 1}
+   644 jobs/five_hour_end-6.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_end-7/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:05:03Z", "event": "usage_accounted", "job_id": "five_hour_end-7", "seq": 5, "token": "t-7", "v": 1}
+   644 jobs/five_hour_end-7.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_end-8/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:05:04Z", "event": "usage_accounted", "job_id": "five_hour_end-8", "seq": 5, "token": "t-8", "v": 1}
+   644 jobs/five_hour_end-8.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -23,0 +28,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first-17/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:13Z", "event": "usage_accounted", "job_id": "five_hour_first-17", "seq": 5, "token": "t-17", "v": 1}
+   644 jobs/five_hour_first-17.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first-18/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:14Z", "event": "usage_accounted", "job_id": "five_hour_first-18", "seq": 5, "token": "t-18", "v": 1}
+   644 jobs/five_hour_first-18.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first-19/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:15Z", "event": "usage_accounted", "job_id": "five_hour_first-19", "seq": 5, "token": "t-19", "v": 1}
+   644 jobs/five_hour_first-19.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first-20/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:17Z", "event": "usage_accounted", "job_id": "five_hour_first-20", "seq": 5, "token": "t-20", "v": 1}
+   644 jobs/five_hour_first-20.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 12.5,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 12.5,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first-21/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:18Z", "event": "usage_accounted", "job_id": "five_hour_first-21", "seq": 5, "token": "t-21", "v": 1}
+   644 jobs/five_hour_first-21.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first-22/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "five_hour_first-22", "seq": 5, "token": "t-22", "v": 1}
+   644 jobs/five_hour_first-22.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first-23/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:20Z", "event": "usage_accounted", "job_id": "five_hour_first-23", "seq": 5, "token": "t-23", "v": 1}
+   644 jobs/five_hour_first-23.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first-24/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:21Z", "event": "usage_accounted", "job_id": "five_hour_first-24", "seq": 5, "token": "t-24", "v": 1}
+   644 jobs/five_hour_first-24.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -23,0 +28,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first_resets_at-25/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:22Z", "event": "usage_accounted", "job_id": "five_hour_first_resets_at-25", "seq": 5, "token": "t-25", "v": 1}
+   644 jobs/five_hour_first_resets_at-25.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first_resets_at-26/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:23Z", "event": "usage_accounted", "job_id": "five_hour_first_resets_at-26", "seq": 5, "token": "t-26", "v": 1}
+   644 jobs/five_hour_first_resets_at-26.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first_resets_at-27/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:24Z", "event": "usage_accounted", "job_id": "five_hour_first_resets_at-27", "seq": 5, "token": "t-27", "v": 1}
+   644 jobs/five_hour_first_resets_at-27.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first_resets_at-28/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:25Z", "event": "usage_accounted", "job_id": "five_hour_first_resets_at-28", "seq": 5, "token": "t-28", "v": 1}
+   644 jobs/five_hour_first_resets_at-28.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first_resets_at-29/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:26Z", "event": "usage_accounted", "job_id": "five_hour_first_resets_at-29", "seq": 5, "token": "t-29", "v": 1}
+   644 jobs/five_hour_first_resets_at-29.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first_resets_at-30/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:28Z", "event": "usage_accounted", "job_id": "five_hour_first_resets_at-30", "seq": 5, "token": "t-30", "v": 1}
+   644 jobs/five_hour_first_resets_at-30.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first_resets_at-31/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:29Z", "event": "usage_accounted", "job_id": "five_hour_first_resets_at-31", "seq": 5, "token": "t-31", "v": 1}
+   644 jobs/five_hour_first_resets_at-31.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/five_hour_first_resets_at-32/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:30Z", "event": "usage_accounted", "job_id": "five_hour_first_resets_at-32", "seq": 5, "token": "t-32", "v": 1}
+   644 jobs/five_hour_first_resets_at-32.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 4.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 4.0,
+      +    "five_hour_after_reset": null,
+      @@ -23,0 +28,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end-38/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:36Z", "event": "usage_accounted", "job_id": "weekly_end-38", "seq": 5, "token": "t-38", "v": 1}
+   644 jobs/weekly_end-38.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end-39/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:37Z", "event": "usage_accounted", "job_id": "weekly_end-39", "seq": 5, "token": "t-39", "v": 1}
+   644 jobs/weekly_end-39.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end-40/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:39Z", "event": "usage_accounted", "job_id": "weekly_end-40", "seq": 5, "token": "t-40", "v": 1}
+   644 jobs/weekly_end-40.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end-41/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:40Z", "event": "usage_accounted", "job_id": "weekly_end-41", "seq": 5, "token": "t-41", "v": 1}
+   644 jobs/weekly_end-41.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 0.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end-42/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:41Z", "event": "usage_accounted", "job_id": "weekly_end-42", "seq": 5, "token": "t-42", "v": 1}
+   644 jobs/weekly_end-42.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end-43/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:42Z", "event": "usage_accounted", "job_id": "weekly_end-43", "seq": 5, "token": "t-43", "v": 1}
+   644 jobs/weekly_end-43.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end-44/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:43Z", "event": "usage_accounted", "job_id": "weekly_end-44", "seq": 5, "token": "t-44", "v": 1}
+   644 jobs/weekly_end-44.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end-45/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:44Z", "event": "usage_accounted", "job_id": "weekly_end-45", "seq": 5, "token": "t-45", "v": 1}
+   644 jobs/weekly_end-45.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end_resets_at-46/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:45Z", "event": "usage_accounted", "job_id": "weekly_end_resets_at-46", "seq": 5, "token": "t-46", "v": 1}
+   644 jobs/weekly_end_resets_at-46.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end_resets_at-47/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:46Z", "event": "usage_accounted", "job_id": "weekly_end_resets_at-47", "seq": 5, "token": "t-47", "v": 1}
+   644 jobs/weekly_end_resets_at-47.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end_resets_at-48/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:47Z", "event": "usage_accounted", "job_id": "weekly_end_resets_at-48", "seq": 5, "token": "t-48", "v": 1}
+   644 jobs/weekly_end_resets_at-48.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end_resets_at-49/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:48Z", "event": "usage_accounted", "job_id": "weekly_end_resets_at-49", "seq": 5, "token": "t-49", "v": 1}
+   644 jobs/weekly_end_resets_at-49.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end_resets_at-50/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:50Z", "event": "usage_accounted", "job_id": "weekly_end_resets_at-50", "seq": 5, "token": "t-50", "v": 1}
+   644 jobs/weekly_end_resets_at-50.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end_resets_at-51/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:51Z", "event": "usage_accounted", "job_id": "weekly_end_resets_at-51", "seq": 5, "token": "t-51", "v": 1}
+   644 jobs/weekly_end_resets_at-51.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end_resets_at-52/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:52Z", "event": "usage_accounted", "job_id": "weekly_end_resets_at-52", "seq": 5, "token": "t-52", "v": 1}
+   644 jobs/weekly_end_resets_at-52.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_end_resets_at-53/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:53Z", "event": "usage_accounted", "job_id": "weekly_end_resets_at-53", "seq": 5, "token": "t-53", "v": 1}
+   644 jobs/weekly_end_resets_at-53.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_first-54/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:54Z", "event": "usage_accounted", "job_id": "weekly_first-54", "seq": 5, "token": "t-54", "v": 1}
+   644 jobs/weekly_first-54.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_first-55/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:55Z", "event": "usage_accounted", "job_id": "weekly_first-55", "seq": 5, "token": "t-55", "v": 1}
+   644 jobs/weekly_first-55.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_first-56/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:56Z", "event": "usage_accounted", "job_id": "weekly_first-56", "seq": 5, "token": "t-56", "v": 1}
+   644 jobs/weekly_first-56.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_first-57/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:57Z", "event": "usage_accounted", "job_id": "weekly_first-57", "seq": 5, "token": "t-57", "v": 1}
+   644 jobs/weekly_first-57.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.5,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_first-58/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:58Z", "event": "usage_accounted", "job_id": "weekly_first-58", "seq": 5, "token": "t-58", "v": 1}
+   644 jobs/weekly_first-58.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_first-59/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:59Z", "event": "usage_accounted", "job_id": "weekly_first-59", "seq": 5, "token": "t-59", "v": 1}
+   644 jobs/weekly_first-59.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_first-60/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:05:01Z", "event": "usage_accounted", "job_id": "weekly_first-60", "seq": 5, "token": "t-60", "v": 1}
+   644 jobs/weekly_first-60.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/weekly_first-61/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:05:02Z", "event": "usage_accounted", "job_id": "weekly_first-61", "seq": 5, "token": "t-61", "v": 1}
+   644 jobs/weekly_first-61.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -3 +3,1222 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-1",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-10",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": -1,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-11",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": 1.5,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-12",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-13",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-14",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-15",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-16",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-17",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-18",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-19",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-2",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 12.5,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 12.5,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-20",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-21",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-22",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-23",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-24",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-25",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-26",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-27",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-28",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-29",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-3",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-30",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-31",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-32",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-33",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-34",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-35",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-36",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-37",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-38",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-39",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 0.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 0.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-4",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-40",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-41",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 0.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-42",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-43",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-44",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-45",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-46",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-47",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-48",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-49",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-5",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-50",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-51",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-52",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-53",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-54",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-55",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-56",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-57",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.5,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-58",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-59",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-6",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-60",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-61",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-7",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-8",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-9",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -5,5 +1226,69 @@
+      -  "reservations": {
+      -    "t-1": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      +  "reservations": {},
+      +  "settled": {
+      +    "t-1": 1760000000.0,
+      +    "t-10": 1760000000.0,
+      +    "t-11": 1760000000.0,
+      +    "t-12": 1760000000.0,
+      +    "t-13": 1760000000.0,
+      +    "t-14": 1760000000.0,
+      +    "t-15": 1760000000.0,
+      +    "t-16": 1760000000.0,
+      +    "t-17": 1760000000.0,
+      +    "t-18": 1760000000.0,
+      +    "t-19": 1760000000.0,
+      +    "t-2": 1760000000.0,
+      +    "t-20": 1760000000.0,
+      +    "t-21": 1760000000.0,
+      +    "t-22": 1760000000.0,
+      +    "t-23": 1760000000.0,
+      +    "t-24": 1760000000.0,
+      +    "t-25": 1760000000.0,
+      +    "t-26": 1760000000.0,
+      +    "t-27": 1760000000.0,
+      +    "t-28": 1760000000.0,
+      +    "t-29": 1760000000.0,
+      +    "t-3": 1760000000.0,
+      +    "t-30": 1760000000.0,
+      +    "t-31": 1760000000.0,
+      +    "t-32": 1760000000.0,
+      +    "t-33": 1760000000.0,
+      +    "t-34": 1760000000.0,
+      +    "t-35": 1760000000.0,
+      +    "t-36": 1760000000.0,
+      +    "t-37": 1760000000.0,
+      +    "t-38": 1760000000.0,
+      +    "t-39": 1760000000.0,
+      +    "t-4": 1760000000.0,
+      +    "t-40": 1760000000.0,
+      +    "t-41": 1760000000.0,
+      +    "t-42": 1760000000.0,
+      +    "t-43": 1760000000.0,
+      +    "t-44": 1760000000.0,
+      +    "t-45": 1760000000.0,
+      +    "t-46": 1760000000.0,
+      +    "t-47": 1760000000.0,
+      +    "t-48": 1760000000.0,
+      +    "t-49": 1760000000.0,
+      +    "t-5": 1760000000.0,
+      +    "t-50": 1760000000.0,
+      +    "t-51": 1760000000.0,
+      +    "t-52": 1760000000.0,
+      +    "t-53": 1760000000.0,
+      +    "t-54": 1760000000.0,
+      +    "t-55": 1760000000.0,
+      +    "t-56": 1760000000.0,
+      +    "t-57": 1760000000.0,
+      +    "t-58": 1760000000.0,
+      +    "t-59": 1760000000.0,
+      +    "t-6": 1760000000.0,
+      +    "t-60": 1760000000.0,
+      +    "t-61": 1760000000.0,
+      +    "t-7": 1760000000.0,
+      +    "t-8": 1760000000.0,
+      +    "t-9": 1760000000.0
+      +  },
+      +  "spend": {
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 328.5,
+      @@ -11,4 +1295,0 @@
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      @@ -16,20 +1296,0 @@
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_end-1",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      @@ -38,9 +1299,5 @@
+      -    "t-10": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 328.5,
+      +          "updated_at": 1760000000.0
+      @@ -48,1908 +1304,0 @@
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_window_resets_at-10",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-11": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_window_resets_at-11",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-12": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_window_resets_at-12",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-13": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_window_resets_at-13",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-14": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_window_resets_at-14",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-15": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_window_resets_at-15",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-16": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_window_resets_at-16",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-17": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first-17",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-18": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first-18",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-19": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first-19",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-2": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_end-2",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-20": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first-20",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-21": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first-21",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-22": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first-22",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-23": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first-23",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-24": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first-24",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-25": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first_resets_at-25",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-26": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first_resets_at-26",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-27": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first_resets_at-27",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-28": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first_resets_at-28",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-29": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first_resets_at-29",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-3": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_end-3",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-30": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first_resets_at-30",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-31": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first_resets_at-31",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-32": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_first_resets_at-32",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-33": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_observed_at-33",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-34": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_observed_at-34",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-35": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_observed_at-35",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-36": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_observed_at-36",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-37": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_observed_at-37",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-38": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end-38",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-39": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end-39",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-4": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_end-4",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-40": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end-40",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-41": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end-41",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-42": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end-42",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-43": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end-43",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-44": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end-44",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-45": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end-45",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-46": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end_resets_at-46",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-47": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end_resets_at-47",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-48": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end_resets_at-48",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-49": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end_resets_at-49",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-5": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_end-5",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-50": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end_resets_at-50",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-51": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end_resets_at-51",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-52": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end_resets_at-52",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-53": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_end_resets_at-53",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-54": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_first-54",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-55": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_first-55",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-56": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_first-56",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-57": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_first-57",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-58": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_first-58",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-59": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_first-59",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-6": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_end-6",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-60": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_first-60",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-61": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "weekly_first-61",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-7": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_end-7",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-8": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "five_hour_end-8",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-9": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "end_window_resets_at-9",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      @@ -1959,5 +1307,0 @@
+      -  "settled": {},
+      -  "spend": {
+      -    "repository": {},
+      -    "run": {}
+      -  },
+   600 usage.lock

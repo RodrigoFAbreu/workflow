@@ -1,0 +1,126 @@
+== jobrecord.worker_state: a whole life
+#json, a list
+   {"record": {"status": "LAUNCHED", "updated_at": "2026-01-02T03:04:06Z", "later": 1, "worker_state": {"state": "STARTING", "since": "2026-01-02T03:04:05Z"}}, "event": "worker_starting", "details": {"state_changed": true, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+   {"record": {"status": "LAUNCHED", "updated_at": "2026-01-02T03:04:08Z", "later": 1, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:07Z", "turns": 1}}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+   {"record": {"status": "LAUNCHED", "updated_at": "2026-01-02T03:04:10Z", "later": 1, "worker_state": {"state": "WAITING", "since": "2026-01-02T03:04:09Z", "turns": 2, "waiting_on": {"tasks": [{"task_id": "t1", "kind": "x"}, {}], "wakeups": [{"tool_use_id": "u1", "state": "PENDING", "at": 1}], "command_lifecycles": [{"command_uuid": "c1"}]}, "owned_processes": [{"pid": 7, "cmdline": "sleep 1"}], "owned_processes_seen_count": 3, "excluded_processes": {"count": 0}, "scan": "complete"}}, "event": "worker_waiting", "details": {"state_changed": true, "turns": 2, "tasks": ["t1", null], "wakeups": [{"tool_use_id": "u1", "state": "PENDING"}], "command_lifecycles": ["c1"], "owned_processes": 1}}
+   {"record": {"status": "LAUNCHED", "updated_at": "2026-01-02T03:04:11Z", "later": 1, "worker_state": {"state": "WAITING", "since": "2026-01-02T03:04:09Z", "turns": 3, "waiting_on": {"tasks": [{"task_id": "t1", "kind": "x"}, {}], "wakeups": [{"tool_use_id": "u1", "state": "PENDING", "at": 1}], "command_lifecycles": [{"command_uuid": "c1"}]}, "owned_processes": [], "owned_processes_seen_count": 3, "excluded_processes": {"count": 0}, "scan": "complete"}}, "event": "worker_waiting", "details": {"state_changed": false, "turns": 3, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+   {"record": {"status": "LAUNCHED", "updated_at": "2026-01-02T03:04:13Z", "later": 1, "worker_state": {"state": "ENDING", "since": "2026-01-02T03:04:12Z", "turns": 2, "waiting_on": {"tasks": [{"task_id": "t1", "kind": "x"}, {}], "wakeups": [{"tool_use_id": "u1", "state": "PENDING", "at": 1}], "command_lifecycles": [{"command_uuid": "c1"}]}, "owned_processes": [{"pid": 7, "cmdline": "sleep 1"}], "owned_processes_seen_count": 3, "excluded_processes": {"count": 0}, "scan": "complete"}, "ending_offset": 120, "wakeup_overdue_declared_at": "w", "command_lifecycle_overdue_declared_at": "c", "command_lifecycle_overdue_command_uuid": "u", "settled_wakeups": ["u1"]}, "event": "worker_ending", "details": {"state_changed": true, "turns": 2, "tasks": ["t1", null], "wakeups": [{"tool_use_id": "u1", "state": "PENDING"}], "command_lifecycles": ["c1"], "owned_processes": 1, "ending_offset": 120}}
+   {"record": {"status": "LAUNCHED", "updated_at": "2026-01-02T03:04:15Z", "later": 1, "worker_state": {"state": "DRAINING", "since": "2026-01-02T03:04:14Z", "turns": 4, "waiting_on": {"tasks": [{"task_id": "t1", "kind": "x"}, {}], "wakeups": [{"tool_use_id": "u1", "state": "PENDING", "at": 1}], "command_lifecycles": [{"command_uuid": "c1"}]}, "owned_processes": [{"pid": 7, "cmdline": "sleep 1"}], "owned_processes_seen_count": 3, "excluded_processes": {"count": 0}, "scan": "complete"}, "ending_offset": 120, "wakeup_overdue_declared_at": "w", "command_lifecycle_overdue_declared_at": "c", "command_lifecycle_overdue_command_uuid": "u", "settled_wakeups": ["u1"]}, "event": "worker_draining", "details": {"state_changed": true, "turns": 4, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0, "ending_offset": 120}}
+   {"record": {"status": "LAUNCHED", "updated_at": "2026-01-02T03:04:17Z", "later": 1, "worker_state": {"state": "ENDED", "since": "2026-01-02T03:04:16Z", "turns": 4, "waiting_on": {"tasks": [{"task_id": "t1", "kind": "x"}, {}], "wakeups": [{"tool_use_id": "u1", "state": "PENDING", "at": 1}], "command_lifecycles": [{"command_uuid": "c1"}]}, "owned_processes": [{"pid": 7, "cmdline": "sleep 1"}], "owned_processes_seen_count": 3, "excluded_processes": {"count": 0}, "scan": "complete"}, "ending_offset": 120, "wakeup_overdue_declared_at": "w", "command_lifecycle_overdue_declared_at": "c", "command_lifecycle_overdue_command_uuid": "u", "settled_wakeups": ["u1"]}, "event": "worker_ended", "details": {"state_changed": true, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0, "ending_offset": 120}}
+== jobrecord.worker_state: the offset of the details goes first
+#json, a list
+   {"record": {"worker_state": {"state": "ENDING", "since": "2026-01-02T03:04:05Z"}, "updated_at": "2026-01-02T03:04:06Z", "ending_offset": 5}, "event": "worker_ending", "details": {"state_changed": true, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0, "ending_offset": 5}}
+== jobrecord.worker_state: a null offset of the details too
+#json, a list
+   {"record": {"worker_state": {"state": "ENDING", "since": "2026-01-02T03:04:05Z"}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_ending", "details": {"state_changed": true, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: facts without a value
+#json, a list
+   {"record": {"ending_offset": 7, "worker_state": {"state": "ENDED", "since": "2026-01-02T03:04:05Z"}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_ended", "details": {"state_changed": true, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0, "ending_offset": 7}}
+== jobrecord.worker_state: since null
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since true
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": true, "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since false
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since 0
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since 1
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": 1, "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since 2
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": 2, "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since -1
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": -1, "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since {"__float__": "1.0"}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": {"__float__": "1.0"}, "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since {"__float__": "2.0"}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": {"__float__": "2.0"}, "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since {"__float__": "nan"}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": {"__float__": "nan"}, "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since 1000000000000000000000000000000
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": 1000000000000000000000000000000, "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since ""
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since "text"
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "text", "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since []
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since ["x"]
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": ["x"], "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since [[]]
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": [[]], "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since {}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: since {"a": 1}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": {"a": 1}, "scan": "old"}, "ending_offset": null, "updated_at": "2026-01-02T03:04:05Z"}, "event": "worker_running", "details": {"state_changed": false, "turns": null, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state null
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state true
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state false
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state 0
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state 1
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state 2
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state -1
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state {"__float__": "1.0"}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state {"__float__": "2.0"}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state {"__float__": "nan"}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state 1000000000000000000000000000000
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state ""
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state "text"
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state []
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state ["x"]
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state [[]]
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state {}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}
+== jobrecord.worker_state: worker_state {"a": 1}
+#json, a list
+   {"record": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:04:05Z", "turns": 1}, "updated_at": "2026-01-02T03:04:06Z"}, "event": "worker_running", "details": {"state_changed": true, "turns": 1, "tasks": [], "wakeups": [], "command_lifecycles": [], "owned_processes": 0}}

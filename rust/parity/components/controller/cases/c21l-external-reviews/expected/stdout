@@ -1,0 +1,466 @@
+== the credentials were refreshed
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/codex-home/auth.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: "copied"
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+{"tokens": "new"}
+== the operator signed in again
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/codex-home/auth.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: "operator-changed"
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+newer
+== a review of claude
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/claude-home/.credentials.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Claude group was ended and the next step re-runs the review"}
+   review.credentials: "copied"
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+{"claudeAiOauth": {"accessToken": "new", "refreshToken": "r", "expiresAt": 1}}
+== the time was over
+1 records
+   'a' 'INCOMPLETE' ReviewTimeout {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewTimeout", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INCOMPLETE"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewTimeout", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INCOMPLETE", "v": 1}
+== the time was just over
+1 records
+   'a' 'INCOMPLETE' ReviewTimeout {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewTimeout", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INCOMPLETE"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewTimeout", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INCOMPLETE", "v": 1}
+== the time was not over
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== not launched
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== planned
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "PLANNED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== completed
+refused StaleJobRecordError: job 'a' is COMPLETED but its worker_outcome None is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS'] -- `workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED
+   job_id: "a"
+   status: "COMPLETED"
+   worker_outcome: null
+   clearing_command: "`workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED"
+== the implementation
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== verdicts
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   review.verdicts: [{"stage": "plan", "text": "VERDICT: fine"}]
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== verdicts of no list
+{"raised": "TypeError: 'int' object is not iterable"}
+== verdicts of a text
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   review.verdicts: []
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== verdicts of null
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   review.verdicts: []
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== no review block
+refused StaleJobRecordError: job 'a' is a review record but its review block is absent or names no known stage -- `workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED
+   job_id: "a"
+   status: "LAUNCHED"
+   clearing_command: "`workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED"
+== a list as harness
+{"raised": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"}
+== a digest of another type
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/codex-home/auth.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+== no home of the operator
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/codex-home/auth.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+== leftovers
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/prompt.md
+gone reviews/a/tree
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== a verdict that nobody kept
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/verdict.md
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   review.verdicts: [{"attempt": 1, "disposition": "not-ingested: interrupted", "path": "reviews/a-verdict-1.md", "sha256": "187f4e0832b1b6101dde67b9e0cba98373be5f100339ac0db1e64b029d8a826e", "status": null}]
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+file 644 reviews/a-verdict-1.md
+   VERDICT: APPROVED
+== a verdict that a file has
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/verdict.md
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   review.verdicts: [{"attempt": 1, "disposition": "not-ingested: interrupted", "path": "reviews/a-verdict-1.md", "sha256": "5438598aab554acbe00ddeb44f457430e17857e04cf48c6f7f6a40be3689331b", "status": null}, {"attempt": 2, "disposition": "not-ingested: interrupted", "path": "reviews/a-verdict-2.md", "sha256": "187f4e0832b1b6101dde67b9e0cba98373be5f100339ac0db1e64b029d8a826e", "status": null}]
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+file 644 reviews/a-verdict-2.md
+   VERDICT: APPROVED
+== a verdict that cannot be kept
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/codex-home/auth.json
+gone reviews/a/verdict.md
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: "copied"
+   review.outcome: "interrupted"
+   review.verdicts: [{"attempt": 2, "disposition": "not-ingested: interrupted", "path": "reviews/a-verdict-2.md", "sha256": "187f4e0832b1b6101dde67b9e0cba98373be5f100339ac0db1e64b029d8a826e", "status": null}]
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+file 644 reviews/a-verdict-2.md
+   VERDICT: APPROVED
+{"tokens": "new"}
+== a verdict entry without its digest
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/verdict.md
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+== a verdict entry with a list as digest
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/verdict.md
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+== a verdict entry with a list as path
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/verdict.md
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+== a verdict entry with other values
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/verdict.md
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   review.verdicts: [{"path": 7, "sha256": null}, {"attempt": 2, "disposition": "not-ingested: interrupted", "path": "reviews/a-verdict-2.md", "sha256": "187f4e0832b1b6101dde67b9e0cba98373be5f100339ac0db1e64b029d8a826e", "status": null}]
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+file 644 reviews/a-verdict-2.md
+   VERDICT: APPROVED
+== the folder of the job is a link
+refused RuntimeContainmentError: refusing to remove <ROOT>/rt/reviews/a/tree -- <ROOT>/rt/reviews/a is a symbolic link
+   path: "<ROOT>/rt/reviews/a/tree"
+   root: "<ROOT>/rt"
+   link: "<ROOT>/rt/reviews/a"
+operator:
+auth.json
+
+rt/reviews:
+a
+== a review of claude whose credentials are the same
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/claude-home/.credentials.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Claude group was ended and the next step re-runs the review"}
+   review.credentials: "unchanged"
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+{"tokens": "old"}
+a
+claude-auth.lock
+== a review of claude whose credentials are empty
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/claude-home/.credentials.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Claude group was ended and the next step re-runs the review"}
+   review.credentials: "invalid"
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+{"tokens": "old"}
+== a review of claude, and the operator signed in again
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/claude-home/.credentials.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Claude group was ended and the next step re-runs the review"}
+   review.credentials: "operator-changed"
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+newer
+== a review of claude with new credentials
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/claude-home/.credentials.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Claude group was ended and the next step re-runs the review"}
+   review.credentials: "copied"
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+{"claudeAiOauth": {"accessToken": "new", "refreshToken": "r", "expiresAt": 1}}
+== a review with new credentials of codex
+1 records
+   'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/codex-home/auth.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: "copied"
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file folder reviews/a
+{"tokens": "new"}

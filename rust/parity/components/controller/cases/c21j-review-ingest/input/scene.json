@@ -1,0 +1,6 @@
+{"runs": [
+{"note": "the state changed during the review", "given": {"watch": true}, "flow": {"next-action": [{}, {}, {}, {"error": {"code": "stale_decision", "message": "moved on", "retryable": false, "native": null}}]}},
+{"note": "the state cannot be asked", "flow": {"next-action": [{}, {}, {}, {"error": {"code": "state_unreadable", "message": "no state", "retryable": false, "native": null}}]}},
+{"note": "the item is gone", "flow": {"next-action": [{}, {}, {}, {"error": {"code": "unknown_work_item", "message": "no item", "retryable": false, "native": null}}]}},
+{"note": "the answer is no JSON", "flow": {"next-action": [{}, {}, {}, {"raw": "words", "exit": 0}]}}
+]}

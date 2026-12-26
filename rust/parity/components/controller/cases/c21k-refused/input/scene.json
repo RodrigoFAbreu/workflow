@@ -1,0 +1,9 @@
+{"common": {"job": "c21k-refused"},
+ "runs": [
+{"note": "the first one", "given": {"watch": true}, "claude": "results 'entry flow-1 passed; entry flow-2 failed defect'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "flow": {"record-external-result": [{"error": {"code": "refused", "message": "not now", "retryable": false, "native": null}}]}, "look": "ls repo/docs"},
+{"note": "the second one", "given": {"watch": true}, "claude": "results 'entry flow-1 passed; entry flow-2 failed defect'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "flow": {"record-external-result": [{}, {"error": {"code": "not_applicable", "message": "no row takes it", "retryable": false, "native": null}}]}, "look": "ls repo/docs"},
+{"note": "the third one", "claude": "results 'entry flow-1 passed; entry flow-2 passed; entry flow-3 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "flow": {"record-external-result": [{}, {}, {"error": {"code": "evidence_malformed", "message": "log_digest must be 64 hex", "retryable": false, "native": null}}]}, "checklist": "## Functional review checklist\n\n1. One.\n2. Two.\n3. Three.\n"},
+{"note": "the request is invalid", "flow": {"record-external-result": [{}, {"error": {"code": "invalid_request", "message": "bad input", "retryable": false, "native": null}}]}},
+{"note": "the answer is no answer", "flow": {"record-external-result": [{"raw": "words", "exit": 0}]}},
+{"note": "the answer is of another stage", "flow": {"record-external-result": [{"result": {"stage": "plan"}}]}}
+]}

@@ -1,0 +1,311 @@
+{
+  "id": "c13b-ownership-cmdline",
+  "kind": "function",
+  "note": "The first text that is not empty, at most 200 code points of it.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  ""
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  ""
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "a\u0000b c\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  ""
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "z\u0000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194402/stat",
+                  "own",
+                  "4194402 (odd) (name ) S 1) S 1 4194402 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194402/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194402/cmdline",
+                  "text",
+                  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000yy\u0000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "hex",
+                  "61ff620000e28200"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "now\u0000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  ""
+                ],
+                [
+                  "4194401/cmdline",
+                  "mode",
+                  "000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}

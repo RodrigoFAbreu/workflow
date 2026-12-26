@@ -1,0 +1,85 @@
+== ["sh", ". ./lib.sh; place s plan"]
+ok ""
+== ["start", "<ROOT>/s", "apply-plan-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "REVISING_PLAN", "target_h
+ok null
+== ["sh", ". ./lib.sh; worked s plan"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "TypeError: 'int' object is not iterable"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = 1.5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "TypeError: 'float' object is not iterable"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = True'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "TypeError: 'bool' object is not iterable"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: dictionary update sequence element #0 has length 1; 2 is required"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = \"\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = []'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "TypeError: object is not iterable"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = {}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"][\"script_sha256\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (a, scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'del r[\"protocol\"][\"script_sha256\"]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""

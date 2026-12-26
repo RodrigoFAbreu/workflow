@@ -1,0 +1,1736 @@
+== jobusage.settle: a status that is a list
+#exception TypeError: cannot use 'list' as a set element (unhashable type: 'list')
+   644 usage.json
+      @@ -3 +3,22 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-a",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -6,32 +26,0 @@
+      -    "t-a": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "a",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      @@ -103 +92,3 @@
+      -  "settled": {},
+      +  "settled": {
+      +    "t-a": 1760000000.0
+      +  },
+      @@ -105,2 +96,16 @@
+      -    "repository": {},
+      -    "run": {}
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 5.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      +      }
+      +    },
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 5.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.settle: the same again
+#exception TypeError: cannot use 'list' as a set element (unhashable type: 'list')
+== jobusage.settle: the damaged record is repaired
+#json, a list
+   ["t-b", "b", "charged"]
+   ["t-c", "c", "charged"]
+   600 jobs/b/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "b", "seq": 5, "token": "t-b", "v": 1}
+   644 jobs/b.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/c/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "c", "seq": 5, "token": "t-c", "v": 1}
+   644 jobs/c.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -22,0 +23,40 @@
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-b",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-c",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      @@ -26,66 +66 @@
+      -  "reservations": {
+      -    "t-b": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "b",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-c": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "c",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    }
+      -  },
+      +  "reservations": {},
+      @@ -93 +68,3 @@
+      -    "t-a": 1760000000.0
+      +    "t-a": 1760000000.0,
+      +    "t-b": 1760000020.0,
+      +    "t-c": 1760000020.0
+      @@ -99 +76 @@
+      -          "charged": 5.0,
+      +          "charged": 15.0,
+      @@ -107,2 +84,2 @@
+      -          "charged": 5.0,
+      -          "updated_at": 1760000000.0
+      +          "charged": 15.0,
+      +          "updated_at": 1760000020.0
+== jobusage.settle: a status that is a dict
+#exception TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')
+   644 usage.json
+      @@ -3 +3,22 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-a",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -6,32 +26,0 @@
+      -    "t-a": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "a",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      @@ -103 +92,3 @@
+      -  "settled": {},
+      +  "settled": {
+      +    "t-a": 1760000000.0
+      +  },
+      @@ -105,2 +96,16 @@
+      -    "repository": {},
+      -    "run": {}
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 5.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      +      }
+      +    },
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 5.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.settle: the same again
+#exception TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')
+== jobusage.settle: the damaged record is repaired
+#json, a list
+   ["t-b", "b", "charged"]
+   ["t-c", "c", "charged"]
+   600 jobs/b/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "b", "seq": 5, "token": "t-b", "v": 1}
+   644 jobs/b.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/c/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "c", "seq": 5, "token": "t-c", "v": 1}
+   644 jobs/c.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -22,0 +23,40 @@
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-b",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-c",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      @@ -26,66 +66 @@
+      -  "reservations": {
+      -    "t-b": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "b",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-c": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "c",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    }
+      -  },
+      +  "reservations": {},
+      @@ -93 +68,3 @@
+      -    "t-a": 1760000000.0
+      +    "t-a": 1760000000.0,
+      +    "t-b": 1760000020.0,
+      +    "t-c": 1760000020.0
+      @@ -99 +76 @@
+      -          "charged": 5.0,
+      +          "charged": 15.0,
+      @@ -107,2 +84,2 @@
+      -          "charged": 5.0,
+      -          "updated_at": 1760000000.0
+      +          "charged": 15.0,
+      +          "updated_at": 1760000020.0
+== jobusage.settle: a block that is a text
+#exception AttributeError: 'str' object has no attribute 'get'
+   644 usage.json
+      @@ -3 +3,22 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-a",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -6,32 +26,0 @@
+      -    "t-a": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "a",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      @@ -103 +92,3 @@
+      -  "settled": {},
+      +  "settled": {
+      +    "t-a": 1760000000.0
+      +  },
+      @@ -105,2 +96,16 @@
+      -    "repository": {},
+      -    "run": {}
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 5.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      +      }
+      +    },
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 5.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.settle: the same again
+#exception AttributeError: 'str' object has no attribute 'get'
+== jobusage.settle: the damaged record is repaired
+#json, a list
+   ["t-b", "b", "charged"]
+   ["t-c", "c", "charged"]
+   600 jobs/b/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "b", "seq": 5, "token": "t-b", "v": 1}
+   644 jobs/b.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/c/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "c", "seq": 5, "token": "t-c", "v": 1}
+   644 jobs/c.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -22,0 +23,40 @@
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-b",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-c",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      @@ -26,66 +66 @@
+      -  "reservations": {
+      -    "t-b": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "b",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-c": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "c",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    }
+      -  },
+      +  "reservations": {},
+      @@ -93 +68,3 @@
+      -    "t-a": 1760000000.0
+      +    "t-a": 1760000000.0,
+      +    "t-b": 1760000020.0,
+      +    "t-c": 1760000020.0
+      @@ -99 +76 @@
+      -          "charged": 5.0,
+      +          "charged": 15.0,
+      @@ -107,2 +84,2 @@
+      -          "charged": 5.0,
+      -          "updated_at": 1760000000.0
+      +          "charged": 15.0,
+      +          "updated_at": 1760000020.0
+== jobusage.settle: a block that is a number
+#exception AttributeError: 'int' object has no attribute 'get'
+   644 usage.json
+      @@ -3 +3,22 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-a",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -6,32 +26,0 @@
+      -    "t-a": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "a",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      @@ -103 +92,3 @@
+      -  "settled": {},
+      +  "settled": {
+      +    "t-a": 1760000000.0
+      +  },
+      @@ -105,2 +96,16 @@
+      -    "repository": {},
+      -    "run": {}
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 5.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      +      }
+      +    },
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 5.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.settle: the same again
+#exception AttributeError: 'int' object has no attribute 'get'
+== jobusage.settle: the damaged record is repaired
+#json, a list
+   ["t-b", "b", "charged"]
+   ["t-c", "c", "charged"]
+   600 jobs/b/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "b", "seq": 5, "token": "t-b", "v": 1}
+   644 jobs/b.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/c/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "c", "seq": 5, "token": "t-c", "v": 1}
+   644 jobs/c.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -22,0 +23,40 @@
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-b",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-c",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      @@ -26,66 +66 @@
+      -  "reservations": {
+      -    "t-b": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "b",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-c": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "c",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    }
+      -  },
+      +  "reservations": {},
+      @@ -93 +68,3 @@
+      -    "t-a": 1760000000.0
+      +    "t-a": 1760000000.0,
+      +    "t-b": 1760000020.0,
+      +    "t-c": 1760000020.0
+      @@ -99 +76 @@
+      -          "charged": 5.0,
+      +          "charged": 15.0,
+      @@ -107,2 +84,2 @@
+      -          "charged": 5.0,
+      -          "updated_at": 1760000000.0
+      +          "charged": 15.0,
+      +          "updated_at": 1760000020.0
+== jobusage.settle: a block that is a list
+#exception AttributeError: 'list' object has no attribute 'get'
+   644 usage.json
+      @@ -3 +3,22 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-a",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -6,32 +26,0 @@
+      -    "t-a": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "a",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      @@ -103 +92,3 @@
+      -  "settled": {},
+      +  "settled": {
+      +    "t-a": 1760000000.0
+      +  },
+      @@ -105,2 +96,16 @@
+      -    "repository": {},
+      -    "run": {}
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 5.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      +      }
+      +    },
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 5.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.settle: the same again
+#exception AttributeError: 'list' object has no attribute 'get'
+== jobusage.settle: the damaged record is repaired
+#json, a list
+   ["t-b", "b", "charged"]
+   ["t-c", "c", "charged"]
+   600 jobs/b/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "b", "seq": 5, "token": "t-b", "v": 1}
+   644 jobs/b.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/c/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "c", "seq": 5, "token": "t-c", "v": 1}
+   644 jobs/c.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -22,0 +23,40 @@
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-b",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-c",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      @@ -26,66 +66 @@
+      -  "reservations": {
+      -    "t-b": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "b",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-c": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "c",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    }
+      -  },
+      +  "reservations": {},
+      @@ -93 +68,3 @@
+      -    "t-a": 1760000000.0
+      +    "t-a": 1760000000.0,
+      +    "t-b": 1760000020.0,
+      +    "t-c": 1760000020.0
+      @@ -99 +76 @@
+      -          "charged": 5.0,
+      +          "charged": 15.0,
+      @@ -107,2 +84,2 @@
+      -          "charged": 5.0,
+      -          "updated_at": 1760000000.0
+      +          "charged": 15.0,
+      +          "updated_at": 1760000020.0
+== jobusage.settle: a time that is a text
+#exception TypeError: '>' not supported between instances of 'str' and 'int'
+   644 usage.json
+      @@ -3 +3,22 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-a",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -6,32 +26,0 @@
+      -    "t-a": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "a",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      @@ -103 +92,3 @@
+      -  "settled": {},
+      +  "settled": {
+      +    "t-a": 1760000000.0
+      +  },
+      @@ -105,2 +96,16 @@
+      -    "repository": {},
+      -    "run": {}
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 5.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      +      }
+      +    },
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 5.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.settle: the same again
+#exception TypeError: '>' not supported between instances of 'str' and 'int'
+== jobusage.settle: the damaged record is repaired
+#json, a list
+   ["t-b", "b", "charged"]
+   ["t-c", "c", "charged"]
+   600 jobs/b/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "b", "seq": 5, "token": "t-b", "v": 1}
+   644 jobs/b.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/c/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "c", "seq": 5, "token": "t-c", "v": 1}
+   644 jobs/c.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -22,0 +23,40 @@
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-b",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-c",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      @@ -26,66 +66 @@
+      -  "reservations": {
+      -    "t-b": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "b",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-c": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "c",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    }
+      -  },
+      +  "reservations": {},
+      @@ -93 +68,3 @@
+      -    "t-a": 1760000000.0
+      +    "t-a": 1760000000.0,
+      +    "t-b": 1760000020.0,
+      +    "t-c": 1760000020.0
+      @@ -99 +76 @@
+      -          "charged": 5.0,
+      +          "charged": 15.0,
+      @@ -107,2 +84,2 @@
+      -          "charged": 5.0,
+      -          "updated_at": 1760000000.0
+      +          "charged": 15.0,
+      +          "updated_at": 1760000020.0
+== jobusage.settle: a time that is a list
+#exception TypeError: '>' not supported between instances of 'list' and 'int'
+   644 usage.json
+      @@ -3 +3,22 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-a",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -6,32 +26,0 @@
+      -    "t-a": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "a",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      @@ -103 +92,3 @@
+      -  "settled": {},
+      +  "settled": {
+      +    "t-a": 1760000000.0
+      +  },
+      @@ -105,2 +96,16 @@
+      -    "repository": {},
+      -    "run": {}
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 5.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      +      }
+      +    },
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 5.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.settle: the same again
+#exception TypeError: '>' not supported between instances of 'list' and 'int'
+== jobusage.settle: the damaged record is repaired
+#json, a list
+   ["t-b", "b", "charged"]
+   ["t-c", "c", "charged"]
+   600 jobs/b/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "b", "seq": 5, "token": "t-b", "v": 1}
+   644 jobs/b.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/c/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "c", "seq": 5, "token": "t-c", "v": 1}
+   644 jobs/c.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -22,0 +23,40 @@
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-b",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000020.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-c",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      @@ -26,66 +66 @@
+      -  "reservations": {
+      -    "t-b": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "b",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-c": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "c",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    }
+      -  },
+      +  "reservations": {},
+      @@ -93 +68,3 @@
+      -    "t-a": 1760000000.0
+      +    "t-a": 1760000000.0,
+      +    "t-b": 1760000020.0,
+      +    "t-c": 1760000020.0
+      @@ -99 +76 @@
+      -          "charged": 5.0,
+      +          "charged": 15.0,
+      @@ -107,2 +84,2 @@
+      -          "charged": 5.0,
+      -          "updated_at": 1760000000.0
+      +          "charged": 15.0,
+      +          "updated_at": 1760000020.0

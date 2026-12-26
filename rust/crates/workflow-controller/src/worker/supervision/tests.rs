@@ -1,5 +1,6 @@
 //! The two tests of `OwnershipProvenanceTest` and `CmdlineFillTest` of `tests/test_worker.py` that
-//! ask what is published: only a change of the signature is.
+//! ask what is published: only a change of the signature is. `c13c-supervise-*` compares the
+//! published changes of whole supervisions.
 
 use workflow_core::sys_access::{signal_process, Signal};
 

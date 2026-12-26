@@ -1,0 +1,27 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "the target",
+   "asks": "checkpoint",
+   "given": {
+    "root": {
+     "text": "$root/bad",
+     "hex": "ff"
+    }
+   },
+   "late": "mv repo \"$(printf 'bad\\377')\""
+  },
+  {
+   "note": "the runtime root",
+   "asks": "checkpoint",
+   "given": {
+    "runtime_root": {
+     "text": "$root/bad",
+     "hex": "ff"
+    }
+   },
+   "late": "cp -r rt \"$(printf 'bad\\377')\""
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "target": "implementation",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\ncd target; python3 - <<'END'\nimport json\nfrom pathlib import Path\npath = Path('docs/ai-workflow/WORKFLOW_STATE.json')\nstate = json.loads(path.read_text())\nstate['work_items']['wi-1']['technical_review_block_pins'] = [{'bundle_id': 'd' * 64, 'review_content_id': 'e' * 64, 'recorded_at': '2026-11-07T08:30:00Z'}]\npath.write_text(json.dumps(state, indent=2) + '\\n')\nEND\ncd ..\npython3 launched.py"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: REVISE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\n- I1: The thing is wrong.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    }
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ],
+  [
+   "sh",
+   "set -e; sh fresh.sh\ncd target; python3 - <<'END'\nimport json\nfrom pathlib import Path\npath = Path('docs/ai-workflow/WORKFLOW_STATE.json')\nstate = json.loads(path.read_text())\nstate['work_items']['wi-1']['technical_review_block_pins'] = [{'bundle_id': 'd' * 64, 'review_content_id': 'e' * 64, 'recorded_at': '2026-11-07T08:30:00Z'}]\npath.write_text(json.dumps(state, indent=2) + '\\n')\nEND\ncd ..\npython3 launched.py \"$(printf '{\"branch_binding\": {\"work_item_id\": \"wi-1\", \"branch\": \"%s\", \"pre_step_tip\": \"%s\"}}' \"$(git -C target symbolic-ref --short HEAD)\" \"$(git -C target rev-parse HEAD)\")\""
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: REVISE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\n- I1: The thing is wrong.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "git -C target checkout -q -b away"
+    }
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ]
+ ]
+}

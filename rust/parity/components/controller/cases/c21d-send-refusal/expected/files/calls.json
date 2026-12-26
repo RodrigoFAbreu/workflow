@@ -1,0 +1,25 @@
+{"setup": [
+ {"json": "repo/docs/ai-workflow/WORKFLOW_STATE.json", "value": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "state_revision": 11, "checkpoints": {"CP1": {"status": "PENDING"}}}}}},
+ {"commit": "repo", "as": "start", "files": {}}],
+"calls": [
+ {"call": "jobnotify.scene", "note": "the evidence, and the same refusal again", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "steps": [
+  {"do": "refusal", "repo": "$root/repo", "message": "No such thing.", "evidence": null, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/repo", "message": "No such thing.", "evidence": {}, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/repo", "message": "No such thing.", "evidence": {"work_item_id": "wi-1", "branch": "b", "state": "S", "binding_generation": 2, "state_revision": 7, "pid": 99}, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/repo", "message": "No such thing.", "evidence": {"work_item_id": "wi-1", "branch": "b", "state": "S", "binding_generation": 2, "state_revision": 7, "pid": 100}, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/repo", "message": "No such thing.", "evidence": {"work_item_id": "wi-1", "state_revision": 8}, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/repo", "message": "No such thing.", "evidence": {"work_item_id": 5, "branch": "é 😀", "state": {"b": [1, {"__float__": "1.5"}], "a": null}}, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/repo", "message": "No such thing.", "evidence": {"work_item_id": "wi-1", "branch": "b", "state": "S", "binding_generation": 2, "state_revision": 7, "pid": 99}, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/repo", "message": "Another.", "evidence": null, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/repo", "message": "No such thing.", "evidence": null, "class": "ControllerError"},
+  {"do": "refusal", "repo": "$root/repo", "message": {"repeat": "é", "times": 1500}, "evidence": null, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/repo", "message": "", "evidence": null, "class": "DirtyControllerSourceError"}]}},
+ {"call": "jobnotify.scene", "note": "a relative repository", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "cwd": "$root/repo", "steps": [
+  {"do": "refusal", "repo": ".", "message": "No such thing.", "evidence": null, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "a/..", "message": "No such thing.", "evidence": null, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "../repo", "message": "No such thing.", "evidence": null, "class": "DirtyControllerSourceError"}]}},
+ {"call": "jobnotify.scene", "note": "a link, a folder that is missing, and the root", "before": [{"link": "link", "to": "repo"}], "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "steps": [
+  {"do": "refusal", "repo": "$root/link", "message": "No such thing.", "evidence": null, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "$root/missing/x", "message": "No such thing.", "evidence": null, "class": "DirtyControllerSourceError"},
+  {"do": "refusal", "repo": "/", "message": "No such thing.", "evidence": null, "class": "DirtyControllerSourceError"}]}},
+ {"call": "jobnotify.scene", "note": "no notifier", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "without": true, "steps": [{"do": "refusal", "repo": "$root/repo", "message": "No such thing.", "evidence": null, "class": "DirtyControllerSourceError"}]}}]}

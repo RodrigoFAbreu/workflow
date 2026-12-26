@@ -1,0 +1,1706 @@
+{
+ "bases": {
+  "run": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "created_at": "2026-01-02T03:00:00Z",
+   "event_seq": 2,
+   "updated_at": "2026-01-02T03:00:05Z",
+   "kept": {
+    "by": "a newer Controller"
+   },
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "STARTING",
+    "since": "2026-01-02T03:00:05Z"
+   },
+   "worker_streams": {
+    "stdout_path": "$root/tree/stdout",
+    "stderr_path": "$root/tree/stderr",
+    "events_path": "$root/runtime/jobs/job-1/events.jsonl",
+    "format": "stream-json"
+   },
+   "worker_route": {
+    "role": "implementer",
+    "harness": "claude",
+    "model": "m",
+    "effort": "high"
+   },
+   "worker_group_drain": {
+    "direct_child_exited_at": "2026-01-02T03:04:00Z"
+   }
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobscan.supervise",
+   "note": "a Controller had ended its session",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the same without an anchor",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "it left work behind",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 300 0 0\n"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "make\u0000all\u0000"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [
+      [
+       {
+        "__float__": "3.0"
+       },
+       "tree",
+       [
+        [
+         "4194401",
+         "gone",
+         ""
+        ]
+       ]
+      ]
+     ],
+     "on": {
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "everything has ended, and the record says so",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDED",
+        "since": "2026-01-02T03:03:30Z",
+        "turns": 1
+       },
+       "ending_offset": 655
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "nobody had ended its session",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {}
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "nobody had, and nothing is left",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {}
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "nobody had, and it left work",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 300 0 0\n"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "make\u0000all\u0000"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "server\u0000--port\u00001\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [
+      [
+       {
+        "__float__": "3.0"
+       },
+       "tree",
+       [
+        [
+         "4194401",
+         "gone",
+         ""
+        ]
+       ]
+      ],
+      [
+       {
+        "__float__": "5.0"
+       },
+       "tree",
+       [
+        [
+         "4194600",
+         "gone",
+         ""
+        ]
+       ]
+      ]
+     ],
+     "on": {
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {}
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "its number is another process's",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 999 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "other\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [
+      [
+       {
+        "__float__": "3.0"
+       },
+       "tree",
+       [
+        [
+         "4194400",
+         "gone",
+         ""
+        ]
+       ]
+      ]
+     ],
+     "on": {
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {}
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "another boot",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-b",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "overdue facts",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"w1\",\"name\":\"ScheduleWakeup\",\"input\":{\"delaySeconds\":60,\"reason\":\"r\",\"prompt\":\"p\"}}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"user\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"w1\",\"content\":\"Next wakeup scheduled for 00:00:00 (in 60s).\",\"is_error\":false}]},\"timestamp\":\"2027-01-15T08:00:00.550Z\",\"tool_use_result\":{\"scheduledFor\":1800000060550,\"clampedDelaySeconds\":60,\"wasClamped\":false},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655,
+       "wakeup_overdue_declared_at": "2026-01-02T03:01:00Z",
+       "command_lifecycle_overdue_declared_at": "2026-01-02T03:02:00Z",
+       "command_lifecycle_overdue_command_uuid": "c1",
+       "settled_wakeups": [
+        "w1"
+       ]
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "no stream",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655,
+       "worker_streams": {
+        "stdout_path": "$root/tree/none",
+        "stderr_path": "$root/tree/stderr",
+        "events_path": "$root/runtime/jobs/job-1/events.jsonl",
+        "format": "stream-json"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "a stream that is a folder",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655,
+       "worker_streams": {
+        "stdout_path": "$root/tree",
+        "stderr_path": "$root/tree/stderr",
+        "events_path": "$root/runtime/jobs/job-1/events.jsonl",
+        "format": "stream-json"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "an empty stream",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "a cut stream",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "two jobs",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/job-2.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "job-2",
+       "ownership_tag": "job-2",
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the time of the last write",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_state": {
+        "state": "ENDING",
+        "since": "2026-01-02T03:03:00Z"
+       },
+       "ending_offset": 655,
+       "worker_group_drain": null,
+       "worker_streams": {
+        "stdout_path": "$root/runtime/jobs/job-1/worker.stdout",
+        "stderr_path": "$root/tree/stderr",
+        "events_path": "$root/runtime/jobs/job-1/events.jsonl",
+        "format": "stream-json"
+       }
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/job-1/events.jsonl",
+     "text": "{\"event\": \"launched\", \"at\": \"2026-01-02T03:00:00Z\"}\n{\"event\": \"worker_spawned\", \"at\": \"2026-01-02T03:00:05Z\"}\n"
+    },
+    {
+     "write": "runtime/jobs/job-1/worker.stdout",
+     "text": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.25,\"duration_ms\":1000,\"queued_turn_count\":0,\"usage\":{\"input_tokens\":10,\"output_tokens\":20,\"cache_creation_input_tokens\":3,\"cache_read_input_tokens\":4},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":10,\"outputTokens\":20,\"cacheReadInputTokens\":4,\"cacheCreationInputTokens\":3,\"costUSD\":0.25}},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+    },
+    {
+     "mtime": "runtime/jobs/job-1/worker.stdout",
+     "at": 1767323100
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,513 @@
+== review: the header is wrong twice
+record
+   controller_generation: "gen-1"
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_settings: {"review.mode": "auto"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "2026-01-02T03:04:08Z"
+   event_seq: 5
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "job-1"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/rt/lifecycle.lock"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "job-1"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": 3, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "1111111111111111111111111111111111111111", "tracked_changes": null}
+   reconciliation_evidence: {"code": "ReviewHeaderMismatch", "message": "the verdict's header lines did not equal the bundle's values after the one bounded retry", "mismatches": [{"expected": "wi-1", "found": ["other"], "label": "Work item:"}]}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": "Your previous verdict's header lines did not equal the required values. Rewrite the verdict with these header lines exactly, character for character:\n- Work item: wi-1", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "mismatches": [{"expected": "wi-1", "found": ["other"], "label": "Work item:"}], "mode": "auto", "mode_source": "default", "operator_home": "<ROOT>/operator", "outcome": "mismatch", "row": "14", "stage": "plan", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "subagents": [], "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/job-1-verdict-1.md", "sha256": "143567a0da4513628f1356ecd53361c4a355ae0a55ec0d5d1ed7c9ff06b8f38d", "status": "APPROVE"}, {"attempt": 2, "disposition": "not-ingested: header mismatch", "path": "reviews/job-1-verdict-2.md", "sha256": "0b4e5c1cdc719f06e01e891595d35e4d0d5efd6a85bf461a25f753754ddfbcc7", "status": "APPROVE"}]}
+   run_id: "run-1"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:17Z"
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 16.0, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 10, "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": 3.0, "weekly_end_resets_at": 1900500000, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": 6.0, "weekly": 1.0, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 6.0, "delta": "measured"}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": 4, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "derived", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 4000}
+   work_item_id: "wi-1"
+   worker_process: ["a group of its own", "boot_id", "hostname", "machine_id", "pgid", "pid", "pid_namespace", "start_ticks"]
+   worker_route: {"config_source": "defaults", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+asked [{"role": "external-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.model", "effort": "reviewer.effort", "harness": "reviewer.harness"}}, "codex"]
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "review.plan.external", "event": "planned", "job_id": "job-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "job-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "job-1", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "failed", "job_id": "job-1", "review": {"detail": "Your previous verdict's header lines did not equal the required values. Rewrite the verdict with these header lines exactly, character for character:\n- Work item: wi-1", "outcome": "mismatch", "subagents": []}, "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/codex-auth.lock
+file 644 reviews/job-1-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+file 644 reviews/job-1-verdict-2.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: other
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+file 644 reviews/job-1/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl
+   {"timestamp": "2026-10-15T08:00:01Z", "type": "session_meta", "payload": {"id": "t1", "source": "exec", "originator": "codex_exec"}}
+   {"timestamp": "2026-10-15T08:00:01Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, "rate_limits": {"primary": {"used_percent": 14.0, "window_minutes": 300, "resets_at": 1900000000}, "secondary": {"used_percent": 3.0, "window_minutes": 10080, "resets_at": 1900500000}}}}
+   {"timestamp": "2026-10-15T08:00:01Z", "type": "event_msg", "payload": {"type": "task_complete", "last_agent_message": null}}
+file 644 reviews/job-1/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl
+   {"timestamp": "2026-10-15T08:00:02Z", "type": "session_meta", "payload": {"id": "t2", "source": "exec", "originator": "codex_exec"}}
+   {"timestamp": "2026-10-15T08:00:02Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, "rate_limits": {"primary": {"used_percent": 16.0, "window_minutes": 300, "resets_at": 1900000000}, "secondary": {"used_percent": 3.0, "window_minutes": 10080, "resets_at": 1900500000}}}}
+   {"timestamp": "2026-10-15T08:00:02Z", "type": "event_msg", "payload": {"type": "task_complete", "last_agent_message": null}}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 6.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 6.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": 1.0, "weekly_after_reset": null}]
+   readings: {"codex": {"five_hour": {"observed_at": <TIME>, "percent": 16.0, "provider": "codex", "resets_at": 1900000000, "source": "<ROOT>/rt/reviews/job-1/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl", "window": "five_hour"}, "weekly": {"observed_at": <TIME>, "percent": 3.0, "provider": "codex", "resets_at": 1900500000, "source": "<ROOT>/rt/reviews/job-1/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-02.jsonl", "window": "weekly"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 6.0, "window_resets_at": 1900000000}}}, "run": {"codex": {"run-1": {"charged": 6.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the retry changed the status
+record
+   reconciliation_evidence: {"code": "ReviewStatusChangedOnRetry", "message": "the two attempts disagreed: the first verdict said REVISE, the retry APPROVE; both verdicts are in the record"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": "the two attempts disagreed: the first verdict said REVISE, the retry APPROVE; both verdicts are in the record", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "mode": "auto", "mode_source": "default", "operator_home": "<ROOT>/operator", "outcome": "status_changed", "row": "14", "stage": "plan", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "subagents": [], "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/job-1-verdict-1.md", "sha256": "435d4f6b1b55436b27263dde73e4248a97fc1d160dfb9ff90f76403d71c874d4", "status": "REVISE"}, {"attempt": 2, "disposition": "not-ingested: status changed on the header retry", "path": "reviews/job-1-verdict-2.md", "sha256": "954398d198545b9438f9062c18598e345bfc4cd59b783e65f69730f145be6e96", "status": "APPROVE"}]}
+   status: "FAILED"
+   usage: {"accounting": "done", "end_observed_at": null, "end_window_resets_at": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 10, "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": null, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 8, "delta": "unknown"}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 4000}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, work_item_id, worker_process, worker_route
+asked [{"role": "external-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.model", "effort": "reviewer.effort", "harness": "reviewer.harness"}}, "codex"]
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "review.plan.external", "event": "planned", "job_id": "job-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "job-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "job-1", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "failed", "job_id": "job-1", "review": {"detail": "the two attempts disagreed: the first verdict said REVISE, the retry APPROVE; both verdicts are in the record", "outcome": "status_changed", "subagents": []}, "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/codex-auth.lock
+file 644 reviews/job-1-verdict-1.md
+   # Review Decision
+
+   Status: REVISE
+
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+file 644 reviews/job-1-verdict-2.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"codex": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the reviewer changed the repository
+record
+   reconciliation_evidence: {"code": "ReviewRepositoryChanged", "message": "changed during the review: status, file:new"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": "changed during the review: status, file:new", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "mode": "auto", "mode_source": "default", "operator_home": "<ROOT>/operator", "outcome": "changed", "row": "14", "stage": "plan", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "subagents": [], "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "void: the repository or the state identity changed", "path": "reviews/job-1-verdict-1.md", "sha256": "954398d198545b9438f9062c18598e345bfc4cd59b783e65f69730f145be6e96", "status": "APPROVE"}]}
+   status: "INCOMPLETE"
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, usage, usage_record, work_item_id, worker_process, worker_route
+asked [{"role": "external-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.model", "effort": "reviewer.effort", "harness": "reviewer.harness"}}, "codex"]
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "review.plan.external", "event": "planned", "job_id": "job-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "job-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "job-1", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "incomplete", "job_id": "job-1", "review": {"detail": "changed during the review: status, file:new", "outcome": "changed", "subagents": []}, "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/codex-auth.lock
+file 644 reviews/job-1-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "INCOMPLETE", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"codex": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the usage limit
+record
+   reconciliation_evidence: {"code": "ReviewLimit", "message": "Codex reported a limit (\"usage_limit_exceeded\")"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": "Codex reported a limit (\"usage_limit_exceeded\")", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "mode": "auto", "mode_source": "default", "operator_home": "<ROOT>/operator", "outcome": "limit", "row": "14", "stage": "plan", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "subagents": [], "timeout_seconds": 60, "verdict_status": null, "verdicts": []}
+   status: "INCOMPLETE"
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 100.0, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 10, "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": 3.0, "weekly_end_resets_at": 1900500000, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": 90.0, "weekly": 1.0, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 90.0, "delta": "measured"}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": 2, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "derived", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 4000}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, work_item_id, worker_process, worker_route
+asked [{"role": "external-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.model", "effort": "reviewer.effort", "harness": "reviewer.harness"}}, "codex"]
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "review.plan.external", "event": "planned", "job_id": "job-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "job-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "job-1", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "incomplete", "job_id": "job-1", "review": {"detail": "Codex reported a limit (\"usage_limit_exceeded\")", "outcome": "limit", "subagents": []}, "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/codex-auth.lock
+file 644 reviews/job-1/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl
+   {"timestamp": "2026-10-15T08:00:01Z", "type": "session_meta", "payload": {"id": "t1", "source": "exec", "originator": "codex_exec"}}
+   {"timestamp": "2026-10-15T08:00:01Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 9, "output_tokens": 2, "total_tokens": 11}}, "rate_limits": {"primary": {"used_percent": 100.0, "window_minutes": 300, "resets_at": 1900000000}, "secondary": {"used_percent": 3.0, "window_minutes": 10080, "resets_at": 1900500000}}}}
+   {"timestamp": "2026-10-15T08:00:01Z", "type": "event_msg", "payload": {"type": "task_complete", "last_agent_message": null, "error": {"message": "limit", "codex_error_info": "usage_limit_exceeded"}}}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "INCOMPLETE", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 90.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 90.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": 1.0, "weekly_after_reset": null}]
+   readings: {"codex": {"five_hour": {"observed_at": <TIME>, "percent": 100.0, "provider": "codex", "resets_at": 1900000000, "source": "<ROOT>/rt/reviews/job-1/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl", "window": "five_hour"}, "weekly": {"observed_at": <TIME>, "percent": 3.0, "provider": "codex", "resets_at": 1900500000, "source": "<ROOT>/rt/reviews/job-1/codex-home/sessions/2026/10/15/rollout-2026-10-15T08-00-01.jsonl", "window": "weekly"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 90.0, "window_resets_at": 1900000000}}}, "run": {"codex": {"run-1": {"charged": 90.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: no verdict
+record
+   reconciliation_evidence: {"code": "ReviewEmpty", "message": "words"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": "words", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "mode": "auto", "mode_source": "default", "operator_home": "<ROOT>/operator", "outcome": "empty", "row": "14", "stage": "plan", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "subagents": [], "timeout_seconds": 60, "verdict_status": null, "verdicts": []}
+   status: "INCOMPLETE"
+   usage: {"accounting": "done", "end_observed_at": null, "end_window_resets_at": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 10, "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": null, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 8, "delta": "unknown"}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 4000}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, work_item_id, worker_process, worker_route
+asked [{"role": "external-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.model", "effort": "reviewer.effort", "harness": "reviewer.harness"}}, "codex"]
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "review.plan.external", "event": "planned", "job_id": "job-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "job-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "job-1", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "incomplete", "job_id": "job-1", "review": {"detail": "words", "outcome": "empty", "subagents": []}, "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/codex-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "INCOMPLETE", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"codex": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the program failed
+record
+   reconciliation_evidence: {"code": "ReviewFailed", "message": "gone\nproblem"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": "gone\nproblem", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "mode": "auto", "mode_source": "default", "operator_home": "<ROOT>/operator", "outcome": "failed", "row": "14", "stage": "plan", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "subagents": [], "timeout_seconds": 60, "verdict_status": null, "verdicts": []}
+   status: "FAILED"
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, usage, usage_record, work_item_id, worker_process, worker_route
+asked [{"role": "external-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.model", "effort": "reviewer.effort", "harness": "reviewer.harness"}}, "codex"]
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "review.plan.external", "event": "planned", "job_id": "job-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "job-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "job-1", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "failed", "job_id": "job-1", "review": {"detail": "gone\nproblem", "outcome": "failed", "subagents": []}, "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/codex-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"codex": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}
+== review: the time is over
+record
+   reconciliation_evidence: {"code": "ReviewTimeout", "message": "the review passed its deadline"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": "the review passed its deadline", "external_round": 2, "harness": "codex", "kind": "plan_review_verdict", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "mode": "auto", "mode_source": "default", "operator_home": "<ROOT>/operator", "outcome": "timeout", "row": "14", "stage": "plan", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "subagents": [], "timeout_seconds": 3, "verdict_status": null, "verdicts": []}
+   status: "INCOMPLETE"
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, usage, usage_record, work_item_id, worker_process, worker_route
+asked [{"role": "external-review", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.model", "effort": "reviewer.effort", "harness": "reviewer.harness"}}, "codex"]
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "review.plan.external", "event": "planned", "job_id": "job-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "job-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "job-1", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "incomplete", "job_id": "job-1", "review": {"detail": "the review passed its deadline", "outcome": "timeout", "subagents": []}, "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/codex-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "INCOMPLETE", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "gpt-6.1-sol", "provider": "codex", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"codex": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"codex": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}

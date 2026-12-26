@@ -1,0 +1,18 @@
+== forecast: at row 38f
+#json {"row":"38f","queried_commit":"1111111111111111111111111111111111111111","pull_request":12,"waits":true,"last_report":null}
+== forecast: at row 38g, with a last report
+#json {"row":"38g","queried_commit":"5555555555555555555555555555555555555555","pull_request":12,"waits":false,"last_report":"sha"}
+== forecast: a person accepts
+#json null
+== forecast: no commit
+#json null
+== forecast: no binding
+#json null
+== forecast: no pull request
+#json null
+== forecast: a number of another type
+#json {"row":"38f","queried_commit":"1111111111111111111111111111111111111111","pull_request":[1],"waits":true,"last_report":null}
+== forecast: the binding is malformed
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the binding record <ROOT>/rt/repositories/<KEY>/milestones/wi-1.json is malformed","evidence":{"work_item_id":null,"branch":null,"exits":[],"path":"<ROOT>/rt/repositories/<KEY>/milestones/wi-1.json"}}
+== forecast: the target is no repository
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit 128): fatal: not a git repository (or any of the parent directories): .git","evidence":{"argv":["git","-C","<ROOT>/etc2","rev-parse","--path-format=absolute","--git-common-dir"],"exit_code":128,"stderr":"fatal: not a git repository (or any of the parent directories): .git"}}

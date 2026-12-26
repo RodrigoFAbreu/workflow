@@ -1,0 +1,156 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s self; cd s/m; state $state_file \"$handed\"; commit \"record\n\n$record_line\"; state $state_file \"i['phase'] = 'SELF_REVIEWING_IMPLEMENTATION'\"; commit again"
+  ],
+  [
+   "start",
+   "$root/s",
+   "milestone-implement-self-review"
+  ],
+  [
+   "sh",
+   "worked s self"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD~1)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: HEAD~2\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse --short HEAD~1)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: nothing\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: -x\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: \")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: trunk\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_LOCAL_IMPLEMENTATION_REVIEW', implementation_revision=2)\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD~1)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_LOCAL_IMPLEMENTATION_REVIEW', reviewed_implementation_head='f')\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD~1)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i.update(phase='AWAITING_LOCAL_IMPLEMENTATION_REVIEW', state_revision=3)\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD~1)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'IMPLEMENTING'\"; commit other; state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD~2)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 5\"; commit other; state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD~2)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = []\"; commit other; state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD~2)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit moved; state $state_file \"i['state_revision'] = 3\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD~2)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ]
+ ]
+}

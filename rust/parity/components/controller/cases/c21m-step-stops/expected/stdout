@@ -1,0 +1,1986 @@
+== the worker does not start
+-- lost at reading 1
+then 0 records
+-- lost at reading 2: as before
+-- lost at reading 3
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "of this process", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+then 0 records
+-- lost at reading 4
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+then 0 records
+-- lost at reading 5: as before
+-- lost at reading 6
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {"0123456789abcdef": {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1900000000}, "weekly": {"start": 2, "window_resets_at": 1900500000}}, "created_at": 1767323000, "expires_at": 1767330200, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1900000000}, "job_id": "<JOB>", "model": "claude-opus-5-5", "provider": "claude", "renewed_at": 1767323000, "repository": "/r", "role": "milestone-implement", "rolled_over": 0, "run_id": "run-1", "weekly": {"amount": 1, "start": 2, "window_resets_at": 1900500000}}}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 0 records
+-- lost at reading 7
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 0 records
+-- lost at reading 8
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol: {"action_id": "implementation.checkpoint", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.checkpoint", "invocation": "/milestone-implement wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/milestone-implement wi-1", "declined": false, "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"], "kind": "slash_command", "reason": "ready", "task_addendum": null}
+   status: "PLANNED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: {"accounting": "open", "five_hour_start": 10, "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "milestone-implement", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_start": 2, "window_resets_at": 1900000000}
+   work_item_id: "wi-1"
+   worker_route: {"config_source": "none", "effort": "xhigh", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "milestone-implement", "single_agent": false, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'INTERRUPTED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    reconciled_at: "<TIME>"
+then    status: "INTERRUPTED"
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "INTERRUPTED", "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 600 usage-events.jsonl
+then    {"at": "2026-01-02T03:04:05+00:00", "event": "usage_accounting_orphan", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "0123456789abcdef", "window": null}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 9
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "PLANNED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'INTERRUPTED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    reconciled_at: "<TIME>"
+then    status: "INTERRUPTED"
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "INTERRUPTED", "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 600 usage-events.jsonl
+then    {"at": "2026-01-02T03:04:05+00:00", "event": "usage_accounting_orphan", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "0123456789abcdef", "window": null}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 10
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "PLANNED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'INTERRUPTED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    reconciled_at: "<TIME>"
+then    status: "INTERRUPTED"
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "INTERRUPTED", "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 600 usage-events.jsonl
+then    {"at": "2026-01-02T03:04:05+00:00", "event": "usage_accounting_orphan", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "0123456789abcdef", "window": null}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 11
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 2
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>/worker.stdout"}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FINISHED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+then    protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+then    reconciled_at: "<TIME>"
+then    status: "FINISHED"
+then    transition_verified: true
+then    usage.accounting: "done"
+then    usage.charged: 8
+then    usage.delta: "unknown"
+then    usage.five_hour: null
+then    usage.five_hour_after_reset: null
+then    usage.weekly: null
+then    usage.weekly_after_reset: null
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "FINISHED", "v": 1}
+then    {"action": "unknown", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "milestone-implement", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+then    readings: {}
+then    reservations: {}
+then    settled: {"0123456789abcdef": 1767323045.0}
+then    spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+then    version: 2
+-- lost at reading 12
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 2
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FINISHED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+then    protocol.reconcile: as before
+then    reconciled_at: "<TIME>"
+then    status: "FINISHED"
+then    transition_verified: true
+then    usage.accounting: "done"
+then    usage.charged: 8
+then    usage.delta: "unknown"
+then    usage.five_hour: null
+then    usage.five_hour_after_reset: null
+then    usage.weekly: null
+then    usage.weekly_after_reset: null
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "FINISHED", "v": 1}
+then    {"action": "unknown", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: as before
+then    readings: {}
+then    reservations: {}
+then    settled: {"0123456789abcdef": 1767323045.0}
+then    spend: as before
+then    version: 2
+-- lost at reading 13
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: {"code": "WorkerNotStarted", "error": "WorkerLaunchError", "evidence": {"claude_bin": "<ROOT>/work/none", "os_error": "[Errno 2] No such file or directory: '<ROOT>/work/none'"}, "message": "could not launch the Claude worker ('<ROOT>/work/none'): [Errno 2] No such file or directory: '<ROOT>/work/none'"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FAILED' WorkerNotStarted {}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 14
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "error": "WorkerLaunchError", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FAILED' WorkerNotStarted {}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "error": "WorkerLaunchError", "event": "worker_not_started", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 15
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "error": "WorkerLaunchError", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FAILED' WorkerNotStarted {}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "error": "WorkerLaunchError", "event": "worker_not_started", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 16
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: {"accounting": "done", "five_hour_start": 10, "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "milestone-implement", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_start": 2, "window_resets_at": 1900000000}
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "error": "WorkerLaunchError", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FAILED' WorkerNotStarted {}
+-- 16 readings, then the end
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "error": "WorkerLaunchError", "event": "worker_not_started", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": <N>, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+== the answer changed
+-- lost at reading 1
+then 0 records
+-- lost at reading 2: as before
+-- lost at reading 3
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+then 0 records
+-- lost at reading 4
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+then 0 records
+-- lost at reading 5: as before
+-- lost at reading 6
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {"0123456789abcdef": {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1900000000}, "weekly": {"start": 2, "window_resets_at": 1900500000}}, "created_at": 1767323000, "expires_at": 1767330200, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1900000000}, "job_id": "<JOB>", "model": "claude-opus-5-5", "provider": "claude", "renewed_at": 1767323000, "repository": "/r", "role": "milestone-implement", "rolled_over": 0, "run_id": "run-1", "weekly": {"amount": 1, "start": 2, "window_resets_at": 1900500000}}}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 0 records
+-- lost at reading 7
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 0 records
+-- lost at reading 8
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "PLANNED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: {"accounting": "open", "five_hour_start": 10, "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "milestone-implement", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_start": 2, "window_resets_at": 1900000000}
+   work_item_id: "wi-1"
+   worker_route: as before
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'INTERRUPTED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    reconciled_at: "<TIME>"
+then    status: "INTERRUPTED"
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "INTERRUPTED", "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 600 usage-events.jsonl
+then    {"at": "2026-01-02T03:04:05+00:00", "event": "usage_accounting_orphan", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "0123456789abcdef", "window": null}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 9
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "PLANNED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'INTERRUPTED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    reconciled_at: "<TIME>"
+then    status: "INTERRUPTED"
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "INTERRUPTED", "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 600 usage-events.jsonl
+then    {"at": "2026-01-02T03:04:05+00:00", "event": "usage_accounting_orphan", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "0123456789abcdef", "window": null}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 10
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "PLANNED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'INTERRUPTED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    reconciled_at: "<TIME>"
+then    status: "INTERRUPTED"
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "INTERRUPTED", "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 600 usage-events.jsonl
+then    {"at": "2026-01-02T03:04:05+00:00", "event": "usage_accounting_orphan", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "0123456789abcdef", "window": null}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 11
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 2
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FINISHED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+then    protocol.reconcile: as before
+then    reconciled_at: "<TIME>"
+then    status: "FINISHED"
+then    transition_verified: true
+then    usage.accounting: "done"
+then    usage.charged: 8
+then    usage.delta: "unknown"
+then    usage.five_hour: null
+then    usage.five_hour_after_reset: null
+then    usage.weekly: null
+then    usage.weekly_after_reset: null
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "FINISHED", "v": 1}
+then    {"action": "unknown", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "milestone-implement", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+then    readings: {}
+then    reservations: {}
+then    settled: {"0123456789abcdef": 1767323045.0}
+then    spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+then    version: 2
+-- lost at reading 12
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 2
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FINISHED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+then    protocol.reconcile: as before
+then    reconciled_at: "<TIME>"
+then    status: "FINISHED"
+then    transition_verified: true
+then    usage.accounting: "done"
+then    usage.charged: 8
+then    usage.delta: "unknown"
+then    usage.five_hour: null
+then    usage.five_hour_after_reset: null
+then    usage.weekly: null
+then    usage.weekly_after_reset: null
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "FINISHED", "v": 1}
+then    {"action": "unknown", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: as before
+then    readings: {}
+then    reservations: {}
+then    settled: {"0123456789abcdef": 1767323045.0}
+then    spend: as before
+then    version: 2
+-- lost at reading 13
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: {"code": "decision_stale_at_launch", "evidence": {"action_id": null, "reason": "stale_decision", "row": null, "state_identity": null}, "gate": "decision_unstable", "message": "the decision was no longer the Workflow's answer immediately before the spawn (stale_decision); no worker was started, and the next run re-decides"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FAILED' decision_stale_at_launch {}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 14
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "error": "decision_stale_at_launch", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FAILED' decision_stale_at_launch {}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "error": "decision_stale_at_launch", "event": "worker_not_started", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 15
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 3
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "error": "decision_stale_at_launch", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FAILED' decision_stale_at_launch {}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    usage.accounting: "done"
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "error": "decision_stale_at_launch", "event": "worker_not_started", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: []
+then    readings: {}
+then    reservations: {}
+then    settled: {}
+then    spend: {"repository": {}, "run": {}}
+then    version: 2
+-- lost at reading 16
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: {"accounting": "done", "five_hour_start": 10, "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "milestone-implement", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_start": 2, "window_resets_at": 1900000000}
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "error": "decision_stale_at_launch", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FAILED' decision_stale_at_launch {}
+-- 16 readings, then the end
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   reconciliation_evidence: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "error": "decision_stale_at_launch", "event": "worker_not_started", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"action": "not_started", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": <N>, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+== a gate
+-- lost at reading 1
+then 0 records
+-- lost at reading 2: as before
+-- lost at reading 3
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+then 0 records
+-- lost at reading 4
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+then 0 records
+-- lost at reading 5: as before
+-- lost at reading 6: as before
+-- lost at reading 7
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+then 0 records
+-- lost at reading 8
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "PLANNING", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "a person approves the plan; satisfied by: plan_approval", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "human_gate", "reason_code": "awaiting_approval", "row": "15"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 15: awaiting_approval (human_gate)"], "kind": "slash_command", "reason": "PLANNING: awaiting_approval: a person approves the plan", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+then 1 records
+then    '<JOB>' 'GATE_BLOCKED' None {}
+-- lost at reading 9
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: as before
+   job_id: "<JOB>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "human_gate", "reason_code": "awaiting_approval", "row": "15"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "PLANNING: awaiting_approval: a person approves the plan", "seq": 1, "v": 1, "what_is_required": "a person approves the plan; satisfied by: plan_approval"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: "<JOB>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+then 1 records
+then    '<JOB>' 'GATE_BLOCKED' None {}
+-- lost at reading 10
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: as before
+   job_id: "<JOB>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "human_gate", "reason_code": "awaiting_approval", "row": "15"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "PLANNING: awaiting_approval: a person approves the plan", "seq": 1, "v": 1, "what_is_required": "a person approves the plan; satisfied by: plan_approval"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+then 1 records
+then    '<JOB>' 'GATE_BLOCKED' None {}
+-- 10 readings, then the end
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: as before
+   job_id: "<JOB>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "human_gate", "reason_code": "awaiting_approval", "row": "15"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "PLANNING: awaiting_approval: a person approves the plan", "seq": 1, "v": 1, "what_is_required": "a person approves the plan; satisfied by: plan_approval"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}

@@ -1,0 +1,23 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the worker moved nothing", "records": {"a": {"base": "launched"}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+  {"note": "an invalid end", "records": {"a": {"base": "completed"}}, "flow": {"reconcile": [{"result": {"class": "invalid", "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}]}}]}},
+  {"note": "a failed worker", "records": {"a": {"base": "completed", "set": {"worker_outcome": "FAILURE"}}}},
+  {"note": "a failed worker that moved nothing", "records": {"a": {"base": "completed", "set": {"worker_outcome": "FAILURE"}}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+  {"note": "the usage limit", "records": {"a": {"base": "completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+  {"note": "the usage limit after a step", "records": {"a": {"base": "completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}},
+  {"note": "an error of the Workflow", "records": {"a": {"base": "launched"}}, "flow": {"reconcile": [{"error": {"code": "BASIS_UNKNOWN", "message": "no such basis", "evidence": {}}}]}},
+  {"note": "another release now", "records": {"a": {"base": "launched"}}, "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "2.13.0", "profile": "runtime", "managed": {"scripts/workflow_protocol.py": {"sha256": "$digest"}}}}, "flow": {"describe": [{"result": {"workflow_release": "2.13.0"}}]}},
+  {"note": "no state file", "records": {"a": {"base": "launched"}}, "sh": "rm repo/docs/ai-workflow/WORKFLOW_STATE.json"},
+  {"note": "a planned job of a state that is gone", "records": {"a": {"base": "planned"}}, "sh": "rm repo/docs/ai-workflow/WORKFLOW_STATE.json"},
+  {"note": "a completed job that moved nothing", "records": {"a": {"base": "completed"}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+  {"note": "a job that starts a work item", "records": {"a": {"base": "launched", "set": {"work_item_id": null, "selected_action.command": "/milestone-start x", "pre_state.phase": "__NO_PHASE__", "pre_state.governing_workflow_version": null, "pre_state.pre_work_item_keys": [], "observed_phase_before": "__NO_PHASE__", "expected_transition": {"from": "__NO_PHASE__", "to_any_of": []}}}}, "flow": {"reconcile": [{"result": {"from": null}}]}},
+  {"note": "a job that starts a work item, and the Workflow names a phase of null", "records": {"a": {"base": "launched", "set": {"work_item_id": null, "selected_action.command": "/milestone-start x", "pre_state.phase": "__NO_PHASE__", "pre_state.governing_workflow_version": null, "pre_state.pre_work_item_keys": [], "observed_phase_before": "__NO_PHASE__", "expected_transition": {"from": "__NO_PHASE__", "to_any_of": []}}}}, "flow": {"reconcile": [{"result": {"from": {"phase": null, "state_identity": "sha256:aa"}}}]}},
+  {"note": "a planned job that starts a work item", "records": {"a": {"base": "planned", "set": {"work_item_id": null, "selected_action.command": "/milestone-start x", "pre_state.phase": "__NO_PHASE__", "pre_state.governing_workflow_version": null, "pre_state.pre_work_item_keys": [], "observed_phase_before": "__NO_PHASE__", "expected_transition": {"from": "__NO_PHASE__", "to_any_of": []}}}}},
+  {"note": "a job of a Controller that named no runtime", "records": {"a": {"base": "launched", "set": {"controller_runtime": {"absent": true}}}}},
+  {"note": "a script that is not the Workflow's was edited", "records": {"a": {"base": "launched"}}, "files": {"repo/scripts/other.py": "new\n"}},
+  {"note": "a script of the Workflow was edited", "records": {"a": {"base": "launched"}}, "sh": "echo '#' >> repo/scripts/workflow_protocol.py"},
+  {"note": "an ordinary end after one that was interrupted", "given": {"calls": [["resume"], ["sh", "sed -i s/launched-later/a/ rt/jobs/b.json; ls rt/jobs"], ["resume"]]}, "records": {"a": {"base": "launched"}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}}
+ ]
+}

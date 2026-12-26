@@ -1,0 +1,170 @@
+== impl is given up
+the record
+   'job1' 'FAILED' OperatorAbandoned {}
+file 644 jobs/job1.json
+   event_seq: 5
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/s/rt/worker/job1/tree", "code": "OperatorAbandoned", "codex_carry": {"not_written": [], "stage": "worker_ran"}, "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/job1/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "job1", "seq": 5, "v": 1}
+HEAD start on refs/heads/trunk, index e3c0ea2e, refs heads/trunk
+644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f
+644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 docs/ai-workflow/PLAN.md 471e1738
+644 docs/ai-workflow/WORKFLOW_STATE.json 00fa48fd
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job: tree
+== plan is given up
+the record
+   'job1' 'FAILED' OperatorAbandoned {}
+gone worker/job1/carry/state_in.json
+file 644 jobs/job1.json
+   event_seq: 5
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/s/rt/worker/job1/tree", "code": "OperatorAbandoned", "codex_carry": {"not_written": [], "stage": "worker_ran"}, "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/job1/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "job1", "seq": 5, "v": 1}
+HEAD start on refs/heads/trunk, index ca22687b, refs heads/trunk
+ M docs/ai-workflow/PLAN.md
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f
+644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d
+644 docs/ai-workflow/PLAN.md 7da0a769
+644 docs/ai-workflow/WORKFLOW_STATE.json 6f1d9641
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job: tree
+== self is given up
+the record
+   'job1' 'FAILED' OperatorAbandoned {}
+file 644 jobs/job1.json
+   event_seq: 5
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/s/rt/worker/job1/tree", "code": "OperatorAbandoned", "codex_carry": {"not_written": [], "stage": "worker_ran"}, "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/job1/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "job1", "seq": 5, "v": 1}
+HEAD start on refs/heads/trunk, index 4ee07435, refs heads/trunk
+644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f
+644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 docs/ai-workflow/PLAN.md 471e1738
+644 docs/ai-workflow/WORKFLOW_STATE.json fed6baab
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job: tree
+== impl under a drifted installation
+1 records
+   'job1' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/job1.json
+   event_seq: 5
+   observed_phase_after: "APPLYING_REVIEW_FEEDBACK"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/s/rt/worker/job1/tree", "code": "TransitionNotObservedError", "codex_carry": {"not_written": [], "stage": "worker_ran"}, "expected_to_any_of": [], "observed_phase": "APPLYING_REVIEW_FEEDBACK", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_state.py"]}, "message": "<ROOT>/s/m's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/job1/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FAILED", "v": 1}
+HEAD start on refs/heads/trunk, index e3c0ea2e, refs heads/trunk
+ M scripts/workflow_state.py
+644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f
+644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 docs/ai-workflow/PLAN.md 471e1738
+644 docs/ai-workflow/WORKFLOW_STATE.json 00fa48fd
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job: tree
+== plan under a drifted installation
+1 records
+   'job1' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/job1/carry/state_in.json
+file 644 jobs/job1.json
+   event_seq: 5
+   observed_phase_after: "REVISING_PLAN"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/s/rt/worker/job1/tree", "code": "TransitionNotObservedError", "codex_carry": {"not_written": [], "stage": "worker_ran"}, "expected_to_any_of": [], "observed_phase": "REVISING_PLAN", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_state.py"]}, "message": "<ROOT>/s/m's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/job1/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FAILED", "v": 1}
+HEAD start on refs/heads/trunk, index ca22687b, refs heads/trunk
+ M docs/ai-workflow/PLAN.md
+ M scripts/workflow_state.py
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md 3afc717f
+644 .ai-review/wi-1/plan-inputs/TEST_RESULTS.md 1a06816d
+644 docs/ai-workflow/PLAN.md 7da0a769
+644 docs/ai-workflow/WORKFLOW_STATE.json 6f1d9641
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job: tree
+== self under a drifted installation
+1 records
+   'job1' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/job1.json
+   event_seq: 5
+   observed_phase_after: "SELF_REVIEWING_IMPLEMENTATION"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/s/rt/worker/job1/tree", "code": "TransitionNotObservedError", "codex_carry": {"not_written": [], "stage": "worker_ran"}, "expected_to_any_of": [], "observed_phase": "SELF_REVIEWING_IMPLEMENTATION", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_state.py"]}, "message": "<ROOT>/s/m's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/job1/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FAILED", "v": 1}
+HEAD start on refs/heads/trunk, index 4ee07435, refs heads/trunk
+ M scripts/workflow_state.py
+644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71
+644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698
+644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f
+644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f
+644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d
+644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc
+644 docs/ai-workflow/PLAN.md 471e1738
+644 docs/ai-workflow/WORKFLOW_STATE.json fed6baab
+644 docs/ai-workflow/registry/.keep e69de29b
+644 docs/ai-workflow/registry/wi-1-registry.json 77573140
+644 docs/ai-workflow/requirements/.keep e69de29b
+644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42
+644 src.txt 5626abf0
+job: tree

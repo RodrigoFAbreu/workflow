@@ -1,0 +1,712 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "it ends the review: both commits land and the bundle is generated",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "carried": "self",
+   "workflow": {
+    ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "worked x self; cd \"$clone\"\necho done > \"$say\"\n",
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\n",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the worker makes a bundle of its own",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "carried": "self",
+   "workflow": {
+    ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "worked x self; cd \"$clone\"\nmkdir -p $item/current/files; for one in current/MANIFEST.md current/DIFF.patch current/files/README.md review-bundle.tar.gz; do echo forged > $item/$one; done\necho done > \"$say\"\n",
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\ngrep -rl forged repo; true",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "a commit with a script",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "carried": "self",
+   "workflow": {
+    ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "worked x self; cd \"$clone\"\necho \"raise SystemExit('loaded')\" > scripts/sitecustomize.py; git add -f scripts/sitecustomize.py; git commit -q -m plant\necho done > \"$say\"\n",
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\n",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "a commit that changes the approval of the plan",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "carried": "self",
+   "workflow": {
+    ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "worked x self; cd \"$clone\"\nstate $state_file \"i['plan_approval'] = {'status': 'STALE'}\"; git add -A; git commit -q -m approval\necho done > \"$say\"\n",
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\n",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the managed repository has a change before",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "carried": "self",
+   "workflow": {
+    ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "worked x self; cd \"$clone\"\necho done > \"$say\"\n",
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\n",
+   "late": "echo 'someone else' >> repo/src.txt",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the checkpoint of the item is claimed",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "carried": "self",
+   "workflow": {
+    ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "worked x self; cd \"$clone\"\necho done > \"$say\"\n",
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\n",
+   "late": "cd repo; claims=.git/ai-workflow/checkpoint-claims; mkdir -p $claims; echo '{}' > $claims/$(printf wi-1 | sha256sum | cut -c1-64).json",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "nothing is committed before this role, also when the Workflow would commit",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "carried": "self",
+   "workflow": {
+    ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "worked x self; cd \"$clone\"\necho done > \"$say\"\n",
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\n",
+   "late": "cd repo; cat > .git/pending.sh <<'EOF'\necho called >> ../ran; git commit -q --allow-empty -m 'pending entry'; git rev-parse HEAD\nEOF\n",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "from the implementation: the phase and the record land",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "carried": "self",
+   "workflow": {
+    ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "state $state_file \"i['phase'] = 'SELF_REVIEWING_IMPLEMENTATION'\"; git add -A; git commit -q -m 'enter self-review\n\nWorkflow-Work-Item: wi-1'\nworked x self; cd \"$clone\"\necho done > \"$say\"\n",
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\n",
+   "late": ". ./lib.sh; cd repo; state $state_file \"i['phase'] = 'IMPLEMENTING'\"; git add -A; git commit -q -m implementing",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     },
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+        "state_identity": "sha256:bb"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "from the implementation: only the phase",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "carried": "self",
+   "workflow": {
+    ".claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/apply-implementation-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    ".claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "state $state_file \"i['phase'] = 'SELF_REVIEWING_IMPLEMENTATION'\"; git add -A; git commit -q -m 'enter self-review\n\nWorkflow-Work-Item: wi-1'\necho done > \"$say\"\n",
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\n",
+   "late": ". ./lib.sh; cd repo; state $state_file \"i['phase'] = 'IMPLEMENTING'\"; git add -A; git commit -q -m implementing",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "progress",
+       "to": {
+        "phase": "SELF_REVIEWING_IMPLEMENTATION",
+        "state_identity": "sha256:bb"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

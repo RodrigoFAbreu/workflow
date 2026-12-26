@@ -1,0 +1,255 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s plan"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked s plan"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"checked\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"finished\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"refused\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision: 2' > $item/current/MANIFEST.md); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision: 3' > $item/current/MANIFEST.md); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision: x' > $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md; mkdir $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm -r $item/current; echo > $item/current); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md; ln -s nowhere $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md; echo > $item/REJECTED); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = \"started\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": [\"started\"]}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": None}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision: 2' > $item/current/MANIFEST.md; state $state_file \"i['plan_revision'] = '2'\"); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision: 1' > $item/current/MANIFEST.md); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'; edit s 'c[\"stage\"] = \"out\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'; edit s 'r[\"worker_outcome\"] = \"x\"'; (cd s/m && echo '# later' >> scripts/workflow_state.py)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ]
+ ]
+}

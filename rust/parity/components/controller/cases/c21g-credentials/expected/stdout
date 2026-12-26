@@ -1,0 +1,198 @@
+== ["sh", "mkdir -p c1/rt/worker/job1/codex-home c1/op && cd c1 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": "<ROOT>/c1/op"}}, "<ROOT>/c1/rt"]
+ok null
+== ["sh", "cd c1 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 2}600 regular file"
+ok "rt:"
+ok "reviews"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c2/rt/worker/job1/codex-home c2/op && cd c2 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 1}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": "<ROOT>/c2/op"}}, "<ROOT>/c2/rt"]
+ok null
+== ["sh", "cd c2 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "reviews"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c3/rt/worker/job1/codex-home c3/op && cd c3 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '[]' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": "<ROOT>/c3/op"}}, "<ROOT>/c3/rt"]
+ok null
+== ["sh", "cd c3 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "reviews"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c4/rt/worker/job1/codex-home c4/op && cd c4 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && true && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": "<ROOT>/c4/op"}}, "<ROOT>/c4/rt"]
+ok null
+== ["sh", "cd c4 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c5/rt/worker/job1/codex-home c5/op && cd c5 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": null, "operator_home": "<ROOT>/c5/op"}}, "<ROOT>/c5/rt"]
+ok null
+== ["sh", "cd c5 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c6/rt/worker/job1/codex-home c6/op && cd c6 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": 7, "operator_home": "<ROOT>/c6/op"}}, "<ROOT>/c6/rt"]
+ok null
+== ["sh", "cd c6 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c7/rt/worker/job1/codex-home c7/op && cd c7 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": null}}, "<ROOT>/c7/rt"]
+ok null
+== ["sh", "cd c7 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c8/rt/worker/job1/codex-home c8/op && cd c8 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": ["x"]}}, "<ROOT>/c8/rt"]
+ok null
+== ["sh", "cd c8 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c9/rt/worker/job1/codex-home c9/op && cd c9 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": "<ROOT>/c9/none"}}, "<ROOT>/c9/rt"]
+ok null
+== ["sh", "cd c9 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "reviews"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c10/rt/worker/job1/codex-home c10/op && cd c10 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "0", "operator_home": "<ROOT>/c10/op"}}, "<ROOT>/c10/rt"]
+ok null
+== ["sh", "cd c10 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "reviews"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c11/rt/worker/job1/codex-home c11/op && cd c11 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": null}, "<ROOT>/c11/rt"]
+ok null
+== ["sh", "cd c11 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c12/rt/worker/job1/codex-home c12/op && cd c12 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": [1]}, "<ROOT>/c12/rt"]
+ok null
+== ["sh", "cd c12 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p c13/rt/worker/job1/codex-home c13/op && cd c13 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {}}, "<ROOT>/c13/rt"]
+ok null
+== ["sh", "cd c13 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p d1/rt/worker/job1/codex-home d1/op && cd d1 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && mkdir -p rt/reviews && mkdir rt/reviews/codex-auth.lock"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": "<ROOT>/d1/op"}}, "<ROOT>/d1/rt"]
+ok null
+== ["sh", "cd d1 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "reviews"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p d2/rt/worker/job1/codex-home d2/op && cd d2 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && true && mkdir rt/worker/job1/codex-home/auth.json && echo x > rt/worker/job1/codex-home/auth.json/f"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": "<ROOT>/d2/op"}}, "<ROOT>/d2/rt"]
+ok null
+== ["sh", "cd d2 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 1}600 regular file"
+ok "rt:"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok ""
+== ["sh", "mkdir -p d3/rt/worker/job1/codex-home d3/op && cd d3 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && true && echo '{\"far\": 1}' > far && ln -s ../../../../far rt/worker/job1/codex-home/auth.json"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": "<ROOT>/d3/op"}}, "<ROOT>/d3/rt"]
+ok null
+== ["sh", "cd d3 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"far\": 1}"
+ok "600 regular file"
+ok "rt:"
+ok "reviews"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p d4/rt/worker/job1/codex-home d4/op && cd d4 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && mv rt/worker w && ln -s ../w rt/worker"]
+ok ""
+== ["settle_credentials", {"job_id": "job1", "codex_worker": {"captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06", "operator_home": "<ROOT>/d4/op"}}, "<ROOT>/d4/rt"]
+ok null
+== ["sh", "cd d4 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"]
+ok "{\"tokens\": 2}600 regular file"
+ok "rt:"
+ok "reviews"
+ok "worker"
+ok ""
+ok "rt/worker/job1/codex-home:"
+ok "auth.json"
+ok ""

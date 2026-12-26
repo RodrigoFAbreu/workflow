@@ -1,0 +1,381 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s1/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s1/m", "<ROOT>/s1/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s1/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": null
+ok {"refused": true, "clone": "<ROOT>/s1/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": null, "tip": null, "commits": [], "branch": null, "clone": "<ROOT>/s1/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: 'NoneType' object is not subscriptable"}}
+== ["sh", "cd s1/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s2/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s2/m", "<ROOT>/s2/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s2/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {},
+ok {"refused": true, "clone": "<ROOT>/s2/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": null, "tip": null, "commits": [], "branch": null, "clone": "<ROOT>/s2/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: 'path'"}}
+== ["sh", "cd s2/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s3/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s3/m", "<ROOT>/s3/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s3/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": [1],
+ok {"refused": true, "clone": "<ROOT>/s3/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": null, "tip": null, "commits": [], "branch": null, "clone": "<ROOT>/s3/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: list indices must be integers or slices, not str"}}
+== ["sh", "cd s3/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s4"]
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s4/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s4/m", "<ROOT>/s4/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s4/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": "x",
+ok {"refused": true, "clone": "<ROOT>/s4/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": null, "tip": null, "commits": [], "branch": null, "clone": "<ROOT>/s4/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: string indices must be integers, not 'str'"}}
+== ["sh", "cd s4/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s5"]
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s5/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s5/m", "<ROOT>/s5/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s5/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": 7, "
+ok {"refused": true, "clone": "<ROOT>/s5/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": null, "tip": null, "commits": [], "branch": null, "clone": "<ROOT>/s5/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: 'int' object is not subscriptable"}}
+== ["sh", "cd s5/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s6"]
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s6/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s6/m", "<ROOT>/s6/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s6/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"pa
+ok {"refused": true, "clone": "<ROOT>/s6/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone": "<ROOT>/s6/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed"}}
+== ["sh", "cd s6/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s7"]
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s7/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s7/m", "<ROOT>/s7/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s7/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"pa
+ok {"refused": true, "clone": "<ROOT>/s7/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone": "<ROOT>/s7/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed"}}
+== ["sh", "cd s7/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s8"]
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s8/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s8/m", "<ROOT>/s8/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s8/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"pa
+ok {"refused": true, "clone": "<ROOT>/s8/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone": "<ROOT>/s8/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed"}}
+== ["sh", "cd s8/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s9"]
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s9/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s9/m", "<ROOT>/s9/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s9/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"pa
+ok {"refused": true, "clone": null, "landing": {"outcome": "refused", "cause": "landing_interrupted", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the landing was interrupted before the branch moved; the clone is not on disk (an earlier recovery or the operator removed it)", "clone_removed": true, "clone": null}}
+== ["sh", "cd s9/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s10"]
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s10/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s10/m", "<ROOT>/s10/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s10/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": null, "landing": {"outcome": "refused", "cause": "landing_interrupted", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the landing was interrupted before the branch moved; the clone is not on disk (an earlier recovery or the operator removed it)", "clone_removed": true, "clone": null}}
+== ["sh", "cd s10/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s11"]
+ok ""
+== ["prepare", "s11", "<ROOT>/s11/m", "<ROOT>/s11/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s11/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s11/m", "<ROOT>/s11/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s11/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": null, "landing": {"outcome": "refused", "cause": "landing_interrupted", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the landing was interrupted before the branch moved; the clone is not on disk (an earlier recovery or the operator removed it)", "clone_removed": true, "clone": null}}
+== ["sh", "cd s11/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s12"]
+ok ""
+== ["prepare", "s12", "<ROOT>/s12/m", "<ROOT>/s12/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s12/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s12/m", "<ROOT>/s12/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s12/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": "<ROOT>/s12/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "", "clone": "<ROOT>/s12/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed"}}
+== ["sh", "cd s12/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s13"]
+ok ""
+== ["prepare", "s13", "<ROOT>/s13/m", "<ROOT>/s13/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s13/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s13/m", "<ROOT>/s13/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s13/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": "<ROOT>/s13/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": null, "clone": "<ROOT>/s13/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed"}}
+== ["sh", "cd s13/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s14"]
+ok ""
+== ["prepare", "s14", "<ROOT>/s14/m", "<ROOT>/s14/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s14/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s14/m", "<ROOT>/s14/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s14/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": "<ROOT>/s14/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "no", "clone": "<ROOT>/s14/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the intent block is malformed"}}
+== ["sh", "cd s14/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s15"]
+ok ""
+== ["prepare", "s15", "<ROOT>/s15/m", "<ROOT>/s15/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s15/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s15/m", "<ROOT>/s15/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s15/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": "<ROOT>/s15/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": "x", "tip": null, "commits": [], "branch": "trunk", "clone": "<ROOT>/s15/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed"}}
+== ["sh", "cd s15/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s16"]
+ok ""
+== ["prepare", "s16", "<ROOT>/s16/m", "<ROOT>/s16/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s16/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s16/m", "<ROOT>/s16/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s16/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": "<ROOT>/s16/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": null, "tip": null, "commits": [], "branch": "trunk", "clone": "<ROOT>/s16/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed"}}
+== ["sh", "cd s16/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s17"]
+ok ""
+== ["prepare", "s17", "<ROOT>/s17/m", "<ROOT>/s17/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s17/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s17/m", "<ROOT>/s17/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s17/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": "<ROOT>/s17/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": {}, "tip": null, "commits": [], "branch": "trunk", "clone": "<ROOT>/s17/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed"}}
+== ["sh", "cd s17/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s18"]
+ok ""
+== ["prepare", "s18", "<ROOT>/s18/m", "<ROOT>/s18/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s18/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["apply", "<ROOT>/s18/m", "<ROOT>/s18/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s18/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": "<ROOT>/s18/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": null, "tip": null, "commits": [], "branch": null, "clone": "<ROOT>/s18/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: 'base'"}}
+== ["sh", "cd s18/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r t s19"]
+ok ""
+== ["prepare", "s19", "<ROOT>/s19/m", "<ROOT>/s19/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s19/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s19 && rm -rf rt/worker/job1/tree"]
+ok ""
+== ["apply", "<ROOT>/s19/m", "<ROOT>/s19/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s19/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": n
+ok {"refused": true, "clone": null, "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": null, "tip": null, "commits": [], "branch": null, "clone": null, "clone_kept": false, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: 'NoneType' object is not subscriptable; the clone is not on disk (an earlier recovery or the operator removed it)", "clone_removed": true}}
+== ["sh", "cd s19/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["sh", "cp -r t s20"]
+ok ""
+== ["prepare", "s20", "<ROOT>/s20/m", "<ROOT>/s20/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s20/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s20 && rm -rf rt/worker/job1/tree"]
+ok ""
+== ["apply", "<ROOT>/s20/m", "<ROOT>/s20/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s20/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": null, "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone": null, "clone_kept": false, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed; the clone is not on disk (an earlier recovery or the operator removed it)", "clone_removed": true}}
+== ["sh", "cd s20/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["sh", "cp -r t s21"]
+ok ""
+== ["prepare", "s21", "<ROOT>/s21/m", "<ROOT>/s21/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s21/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s21 && rm -rf rt/worker/job1/tree"]
+ok ""
+== ["apply", "<ROOT>/s21/m", "<ROOT>/s21/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s21/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": null, "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": null, "tip": null, "commits": [], "branch": "trunk", "clone": null, "clone_kept": false, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the clone block is malformed; the clone is not on disk (an earlier recovery or the operator removed it)", "clone_removed": true}}
+== ["sh", "cd s21/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["sh", "cp -r t s22"]
+ok ""
+== ["prepare", "s22", "<ROOT>/s22/m", "<ROOT>/s22/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s22/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s22 && cp -r rt/worker/job1/tree elsewhere"]
+ok ""
+== ["apply", "<ROOT>/s22/m", "<ROOT>/s22/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s22/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {
+ok {"refused": true, "clone": "<ROOT>/s22/elsewhere", "landing": {"outcome": "refused", "cause": "landing_interrupted", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the landing was interrupted before the branch moved"}}
+== ["sh", "cd s22/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""

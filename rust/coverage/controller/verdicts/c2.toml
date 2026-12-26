@@ -1,7 +1,7 @@
 # Slice C2: `controller/runtime.py` and `controller/lock.py`. The parity cases are
 # rust/parity/components/controller/cases/c2-*.
 #
-# `test_lock.py::InheritedDescriptorTest` has no verdict: four of its five tests are about the
+# `test_lock.py::InheritedDescriptorTest` has its verdict in c21f.toml, not here: four of its five tests are about the
 # message `controller/job.py` builds. The fifth, a child that inherited the lock keeps it, is
 # mirrored in rust/crates/workflow-controller/tests/lock.rs.
 

@@ -1,0 +1,16 @@
+{"common": {"job": "c21k-ends"},
+ "runs": [
+{"note": "the limit", "given": {"watch": true}, "claude": "results 'entry flow-1 passed; entry flow-2 passed'\nwindow five_hour rejected 1900000000; result \"You have hit your limit\" \"\" true; exit 1\n"},
+{"note": "the program failed", "claude": "echo '  went wrong' >&2; exit 5\n"},
+{"note": "the program failed after the results", "claude": "results 'entry flow-1 passed; entry flow-2 passed'\necho '  went wrong' >&2; exit 5\n"},
+{"note": "no results", "claude": "window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"},
+{"note": "no results, by Codex", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "codex": "echo \"I give up.\" > \"$say\"\n"},
+{"note": "no results and no words, by Codex", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "codex": "exit 0\n"},
+{"note": "the results are not a list", "claude": "echo '{}' > RESULTS.json\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"},
+{"note": "a log is a link", "claude": "results 'entry flow-1 passed; entry flow-2 passed'\nrm flow-1.log; ln -s /etc/hostname flow-1.log\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"},
+{"note": "a flow is left out", "claude": "results 'entry flow-1 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "look": "cat rt/jobs/@JOB@/functional-not-run/*"},
+{"note": "a flow is left out, and a link has the name of its log", "claude": "results 'entry flow-1 passed'\nln -s $here/../rt/usage.json flow-2.not-run.log\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"},
+{"note": "the time is over", "given": {"timeout_seconds": 4, "watch": true}, "claude": "results 'entry flow-1 passed'\nsleep 60\n", "look": "cat rt/jobs/@JOB@/functional-not-run/*"},
+{"note": "the time is over before any result", "given": {"timeout_seconds": 4}, "claude": "sleep 60\n"},
+{"note": "all is left out", "claude": "echo '[]' > RESULTS.json\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"}
+]}

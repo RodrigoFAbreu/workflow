@@ -1,0 +1,10 @@
+{"runs": [
+{"note": "the Workflow refuses the verdict", "given": {"watch": true}, "flow": {"record-external-result": [{"error": {"code": "refused", "message": "the bundle is old", "retryable": false, "native": {"exception": "BundleError", "message": "the bundle is old"}}}]}},
+{"note": "no row takes the verdict", "flow": {"record-external-result": [{"error": {"code": "not_applicable", "message": "not here", "retryable": false, "native": null}}]}},
+{"note": "the request is no good", "flow": {"record-external-result": [{"error": {"code": "invalid_request", "message": "bad header", "retryable": false, "native": null}}]}},
+{"note": "a stale decision at the record is a plain refusal", "flow": {"record-external-result": [{"error": {"code": "stale_decision", "message": "moved on", "retryable": false, "native": null}}]}},
+{"note": "the answer to the verdict is no JSON", "flow": {"record-external-result": [{"raw": "words", "exit": 0}]}},
+{"note": "an answer for another kind of verdict", "flow": {"record-external-result": [{"result": {"stage": "functional"}}]}},
+{"note": "the Workflow takes the verdict, and then the end cannot be written", "flow": {"record-external-result": [{"sh": "rm rt/jobs/job-1.json; mkdir -p rt/jobs/job-1.json/full"}]}},
+{"note": "the file for the verdict cannot be written", "sh": "mkdir -p rt/reviews/job-1-verdict.md/full", "look": "find rt/reviews | sort"}
+]}

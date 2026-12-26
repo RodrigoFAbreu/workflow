@@ -1,0 +1,230 @@
+== ["sh", ". ./lib.sh; place s impl"]
+ok ""
+== ["start", "<ROOT>/s", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s impl"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && echo x > other.txt && commit moved)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "managed_branch_moved", "message": "the managed branch trunk is at fd6e3735fdb80a752c8400482fc837d53f755eb1 (HEAD on trunk), not at 3b63042524433ae0438baf11afcc6bffc331f01f", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "managed_branch_moved", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": null, "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the managed branch trunk is at fd6e3735fdb80a752c8400482fc837d53f755eb1 (HEAD on trunk), not at 3b63042524433ae0438baf11afcc6bffc331f01f"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD moved on refs/heads/trunk, index eb184a5f, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && echo x > other.txt && commit moved)"]
+ok ""
+== ["complete", "<ROOT>/s", {}]
+ok {"refused": {"codex_worker": {"clone": {"base": "3b63042524433ae0438baf11afcc6bffc331f01f", "branch": "trunk", "guard": ["alternates", "entries", "git", "roots", "special"], "path": "<ROOT>/s/rt/worker/job1/tree"}, "implementer": false, "landing": {"outcome": "refused", "cause": "managed_branch_moved", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": null, "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the managed branch trunk is at fd6e3735fdb80a752c8400482fc837d53f755eb1 (HEAD on trunk), not at 3b63042524433ae0438baf11afcc6bffc331f01f"}}, "status": "FAILED", "transition_verified": false, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "managed_branch_moved", "message": "the managed branch trunk is at fd6e3735fdb80a752c8400482fc837d53f755eb1 (HEAD on trunk), not at 3b63042524433ae0438baf11afcc6bffc331f01f", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "managed_branch_moved", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": null, "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the managed branch trunk is at fd6e3735fdb80a752c8400482fc837d53f755eb1 (HEAD on trunk), not at 3b63042524433ae0438baf11afcc6bffc331f01f"}}}, "event_seq": 4, "stage": "worker_ran"}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD moved on refs/heads/trunk, index eb184a5f, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git checkout -q --detach)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "managed_branch_moved", "message": "the managed branch trunk is at 3b63042524433ae0438baf11afcc6bffc331f01f (HEAD on a detached commit), not at 3b63042524433ae0438baf11afcc6bffc331f01f", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "managed_branch_moved", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": null, "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the managed branch trunk is at 3b63042524433ae0438baf11afcc6bffc331f01f (HEAD on a detached commit), not at 3b63042524433ae0438baf11afcc6bffc331f01f"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD start on HEAD, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"faults": [{"when": "fetch", "exit": 128, "stderr": "kept: no"}]}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "fetch_failed", "message": "the fetch from the clone failed: git fetch failed (exit 128): kept: no", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "fetch_failed", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the fetch from the clone failed: git fetch failed (exit 128): kept: no"}}, "event_seq": 6}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["complete", "<ROOT>/s", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: no"}], "commands": true}]
+ok {"answer": {"refused": {"codex_worker": {"clone": {"base": "3b63042524433ae0438baf11afcc6bffc331f01f", "branch": "trunk", "guard": ["alternates", "entries", "git", "roots", "special"], "path": "<ROOT>/s/rt/worker/job1/tree"}, "implementer": false, "landing": {"outcome": "refused", "cause": "fast_forward_failed", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the merge failed with the branch at the base: git merge failed (exit 128): kept: no"}}, "status": "FAILED", "transition_verified": false, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "fast_forward_failed", "message": "the merge failed with the branch at the base: git merge failed (exit 128): kept: no", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "fast_forward_failed", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the merge failed with the branch at the base: git merge failed (exit 128): kept: no"}}}, "event_seq": 5, "stage": "worker_ran"}, "commands": [["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/rt/worker/job1/tree", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "for-each-ref", "--format=%(refname)"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/rt/worker/job1/tree", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/trunk^{commit}"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "ls-files", "--others", "--exclude-standard", "-z"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "config", "--get-regexp", "^hook\\."], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/rt/worker/job1/tree", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/trunk^{commit}"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/rt/worker/job1/tree", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "merge-base", "--is-ancestor", "3b63042524433ae0438baf11afcc6bffc331f01f", "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/rt/worker/job1/tree", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "rev-list", "--parents", "--reverse", "--max-count=201", "--end-of-options", "3b63042524433ae0438baf11afcc6bffc331f01f..6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/rt/worker/job1/tree", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "3b63042524433ae0438baf11afcc6bffc331f01f", "cac818e0244c9b3a422f3aeb334e3c4c81d1220b", "--"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/rt/worker/job1/tree", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "cac818e0244c9b3a422f3aeb334e3c4c81d1220b", "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "--"], ["<ROOT>/s/rt/worker/job1", true, "git", "-C", "<ROOT>/s/m", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "-c", "hook.reference-transaction.enabled=false", "-c", "hook.post-index-change.enabled=false", "-c", "hook.post-merge.enabled=false", "-c", "hook.pre-merge-commit.enabled=false", "-c", "hook.post-checkout.enabled=false", "-c", "hook.post-commit.enabled=false", "-c", "hook.post-rewrite.enabled=false", "-c", "hook.pre-auto-gc.enabled=false", "-c", "fetch.fsckObjects=true", "-c", "transfer.fsckObjects=true", "-c", "protocol.allow=never", "-c", "protocol.file.allow=always", "fetch", "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules", "--", "<ROOT>/s/rt/worker/job1/tree", "refs/heads/trunk:refs/controller/landing/job1"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "refs/controller/landing/job1^{commit}"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "merge-base", "--is-ancestor", "3b63042524433ae0438baf11afcc6bffc331f01f", "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "rev-list", "--parents", "--reverse", "--max-count=201", "--end-of-options", "3b63042524433ae0438baf11afcc6bffc331f01f..6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "3b63042524433ae0438baf11afcc6bffc331f01f", "cac818e0244c9b3a422f3aeb334e3c4c81d1220b", "--"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false", "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-textconv", "--no-ext-diff", "--ignore-submodules=none", "cac818e0244c9b3a422f3aeb334e3c4c81d1220b", "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "--"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "-c", "hook.reference-transaction.enabled=false", "-c", "hook.post-index-change.enabled=false", "-c", "hook.post-merge.enabled=false", "-c", "hook.pre-merge-commit.enabled=false", "-c", "hook.post-checkout.enabled=false", "-c", "hook.post-commit.enabled=false", "-c", "hook.post-rewrite.enabled=false", "-c", "hook.pre-auto-gc.enabled=false", "merge", "--ff-only", "--no-overwrite-ignore", "--no-edit", "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/trunk^{commit}"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.fsmonitor=false", "ls-files", "--others", "--exclude-standard", "-z"], ["<ROOT>/s/rt/worker/job1", false, "git", "-C", "<ROOT>/s/m", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "-c", "hook.reference-transaction.enabled=false", "-c", "hook.post-index-change.enabled=false", "-c", "hook.post-merge.enabled=false", "-c", "hook.pre-merge-commit.enabled=false", "-c", "hook.post-checkout.enabled=false", "-c", "hook.post-commit.enabled=false", "-c", "hook.post-rewrite.enabled=false", "-c", "hook.pre-auto-gc.enabled=false", "update-ref", "-d", "refs/controller/landing/job1"]]}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"faults": [{"when": "update-ref -d", "exit": 128, "stderr": "kept: no"}]}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD handed on refs/heads/trunk, index 60cfbfbc, refs controller/landing/job1 heads/trunk "
+ok "644 .ai-review/wi-1/archive/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json afcc3ffd"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt f719efd4"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && git commit -q --amend -m again --allow-empty && git checkout -q -b side)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "extra_refs", "message": "the clone holds a ref other than refs/heads/trunk, or HEAD is not that branch: refs ['refs/heads/side'], HEAD refs/heads/side", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "extra_refs", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": null, "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the clone holds a ref other than refs/heads/trunk, or HEAD is not that branch: refs ['refs/heads/side'], HEAD refs/heads/side"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && git reset -q --hard HEAD~2)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "APPLYING_REVIEW_FEEDBACK", "reconciliation_evidence": null, "event_seq": 8}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md 3fbf9e0e"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; cd s; edit . 'del r[\"codex_worker\"][\"clone\"]'; cd .."]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; cd s; edit . 'r[\"codex_worker\"] = {}'; cd .."]
+ok ""
+== ["complete", "<ROOT>/s", {}]
+ok {"refused": {"codex_worker": {"landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "status": "FAILED", "transition_verified": false, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}}, "event_seq": 4, "stage": "worker_ran"}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"]
+ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""

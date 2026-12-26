@@ -1,0 +1,30 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place live self"
+  ],
+  [
+   "start",
+   "$root/live",
+   "milestone-implement-self-review"
+  ],
+  [
+   "sh",
+   "worked live self"
+  ],
+  [
+   "sh",
+   "echo 'point \"in the generator\"; echo no >&2; exit 3' > live/do.sh"
+  ],
+  [
+   "stops",
+   [
+    "reconcile",
+    "$root/live",
+    {}
+   ],
+   {}
+  ]
+ ]
+}

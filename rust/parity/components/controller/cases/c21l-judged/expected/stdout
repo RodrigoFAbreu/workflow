@@ -1,0 +1,247 @@
+== the worker moved nothing
+1 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== an invalid end
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "invalid", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "reason": "reconcile_invalid", "reconcile_class": "invalid", "worker_outcome": "SUCCESS"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== a failed worker
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+== a failed worker that moved nothing
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+== the usage limit
+1 records
+   'a' 'INTERRUPTED' UsageLimitReached {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "UsageLimitReached", "observed_phase": "PLANNING", "usage_limit": {"rate_limit_type": "five_hour", "resets_at": 1767330000, "window": "5h"}}
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+   usage_limit: {"rate_limit_type": "five_hour", "resets_at": 1767330000, "window": "5h"}
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "UsageLimitReached", "event": "reconciled", "job_id": "a", "seq": 6, "status": "INTERRUPTED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== the usage limit after a step
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "usage_limit": {"rate_limit_type": "five_hour", "resets_at": 1767330000, "window": "5h"}, "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== an error of the Workflow
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_protocol_failed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_PROTOCOL_FAILED", "evidence": {"argv": ["<PYTHON>", "-B", "-E", "-s", "<ROOT>/tmp/<PRIVATE NAME>/scripts/workflow_protocol.py", "--protocol-major", "1", "--repo-root", "<ROOT>/repo", "reconcile", "--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"], "cwd": "<ROOT>/repo", "operation": "reconcile", "problem": "$.error: missing required property 'retryable'", "reason": "protocol_envelope_invalid", "release": null, "returncode": 3, "stderr_tail": "", "stdout_tail": "{\"protocol\": {\"name\": \"workflow-orchestration\", \"version\": \"1.0\"}, \"workflow_release\": \"2.12.0\", \"operation\": \"reconcile\", \"ok\": false, \"error\": {\"code\": \"BASIS_UNKNOWN\", \"message\": \"no such basis\", \"evidence\": {}}}\n"}, "message": "protocol reconcile gave an answer outside the protocol: $.error: missing required property 'retryable'"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== another release now
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": [], "installed": "2.13.0", "recorded": "2.12.0", "reported": "2.13.0"}, "message": "<ROOT>/repo now reports Workflow 2.13.0 (installed 2.13.0), not Workflow 2.12.0, which the job was decided under; it is not reconciled under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+== no state file
+refused StaleJobRecordError: job 'a''s target state at <ROOT>/repo could not be read: <ROOT>/repo has no docs/ai-workflow/WORKFLOW_STATE.json -- `workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED
+   job_id: "a"
+   target_repo: "<ROOT>/repo"
+   error: "<ROOT>/repo has no docs/ai-workflow/WORKFLOW_STATE.json"
+   clearing_command: "`workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED"
+== a planned job of a state that is gone
+refused StaleJobRecordError: job 'a''s target state at <ROOT>/repo could not be read: <ROOT>/repo has no docs/ai-workflow/WORKFLOW_STATE.json -- `workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED
+   job_id: "a"
+   target_repo: "<ROOT>/repo"
+   error: "<ROOT>/repo has no docs/ai-workflow/WORKFLOW_STATE.json"
+   clearing_command: "`workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED"
+== a completed job that moved nothing
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   protocol.progress: "none"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 6, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== a job that starts a work item
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": null, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json"]}
+== a job that starts a work item, and the Workflow names a phase of null
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_protocol_failed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_PROTOCOL_FAILED", "evidence": {"argv": ["<PYTHON>", "-B", "-E", "-s", "<ROOT>/tmp/<PRIVATE NAME>/scripts/workflow_protocol.py", "--protocol-major", "1", "--repo-root", "<ROOT>/repo", "reconcile", "--decision", "<ROOT>/rt/jobs/a/decision.json"], "cwd": "<ROOT>/repo", "operation": "reconcile", "problem": "$.result.from.phase: expected string, got null", "reason": "protocol_envelope_invalid", "release": null, "returncode": 0, "stderr_tail": "", "stdout_tail": "{\"protocol\": {\"name\": \"workflow-orchestration\", \"version\": \"1.0\"}, \"workflow_release\": \"2.12.0\", \"operation\": \"reconcile\", \"ok\": true, \"result\": {\"class\": \"progress\", \"from\": {\"phase\": null, \"state_identity\": \"sha256:aa\"}, \"to\": {\"phase\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"state_identity\": \"sha256:bb\"}, \"evidence\": {\"completed_checkpoints\": [], \"started_checkpoints\": [], \"recorded_stage\": null}, \"invalid_reasons\": [], \"basis\": {\"work_item_id\": \"wi-1\", \"state_revision\": 4, \"state_identity\": \"sha256:aa\", \"phase\": \"PLANNING\", \"head\": null, \"checkpoints\": {\"CP1\": \"PENDING\"}}, \"next\": {\"open\": 1}}}\n"}, "message": "protocol reconcile gave an answer outside the protocol: $.result.from.phase: expected string, got null"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json"]}
+== a planned job that starts a work item
+1 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== a job of a Controller that named no runtime
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== a script that is not the Workflow's was edited
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== a script of the Workflow was edited
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"], "installed": "2.12.0", "recorded": "2.12.0", "reported": "2.12.0"}, "message": "<ROOT>/repo now reports Workflow 2.12.0 (installed 2.12.0), not Workflow 2.12.0, which the job was decided under; managed scripts changed: scripts/workflow_protocol.py; it is not reconciled under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+== an ordinary end after one that was interrupted
+1 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+"a\na.json\n"
+1 records
+   'a' 'INTERRUPTED' None {}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}

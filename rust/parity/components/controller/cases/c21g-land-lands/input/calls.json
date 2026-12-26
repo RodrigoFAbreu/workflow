@@ -1,0 +1,632 @@
+{
+ "op": "jobcodex.run",
+ "calls": [
+  [
+   "sh",
+   "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"
+  ],
+  [
+   "sh",
+   "cp -r t s1"
+  ],
+  [
+   "prepare",
+   "s1",
+   "$root/s1/m",
+   "$root/s1/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s1/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"
+  ],
+  [
+   "land",
+   "$root/s1/m",
+   "$root/s1/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s1/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s1"
+     },
+     "implementer": false
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s1/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s1/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s2"
+  ],
+  [
+   "prepare",
+   "s2",
+   "$root/s2/m",
+   "$root/s2/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s2/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && true"
+  ],
+  [
+   "land",
+   "$root/s2/m",
+   "$root/s2/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s2/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s2"
+     },
+     "implementer": false
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s2/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s2/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s3"
+  ],
+  [
+   "prepare",
+   "s3",
+   "$root/s3/m",
+   "$root/s3/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s3/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"
+  ],
+  [
+   "land",
+   "$root/s3/m",
+   "$root/s3/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s3/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s3"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s3/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s3/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s4"
+  ],
+  [
+   "prepare",
+   "s4",
+   "$root/s4/m",
+   "$root/s4/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s4/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && true"
+  ],
+  [
+   "land",
+   "$root/s4/m",
+   "$root/s4/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s4/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s4"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s4/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s4/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s5"
+  ],
+  [
+   "prepare",
+   "s5",
+   "$root/s5/m",
+   "$root/s5/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s5/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo more >> work.txt && echo n > new.txt"
+  ],
+  [
+   "land",
+   "$root/s5/m",
+   "$root/s5/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s5/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s5"
+     },
+     "implementer": false
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s5/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s5/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s6"
+  ],
+  [
+   "prepare",
+   "s6",
+   "$root/s6/m",
+   "$root/s6/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s6/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo more >> work.txt && echo n > new.txt && echo two > src.txt && git add src.txt"
+  ],
+  [
+   "land",
+   "$root/s6/m",
+   "$root/s6/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s6/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s6"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s6/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s6/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s7"
+  ],
+  [
+   "prepare",
+   "s7",
+   "$root/s7/m",
+   "$root/s7/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s7/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo n > new.txt"
+  ],
+  [
+   "land",
+   "$root/s7/m",
+   "$root/s7/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s7/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s7"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s7/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s7/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s8"
+  ],
+  [
+   "prepare",
+   "s8",
+   "$root/s8/m",
+   "$root/s8/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s8/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && mkdir ign && echo n > ign/one"
+  ],
+  [
+   "land",
+   "$root/s8/m",
+   "$root/s8/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s8/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s8"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s8/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s8/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s9"
+  ],
+  [
+   "prepare",
+   "s9",
+   "$root/s9/m",
+   "$root/s9/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s9/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo n > new.txt"
+  ],
+  [
+   "land",
+   "$root/s9/m",
+   "$root/s9/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s9/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s9"
+     },
+     "implementer": "yes"
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s9/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s9/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s10"
+  ],
+  [
+   "prepare",
+   "s10",
+   "$root/s10/m",
+   "$root/s10/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s10/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo n > new.txt"
+  ],
+  [
+   "land",
+   "$root/s10/m",
+   "$root/s10/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s10/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s10"
+     }
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s10/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s10/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s11"
+  ],
+  [
+   "prepare",
+   "s11",
+   "$root/s11/m",
+   "$root/s11/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s11/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo two > src.txt"
+  ],
+  [
+   "land",
+   "$root/s11/m",
+   "$root/s11/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s11/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s11"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s11/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s11/rt",
+   "job1"
+  ],
+  [
+   "sh",
+   "cp -r t s12"
+  ],
+  [
+   "prepare",
+   "s12",
+   "$root/s12/m",
+   "$root/s12/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd s12/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo n > new.txt && git add new.txt"
+  ],
+  [
+   "land",
+   "$root/s12/m",
+   "$root/s12/rt",
+   {
+    "schema_version": 1,
+    "job_id": "job1",
+    "status": "COMPLETED",
+    "work_item_id": "item-1",
+    "target_repo": "$root/s12/m",
+    "event_seq": 4,
+    "updated_at": "2026-01-01T00:00:00Z",
+    "usage": {
+     "accounting": "pending"
+    },
+    "later_field": [
+     1
+    ],
+    "codex_worker": {
+     "clone": {
+      "clone": "s12"
+     },
+     "implementer": true
+    }
+   },
+   {}
+  ],
+  [
+   "sh",
+   "cd s12/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path '*/tree/*' | sort"
+  ],
+  [
+   "show",
+   "$root/s12/rt",
+   "job1"
+  ]
+ ]
+}

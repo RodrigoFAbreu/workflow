@@ -1,0 +1,95 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "the first milestone, from the trunk's tip",
+   "asks": "start",
+   "given": {
+    "preflight": {
+     "proceed": {
+      "action": "trunk_start",
+      "base": "1111111111111111111111111111111111111111"
+     }
+    }
+   },
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {}
+    }
+   }
+  },
+  {
+   "note": "without a base",
+   "asks": "start",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-0": {
+       "work_item_id": "wi-0",
+       "phase": "MILESTONE_COMPLETE",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "two items and none chosen",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      },
+      "wi-2": {
+       "work_item_id": "wi-2",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "one that is not there",
+   "asks": "checkpoint",
+   "given": {
+    "work_item_id": "wi-9"
+   }
+  },
+  {
+   "note": "no state at all",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": null
+   }
+  }
+ ]
+}

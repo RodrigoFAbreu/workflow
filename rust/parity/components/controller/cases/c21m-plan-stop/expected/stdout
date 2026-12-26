@@ -1,0 +1,85 @@
+== a person decides
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "PLANNING: awaiting_approval: a person approves the plan", "evidence": ["protocol row 15: awaiting_approval (human_gate)"]}
+protocol: {"decision": {"row": "15", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "human_gate", "action": null, "satisfied_by": "plan_approval", "reason": {"code": "awaiting_approval", "remedy": null, "text": "a person approves the plan"}}, "envelope_digest": "d477e85acb69f12a764d964a4fd1b0b94c195fee822eef28180349ac16f79148", "action_id": null, "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: {"phase": "PLANNING", "governing_workflow_version": "2.2", "target_head": "<HEAD>", "state_revision": null, "plan_revision": null, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {"CP1": {"status": "PENDING"}}, "bundle_id": null, "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": {}}
+binding: null
+gate: {"reason": "PLANNING: awaiting_approval: a person approves the plan", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "a person approves the plan; satisfied by: plan_approval", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "15", "disposition": "human_gate", "action_id": null, "reason_code": "awaiting_approval", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== the item is blocked
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "PLANNING: blocked_item: the item is blocked", "evidence": ["protocol row 3: blocked_item (blocked)"]}
+protocol: {"decision": {"row": "3", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "blocked", "action": null, "satisfied_by": null, "reason": {"code": "blocked_item", "remedy": "unblock it", "text": "the item is blocked"}}, "envelope_digest": "bfed380619df6a2f25a872a47fb8c4bbf3dc292a1e8be5e14b72c0df1376b6d5", "action_id": null, "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: {"reason": "PLANNING: blocked_item: the item is blocked", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "blocked_item: the item is blocked; remedy: unblock it", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "3", "disposition": "blocked", "action_id": null, "reason_code": "blocked_item", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== the milestone is complete
+plan: "no_action"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "the milestone is complete", "evidence": ["protocol row 45: complete (complete)"]}
+protocol: {"decision": {"row": "45", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "complete", "action": null, "satisfied_by": null, "reason": {"code": "complete", "remedy": null, "text": "the milestone is complete"}}, "envelope_digest": "210908be2294dc2b687b5b8cd751ef3389c09c7838f0756bf94fe8d560eb4b29", "action_id": null, "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== an action that this Controller does not know
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "PLANNING: ready: ready", "evidence": ["protocol row 17: ready (workflow_unknown_action)"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "plan.new", "arguments": {"work_item_id": "wi-1"}, "invocation": "/milestone-implement wi-1", "worker": {"role": "implementer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "c588d72ee3aff0eb95bcf13ed49da885647177b47b0b615a75e0c21d0ae5a298", "action_id": "plan.new", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: {"reason": "PLANNING: ready: ready", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "workflow_unknown_action: the Workflow's next action is 'plan.new', which this Controller release has no command for (row 17); a later Workflow minor may add actions, and one that becomes next stops here", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "17", "disposition": "automatic", "action_id": "plan.new", "reason_code": "ready", "code": "workflow_unknown_action"}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== a newer Controller waits
+plan: "handoff"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/milestone-implement wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.checkpoint", "arguments": {"work_item_id": "wi-1"}, "invocation": "/milestone-implement wi-1", "worker": {"role": "implementer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "action_id": "implementation.checkpoint", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== the handoff is no concern of a gate
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "PLANNING: awaiting_approval: a person approves the plan", "evidence": ["protocol row 15: awaiting_approval (human_gate)"]}
+protocol: {"decision": {"row": "15", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "human_gate", "action": null, "satisfied_by": "plan_approval", "reason": {"code": "awaiting_approval", "remedy": null, "text": "a person approves the plan"}}, "envelope_digest": "d477e85acb69f12a764d964a4fd1b0b94c195fee822eef28180349ac16f79148", "action_id": null, "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+gate: {"reason": "PLANNING: awaiting_approval: a person approves the plan", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "a person approves the plan; satisfied by: plan_approval", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "15", "disposition": "human_gate", "action_id": null, "reason_code": "awaiting_approval", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+== a file of a handoff that is not JSON
+raised: "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== the Workflow gives an error
+refused WorkflowProtocolRefusedError: protocol next-action was refused (internal_error): no
+   reason: "protocol_refused"
+   operation: "next-action"
+   refusal: {"code": "internal_error", "message": "no", "retryable": false, "native": null}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]

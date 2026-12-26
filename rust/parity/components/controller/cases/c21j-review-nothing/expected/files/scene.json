@@ -1,0 +1,14 @@
+{"runs": [
+{"note": "an unknown harness", "given": {"reviewer": {"harness": "other"}}},
+{"note": "the Workflow knows no bundle", "flow": {"resolve-artifact review_bundle": [{"result": {"path": null}}]}},
+{"note": "the path of the bundle is empty", "flow": {"resolve-artifact review_bundle": [{"result": {"path": ""}}]}},
+{"note": "the bundle has no manifest", "files": {"repo/docs/bundle/MANIFEST.md": null, "repo/docs/bundle/it's": "x"}, "flow": {"resolve-artifact review_bundle": [{"result": {"path": "docs/it's"}}]}},
+{"note": "the manifest is a folder", "sh": "rm repo/docs/bundle/MANIFEST.md; mkdir repo/docs/bundle/MANIFEST.md"},
+{"note": "the manifest lacks a value", "files": {"repo/docs/bundle/MANIFEST.md": "bundle_id: b\nbase_commit: c\nwork_item_id: wi-1\n"}},
+{"note": "the manifest is not UTF-8", "sh": "printf 'bundle_id: \\377\\n' > repo/docs/bundle/MANIFEST.md"},
+{"note": "the Workflow refuses the bundle", "flow": {"resolve-artifact review_bundle": [{"error": {"code": "unknown_work_item", "message": "no item", "retryable": false, "native": null}}]}},
+{"note": "the Workflow refuses the feedback", "flow": {"resolve-artifact review_feedback": [{"error": {"code": "state_unreadable", "message": "no state", "retryable": false, "native": null}}]}},
+{"note": "the Workflow's script is another one now", "given": {"digests": {"scripts/workflow_protocol.py": "0000000000000000000000000000000000000000000000000000000000000000"}}},
+{"note": "the budget holds the job", "given": {"gate": {"hold": {"provider": "codex", "percent": 81, "forecast": 9, "resume_at": {"__float__": "1900000000.5"}, "reason": "over the line", "waitable": true, "resets_at": 1900000000, "outstanding": true}}}},
+{"note": "a cap holds a job of Claude", "given": {"reviewer": {"harness": "claude", "model": "claude-opus-5-5", "binary": "$root/cbin/claude"}, "preflight_events": [], "gate": {"hold": {"provider": "claude", "percent": 3, "forecast": 1, "reason": "cap"}}}}
+]}

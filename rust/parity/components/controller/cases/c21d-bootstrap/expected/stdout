@@ -1,0 +1,84 @@
+== jobnotify.scene: one new item
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}, {"key": "wc-milestone_started-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone started: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"work_item\": \"wi-1\"}, \"message\": \"The first plan was requested for a new work item.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_started", "http_status": 200, "idempotency_key": "wc-milestone_started-repo-wi-1", "status": "sent"}
+== jobnotify.scene: one more item
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan (wi-2)\", \"context\": \"repo/wi-2\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-2\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}, {"key": "wc-milestone_started-repo-wi-2", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone started: wi-2\", \"context\": \"repo/wi-2\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"work_item\": \"wi-2\"}, \"message\": \"The first plan was requested for a new work item.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_started", "http_status": 200, "idempotency_key": "wc-milestone_started-repo-wi-2", "status": "sent"}
+== jobnotify.scene: two new items
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+== jobnotify.scene: no new item
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+== jobnotify.scene: an item that is gone
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}, {"key": "wc-milestone_started-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone started: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"work_item\": \"wi-1\"}, \"message\": \"The first plan was requested for a new work item.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_started", "http_status": 200, "idempotency_key": "wc-milestone_started-repo-wi-1", "status": "sent"}
+== jobnotify.scene: no keys
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}, {"key": "wc-milestone_started-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone started: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"work_item\": \"wi-1\"}, \"message\": \"The first plan was requested for a new work item.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_started", "http_status": 200, "idempotency_key": "wc-milestone_started-repo-wi-1", "status": "sent"}
+== jobnotify.scene: keys in a text
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan (c)\", \"context\": \"repo/c\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"c\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}, {"key": "wc-milestone_started-repo-c", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone started: c\", \"context\": \"repo/c\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"work_item\": \"c\"}, \"message\": \"The first plan was requested for a new work item.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_started", "http_status": 200, "idempotency_key": "wc-milestone_started-repo-c", "status": "sent"}
+== jobnotify.scene: keys in an object
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan (c)\", \"context\": \"repo/c\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"c\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}, {"key": "wc-milestone_started-repo-c", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone started: c\", \"context\": \"repo/c\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"work_item\": \"c\"}, \"message\": \"The first plan was requested for a new work item.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_started", "http_status": 200, "idempotency_key": "wc-milestone_started-repo-c", "status": "sent"}
+== jobnotify.scene: keys that are a number
+#json, a list
+   ["job_record"]
+== jobnotify.scene: a key that is a list
+#json, a list
+   ["job_record"]
+== jobnotify.scene: a key that is a number
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan (a)\", \"context\": \"repo/a\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"a\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}, {"key": "wc-milestone_started-repo-a", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone started: a\", \"context\": \"repo/a\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"work_item\": \"a\"}, \"message\": \"The first plan was requested for a new work item.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_started", "http_status": 200, "idempotency_key": "wc-milestone_started-repo-a", "status": "sent"}
+== jobnotify.scene: no pre-state
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan (a)\", \"context\": \"repo/a\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"a\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}, {"key": "wc-milestone_started-repo-a", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone started: a\", \"context\": \"repo/a\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"work_item\": \"a\"}, \"message\": \"The first plan was requested for a new work item.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_started", "http_status": 200, "idempotency_key": "wc-milestone_started-repo-a", "status": "sent"}
+== jobnotify.scene: no state file
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+== jobnotify.scene: a damaged state file, and keys that raise
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+== jobnotify.scene: another command, a named item, or a failure
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}, \"message\": \"/milestone-implement finished; the work item is now at PLANNING.\"}"}]
+   ["job_record", {"key": "wc-step_done-repo-2", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-plan (x)\", \"context\": \"repo/x\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"x\"}, \"message\": \"/milestone-plan finished; the work item is now at PLANNING.\"}"}, {"key": "wc-milestone_started-repo-x", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone started: x\", \"context\": \"repo/x\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_started\", \"work_item\": \"x\"}, \"message\": \"The first plan was requested for a new work item.\"}"}]
+   ["job_record", {"key": "wc-lane_blocked-repo-3", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: /milestone-plan failed\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\"}, \"message\": \"/milestone-plan failed.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-2", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_started", "http_status": 200, "idempotency_key": "wc-milestone_started-repo-x", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-3", "status": "sent"}

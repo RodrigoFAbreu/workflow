@@ -1,0 +1,9 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "old_launched and its worker runs", "processes": {"w": {}}, "records": {"a": {"base": "old_launched", "set": {"worker_process": {"process": "w"}}}}, "given": {"calls": [["resume"], ["resume"]]}},
+  {"note": "old_completed and its worker runs", "processes": {"w": {}}, "records": {"a": {"base": "old_completed", "set": {"worker_process": {"process": "w"}}}}, "given": {"calls": [["resume"], ["resume"]]}},
+  {"note": "a worker of another machine", "records": {"a": {"base": "old_launched", "set": {"worker_process": {"json": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}}}}}},
+  {"note": "a worker that is gone", "processes": {"w": {}}, "records": {"a": {"base": "old_launched", "set": {"worker_process": {"process": "w", "with": {"start_ticks": 1}}}}}}
+ ]
+}

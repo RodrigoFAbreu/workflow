@@ -1,0 +1,203 @@
+{
+  "setup": [],
+  "calls": [
+    {
+      "call": "job_gates.obtained",
+      "args": [
+        {}
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.obtained",
+      "args": [
+        {
+          "subagents": [
+            {
+              "session_id": "child",
+              "usage": {
+                "input_tokens": 3
+              }
+            }
+          ],
+          "verdicts": [
+            {
+              "sha256": "old",
+              "status": "REVISE",
+              "disposition": "discarded"
+            },
+            {
+              "sha256": "new",
+              "status": "APPROVE",
+              "disposition": "returned",
+              "bundle_id": null
+            },
+            {
+              "sha256": "other",
+              "disposition": "returned"
+            },
+            {
+              "sha256": "only"
+            }
+          ],
+          "usage_rollouts": [
+            {
+              "session_id": "child"
+            }
+          ],
+          "usage_reasoning": 3,
+          "telemetry": {
+            "cost_usd": {
+              "__float__": "0.25"
+            },
+            "input_tokens": 33,
+            "output_tokens": 4
+          }
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.obtained",
+      "args": [
+        {
+          "verdicts": null,
+          "subagents": [],
+          "telemetry": [
+            "ignored"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.with_disposition",
+      "args": [
+        {
+          "common": {
+            "subagents": [
+              {
+                "session_id": "child",
+                "usage": {
+                  "input_tokens": 3
+                }
+              }
+            ],
+            "verdicts": [
+              {
+                "sha256": "old",
+                "status": "REVISE",
+                "disposition": "discarded"
+              },
+              {
+                "sha256": "new",
+                "status": "APPROVE",
+                "disposition": "returned",
+                "bundle_id": null
+              },
+              {
+                "sha256": "other",
+                "disposition": "returned"
+              },
+              {
+                "sha256": "only"
+              }
+            ],
+            "usage_rollouts": [
+              {
+                "session_id": "child"
+              }
+            ],
+            "usage_reasoning": 3,
+            "telemetry": {
+              "cost_usd": {
+                "__float__": "0.25"
+              },
+              "input_tokens": 33,
+              "output_tokens": 4
+            }
+          },
+          "disposition": "refused"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.with_disposition",
+      "args": [
+        {
+          "common": {
+            "subagents": [
+              {
+                "session_id": "child",
+                "usage": {
+                  "input_tokens": 3
+                }
+              }
+            ],
+            "verdicts": [
+              {
+                "sha256": "old",
+                "status": "REVISE",
+                "disposition": "discarded"
+              },
+              {
+                "sha256": "new",
+                "status": "APPROVE",
+                "disposition": "returned",
+                "bundle_id": null
+              },
+              {
+                "sha256": "other",
+                "disposition": "returned"
+              },
+              {
+                "sha256": "only"
+              }
+            ],
+            "usage_rollouts": [
+              {
+                "session_id": "child"
+              }
+            ],
+            "usage_reasoning": 3,
+            "telemetry": {
+              "cost_usd": {
+                "__float__": "0.25"
+              },
+              "input_tokens": 33,
+              "output_tokens": 4
+            }
+          },
+          "disposition": "interrupted"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.with_disposition",
+      "args": [
+        {
+          "common": {
+            "stage": "plan",
+            "verdicts": null
+          },
+          "disposition": "recorded"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.with_disposition",
+      "args": [
+        {
+          "common": {
+            "stage": "plan"
+          },
+          "disposition": "recorded"
+        }
+      ],
+      "record": false
+    }
+  ]
+}

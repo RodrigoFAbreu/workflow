@@ -1,0 +1,62 @@
+# The job of a review that the route gives to Codex, in `controller/job.py`: its run, its end and its recovery.
+#
+# Below, "test_file.py::Class | case" names the cases (c21i-*) that prove what the tests of a class check of this part.
+# The classes are not proven: their tests start the job with `execute_step`, or end it with `resume` and `abandon`, whose
+# own work before and after is not in this part. R: is the Rust test tests/job_codex_review.rs.
+#
+# test_job_codex_review.py::PlanJobTests, ::ImplementationJobTests
+#   test_a_routed_review_ends_finished_with_the_verdict_recorded | plan-recorded, implementation-recorded
+#   test_the_reviewer_brief_reaches_the_prompt | plan-recorded, implementation-recorded; c20c-role-codex
+#   test_the_model_and_effort_are_the_routes | codex, plan-recorded, implementation-recorded
+#   test_a_decision_with_no_protocol_block_starts_nothing | no-protocol
+#   test_record_pending_is_judged_by_the_workflow_and_names_the_pending_commit | implementation-pending, fields-recorded
+#   test_not_started_is_failed_with_the_cause_and_no_process | not-started
+#   test_a_failed_worker_is_failed_with_the_launchers_subtype | worker-failed, codex
+#   test_a_usage_limit_keeps_its_fact_and_takes_the_wait_path | codex-limit
+#   test_a_sandbox_breach_is_failed | worker-failed, fields
+#   test_a_refused_ending_names_the_cause_and_holds_no_armour | worker-verdict
+#   test_a_changed_state_identity_is_failed_and_nothing_is_recorded | reviewer-changes, workflow-changes
+#   test_a_workflow_release_change_is_failed_with_its_reason | workflow-changes
+#   test_a_refused_record_keeps_the_one_verdict_file_at_mode_0600 | workflow-changes, stops-refused
+#   test_a_refused_record_leaves_the_verdict_text_in_no_file_but_the_one_verdict_file,
+#   test_a_recorded_review_leaves_the_verdict_text_in_no_stream_file,
+#   test_a_nonzero_exit_keeps_the_verdict_text_out_of_the_diagnostic_detail | worker-verdict
+#   test_the_single_route_asks_the_gate_with_the_codex_provider_and_is_accounted | usage, without the gate
+#   test_the_chain_path_asks_the_gate_with_the_codex_provider, test_a_claude_route_keeps_the_unchanged_gate_call,
+#   test_a_hold_leaves_no_record_no_reservation_and_no_process | none: the job has not begun
+#   test_resume_of_a_preparing_block_is_interrupted_and_reviews_again_later,
+#   test_resume_of_a_recording_block_takes_the_workflows_judgement,
+#   test_resume_of_a_recording_block_whose_state_moved_is_finished,
+#   test_resume_of_a_recorded_block_takes_the_blocks_result | stops-plan, stops-implementation, reconcile-stages, R:
+#   test_resume_of_a_recorded_refusal_keeps_the_refusal | stops-refused, reconcile-stages
+#   test_an_unknown_stage_is_a_recovery_error | reconcile-damaged
+#   test_resume_phase_one_never_re_attaches_to_a_review_whose_process_is_alive | none: it is before this part
+#   test_abandon_of_a_review_whose_process_is_alive_gives_the_codex_guidance,
+#   test_abandon_of_each_stage_is_the_operators_failure_and_leaves_no_clone,
+#   test_a_drifted_release_of_each_stage_is_failed_with_its_reason_and_leaves_no_clone | c20c-role-recover; what `abandon`
+#     and a drifted installation make of it is theirs
+#   test_the_exception_handler_recovers_a_preparing_block, test_the_exception_handler_recovers_a_recording_block,
+#   test_the_exception_handler_recovers_a_recorded_block | write-fails, run-fails, stops-error
+#   test_an_exception_after_the_terminal_write_is_never_recovered_again | write-fails: the event of the last write fails.
+#     What tells the run never fails in Rust
+# test_codex_review_safety.py::PlanSafetyTests, ::ImplementationSafetyTests: the refusals of `codex_review_role`, seen through
+#   the job | not-started, worker-verdict, reviewer-changes; the refusals themselves are in c20c.toml
+# test_codex_review_safety.py::CoverageTests: it compares the Python tests with the causes that Python lists.
+# test_job_codex_apply.py, test_codex_implement_job.py, test_job_codex_worker_landing.py, test_job_codex_worker_resume.py:
+#   they only replace the test of the route, to run a step of the implementer or to see that no review runs.
+# test_unsafe_process_group.py::UnsafeGroupNeverReachesTheOsTest | group; the rest is in c21g.toml
+#
+# Live tests, which start the real codex: test_codex_review_live.py.
+#
+# Each test of the class below | its cases:
+# RecordKindTests
+#   test_the_block_not_the_adapters_name_identifies_a_review_record | c21b-kinds
+#   test_the_review_branch_is_keyed_on_the_routes_role_and_harness | routes
+
+["test_job_codex_review.py::RecordKindTests"]
+verdict = "mirrored"
+reason = "which records are of a review by Codex, and which roles and harnesses lead to one"
+evidence = [
+    "rust/parity/components/controller/cases/c21b-kinds",
+    "rust/parity/components/controller/cases/c21i-routes",
+]

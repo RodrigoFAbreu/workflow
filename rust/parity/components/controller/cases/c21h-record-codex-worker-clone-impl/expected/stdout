@@ -1,0 +1,85 @@
+== ["sh", ". ./lib.sh; place s impl"]
+ok ""
+== ["start", "<ROOT>/s", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s impl"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = 1.5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = True'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = \"\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = []'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = {}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"clone\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'del r[\"codex_worker\"][\"clone\"]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "landing_error", "message": "the record holds no usable clone block", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "landing_error", "base": "", "tip": null, "commits": [], "branch": "", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the record holds no usable clone block"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""

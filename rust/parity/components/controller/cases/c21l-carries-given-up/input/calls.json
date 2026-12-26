@@ -1,0 +1,11 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "impl is given up", "carry": {"kind": "impl", "role": "apply-implementation-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "given": {"calls": [["abandon", "job1"]]}},
+  {"note": "plan is given up", "carry": {"kind": "plan", "role": "apply-plan-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "given": {"calls": [["abandon", "job1"]]}},
+  {"note": "self is given up", "carry": {"kind": "self", "role": "milestone-implement-self-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "given": {"calls": [["abandon", "job1"]]}},
+  {"note": "impl under a drifted installation", "carry": {"kind": "impl", "role": "apply-implementation-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "given": {"drift": "the installation has drifted"}, "sh": "echo '#' >> s/m/scripts/workflow_state.py"},
+  {"note": "plan under a drifted installation", "carry": {"kind": "plan", "role": "apply-plan-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "given": {"drift": "the installation has drifted"}, "sh": "echo '#' >> s/m/scripts/workflow_state.py"},
+  {"note": "self under a drifted installation", "carry": {"kind": "self", "role": "milestone-implement-self-review", "worked": true}, "look": ". ./lib.sh; look s; cat s/ops.log", "given": {"drift": "the installation has drifted"}, "sh": "echo '#' >> s/m/scripts/workflow_state.py"}
+ ]
+}

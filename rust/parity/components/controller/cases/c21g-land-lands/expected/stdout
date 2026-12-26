@@ -1,0 +1,222 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s1/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s1/m", "<ROOT>/s1/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s1/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}}
+== ["sh", "cd s1/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["show", "<ROOT>/s1/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s1/rt/worker/job1/tree"}, "implementer": false, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 6, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s1/m", "updated_at": "2026-01-02T03:04:07Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:06Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}, {"at": "2026-01-02T03:04:08Z", "commits": 1, "event": "codex_landed", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s2/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && true"]
+ok ""
+== ["land", "<ROOT>/s2/m", "<ROOT>/s2/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s2/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "nothing", "cause": "nothing_to_land", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": []}}
+== ["sh", "cd s2/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["show", "<ROOT>/s2/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s2/rt/worker/job1/tree"}, "implementer": false, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "nothing_to_land", "clone_kept": false, "commits": [], "dirty": [], "moved": false, "outcome": "nothing", "ref_left": false, "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48"}}, "event_seq": 5, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s2/m", "updated_at": "2026-01-02T03:04:09Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:10Z", "commits": 0, "event": "codex_nothing_to_land", "job_id": "job1", "seq": 5, "v": 1}]}
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s3/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s3/m", "<ROOT>/s3/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s3/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}}
+== ["sh", "cd s3/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["show", "<ROOT>/s3/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s3/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 6, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s3/m", "updated_at": "2026-01-02T03:04:13Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:12Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}, {"at": "2026-01-02T03:04:14Z", "commits": 1, "event": "codex_landed", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cp -r t s4"]
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s4/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && true"]
+ok ""
+== ["land", "<ROOT>/s4/m", "<ROOT>/s4/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s4/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "nothing", "cause": "nothing_to_land", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": []}}
+== ["sh", "cd s4/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["show", "<ROOT>/s4/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s4/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "nothing_to_land", "clone_kept": false, "commits": [], "dirty": [], "moved": false, "outcome": "nothing", "ref_left": false, "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48"}}, "event_seq": 5, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s4/m", "updated_at": "2026-01-02T03:04:15Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:16Z", "commits": 0, "event": "codex_nothing_to_land", "job_id": "job1", "seq": 5, "v": 1}]}
+== ["sh", "cp -r t s5"]
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s5/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo more >> work.txt && e
+ok ""
+== ["land", "<ROOT>/s5/m", "<ROOT>/s5/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s5/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}}
+== ["sh", "cd s5/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["show", "<ROOT>/s5/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s5/rt/worker/job1/tree"}, "implementer": false, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 6, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s5/m", "updated_at": "2026-01-02T03:04:19Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:18Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}, {"at": "2026-01-02T03:04:20Z", "commits": 1, "event": "codex_landed", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cp -r t s6"]
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s6/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo more >> work.txt && e
+ok ""
+== ["land", "<ROOT>/s6/m", "<ROOT>/s6/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s6/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": [], "tree_left": {"reason": "unfinished_work", "path": "<ROOT>/s6/rt/worker/job1/tree", "tracked": 2, "untracked": 1}}}
+== ["sh", "cd s6/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["show", "<ROOT>/s6/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s6/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 6, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s6/m", "updated_at": "2026-01-02T03:04:23Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:22Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}, {"at": "2026-01-02T03:04:24Z", "commits": 1, "event": "codex_landed", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cp -r t s7"]
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s7/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo n > new.txt"]
+ok ""
+== ["land", "<ROOT>/s7/m", "<ROOT>/s7/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s7/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "nothing", "cause": "nothing_to_land", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "tree_left": {"reason": "unfinished_work", "path": "<ROOT>/s7/rt/worker/job1/tree", "tracked": 0, "untracked": 1}}}
+== ["sh", "cd s7/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["show", "<ROOT>/s7/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s7/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "nothing_to_land", "clone_kept": false, "commits": [], "dirty": [], "moved": false, "outcome": "nothing", "ref_left": false, "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48"}}, "event_seq": 5, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s7/m", "updated_at": "2026-01-02T03:04:25Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:26Z", "commits": 0, "event": "codex_nothing_to_land", "job_id": "job1", "seq": 5, "v": 1}]}
+== ["sh", "cp -r t s8"]
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s8/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && mkdir ign && echo n > ign/
+ok ""
+== ["land", "<ROOT>/s8/m", "<ROOT>/s8/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s8/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}}
+== ["sh", "cd s8/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["show", "<ROOT>/s8/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s8/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 6, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s8/m", "updated_at": "2026-01-02T03:04:29Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:28Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}, {"at": "2026-01-02T03:04:30Z", "commits": 1, "event": "codex_landed", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cp -r t s9"]
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s9/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo n > new.txt"]
+ok ""
+== ["land", "<ROOT>/s9/m", "<ROOT>/s9/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s9/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}}
+== ["sh", "cd s9/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["show", "<ROOT>/s9/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s9/rt/worker/job1/tree"}, "implementer": "yes", "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 6, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s9/m", "updated_at": "2026-01-02T03:04:33Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:32Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}, {"at": "2026-01-02T03:04:34Z", "commits": 1, "event": "codex_landed", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cp -r t s10"]
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s10/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo n > new.txt"]
+ok ""
+== ["land", "<ROOT>/s10/m", "<ROOT>/s10/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s10/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}}
+== ["sh", "cd s10/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok ""
+== ["show", "<ROOT>/s10/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s10/rt/worker/job1/tree"}, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 6, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s10/m", "updated_at": "2026-01-02T03:04:37Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:36Z", "event": "codex_landing_started", "job_id": "job1", "seq": 5, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "v": 1}, {"at": "2026-01-02T03:04:38Z", "commits": 1, "event": "codex_landed", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cp -r t s11"]
+ok ""
+== ["prepare", "s11", "<ROOT>/s11/m", "<ROOT>/s11/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s11/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo two > src.txt"]
+ok ""
+== ["land", "<ROOT>/s11/m", "<ROOT>/s11/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s11/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"
+ok {"goes_on": true, "landing": {"outcome": "nothing", "cause": "nothing_to_land", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "tree_left": {"reason": "unfinished_work", "path": "<ROOT>/s11/rt/worker/job1/tree", "tracked": 1, "untracked": 0}}}
+== ["sh", "cd s11/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["show", "<ROOT>/s11/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s11/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "nothing_to_land", "clone_kept": false, "commits": [], "dirty": [], "moved": false, "outcome": "nothing", "ref_left": false, "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48"}}, "event_seq": 5, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s11/m", "updated_at": "2026-01-02T03:04:39Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:40Z", "commits": 0, "event": "codex_nothing_to_land", "job_id": "job1", "seq": 5, "v": 1}]}
+== ["sh", "cp -r t s12"]
+ok ""
+== ["prepare", "s12", "<ROOT>/s12/m", "<ROOT>/s12/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s12/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo n > new.txt && git add new.txt"]
+ok ""
+== ["land", "<ROOT>/s12/m", "<ROOT>/s12/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s12/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"
+ok {"goes_on": true, "landing": {"outcome": "nothing", "cause": "nothing_to_land", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "tree_left": {"reason": "unfinished_work", "path": "<ROOT>/s12/rt/worker/job1/tree", "tracked": 1, "untracked": 0}}}
+== ["sh", "cd s12/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "29a3bbaef691c3b35dcb9ed5eca2763b5de071ad"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["show", "<ROOT>/s12/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s12/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": "nothing_to_land", "clone_kept": false, "commits": [], "dirty": [], "moved": false, "outcome": "nothing", "ref_left": false, "tip": "cffcbf3aea75a450a4c020d98743c10e7696ba48"}}, "event_seq": 5, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s12/m", "updated_at": "2026-01-02T03:04:41Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:42Z", "commits": 0, "event": "codex_nothing_to_land", "job_id": "job1", "seq": 5, "v": 1}]}

@@ -1,0 +1,16 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the credentials were refreshed", "records": {"a": {"base": "functional", "set": {}}}, "sh": "mkdir -p rt/functional/a/claude-home; echo '{\"claudeAiOauth\": {\"accessToken\": \"new\", \"refreshToken\": \"r\", \"expiresAt\": 1}}' > rt/functional/a/claude-home/.credentials.json", "look": "cat operator/.credentials.json; ls rt/functional"},
+  {"note": "a tester of codex", "records": {"a": {"base": "functional", "set": {"functional.harness": "codex", "worker_route.harness": "codex"}}}, "sh": "mkdir -p rt/functional/a/codex-home rt/functional/a/tree; echo '{\"tokens\": \"new\"}' > rt/functional/a/codex-home/auth.json", "look": "cat operator/auth.json; ls rt/functional"},
+  {"note": "a list as harness", "records": {"a": {"base": "functional", "set": {"functional.harness": [1]}}}},
+  {"note": "the time was over", "records": {"a": {"base": "functional", "set": {"functional.launched_at": "2026-01-02T02:00:00Z"}}}},
+  {"note": "not launched", "records": {"a": {"base": "functional", "set": {"functional.launched": false}}}},
+  {"note": "planned", "records": {"a": {"base": "functional", "set": {"status": "PLANNED", "functional.launched": false}}}},
+  {"note": "no block", "records": {"a": {"base": "functional", "set": {"functional": {"absent": true}}}}},
+  {"note": "a block of another type", "records": {"a": {"base": "functional", "set": {"functional": 7}}}},
+  {"note": "a sandbox that is a link: only the link is removed", "records": {"a": {"base": "functional", "set": {}}}, "sh": "mkdir -p rt/functional; ln -s ../operator rt/functional/a", "look": "ls operator rt/functional"},
+  {"note": "a sandbox with a folder that cannot be written: it is removed", "records": {"a": {"base": "functional", "set": {}}}, "sh": "mkdir -p rt/functional/a/kept; touch rt/functional/a/kept/file; chmod 555 rt/functional/a/kept", "look": "ls -R rt/functional; chmod -R u+w rt/functional"},
+  {"note": "a sandbox that cannot be removed", "records": {"a": {"base": "functional", "set": {}}}, "sh": "mkdir -p rt/functional/a; touch rt/functional/a/file; chmod 555 rt/functional", "look": "ls -R rt/functional; chmod u+w rt/functional"}
+ ]
+}

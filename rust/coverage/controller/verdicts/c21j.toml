@@ -1,0 +1,182 @@
+# The two jobs of `controller/job.py` that start no worker: the external review whose verdict the Controller gives to the
+# Workflow, and the report of a pull request.
+#
+# Not proven here: the class starts a whole step, or drives `resume`, `resume --abandon`, `explain` or the command line,
+# and checks what those do too. The parity cases that hold the part of these two jobs (c21j-*); "none" is a test with no
+# such part:
+#
+# test_pr_report.py::DispatchTest | report-row, report-nothing, report-outcomes; when a step reaches the reporter
+# test_pr_report.py::VendoredAgreementTest | none: it compares Python with the Workflow's own scripts
+# test_review_job.py::LinkedAgentsCopyTest | review-not-started for the skills; the plugins have no case
+# test_review_job.py::LinkedAgentsJobTest | review-not-started
+# test_review_job.py::UnconfiguredAndRefusalTest
+#   test_an_unknown_harness_refuses_and_records_nothing,
+#   test_an_unregistered_harness_refuses_like_an_unknown_one | review-nothing
+#   test_an_unset_harness_keeps_todays_gate_and_exit_class | none
+# test_review_job.py::ExternalCapTest | none: the cap is the step's
+# test_review_job.py::HappyPathTest
+#   test_an_exact_verdict_is_ingested_and_the_phase_advances_with_no_claude_worker,
+#   test_the_prompt_inputs_are_the_bundles_manifest_values | review-codex
+#   test_both_stages_in_one_lifecycle_and_run_continues_to_the_next_step | review-codex for the two stages
+#   test_launch_intent_is_flushed_before_the_spawn_and_the_process_evidence_after_it | review-codex, review-claude
+# test_review_job.py::RoundPromptWiringTest | review-codex for the path and the round, which are arguments here
+# test_review_job.py::VerdictFormatIngestTest | review-codex, review-refused-verdict; the rules are the Workflow's
+# test_review_job.py::VerdictEvidenceTest
+#   test_an_ingested_verdict_and_the_one_it_replaced_are_both_in_the_record | review-codex
+#   test_a_claude_reviews_cost_and_tokens_are_in_the_record_and_a_codex_review_has_none | review-claude, review-codex
+#   test_a_verdict_the_workflow_refuses_is_recorded_as_refused | review-refused-verdict
+#   test_a_verdict_voided_by_a_changed_state_identity_is_recorded_as_void | review-ingest
+#   test_verdicts_the_harness_obtained_survive_a_refused_or_interrupted_launch | review-after-start, review-ctrl-c
+#   test_the_failure_message_and_the_step_event_name_the_sub_agent_spawn | review-outcomes for the message
+# test_review_job.py::OutcomeMappingTest
+#   test_a_second_header_mismatch_is_failed_with_the_diff,
+#   test_a_status_changed_by_the_header_retry_is_failed_with_the_gate_open,
+#   test_limit_timeout_empty_and_a_changed_repository_are_incomplete,
+#   test_a_failure_without_limit_text_is_failed_never_incomplete | review-outcomes
+#   test_the_workflows_refusal_is_failed_with_its_code_and_leaves_the_gate_open,
+#   test_a_not_applicable_answer_is_failed_too | review-refused-verdict
+#   test_a_state_that_moved_during_the_review_discards_the_verdict | review-ingest
+#   test_a_gate_that_is_stale_before_the_spawn_is_a_released_failed_record | review-not-started
+# test_review_job.py::UsageTest
+#   test_the_job_is_admitted_as_a_codex_job_and_a_hold_records_nothing | review-codex, review-nothing
+#   test_a_measured_delta_is_charged_when_the_job_completes,
+#   test_no_reading_is_an_unknown_delta_charged_at_the_forecast | review-codex
+#   test_a_limit_is_completed_as_ok_by_the_measured_delta_never_released | review-outcomes
+#   test_a_boundary_refusal_before_the_exec_spawn_is_failed_and_released,
+#   test_a_fault_before_the_spawn_is_a_released_failed_record_and_propagates | review-not-started
+#   test_a_fault_after_the_spawn_keeps_the_charge | review-after-start
+#   test_ctrl_c_before_the_exec_spawned_releases_the_reservation_uncharged,
+#   test_ctrl_c_ends_the_record_incomplete_completes_the_reservation_and_propagates | review-ctrl-c
+# test_review_job.py::RecordShapeTest | every review case shows its record and whether a later Controller takes it
+# test_review_job.py::NotificationTest | every review case shows the kinds of its notices
+# test_review_job.py::RetainedReadingsTest | review-codex for the sweep; the gate is that of the command line
+# test_review_job.py::FakeCodexEndToEndTest | review-codex, review-outcomes; the next admission is the command line's
+# test_review_job.py::CliTest | review-codex, review-claude for the brief; the settings are the command line's
+# test_review_job.py::ReplayTest | none: it is the resume
+# test_review_same_provider.py::RunTest | review-claude
+# test_review_same_provider.py::UsageTest | review-claude; the replay is the resume's
+# test_review_same_provider.py::ClaudeRecoveryTest, ::AdoptedPolicyLoopTest, ::DefaultPolicyRefusalTest | none
+# test_review_same_provider.py::DistinctRefusalTest | review-claude for the refusal; the later steps are not here
+# test_review_mode.py::JobChoiceTest | review-codex, review-claude for the record and the prompt; the choice is an argument
+# test_review_independence.py::MixedLaneJobTest | none: nothing is launched
+# test_review_round_lifecycle.py | none: whole lifecycles, with the count of the rounds
+# test_usage_record_job.py::CodexReviewRecordTest
+#   test_a_completed_review_has_a_record_from_the_scan_and_an_unchanged_review_block | review-codex
+#   test_every_terminal_status_in_which_an_attempt_ran_has_a_record,
+#   test_rollouts_that_leave_no_figure_give_a_record_with_every_figure_unknown | review-outcomes
+#   test_a_refusal_after_the_spawn_keeps_the_first_runs_figures,
+#   test_a_fault_after_the_spawn_has_a_record | review-after-start
+#   test_an_interrupt_after_the_spawn_has_a_record | review-ctrl-c
+#   test_a_job_that_ended_before_any_attempt_has_no_record | review-not-started
+#   test_a_job_without_the_key_still_reads | none
+# test_usage_record_job.py::ClaudeReviewRecordTest | review-claude
+# test_usage_record_job.py::FailureBoundaryTest | review-ctrl-c; Python replaces its own converter
+#
+# Live tests: test_codex_review_live.py starts the real Codex as the reviewer of an ordinary job, which is another part.
+# None runs these two jobs.
+#
+# Of the classes named here, these have their verdict in another file of this folder: ClaudeRecoveryTest (c21l.toml);
+# DispatchTest, OutcomeMappingTest, UsageTest, DefaultPolicyRefusalTest (c21m.toml).
+#
+# Test method | Parity case (c21j-*)
+#
+# ReportRecordTest
+# test_a_green_query_is_recorded_and_the_record_holds_the_workflows_result | report-outcomes; the row after it is the
+#   Workflow's
+# test_the_record_is_valid_and_nothing_is_written_outside_the_job_directory | report-outcomes (every file is shown)
+# test_the_same_output_twice_is_reported_once_and_the_second_step_stops | report-outcomes, report-last
+#
+# ReportRefusalTest
+# test_an_unchanged_report_over_row_38g_stays_a_user_gate | report-outcomes
+# test_a_workflow_refusal_ends_in_a_gate_naming_it_and_writes_nothing | report-outcomes
+# test_a_binding_repository_other_than_origins_is_the_workflows_mismatch_refusal | report-outcomes (the Workflow judges)
+#
+# ReportScopeTest
+# test_queries_that_cannot_answer_stop_with_their_reasons_and_write_nothing | report-outcomes
+# test_a_target_without_a_binding_or_pull_request_is_untouched | report-nothing
+# test_the_reporter_acts_only_under_an_automatic_acceptance_gate | report-row
+#
+# WaitBudgetTest
+# test_pending_checks_wait_and_then_report_the_green_result | report-wait
+# test_the_wait_ends_at_the_one_budget_and_the_stop_names_the_pending_checks | report-wait
+# test_without_a_wait_budget_the_stop_names_the_pending_checks_at_once | report-wait
+# test_an_empty_rollup_waits_and_the_stop_says_no_checks_reported | report-wait
+#
+# WaitReportsTest
+# test_pending_checks_are_reported_when_waiting_would_hide_something | report-wait
+# test_a_row_38f_stop_that_does_not_name_ci_green_reports_pending_checks | report-wait
+# test_a_standing_objection_is_reported_even_while_checks_are_pending | report-wait
+#
+# ReporterExecutableTest
+# test_a_gh_inside_the_repository_or_a_temporary_directory_is_undecidable_and_never_run | c5-forge-vet, tests/forge.rs
+# test_a_world_writable_gh_directory_is_undecidable_and_never_run | tests/forge.rs
+# test_a_world_writable_gh_executable_is_undecidable_and_never_run | tests/forge.rs
+# test_a_missing_gh_is_undecidable | c5-forge-vet
+# test_the_production_context_vets_the_gh_it_builds | report-outcomes
+# test_a_gh_inside_the_repository_is_never_run_through_the_production_context | report-outcomes
+#
+# ReportNotificationTest
+# test_a_reported_result_is_step_done, test_every_stop_of_the_step_asks_for_a_person | report-outcomes,
+#   c21d-derive-finished
+# test_pending_checks_without_a_wait_send_nothing,
+# test_pending_checks_left_after_the_wait_budget_is_spent_are_an_info_event_until_they_are_long,
+# test_a_stop_the_workflow_calls_blocked_is_not_a_decision | c21d-derive-gates
+# test_notifications_follow_the_real_pending_check_records | report-wait
+# test_the_real_record_carries_the_age_of_the_pending_checks_and_a_long_one_is_a_blocker | report-wait
+
+["test_pr_report.py::ReportRecordTest"]
+verdict = "mirrored"
+reason = "a reported result with its record, files and notice, and the same answer of the forge a second time"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-report-outcomes",
+    "rust/parity/components/controller/cases/c21j-report-last",
+]
+
+["test_pr_report.py::ReportRefusalTest"]
+verdict = "mirrored"
+reason = "each refusal of the Workflow, and an unchanged report at both rows"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-report-outcomes",
+]
+
+["test_pr_report.py::ReportScopeTest"]
+verdict = "mirrored"
+reason = "a forge that cannot answer, no pull request, a target without a binding, and every gate that the reporter leaves alone"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-report-outcomes",
+    "rust/parity/components/controller/cases/c21j-report-nothing",
+    "rust/parity/components/controller/cases/c21j-report-row",
+]
+
+["test_pr_report.py::WaitBudgetTest"]
+verdict = "mirrored"
+reason = "the wait for green checks: none, its length, its end, and no checks at all"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-report-wait",
+]
+
+["test_pr_report.py::WaitReportsTest"]
+verdict = "mirrored"
+reason = "pending checks that are reported at once"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-report-wait",
+]
+
+["test_pr_report.py::ReporterExecutableTest"]
+verdict = "mirrored"
+reason = "where the gh of the reporter may lie, and that a refused one is never run"
+evidence = [
+    "rust/parity/components/controller/cases/c5-forge-vet",
+    "rust/parity/components/controller/cases/c21j-report-outcomes",
+    "rust/crates/workflow-controller/tests/forge.rs",
+]
+
+["test_pr_report.py::ReportNotificationTest"]
+verdict = "mirrored"
+reason = "the notice of each outcome, and of the records that the reporter makes while checks are pending"
+evidence = [
+    "rust/parity/components/controller/cases/c21d-derive-gates",
+    "rust/parity/components/controller/cases/c21d-derive-finished",
+    "rust/parity/components/controller/cases/c21j-report-wait",
+    "rust/parity/components/controller/cases/c21j-report-outcomes",
+]

@@ -1,0 +1,40 @@
+{"bases": {
+ "done": {"job_id": "job-1", "run_id": "run-1", "status": "FINISHED", "kind": null, "target_repo": "$root/repo", "work_item_id": "wi-1", "selected_action": {"command": "/milestone-implement wi-1 CP2", "routing_role": "implementer"}, "pre_state": {"state_revision": 7}, "observed_phase_before": "IMPLEMENTING", "observed_phase_after": "IMPLEMENTING", "updated_at": "2026-01-02T03:04:05Z"},
+ "gate": {"job_id": "job-2", "run_id": "run-1", "status": "GATE_BLOCKED", "target_repo": "$root/repo", "work_item_id": "wi-1", "selected_action": null, "pre_state": {"state_revision": 7}, "updated_at": "2026-01-02T03:04:05Z", "human_gate_pending": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "Record the review.", "safe_resume_command": "wc resume"}}},
+"setup": [
+ {"json": "repo/docs/ai-workflow/WORKFLOW_STATE.json", "value": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "state_revision": 11, "checkpoints": {"CP1": {"status": "PENDING"}}}}}},
+ {"commit": "repo", "as": "start", "files": {}}],
+"calls": [
+ {"call": "jobnotify.scene", "note": "the run of the record, the caller's run, and none", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "steps": [
+  {"do": "job_record", "record": {"base": "done", "set": {}}, "run_id": "other"},
+  {"do": "job_record", "record": {"base": "done", "set": {"run_id": null, "job_id": "job-2"}}, "run_id": "run-2"},
+  {"do": "job_record", "record": {"base": "done", "set": {"run_id": "", "job_id": "job-3"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"run_id": 5, "job_id": "job-4"}}}]}},
+ {"call": "jobnotify.scene", "note": "several events, and one that repeats", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "steps": [{"do": "job_record", "record": {"base": "done", "set": {"observed_phase_after": "MILESTONE_COMPLETE", "selected_action": {"command": "/satisfy-gate wi-1"}}}}, {"do": "job_record", "record": {"base": "done", "set": {"observed_phase_after": "MILESTONE_COMPLETE", "selected_action": {"command": "/satisfy-gate wi-1"}}}}]}},
+ {"call": "jobnotify.scene", "note": "records that give nothing or raise", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "steps": [
+  {"do": "job_record", "record": {"base": "done", "set": {"status": "DECLINED"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"kind": "review", "review": {"subagents": 5}}}},
+  {"do": "job_record", "record": null},
+  {"do": "job_record", "record": []},
+  {"do": "job_record", "record": {"base": "done", "set": {"job_id": "after"}}}]}},
+ {"call": "jobnotify.scene", "note": "a target that has no name, or none", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "steps": [
+  {"do": "job_record", "record": {"base": "done", "set": {"target_repo": null, "job_id": "0"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"target_repo": "/", "job_id": "1"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"target_repo": 5, "job_id": "2"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"target_repo": "$root/a b", "job_id": "3"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"target_repo": ".", "job_id": "4"}}}]}},
+ {"call": "jobnotify.scene", "note": "a work item that is no text", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "steps": [
+  {"do": "job_record", "record": {"base": "done", "set": {"work_item_id": 7, "job_id": "0"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"work_item_id": ["a", null], "job_id": "1"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"work_item_id": {"b": true}, "job_id": "2"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"work_item_id": false, "job_id": "3"}}}]}},
+ {"call": "jobnotify.scene", "note": "types that are off", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "events": {"events": {"step_done": {"enabled": false}, "milestone_accepted": {"severity": "HIGH"}}}, "steps": [{"do": "job_record", "record": {"base": "done", "set": {"observed_phase_after": "MILESTONE_COMPLETE"}}}]}},
+ {"call": "jobnotify.scene", "note": "no notifier", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "without": true, "steps": [{"do": "job_record", "record": {"base": "done", "set": {}}}]}},
+ {"call": "jobnotify.scene", "note": "a notifier that is off", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "off": true, "steps": [{"do": "job_record", "record": {"base": "done", "set": {}}}, {"do": "job_record", "record": {"base": "done", "set": {}}}]}},
+ {"call": "jobnotify.scene", "note": "the server refuses", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "script": [409, 422, 400, 500, 200], "steps": [
+  {"do": "job_record", "record": {"base": "done", "set": {"job_id": "0"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"job_id": "1"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"job_id": "2"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"job_id": "3"}}},
+  {"do": "job_record", "record": {"base": "done", "set": {"job_id": "4"}}}]}},
+ {"call": "jobnotify.scene", "note": "a text that is too long", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "steps": [{"do": "job_record", "record": {"base": "gate", "set": {"human_gate_pending": {"phase": "A", "what_is_required": {"repeat": "é", "times": 5000}, "safe_resume_command": "x"}}}}]}}]}

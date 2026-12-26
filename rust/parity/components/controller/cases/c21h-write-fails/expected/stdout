@@ -1,0 +1,128 @@
+== ["sh", ". ./lib.sh; place s impl"]
+ok ""
+== ["start", "<ROOT>/s", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s impl"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"clock": ["mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"]}]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/s/rt/jobs'"
+== ["sh", ". ./lib.sh; rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok "COMPLETED worker_ran 4 null null"
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "FINISHED done 12 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"clock": ["", "", "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"]}]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/s/rt/jobs'"
+== ["sh", ". ./lib.sh; rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files e3a6b411, refs heads/trunk , job tree , "
+ok "COMPLETED worker_ran 5 null {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"outcome\": \"started\", \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "FINISHED done 12 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"recovered\": true, \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"clock": ["", "", "", "", "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"]}]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/s/rt/jobs'"
+== ["sh", ". ./lib.sh; rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files e3a6b411, refs heads/trunk , job tree , "
+ok "COMPLETED worker_ran 6 null {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 13}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "FINISHED done 13 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"clock": ["", "", "", "", "", "", "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"]}]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/s/rt/jobs'"
+== ["sh", ". ./lib.sh; rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files 6971f34c, refs heads/trunk , job tree , "
+ok "COMPLETED out 7 null {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "FINISHED done 12 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"clock": ["", "", "", "", "", "", "", "", "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"]}]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/s/rt/jobs'"
+== ["sh", ". ./lib.sh; rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files 6971f34c, refs heads/trunk , job , protocol describe protocol reconcile "
+ok "COMPLETED done 8 null {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "FINISHED done 12 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"clock": ["", "", "", "", "", "", "", "", "", "", "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"]}]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/s/rt/jobs'"
+== ["sh", ". ./lib.sh; rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files 6971f34c, refs heads/trunk , job , protocol describe protocol reconcile "
+ok "COMPLETED done 9 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"stage\": \"checked\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 13}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "FINISHED done 13 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"clock": ["", "", "", "", "", "", "", "", "", "", "", "", "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"]}]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/s/rt/jobs'"
+== ["sh", ". ./lib.sh; rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 "
+ok "COMPLETED done 10 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"stage\": \"started\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 14}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "FINISHED done 14 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"clock": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"]}]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/s/rt/jobs'"
+== ["sh", ". ./lib.sh; rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "COMPLETED done 11 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 15}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "FINISHED done 15 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"clock": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "mv s/rt/jobs s/rt/kept; echo > s/rt/jobs"]}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; rm -f s/rt/jobs; mv s/rt/kept s/rt/jobs; brief s; edit s 'print(r[\"status\"], c[\"stage\"], r[\"event_seq\"], json.dumps(r.get(\"regeneration\")), json.dumps(r[\"codex_worker\"].get(\"landing\")))'"]
+ok "HEAD handed, 0 changed, files fd415b5d, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1 protocol describe protocol reconcile "
+ok "FINISHED done 12 {\"argument\": \"post-fix\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} {\"base\": \"3b63042524433ae0438baf11afcc6bffc331f01f\", \"branch\": \"trunk\", \"cause\": null, \"clone_kept\": false, \"commits\": [\"cac818e0244c9b3a422f3aeb334e3c4c81d1220b\", \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"], \"dirty\": [], \"moved\": true, \"outcome\": \"landed\", \"ref_left\": false, \"tip\": \"6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4\"}"
+ok ""

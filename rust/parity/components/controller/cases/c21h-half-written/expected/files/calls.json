@@ -1,0 +1,252 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s plan"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked s plan"
+  ],
+  [
+   "complete",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "rm -rf keep; cp -a s keep"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "edit keep 'print(c[\"stage\"], sorted(c[\"writes\"]), c[\"state\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; true"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$docs/PLAN.md $docs/PLAN.md"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$item/plan-inputs/REVIEW_REQUEST.md $item/plan-inputs/"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$docs/PLAN.md $docs/PLAN.md; cp $clone/$item/plan-inputs/REVIEW_REQUEST.md $item/plan-inputs/"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$docs/PLAN.md $docs/PLAN.md; cp $clone/$item/plan-inputs/REVIEW_REQUEST.md $item/plan-inputs/; cp $clone/$state_file $state_file"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; cp $clone/$state_file $state_file"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; echo half > $docs/PLAN.md"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; rm $docs/PLAN.md"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; rm -r $clone"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; rm $clone/$docs/PLAN.md"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; echo later > $clone/$docs/PLAN.md"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; rm $clone/$state_file"
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; clone=$PWD/s/rt/worker/job1/tree; cd s/m; state $clone/$state_file \"i['plan_revision'] = 9\""
+  ],
+  [
+   "progress",
+   "$root/s"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ]
+ ]
+}

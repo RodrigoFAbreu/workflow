@@ -1,0 +1,466 @@
+== plan: the manifest is gone
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "/milestone-plan wi-1", "what_is_required": "bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: no MANIFEST.md -- no bundle has been generated, or it was withdrawn; remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages); alternatives: plan.withdraw (/milestone-plan wi-1)", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_LOCAL_PLAN_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 3, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "625c41c48858a815afef9c7cf5be2cbaa2da17cc057f841eed031c3ae1b9f5a2", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 f36c9109210a13027cbecb3ea62b9f14e0fdb36a"}, "docs/ai-workflow/registry/wi-1-artifacts.json": {"comparable": true, "digest": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "entry": " A docs/ai-workflow/registry/wi-1-artifacts.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/registry/wi-1-registry.json": {"comparable": true, "digest": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", "entry": " A docs/ai-workflow/registry/wi-1-registry.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/requirements/wi-1-mapping.json": {"comparable": true, "digest": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "entry": " A docs/ai-workflow/requirements/wi-1-mapping.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/wi-1-PLAN.md": {"comparable": true, "digest": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f", "entry": " A docs/ai-workflow/wi-1-PLAN.md", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}}}
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "bundle_unverified", "row": "10"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 10: bundle_unverified (blocked)"], "kind": "slash_command", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: no MANIFEST.md -- no bundle has been generated, or it was withdrawn", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: no MANIFEST.md -- no bundle has been generated, or it was withdrawn", "seq": 1, "v": 1, "what_is_required": "bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: no MANIFEST.md -- no bundle has been generated, or it was withdrawn; remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages); alternatives: plan.withdraw (/milestone-plan wi-1)"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "of this process", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+seed
+ M docs/ai-workflow/WORKFLOW_STATE.json
+ A docs/ai-workflow/registry/wi-1-artifacts.json
+ A docs/ai-workflow/registry/wi-1-registry.json
+ A docs/ai-workflow/requirements/wi-1-mapping.json
+ A docs/ai-workflow/wi-1-PLAN.md
+== plan: the manifest has more
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "/milestone-plan wi-1", "what_is_required": "bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: bundle_id disagreement: manifest=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 current/=c7182635b46a48a1efb194fc18c893e4ea8017272664ef368c54bb098c66132a archive=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 (a mixed bundle, or an interrupted promotion); remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages); alternatives: plan.withdraw (/milestone-plan wi-1)", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_LOCAL_PLAN_REVIEW"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "bundle_unverified", "row": "10"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 10: bundle_unverified (blocked)"], "kind": "slash_command", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: bundle_id disagreement: manifest=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 current/=c7182635b46a48a1efb194fc18c893e4ea8017272664ef368c54bb098c66132a archive=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 (a mixed bundle, or an interrupted promotion)", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: bundle_id disagreement: manifest=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 current/=c7182635b46a48a1efb194fc18c893e4ea8017272664ef368c54bb098c66132a archive=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 (a mixed bundle, or an interrupted promotion)", "seq": 1, "v": 1, "what_is_required": "bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: bundle_id disagreement: manifest=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 current/=c7182635b46a48a1efb194fc18c893e4ea8017272664ef368c54bb098c66132a archive=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 (a mixed bundle, or an interrupted promotion); remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages); alternatives: plan.withdraw (/milestone-plan wi-1)"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+seed
+ M docs/ai-workflow/WORKFLOW_STATE.json
+ A docs/ai-workflow/registry/wi-1-artifacts.json
+ A docs/ai-workflow/registry/wi-1-registry.json
+ A docs/ai-workflow/requirements/wi-1-mapping.json
+ A docs/ai-workflow/wi-1-PLAN.md
+== plan: a file of the bundle has more
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "/milestone-plan wi-1", "what_is_required": "bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: bundle_id disagreement: manifest=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 current/=1e6e8b0f960e82f1b46c8aaf02032e51b6cbffb8c358a3c26221dadef549f71b archive=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 (a mixed bundle, or an interrupted promotion); remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages); alternatives: plan.withdraw (/milestone-plan wi-1)", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_LOCAL_PLAN_REVIEW"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "bundle_unverified", "row": "10"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 10: bundle_unverified (blocked)"], "kind": "slash_command", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: bundle_id disagreement: manifest=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 current/=1e6e8b0f960e82f1b46c8aaf02032e51b6cbffb8c358a3c26221dadef549f71b archive=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 (a mixed bundle, or an interrupted promotion)", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: bundle_id disagreement: manifest=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 current/=1e6e8b0f960e82f1b46c8aaf02032e51b6cbffb8c358a3c26221dadef549f71b archive=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 (a mixed bundle, or an interrupted promotion)", "seq": 1, "v": 1, "what_is_required": "bundle_unverified: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: bundle_id disagreement: manifest=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 current/=1e6e8b0f960e82f1b46c8aaf02032e51b6cbffb8c358a3c26221dadef549f71b archive=1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47 (a mixed bundle, or an interrupted promotion); remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages); alternatives: plan.withdraw (/milestone-plan wi-1)"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+seed
+ M docs/ai-workflow/WORKFLOW_STATE.json
+ A docs/ai-workflow/registry/wi-1-artifacts.json
+ A docs/ai-workflow/registry/wi-1-registry.json
+ A docs/ai-workflow/requirements/wi-1-mapping.json
+ A docs/ai-workflow/wi-1-PLAN.md
+== plan: there is a commit more
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "/milestone-plan wi-1", "what_is_required": "bundle_generation_mismatch: MANIFEST.md was generated at HEAD '<HEAD>', current HEAD is 'f744f0b79c252f40b5c9526a58e3a899af904658'; remedy: run from the generating worktree, or regenerate the plan bundle at the current HEAD (./scripts/prepare-ai-review.sh <HEAD> plan wi-1; a wrapper-only regeneration keeps the binding); or withdraw with /milestone-plan wi-1; alternatives: plan.withdraw (/milestone-plan wi-1)", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_LOCAL_PLAN_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 3, "target_head": "f744f0b79c252f40b5c9526a58e3a899af904658", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "625c41c48858a815afef9c7cf5be2cbaa2da17cc057f841eed031c3ae1b9f5a2", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 f36c9109210a13027cbecb3ea62b9f14e0fdb36a"}, "docs/ai-workflow/registry/wi-1-artifacts.json": {"comparable": true, "digest": "ab1e3de9058e919bd3c8b09b019fb76481f54c1ffdb9695f2af3e3896239ecfd", "entry": " A docs/ai-workflow/registry/wi-1-artifacts.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/registry/wi-1-registry.json": {"comparable": true, "digest": "44c3d59112d979064a6631b1a86c3127862216f3a1349fc30f4f303c5c41a2ee", "entry": " A docs/ai-workflow/registry/wi-1-registry.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/requirements/wi-1-mapping.json": {"comparable": true, "digest": "14323e836d21b9c5257fe256fc5fdef546f3e7a6059a6526cb7e6b6d82c0440d", "entry": " A docs/ai-workflow/requirements/wi-1-mapping.json", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}, "docs/ai-workflow/wi-1-PLAN.md": {"comparable": true, "digest": "6a9d9984c1a9451b26d56e8d2af500df73c9e2bc456518ab387f4c4b8b360b2f", "entry": " A docs/ai-workflow/wi-1-PLAN.md", "executable": false, "staged": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}}}
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "bundle_generation_mismatch", "row": "11a"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 11a: bundle_generation_mismatch (blocked)"], "kind": "slash_command", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_generation_mismatch: MANIFEST.md was generated at HEAD '<HEAD>', current HEAD is 'f744f0b79c252f40b5c9526a58e3a899af904658'", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_LOCAL_PLAN_REVIEW: bundle_generation_mismatch: MANIFEST.md was generated at HEAD '<HEAD>', current HEAD is 'f744f0b79c252f40b5c9526a58e3a899af904658'", "seq": 1, "v": 1, "what_is_required": "bundle_generation_mismatch: MANIFEST.md was generated at HEAD '<HEAD>', current HEAD is 'f744f0b79c252f40b5c9526a58e3a899af904658'; remedy: run from the generating worktree, or regenerate the plan bundle at the current HEAD (./scripts/prepare-ai-review.sh <HEAD> plan wi-1; a wrapper-only regeneration keeps the binding); or withdraw with /milestone-plan wi-1; alternatives: plan.withdraw (/milestone-plan wi-1)"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+one more
+seed
+ M docs/ai-workflow/WORKFLOW_STATE.json
+ A docs/ai-workflow/registry/wi-1-artifacts.json
+ A docs/ai-workflow/registry/wi-1-registry.json
+ A docs/ai-workflow/requirements/wi-1-mapping.json
+ A docs/ai-workflow/wi-1-PLAN.md
+== implementation: the manifest is gone
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: no MANIFEST.md -- no implementation bundle has been generated here (candidates: .ai-review/wi-1/current/ and .ai-review/current/); regenerate it; remedy: regenerate the implementation bundle (./scripts/prepare-ai-review.sh 14dcbe94fc20259d56638874ca7622f9fd3f0778 implementation wi-1)", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"start_commit": "14dcbe94fc20259d56638874ca7622f9fd3f0778", "status": "COMPLETE"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "last_completed_checkpoint_id": null, "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "bundle_unverified", "row": "25b"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 25b: bundle_unverified (blocked)"], "kind": "slash_command", "reason": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW: bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: no MANIFEST.md -- no implementation bundle has been generated here (candidates: .ai-review/wi-1/current/ and .ai-review/current/); regenerate it", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW: bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: no MANIFEST.md -- no implementation bundle has been generated here (candidates: .ai-review/wi-1/current/ and .ai-review/current/); regenerate it", "seq": 1, "v": 1, "what_is_required": "bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: no MANIFEST.md -- no implementation bundle has been generated here (candidates: .ai-review/wi-1/current/ and .ai-review/current/); regenerate it; remedy: regenerate the implementation bundle (./scripts/prepare-ai-review.sh 14dcbe94fc20259d56638874ca7622f9fd3f0778 implementation wi-1)"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+generation record
+implemented
+seed state
+seed
+== implementation: the manifest has more
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: bundle_id: MANIFEST.md records 'e52ff0e87e2048a557886485a0c8482f154286e6627c0dd7a3c6bd3b8eeece56', the directory hashes to '9642792cc520313d9ecf8daa648163e54969a6eed0305b3a7818e1af330c9662'; remedy: regenerate the implementation bundle (./scripts/prepare-ai-review.sh 14dcbe94fc20259d56638874ca7622f9fd3f0778 implementation wi-1)", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "bundle_unverified", "row": "25b"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 25b: bundle_unverified (blocked)"], "kind": "slash_command", "reason": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW: bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: bundle_id: MANIFEST.md records 'e52ff0e87e2048a557886485a0c8482f154286e6627c0dd7a3c6bd3b8eeece56', the directory hashes to '9642792cc520313d9ecf8daa648163e54969a6eed0305b3a7818e1af330c9662'", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW: bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: bundle_id: MANIFEST.md records 'e52ff0e87e2048a557886485a0c8482f154286e6627c0dd7a3c6bd3b8eeece56', the directory hashes to '9642792cc520313d9ecf8daa648163e54969a6eed0305b3a7818e1af330c9662'", "seq": 1, "v": 1, "what_is_required": "bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: bundle_id: MANIFEST.md records 'e52ff0e87e2048a557886485a0c8482f154286e6627c0dd7a3c6bd3b8eeece56', the directory hashes to '9642792cc520313d9ecf8daa648163e54969a6eed0305b3a7818e1af330c9662'; remedy: regenerate the implementation bundle (./scripts/prepare-ai-review.sh 14dcbe94fc20259d56638874ca7622f9fd3f0778 implementation wi-1)"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+generation record
+implemented
+seed state
+seed
+== implementation: a file of the bundle has more
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: bundle_id: MANIFEST.md records 'e52ff0e87e2048a557886485a0c8482f154286e6627c0dd7a3c6bd3b8eeece56', the directory hashes to 'bf8c74f0e5e2a6d0be4c2f879ae249af857229d1e51f2ee86ae520e3cfa26ebf'; remedy: regenerate the implementation bundle (./scripts/prepare-ai-review.sh 14dcbe94fc20259d56638874ca7622f9fd3f0778 implementation wi-1)", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "bundle_unverified", "row": "25b"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 25b: bundle_unverified (blocked)"], "kind": "slash_command", "reason": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW: bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: bundle_id: MANIFEST.md records 'e52ff0e87e2048a557886485a0c8482f154286e6627c0dd7a3c6bd3b8eeece56', the directory hashes to 'bf8c74f0e5e2a6d0be4c2f879ae249af857229d1e51f2ee86ae520e3cfa26ebf'", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW: bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: bundle_id: MANIFEST.md records 'e52ff0e87e2048a557886485a0c8482f154286e6627c0dd7a3c6bd3b8eeece56', the directory hashes to 'bf8c74f0e5e2a6d0be4c2f879ae249af857229d1e51f2ee86ae520e3cfa26ebf'", "seq": 1, "v": 1, "what_is_required": "bundle_unverified: 'wi-1''s implementation-review bundle (.ai-review/wi-1/current) does not verify: bundle_id: MANIFEST.md records 'e52ff0e87e2048a557886485a0c8482f154286e6627c0dd7a3c6bd3b8eeece56', the directory hashes to 'bf8c74f0e5e2a6d0be4c2f879ae249af857229d1e51f2ee86ae520e3cfa26ebf'; remedy: regenerate the implementation bundle (./scripts/prepare-ai-review.sh 14dcbe94fc20259d56638874ca7622f9fd3f0778 implementation wi-1)"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+generation record
+implemented
+seed state
+seed
+== implementation: there is a commit more
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "/recover-implementation-provenance wi-1", "what_is_required": "bundle_generation_mismatch: MANIFEST.md was generated at HEAD '<HEAD>', current HEAD is '8a1c9bfbe1de488a1f91a635262e5503c41d6b68'; remedy: run from the generating worktree; for an excluded-only commit past generation_head, /recover-implementation-provenance wi-1; alternatives: implementation.recover_provenance (/recover-implementation-provenance wi-1)", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"start_commit": "14dcbe94fc20259d56638874ca7622f9fd3f0778", "status": "COMPLETE"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "last_completed_checkpoint_id": null, "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "8a1c9bfbe1de488a1f91a635262e5503c41d6b68", "tracked_changes": {}}
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "bundle_generation_mismatch", "row": "25a"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 25a: bundle_generation_mismatch (blocked)"], "kind": "slash_command", "reason": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW: bundle_generation_mismatch: MANIFEST.md was generated at HEAD '<HEAD>', current HEAD is '8a1c9bfbe1de488a1f91a635262e5503c41d6b68'", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW: bundle_generation_mismatch: MANIFEST.md was generated at HEAD '<HEAD>', current HEAD is '8a1c9bfbe1de488a1f91a635262e5503c41d6b68'", "seq": 1, "v": 1, "what_is_required": "bundle_generation_mismatch: MANIFEST.md was generated at HEAD '<HEAD>', current HEAD is '8a1c9bfbe1de488a1f91a635262e5503c41d6b68'; remedy: run from the generating worktree; for an excluded-only commit past generation_head, /recover-implementation-provenance wi-1; alternatives: implementation.recover_provenance (/recover-implementation-provenance wi-1)"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+one more
+generation record
+implemented
+seed state
+seed

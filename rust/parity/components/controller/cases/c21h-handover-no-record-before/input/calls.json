@@ -1,0 +1,30 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s self"
+  ],
+  [
+   "start",
+   "$root/s",
+   "milestone-implement-self-review"
+  ],
+  [
+   "sh",
+   "worked s self"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"i['phase'] = 'AWAITING_LOCAL_IMPLEMENTATION_REVIEW'\"; commit \"record\n\nWorkflow-Bundle-Generation-Record: wi-1/1\nWorkflow-Work-Item: wi-1\nWorkflow-Supersedes: $(git rev-parse HEAD)\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ]
+ ]
+}

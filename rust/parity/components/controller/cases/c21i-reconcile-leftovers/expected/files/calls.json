@@ -1,0 +1,62 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py '{\"codex_review\": {\"stage\": \"preparing\"}}'"
+  ],
+  [
+   "sh",
+   "mkdir -m 700 -p rt/worker/job1/codex-home rt/worker/job1/tree; echo '{\"a\": 1}' > rt/worker/job1/codex-home/auth.json; echo old > rt/worker/job1/last-message.md; chmod 600 rt/worker/job1/codex-home/auth.json"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "find rt/worker | LC_ALL=C sort; cat op/auth.json"
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py '{\"codex_review\": {\"stage\": \"preparing\"}}'"
+  ],
+  [
+   "sh",
+   "mkdir -m 700 -p rt/worker/job1; echo x > rt/worker/job1/tree"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "find rt/worker | LC_ALL=C sort"
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ]
+ ]
+}

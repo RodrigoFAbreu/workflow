@@ -1,5 +1,6 @@
 //! `ReapingSweepTest`, `ReapingPredicateTest`, `ForeignBornTest` and `IdleReaperTest` of
-//! `tests/test_worker.py`, each over a table of its own. `tests/worker_children.rs` reaps real processes.
+//! `tests/test_worker.py`, each over a table of its own. The parity cases `c13b-reaping-*` compare
+//! sequences of sweeps, and `tests/worker_children.rs` reaps real processes.
 
 use std::sync::mpsc;
 

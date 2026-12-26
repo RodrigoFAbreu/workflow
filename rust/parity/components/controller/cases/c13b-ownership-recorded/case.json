@@ -1,0 +1,497 @@
+{
+  "id": "c13b-ownership-recorded",
+  "kind": "function",
+  "note": "The entries of a record: matched by id and start, never adopted, counted as the record says.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true,
+            "recorded": [
+              {
+                "pid": 4194401,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194402,
+                "start_ticks": 501,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194403,
+                "start_ticks": null,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194404,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": ""
+              },
+              {
+                "pid": 4194405,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              }
+            ],
+            "seen_count": null
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ],
+                [
+                  "4194402/stat",
+                  "own",
+                  "4194402 (odd) (name ) S 1) S 1 4194402 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194402/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194402/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ],
+                [
+                  "4194403/stat",
+                  "own",
+                  "4194403 (odd) (name ) S 1) S 1 4194403 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194403/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194403/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ],
+                [
+                  "4194404/stat",
+                  "own",
+                  "4194404 (odd) (name ) S 1) S 1 4194404 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194404/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194404/cmdline",
+                  "text",
+                  "new\u0000"
+                ],
+                [
+                  "4194406/stat",
+                  "own",
+                  "4194406 (odd) (name ) S 1) S {own} 4194406 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194406/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194406/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              []
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true,
+            "recorded": [
+              {
+                "pid": 4194401,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              }
+            ],
+            "seen_count": 9
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194400 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ],
+                [
+                  "4194402/stat",
+                  "own",
+                  "4194402 (odd) (name ) S 1) S 1 4194402 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194402/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194402/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              []
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true,
+            "recorded": [
+              {
+                "pid": 4194500,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194501,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194502,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194503,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194504,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194505,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194506,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194507,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194508,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194509,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194510,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194511,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194512,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194513,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194514,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194515,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194516,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194517,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194518,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194519,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194520,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              }
+            ],
+            "seen_count": null
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194520/stat",
+                  "own",
+                  "4194520 (odd) (name ) S 1) S 1 4194520 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194520/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194520/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true,
+            "recorded": [
+              {
+                "pid": 4194401,
+                "start_ticks": 500,
+                "source": "tag",
+                "cmdline": "old"
+              },
+              {
+                "pid": 4194401,
+                "start_ticks": 501,
+                "source": "tag",
+                "cmdline": "old"
+              }
+            ],
+            "seen_count": null
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true,
+            "recorded": [],
+            "seen_count": 0
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ],
+                [
+                  "4194402/stat",
+                  "own",
+                  "4194402 (odd) (name ) S 1) S 1 4194402 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194402/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x\u0000"
+                ],
+                [
+                  "4194402/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ],
+                [
+                  "4194403/stat",
+                  "own",
+                  "4194403 (odd) (name ) S 1) S 1 4194403 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194403/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194403/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}

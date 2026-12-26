@@ -1,5 +1,6 @@
 //! `OwnershipProvenanceTest` and `CmdlineFillTest` of `tests/test_worker.py`. Their two tests of
-//! what is published are in `src/worker/supervision/tests.rs`.
+//! what is published are in `src/worker/supervision/tests.rs`. The parity cases `c13b-ownership-*`
+//! compare longer sequences.
 
 use super::*;
 use crate::worker::fake_proc::{FakeProc, Process};

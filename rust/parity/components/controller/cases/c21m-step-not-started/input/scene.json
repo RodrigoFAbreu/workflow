@@ -1,0 +1,216 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "the answer changed",
+   "asks": "checkpoint",
+   "given": {
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "notifier": true
+   },
+   "flow": {
+    "next-action": [
+     {},
+     {},
+     {
+      "error": {
+       "code": "stale_decision",
+       "message": "no",
+       "class": "refusal",
+       "retryable": true,
+       "native": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the answer is another one",
+   "asks": "checkpoint",
+   "given": {},
+   "flow": {
+    "next-action": [
+     {},
+     {},
+     {
+      "result": {
+       "row": "18"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "another work item came",
+   "asks": "start",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {}
+    }
+   },
+   "flow": {
+    "next-action": [
+     {},
+     {},
+     {
+      "result": {
+       "snapshot": {
+        "work_item_ids": [
+         "wi-7"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the last look is refused",
+   "asks": "checkpoint",
+   "given": {},
+   "flow": {
+    "next-action": [
+     {},
+     {},
+     {
+      "error": {
+       "code": "unknown_work_item",
+       "message": "no",
+       "class": "refusal",
+       "retryable": true,
+       "native": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "the Workflow fails at the last look",
+   "asks": "checkpoint",
+   "given": {},
+   "flow": {
+    "next-action": [
+     {},
+     {},
+     {
+      "raw": "no",
+      "exit": 1
+     }
+    ]
+   }
+  },
+  {
+   "note": "another release is installed after the last look: the worker runs, and the job fails",
+   "asks": "checkpoint",
+   "given": {},
+   "flow": {
+    "next-action": [
+     {},
+     {},
+     {
+      "sh": "sed -i 's/2.12.0/2.13.0/' repo/.workflow-manager/installation.json"
+     }
+    ]
+   }
+  },
+  {
+   "note": "another release with another script is installed before the last look",
+   "asks": "checkpoint",
+   "given": {},
+   "flow": {
+    "next-action": [
+     {},
+     {
+      "sh": "sed -i 's/2.12.0/2.13.0/' repo/.workflow-manager/installation.json; echo >> repo/scripts/workflow_protocol.py"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a script changes after the last look: the worker runs, and the job fails",
+   "asks": "checkpoint",
+   "given": {},
+   "flow": {
+    "next-action": [
+     {},
+     {},
+     {
+      "sh": "echo >> repo/scripts/workflow_protocol.py"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a script changed before the last look",
+   "asks": "checkpoint",
+   "given": {},
+   "flow": {
+    "next-action": [
+     {},
+     {
+      "sh": "echo >> repo/scripts/workflow_protocol.py"
+     }
+    ]
+   }
+  },
+  {
+   "note": "there is no such program",
+   "asks": "checkpoint",
+   "given": {
+    "claude_bin": "$root/work/none"
+   }
+  },
+  {
+   "note": "the program cannot be run",
+   "asks": "checkpoint",
+   "given": {
+    "claude_bin": "$root/work/run"
+   }
+  },
+  {
+   "note": "a folder is in the way of a stream",
+   "asks": "checkpoint",
+   "given": {},
+   "late": "mkdir -p rt/jobs/$job/worker.stdout"
+  },
+  {
+   "note": "a link is in the way of a stream",
+   "asks": "checkpoint",
+   "given": {},
+   "late": "mkdir -p rt/jobs/$job; ln -s /dev/null rt/jobs/$job/worker.stderr"
+  },
+  {
+   "note": "the folder of the job is a file",
+   "asks": "checkpoint",
+   "given": {},
+   "late": "touch rt/jobs/$job"
+  },
+  {
+   "note": "the supervisor lock is held",
+   "asks": "checkpoint",
+   "given": {},
+   "processes": {
+    "other": {
+     "sh": "mkdir -p rt/jobs/$job; exec 9> rt/jobs/$job/supervisor.lock; flock 9; echo ready; exec sleep 300"
+    }
+   }
+  },
+  {
+   "note": "a command for the user alone",
+   "asks": "plan",
+   "given": {},
+   "answer": {
+    "action": {
+     "invocation": "/approve-plan wi-1"
+    }
+   }
+  }
+ ]
+}

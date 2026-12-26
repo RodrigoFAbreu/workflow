@@ -8,6 +8,7 @@ mod readings;
 mod record;
 #[cfg(test)]
 mod tests;
+pub(crate) mod ticker;
 
 pub(crate) use accounting::*;
 pub(crate) use calls::*;

@@ -1,0 +1,99 @@
+{
+  "id": "c13-worker-argv",
+  "kind": "function",
+  "note": "Each option alone and together; empty texts are kept, an empty tool list is not.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "worker_argv",
+        [
+          "claude",
+          "auto",
+          null,
+          null,
+          null
+        ]
+      ],
+      [
+        "worker_argv",
+        [
+          "claude",
+          "auto",
+          null,
+          null,
+          []
+        ]
+      ],
+      [
+        "worker_argv",
+        [
+          "/o p/claude",
+          "acceptEdits",
+          "m",
+          null,
+          [
+            "Agent"
+          ]
+        ]
+      ],
+      [
+        "worker_argv",
+        [
+          "claude",
+          "auto",
+          null,
+          "high",
+          null
+        ]
+      ],
+      [
+        "worker_argv",
+        [
+          "claude",
+          "auto",
+          "claude-opus-5-5",
+          "xhigh",
+          [
+            "Agent",
+            "Workflow",
+            "Skill",
+            "Bash(git reset --hard:*)"
+          ]
+        ]
+      ],
+      [
+        "worker_argv",
+        [
+          "",
+          "",
+          "",
+          "",
+          [
+            ""
+          ]
+        ]
+      ],
+      [
+        "worker_argv",
+        [
+          "claude",
+          "auto",
+          "m",
+          "e",
+          [
+            "a,b",
+            "",
+            "c"
+          ]
+        ]
+      ]
+    ]
+  ]
+}

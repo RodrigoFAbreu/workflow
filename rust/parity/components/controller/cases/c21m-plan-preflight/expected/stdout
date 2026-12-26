@@ -1,0 +1,48 @@
+== a gate
+plan: "gate"
+work_item_id: "wi-1"
+code: "dirty_tree"
+branch: "milestone/wi-1"
+message: "commit first"
+exits: ["a", "b"]
+waitable: false
+asked describe []
+== a gate without an item that can be waited for
+plan: "gate"
+work_item_id: null
+code: "release_pending"
+branch: null
+message: "wait"
+exits: []
+waitable: true
+asked describe []
+== a milestone is closed out
+plan: "no_action"
+work_item_id: "wi-1"
+closed_out: {"version": "1.2.0", "tag": "v1.2.0"}
+asked describe []
+== another release is installed
+refused WorkflowReleaseChangedError: <ROOT>/repo now runs Workflow 2.12.0, not Workflow 2.11.0, which this step was admitted under. Only the decision was refused: nothing was decided or launched, and no job record was written. A milestone close-out completed and was recorded. Next: re-run: a fresh inspect admits the installed release, or refuses it.
+   admitted: "2.11.0"
+   installed: "2.12.0"
+   preflight_action: "closed_out"
+   preflight_gate: null
+   preflight_events: ["closed"]
+== a gate in front of another release
+refused WorkflowReleaseChangedError: <ROOT>/repo now runs Workflow 2.12.0, not Workflow 2.11.0, which this step was admitted under. Only the decision was refused: nothing was decided or launched, and no job record was written. The repository preflight returned the dirty_tree gate, which was not recorded; the next invocation rediscovers it. Next: re-run: a fresh inspect admits the installed release, or refuses it.
+   admitted: "2.11.0"
+   installed: "2.12.0"
+   preflight_action: "gate"
+   preflight_gate: "dirty_tree"
+   preflight_events: []
+== another script
+refused WorkflowReleaseChangedError: <ROOT>/repo's Workflow identity changed since this step was admitted: it reported release 2.12.0 and now reports 2.12.0; managed scripts changed: scripts/workflow_protocol.py. Only the decision was refused: nothing was decided or launched, and no job record was written. Next: re-run: a fresh inspect admits the installed Workflow, or refuses it.
+   admitted: "2.12.0"
+   installed: "2.12.0"
+   preflight_action: "none"
+   preflight_gate: null
+   preflight_events: []
+   admitted_protocol_release: "2.12.0"
+   installed_protocol_release: "2.12.0"
+   changed_scripts: ["scripts/workflow_protocol.py"]
+asked describe []

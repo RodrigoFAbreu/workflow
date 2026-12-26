@@ -1,0 +1,7 @@
+{"common": {"job": "c21k-after-start"},
+ "runs": [
+{"note": "Claude has no sandbox", "given": {"watch": true}, "claude": "result \"Error: sandbox required but unavailable: bwrap\" \"\" true; exit 1\n"},
+{"note": "Claude had another tool, which is no fault", "claude": "init '\"Bash\", \"Read\"' claude-sonnet-5-5\nresults 'entry flow-1 passed; entry flow-2 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"},
+{"note": "the repository cannot be read after the run", "claude": "results 'entry flow-1 passed; entry flow-2 passed'\nmv $here/../repo/.git $here/../git\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"},
+{"note": "the same, by Codex", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "codex": "results 'entry flow-1 passed; entry flow-2 passed'\nmv $here/../repo/.git $here/../git; echo said > \"$say\"\n"}
+]}

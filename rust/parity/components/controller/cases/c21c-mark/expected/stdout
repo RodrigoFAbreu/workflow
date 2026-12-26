@@ -1,0 +1,192 @@
+== jobusage.mark: charged, the ledger's last entry
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","end_observed_at":1759999998,"end_window_resets_at":1760003600,"five_hour_end":15,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":4,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600,"five_hour":null,"weekly":null,"five_hour_after_reset":null,"weekly_after_reset":null,"charged":2,"delta":"unknown"}}
+   600 jobs/job-1/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 2,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+== jobusage.mark: unknown, the ledger's last entry
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","end_observed_at":1759999998,"end_window_resets_at":1760003600,"five_hour_end":15,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":4,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600,"five_hour":null,"weekly":null,"five_hour_after_reset":null,"weekly_after_reset":null,"charged":2,"delta":"unknown"}}
+   600 jobs/job-1/events.jsonl
+      {"action": "unknown", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 2,
+      +    "delta": "unknown",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+== jobusage.mark: not_started, the ledger's last entry
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","end_observed_at":1759999998,"end_window_resets_at":1760003600,"five_hour_end":15,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":4,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600}}
+   600 jobs/job-1/events.jsonl
+      {"action": "not_started", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+== jobusage.mark: already_settled, the ledger's last entry
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","end_observed_at":1759999998,"end_window_resets_at":1760003600,"five_hour_end":15,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":4,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600}}
+   600 jobs/job-1/events.jsonl
+      {"action": "already_settled", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+== jobusage.mark: orphan, the ledger's last entry
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","end_observed_at":1759999998,"end_window_resets_at":1760003600,"five_hour_end":15,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":4,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600}}
+   600 jobs/job-1/events.jsonl
+      {"action": "orphan", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+== jobusage.mark: the ledger has none
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","end_observed_at":1759999998,"end_window_resets_at":1760003600,"five_hour_end":15,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":4,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600}}
+   600 jobs/job-1/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+== jobusage.mark: no usage record
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","end_observed_at":1759999998,"end_window_resets_at":1760003600,"five_hour_end":15,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":4,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600}}
+   600 jobs/job-1/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+== jobusage.mark: the usage record cannot be read
+#refusal {"class":"UsageRecordError","code":"USAGE_RECORD_UNREADABLE","message":"the usage record at <ROOT>/runtime/usage.json cannot be read: Expecting value: line 1 column 1 (char 0); repair or remove it, or set usage.enabled=false to run without the budget","evidence":{"path":"<ROOT>/runtime/usage.json"}}
+== jobusage.mark: an entry that is given
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","charged":4,"delta":"measured","end_observed_at":1759999995,"end_window_resets_at":1760003600,"five_hour_end":14,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":3,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600,"five_hour":null,"weekly":null,"five_hour_after_reset":null,"weekly_after_reset":null}}
+   600 jobs/job-1/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9,3 +9,3 @@
+      -    "accounting": "pending",
+      -    "charged": 9,
+      -    "delta": "old",
+      +    "accounting": "done",
+      +    "charged": 4,
+      +    "delta": "measured",
+      @@ -13,0 +14,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -26,0 +29,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+== jobusage.mark: done already
+#json {"event_seq":4,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","end_observed_at":1759999995,"end_window_resets_at":1760003600,"five_hour_end":14,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":3,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600}}
+== jobusage.mark: no record
+#json null
+== jobusage.mark: no block
+#json null
+== jobusage.mark: a block that is a list
+#json null
+== jobusage.mark: another token
+#json null
+== jobusage.mark: completed
+#json null
+== jobusage.mark: completed counts
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"COMPLETED","usage":{"accounting":"done","end_observed_at":1759999998,"end_window_resets_at":1760003600,"five_hour_end":15,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":4,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600}}
+   600 jobs/job-1/events.jsonl
+      {"action": "orphan", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+== jobusage.mark: no token on either side
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done"}}
+   600 jobs/job-1/events.jsonl
+      {"action": "orphan", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": null, "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "open"
+      +    "accounting": "done"
+== jobusage.mark: one token is 1 and the other true
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":true,"weekly_start":2,"window_resets_at":1760003600}}
+   600 jobs/job-1/events.jsonl
+      {"action": "orphan", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": 1, "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+== jobusage.mark: an odd state
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_start":2,"window_resets_at":1760003600}}
+   600 jobs/job-1/events.jsonl
+      {"action": "orphan", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 5, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": null,
+      +    "accounting": "done",
+== jobusage.mark: no event number
+#json {"status":"FAILED","usage":{"accounting":"done","five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_start":2,"window_resets_at":1760003600},"event_seq":1}
+   600 jobs/job-1/events.jsonl
+      {"action": "orphan", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-1", "seq": 1, "token": "t1", "v": 1}
+   644 jobs/job-1.json
+      @@ -1,0 +2 @@
+      +  "event_seq": 1,
+      @@ -4 +5 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+== jobusage.mark: the log cannot be written
+#json {"event_seq":5,"job_id":"job-1","kept":{"by":"a newer Controller"},"status":"FINISHED","usage":{"accounting":"done","end_observed_at":1759999998,"end_window_resets_at":1760003600,"five_hour_end":15,"five_hour_first":9,"five_hour_first_resets_at":1760003600,"five_hour_start":10,"model":"m","provider":"claude","repository":"/r","reserved_five_hour":8,"reserved_weekly":1,"role":"implementer","run_id":"run-1","started_at":1759999000,"token":"t1","weekly_end":4,"weekly_end_resets_at":1760500000,"weekly_first":null,"weekly_first_resets_at":null,"weekly_start":2,"window_resets_at":1760003600}}
+   stderr workflow-controller: warning: could not write <ROOT>/runtime/jobs/job-1/events.jsonl: [Errno 17] File exists: '<ROOT>/runtime/jobs/job-1'
+   644 jobs/job-1.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",

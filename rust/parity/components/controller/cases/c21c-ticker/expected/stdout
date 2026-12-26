@@ -1,0 +1,142 @@
+== jobusage.tick: live
+#json {"renewed":true,"stopped":true,"events":[]}
+   644 usage.json
+      @@ -18 +18 @@
+      -      "expires_at": 1760006200,
+      +      "expires_at": 1760000000.004,
+      @@ -27 +27 @@
+      -      "renewed_at": 1759999000,
+      +      "renewed_at": 1760000000.0,
+      @@ -42 +42,8 @@
+      -    "run": {}
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 0.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.tick: lapsed: it comes back
+#json {"renewed":true,"stopped":true,"events":[]}
+   644 usage.json
+      @@ -2 +2,4 @@
+      -  "lapsed": {
+      +  "lapsed": {},
+      +  "ledger": [],
+      +  "readings": {},
+      +  "reservations": {
+      @@ -15 +18 @@
+      -      "expires_at": 1759999990,
+      +      "expires_at": 1760000000.004,
+      @@ -22 +24,0 @@
+      -      "lapsed_at": 1759999990,
+      @@ -25,2 +27 @@
+      -      "reason": "lease_expired",
+      -      "renewed_at": 1759999000,
+      +      "renewed_at": 1760000000.0,
+      @@ -38,3 +38,0 @@
+      -  "ledger": [],
+      -  "readings": {},
+      -  "reservations": {},
+      @@ -44 +42,8 @@
+      -    "run": {}
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 0.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.tick: over since the last renewal
+#json {"renewed":true,"stopped":true,"events":["{\"at\": \"2025-10-09T08:53:20+00:00\", \"event\": \"usage_reservation_expired\", \"forecast\": null, \"percent\": null, \"provider\": \"claude\", \"reason\": \"expired\", \"repository\": \"/r\", \"resume_at\": null, \"run_id\": \"run-1\", \"token\": \"t1\", \"window\": null}"]}
+   644 usage.json
+      @@ -18 +18 @@
+      -      "expires_at": 1759999999,
+      +      "expires_at": 1760000000.004,
+      @@ -27 +27 @@
+      -      "renewed_at": 1759999000,
+      +      "renewed_at": 1760000000.0,
+      @@ -42 +42,8 @@
+      -    "run": {}
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 0.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.tick: settled
+#json {"renewed":true,"stopped":true,"events":[]}
+   600 usage.lock
+== jobusage.tick: unknown
+#json {"renewed":true,"stopped":true,"events":[]}
+   600 usage.lock
+== jobusage.tick: no usage record
+#json {"renewed":true,"stopped":true,"events":[]}
+   644 usage.json
+      {
+        "lapsed": {},
+        "ledger": [],
+        "readings": {},
+        "reservations": {},
+        "settled": {},
+        "spend": {
+          "repository": {},
+          "run": {}
+        },
+        "version": 2
+      }
+   600 usage.lock
+== jobusage.tick: the usage record cannot be read
+#json {"renewed":true,"stopped":true,"events":["{\"at\": \"2025-10-09T08:53:20+00:00\", \"event\": \"usage_renew_failed\", \"forecast\": null, \"percent\": null, \"provider\": null, \"reason\": \"UsageRecordError: the usage record at <ROOT>/runtime/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget\", \"repository\": null, \"resume_at\": null, \"run_id\": null, \"token\": \"t1\", \"window\": null}"]}
+   600 usage.lock
+== jobusage.tick: a newer usage record
+#json {"renewed":true,"stopped":true,"events":["{\"at\": \"2025-10-09T08:53:20+00:00\", \"event\": \"usage_renew_failed\", \"forecast\": null, \"percent\": null, \"provider\": null, \"reason\": \"UsageRecordError: the usage record at <ROOT>/runtime/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget\", \"repository\": null, \"resume_at\": null, \"run_id\": null, \"token\": \"t1\", \"window\": null}"]}
+   600 usage.lock
+== jobusage.tick: the write fails
+#json {"renewed":true,"stopped":true,"events":["{\"at\": \"2025-10-09T08:53:20+00:00\", \"event\": \"usage_renew_failed\", \"forecast\": null, \"percent\": null, \"provider\": null, \"reason\": \"FileExistsError: [Errno 17] File exists: '<ROOT>/runtime/.usage.json.0123456789abcdef.tmp'\", \"repository\": null, \"resume_at\": null, \"run_id\": null, \"token\": \"t1\", \"window\": null}"]}
+   600 usage.lock
+== jobusage.tick: the lock cannot be opened
+#json {"renewed":true,"stopped":true,"events":["{\"at\": \"2025-10-09T08:53:20+00:00\", \"event\": \"usage_renew_failed\", \"forecast\": null, \"percent\": null, \"provider\": null, \"reason\": \"IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/runtime/usage.lock'\", \"repository\": null, \"resume_at\": null, \"run_id\": null, \"token\": \"t1\", \"window\": null}"]}
+== jobusage.tick: a token that is no text
+#json {"renewed":true,"stopped":true,"events":[]}
+   600 usage.lock
+== jobusage.tick: a token that is no text
+#json {"renewed":true,"stopped":true,"events":["{\"at\": \"2025-10-09T08:53:20+00:00\", \"event\": \"usage_renew_failed\", \"forecast\": null, \"percent\": null, \"provider\": null, \"reason\": \"TypeError: cannot use 'list' as a dict key (unhashable type: 'list')\", \"repository\": null, \"resume_at\": null, \"run_id\": null, \"token\": [\"t1\"], \"window\": null}"]}
+   600 usage.lock
+== jobusage.tick: the window ended
+#json {"renewed":true,"stopped":true,"events":[]}
+   644 usage.json
+      @@ -18 +18 @@
+      -      "expires_at": 1760006200,
+      +      "expires_at": 1760000000.004,
+      @@ -21,2 +21,2 @@
+      -        "start": 10,
+      -        "window_resets_at": 1759999940
+      +        "start": 0.0,
+      +        "window_resets_at": 1760017940
+      @@ -27 +27 @@
+      -      "renewed_at": 1759999000,
+      +      "renewed_at": 1760000000.0,
+      @@ -30 +30 @@
+      -      "rolled_over": 0,
+      +      "rolled_over": 1,
+      @@ -42 +42,8 @@
+      -    "run": {}
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 0.0,
+      +          "updated_at": 1760000000.0
+      +        }
+      +      }
+      +    }
+   600 usage.lock
+== jobusage.tick: a length that is too great
+#exception OverflowError: integer division result too large for a float

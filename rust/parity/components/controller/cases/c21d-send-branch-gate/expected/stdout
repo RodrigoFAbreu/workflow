@@ -1,0 +1,74 @@
+== jobnotify.scene: no binding: the state's revision
+#json, a list
+   ["branch_gate", {"key": "wc-lane_blocked-repo-feee213e35562965eebea625b299425eb7af3d34094e5964b23537b3ec1a0a13", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: dirty_tree (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-1\"}, \"message\": \"The gate dirty_tree. Next: do this\"}"}]
+   ["branch_gate", {"key": "wc-lane_blocked-repo-93b88cdc4119033ad14103b114f0337dc515e9c21ec8f79b0e004296c9d0e0b0", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: dirty_tree\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\"}, \"message\": \"The gate dirty_tree. Next: do this\"}"}]
+   ["branch_gate"]
+   ["branch_gate", {"key": "wc-lane_blocked-repo-e881d033ac8283c82722983bd284640a7046e4f9635af6d6d8979dfecc1072a7", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: dirty_tree (wi-9)\", \"context\": \"repo/wi-9\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-9\"}, \"message\": \"The gate dirty_tree. Next: do this\"}"}]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-93b88cdc4119033ad14103b114f0337dc515e9c21ec8f79b0e004296c9d0e0b0", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "event_type": "lane_blocked", "idempotency_key": "wc-lane_blocked-repo-93b88cdc4119033ad14103b114f0337dc515e9c21ec8f79b0e004296c9d0e0b0", "source": "process", "status": "duplicate"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-e881d033ac8283c82722983bd284640a7046e4f9635af6d6d8979dfecc1072a7", "status": "sent"}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-feee213e35562965eebea625b299425eb7af3d34094e5964b23537b3ec1a0a13", "status": "sent"}
+== jobnotify.scene: a binding without a head or events
+#json, a list
+   ["branch_gate", {"key": "wc-lane_blocked-repo-a8c1c24bf47a1044b13043ff60fe033224022c3d8f4358659bcedd059976d37e", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: dirty_tree (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-1\"}, \"message\": \"The gate dirty_tree. Next: do this\"}"}]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-a8c1c24bf47a1044b13043ff60fe033224022c3d8f4358659bcedd059976d37e", "status": "sent"}
+== jobnotify.scene: a binding with a head
+#json, a list
+   ["branch_gate", {"key": "wc-user_gate-repo-4a5cf2864617fc864c224cfdb81473a2c957219e13122d293466a37edcf03dde", "body": "{\"category\": \"ACTION_REQUIRED\", \"severity\": \"HIGH\", \"title\": \"Your decision is needed: merge_held (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"gate\", \"event_type\": \"user_gate\", \"work_item\": \"wi-1\"}, \"message\": \"The gate merge_held. Next: do this\", \"link\": \"https://example.test/5\"}"}]
+   ["branch_gate"]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "user_gate", "http_status": 200, "idempotency_key": "wc-user_gate-repo-4a5cf2864617fc864c224cfdb81473a2c957219e13122d293466a37edcf03dde", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "event_type": "user_gate", "idempotency_key": "wc-user_gate-repo-4a5cf2864617fc864c224cfdb81473a2c957219e13122d293466a37edcf03dde", "source": "process", "status": "duplicate"}
+== jobnotify.scene: a binding with events
+#json, a list
+   ["branch_gate", {"key": "wc-lane_blocked-repo-3e0cd63fde9b72f919c70925bbd9cef7eb0ef18f2a06bc1ab8d7888f44c7b583", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: dirty_tree (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-1\"}, \"message\": \"The gate dirty_tree. Next: do this\"}"}]
+   ["branch_gate", {"key": "wc-lane_blocked-repo-15fc8fb42620adff54f8c6e62176474bb13fed18675389041240c513323411e4", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: release_failed (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-1\"}, \"message\": \"The gate release_failed. Next: do this\"}"}]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-3e0cd63fde9b72f919c70925bbd9cef7eb0ef18f2a06bc1ab8d7888f44c7b583", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-15fc8fb42620adff54f8c6e62176474bb13fed18675389041240c513323411e4", "status": "sent"}
+== jobnotify.scene: checks that are pending: no wait, a short one, and none that can help
+#json, a list
+   ["branch_gate"]
+   ["branch_gate", {"key": "wc-checks_wait-repo-c31713b7cdf74008396fe8d49ee3d1e39903ba2fb59a21895de50079dcfdc698", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Waiting for the pull request's checks (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"checks_wait\", \"work_item\": \"wi-1\"}, \"message\": \"The gate checks_pending. Next: do this\"}"}]
+   ["branch_gate"]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "checks_wait", "http_status": 200, "idempotency_key": "wc-checks_wait-repo-c31713b7cdf74008396fe8d49ee3d1e39903ba2fb59a21895de50079dcfdc698", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "event_type": "checks_wait", "idempotency_key": "wc-checks_wait-repo-c31713b7cdf74008396fe8d49ee3d1e39903ba2fb59a21895de50079dcfdc698", "source": "process", "status": "duplicate"}
+== jobnotify.scene: checks that are pending for too long
+#json, a list
+   ["branch_gate", {"key": "wc-lane_blocked-repo-3f27f778aaae844729f67227791650f0045ebfed6994ed1a9c0f448c7392aff4", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: checks_pending (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-1\"}, \"message\": \"The gate checks_pending. Next: do this\"}"}]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-3f27f778aaae844729f67227791650f0045ebfed6994ed1a9c0f448c7392aff4", "status": "sent"}
+== jobnotify.scene: a link that is no text
+#json, a list
+   ["branch_gate"]
+   ["branch_gate"]
+== jobnotify.scene: a link that is no web address
+#json, a list
+   ["branch_gate", {"key": "wc-lane_blocked-repo-171e1c69a2caa17b4ce8dd5cb527984f0c2fd2ef9f803b3ab76113bd828e86e0", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: dirty_tree (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-1\"}, \"message\": \"The gate dirty_tree. Next: do this\"}"}]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-171e1c69a2caa17b4ce8dd5cb527984f0c2fd2ef9f803b3ab76113bd828e86e0", "status": "sent"}
+== jobnotify.scene: a damaged binding
+#json, a list
+   ["branch_gate"]
+== jobnotify.scene: a binding whose pull request is a text
+#json, a list
+   ["branch_gate"]
+== jobnotify.scene: a binding that names another item
+#json, a list
+   ["branch_gate"]
+== jobnotify.scene: no notifier
+#json, a list
+   ["branch_gate"]
+== jobnotify.scene: the state cannot be read, and is not needed with a head
+#json, a list
+   ["branch_gate"]
+   ["branch_gate", {"key": "wc-lane_blocked-repo-39452985754722b7d27642cc0e7c6da9a2ef6d9658c48e2e2c40108b3839c302", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: dirty_tree (wi-2)\", \"context\": \"repo/wi-2\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-2\"}, \"message\": \"The gate dirty_tree. Next: do this\"}"}]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "lane_blocked", "http_status": 200, "idempotency_key": "wc-lane_blocked-repo-39452985754722b7d27642cc0e7c6da9a2ef6d9658c48e2e2c40108b3839c302", "status": "sent"}
+== jobnotify.scene: the target is no repository
+#json, a list
+   ["branch_gate"]

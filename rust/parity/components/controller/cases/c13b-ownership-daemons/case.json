@@ -1,0 +1,253 @@
+{
+  "id": "c13b-ownership-daemons",
+  "kind": "function",
+  "note": "A recognised daemon is shown and never owned, also with an id that is used again; an owned process can become one.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194400 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "/usr/bin/gpg-agent\u0000--daemon\u0000"
+                ],
+                [
+                  "4194402/stat",
+                  "own",
+                  "4194402 (odd) (name ) S 1) S 1 4194402 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194402/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194402/cmdline",
+                  "text",
+                  "git\u0000fsmonitor--daemon\u0000run\u0000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              []
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 900 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "keyboxd\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401",
+                  "gone",
+                  ""
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "ssh-agent\u0000"
+                ]
+              ]
+            ],
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "bash\u0000-c\u0000gated\u0000"
+                ]
+              ]
+            ],
+            [
+              "kill",
+              []
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "dirmngr\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "ownership",
+        [
+          {
+            "tag": "job-tag",
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1,
+            "anchor": null,
+            "baseline": [],
+            "adopting": true
+          },
+          [
+            [
+              "scan",
+              [
+                [
+                  "4194401/stat",
+                  "own",
+                  "4194401 (odd) (name ) S 1) S 1 4194401 4300000 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+                ],
+                [
+                  "4194401/environ",
+                  "text",
+                  "PATH=/bin\u0000"
+                ],
+                [
+                  "4194401/cmdline",
+                  "text",
+                  "gpg-agent\u0000"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}

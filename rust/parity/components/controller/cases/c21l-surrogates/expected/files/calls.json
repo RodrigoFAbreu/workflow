@@ -1,0 +1,9 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "resume", "given": {"calls": [["resume"]]}, "records": {"a": {"base": "launched"}, "b": {"base": "planned"}}, "sh": "sed -i '2i   \"later\": \"\\\\ud800\",' rt/jobs/a.json"},
+  {"note": "abandon", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "launched"}, "b": {"base": "planned"}}, "sh": "sed -i '2i   \"later\": \"\\\\ud800\",' rt/jobs/a.json"},
+  {"note": "a record of another target", "given": {"calls": [["resume"]]}, "records": {"a": {"base": "launched", "set": {"target_repo": "$root/other"}}, "b": {"base": "planned"}}, "sh": "sed -i '2i   \"later\": \"\\\\ud800\",' rt/jobs/a.json", "flow": {}},
+  {"note": "under a drifted installation", "given": {"calls": [["resume"]], "drift": "the installation has drifted"}, "records": {"a": {"base": "launched"}, "b": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}}, "sh": "sed -i '2i   \"later\": \"\\\\ud800\",' rt/jobs/a.json"}
+ ]
+}

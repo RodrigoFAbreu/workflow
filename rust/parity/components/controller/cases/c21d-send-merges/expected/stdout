@@ -1,0 +1,91 @@
+== jobnotify.scene: the merges of this step
+#json, a list
+   ["merge_events", {"key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Pull request #5 merged: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-1\"}, \"message\": \"Pull request #5 of wi-1 was merged.\", \"link\": \"https://example.test/5\"}"}, {"key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone branch merged: wi-2\", \"context\": \"repo/wi-2\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-2\"}, \"message\": \"The milestone branch of wi-2 was merged.\"}"}]
+   ["merge_events"]
+   ["merge_events"]
+   ["merge_events"]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "event_type": "pr_merged", "idempotency_key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "source": "process", "status": "duplicate"}
+      {"at": "2026-10-12T00:00:00Z", "event_type": "pr_merged", "idempotency_key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "source": "process", "status": "duplicate"}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "status": "sent"}
+== jobnotify.scene: merges of an earlier step or generation
+#json, a list
+   ["merge_events"]
+== jobnotify.scene: an older generation
+#json, a list
+   ["merge_events"]
+== jobnotify.scene: times that are missing or null
+#json, a list
+   ["merge_events", {"key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Pull request #5 merged: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-1\"}, \"message\": \"Pull request #5 of wi-1 was merged.\", \"link\": \"https://example.test/5\"}"}]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "status": "sent"}
+== jobnotify.scene: no bindings
+#json, a list
+   ["merge_events"]
+   ["recover_merges"]
+== jobnotify.scene: no notifier
+#json, a list
+   ["merge_events"]
+   ["recover_merges"]
+== jobnotify.scene: a notifier that is off
+#json, a list
+   ["recover_merges"]
+   ["merge_events"]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "detail": "disabled: notifications.enabled is false", "status": "disabled"}
+== jobnotify.scene: one damaged binding
+#json, a list
+   ["merge_events"]
+   ["recover_merges"]
+== jobnotify.scene: one binding that holds null
+#json, a list
+   ["merge_events"]
+   ["recover_merges"]
+== jobnotify.scene: recovery of the merges
+#json, a list
+   ["recover_merges", {"key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Pull request #5 merged: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-1\"}, \"message\": \"Pull request #5 of wi-1 was merged.\", \"link\": \"https://example.test/5\"}"}, {"key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone branch merged: wi-2\", \"context\": \"repo/wi-2\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-2\"}, \"message\": \"The milestone branch of wi-2 was merged.\"}"}]
+   ["recover_merges"]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "event_type": "pr_merged", "idempotency_key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "source": "process", "status": "duplicate"}
+      {"at": "2026-10-12T00:00:00Z", "event_type": "pr_merged", "idempotency_key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "source": "process", "status": "duplicate"}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 422", "event_type": "pr_merged", "http_status": 422, "idempotency_key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "source": "server", "status": "duplicate"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "status": "sent"}
+== jobnotify.scene: recovery, then the same step tells it
+#json, a list
+   ["recover_merges", {"key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Pull request #5 merged: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-1\"}, \"message\": \"Pull request #5 of wi-1 was merged.\", \"link\": \"https://example.test/5\"}"}, {"key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone branch merged: wi-2\", \"context\": \"repo/wi-2\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-2\"}, \"message\": \"The milestone branch of wi-2 was merged.\"}"}]
+   ["merge_events"]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "event_type": "pr_merged", "idempotency_key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "source": "process", "status": "duplicate"}
+      {"at": "2026-10-12T00:00:00Z", "event_type": "pr_merged", "idempotency_key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "source": "process", "status": "duplicate"}
+== jobnotify.scene: a release
+#json, a list
+   ["release_published", {"key": "wc-release_published-repo-0885d736484a34cb2f3ef8136598a28d013c1019c76b058ce9260d643be027c1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Release published: v1.2.3\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"release_published\", \"work_item\": \"wi-1\"}, \"message\": \"v1.2.3 https://example.test/r\", \"link\": \"https://example.test/r\"}"}]
+   ["release_published", {"key": "wc-release_published-repo-f04972c711381f976e2b43505e86693856a95860674ba68b10b971a4427c0ac2", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Release published: v1.2.4\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"release_published\", \"work_item\": \"wi-1\"}, \"message\": \"v1.2.4 https://example.test/s (a later release covering the squash commit)\", \"link\": \"https://example.test/s\"}"}]
+   ["release_published", {"key": "wc-release_published-repo-00395c9a091d60f0291b6c8d1a398a3f176fea94da2f40b4eb3e471404155052", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Release settled: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"release_published\", \"work_item\": \"wi-1\"}, \"message\": \"NONE (the policy at the squash commit does not enable releases)\"}"}]
+   ["release_published", {"key": "wc-release_published-repo-3488099b4c07b9a273dd989c9249b4b19a86d6e341bebae608e7d5aa006473be", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Release settled: wi-2\", \"context\": \"repo/wi-2\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"release_published\", \"work_item\": \"wi-2\"}, \"message\": \"SKIPPED (why)\"}"}]
+   ["release_published", {"key": "wc-release_published-repo-61645f9bbfccc5fd96d433eb6f3d51423f04a807f5156792d18d5054fc9e2dfe", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Release settled: wi-3\", \"context\": \"repo/wi-3\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"release_published\", \"work_item\": \"wi-3\"}, \"message\": \"FAILED 1: d\"}"}]
+   ["release_published", {"key": "wc-release_published-repo-63b317fbc1ecd6d44264ae585d6d5251be562f36b827809b6033718acf297af8", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Release settled: wi-4\", \"context\": \"repo/wi-4\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"release_published\", \"work_item\": \"wi-4\"}, \"message\": \"None None: None\"}"}]
+   ["release_published", {"key": "wc-release_published-repo-798e1f0e249516a6934fec6d10e45749e7f7fb4914b20886e51d28edac6c8616", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Release settled: wi-5\", \"context\": \"repo/wi-5\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"release_published\", \"work_item\": \"wi-5\"}, \"message\": \"None None: None\"}"}]
+   ["release_published"]
+   ["release_published", {"key": "wc-release_published-repo-e9a74744bd0e3c77a7e87effe7bc199b487706a9a6229d756d8e5c5075aee096", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Release published: 5\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"release_published\", \"work_item\": \"wi-1\"}, \"message\": \"None None: None\"}"}]
+   ["release_published"]
+   ["release_published"]
+   ["release_published", {"key": "wc-release_published-repo-391075d311edb60db8092436971b849be6cd860aec9cbd3e361fccbbb7a8fb1e", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Release published: last\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"release_published\"}, \"message\": \"None None: None\"}"}]
+   600 notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "release_published", "http_status": 200, "idempotency_key": "wc-release_published-repo-0885d736484a34cb2f3ef8136598a28d013c1019c76b058ce9260d643be027c1", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "release_published", "http_status": 200, "idempotency_key": "wc-release_published-repo-f04972c711381f976e2b43505e86693856a95860674ba68b10b971a4427c0ac2", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "release_published", "http_status": 200, "idempotency_key": "wc-release_published-repo-00395c9a091d60f0291b6c8d1a398a3f176fea94da2f40b4eb3e471404155052", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "release_published", "http_status": 200, "idempotency_key": "wc-release_published-repo-3488099b4c07b9a273dd989c9249b4b19a86d6e341bebae608e7d5aa006473be", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "release_published", "http_status": 200, "idempotency_key": "wc-release_published-repo-61645f9bbfccc5fd96d433eb6f3d51423f04a807f5156792d18d5054fc9e2dfe", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "release_published", "http_status": 200, "idempotency_key": "wc-release_published-repo-63b317fbc1ecd6d44264ae585d6d5251be562f36b827809b6033718acf297af8", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "release_published", "http_status": 200, "idempotency_key": "wc-release_published-repo-798e1f0e249516a6934fec6d10e45749e7f7fb4914b20886e51d28edac6c8616", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "release_published", "http_status": 200, "idempotency_key": "wc-release_published-repo-e9a74744bd0e3c77a7e87effe7bc199b487706a9a6229d756d8e5c5075aee096", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "release_published", "http_status": 200, "idempotency_key": "wc-release_published-repo-391075d311edb60db8092436971b849be6cd860aec9cbd3e361fccbbb7a8fb1e", "status": "sent"}
+== jobnotify.scene: a release without a notifier
+#json, a list
+   ["release_published"]

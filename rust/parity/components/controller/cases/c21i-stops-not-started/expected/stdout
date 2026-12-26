@@ -1,0 +1,11 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["stops", {"look": "python3 show.py brief", "launch": {"spawned": false, "refuse": {"check": "build"}}}]
+ok "[\"FAILED\", \"WorkerNotStarted\", null, null, null, [\"worker_not_started\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+ok "clock [\"LAUNCHED\", null] KeyError: 'codex_review' -> [\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+ok "clock [\"LAUNCHED\", \"preparing\"] -> [\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+ok "the worker runs [\"LAUNCHED\", \"preparing\"] -> [\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+ok "clock [\"LAUNCHED\", \"preparing\"] -> [\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+ok "clock [\"LAUNCHED\", \"preparing\"] -> [\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+ok "clock [\"FAILED\", \"preparing\"] -> [\"FAILED\", \"WorkerNotStarted\", null, null, null, [\"codex_review_preparing\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+ok "the end [\"FAILED\", \"preparing\"] -> [\"FAILED\", \"WorkerNotStarted\", null, null, null, [\"worker_not_started\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"

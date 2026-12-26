@@ -1,0 +1,36 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}}]
+ok "FINISHED"
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"result\": {\"cause\": null, \"code\": \"CodexReviewRecorded\", \"message\": null, \"ok\": true, \"values\": {\"committed\": null, \"feedback_path\": \".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md\", \"phase\": \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\", \"round\": 1, \"state_revision\": 5, \"status\": \"APPROVE\"}}, \"stage\": \"recorded\"}"
+ok "record event_seq 6"
+ok "record observed_phase_after \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\""
+ok "record protocol reconcile {\"class\": \"gate_reached\", \"evidence\": {\"completed_checkpoints\": [], \"recorded_stage\": \"LOCAL_MODEL_IMPLEMENTATION_REVIEW\", \"started_checkpoints\": []}, \"from\": {\"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\", \"state_identity\": \"4e9f4aef47b263f92672b3c1eb2d3708f9012442ddfc1e2d885ab35cc8f2200c\"}, \"invalid_reasons\": [], \"next\": {\"action\": {\"allowed_results\": [], \"arguments\": {\"work_item_id\": \"wi-1\"}, \"id\": \"implementation.review.external\", \"invocation\": null, \"worker\": {\"fresh_session\": false, \"independent_of\": [], \"role\": \"external\", \"user_only\": false}}, \"alternatives\": [], \"basis\": {\"checkpoints\": {\"CP1\": \"COMPLETE\"}, \"head\": \"3149f4112f29f92e6aaf4c6610391a537b095cef\", \"phase\": \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\", \"state_identity\": \"a99c9b1d5485da0c6e909a93e17bc666b757ac9a9772db5a7b12f039afe32f62\", \"state_revision\": 5, \"work_item_id\": \"wi-1\"}, \"disposition\": \"external_gate\", \"reason\": {\"code\": \"awaiting_external_review\", \"remedy\": null, \"text\": \"awaiting the manual external implementation-review verdict\"}, \"row\": \"28\", \"satisfied_by\": \"implementation_review_verdict\", \"snapshot\": {\"current_checkpoint_id\": null, \"governing_workflow_version\": \"2.2\", \"implementation_revision\": 1, \"next_checkpoint_id\": null, \"phase\": \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\", \"plan_approval\": \"CURRENT\", \"plan_review_publication_status\": null, \"plan_revision\": 1, \"registry_complete\": null, \"review_round\": {\"current\": \"implementation_external\", \"implementation\": 1, \"implementation_external\": 0, \"implementation_local\": 1, \"plan\": 1, \"plan_external\": 0, \"plan_local\": 0}, \"technical_approval\": null, \"work_item_type\": \"product\"}}, \"to\": {\"phase\": \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\", \"state_identity\": \"a99c9b1d5485da0c6e909a93e17bc666b757ac9a9772db5a7b12f039afe32f62\"}}"
+ok "record status \"FINISHED\""
+ok "record telemetry {\"controller_version\": \"1.35.1\", \"cost_usd\": null, \"duration_api_ms\": null, \"duration_ms\": null, \"effort\": \"high\", \"harness\": \"codex\", \"job_seconds\": 0.001, \"model\": \"gpt-x\", \"models\": null, \"problems\": [{\"kind\": \"no_stream\", \"path\": null}], \"results\": 0, \"role\": \"review-implementation\", \"tokens\": {\"cache_creation\": null, \"cache_read\": null, \"input\": null, \"output\": null}, \"turns\": null, \"version\": 1, \"workflow_version\": \"2.29.22\"}"
+ok "record transition_verified true"
+ok "record updated_at \"2026-01-02T03:04:18Z\""
+ok "record usage_record {\"cache_read\": null, \"cache_write\": null, \"cost\": null, \"cost_source\": \"unknown\", \"currency\": \"USD\", \"harness\": \"codex\", \"input\": null, \"model\": \"gpt-x\", \"output\": null, \"price_table_version\": 2, \"provider\": \"openai\", \"quality\": {\"cache_read\": \"unknown\", \"cache_write\": \"unknown\", \"input\": \"unknown\", \"output\": \"unknown\", \"reasoning\": \"unknown\"}, \"reasoning\": null, \"subagent_total_tokens\": null, \"turns\": null, \"version\": 1, \"wall_ms\": 1}"
+ok "record worker {\"duration_ms\": 1, \"exit_code\": 0, \"is_error\": false, \"num_turns\": null, \"owned_processes_seen\": null, \"permission_denials\": null, \"result_excerpt\": \"\", \"session_id\": null, \"stderr_path\": \"<ROOT>/rt/jobs/job1/worker.stderr\", \"stdout_path\": \"<ROOT>/rt/jobs/job1/worker.stdout\", \"stop_reason\": null, \"stream_diagnosis\": null, \"subtype\": \"success\", \"terminal_reason\": null, \"total_cost_usd\": null}"
+ok "record worker_outcome \"SUCCESS\""
+ok "record worker_process {\"has\": [\"boot_id\", \"hostname\", \"machine_id\", \"pgid\", \"pid\", \"pid_namespace\", \"start_ticks\"], \"is_in_event\": true, \"lives\": false}"
+ok "record worker_state since \"2026-01-02T03:04:15Z\""
+ok "record worker_state state \"ENDED\""
+ok "record worker_streams format \"text\""
+ok "event {\"at\": \"2026-01-02T03:04:06Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:08Z\", \"event\": \"worker_spawned\", \"job_id\": \"job1\", \"pgid\": \"<PID>\", \"pid\": \"<PID>\", \"seq\": 2, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:11Z\", \"event\": \"codex_review_recording\", \"job_id\": \"job1\", \"seq\": 3, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:13Z\", \"event\": \"codex_review_recorded\", \"job_id\": \"job1\", \"seq\": 4, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:17Z\", \"event\": \"completed\", \"exit_code\": 0, \"job_id\": \"job1\", \"outcome\": \"SUCCESS\", \"seq\": 5, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:19Z\", \"event\": \"finished\", \"job_id\": \"job1\", \"observed_phase_after\": \"AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\", \"seq\": 6, \"transition_verified\": true, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 1 state AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW {\"implementation\": {\"external\": 0, \"local\": 1}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: REVISE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\n- I1: The thing is wrong.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone
+ok "FINISHED"
+== ["sh", "python3 show.py brief"]
+ok "[\"FINISHED\", null, null, null, \"APPLYING_REVIEW_FEEDBACK\", [\"finished\"]] asked 1 state APPLYING_REVIEW_FEEDBACK [0, 1] feedback True verdict True left"

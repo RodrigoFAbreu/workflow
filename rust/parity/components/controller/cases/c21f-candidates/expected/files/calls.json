@@ -1,0 +1,1264 @@
+{
+ "bases": {
+  "completed": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "COMPLETED",
+   "worker_outcome": "SUCCESS",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "ENDED"
+   },
+   "ending_offset": 10
+  },
+  "run": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "created_at": "2026-01-02T03:00:00Z",
+   "event_seq": 2,
+   "updated_at": "2026-01-02T03:00:05Z",
+   "kept": {
+    "by": "a newer Controller"
+   },
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "STARTING",
+    "since": "2026-01-02T03:00:05Z"
+   },
+   "worker_streams": {
+    "stdout_path": "$root/tree/stdout",
+    "stderr_path": "$root/tree/stderr",
+    "events_path": "$root/runtime/jobs/job-1/events.jsonl",
+    "format": "stream-json"
+   },
+   "worker_route": {
+    "role": "implementer",
+    "harness": "claude",
+    "model": "m",
+    "effort": "high"
+   },
+   "worker_group_drain": {
+    "direct_child_exited_at": "2026-01-02T03:04:00Z"
+   }
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobscan.candidates",
+   "note": "statuses",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/PLANNED.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "PLANNED",
+       "status": "PLANNED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/LAUNCHED.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "LAUNCHED",
+       "status": "LAUNCHED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/FINISHED.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "FINISHED",
+       "status": "FINISHED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/FAILED.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "FAILED",
+       "status": "FAILED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/INTERRUPTED.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "INTERRUPTED",
+       "status": "INTERRUPTED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/INCOMPLETE.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "INCOMPLETE",
+       "status": "INCOMPLETE"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/GATE_BLOCKED.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "GATE_BLOCKED",
+       "status": "GATE_BLOCKED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/DECLINED.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "DECLINED",
+       "status": "DECLINED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/HANDOFF_PENDING.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "HANDOFF_PENDING",
+       "status": "HANDOFF_PENDING"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/OTHER.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "OTHER",
+       "status": "OTHER"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "completed",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "statuses of other types",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/s00.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s00",
+       "status": null
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s01.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s01",
+       "status": true
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s02.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s02",
+       "status": false
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s03.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s03",
+       "status": 0
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s04.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s04",
+       "status": 1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s05.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s05",
+       "status": -1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s06.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s06",
+       "status": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s07.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s07",
+       "status": ""
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s08.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s08",
+       "status": "text"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s09.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s09",
+       "status": []
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s10.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s10",
+       "status": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s11.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s11",
+       "status": {}
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s12.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s12",
+       "status": {
+        "a": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "the job id",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/s00.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": null
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s01.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": true
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s02.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": false
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s03.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": 0
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s04.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": 1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s05.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": -1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s06.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s07.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": ""
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s08.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "text"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s09.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": []
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s10.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s11.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": {}
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s12.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": {
+        "a": 1
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/a.json",
+     "value": {
+      "base": "run",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "the target",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/s00.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s00",
+       "target_repo": null
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s01.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s01",
+       "target_repo": true
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s02.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s02",
+       "target_repo": false
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s03.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s03",
+       "target_repo": 0
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s04.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s04",
+       "target_repo": 1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s05.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s05",
+       "target_repo": -1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s06.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s06",
+       "target_repo": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s07.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s07",
+       "target_repo": ""
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s08.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s08",
+       "target_repo": "text"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s09.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s09",
+       "target_repo": []
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s10.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s10",
+       "target_repo": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s11.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s11",
+       "target_repo": {}
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s12.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s12",
+       "target_repo": {
+        "a": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "no worker state",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {},
+      "drop": [
+       "worker_state"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "worker states",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/s00.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s00",
+       "worker_state": null
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s01.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s01",
+       "worker_state": true
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s02.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s02",
+       "worker_state": false
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s03.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s03",
+       "worker_state": 0
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s04.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s04",
+       "worker_state": 1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s05.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s05",
+       "worker_state": -1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s06.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s06",
+       "worker_state": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s07.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s07",
+       "worker_state": ""
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s08.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s08",
+       "worker_state": "text"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s09.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s09",
+       "worker_state": []
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s10.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s10",
+       "worker_state": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s11.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s11",
+       "worker_state": {}
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s12.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s12",
+       "worker_state": {
+        "a": 1
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s13.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s13",
+       "worker_state": {
+        "state": "DOZING"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s14.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s14",
+       "worker_state": {
+        "state": "ENDED"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "versions",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/s00.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s00",
+       "schema_version": null
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s01.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s01",
+       "schema_version": true
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s02.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s02",
+       "schema_version": false
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s03.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s03",
+       "schema_version": 0
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s04.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s04",
+       "schema_version": 1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s05.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s05",
+       "schema_version": -1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s06.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s06",
+       "schema_version": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s07.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s07",
+       "schema_version": ""
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s08.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s08",
+       "schema_version": "text"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s09.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s09",
+       "schema_version": []
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s10.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s10",
+       "schema_version": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s11.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s11",
+       "schema_version": {}
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s12.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s12",
+       "schema_version": {
+        "a": 1
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s13.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s13",
+       "schema_version": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "generations",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/s00.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s00",
+       "controller_generation": null
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s01.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s01",
+       "controller_generation": true
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s02.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s02",
+       "controller_generation": false
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s03.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s03",
+       "controller_generation": 0
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s04.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s04",
+       "controller_generation": 1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s05.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s05",
+       "controller_generation": -1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s06.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s06",
+       "controller_generation": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s07.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s07",
+       "controller_generation": ""
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s08.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s08",
+       "controller_generation": "text"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s09.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s09",
+       "controller_generation": []
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s10.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s10",
+       "controller_generation": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s11.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s11",
+       "controller_generation": {}
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s12.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s12",
+       "controller_generation": {
+        "a": 1
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s13.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s13",
+       "controller_generation": 6
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/s14.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "s14",
+       "controller_generation": {
+        "__float__": "6.0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "this Controller has no generation",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": null
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "controller_generation": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "a check that ends with an error",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "work_item_id": [
+        "x"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.candidates",
+   "note": "no record",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5
+   },
+   "before": [
+    {
+     "write": "runtime/jobs/a.json",
+     "text": "{"
+    },
+    {
+     "write": "runtime/jobs/b.json",
+     "text": "[]"
+    },
+    {
+     "mkdir": "runtime/jobs/c.json"
+    },
+    {
+     "fifo": "runtime/jobs/d.json"
+    },
+    {
+     "link": "runtime/jobs/e.json",
+     "to": "a.json"
+    },
+    {
+     "write": "runtime/jobs/f.json",
+     "text": "{}",
+     "mode": "000"
+    }
+   ]
+  }
+ ]
+}
